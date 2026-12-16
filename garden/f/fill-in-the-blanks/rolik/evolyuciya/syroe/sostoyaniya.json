@@ -1,0 +1,682 @@
+[
+{
+"b": "variants/2026-09-22-perekljuchatel",
+"date": "2026-09-22",
+"ver": "",
+"n": 1,
+"png": "01-2026-09-22-perekljuchatel.png",
+"day": 1,
+"m": "0.1.0",
+"edit": 0
+},
+{
+"b": "variants/2026-09-24-dva-zadaniya",
+"date": "2026-09-23",
+"ver": "",
+"n": 2,
+"png": "02-2026-09-24-dva-zadaniya.png",
+"day": 2,
+"m": "0.3.0",
+"edit": 0
+},
+{
+"b": "variants/2026-09-24-do-chistki",
+"date": "2026-09-24",
+"ver": "",
+"n": 3,
+"png": "03-2026-09-24-do-chistki.png",
+"day": 3,
+"m": "0.3.0",
+"edit": 2
+},
+{
+"b": "variants/2026-09-24-do-sajdbara",
+"date": "2026-09-24",
+"ver": "",
+"n": 4,
+"png": "04-2026-09-24-do-sajdbara.png",
+"day": 3,
+"m": "0.3.0",
+"edit": 3
+},
+{
+"b": "variants/2026-09-24-do-prevju",
+"date": "2026-09-24",
+"ver": "",
+"n": 5,
+"png": "05-2026-09-24-do-prevju.png",
+"day": 3,
+"m": "0.4.0",
+"edit": 0
+},
+{
+"b": "variants/2026-09-24-do-lenty",
+"date": "2026-09-24",
+"ver": "",
+"n": 6,
+"png": "06-2026-09-24-do-lenty.png",
+"day": 3,
+"m": "0.4.0",
+"edit": 2
+},
+{
+"b": "variants/2026-09-25-do-pulta",
+"date": "2026-09-25",
+"ver": "",
+"n": 7,
+"png": "07-2026-09-25-do-pulta.png",
+"day": 4,
+"m": "0.4.0",
+"edit": 3
+},
+{
+"b": "dist/unpacked-0.5.0-dev",
+"date": "2026-09-25",
+"ver": "0.5.0",
+"n": 8,
+"png": "08-unpacked-0.5.0-dev.png",
+"day": 4,
+"m": "0.5.0",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.5.1-dev",
+"date": "2026-09-25",
+"ver": "0.5.1",
+"n": 9,
+"png": "09-unpacked-0.5.1-dev.png",
+"day": 4,
+"m": "0.5.1",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.6.0-dev",
+"date": "2026-09-26",
+"ver": "0.6.0",
+"n": 10,
+"png": "10-unpacked-0.6.0-dev.png",
+"day": 5,
+"m": "0.6.0",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.6.1-dev",
+"date": "2026-09-26",
+"ver": "0.6.1",
+"n": 11,
+"png": "11-unpacked-0.6.1-dev.png",
+"day": 5,
+"m": "0.6.1",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.7.0-dev",
+"date": "2026-09-26",
+"ver": "0.7.0",
+"n": 12,
+"png": "12-unpacked-0.7.0-dev.png",
+"day": 5,
+"m": "0.7.0",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.7.1-dev",
+"date": "2026-09-26",
+"ver": "0.7.1",
+"n": 13,
+"png": "13-unpacked-0.7.1-dev.png",
+"day": 5,
+"m": "0.7.1",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.7.2-dev",
+"date": "2026-09-26",
+"ver": "0.7.2",
+"n": 14,
+"png": "14-unpacked-0.7.2-dev.png",
+"day": 5,
+"m": "0.7.2",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.7.3-dev",
+"date": "2026-09-26",
+"ver": "0.7.3",
+"n": 15,
+"png": "15-unpacked-0.7.3-dev.png",
+"day": 5,
+"m": "0.7.3",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.7.4-dev",
+"date": "2026-09-26",
+"ver": "0.7.4",
+"n": 16,
+"png": "16-unpacked-0.7.4-dev.png",
+"day": 5,
+"m": "0.7.4",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.7.5-dev",
+"date": "2026-09-26",
+"ver": "0.7.5",
+"n": 17,
+"png": "17-unpacked-0.7.5-dev.png",
+"day": 5,
+"m": "0.7.5",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.7.6-dev",
+"date": "2026-09-26",
+"ver": "0.7.6",
+"n": 18,
+"png": "18-unpacked-0.7.6-dev.png",
+"day": 5,
+"m": "0.7.6",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.7.7-dev",
+"date": "2026-09-26",
+"ver": "0.7.7",
+"n": 19,
+"png": "19-unpacked-0.7.7-dev.png",
+"day": 5,
+"m": "0.7.7",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.8.0-dev",
+"date": "2026-09-26",
+"ver": "0.8.0",
+"n": 20,
+"png": "20-unpacked-0.8.0-dev.png",
+"day": 5,
+"m": "0.8.0",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.8.1-dev",
+"date": "2026-09-26",
+"ver": "0.8.1",
+"n": 21,
+"png": "21-unpacked-0.8.1-dev.png",
+"day": 5,
+"m": "0.8.1",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.0-dev",
+"date": "2026-09-26",
+"ver": "0.9.0",
+"n": 22,
+"png": "22-unpacked-0.9.0-dev.png",
+"day": 5,
+"m": "0.9.0",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.1-dev",
+"date": "2026-09-26",
+"ver": "0.9.1",
+"n": 23,
+"png": "23-unpacked-0.9.1-dev.png",
+"day": 5,
+"m": "0.9.1",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.2-dev",
+"date": "2026-09-27",
+"ver": "0.9.2",
+"n": 24,
+"png": "24-unpacked-0.9.2-dev.png",
+"day": 6,
+"m": "0.9.2",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.3-dev",
+"date": "2026-09-27",
+"ver": "0.9.3",
+"n": 25,
+"png": "25-unpacked-0.9.3-dev.png",
+"day": 6,
+"m": "0.9.3",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.4-dev",
+"date": "2026-09-27",
+"ver": "0.9.4",
+"n": 26,
+"png": "26-unpacked-0.9.4-dev.png",
+"day": 6,
+"m": "0.9.4",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.5-dev",
+"date": "2026-09-27",
+"ver": "0.9.5",
+"n": 27,
+"png": "27-unpacked-0.9.5-dev.png",
+"day": 6,
+"m": "0.9.5",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.6-dev",
+"date": "2026-09-27",
+"ver": "0.9.6",
+"n": 28,
+"png": "28-unpacked-0.9.6-dev.png",
+"day": 6,
+"m": "0.9.6",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.7-dev",
+"date": "2026-09-27",
+"ver": "0.9.7",
+"n": 29,
+"png": "29-unpacked-0.9.7-dev.png",
+"day": 6,
+"m": "0.9.7",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.8-dev",
+"date": "2026-09-27",
+"ver": "0.9.8",
+"n": 30,
+"png": "30-unpacked-0.9.8-dev.png",
+"day": 6,
+"m": "0.9.8",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.9.9-dev",
+"date": "2026-09-27",
+"ver": "0.9.9",
+"n": 31,
+"png": "31-unpacked-0.9.9-dev.png",
+"day": 6,
+"m": "0.9.9",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.0-dev",
+"date": "2026-09-27",
+"ver": "0.10.0",
+"n": 32,
+"png": "32-unpacked-0.10.0-dev.png",
+"day": 6,
+"m": "0.10.0",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.1-dev",
+"date": "2026-09-27",
+"ver": "0.10.1",
+"n": 33,
+"png": "33-unpacked-0.10.1-dev.png",
+"day": 6,
+"m": "0.10.1",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.2-dev",
+"date": "2026-09-27",
+"ver": "0.10.2",
+"n": 34,
+"png": "34-unpacked-0.10.2-dev.png",
+"day": 6,
+"m": "0.10.2",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.3-dev",
+"date": "2026-09-27",
+"ver": "0.10.3",
+"n": 35,
+"png": "35-unpacked-0.10.3-dev.png",
+"day": 6,
+"m": "0.10.3",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.4-dev",
+"date": "2026-09-27",
+"ver": "0.10.4",
+"n": 36,
+"png": "36-unpacked-0.10.4-dev.png",
+"day": 6,
+"m": "0.10.4",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.5-dev",
+"date": "2026-09-27",
+"ver": "0.10.5",
+"n": 37,
+"png": "37-unpacked-0.10.5-dev.png",
+"day": 6,
+"m": "0.10.5",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.6-dev",
+"date": "2026-09-27",
+"ver": "0.10.6",
+"n": 38,
+"png": "38-unpacked-0.10.6-dev.png",
+"day": 6,
+"m": "0.10.6",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.7-dev",
+"date": "2026-09-27",
+"ver": "0.10.7",
+"n": 39,
+"png": "39-unpacked-0.10.7-dev.png",
+"day": 6,
+"m": "0.10.7",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.8-dev",
+"date": "2026-09-27",
+"ver": "0.10.8",
+"n": 40,
+"png": "40-unpacked-0.10.8-dev.png",
+"day": 6,
+"m": "0.10.8",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.9-dev",
+"date": "2026-09-27",
+"ver": "0.10.9",
+"n": 41,
+"png": "41-unpacked-0.10.9-dev.png",
+"day": 6,
+"m": "0.10.9",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.10-dev",
+"date": "2026-09-27",
+"ver": "0.10.10",
+"n": 42,
+"png": "42-unpacked-0.10.10-dev.png",
+"day": 6,
+"m": "0.10.10",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.11-dev",
+"date": "2026-09-27",
+"ver": "0.10.11",
+"n": 43,
+"png": "43-unpacked-0.10.11-dev.png",
+"day": 6,
+"m": "0.10.11",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.12-dev",
+"date": "2026-09-27",
+"ver": "0.10.12",
+"n": 44,
+"png": "44-unpacked-0.10.12-dev.png",
+"day": 6,
+"m": "0.10.12",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.13-dev",
+"date": "2026-09-27",
+"ver": "0.10.13",
+"n": 45,
+"png": "45-unpacked-0.10.13-dev.png",
+"day": 6,
+"m": "0.10.13",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.14-dev",
+"date": "2026-09-27",
+"ver": "0.10.14",
+"n": 46,
+"png": "46-unpacked-0.10.14-dev.png",
+"day": 6,
+"m": "0.10.14",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.15-dev",
+"date": "2026-09-27",
+"ver": "0.10.15",
+"n": 47,
+"png": "47-unpacked-0.10.15-dev.png",
+"day": 6,
+"m": "0.10.15",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.16-dev",
+"date": "2026-09-27",
+"ver": "0.10.16",
+"n": 48,
+"png": "48-unpacked-0.10.16-dev.png",
+"day": 6,
+"m": "0.10.16",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.17-dev",
+"date": "2026-09-28",
+"ver": "0.10.17",
+"n": 49,
+"png": "49-unpacked-0.10.17-dev.png",
+"day": 7,
+"m": "0.10.17",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.18-dev",
+"date": "2026-09-28",
+"ver": "0.10.18",
+"n": 50,
+"png": "50-unpacked-0.10.18-dev.png",
+"day": 7,
+"m": "0.10.18",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.19-dev",
+"date": "2026-09-28",
+"ver": "0.10.19",
+"n": 51,
+"png": "51-unpacked-0.10.19-dev.png",
+"day": 7,
+"m": "0.10.19",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.20-dev",
+"date": "2026-09-28",
+"ver": "0.10.20",
+"n": 52,
+"png": "52-unpacked-0.10.20-dev.png",
+"day": 7,
+"m": "0.10.20",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.21-dev",
+"date": "2026-09-28",
+"ver": "0.10.21",
+"n": 53,
+"png": "53-unpacked-0.10.21-dev.png",
+"day": 7,
+"m": "0.10.21",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.22-dev",
+"date": "2026-09-28",
+"ver": "0.10.22",
+"n": 54,
+"png": "54-unpacked-0.10.22-dev.png",
+"day": 7,
+"m": "0.10.22",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.23-dev",
+"date": "2026-09-28",
+"ver": "0.10.23",
+"n": 55,
+"png": "55-unpacked-0.10.23-dev.png",
+"day": 7,
+"m": "0.10.23",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.24-dev",
+"date": "2026-09-28",
+"ver": "0.10.24",
+"n": 56,
+"png": "56-unpacked-0.10.24-dev.png",
+"day": 7,
+"m": "0.10.24",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.25-dev",
+"date": "2026-09-28",
+"ver": "0.10.25",
+"n": 57,
+"png": "57-unpacked-0.10.25-dev.png",
+"day": 7,
+"m": "0.10.25",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.26-dev",
+"date": "2026-09-28",
+"ver": "0.10.26",
+"n": 58,
+"png": "58-unpacked-0.10.26-dev.png",
+"day": 7,
+"m": "0.10.26",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.26-lite-dev",
+"date": "2026-09-28",
+"ver": "0.10.26-lite",
+"n": 59,
+"png": "59-unpacked-0.10.26-lite-dev.png",
+"day": 7,
+"m": "0.10.26-lite",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.27-dev",
+"date": "2026-09-28",
+"ver": "0.10.27",
+"n": 60,
+"png": "60-unpacked-0.10.27-dev.png",
+"day": 7,
+"m": "0.10.27",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.28-dev",
+"date": "2026-09-28",
+"ver": "0.10.28",
+"n": 61,
+"png": "61-unpacked-0.10.28-dev.png",
+"day": 7,
+"m": "0.10.28",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.29-dev",
+"date": "2026-09-28",
+"ver": "0.10.29",
+"n": 62,
+"png": "62-unpacked-0.10.29-dev.png",
+"day": 7,
+"m": "0.10.29",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.30-dev",
+"date": "2026-09-29",
+"ver": "0.10.30",
+"n": 63,
+"png": "63-unpacked-0.10.30-dev.png",
+"day": 8,
+"m": "0.10.30",
+"edit": 0
+},
+{
+"b": "dist/unpacked-0.10.31-dev",
+"date": "2026-09-29",
+"ver": "0.10.31",
+"n": 64,
+"png": "64-unpacked-0.10.31-dev.png",
+"day": 8,
+"m": "0.10.31",
+"edit": 0
+},
+{
+"b": "dist/unpacked-1.0.0-dev",
+"date": "2026-09-29",
+"ver": "1.0.0",
+"n": 65,
+"png": "65-unpacked-1.0.0-dev.png",
+"day": 8,
+"m": "1.0.0",
+"edit": 0
+},
+{
+"b": "dist/unpacked-1.0.1-dev",
+"date": "2026-09-29",
+"ver": "1.0.1",
+"n": 66,
+"png": "66-unpacked-1.0.1-dev.png",
+"day": 8,
+"m": "1.0.1",
+"edit": 0
+},
+{
+"b": "dist/unpacked-1.0.2-dev",
+"date": "2026-10-02",
+"ver": "1.0.2",
+"n": 67,
+"png": "67-unpacked-1.0.2-dev.png",
+"day": 11,
+"m": "1.0.2",
+"edit": 0
+},
+{
+"b": "dist/unpacked-1.0.3-dev",
+"date": "2026-10-09",
+"ver": "1.0.3",
+"n": 68,
+"png": "68-unpacked-1.0.3-dev.png",
+"day": 18,
+"m": "1.0.3",
+"edit": 0
+}
+]

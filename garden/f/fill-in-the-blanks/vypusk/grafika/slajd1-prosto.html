@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Кадр 1 витрины — просто (08.10)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  /* slajd1-prosto (08.10, автор: «давай совместим, но нужно очень сильно упростить»; «мы ушли в детальность и художество»). По принципам образцов
+     урока 3.1 (knowledge-base/module-3/3.1-obrazcy/): одна мысль — подпись-формула «web page → gap-fill worksheet» (идея автора); один ровный яркий
+     фон (терракота — палитра, выбранная автором); один крупный предмет «до → после» — ОДНА фраза: слева кусок страницы с выделением, справа она же
+     на листе с пропусками. Фраза — дословно из en.wikipedia «Jimmy (raven)» (раздел Career). Больше ничего.
+     Снять: DSF=1 W=1280 H=800 URL=http://localhost:8811/vypusk/grafika/slajd1-prosto.html node ../../rolik/sceny/snyat.mjs <папка> check 0 */
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1280px;height:800px;overflow:hidden;position:relative;background:#c4693f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .cap{position:absolute;left:0;right:0;top:62px;text-align:center;font:900 78px/1 "Nunito",-apple-system,sans-serif;color:#fff;letter-spacing:-.01em}
+  .cap .ar{display:inline-block;margin:0 22px;color:#ffe2cf}
+  .card{position:absolute;top:226px;width:520px;height:640px;overflow:hidden;background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(60,20,5,.32)}
+  .web{left:60px}
+  .web .bar{height:44px;border-radius:10px 10px 0 0;background:#eef0f2;border-bottom:1px solid #d9dcdf;display:flex;align-items:center;gap:8px;padding:0 16px}
+  .web .bar i{width:11px;height:11px;border-radius:50%;background:#cdd1d5;display:block}
+  .web .bar span{margin-left:10px;flex:1;height:26px;border-radius:13px;background:#fff;font:15px/26px -apple-system,sans-serif;color:#5f6368;padding:0 12px;white-space:nowrap;overflow:hidden}
+  .web .wp{display:flex;align-items:center;gap:10px;padding:16px 38px 0}
+  .web .wp b{display:block;font:400 17px/1 "Linux Libertine",Georgia,serif;letter-spacing:.14em;color:#202122}
+  .web .wp small{display:block;font:italic 12px/1.4 Georgia,serif;color:#54595d}
+  .web .body{padding:14px 38px 30px}
+  .web h2{margin:0 0 6px;font:400 34px/1.15 "Linux Libertine","Georgia","Times",serif;color:#202122;border-bottom:1px solid #a2a9b1;padding-bottom:6px}
+  .web .src{font:14px/1.3 sans-serif;color:#54595d;margin-bottom:22px}
+  .web p{margin:0;font:26px/1.55 sans-serif;color:#202122}
+  .web .pen{position:relative;display:inline-block;width:0;height:0}
+  .web .pen svg{position:absolute;left:-8px;top:-54px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+  .web p.more{margin-top:14px}
+  .web mark{background:rgba(118,214,98,.55);color:inherit;padding:2px 0}
+  .ws{right:60px;transform:rotate(1.2deg)}
+  .ws .body{padding:30px 38px}
+  .ws .nm{font:15px/1 sans-serif;color:#555;display:flex;justify-content:space-between;margin-bottom:16px}
+  .ws h3{margin:0 0 6px;font:700 30px/1.15 sans-serif;color:#111}
+  .ws .ins{font:italic 18px/1.3 sans-serif;color:#333;margin-bottom:14px}
+  .ws p{margin:0;font:24px/1.7 sans-serif;color:#111}
+  .ws .box{display:flex;gap:34px;justify-content:center;border:2px solid #111;border-radius:6px;padding:8px 0;margin-bottom:18px;font:26px/1.2 sans-serif;color:#111}
+  .ws .g{white-space:nowrap}
+  .ws p small{font-size:16px;color:#555;margin-right:2px}
+  .gap{display:inline-block;min-width:96px;border-bottom:2.5px solid #111;margin:0 4px}
+  .ws em{font-style:italic;color:#333}
+  .arr{position:absolute;left:584px;top:418px;width:112px;height:60px}
+  .fast{position:absolute;left:550px;width:180px;top:488px;text-align:center;font:800 23px/1 "Nunito",-apple-system,sans-serif;color:#fff;opacity:.92}
+  .card:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(rgba(255,255,255,0),#fff 85%)}
+  .hand{position:absolute;z-index:8;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+  .tip{position:absolute;z-index:9;padding:9px 16px 10px;border-radius:12px;background:#1d1c17;color:#fff;font:800 22px/1 "Nunito",-apple-system,sans-serif;white-space:nowrap}
+  .tip:after{content:"";position:absolute;left:50%;top:-8px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#1d1c17}
+  .who{position:absolute;left:0;right:0;top:156px;text-align:center}
+  .who span{display:inline-block;padding:7px 16px 8px;border-radius:8px;background:#76d662;color:#10240a;font:900 22px/1 "Nunito",-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase}   /* зелёным, как маркер (автор 08.10) */
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="cap">web page<span class="ar">→</span>gap-fill worksheet</div>
+<div class="who"><span>for ELT teachers</span></div>   <!-- автор 08.10: «не хватает того, что это для учителей ELT — поставим на первом слайде» -->
+<div class="card web">
+  <div class="bar"><i></i><i></i><i></i><span>en.wikipedia.org/wiki/Jimmy_(raven)</span></div>
+  <div class="wp"><svg viewBox="0 0 40 40" width="40" height="40"><circle cx="20" cy="20" r="17" fill="#f4f4f4" stroke="#9aa0a6" stroke-width="1.5"/><path d="M3 20h34M20 3v34M8 9c8 5 16 5 24 0M8 31c8-5 16-5 24 0" stroke="#9aa0a6" stroke-width="1.2" fill="none"/><text x="20" y="26" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#333">W</text></svg><div><b>WIKIPEDIA</b><small>The Free Encyclopedia</small></div></div>
+  <div class="body">
+    <h2>Jimmy (raven)</h2><div class="src">From Wikipedia, the free encyclopedia</div>
+    <p><mark>It took Jimmy a week to learn a new useful word, two weeks if it had two syllables. Twiford said that Jimmy could perform any task possible for an 8-year-old child. His human co-stars were complimentary of the bird.</mark><span class="pen"><svg viewBox="0 0 24 24" width="72" height="72"><path d="M3 21l2.5-6.5 9-9 4 4-9 9z" fill="#76d662" stroke="#1d1c17" stroke-width="1.2" stroke-linejoin="round"/><path d="M14.5 5.5l2-2 4 4-2 2z" fill="#2f6b8f" stroke="#1d1c17" stroke-width="1.2"/></svg></span></p>
+    <p class="more">"When they call Jimmy, we both answer," remarked Jimmy Stewart on the set of <i>It's a Wonderful Life</i>, noting that the raven "is the smartest actor on the set"</p>
+  </div>
+</div>
+<svg class="arr" viewBox="0 0 112 60"><path d="M8 30 H 90" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M74 12 L 96 30 L 74 48" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<!-- «in seconds» убрано (автор 08.10) -->
+<div class="card ws">
+  <div class="body">
+    <div class="nm"><span>Name: ____________</span><span>Date: ________</span></div>
+    <h3>Jimmy the Raven</h3>
+    <div class="ins">Fill in the gaps with the words from the box.</div>
+    <div class="box"><span>had</span><span>said</span><span>took</span><span>were</span></div>
+    <p>It <span class="g"><small>(1)</small><span class="gap"></span></span> Jimmy a week to learn a new useful word, two weeks if it <span class="g"><small>(2)</small><span class="gap"></span></span> two syllables. Twiford <span class="g"><small>(3)</small><span class="gap"></span></span> that Jimmy could perform any task possible for an 8-year-old child. His human co-stars <span class="g"><small>(4)</small><span class="gap" id="g3"></span></span> complimentary of the bird.</p>
+  </div>
+</div>
+<script>// цвет плашки «for ELT teachers»: ?who=green (как маркер) · yellow · teal · ink · blue (глубокий синий) · cream (автор 08.10: «или даже лучше в какой-нибудь третий цвет»)
+(function () { var W = { green: ['#76d662', '#10240a'], yellow: ['#f4c542', '#2a2118'], teal: ['#1f5f66', '#fff'], ink: ['#1d1c17', '#fff'], blue: ['#1d3f6b', '#fff'], cream: ['#fbf1e6', '#a4573a'] }[new URLSearchParams(location.search).get('who') || 'yellow'];
+  var sp = document.querySelector('.who span'); if (sp && W) { sp.style.background = W[0]; sp.style.color = W[1]; } })();
+window.__t = function () {}; window.__dur = 1; document.fonts.ready.then(function () { window.__ready = true; });</script>
+<script>
+// рука — у пропуска (4), вынос ПОД ним, на чистом низе листа (над пропуском он закрывал текст): учитель сам щёлкает слово, и оно становится пропуском (автор 08.10); над рукой — вынос с главным действием
+(function () {
+  var TIP = new URLSearchParams(location.search).get('tip') || 'click a word → gap';
+  function place() {
+    var g = document.getElementById('g3').getBoundingClientRect(), W = 40, H = 47;
+    var hand = document.createElement('div'); hand.className = 'hand';
+    hand.innerHTML = '<svg viewBox="0 0 24 28" width="' + W + '" height="' + H + '"><path d="M7.2 4.3a1.8 1.8 0 0 1 3.6 0v6a1.8 1.8 0 0 1 3.6 0v.9a1.75 1.75 0 0 1 3.5 0v1.1a1.65 1.65 0 0 1 3.3 0V20' +
+      'c0 3.6-2.7 6-6.3 6h-2.2c-2.2 0-3.6-.9-4.9-2.6l-4.4-5.6c-.6-.8-.5-1.9.3-2.5.8-.6 1.8-.5 2.4.2l1.1 1.3z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>' +
+      '<path d="M10.8 10.3v5.2M14.4 11.2v4.6M17.9 12.3v4" stroke="#111" stroke-width="1" stroke-linecap="round"/></svg>';
+    var hx = g.left + g.width * 0.55, hy = g.bottom - 6;               // кончик пальца — на линии пропуска
+    hand.style.left = Math.round(hx - 9 * W / 24) + 'px'; hand.style.top = Math.round(hy - 2.5 * H / 28) + 'px';
+    document.body.appendChild(hand);
+    var tip = document.createElement('div'); tip.className = 'tip'; tip.textContent = TIP; document.body.appendChild(tip);
+    var tw = tip.getBoundingClientRect().width;
+    tip.style.left = Math.round(Math.min(1262 - tw, g.left + g.width / 2 - tw / 2)) + 'px'; tip.style.top = Math.round(g.bottom + 62) + "px";
+  }
+  document.fonts.ready.then(place);
+})();
+</script>
+</body>
+</html>

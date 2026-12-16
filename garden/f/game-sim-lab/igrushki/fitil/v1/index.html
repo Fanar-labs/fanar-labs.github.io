@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Фитиль — v1</title>
+<style>
+  html, body { margin:0; height:100%; background:#0b1020; overflow:hidden; color-scheme:dark;
+               font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:#dfe3ea; }
+  canvas { display:block; width:100%; height:100%; }
+  #sloj { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(5,8,16,.55); }
+  #sloj[hidden] { display:none; }
+  #sloj .box { max-width:430px; text-align:center; padding:20px 24px; background:rgba(20,26,40,.92); border:1px solid #33405a; border-radius:12px; }
+  #sloj h2 { margin:0 0 8px; font-size:20px; }
+  #sloj p { margin:6px 0; color:#b8c0cf; }
+  #sloj button { margin-top:12px; font:inherit; padding:7px 18px; border-radius:8px; border:1px solid #c98a3a; background:#3a2a14; color:#ffd9a0; cursor:pointer; }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="sloj"><div class="box">
+  <h2 id="slojZag">Фитиль</h2>
+  <p id="slojTxt">Колёсико мыши или стрелки ↑ ↓ — фитиль лампы.<br>Свет греет мальчика, но Зверь видит свет издалека.<br>Дотяни до рассвета.</p>
+  <button id="slojBtn">Начать</button>
+  <p style="font-size:12px;color:#7f8aa0">R — заново</p>
+</div></div>
+<script>
+"use strict";
+// ── ручки: главные числа механики (договор игрушки — ../../DOGOVOR.md) ──
+const R = {
+  noch:    { nazv: "длина ночи, секунд",                  min: 30,   max: 240, shag: 10,    znach: 90 },
+  holod:   { nazv: "холод — как быстро мальчик остывает", min: 0.01, max: 0.2, shag: 0.005, znach: 0.04 },
+  teplo:   { nazv: "лампа — сколько тепла на полном фитиле", min: 0.02, max: 0.3, shag: 0.005, znach: 0.12 },
+  kerosin: { nazv: "керосин — расход на полном фитиле",   min: 0.002, max: 0.05, shag: 0.001, znach: 0.016 },
+  chutkost:{ nazv: "Зверь — как быстро замечает свет",    min: 0.05, max: 1.2, shag: 0.05,  znach: 0.25 },
+  poryvy:  { nazv: "порывы ветра — раз в сколько секунд", min: 6,    max: 40,  shag: 1,     znach: 14 },
+  zver:    { nazv: "Зверь рядом — раз в сколько секунд",  min: 6,    max: 40,  shag: 1,     znach: 17 },
+};
+window.IGRUSHKA = {
+  ruchki: Object.entries(R).map(([id, r]) => ({ id, ...r })),
+  ustanovit(id, v) { if (R[id]) R[id].znach = +v; },
+  sbros() { nachat(); },
+  poslednyaya: null,
+};
+
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+function razmer() { DPR = window.devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * DPR; cv.height = H * DPR; g.setTransform(DPR, 0, 0, DPR, 0, 0); }
+window.addEventListener("resize", razmer); razmer();
+
+// ── состояние партии ──
+let st = null, rezhim = "start";
+const sneg = Array.from({ length: 140 }, () => ({ x: Math.random(), y: Math.random(), v: 0.04 + Math.random() * 0.06, r: 0.6 + Math.random() * 1.6 }));
+function nachat() {
+  st = { t: 0, fitil: 0.5, teplo: 0.8, kerosin: 1, vnimanie: 0, sumFitil: 0,
+         poryv: 0, sledPoryv: 8 + Math.random() * 6, zverRyadom: 0, sledZver: 10 + Math.random() * 8,
+         zverStorona: Math.random() < 0.5 ? -1 : 1, nPoryvov: 0, nZverya: 0, drozh: 0 };
+  rezhim = "igra"; document.getElementById("sloj").hidden = true;
+}
+function konec(ishod) {
+  rezhim = "konec";
+  const sr = st.t ? st.sumFitil / st.t : 0;
+  IGRUSHKA.poslednyaya = { ishod, vremya: +st.t.toFixed(1), noch: R.noch.znach, sredniy_fitil: +sr.toFixed(2),
+                           kerosin_ostalsya: +st.kerosin.toFixed(2), porivov: st.nPoryvov, zverya_ryadom: st.nZverya };
+  const z = { rassvet: ["Рассвет", "Мальчик дождался утра."],
+              holod: ["Холод забрал", "Лампа давала слишком мало тепла. Ночь начнётся заново."],
+              zver: ["Зверь нашёл", "Свет было видно издалека. Мальчик спрятался — ночь начнётся заново."] }[ishod];
+  document.getElementById("slojZag").textContent = z[0];
+  document.getElementById("slojTxt").innerHTML = `${z[1]}<br><span style="color:#7f8aa0">продержался ${st.t.toFixed(0)} из ${R.noch.znach} с · средний фитиль ${Math.round(sr * 100)}% · керосина осталось ${Math.round(st.kerosin * 100)}%</span>`;
+  document.getElementById("slojBtn").textContent = "Ещё раз";
+  document.getElementById("sloj").hidden = false;
+}
+document.getElementById("slojBtn").addEventListener("click", nachat);
+
+// ── управление: колёсико, стрелки, перетаскивание вверх-вниз ──
+const krutit = d => { if (rezhim === "igra" && st.kerosin > 0) st.fitil = Math.max(0, Math.min(1, st.fitil + d)); };
+window.addEventListener("wheel", e => { e.preventDefault(); krutit(-Math.sign(e.deltaY) * 0.06); }, { passive: false });
+window.addEventListener("keydown", e => {
+  if (e.key === "ArrowUp") { krutit(0.06); e.preventDefault(); }
+  if (e.key === "ArrowDown") { krutit(-0.06); e.preventDefault(); }
+  if (e.key === "r" || e.key === "R" || e.key === "к" || e.key === "К") nachat();
+});
+let tyanem = null;
+cv.addEventListener("pointerdown", e => { tyanem = e.clientY; });
+window.addEventListener("pointermove", e => { if (tyanem != null) { krutit((tyanem - e.clientY) / 300); tyanem = e.clientY; } });
+window.addEventListener("pointerup", () => { tyanem = null; });
+
+// ── мир: шаг ──
+function shag(dt) {
+  const s = st;
+  s.t += dt; s.sumFitil += s.fitil * dt;
+  // два ритма: порыв ветра (нужно больше света) и Зверь рядом (нужно меньше)
+  s.sledPoryv -= dt; if (s.sledPoryv <= 0) { s.poryv = 4.5; s.nPoryvov++; s.sledPoryv = R.poryvy.znach * (0.7 + Math.random() * 0.6); }
+  s.sledZver -= dt; if (s.sledZver <= 0) { s.zverRyadom = 6; s.nZverya++; s.zverStorona = Math.random() < 0.5 ? -1 : 1; s.sledZver = R.zver.znach * (0.7 + Math.random() * 0.6); }
+  s.poryv = Math.max(0, s.poryv - dt); s.zverRyadom = Math.max(0, s.zverRyadom - dt);
+  // керосин горит по фитилю; кончился — свет гаснет
+  s.kerosin = Math.max(0, s.kerosin - R.kerosin.znach * s.fitil * dt);
+  if (s.kerosin <= 0) s.fitil = 0;
+  // тепло: лампа греет, холод забирает; в порыв холод втрое сильнее
+  const holod = R.holod.znach * (s.poryv > 0 ? 3 : 1);
+  s.teplo = Math.max(0, Math.min(1, s.teplo + (R.teplo.znach * s.fitil - holod) * dt));
+  // внимание Зверя: растёт, когда свет ярче порога; рядом — порог ниже и замечает втрое быстрее
+  const porog = s.zverRyadom > 0 ? 0.3 : 0.6, k = s.zverRyadom > 0 ? 3 : 1;
+  if (s.fitil > porog) s.vnimanie += R.chutkost.znach * k * (s.fitil - porog) * dt;
+  else s.vnimanie -= 0.09 * dt;
+  s.vnimanie = Math.max(0, Math.min(1, s.vnimanie));
+  if (s.vnimanie >= 1) return konec("zver");
+  if (s.teplo <= 0) return konec("holod");
+  if (s.t >= R.noch.znach) return konec("rassvet");
+}
+
+// ── рисунок ──
+const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
+function risovat(dt) {
+  const s = st || { t: 0, fitil: 0.5, teplo: 0.8, kerosin: 1, vnimanie: 0, poryv: 0, zverRyadom: 0, zverStorona: 1 };
+  const zemlya = H * 0.72, rassvet = Math.max(0, (s.t / R.noch.znach - 0.82) / 0.18);
+  // небо: к концу ночи светлеет
+  const nebo = g.createLinearGradient(0, 0, 0, zemlya);
+  nebo.addColorStop(0, rgb(mix([11, 16, 32], [58, 74, 106], rassvet)));
+  nebo.addColorStop(1, rgb(mix([26, 34, 56], [201, 162, 122], rassvet)));
+  g.fillStyle = nebo; g.fillRect(0, 0, W, zemlya);
+  g.fillStyle = rgb(mix([34, 42, 60], [90, 98, 118], rassvet)); g.fillRect(0, zemlya, W, H - zemlya);
+  // свет лампы
+  const lx = W * 0.5 + 24, ly = zemlya - 34, rad = 30 + 300 * s.fitil;
+  if (s.fitil > 0) {
+    const sv = g.createRadialGradient(lx, ly, 4, lx, ly, rad);
+    sv.addColorStop(0, `rgba(255,196,120,${0.55 * s.fitil})`); sv.addColorStop(1, "rgba(255,196,120,0)");
+    g.fillStyle = sv; g.fillRect(lx - rad, ly - rad, rad * 2, rad * 2);
+  }
+  // снег; в порыв летит вбок
+  const veter = s.poryv > 0 ? 0.9 : 0.05;
+  g.fillStyle = "rgba(220,228,240,.75)";
+  for (const f of sneg) {
+    f.y += f.v * dt * (s.poryv > 0 ? 1.6 : 1); f.x += veter * f.v * dt * 1.6;
+    if (f.y > 1) { f.y = 0; f.x = Math.random(); } if (f.x > 1) f.x -= 1;
+    if (s.poryv > 0) { g.fillRect(f.x * W, f.y * H, f.r * 5, f.r * 0.6); } else { g.beginPath(); g.arc(f.x * W, f.y * H, f.r, 0, 7); g.fill(); }
+  }
+  // Зверь: глаза в темноте у края; чем больше внимание, тем ближе и ярче; тень, когда совсем близко
+  if (s.zverRyadom > 0 || s.vnimanie > 0.12) {
+    const blizko = Math.min(1, s.vnimanie + (s.zverRyadom > 0 ? 0.15 : 0));
+    const ex = W * 0.5 + s.zverStorona * W * (0.46 - 0.3 * blizko), ey = zemlya - 40 - 10 * blizko, r = 2.5 + 5 * blizko;
+    if (blizko > 0.55) { g.fillStyle = `rgba(0,0,0,${0.5 * (blizko - 0.55) / 0.45})`;
+      g.beginPath(); g.ellipse(ex, zemlya - 20, 90 + 120 * blizko, 60 + 60 * blizko, 0, 0, 7); g.fill(); }
+    g.fillStyle = `rgba(255,${Math.round(220 - 120 * blizko)},80,${0.25 + 0.75 * blizko})`;
+    g.beginPath(); g.arc(ex - 9 - 4 * blizko, ey, r, 0, 7); g.arc(ex + 9 + 4 * blizko, ey, r, 0, 7); g.fill();
+  }
+  // мальчик: холоднее — синее, сжимается
+  const bx = W * 0.5, tel = rgb(mix([125, 147, 184], [185, 131, 106], s.teplo)), sjat = (1 - s.teplo) * 6;
+  g.fillStyle = tel; g.beginPath(); g.roundRect(bx - 17, zemlya - 62 + sjat, 34, 62 - sjat, 9); g.fill();
+  g.beginPath(); g.arc(bx, zemlya - 74 + sjat, 14, 0, 7); g.fill();
+  g.fillStyle = "#5a6474"; g.beginPath(); g.roundRect(bx - 15, zemlya - 92 + sjat, 30, 13, 6); g.fill();   // шапка
+  // лампа: стекло с уровнем керосина и пламя по фитилю
+  g.strokeStyle = "#c9b48a"; g.lineWidth = 1.5; g.strokeRect(lx - 8, ly - 4, 16, 22);
+  g.fillStyle = "rgba(201,138,58,.65)"; g.fillRect(lx - 7, ly + 17 - 20 * s.kerosin, 14, 20 * s.kerosin);
+  if (s.fitil > 0) { g.fillStyle = "#ffd28a"; g.beginPath(); g.moveTo(lx - 4, ly - 4); g.lineTo(lx, ly - 6 - 22 * s.fitil); g.lineTo(lx + 4, ly - 4); g.fill(); }
+  // правила на экране: три шкалы и ночь
+  const polosa = (y, nazv, v, cvet, plokho) => {
+    g.fillStyle = "#9aa6bb"; g.font = "12px -apple-system,Segoe UI,sans-serif"; g.fillText(nazv, 16, y);
+    g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(16, y + 5, 170, 7);
+    g.fillStyle = plokho ? "#e0705a" : cvet; g.fillRect(16, y + 5, 170 * v, 7);
+  };
+  polosa(28, "тепло мальчика", s.teplo, "#e2a36a", s.teplo < 0.25);
+  polosa(54, "керосин", s.kerosin, "#c98a3a", s.kerosin < 0.15);
+  polosa(80, "Зверь замечает свет", s.vnimanie, "#9b8bd0", s.vnimanie > 0.7);
+  polosa(106, `фитиль ${Math.round(s.fitil * 100)}%`, s.fitil, "#ffd28a", false);
+  g.fillStyle = "rgba(255,255,255,.12)"; g.fillRect(W * 0.3, 14, W * 0.4, 3);
+  g.fillStyle = "#c9a27a"; g.fillRect(W * 0.3, 14, W * 0.4 * Math.min(1, s.t / R.noch.znach), 3);
+  g.fillStyle = "#7f8aa0"; g.font = "11px -apple-system,Segoe UI,sans-serif"; g.textAlign = "center";
+  g.fillText(`ночь · до рассвета ${Math.max(0, Math.ceil(R.noch.znach - s.t))} с`, W * 0.5, 32);
+  g.font = "13px -apple-system,Segoe UI,sans-serif";
+  if (s.poryv > 0) { g.fillStyle = "#cfe0ff"; g.fillText("порыв ветра — холодно: прибавь свет", W * 0.5, 56); }
+  if (s.zverRyadom > 0) { g.fillStyle = "#e3b0ff"; g.fillText("Зверь бродит рядом — убавь свет", W * 0.5, s.poryv > 0 ? 76 : 56); }
+  g.textAlign = "left";
+}
+
+let pred = performance.now();
+function kadr(now) {
+  const dt = Math.min(0.05, (now - pred) / 1000); pred = now;
+  if (rezhim === "igra") shag(dt);
+  g.clearRect(0, 0, W, H); risovat(dt);
+  requestAnimationFrame(kadr);
+}
+requestAnimationFrame(kadr);
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title desc">
+<title id="title">Grudgeball: wipe away a rival team’s Xs</title><desc id="desc">A wide pink eraser sweeps away two orange Xs from the opposing team’s score.</desc>
+<defs><pattern id="wall" width="150" height="90" patternUnits="userSpaceOnUse"><path d="M0 1h150M40 0v45M0 46h150m-37 0v44" fill="none" stroke="#203130" stroke-opacity=".085" stroke-width="1.5"/></pattern></defs>
+<path fill="#bce3d1" d="M0 0h600v420H0z"/><path fill="url(#wall)" d="M0 0h600v420H0z"/>
+<path d="M-18 329Q29 355 79 316q12-11 25-15m396-233q25-20 52-12 24 7 23 23-2 11-14 10-9-2-6-8m18 202q-8 28 21 34" fill="none" stroke="#fff8e8" stroke-width="5" stroke-linecap="round"/>
+<path d="m54 143 3-14 9 11 13-5-5 13 10 10-15 1-7 13-4-14-13-7zM518 322l4-15 9 12 14-4-7 13 10 12-15-1-8 10-3-13-14-7z" fill="#f07a43" stroke="#22232a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M114 108 474 88l43 221-377 25z" fill="#22232a" opacity=".92"/>
+<path d="M104 96 468 77l35 224-369 22z" fill="#fff8e8" stroke="#22232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M122 109 461 92m-307 216 333-20" fill="none" stroke="#22232a" stroke-width="2" stroke-opacity=".14"/>
+<g transform="rotate(-3 212 151)"><path d="M145 134l130-4 2 36-132 6z" fill="#22232a"/><text x="211" y="156" text-anchor="middle" fill="#fff8e8" font-family="Lexend,Arial,sans-serif" font-weight="800" font-size="15" letter-spacing="2">OTHER TEAM</text></g>
+<g fill="none" stroke="#e65c35" stroke-linecap="round" stroke-linejoin="round">
+<path d="m167 202 49 55m-4-62-41 67m74-65 48 53m-5-60-38 65" stroke-width="12"/>
+<path d="m313 192 41 49m-4-54-32 55m67-56 41 49m-4-53-31 54" stroke-width="10" opacity=".29"/>
+<path d="m330 201 9 6m23 22 19 4m43-27 19-4m-28 32 11-2" stroke-width="4" opacity=".39"/>
+</g>
+<path d="M312 222q48 13 92 4m-82 13q61 11 102-4m-73 20q33 5 57 0" fill="none" stroke="#995555" stroke-opacity=".3" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(433 222) rotate(-19)">
+<path d="m-67-37 113 0 19 20v47l-113 4-22-19z" fill="#22232a" stroke="#22232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-68-44H46q8 0 13 6l10 14-119 4z" fill="#f6a3c2" stroke="#22232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="m-50-21 119-3v45l-119 4z" fill="#d8508a" stroke="#22232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="m-50-21-18-23v46l18 23z" fill="#f07a43" stroke="#22232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="M-5-22h40v45l-40 1z" fill="#fff8e8" stroke="#22232a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M6-11l11 12-9 12m12-22 11 12-8 12" fill="none" stroke="#22232a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<path d="m483 165 23-15m-16 27 25-5m-17 16 13 2" fill="none" stroke="#22232a" stroke-width="4" stroke-linecap="round"/>
+<path d="M211 354q48 3 86-2m-66 12 50-1" stroke="#22232a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+</svg>

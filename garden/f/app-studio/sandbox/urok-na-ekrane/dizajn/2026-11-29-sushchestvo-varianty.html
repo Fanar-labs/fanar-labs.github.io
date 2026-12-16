@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Существо funclass</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--card:#fbfaf6;--c:#1d3328;--d:#c75e00;--soft:#e7e1d4;--mute:#6b7a71;--line:#d9d2c3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17201b;--card:#1f2a24;--c:#e8ece9;--d:#ffb97b;--soft:#2c3a32;--mute:#9fb0a6;--line:#34443b}}
+:root[data-theme="dark"]{--bg:#17201b;--card:#1f2a24;--c:#e8ece9;--d:#ffb97b;--soft:#2c3a32;--mute:#9fb0a6;--line:#34443b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--c);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.15;margin:0}
+h1{font-size:34px}h2{font-size:24px;margin:44px 0 10px}h3{font-size:19px}
+p{margin:6px 0;max-width:780px}.mute{color:var(--mute)}
+a{color:var(--d)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 16px;justify-content:center}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{font:600 13px Inter,sans-serif;color:var(--c);background:none;border:0;padding:7px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--c);color:var(--bg)}
+.lab{font-size:12px;color:var(--mute);margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px;cursor:pointer;margin:0}
+.scn svg{display:block;width:100%;height:auto}
+.scn figcaption{font-size:12.5px;font-weight:600;text-align:center;margin-top:2px}
+.scn figcaption small{display:block;font-weight:400;color:var(--mute)}
+.concept{background:color-mix(in srgb,var(--card) 55%,var(--bg));border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0}
+.concept .head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.concept .tag{font:700 13px Inter;background:var(--c);color:var(--bg);border-radius:6px;padding:2px 8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px;font-size:14px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.cols b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:2px}
+.cols ul{margin:0;padding-left:18px}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.3fr;gap:12px;align-items:start}
+@media (max-width:860px){.now{grid-template-columns:1fr 1fr}}
+.note{background:var(--card);border-left:3px solid var(--d);border-radius:8px;padding:10px 12px;font-size:14px}
+.rules{counter-reset:r;list-style:none;padding:0;margin:8px 0;display:grid;gap:8px;max-width:880px}
+.rules li{counter-increment:r;padding-left:34px;position:relative}
+.rules li::before{content:counter(r);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--d);color:#fff;font:700 13px/24px Inter;text-align:center}
+.feed{display:flex;gap:12px;flex-wrap:wrap}
+.cover{width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px}
+.cover b{display:block;font-size:13.5px;margin-top:4px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;font-size:12.5px;width:100%;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{position:sticky;top:52px;background:var(--bg)}
+.tw{overflow-x:auto}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:14px;max-width:1000px}
+@media (max-width:860px){.refs{grid-template-columns:1fr}}
+.pick{font-weight:700;color:var(--d)}
+@media (max-width:600px){.bar{position:static}th{top:0}}
+/* «как есть»: точная копия схемы jump() главной v7.18 */
+.asis .jump{transform-box:fill-box;animation:j .9s ease-in-out infinite}
+@keyframes j{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.asis .arms{transform-box:fill-box;transform-origin:50% 0;animation:a .9s ease-in-out infinite}
+@keyframes a{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-1)}}
+@media (prefers-reduced-motion:reduce){.asis .jump,.asis .arms{animation:none}}
+:root{--k1:#2f6fd0;--k2:#2e8b57;--k3:#1d3328}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k1:#8bb4ff;--k2:#7fd6a2;--k3:#e8ece9}}
+:root[data-theme="dark"]{--k1:#8bb4ff;--k2:#7fd6a2;--k3:#e8ece9}
+.list{max-width:820px;padding-left:20px}.list li{margin:4px 0}
+.grid3 .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+  <pattern id="h0" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v5" stroke="var(--c)" stroke-width="1.3"/></pattern>
+  <pattern id="h1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0v5" stroke="var(--d)" stroke-width="1.5"/></pattern>
+  <pattern id="h2" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0v6" stroke="var(--c)" stroke-width="1.3"/></pattern>
+  <pattern id="h3" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6" stroke="var(--d)" stroke-width="1.5"/></pattern>
+</svg>
+
+<div class="bar">
+  <span><span class="lab">Возраст</span><span class="seg" id="age"><button data-v="k2" aria-pressed="true">K–2</button><button data-v="35" aria-pressed="false">3–5</button><button data-v="612" aria-pressed="false">6–12</button></span></span>
+  <span><span class="lab">Ритм</span><span class="seg" id="mode"><button data-v="two" aria-pressed="true">2 раза — и замер</button><button data-v="echo" aria-pressed="false">+ отзвук раз в 12 с</button><button data-v="loop" aria-pressed="false">без конца (как сейчас)</button></span></span>
+</div>
+
+<main>
+<h1>Существо funclass.games — три варианта</h1>
+<p class="mute">29.11.2026 · продолжение <a href="2026-11-29-geroj-varianty.html">страницы с четырьмя героями</a>. Сцены и позы те же, другое — кто их показывает. Щелчок по картинке — ещё раз. Возраст и ритм — в полосе сверху.</p>
+
+<h2>1. Что было в «Фишке»</h2>
+<ul class="list">
+  <li><b>Вес.</b> Толстое тело тянет вниз, и даже два кадра движения выглядят как усилие, а не как схема.</li>
+  <li><b>Глаза.</b> Взгляд делает фигуру кем-то.</li>
+  <li><b>Не человек.</b> У существа нет цвета кожи, пола, одежды и возраста. Человечку всё это пришлось бы выбирать, а одно существо подходит классу в любой стране и на любом предмете. <span class="mute">🔶 наше рассуждение</span></li>
+</ul>
+<p>Чего не хватало: фишка — предмет, она не придумана для движения, и своей жизни у неё нет, кроме моргания. Поэтому у каждого существа ниже есть <b>часть, которая живёт сама</b>: капля, шерсть с рожками, уши. Она отстаёт от движения, качается и выдаёт настроение. В анимации это два из двенадцати принципов Диснея — «вторичное действие» и «захлёст» (secondary action, follow-through).</p>
+
+<h2>2. Три существа</h2>
+<p>Все трое умеют то, что требуют разминки: голова, плечи, колени, носки, бег, строй, дыхание. Команда — родня главного: тот же вид, другой цвет. Цвета — из набора маркеров для доски: оранжевый (главный), синий, зелёный, чёрный.</p>
+<div id="concepts"></div>
+
+<h2>3. Общее для любого существа</h2>
+<ol class="rules">
+  <li><b>Одна живая часть.</b> Пока существо движется, она отстаёт и качается; на позе-плакате замирает.</li>
+  <li><b>Настроение — через эту часть, а не через рот.</b> В спокойной игре она опущена, на ударе в «Head, shoulders…» торчит вверх.</li>
+  <li><b>Возраст меняет пропорции и взгляд, а не существо.</b> K–2 — круглее, крупные глаза с бликом, улыбка. 3–5 — без рта. 6–12 — вытянутее, веки полуприкрыты, спокойный взгляд. Подростков отталкивает не существо, а сюсюканье. <span class="mute">🔶</span></li>
+  <li><b>Ритм прежний:</b> 2 раза — и поза-плакат, спокойная — 1 раз, замерев — одно моргание.</li>
+  <li><b>Имя — потом,</b> когда выберете существо. Английское, короткое.</li>
+</ol>
+
+<h2>4. Откуда это</h2>
+<div class="refs" id="refs"></div>
+
+<h2>5. Мой совет</h2>
+<p id="advice"></p>
+<p class="mute">Решать вам: какое существо (или ни одно — тогда ищем дальше). Код — только после вашего слова.</p>
+</main>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let AGE='k2',MODE='two';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── «как есть»: точная копия схемы jump() главной v7.18 ── */
+const ASIS='<g class="jump"><circle cx="100" cy="40" r="10" fill="currentColor"/><path d="M100 50v34M100 84l-14 26M100 84l14 26" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><g class="arms"><path d="M100 58l-22-14M100 58l22-14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>'+
+ '<path d="M60 126h80" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/><rect x="40" y="136" width="120" height="6" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/><rect x="40" y="136" width="70" height="6" rx="3" fill="var(--d)"/>';
+
+/* ── поза: суставы в своей системе координат (ноги на y=148, центр x=80) ── */
+const P=o=>Object.assign({},STAND,o);
+const STAND={nk:[80,46],hp:[80,92],le:[71,68],lh:[68,90],re:[89,68],rh:[92,90],lk:[76,120],lf:[75,148],rk:[84,120],rf:[85,148]};
+const LIPS=P({re:[93,62],rh:[83,39]});
+const WALK=P({lk:[73,121],lf:[66,148],rk:[87,121],rf:[94,148],le:[70,68],lh:[63,87],re:[90,68],rh:[97,87]});
+const RUN_A={hp:[78,94],nk:[86,48],re:[97,66],rh:[106,54],le:[73,66],lh:[65,80],rk:[98,108],rf:[94,132],lk:[74,122],lf:[57,136]};
+const RUN_B={hp:[78,96],nk:[86,50],le:[97,68],lh:[106,56],re:[73,68],rh:[65,82],lk:[98,110],lf:[94,134],rk:[74,124],rf:[57,138]};
+const H_HEAD={hp:[80,92],nk:[81,46],re:[97,40],rh:[86,21],le:[94,42],lh:[83,23],rk:[83,120],rf:[86,148],lk:[79,120],lf:[80,148]};
+const H_SH=Object.assign({},H_HEAD,{re:[99,62],rh:[87,49],le:[96,64],lh:[84,51]});
+const H_KN={hp:[78,93],nk:[97,60],re:[102,90],rh:[93,117],le:[99,92],lh:[90,119],rk:[88,121],rf:[86,148],lk:[85,121],lf:[82,148]};
+const H_TOE={hp:[76,92],nk:[104,100],re:[106,124],rh:[97,145],le:[103,125],lh:[94,146],rk:[80,121],rf:[85,148],lk:[77,121],lf:[81,148]};
+const SIT={hp:[72,110],nk:[74,64],re:[83,88],rh:[97,106],le:[80,90],lh:[94,108],rk:[98,111],rf:[98,146],lk:[95,113],lf:[95,146]};
+const SIT_IN=Object.assign({},SIT,{nk:[74,58],re:[84,84],le:[81,86]});
+const lerp=(a,b,k)=>a+(b-a)*k, mix=(A,B,k)=>{const o={};for(const j in A)o[j]=[lerp(A[j][0],B[j][0],k),lerp(A[j][1],B[j][1],k)];return o};
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const back=k=>{const c=1.9;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+function keyed(keys,u){for(let i=0;i<keys.length-1;i++){const [a,A]=keys[i],[b,B]=keys[i+1];if(u>=a&&u<=b)return mix(A,B,b>a?ease((u-a)/(b-a)):1)}return keys[keys.length-1][1]}
+
+/* ── сцены: state(u) → фигуры и реквизит; poster — поза-плакат ── */
+const SLOTS=[28,76,124,172],H=[.86,.7,.96,.78],FROM=[0,3,1,2],TO=[2,0,3,1];
+const SC={
+ race:{n:'Slow-motion race',s:'бег на месте очень медленно',dur:2.8,end:1,side:1,
+  st:u=>({f:[{p:keyed([[0,RUN_A],[.5,RUN_B],[1,RUN_A]],u)}]}),poster:()=>({f:[{p:RUN_A}],trail:1})},
+ hskt:{n:'Head, shoulders, knees…',s:'голова, плечи, колени, носки',dur:2.6,end:1,side:1,
+  st:u=>{const k=[[0,H_HEAD],[.1,H_HEAD],[.25,H_SH],[.35,H_SH],[.5,H_KN],[.6,H_KN],[.75,H_TOE],[.85,H_TOE],[1,H_HEAD]];
+   const hit=[.25,.5,.75].some(a=>u>=a&&u<a+.07)||u<.05;return {f:[{p:keyed(k,u),hit}]}},poster:()=>({f:[{p:H_HEAD,hit:1}]})},
+ line:{n:'Silent line-up',s:'молча строятся по росту',dur:3.4,end:.8,team:1,
+  st:u=>{const m=u<.55?ease(u/.55):u<.8?1:1-ease((u-.8)/.2),moving=(u>.03&&u<.55)||u>.8;
+   return {f:H.map((h,i)=>{const x=lerp(SLOTS[FROM[i]],SLOTS[TO[i]],m),w=moving?(Math.sin(u*Math.PI*14+i)>0?WALK:STAND):STAND;
+    return {p:i===0?Object.assign({},w,{re:LIPS.re,rh:LIPS.rh}):w,x,s:h,k:i}}),line:u>=.55&&u<=.8?Math.min(1,(u-.55)/.12):0}},
+  poster:()=>({f:H.map((h,i)=>({p:i===0?LIPS:STAND,x:SLOTS[TO[i]],s:h,k:i})),line:1})},
+ box:{n:'Box breathing',s:'вдох · задержка · выдох · задержка',dur:4.4,end:1,calm:1,side:1,
+  st:u=>{const b=u<.25?ease(u/.25):u<.5?1:u<.75?1-ease((u-.5)/.25):0;return {f:[{p:mix(SIT,SIT_IN,b),shut:u>.15&&u<.9}],chair:1,sq:u}},
+  poster:()=>({f:[{p:SIT,shut:1}],chair:1,sq:1})}
+};
+
+/* ── «одежда»: четыре стиля одного скелета ── */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],len=v=>Math.hypot(v[0],v[1])||1,unit=v=>{const l=len(v);return [v[0]/l,v[1]/l]};
+const f1=n=>n.toFixed(1);
+let boil=0;
+const nz=(s)=>{const x=Math.sin((boil+1)*12.9898+s*78.233)*43758.5453;return x-Math.floor(x)-.5};
+function seg(a,b,w,col,extra,wob,seed){
+  if(!wob)return '<path d="M'+f1(a[0])+' '+f1(a[1])+'L'+f1(b[0])+' '+f1(b[1])+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"'+(extra||'')+'/>';
+  const d=sub(b,a),l=len(d),nx=-d[1]/l,ny=d[0]/l,o=nz(seed)*3.2;
+  return '<path d="M'+f1(a[0]+nz(seed+1)*1.2)+' '+f1(a[1]+nz(seed+2)*1.2)+'Q'+f1((a[0]+b[0])/2+nx*o)+' '+f1((a[1]+b[1])/2+ny*o)+' '+f1(b[0]+nz(seed+3)*1.2)+' '+f1(b[1]+nz(seed+4)*1.2)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"'+(extra||'')+'/>'}
+function headAt(p,r,gap){const u=unit(sub(p.nk,p.hp));return [p.nk[0]+u[0]*(r+gap),p.nk[1]+u[1]*(r+gap)]}
+const shoulder=p=>{const u=unit(sub(p.hp,p.nk));return [p.nk[0]+u[0]*5,p.nk[1]+u[1]*5]};
+function face(h,r,side,o){ /* o: {eyes:'big'|'dot'|null, smile, shut, blink, ink, bg} */
+  if(!o.eyes)return '';const dx=side?r*.32:0,ex=r*.34,ey=h[1]-r*.05,x0=h[0]+dx;let s='';
+  if(o.shut||o.blink){s+='<path d="M'+f1(x0-ex-2.4)+' '+f1(ey+.6)+'q2.4 2 4.8 0M'+f1(x0+ex-2.4)+' '+f1(ey+.6)+'q2.4 2 4.8 0" stroke="'+o.ink+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>'}
+  else if(o.eyes==='big')s+='<circle cx="'+f1(x0-ex)+'" cy="'+f1(ey)+'" r="3.4" fill="'+o.bg+'"/><circle cx="'+f1(x0+ex)+'" cy="'+f1(ey)+'" r="3.4" fill="'+o.bg+'"/><circle cx="'+f1(x0-ex+.8)+'" cy="'+f1(ey+.4)+'" r="1.7" fill="'+o.ink+'"/><circle cx="'+f1(x0+ex+.8)+'" cy="'+f1(ey+.4)+'" r="1.7" fill="'+o.ink+'"/>';
+  else s+='<circle cx="'+f1(x0-ex)+'" cy="'+f1(ey)+'" r="'+(o.eyeR||1.7)+'" fill="'+o.ink+'"/><circle cx="'+f1(x0+ex)+'" cy="'+f1(ey)+'" r="'+(o.eyeR||1.7)+'" fill="'+o.ink+'"/>';
+  if(o.smile)s+='<path d="M'+f1(x0-r*.3)+' '+f1(h[1]+r*.32)+'q'+f1(r*.3)+' '+f1(r*.28)+' '+f1(r*.6)+' 0" stroke="'+o.ink+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  return s}
+
+/* ── существа: три вида поверх того же скелета ── */
+let TT=0;
+const TEAMC=['var(--d)','var(--k1)','var(--k2)','var(--k3)'],DARK='#1b1410';
+const rot=(v,a)=>[v[0]*Math.cos(a)-v[1]*Math.sin(a),v[0]*Math.sin(a)+v[1]*Math.cos(a)];
+const add=(a,v,k)=>[a[0]+v[0]*k,a[1]+v[1]*k];
+const deg=v=>Math.atan2(v[1],v[0])*180/Math.PI;
+const circ=(c,r,fill,extra)=>'<circle cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" r="'+f1(r)+'" fill="'+fill+'"'+(extra||'')+'/>';
+const ell=(c,rx,ry,a,fill,extra)=>'<ellipse cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" rx="'+f1(rx)+'" ry="'+f1(ry)+'" transform="rotate('+f1(a)+' '+f1(c[0])+' '+f1(c[1])+')" fill="'+fill+'"'+(extra||'')+'/>';
+const sway=(o,sp,amp)=>o.moving?Math.sin(TT*sp+(o.k||0)*1.7)*amp:0;
+const poly=pts=>'M'+pts.map(q=>f1(q[0])+' '+f1(q[1])).join('L')+'Z';
+/* глаза: белки и зрачки; K–2 — блик; 6–12 — полуприкрытые веки; моргание — дуги */
+function eyes(c,er,gap,u,o,col){const n=[-u[1],u[0]],sx=o.side?er*.7:0;let s='';
+  [-1,1].forEach(sg=>{const e=add(add(c,n,sg*gap),n,sx);
+    if(o.shut||o.blink){s+='<path d="M'+f1(e[0]-er)+' '+f1(e[1])+'q'+f1(er)+' '+f1(er*.8)+' '+f1(er*2)+' 0" stroke="'+DARK+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>';return}
+    s+=circ(e,er,'#fff')+circ(add(e,n,o.side?er*.38:er*.1),er*.54,DARK);
+    if(AGE==='612'){const R=er*1.08,a=add(e,n,-R),b=add(e,n,R);s+='<path d="M'+f1(a[0])+' '+f1(a[1])+'A'+f1(R)+' '+f1(R)+' 0 0 1 '+f1(b[0])+' '+f1(b[1])+'Z" fill="'+col+'"/>'}
+    else if(AGE==='k2')s+=circ(add(add(e,n,-er*.28),u,er*.34),er*.22,'#fff')});
+  return s}
+function smile(c,w,u,col){const n=[-u[1],u[0]],a=add(c,n,-w),b=add(c,n,w),m=add(c,u,-w*.9);
+  return '<path d="M'+f1(a[0])+' '+f1(a[1])+'Q'+f1(m[0])+' '+f1(m[1])+' '+f1(b[0])+' '+f1(b[1])+'" stroke="'+(col||DARK)+'" stroke-width="1.9" fill="none" stroke-linecap="round"/>'}
+
+const C={
+ A:{key:'А',name:'Клякса',line:'Капля чернил из маркера для доски. Тело — капля, руки и ноги — линии того же маркера, на макушке — хвостик капли, который качается. Живёт там же, где игра, — на доске класса.',
+  draw(p,o){const k=o.k||0,col=o.team?TEAMC[k]:'var(--d)',lw={k2:4.4,35:3.9,612:3.2}[AGE],wob=o.moving,sd=k*31;
+   const u=unit(sub(p.nk,p.hp)),n=[-u[1],u[0]],L0=len(sub(p.nk,p.hp)),sh=shoulder(p),R=L0*{k2:.47,35:.42,612:.37}[AGE],c=add(p.hp,u,R*.95);
+   const L=(a,b,i)=>seg(a,b,lw,col,'',wob,sd+i),G=(a,b,i)=>seg(a,b,lw+2.6,DARK,' stroke-opacity=".3"',wob,sd+i)+L(a,b,i);
+   let s=L(sh,p.le,1)+L(p.le,p.lh,2)+L(p.hp,p.lk,3)+L(p.lk,p.lf,4)+circ(p.lh,lw*.95,col);
+   /* капля: круглый низ, острый хвостик сверху; хвостик отстаёт от движения */
+   const a0=sway(o,9,.55)+(o.calm?.95:0),d=rot(u,a0),tip=add(c,d,R*(o.hit?2.15:1.9));
+   const b1=add(c,rot(u,-1.05),R),b2=add(c,rot(u,1.05),R),m1=add(c,rot(u,-.45),R*1.18),m2=add(c,rot(u,.45),R*1.18);
+   s+=circ(c,R,col)+'<path d="M'+f1(b1[0])+' '+f1(b1[1])+'Q'+f1(m1[0])+' '+f1(m1[1])+' '+f1(tip[0])+' '+f1(tip[1])+'Q'+f1(m2[0])+' '+f1(m2[1])+' '+f1(b2[0])+' '+f1(b2[1])+'Z" fill="'+col+'" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/>';
+   s+=G(p.hp,p.rk,6)+G(p.rk,p.rf,7)+G(sh,p.re,8)+G(p.re,p.rh,9)+circ(p.rh,lw*.95,col);
+   s+=seg([p.lf[0]-2,p.lf[1]+1],[p.lf[0]+(o.side?8:-7),p.lf[1]+1],lw*1.35,col)+seg([p.rf[0]+1,p.rf[1]+1],[p.rf[0]+8,p.rf[1]+1],lw*1.35,col);
+   const s1=add(c,rot(u,-1.25),R*.72),s2=add(c,rot(u,-.55),R*.72),sm=add(c,rot(u,-.9),R*.86);
+   s+='<path d="M'+f1(s1[0])+' '+f1(s1[1])+'Q'+f1(sm[0])+' '+f1(sm[1])+' '+f1(s2[0])+' '+f1(s2[1])+'" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+   s+=eyes(add(c,u,R*.22),{k2:4.6,35:3.9,612:3.3}[AGE],R*.34,u,o,col);
+   if(AGE==='k2'&&!o.shut)s+=smile(add(c,u,-R*.22),R*.2,u);
+   return s}},
+ B:{key:'Б',name:'Пушок',line:'Мохнатый монстрик: голова и тело — один шерстяной шар, глаза наверху, толстые короткие лапы. Пока он движется, шерсть топорщится, замер — легла. У каждого в команде свои рожки или хохолок.',
+  draw(p,o){const k=o.k||0,col=o.team?TEAMC[k]:'var(--d)',lw={k2:6.4,35:5.6,612:4.6}[AGE],sd=k*31,wob=o.moving;
+   const u=unit(sub(p.nk,p.hp)),n=[-u[1],u[0]],L0=len(sub(p.nk,p.hp)),c=add(p.hp,u,L0*.56),ry=L0*.6+{k2:7,35:4,612:2}[AGE],rx=ry*{k2:.9,35:.82,612:.74}[AGE],sh=add(c,u,ry*.1);
+   const L=(a,b,i)=>seg(a,b,lw,col,'',wob,sd+i),G=(a,b,i)=>seg(a,b,lw+2.6,DARK,' stroke-opacity=".3"',wob,sd+i)+L(a,b,i);
+   let s=L(sh,p.le,1)+L(p.le,p.lh,2)+L(p.hp,p.lk,3)+L(p.lk,p.lf,4)+circ(p.lh,lw*.78,col);
+   /* рожки / хохолок — до шара, чтобы основание пряталось */
+   const top=add(c,u,ry*.86),sw=sway(o,8,.4)+(o.calm?.5:0),hornC='var(--c)';
+   const horn=(sg,l)=>{const b=add(top,n,sg*rx*.42),d=rot(u,sg*.38+sw*.6),t=add(b,d,l);return '<path d="'+poly([add(b,n,-3.2),t,add(b,n,3.2)])+'" fill="'+hornC+'" stroke="'+hornC+'" stroke-width="2" stroke-linejoin="round"/>'};
+   if(k===0)s+=horn(-1,{k2:9,35:10,612:9}[AGE])+horn(1,{k2:9,35:10,612:9}[AGE]);
+   if(k===2)s+=horn(0,11);
+   if(k===1||k===3){for(let i=-1;i<=1;i++){const b=add(top,n,i*3),d=rot(u,i*.35+sw),t=add(b,d,k===1?12:8);s+=seg(b,t,2.6,col)}}
+   /* шерстяной шар */
+   const N=32,pts=[];for(let i=0;i<N;i++){const t=i/N*Math.PI*2,rr=(i%2?1:1.1)+(o.moving?nz(sd+i)*.07:0);pts.push(add(add(c,n,Math.cos(t)*rx*rr),u,Math.sin(t)*ry*rr))}
+   s+='<path d="'+poly(pts)+'" fill="'+col+'" stroke="'+col+'" stroke-width="2" stroke-linejoin="round"/>';
+   s+=ell(add(c,u,-ry*.32),rx*.55,ry*.42,deg(n),'#fff',' fill-opacity=".2"');
+   s+=G(p.hp,p.rk,6)+G(p.rk,p.rf,7)+G(sh,p.re,8)+G(p.re,p.rh,9)+circ(p.rh,lw*.78,col);
+   s+=ell([p.lf[0]+(o.side?3:-2),p.lf[1]],lw*1.05,lw*.6,0,col)+ell([p.rf[0]+3,p.rf[1]],lw*1.05,lw*.6,0,col);
+   const ec=add(c,u,ry*.4);s+=eyes(ec,{k2:5.4,35:4.6,612:4}[AGE],rx*.36,u,o,col);
+   if(AGE!=='612'&&!o.shut){const m=add(c,u,ry*.08),w=AGE==='k2'?rx*.32:rx*.18;s+=smile(m,w,u);
+     if(AGE==='k2'){const t=add(add(m,n,w*.35),u,-w*.42);s+='<rect x="'+f1(t[0]-2)+'" y="'+f1(t[1]-1)+'" width="4" height="4.2" rx="1" fill="#fff"/>'}}
+   return s}},
+ C:{key:'В',name:'Ушастик',line:'Небольшой выдуманный зверёк: круглая голова, длинные мягкие уши, хвост. Уши — его голос: торчат на ударе, качаются на бегу, лежат, когда класс дышит.',
+  draw(p,o){const k=o.k||0,col=o.team?TEAMC[k]:'var(--d)',ink='var(--c)',lw={k2:3.6,35:3.2,612:2.8}[AGE],r={k2:15,35:12.5,612:10.5}[AGE];
+   const u=unit(sub(p.nk,p.hp)),n=[-u[1],u[0]],L0=len(sub(p.nk,p.hp)),h=headAt(p,r,-2),sh=shoulder(p),bc=add(p.hp,u,L0*.45);
+   const L=(a,b)=>seg(a,b,lw,ink),hand=q=>circ(q,lw*1.1,col,' stroke="'+ink+'" stroke-width="'+(lw*.75)+'"');
+   let s=L(sh,p.le)+L(p.le,p.lh)+hand(p.lh)+L(p.hp,p.lk)+L(p.lk,p.lf);
+   if(o.side){const sw=sway(o,7,5),a=add(p.hp,n,-4),b=add(add(p.hp,n,-15),u,8+sw),c2=add(add(p.hp,n,-12),u,16+sw);
+     s+='<path d="M'+f1(a[0])+' '+f1(a[1])+'Q'+f1(b[0])+' '+f1(b[1])+' '+f1(c2[0])+' '+f1(c2[1])+'" stroke="'+col+'" stroke-width="'+(lw*1.8)+'" fill="none" stroke-linecap="round"/>'}
+   s+=ell(bc,r*.7,L0*.5+3,deg(u)-90,col,' stroke="'+ink+'" stroke-width="'+lw+'"');
+   s+=L(p.hp,p.rk)+L(p.rk,p.rf)+L(sh,p.re)+L(p.re,p.rh)+hand(p.rh);
+   s+=ell([p.lf[0]+(o.side?3:-2),p.lf[1]],5,2.6,0,ink)+ell([p.rf[0]+3,p.rf[1]],5,2.6,0,ink);
+   /* уши: настроение */
+   const spread=o.hit?.16:o.calm?1.5:.42,sw=sway(o,7,.32),el={k2:1.4,35:1.3,612:1.05}[AGE]*r;
+   [-1,1].forEach(sg=>{const b=add(h,rot(u,sg*.5),r*.72),d=rot(u,sg*spread+sw*(sg>0?1:.7)),cen=add(b,d,el*.5);
+     s+=ell(cen,r*.34,el*.56,deg(d)-90,col,' stroke="'+ink+'" stroke-width="'+(lw*.85)+'"')+ell(add(b,d,el*.55),r*.15,el*.34,deg(d)-90,'#fff',' fill-opacity=".45"')});
+   s+=circ(h,r,col,' stroke="'+ink+'" stroke-width="'+lw+'"');
+   s+=face(h,r,o.side,{eyes:'dot',eyeR:AGE==='k2'?2.5:AGE==='35'?2.1:1.7,smile:false,shut:o.shut,blink:o.blink,ink:DARK});
+   const ns=add([h[0]+(o.side?r*.42:0),h[1]],u,-r*.22);s+=ell(ns,2.2,1.6,0,DARK);
+   if(AGE==='k2'&&!o.shut)s+=smile(add([h[0]+(o.side?r*.4:0),h[1]],u,-r*.46),r*.2,u);
+   return s}}
+};
+const ORDER=['A','B','C'];
+const META={
+ A:{ages:['K–2: круглая капля, большие глаза с бликом, улыбка','3–5: капля вытягивается, рта нет','6–12: узкая капля, тонкие линии, полуприкрытые веки'],
+    soul:'Хвостик капли отстаёт от движения и показывает настроение. Блик на голове говорит, что это чернила. Руки — тот же маркер, что у человечка 24.11, так что страница разминок перейдёт без ломки: к человечку добавляется тело-капля.',
+    cost:'Около 1–1,5 сессии: позы те же, рисуются тело, капля и глаза. Страницу разминок можно перевести следующим шагом.',
+    risk:'«Клякса» по-русски — помарка; английское имя нужно другое (капля — drop, ink). Тонкие руки на толстом теле: у лица они читаются хуже, чем у Ушастика.'},
+ B:{ages:['K–2: почти круглый, большие глаза, улыбка с одним зубом','3–5: выше, улыбка меньше','6–12: вытянутый, без рта, веки полуприкрыты'],
+    soul:'Больше всех похож на существо: шерсть дрожит, рожки качаются, на вдохе шар раздувается. Ближе всех к тому, что вы увидели в Фишке.',
+    cost:'1,5–2 сессии: шерсть и рожки для каждого в команде, на трёх возрастах.',
+    risk:'Шар прячет плечи и колени — «Head, shoulders, knees» читается хуже всего. Для 6–12 риск «по-детски». Монстриков много (Monsters, Inc., Moshi Monsters): свой держим далеко — без пятен, без одного глаза.'},
+ C:{ages:['K–2: голова крупная, уши длинные, улыбка','3–5: голова меньше, рта нет','6–12: уши короче, глаза-точки, взрослые пропорции'],
+    soul:'Уши показывают настроение без рта и бровей, это видно с последней парты. Голова отдельно от тела, поэтому все движения разминок читаются, как у человечка.',
+    cost:'Около 1,5 сессии: голова, уши и хвост поверх тех же поз.',
+    risk:'Длинные уши тянут к «кролику», форму придётся держать своей. Зверёк — самый привычный вид героя, отличаться от других будем меньше всего.'}
+};
+
+const ADVICE='<span class="pick">Клякса.</span> Она родом оттуда же, откуда игра, — с доски класса, а руки у неё от маркерного человечка, которого вы выбрали 24.11: страница разминок перейдёт на неё без ломки. Команда — это набор маркеров, понятный в любой стране. Капля — графичный знак, а не плюшевая игрушка, поэтому подросткам она не покажется детской. Пушок — если для K–2 нужен максимум «существа»; Ушастик — если важнее всего, чтобы читалось каждое движение.';
+
+/* ── карточки ── */
+const cards=[];
+function scnCard(cKey,sKey){const sc=SC[sKey],fig=document.createElement('figure');fig.className='scn';fig.title='Щелчок — ещё раз';
+  fig.innerHTML='<svg viewBox="0 0 200 160" role="img" aria-label="'+sc.n+'"></svg><figcaption>'+sc.n+'<small>'+sc.s+'</small></figcaption>';
+  const card={fig,svg:fig.querySelector('svg'),c:cKey,s:sKey,t0:null,n:0,done:false};fig.onclick=()=>start(card);cards.push(card);return fig}
+function start(card,n){card.t0=performance.now();card.n=n||(MODE==='loop'?Infinity:SC[card.s].calm?1:2);card.done=false;card.blinked=false}
+function render(card,state,o){const c=C[card.c],sc=SC[card.s];let s='';
+  const solo=!sc.team,tr=solo?'translate(20 6)':'';
+  if(state.chair)s+='<g transform="translate(20 6)" stroke="var(--c)" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M54 114h38M58 114v32M88 114v32M58 114V74"/></g>';
+  if(state.sq!==undefined){const L=36,x0=138,y0=36,u=state.sq,per=(x)=>{const q=(((x%1)+1)%1)*4,i=Math.min(3,Math.floor(q)),f=q-i,P=[[x0,y0+L],[x0,y0],[x0+L,y0],[x0+L,y0+L]],a=P[i],b=P[(i+1)%4];return [lerp(a[0],b[0],f),lerp(a[1],b[1],f)]};
+    s+='<rect x="'+x0+'" y="'+y0+'" width="'+L+'" height="'+L+'" rx="3" fill="none" stroke="var(--c)" stroke-opacity=".22" stroke-width="2"/>';
+    if(u>=1)s+='<rect x="'+x0+'" y="'+y0+'" width="'+L+'" height="'+L+'" rx="3" fill="none" stroke="var(--d)" stroke-width="2.6"/>';
+    else{let d='M'+x0+' '+(y0+L);for(let k=0;k<=40;k++){const q=per(u*k/40);d+='L'+f1(q[0])+' '+f1(q[1])}s+='<path d="'+d+'" fill="none" stroke="var(--d)" stroke-width="2.6" stroke-linecap="round"/>';const q=per(u);s+='<circle cx="'+f1(q[0])+'" cy="'+f1(q[1])+'" r="4.2" fill="var(--d)"/>'}}
+  if(state.line)s+='<path d="M18 154H'+f1(18+164*state.line)+'" stroke="var(--d)" stroke-width="2.4" stroke-dasharray="5 5" stroke-linecap="round"/>';
+  if(state.trail)s+='<g transform="translate(20 6)" stroke="var(--c)" stroke-opacity=".35" stroke-width="2.2" stroke-linecap="round"><path d="M44 70h-14M40 86h-18M46 102h-12"/></g>';
+  if(solo&&card.c!=='B')s+='<ellipse cx="'+(sc.side&&card.s!=='box'?100:sc.side?118:100)+'" cy="155" rx="30" ry="3" fill="var(--c)" fill-opacity=".08"/>';
+  state.f.forEach(F=>{const g=c.draw(F.p,{moving:o.moving,side:sc.side,k:F.k||0,team:sc.team,shut:F.shut,blink:o.blink&&!F.shut,hit:F.hit&&o.moving,calm:sc.calm});
+    s+=F.x!==undefined?'<g transform="translate('+f1(F.x-80*F.s)+' '+f1(156-148*F.s)+') scale('+F.s+')">'+g+'</g>':'<g transform="'+tr+'">'+g+'</g>'});
+  card.svg.innerHTML=s}
+function frame(now){
+  boil=Math.floor(now/125);TT=now/1000;
+  for(const card of cards){try{if(card.t0===null||card.vis===false)continue;const sc=SC[card.s];
+    if(reduce){if(!card.done){render(card,sc.poster(),{});card.done=true}continue}
+    const e=Math.max(0,(now-card.t0)/1000),run=(card.n-1)*sc.dur+sc.end*sc.dur;
+    if(e<run){render(card,sc.st((e/sc.dur)%1||(e>0&&e%sc.dur===0?1:0)),{moving:1});continue}
+    const k=(e-run)/.45;
+    if(k<1){const A=sc.st(sc.end>=1?.9999:sc.end),B=sc.poster(),st=Object.assign({},B);st.f=B.f.map((F,i)=>Object.assign({},F,{p:mix(A.f[i].p,F.p,back(k)),x:F.x!==undefined?lerp(A.f[i].x,F.x,ease(k)):undefined}));render(card,st,{moving:1});continue}
+    const hold=e-run-.45,blink=hold>1.4&&hold<1.58;
+    if(blink||!card.done||(card.blinked===false&&hold>=1.58)){render(card,sc.poster(),{blink});card.done=true;if(hold>=1.58)card.blinked=true}
+    if(MODE==='echo'&&hold>12)start(card,1)}catch(err){console.error(err)}}
+  requestAnimationFrame(frame)}
+
+/* ── сборка страницы ── */
+const host=$('concepts');
+ORDER.forEach(k=>{const c=C[k],m=META[k],box=document.createElement('section');box.className='concept';
+  box.innerHTML='<div class="head"><span class="tag">'+c.key+'</span><h3>'+c.name+'</h3></div><p>'+c.line+'</p><div class="grid"></div>'+
+   '<div class="cols"><div><b>По возрастам</b><ul>'+m.ages.map(a=>'<li>'+a+'</li>').join('')+'</ul></div><div><b>Откуда душа</b>'+m.soul+'</div><div><b>Во что обходится</b>'+m.cost+'<br><span class="mute">Риск: '+m.risk+'</span></div></div>';
+  const g=box.querySelector('.grid');['line','race','hskt','box'].forEach(s=>g.append(scnCard(k,s)));host.append(box)});
+const feedCards=[];
+const io=new IntersectionObserver(es=>es.forEach(en=>{const card=cards.find(c=>c.fig===en.target);if(!card)return;card.vis=en.isIntersecting;
+  if(en.isIntersecting&&card.t0===null)start(card)}),{threshold:.35});
+cards.forEach(c=>io.observe(c.fig));
+function seg2(id,set){$(id).querySelectorAll('button').forEach(b=>b.onclick=()=>{$(id).querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));set(b.dataset.v);
+  cards.forEach(c=>{if(c.vis)start(c);else c.t0=null})})}
+seg2('age',v=>AGE=v);seg2('mode',v=>MODE=v);
+requestAnimationFrame(frame);
+const REFS=[
+ ['12 принципов анимации (Thomas & Johnston, «The Illusion of Life», 1981)','«вторичное действие» и «захлёст» — живая часть существа','https://en.wikipedia.org/wiki/Twelve_basic_principles_of_animation'],
+ ['Наша страница 29.11 — четыре героя','А Маркер · Б Пиктограмма · В Карандашный класс · Г Фишка','2026-11-29-geroj-varianty.html'],
+ ['Токио-2020, кинетические пиктограммы','появился — замер — ушёл: ритм «2 раза и замер»','https://en.wikipedia.org/wiki/2020_Summer_Olympic_pictograms'],
+ ['WCAG 2.2.2 Pause, Stop, Hide','движение дольше 5 с рядом с текстом требует кнопку «стоп»','https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide'],
+ ['Наше исследование 27.11','картинки по возрастам: K–2 — действие, 6–8 — не по-детски','2026-11-27-kartinki-po-vozrastam.md']];
+$('refs').innerHTML=REFS.map(([t,d,u])=>'<div><a href="'+u+'" target="_blank" rel="noopener">'+t+'</a><br><span class="mute">'+d+'</span></div>').join('');
+$('advice').innerHTML=ADVICE;
+})();
+</script>
+</body>
+</html>

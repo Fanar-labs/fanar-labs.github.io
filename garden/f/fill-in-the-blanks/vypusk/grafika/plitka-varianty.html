@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Плитка 440×280 — варианты</title>
+<!-- Слово автора 28.09 (ночь): «баннер на выдачу — хороший концепт, нравится подчёркивание, но text ____ worksheet — не понятна логика…
+     нет слова generator… можно gapfill… учитель с первого взгляда должен понять, что конкретно делает инструмент; ход с гэпфиллом хороший —
+     докрутить, может даже в этот gap что-то вписать». ?v=1…4 — одна плитка 440×280; знак — F7 из ikonki-f.html. -->
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=block" rel="stylesheet">
+<style>
+  :root{ --b1:#2f6b8f; --b2:#1d4a63; --g:#76d662; --gd:#5cc248 }
+  *{box-sizing:border-box} html,body{margin:0}
+  body{width:440px;height:280px;overflow:hidden;position:relative;color:#fff;
+    background:linear-gradient(135deg,var(--b1) 0%,var(--b2) 100%);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,rgba(255,255,255,.10),transparent 60%)}
+  .pl{display:grid;place-items:center;background:#fff;box-shadow:0 8px 20px rgba(0,0,0,.28);flex:none}
+  .pl svg{display:block}
+  .ic{display:block;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+  .hand{font-family:Caveat,"Bradley Hand",cursive;font-weight:700;color:var(--g)}
+  /* пропуск: подчёркивание, в нём ответ от руки */
+  .gap{display:inline-block;position:relative;border-bottom:3px solid var(--g);text-align:center;line-height:1;padding:0 .15em}
+  .gap .hand{position:relative;top:.06em}
+  /* 1 — ответ в пропуске */
+  .v1{position:absolute;inset:0;padding:30px 34px;display:flex;flex-direction:column;justify-content:space-between}
+  .v1 .top{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700;opacity:.95}
+  .v1 h2{margin:0;font-size:34px;line-height:1.18;font-weight:800;letter-spacing:-.01em}
+  .v1 h2 .gap{min-width:128px}.v1 h2 .hand{font-size:44px}
+  .v1 .sub{font-size:17px;font-weight:600;color:rgba(255,255,255,.8)}
+  /* 2 — имя-упражнение */
+  .v2{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+  .v2 h2{margin:0;font-size:38px;line-height:1.15;font-weight:800;letter-spacing:-.01em}
+  .v2 h2 .gap{min-width:120px}.v2 h2 .hand{font-size:50px}
+  .v2 .sub{font-size:18px;font-weight:600;color:rgba(255,255,255,.85)}
+  /* 3 — было → стало */
+  .v3{position:absolute;inset:0;padding:26px 30px;display:flex;flex-direction:column;gap:12px}
+  .v3 .top{display:flex;align-items:center;gap:12px}
+  .v3 .top b{font-size:23px;line-height:1.1;font-weight:800}
+  .v3 .paper{background:#fffdf8;color:#1d1c17;border-radius:10px;padding:12px 16px;font:500 19px/1.5 Georgia,"Times New Roman",serif;
+    box-shadow:0 10px 24px rgba(0,0,0,.28);display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center}
+  .v3 .paper small{font:700 11px/1 -apple-system,sans-serif;letter-spacing:.06em;color:#8a8579;text-transform:uppercase}
+  .v3 mark{background:linear-gradient(transparent 10%,rgba(118,214,98,.75) 10%,rgba(118,214,98,.75) 90%,transparent 90%);color:inherit;padding:0 .08em}
+  .v3 .blank{display:inline-block;width:92px;border-bottom:2px solid #1d1c17;margin:0 2px}
+  .v3 .n{font:700 13px/1 -apple-system,sans-serif;color:#57534a;margin-right:3px}
+  .v3 .sub{font-size:16px;font-weight:600;color:rgba(255,255,255,.85)}
+  /* 4 — лист в руке */
+  .v4{position:absolute;inset:0;display:grid;grid-template-columns:182px 1fr;align-items:center;gap:20px;padding:0 26px 0 30px}
+  .v4 .sheet{background:#fffdf8;color:#1d1c17;border-radius:6px;height:222px;padding:14px 14px 0;transform:rotate(-4deg);
+    box-shadow:0 14px 30px rgba(0,0,0,.35);font:500 11.5px/1.75 Georgia,serif}
+  .v4 .sheet h4{margin:0 0 3px;font:700 13px/1.2 Georgia,serif}
+  .v4 .sheet .ins{font:italic 9.5px/1.3 Georgia,serif;color:#57534a;margin-bottom:6px}
+  .v4 .sheet .bx{border:1px solid #1d1c17;border-radius:3px;font:600 9.5px/1.6 -apple-system,sans-serif;padding:1px 5px;margin-bottom:6px;word-spacing:4px}
+  .v4 .sheet i{display:inline-block;width:46px;border-bottom:1.5px solid #1d1c17;font-style:normal}
+  .v4 .sheet i.f{border-color:var(--gd);width:auto;min-width:46px;text-align:center;font:700 16px/1 Caveat,cursive;color:#3a9a2a}
+  .v4 .txt{display:flex;flex-direction:column;gap:10px}
+  .v4 .txt b{font-size:28px;line-height:1.08;font-weight:800;letter-spacing:-.01em}
+  .v4 .txt span{font-size:16px;line-height:1.35;font-weight:600;color:rgba(255,255,255,.85)}
+  /* 1b, 2b (29.09): канон 3.1 — знак по центру, под ним суть словами; слов мало (плитка одна на все языки); имя стоит под плиткой в карточке стора */
+  .vb{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+  .vb h2{margin:0;font-size:34px;line-height:1.2;font-weight:800;letter-spacing:-.01em}
+  .vb h2 .gap{min-width:3.6em}.vb h2 .hand{font-size:1.35em}
+  .vb .sub{font-size:18px;font-weight:600;color:rgba(255,255,255,.85);margin-top:-4px}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<script>
+// знак F5 (выбор автора 29.09) на белой плашке: синий знак на синем фоне сливался (канон 3.1 — контраст)
+function f5(s) {
+  var k = Math.round(s * 0.76);
+  return '<span class="pl" style="width:' + s + 'px;height:' + s + 'px;border-radius:' + Math.round(s * 0.25) + 'px">' +
+    '<svg width="' + k + '" height="' + k + '" viewBox="16 16 96 96"><rect x="16" y="16" width="96" height="96" rx="22" fill="#2f6b8f"/>' +
+    '<rect x="34" y="33" width="14" height="62" rx="4" fill="#fff"/><rect x="34" y="33" width="60" height="13" rx="5" fill="#fff"/>' +
+    '<rect x="53" y="56" width="36" height="13" rx="5" fill="#76d662"/></svg></span>';
+}
+// знак F7 (ikonki-f.html): строки 60 · 38 зелёная · 14 · 14, высота 11, зазор 3, углы 2,5
+function f7(s) {
+  var r = function (x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="2.5" fill="' + c + '"/>'; };
+  var y = 16 + (96 - (4 * 11 + 3 * 3)) / 2, x = 34, o = '';
+  [[60, '#fff'], [38, '#76d662'], [14, '#fff'], [14, '#fff']].forEach(function (q) { o += r(x, y, q[0], 11, q[1]); y += 14; });
+  return '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="16 16 96 96"><rect x="16" y="16" width="96" height="96" rx="22" fill="#2f6b8f"/>' + o + '</svg>';
+}
+var v = new URLSearchParams(location.search).get('v') || '1', H = {
+  '1b': '<div class="vb">' + f5(84) + '<h2>Turn any text into a<br><span class="gap"><span class="hand">gap-fill</span></span> worksheet</h2></div>',
+  '2b': '<div class="vb">' + f5(84) + '<h2 style="font-size:30px">Fill in the <span class="gap"><span class="hand">blank</span></span> Generator</h2><div class="sub">Gap-fill worksheets from any text</div></div>',
+  1: '<div class="v1"><div class="top">' + f7(40) + 'Fill in the Blank Generator</div>' +
+     '<h2>Turn any text into a<br><span class="gap"><span class="hand">gap-fill</span></span> worksheet</h2>' +
+     '<div class="sub">with an answer key · PDF, Word, Google Docs</div></div>',
+  2: '<div class="v2">' + f7(52) + '<h2>Fill in the <span class="gap"><span class="hand">blank</span></span><br>Generator</h2>' +
+     '<div class="sub">Gap-fill worksheets from any text</div></div>',
+  3: '<div class="v3"><div class="top">' + f7(40) + '<b>Gap-fill worksheet<br>generator</b></div>' +
+     '<div class="paper"><small>text</small><div>My city has <mark>changed</mark> a lot.</div>' +
+     '<small>sheet</small><div>My city has <span class="n">(1)</span><span class="blank"></span> a lot.</div></div>' +
+     '<div class="sub">Highlight a word — it becomes a gap. Key included.</div></div>',
+  4: '<div class="v4"><div class="sheet"><h4>My City Has Changed</h4><div class="ins">Fill in the gaps with the words from the box.</div>' +
+     '<div class="bx">bought · market · buildings</div>My city has <i class="f">changed</i> a lot. When I was young, people <i></i> food at the <i></i>. Now there are modern <i></i> everywhere…</div>' +
+     '<div class="txt">' + f7(44) + '<b>Fill in the Blank Generator</b><span>Any text or photo → a gap-fill worksheet and its answer key</span></div></div>'
+};
+document.body.insertAdjacentHTML('beforeend', H[v]);
+</script></body></html>

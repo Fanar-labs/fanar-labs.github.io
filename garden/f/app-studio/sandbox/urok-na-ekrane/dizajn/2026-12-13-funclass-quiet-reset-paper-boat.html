@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Paper Boat · FunClass Games prototype</title>
+<style>
+:root{color-scheme:light;--ink:#213b33;--paper:#f7f3e9;--muted:#455e54;--line:#cbd5c9}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 ui-rounded,system-ui,sans-serif}header,main{width:min(1040px,calc(100% - 36px));margin:auto}header{padding:17px 0 11px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}header small{color:var(--muted);font-weight:660}main{padding:18px 0 24px}h1{font-size:clamp(30px,6vw,52px);line-height:1.04;margin:0 0 9px;letter-spacing:-.055em}.intro{margin:0 0 14px;color:var(--muted)}.stage{position:relative;overflow:hidden;border-radius:18px;background:#223e42;aspect-ratio:16/6.4;max-height:50svh;box-shadow:0 4px 0 #213b331a}.stage svg{display:block;width:100%;height:100%}.badge{position:absolute;top:12px;left:12px;border-radius:50px;background:#172f33;color:#fff5db;padding:5px 11px;font-size:.82rem;font-weight:740}.caption{min-height:112px;display:grid;align-content:center;padding:11px 16px;background:#fffcf5;border:1px solid var(--line);border-radius:14px;margin:12px 0}.caption p{margin:3px 0}.words{font-size:clamp(1.06rem,3.3vw,1.47rem);font-weight:720;line-height:1.29;max-width:49em}.cue{color:var(--muted);font-size:.88rem}.controls{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}.controls div{display:flex;gap:7px;flex-wrap:wrap}button{font:inherit;font-weight:750;color:var(--ink);background:#fffcf5;border:1px solid #a7b9ac;border-radius:100px;padding:8px 15px;cursor:pointer}button.primary{background:#213b33;color:#fffdf3;border-color:#213b33}button:focus-visible{outline:3px solid #98742b;outline-offset:3px}button[hidden]{display:none}.boat{transform:translate(var(--x,0px),var(--y,0px));transition:transform 2s ease-in-out}.rain{opacity:var(--rain,.76);transition:opacity 1.6s;animation:fall 6s linear infinite}.light{opacity:var(--light,.14);transition:opacity 2s}.leaf{transform:translateX(var(--leaf,0px));transition:transform 2s ease}.ripples{opacity:var(--ripple,.7);transition:opacity 1.8s}.stage[data-step="4"]{--rain:0;--ripple:.15;--light:.83}@keyframes fall{to{transform:translate(-17px,31px)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}@media(max-width:560px){header,main{width:calc(100% - 24px)}.stage{aspect-ratio:16/10}.caption{min-height:132px}.badge{top:8px;left:8px}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><header><strong>Fun Class Games</strong><small>Quiet Reset · Classroom prototype</small></header>
+<main><h1>The Paper Boat</h1><p class="intro">K–2 · Seated · About 3 minutes · No audio or materials needed</p>
+<div class="stage" data-step="0"><span class="badge" id="beat">Ready to begin</span>
+<svg viewBox="0 0 960 504" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A small paper boat in a puddle after the rain">
+<defs><linearGradient id="sky" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#254446"/><stop offset="1" stop-color="#577367"/></linearGradient><linearGradient id="water" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#4b787c"/><stop offset="1" stop-color="#224c59"/></linearGradient><pattern id="rain" width="85" height="62" patternUnits="userSpaceOnUse"><path d="m23 5-7 14m42 17-7 14m20 1-5 10" stroke="#b7d6d6" opacity=".45" stroke-width="2" stroke-linecap="round"/></pattern><radialGradient id="sun"><stop stop-color="#ffd990" stop-opacity=".95"/><stop offset="1" stop-color="#ffd990" stop-opacity="0"/></radialGradient></defs>
+<rect width="960" height="504" fill="url(#sky)"/><ellipse class="light" cx="722" cy="153" rx="190" ry="157" fill="url(#sun)"/>
+<path d="M0 210Q170 153 328 214T622 212T960 214V504H0Z" fill="#365751"/>
+<path d="M0 277Q128 233 261 274T515 269T755 262T960 262V504H0Z" fill="#496557"/>
+<path d="M0 386Q116 310 287 322T525 345T797 332T960 330V504H0Z" fill="url(#water)"/>
+<path d="M0 386Q116 310 287 322T525 345T797 332T960 330" fill="none" stroke="#9aa486" stroke-width="5" opacity=".45"/>
+<path d="M0 0H181L107 70H0Z" fill="#182f32"/><path d="M0 68h106l74-67M0 79h107" stroke="#d9b58a" stroke-width="3" opacity=".56"/>
+<g class="ripples" fill="none" stroke="#c3d7c4" stroke-linecap="round" opacity=".55"><ellipse cx="170" cy="413" rx="57" ry="8"/><ellipse cx="416" cy="388" rx="37" ry="5"/><ellipse cx="663" cy="404" rx="57" ry="8"/><path d="M478 451h91m244-70h66M42 450h44M712 458h57"/></g>
+<g class="leaf"><path d="M551 411q10-31 48-22-9 27-48 22" fill="#cb9360"/><path d="m549 414 39-19" stroke="#f4c089" stroke-width="2"/></g>
+<g class="boat"><g transform="translate(187 313)"><ellipse cx="4" cy="63" rx="83" ry="11" fill="#203f48" opacity=".55"/><path d="M-55 28 3-25l47 53" fill="#ffe9be" stroke="#303e36" stroke-width="3" stroke-linejoin="round"/><path d="M3-25v58l47-5" fill="#dfba8f"/><path d="m-89 18 69 10 23-14 28 14 57-8-32 39H-53Z" fill="#ffecc9" stroke="#303e36" stroke-width="3" stroke-linejoin="round"/><path d="M-52 59H57l30-38L4 41Z" fill="#ddb18a"/></g></g>
+<rect class="rain" x="-35" y="-65" width="1040" height="645" fill="url(#rain)" pointer-events="none"/>
+<path d="M960 371q-90 4-152 71l-85 62h237Z" fill="#566c53"/><path d="M960 371q-90 4-152 71l-85 62" fill="none" stroke="#a6a57b" stroke-width="4"/>
+<path d="M885 427q-3-26-20-40m20 40q17-24 27-31m-27 31 3-54M914 463q7-26 21-40m-21 40q-7-24-17-33" fill="none" stroke="#c0b67e" stroke-width="4" stroke-linecap="round"/>
+</svg></div>
+<section class="caption" aria-live="polite"><p class="words" id="words">A little boat. One big puddle.</p><p class="cue" id="cue">Teacher reads aloud. Children stay seated and can watch or just listen.</p></section>
+<div class="controls"><div><button class="primary" id="next">Start story</button><button id="back" hidden>Previous</button></div><button id="end" hidden>Wrap up now</button></div></main>
+<script>
+const beats=[
+ ['A little boat. One big puddle.','Teacher reads aloud. Children stay seated and can watch or just listen.',0,0,.74,.14,0],
+ ['A little paper boat sat at the edge of a puddle. A drop fell from the roof. Then another. On the third drop, the boat began to move.','Let the picture sit for 30–45 seconds before you turn the page.',130,8,.66,.23,0],
+ ['An orange leaf was floating sideways. The boat brushed past it. The leaf turned once, then drifted along behind, as if it had meant to come all along.','Give them another 30–45 seconds to watch the leaf. No answers needed.',318,23,.36,.42,80],
+ ['At the far edge there was a place just wide enough for a paper boat. It slid between two blades of grass. Behind it, the last little ring in the water grew wide and disappeared.','Stay here for a few quiet moments, or finish when your class is ready.',588,53,0,.74,206],
+ ['The boat has reached the shore. When you’re ready, open your math book.','Try the last line aloud, or swap in your class’s next step.',588,53,0,.83,206]
+];
+const $=id=>document.getElementById(id);const stage=document.querySelector('.stage');let step=0,beforeEnd=0;
+function render(){
+ const [words,cue,x,y,rain,light,leaf]=beats[step];
+ $('words').textContent=words;$('cue').textContent=cue;
+ $('beat').textContent=['Ready to begin','1 / 3 · The puddle','2 / 3 · The leaf','3 / 3 · The shore','Back to class'][step];
+ stage.dataset.step=step;for(const [k,v] of Object.entries({x:x+'px',y:y+'px',rain,light,leaf:leaf+'px'}))stage.style.setProperty('--'+k,v);
+ $('next').textContent=['Start story','Next scene','Next scene','Finish story','Play again'][step];
+ $('back').hidden=step===0;$('end').hidden=step===0||step===4;
+}
+$('next').onclick=()=>{if(step===3)beforeEnd=3;step=step===4?0:step+1;render()};
+$('back').onclick=()=>{step=step===4?beforeEnd:step-1;render()};
+$('end').onclick=()=>{beforeEnd=step;step=4;render();$('next').focus()};render();
+</script></body></html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Games · Math mix prototype</title>
+<style>
+:root{color-scheme:light;--ink:#22332c;--muted:#546259;--paper:#fffaf0;--green:#173b31;--orange:#a8421d;--border:#d9d5c8}
+*{box-sizing:border-box}body{margin:0;background:#ece8dc;color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:22px}
+header{padding:24px;border-radius:17px;background:var(--green);color:#fffaf0;margin-bottom:16px}header h1{margin:4px 0;font:600 clamp(30px,5vw,54px)/1.04 Georgia,serif}header p{margin:10px 0 0;max-width:580px}header small{letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#dfd8bf}
+.layout{display:grid;grid-template-columns:minmax(280px,365px) 1fr;gap:16px}.panel{background:var(--paper);border:1px solid var(--border);border-radius:14px;padding:18px;min-width:0}
+h2{font-size:22px;line-height:1.2;margin:0 0 14px}.muted,small{color:var(--muted)}.mix{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}.mix small{display:block}.mix input{width:60px}input,select,button{font:inherit;border-radius:7px;border:1px solid #9b9f90;background:white;color:var(--ink);padding:8px 10px}button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bd6827;outline-offset:2px}.btn{background:var(--orange);color:white;border:0;font-weight:700}.btn:disabled,button:disabled{opacity:.55;cursor:default}.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}.line label{font-weight:650}.badge{background:#e9eee1;padding:4px 8px;border-radius:6px;font-size:13px;font-weight:750}.draft{min-height:1.6em}.preview-head{display:flex;flex-wrap:wrap;gap:9px;align-items:baseline;justify-content:space-between}.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.cards li{background:#f3ebd7;border:1px solid var(--border);border-radius:9px;padding:10px;break-inside:avoid}.cards p{margin:4px 0}.cards summary{cursor:pointer;color:#295346;font-size:13px}footer{margin-top:15px;font-size:13px;color:#50594e}@media(max-width:680px){main{padding:12px}.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}}
+</style>
+<main>
+<header><meta name="robots" content="noindex"><small>FunClass · Review Games · interactive sketch</small><h1>Build a math mix</h1><p>Daniel’s seventh-grade review: decimal computation to warm up, then find the price for one.</p></header>
+<div class="layout">
+<section class="panel" aria-labelledby="setup"><h2 id="setup">What goes in the game?</h2><span class="badge">Grades 6–8</span>
+<form id="recipe">
+<label class="mix"><span><strong>Decimals</strong><small>Add &amp; subtract</small></span><input id="dec" aria-label="Number of decimal problems" type="number" min="0" max="30" value="8" required></label>
+<label class="mix"><span><strong>Ratios and rates</strong><small>Find the price for one</small></span><input id="unit" aria-label="Number of unit price problems" type="number" min="0" max="30" value="5" required></label>
+<div class="line"><label for="difficulty">Difficulty</label><select id="difficulty"><option value="easy">Easier</option><option selected value="grade">On grade</option><option value="hard">Harder</option></select></div>
+<p class="draft" id="summary" aria-live="polite"></p><button type="submit" id="apply" class="btn">Update preview</button>
+</form></section>
+<section class="panel" aria-labelledby="preview"><div class="preview-head"><h2 id="preview">Question preview</h2><button id="reroll" type="button">🎲 New numbers</button></div>
+<p class="muted" id="applied" aria-live="polite"></p>
+<ol class="cards" id="cards"></ol></section>
+</div>
+<footer>Prototype only. Two example skills, not the full generator or the game. No AI, sign-in or network calls.</footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const styles={easy:'Easier',grade:'On grade',hard:'Harder'};
+let serial=0, active=null;
+const dollars=c=>'$'+(c/100).toFixed(2);
+function generate(raw,seed){
+  const counts={dec:raw.dec,unit:raw.unit}; let result=[];
+  for(let j=0;j<counts.dec;j++){
+    const d={easy:1,grade:2,hard:3}[raw.level], f=10**d;
+    const a=(j+2)*f+((j*17+seed*37)%(f-1))+1;
+    const b=Math.floor(f/2)+((j*13+seed*19)%(f-1))+1;
+    const sub=j%2===1 && raw.level!=='easy';const fmt=x=>(x/f).toFixed(d);
+    result.push({kind:'Decimals',q:fmt(a)+(sub?' − ':' + ')+fmt(b),a:fmt(sub?a-b:a+b)});
+  }
+  const items=['pencils','apples','notebooks','markers','stickers'];
+  for(let j=0;j<counts.unit;j++){
+    const n=({easy:2,grade:4,hard:6}[raw.level])+j%5;
+    const cents=raw.level==='easy'?(2+(j+seed)%7)*50:raw.level==='grade'?125+((j*3+seed)%11)*25:135+((j*29+seed*7)%270);
+    result.push({kind:'Unit price',q:n+' '+items[j%items.length]+' cost '+dollars(n*cents)+'. What is the price for one?',a:dollars(cents)});
+  }return result;
+}
+function read(){
+  if(!el('recipe').checkValidity())return null;
+  const dec=el('dec').valueAsNumber, unit=el('unit').valueAsNumber;
+  if(dec+unit<1||dec+unit>30)return null;
+  return {dec,unit,level:el('difficulty').value};
+}
+function draft(){
+  const v=read();
+  el('summary').textContent=v?v.dec+' decimals + '+v.unit+' unit price = '+(v.dec+v.unit)+' questions':'Choose 1–30 questions in total.';
+  el('apply').disabled=!v;
+}
+function node(tag,txt){const n=document.createElement(tag);n.textContent=txt;return n;}
+function render(){
+  serial++;
+  el('applied').textContent=active.dec+' decimals · '+active.unit+' unit price · '+styles[active.level]+(serial>1?' · Set '+serial:'');
+  el('cards').replaceChildren(...generate(active,serial).map((x,j)=>{
+    const card=node('li',''); const answer=node('details','');
+    answer.append(node('summary','Show answer'),node('p',x.a));
+    card.append(node('small',(j+1)+' · '+x.kind),node('p',x.q),answer);return card;
+  }));
+}
+el('recipe').addEventListener('input',draft);
+el('recipe').addEventListener('submit',e=>{e.preventDefault();const value=read();if(value){active=value;render();}});
+el('reroll').addEventListener('click',()=>render());active=read();draft();render();
+</script>
+</html>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

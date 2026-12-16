@@ -1,0 +1,200 @@
+<!doctype html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>library: from a list to a card</title>
+<!-- Ролик к посту LinkedIn «библиотека прототипера: как клетка со списком имён стала карточкой» (раскадровка v5, слово автора 21.10:
+     «Идём вперёд по v5 — собирай ролик»). Одна клетка mechanics × resources от списка до карточки; подписи описывают, что происходит.
+     Язык — как у роликов «каталог × MDA» и «таблица паттернов»: светлый фон, цвета слоёв дизайнера, слова шага возникают рядом.
+     Данные — dannye.py → dannye.js. Кадр целиком задаёт window.__t(t); ?t=10 — стоп-кадр, без параметров — проигрывание. -->
+<style>html,body{margin:0;background:#f3efe6} canvas{display:block}</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<script src="dannye.js"></script>
+<script src="takty.js"></script>
+<script>
+const C = document.getElementById("c"), g = C.getContext("2d"), W = 1080, H = 1350;
+const BG = "#f3efe6", INK = "#26272b", MUT = "#8a8478", GOLD = "#d9a420";
+const SL = [   // 0 механика, 1 динамика, 2 чувства — цвета как в дизайнере
+  { en: "MECHANICS", col: "#4A6FA5", bg: "#e6edf7", k: "mech" },
+  { en: "DYNAMICS", col: "#4d6b3c", bg: "#e8f0e2", k: "dyn" },
+  { en: "FEELINGS", col: "#7A5BA6", bg: "#efe7f7", k: "aes" },
+];
+const P = D.pat, N = P.length, EL = D.el, FE = EL.indexOf("resources"), GR = D.gruppy, SP = D.spisok;
+// ── время: такты (раскадровка v5) ──
+const T = TAKTY.vremya;   // тайминги и слова — takty.js
+const SLOVA = Object.fromEntries(Object.entries(TAKTY.slova).map(([k, v]) => [k, v.map(x => x.replace(/\{(\w+)\}/g, (_, n) => n === "gr" ? D.gruppy.length : D.n[n]))]));
+
+// ── помощники ──
+const cl = x => Math.max(0, Math.min(1, x)), ramp = (t, a, b) => cl((t - a) / (b - a));
+const ease = x => { x = cl(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const win = (t, a, b, f = 0.5) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
+const FONT = '-apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif';
+function txt(s, x, y, size, col, w = 700, al = "left", a = 1) {
+  if (a <= 0) return; g.globalAlpha = a; g.font = `${w} ${size}px ${FONT}`; g.fillStyle = col; g.textAlign = al; g.textBaseline = "alphabetic";
+  g.fillText(s, x, y); g.globalAlpha = 1;
+}
+function wrapTxt(s, x, y, maxW, size, col, lh, w = 700, a = 1, al = "left") {
+  g.font = `${w} ${size}px ${FONT}`; const words = s.split(" "); let line = "", yy = y;
+  for (const wd of words) { const tst = line ? line + " " + wd : wd; if (g.measureText(tst).width > maxW && line) { txt(line, x, yy, size, col, w, al, a); line = wd; yy += lh; } else line = tst; }
+  if (line) txt(line, x, yy, size, col, w, al, a); return yy;
+}
+function say(s, y, size, col, t, a, b, w = 800) {   // слова шага: плавно возникают с небольшим подъёмом, по центру
+  const k = win(t, a, b); if (k <= 0) return; txt(s, W / 2, y + (1 - ease(ramp(t, a, a + 0.5))) * 10, size, col, w, "center", k); }
+function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+const svg = (body, vb, stroke, sw, px) => { const im = new Image();
+  im.src = "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vb} ${vb}" width="${px}" height="${px}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`); return im; };
+const IMG = P.map(p => svg(p.ik, 64, INK, 4, 160));
+const ZN = Object.fromEntries(EL.map(e => [e, svg(D.znaki[e][0], 64, INK, 4, 480)]));
+const ZNL = Object.fromEntries(EL.map(e => [e, D.znaki[e][1]]));
+const BADGE = SL.map(s => svg(D.sloj[s.k][0], 22, s.col, 2.4, 160));
+function ikon(im, x, y, s, a = 1) { if (a <= 0.01 || !im.complete) return; g.globalAlpha = a; g.drawImage(im, x - s / 2, y - s / 2, s, s); g.globalAlpha = 1; }
+function plitka(i, x, y, s, a = 1, ramka = null) {   // паттерн плиткой; x, y — центр
+  if (a <= 0.01) return; g.globalAlpha = a;
+  rr(x - s / 2, y - s / 2, s, s, Math.max(2, s * 0.14)); g.fillStyle = "#fffdf8"; g.fill();
+  g.lineWidth = ramka ? 3 : 0.8; g.strokeStyle = ramka || "#d8cfbd"; g.stroke(); g.globalAlpha = 1;
+  ikon(IMG[i], x, y, s * 0.82, a);
+}
+function znachok(sl, x, y, r, a = 1) {   // значок слоя в кружке
+  if (a <= 0.01) return; g.globalAlpha = a; g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = "#fff"; g.fill();
+  g.lineWidth = Math.max(2, r * 0.12); g.strokeStyle = SL[sl].col; g.stroke(); g.globalAlpha = 1; ikon(BADGE[sl], x, y, r * 1.45, a);
+}
+function simvol(e, sl, x, y, s, a = 1) {   // символ клетки = знак части + значок слоя в правом нижнем углу
+  ikon(ZN[EL[e]], x, y, s, a); znachok(sl, x + s * 0.40, y + s * 0.40, s * 0.17, a);
+}
+
+// ── доска: ряды сверху вниз — чувства, динамика, механика (как в дизайнере); 6 плиток в строке клетки ──
+const GX = 40, CW = 100, PITCH = 19, TS = 17, PER = 5;
+const ROWS = [Math.ceil(Math.max(...D.kletki[0]) / PER), Math.ceil(Math.max(...D.kletki[1]) / PER), Math.ceil(Math.max(...D.kletki[2]) / PER)];
+const RH = ROWS.map(r => 34 + r * PITCH + 8), RTOP = []; { let y = 268; for (const sl of [2, 1, 0]) { RTOP[sl] = y; y += RH[sl] + 10; } }
+const BOT = RTOP[0] + RH[0];
+const cellBox = (sl, e) => ({ x: GX + e * CW + 2, y: RTOP[sl] + 30, w: CW - 4, h: RH[sl] - 34 });
+const ON_BOARD = i => { const p = P[i]; return { x: GX + p.e * CW + 5 + (p.m % PER) * PITCH + TS / 2, y: RTOP[p.s] + 34 + Math.floor(p.m / PER) * PITCH + TS / 2, s: TS }; };
+function doska(t, a) {
+  if (a <= 0.01) return; g.globalAlpha = a;
+  for (const sl of [2, 1, 0]) { rr(GX - 4, RTOP[sl], CW * 10 + 8, RH[sl], 12); g.fillStyle = SL[sl].bg; g.fill(); }
+  g.globalAlpha = 1;
+  for (const sl of [2, 1, 0]) txt(SL[sl].en, GX + 8, RTOP[sl] + 23, 18, SL[sl].col, 800, "left", a);
+  for (let e = 0; e < 10; e++) { txt(EL[e], GX + e * CW + CW / 2, RTOP[2] - 12, 17, MUT, 700, "center", a);
+    if (e) { g.globalAlpha = a * 0.5; g.strokeStyle = "#d8cfbd"; g.lineWidth = 1; g.beginPath(); g.moveTo(GX + e * CW, RTOP[2]); g.lineTo(GX + e * CW, BOT); g.stroke(); g.globalAlpha = 1; } }
+}
+
+// ── список клетки (такт 2): 55 имён в две колонки ──
+const LIST = k => { const col = k < 28 ? 0 : 1, r = k % 28; return { x: 80 + col * 500, y: 330 + r * 32.5, s: 22 }; };
+// ── стопки групп (такт 3) ──
+const PILE = []; { let y = 300; GR.forEach((gr, gi) => { gr.c.forEach((i, k) => PILE[i] = { x: 74 + k * 50, y: y + 64, s: 42, gi }); GR[gi].y = y; y += 116; }); }
+const posList = {}; SP.forEach((i, k) => posList[i] = LIST(k));
+const startGr = i => T.gr + 1.0 + (PILE[i].gi / GR.length) * 1.8 + (GR[PILE[i].gi].c.indexOf(i) / 16) * 0.5;
+
+const KX = W / 2, KY = 760;   // клетка на пересечении столбца и ряда, где собирается символ (такт 5)
+function kadr(t) {
+  g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  // доска — весь ролик до такта 2, потом бледнеет; в финале — вместо плиток карточки
+  const dA = t < T.kl + 0.4 ? 1 : 1 - ramp(t, T.kl + 0.4, T.kl + 1.4);
+  const fin = ramp(t, T.vse, T.vse + 0.8);
+  doska(t, dA);
+  // клетка mechanics × resources — золотая рамка перед раскрытием
+  const fA = win(t, 2.4, T.kl + 1.2, 0.4);
+  if (fA > 0) { const b = cellBox(0, FE); g.globalAlpha = fA; rr(b.x - 2, b.y - 32, b.w + 4, b.h + 34, 8); g.strokeStyle = GOLD; g.lineWidth = 4; g.stroke(); g.globalAlpha = 1; }
+  // плитки
+  for (let i = 0; i < N; i++) {
+    const p = P[i], inFok = p.s === 0 && p.e === FE, b = ON_BOARD(i);
+    if (!inFok || p.stub || !(i in posList)) {   // все, кроме 55 живых паттернов клетки, остаются на доске и бледнеют с ней
+      const a = Math.max(dA * (inFok ? 1 - ramp(t, T.kl, T.kl + 0.6) : 1), 0) * (1 - fin);
+      plitka(i, b.x, b.y, b.s, a); continue; }
+    if (t > T.vse - 0.6) continue;
+    const L = posList[i], k1 = ease(ramp(t, T.kl + 0.2 + (SP.indexOf(i) / 55) * 0.9, T.kl + 1.2 + (SP.indexOf(i) / 55) * 0.9));
+    let x = lerp(b.x, L.x, k1), y = lerp(b.y, L.y, k1), s = lerp(b.s, L.s, k1);
+    const st = startGr(i), k2 = ease(ramp(t, st, st + 1.1)), Q = PILE[i];
+    if (k2 > 0) { x = lerp(L.x, Q.x, k2); y = lerp(L.y, Q.y, k2) - Math.sin(k2 * Math.PI) * 26; s = lerp(L.s, Q.s, k2); }
+    const ukh = (1 - 0.78 * ramp(t, T.fr + 0.2, T.fr + 0.8)) * (1 - ramp(t, T.zn - 0.2, T.zn + 0.6));   // стопки уходят в тень, потом уступают место знаку
+    plitka(i, x, y, s, ukh);
+  }
+  // имена в списке (такт 2) — гаснут, когда плитка уходит в стопку
+  if (t > T.kl + 0.6 && t < T.gr + 3.5) SP.forEach((i, k) => { const L = LIST(k), a = ramp(t, T.kl + 1.0 + (k / 55) * 0.9, T.kl + 1.4 + (k / 55) * 0.9) * (1 - ramp(t, startGr(i) - 0.3, startGr(i) + 0.1));
+    if (a > 0) { g.font = `600 21px ${FONT}`; txt(P[i].n.length > 36 ? P[i].n.slice(0, 35) + "…" : P[i].n, L.x + 20, L.y + 7, 21, INK, 600, "left", a); } });
+  // имена стопок (такт 3)
+  GR.forEach((gr, gi) => { const a = ramp(t, T.gr + 1.4 + (gi / GR.length) * 1.8, T.gr + 2.0 + (gi / GR.length) * 1.8) * (1 - 0.78 * ramp(t, T.fr + 0.2, T.fr + 0.8)) * (1 - ramp(t, T.zn - 0.2, T.zn + 0.6));
+    if (a > 0) { txt(gr.n, 50, gr.y + 30, 27, INK, 800, "left", a); txt(String(gr.c.length), W - 50, gr.y + 30, 24, MUT, 700, "right", a); } });
+
+  // такт 4: одна строка — о чём вся клетка: стопки в тени, по центру уравнение (слово автора 21.10: «ничего не изменилось на экране»)
+  const eqA = win(t, T.fr + 0.5, T.zn + 0.3);
+  if (eqA > 0) { const y0 = 600;
+    g.globalAlpha = eqA; g.shadowColor = "rgba(0,0,0,.12)"; g.shadowBlur = 30; rr(70, y0 - 110, 940, 330, 26); g.fillStyle = "#fffdf8"; g.fill(); g.shadowBlur = 0;
+    g.lineWidth = 3; g.strokeStyle = SL[0].col; g.stroke(); g.globalAlpha = 1;
+    txt(SLOVA.fraza[2], W / 2, y0 - 40, 36, SL[0].col, 800, "center", eqA);
+    wrapTxt(D.fraza, W / 2, y0 + 50, 820, 62, INK, 76, 800, eqA * ramp(t, T.fr + 0.9, T.fr + 1.5), "center"); }
+
+  // такт 5: знак клетки — из её столбца и её ряда (слово автора 21.10: середина «строка → знак → карточка»)
+  const zA = win(t, T.zn + 0.2, T.ka + 0.4);
+  if (zA > 0) {
+    g.globalAlpha = zA * 0.7; g.strokeStyle = "#cfc5b0"; g.lineWidth = 2; g.setLineDash([8, 8]);
+    g.beginPath(); g.moveTo(KX, 490); g.lineTo(KX, KY - 112); g.moveTo(390, KY); g.lineTo(KX - 112, KY); g.stroke(); g.setLineDash([]);
+    g.globalAlpha = zA; rr(KX - 112, KY - 112, 224, 224, 22); g.strokeStyle = SL[0].col; g.lineWidth = 3; g.setLineDash([10, 8]); g.stroke(); g.setLineDash([]); g.globalAlpha = 1;
+    txt("column", KX, 262, 22, MUT, 600, "center", zA); txt("resources", KX, 304, 36, INK, 800, "center", zA);
+    txt("row", 160, KY - 44, 22, MUT, 600, "center", zA); txt("MECHANICS", 160, KY - 6, 30, SL[0].col, 800, "center", zA);
+  }
+  // знак столбца и шестерёнка ряда съезжаются в клетку (такт 5) → лицо карточки (такт 6)
+  const mk = ease(ramp(t, T.zn + 1.4, T.zn + 2.6)), gone = t > T.vse - 0.2, poyav = ramp(t, T.zn + 0.3, T.zn + 0.9);
+  if (t > T.zn + 0.3 && !gone) {
+    const card = ease(ramp(t, T.ka, T.ka + 0.8));   // символ уходит в карточку
+    const cx = KX, cy = lerp(KY, 640, card), S = lerp(170, 230, card);
+    // карточка: рамка вокруг символа, потом переворот
+    const fl = ramp(t, T.ka + 1.6, T.ka + 2.4), sx = Math.abs(Math.cos(fl * Math.PI)), zad = fl > 0.5;
+    const fadeOut = 1 - ramp(t, T.vse - 0.6, T.vse - 0.1);
+    if (card > 0) { g.save(); g.translate(cx, 640); g.scale(Math.max(0.02, sx), 1); g.globalAlpha = card * fadeOut;
+      g.shadowColor = "rgba(0,0,0,.14)"; g.shadowBlur = 30; rr(-270, -300, 540, 600, 30); g.fillStyle = zad ? SL[0].bg : "#fffdf8"; g.fill(); g.shadowBlur = 0;
+      g.lineWidth = 5; g.strokeStyle = SL[0].col; g.stroke(); g.restore(); g.globalAlpha = 1; }
+    if (!zad) {   // лицо: знак части + значок слоя
+      const gx = lerp(lerp(KX, cx, mk), cx, card), gy = lerp(lerp(400, cy, mk), cy, card);
+      g.save(); g.translate(cx, 0); g.scale(card > 0 ? Math.max(0.02, sx) : 1, 1); g.translate(-cx, 0);
+      ikon(ZN.resources, gx, gy, lerp(130, S, mk), fadeOut * poyav);
+      const bx = lerp(330, cx + S * 0.40, mk), by = lerp(KY - 6, cy + S * 0.40, mk);
+      znachok(0, bx, by, lerp(34, S * 0.17, mk), fadeOut * poyav);
+      if (card > 0) { txt(SLOVA.karta[3], cx, 640 + 240, 26, SL[0].col, 800, "center", card * (1 - ramp(t, T.ka + 1.5, T.ka + 1.7))); }
+      g.restore();
+    } else {   // оборот: фраза и букет групп
+      g.save(); g.translate(cx, 0); g.scale(Math.max(0.02, sx), 1); g.translate(-cx, 0);
+      wrapTxt(D.fraza, cx - 225, 640 - 220, 450, 38, INK, 46, 800, fadeOut);
+      GR.forEach((gr, gi) => { const y = 640 - 50 + gi * 46; ikon(IMG[gr.hub], cx - 220, y, 34, fadeOut);
+        txt(gr.n, cx - 190, y + 7, 21, INK, 600, "left", fadeOut); });
+      g.restore();
+    }
+  }
+  // такт 7: вся библиотека — 30 карточек лицом, своя сетка 3 × 10 (ряды сверху вниз: чувства, динамика, механика)
+  if (fin > 0) { const FY = { 2: 360, 1: 560, 0: 760 }, FH = 186;
+    for (const sl of [2, 1, 0]) { g.globalAlpha = fin; rr(GX - 4, FY[sl], CW * 10 + 8, FH, 12); g.fillStyle = SL[sl].bg; g.fill(); g.globalAlpha = 1;
+      txt(SL[sl].en, GX + 8, FY[sl] + 25, 18, SL[sl].col, 800, "left", fin); }
+    for (let e = 0; e < 10; e++) txt(EL[e], GX + e * CW + CW / 2, FY[2] - 14, 17, MUT, 700, "center", fin);
+    for (const sl of [2, 1, 0]) for (let e = 0; e < 10; e++) {
+      const n = D.kletki[sl][e], k = ease(ramp(t, T.vse + 0.2 + (e + (2 - sl) * 3) * 0.04, T.vse + 0.9 + (e + (2 - sl) * 3) * 0.04));
+      if (k <= 0) continue; const x = GX + e * CW + 6, y = FY[sl] + 36, w = CW - 12, h = FH - 48, cx = x + w / 2, cy = y + h / 2 - 2;
+      g.globalAlpha = k; rr(x, y, w, h, 10); g.fillStyle = "#fffdf8"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = SL[sl].col; g.stroke(); g.globalAlpha = 1;
+      simvol(e, sl, cx, cy, 64 * lerp(0.6, 1, k), k * (n ? 1 : 0.35));
+      if (sl === 0 && e === FE) { const z = ramp(t, T.vse + 1.0, T.vse + 1.5); g.globalAlpha = z; rr(x - 4, y - 4, w + 8, h + 8, 12); g.strokeStyle = GOLD; g.lineWidth = 4; g.stroke(); g.globalAlpha = 1; } } }
+
+  // слова шагов — сверху, по центру
+  say(SLOVA.bord[0], 110, 46, INK, t, -1, T.kl + 0.3);
+  say(SLOVA.bord[1], 160, 26, MUT, t, -1, T.kl + 0.3, 600);
+  say(SLOVA.bord[2], BOT + 70, 26, MUT, t, -1, T.kl + 0.3, 600);
+  say(SLOVA.kletka[0], 110, 44, INK, t, T.kl + 0.3, T.gr + 0.6);
+  say(SLOVA.kletka[1], 162, 30, MUT, t, T.kl + 0.5, T.gr + 0.6, 600);
+  say(SLOVA.gruppy[0], 110, 44, INK, t, T.gr + 0.5, T.fr + 0.2);
+  say(SLOVA.gruppy[1], 162, 30, MUT, t, T.gr + 0.7, T.fr + 0.2, 600);
+  say(SLOVA.fraza[0], 110, 44, INK, t, T.fr + 0.2, T.zn + 0.2);
+  say(SLOVA.fraza[1], 162, 30, MUT, t, T.fr + 0.4, T.zn + 0.2, 600);
+  say(SLOVA.znak[0], 110, 44, INK, t, T.zn + 0.2, T.ka + 0.3);
+  say(SLOVA.znak[1], 162, 30, MUT, t, T.zn + 0.4, T.ka + 0.3, 600);
+  say(SLOVA.karta[0], 110, 44, INK, t, T.ka + 0.3, T.vse + 0.1);
+  say(SLOVA.karta[1], 162, 30, MUT, t, T.ka + 0.5, T.ka + 2.0, 600);
+  say(SLOVA.karta[2], 162, 30, MUT, t, T.ka + 2.1, T.vse + 0.1, 600);
+  say(SLOVA.vse[0], 110, 44, INK, t, T.vse + 0.5, T.dur + 1);
+  say(SLOVA.vse[1], 162, 26, MUT, t, T.vse + 0.8, T.dur + 1, 600);
+}
+window.__t = kadr;
+window.__dur = T.dur;
+Promise.all([...IMG, ...Object.values(ZN), ...BADGE].map(im => im.decode().catch(() => {}))).then(() => { window.__t(0); window.__ready = true; });
+const q = new URLSearchParams(location.search);
+if (!q.has("cap")) { const still = q.has("t"), t0 = performance.now();
+  (function loop() { if (window.__ready) window.__t(still ? +q.get("t") : ((performance.now() - t0) / 1000) % window.__dur); if (!still) requestAnimationFrame(loop); })(); }
+</script>
+</body></html>

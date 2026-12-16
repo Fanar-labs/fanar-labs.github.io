@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>FunClass · Дизайн режима проектора</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f6ef;color:#16362d;font:16px/1.5 system-ui,sans-serif}main{max-width:970px;margin:auto;padding:32px 19px 58px}header small{letter-spacing:.11em;font-weight:800;color:#475f54}h1{font-size:clamp(32px,6.5vw,62px);line-height:1;margin:8px 0 14px;letter-spacing:-.055em}h2{font-size:23px;line-height:1.15;margin:30px 0 10px}p{margin:0 0 12px}a{color:#155d43;text-underline-offset:3px}strong{font-weight:800}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card,aside{background:#fffdf3;border:1px solid #b9cdbf;padding:13px 16px;border-radius:12px}.card h3{margin:0 0 3px;font-size:17px}.card p,aside p{margin:0}figure{margin:15px 0 0}img{display:block;width:100%;height:auto;border:1px solid #c7d6ca;border-radius:12px}figcaption,footer{color:#496057;font-size:13px;margin-top:7px}li{margin:0 0 6px}footer{margin-top:28px}@media(max-width:560px){.grid{grid-template-columns:1fr}main{padding-top:24px}}
+</style>
+<main><header><small>FUNCLASS · РАБОЧИЙ ДОКУМЕНТ · 14 ДЕКАБРЯ</small><h1>Экран для класса</h1>
+<p>Проектор не выбирает и не объясняет игру целиком. Он показывает <strong>что класс делает сейчас</strong>. Управление учителя остаётся там, где его легко найти, но не спорит за внимание с заданием.</p></header>
+<h2>Общее у всех игр</h2>
+<div class="grid">
+<div class="card"><h3>Главное видно первым</h3><p>Крупный вопрос, жест или команда. Смысл не зависит только от цвета, звука или короткой вспышки.</p></div>
+<div class="card"><h3>Два зрителя, две задачи</h3><p>Класс считывает действие. Учитель не ищет «Дальше», паузу и выход; они не перекрывают задание. Прогресс не сбрасывается при обычном выходе и возврате, где есть прогресс.</p></div>
+<div class="card"><h3>Длинное не ужимаем до мелкого</h3><p>Проверяем реальные длинные подсказки, формулы и ввод учителя. Сначала перенос и место для текста; если этого мало, пересматриваем компоновку.</p></div>
+<div class="card"><h3>Дальняя парта решает</h3><p>Проверяем в 16:9 и 4:3, затем при обычном свете с дальнего места и сбоку. Скриншот и контраст CSS не заменяют физическую проверку.</p></div>
+</div>
+<h2>Что крупней на экране?</h2>
+<div class="grid">
+<div class="card"><h3>Classroom Bingo</h3><p>Во время игры прежде всего текущая подсказка; «Called so far» вторично. Перед стартом в режиме без печати список значений становится рабочим материалом: дети переписывают его с доски.</p></div>
+<div class="card"><h3>Brain Breaks</h3><p>Крупный жест или сигнал смены действия; музыка помогает, но не заменяет сигнал. Кнопки ведущего уже можно прятать во время движения.</p></div>
+<div class="card"><h3>Review Games</h3><p>В режиме вопроса читается вопрос, а активная команда и счёт подсказывают ход игры. Quiz Quiz Trade не требует такой же доски: экран ведёт через действия в паре.</p></div>
+<div class="card"><h3>Morning Meeting</h3><p>Один этап и его реплика или действие; таймер помогает ведущему. «Go on» возвращает к тому же этапу и оставшемуся времени.</p></div>
+</div>
+<h2>Bingo: не перерисовывать, проверить два кадра</h2>
+<figure><img src="kadry/2026-12-09-bingo55-proektor-pishut-pervyj-kadr.jpg" width="1600" height="1000" alt="Старт Fraction Bingo без печати: образец сетки, три шага, банк десятичных чисел и Start calling"><figcaption>Кадр из сборки 9 декабря, не замер в классе. В режиме без печати маленькие значения справа внизу нужно читать и переписывать.</figcaption></figure>
+<ol>
+<li><strong>Первый слайд без печати.</strong> С дальней парты переписать несколько похожих значений, например 0.125 и 0.75, и сказать, что нужно сделать. Если банк плохо читается, дать ему больше места за счёт заголовка или образца. Не добавлять графику.</li>
+<li><strong>Идёт игра.</strong> Прочитать длинную подсказку или формулу сразу, а учителю сделать следующий ход. Предпочтение в A/B для крупных подсказок 6–12: <a href="2026-12-14-bingo-projector-type-ab.html">Inter</a>. Это выбор по макету, не подтверждение с дальней парты и не изменение релиза.</li>
+</ol>
+<aside><p><strong>Записка для Bingo / Claude.</strong> Оставить общий вид доски. Сначала проверить no-print банк и длинную реальную подсказку; если есть проблема, поправить только проблемный кадр. Цель A/B ограничить крупной подсказкой 6–12; не менять обложку, фавикон, младшие группы или печать. Выход и возврат не должны менять номер хода.</p></aside>
+<footer>Метод проверки: <a href="2026-12-05-proektor-priemka.md">предыдущая приёмка проектора в Студии</a> · <a href="https://www.avixa.org/resources/display-image-size-calculators/learn-more-about-display-size">AVIXA: физический размер и расстояние</a> · <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">W3C: контраст веб-текста</a>.</footer>
+</main></html>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

@@ -1,0 +1,5 @@
+/* v7.27: with «⬇ PowerPoint» the head of the sheet has four buttons — on a phone they wrap inside the sheet, not past its edge */
+.bsheet .s25{flex:1 1 auto;min-width:0;max-width:100%}
+.bsheet .s27pp:disabled{opacity:.45;cursor:default}
+.bsheet .s25 .s25bk{padding-inline:4px}
+.bsheet .s25 .s27pp{padding-inline:9px}

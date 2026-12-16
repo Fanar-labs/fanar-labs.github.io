@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Как Сад помнит · Fanar Labs</title>
+<style>
+:root { color-scheme: dark; --bg:#101916; --panel:#192720; --line:#364a3d; --paper:#f4f1df; --muted:#b8c8ba; --accent:#dcf596; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--paper); font: 1rem/1.6 system-ui,sans-serif; }
+main, header { max-width:1120px; margin:auto; padding-inline:clamp(20px,5vw,64px); }
+header { display:flex; justify-content:space-between; gap:16px; align-items:center; padding-block:22px; border-bottom:1px solid var(--line); }
+header strong { letter-spacing:.08em; }
+header a, .label { color:var(--muted); font-size:.875rem; }
+a { color:var(--accent); text-underline-offset:.2em; }
+h1,h2,blockquote { font-family:Georgia,serif; font-weight:400; }
+h1 { font-size:clamp(3rem,8vw,6rem); line-height:1; letter-spacing:-.05em; margin:0 0 22px; }
+h2 { font-size:clamp(1.85rem,4vw,2.65rem); line-height:1.1; margin:0 0 16px; }
+h3 { margin:0 0 6px; font-size:1.1rem; }
+p { margin:0 0 16px; }
+.lede { max-width:38rem; color:var(--muted); font-size:clamp(1.12rem,3vw,1.35rem); }
+.hero { padding-block:clamp(42px,8vw,96px) 26px; }
+.demo { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); border:1px solid var(--line); border-radius:18px; overflow:hidden; }
+.story, .record { padding:clamp(20px,4vw,42px); }
+.story { background:var(--panel); }
+.record { border-left:1px solid var(--line); }
+blockquote { font-size:clamp(1.45rem,4vw,2.15rem); line-height:1.2; margin:12px 0 19px; }
+.label { margin:0 0 10px; }
+.transcript { border-top:1px solid var(--line); padding-top:16px; }
+dl { margin:0; }
+dt { color:var(--accent); font-weight:650; }
+dd { color:var(--muted); margin:3px 0 16px; }
+button { font:inherit; border:0; background:var(--accent); color:#17200e; border-radius:9px; padding:10px 16px; cursor:pointer; font-weight:650; }
+button.secondary { background:transparent; color:var(--paper); border:1px solid var(--line); }
+button:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:24px; }
+.takeaway { padding-block:clamp(36px,7vw,72px); }
+.parts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:25px 0 0; }
+.parts article { border-top:1px solid var(--line); padding-top:14px; }
+.parts p { color:var(--muted); }
+footer { border-top:1px solid var(--line); padding-block:20px 42px; color:var(--muted); }
+@media(max-width:690px) {
+ .demo, .parts { grid-template-columns:1fr; }
+ .record { border-left:0; border-top:1px solid var(--line); }
+}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header><strong>Fanar Labs</strong><a href="#arrangement">Устройство Сада</a></header>
+<main>
+<section class="hero" aria-labelledby="title">
+  <h1 id="title">Как Сад помнит</h1>
+  <p class="lede">Ты возвращаешься к старой мысли в новом чате. Как дать другому помощнику достаточно контекста, чтобы он мог подхватить работу?</p>
+</section>
+<section class="demo" aria-label="Сценарий поиска старой мысли">
+  <div class="story">
+    <p class="label">Реконструкция разговора по рабочим записям</p>
+    <div id="scene" aria-live="polite">
+      <div data-stage="0">
+        <h2>Помню мысль. Где я о ней говорил?</h2>
+        <blockquote>«Как запускаются цепные реакции в обществе? Я точно диктовал об этом, а фамилию забыл».</blockquote>
+        <p>Ты помнишь вопрос про цепную реакцию и связь с симуляциями. Этого достаточно, чтобы начать искать.</p>
+      </div>
+      <div data-stage="1" hidden>
+        <h2>Вот где остался разговор</h2>
+        <p>По словам «цепная реакция» и «порог» помощник находит октябрьскую запись в журнале решений проекта про игры и симуляции.</p>
+        <p>Грановеттер — имя модели. В записи есть и твой вопрос: <q>как это привязано к созданию миров</q>?</p>
+      </div>
+      <div data-stage="2" hidden>
+        <h2>Можно продолжить с того места</h2>
+        <p>Тогда ты попросил собрать опыт. Он сохранился как <i>Who Dances First?</i>: у каждого гостя свой порог выхода на танцпол.</p>
+        <p>Теперь перед новым помощником есть вопрос, причина, по которой ты взялся за него, и сама вещь. Можно сразу обсуждать, что из опыта взять в следующую симуляцию.</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="next">Найти запись</button>
+      <button type="button" class="secondary" id="back" hidden>Назад</button>
+    </div>
+  </div>
+  <aside class="record" id="record" aria-live="polite" aria-label="Что лежит в файлах">
+    <p class="label">Что лежит в файлах</p>
+    <div class="transcript" data-stage="0">
+      <h3>Зацепки для поиска</h3>
+      <p>Цепная реакция, порог, создание миров.</p>
+    </div>
+    <div class="transcript" data-stage="1" hidden>
+      <h3><a href="../../../game-sim-lab/DECISIONS.md">Журнал решений</a></h3>
+      <dl>
+        <dt>28 октября 2026</dt>
+        <dd>Показать пороговую модель наглядно и объяснить, чем она полезна тем, кто строит миры.</dd>
+        <dt>Почему сохранили</dt>
+        <dd>Разбор должен читаться человеком, который впервые видит эту работу.</dd>
+      </dl>
+    </div>
+    <div class="transcript" data-stage="2" hidden>
+      <h3><a href="../../../game-sim-lab/igrushki/who-dances-first/NOTES.md">Запись об опыте</a></h3>
+      <dl>
+        <dt>Что можно открыть</dt>
+        <dd>Описание прототипа, исходный вопрос и правила модели.</dd>
+        <dt>Что можно подхватить</dt>
+        <dd>Использовать тот же механизм в другой симуляции или объяснить его на готовом примере.</dd>
+      </dl>
+    </div>
+  </aside>
+</section>
+<section class="takeaway" id="arrangement">
+  <h2>Что хранит Сад</h2>
+  <p class="lede">У каждого проекта есть рабочие файлы, которыми пользуются разные помощники. Чтобы продолжить работу, им нужны три вещи.</p>
+  <div class="parts">
+    <article><h3>Замысел</h3><p>Что мы делаем и зачем. Помогает понять, к какому проекту относится старая мысль.</p></article>
+    <article><h3>Текущее состояние</h3><p>Что уже можно открыть или попробовать и где остановились.</p></article>
+    <article><h3>Журнал решений</h3><p>Что выбрали и почему. Именно здесь сохранился октябрьский вопрос.</p></article>
+  </div>
+</section>
+<footer>Рабочий макет Fanar Labs</footer>
+</main>
+<script>
+const stages = [...document.querySelectorAll('[data-stage]')];
+const next = document.querySelector('#next');
+const back = document.querySelector('#back');
+const labels = ['Найти запись', 'Вернуть прототип', 'Начать заново'];
+let current = 0;
+function show(stage) {
+  current = stage;
+  for (const element of stages) {
+    element.hidden = Number(element.dataset.stage) !== current;
+  }
+  next.textContent = labels[current];
+  if (current === 0 && document.activeElement === back) next.focus();
+  back.hidden = current === 0;
+}
+next.addEventListener('click', () => show((current + 1) % labels.length));
+back.addEventListener('click', () => show(current - 1));
+</script>
+</body>
+</html>

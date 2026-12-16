@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="840" viewBox="0 0 960 840">
+<style>
+  .bg{fill:#faf9f5}
+  .t{fill:#1f1e1b;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sans-serif;font-size:12.5px}
+  .m{fill:#6b6a64;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sans-serif;font-size:12px}
+  .h{fill:#1f1e1b;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sans-serif;font-size:15px;font-weight:700}
+  .ti{fill:#1f1e1b;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sans-serif;font-size:21px;font-weight:700}
+  .bt{fill:#1f1e1b;font-family:-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,Roboto,&quot;Helvetica Neue&quot;,Arial,sans-serif;font-size:14px;font-weight:700}
+  .bx{fill:#f1efe8;stroke:#d6d3c8;stroke-width:1}
+  .a{fill:#2f8f83}
+  .b{fill:#d9912b}
+  .ln{stroke:#1f1e1b;stroke-width:3}
+  .ld{stroke:#1f1e1b;stroke-width:2;stroke-dasharray:5 4}
+  @media (prefers-color-scheme:dark){
+    .bg{fill:#1b1b19}
+    .t,.h,.ti,.bt{fill:#ebe9e2}
+    .m{fill:#a09e96}
+    .bx{fill:#262521;stroke:#45443e}
+    .a{fill:#3aa596}
+    .b{fill:#e3a044}
+    .ln,.ld{stroke:#ebe9e2}
+  }
+</style>
+  <rect class="bg" x="0" y="0" width="960" height="840"/>
+  <text class="ti" x="40" y="44">Язык и границы — что считал бы движок</text>
+  <text class="m" x="40" y="68">идея автора 22.09.2026 · game-sim-lab · черновик устройства, не решение</text>
+  <text class="h" x="40" y="108">1 · Как граница становится линией языка — одно слово, 30 сёл в ряд</text>
+  <rect class="a" x="700" y="97" width="12" height="12" rx="2"/>
+  <text class="m" x="717" y="108">так</text>
+  <rect class="b" x="760" y="97" width="12" height="12" rx="2"/>
+  <text class="m" x="777" y="108">иначе</text>
+  <text class="t" x="40" y="140">до границы: слово меняется постепенно, посередине широкая полоса, где говорят и так, и иначе</text>
+  <rect class="a" x="40" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="68" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="96" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="124" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="152" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="180" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="208" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="236" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="264" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="292" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="320" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="348" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="376" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="404" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="432" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="460" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="488" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="516" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="544" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="572" y="150" width="24" height="24" rx="4"/>
+  <rect class="a" x="600" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="628" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="656" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="684" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="712" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="740" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="768" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="796" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="824" y="150" width="24" height="24" rx="4"/>
+  <rect class="b" x="852" y="150" width="24" height="24" rx="4"/>
+  <text class="t" x="40" y="206">граница стоит 150 лет: переход съехал на неё — школа, армия, газеты, радио тянут к норме своей страны</text>
+  <rect class="a" x="40" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="68" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="96" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="124" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="152" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="180" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="208" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="236" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="264" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="292" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="320" y="216" width="24" height="24" rx="4"/>
+  <rect class="a" x="348" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="376" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="404" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="432" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="460" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="488" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="516" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="544" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="572" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="600" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="628" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="656" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="684" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="712" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="740" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="768" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="796" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="824" y="216" width="24" height="24" rx="4"/>
+  <rect class="b" x="852" y="216" width="24" height="24" rx="4"/>
+  <line class="ln" x1="374" y1="210" x2="374" y2="246"/>
+  <text class="m" x="374" y="262" text-anchor="middle">граница</text>
+  <text class="t" x="40" y="288">границу стёрли: линия держится ещё поколениями — шрам (🔶 по рейнским говорам; есть и другое объяснение — города)</text>
+  <rect class="a" x="40" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="68" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="96" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="124" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="152" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="180" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="208" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="236" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="264" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="292" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="320" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="348" y="298" width="24" height="24" rx="4"/>
+  <rect class="a" x="376" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="404" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="432" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="460" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="488" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="516" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="544" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="572" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="600" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="628" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="656" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="684" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="712" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="740" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="768" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="796" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="824" y="298" width="24" height="24" rx="4"/>
+  <rect class="b" x="852" y="298" width="24" height="24" rx="4"/>
+  <line class="ld" x1="374" y1="292" x2="374" y2="328"/>
+  <text class="m" x="374" y="344" text-anchor="middle">старая граница</text>
+  <text class="m" x="40" y="372">✅ так было: клевский говор (от Дуйсбурга до Неймегена) в начале XIX века разрезала граница —</text>
+  <text class="m" x="40" y="389">теперь голландская сторона сползает к голландскому, немецкая — к немецкому · ✅ Кубань, 1932: школы переведены на русский</text>
+  <text class="h" x="40" y="430">2 · Что каждый год тянет каждое село</text>
+  <rect class="bx" x="40" y="444" width="272" height="128" rx="8"/>
+  <text class="bt" x="54" y="468">соседи</text>
+  <text class="t" x="54" y="490">слова перетекают к соседям —</text>
+  <text class="t" x="54" y="508">волнами, через границы семей</text>
+  <text class="t" x="54" y="526">языков; горы, реки и границы</text>
+  <text class="t" x="54" y="544">государств тормозят поток</text>
+  <rect class="bx" x="344" y="444" width="272" height="128" rx="8"/>
+  <text class="bt" x="358" y="468">крыша — норма государства</text>
+  <text class="t" x="358" y="490">школа, армия, канцелярия, церковь,</text>
+  <text class="t" x="358" y="508">газеты, потом радио и ТВ;</text>
+  <text class="t" x="358" y="526">сила растёт по эпохам: слабая до</text>
+  <text class="t" x="358" y="544">XIX века, сильная после школы</text>
+  <rect class="bx" x="648" y="444" width="272" height="128" rx="8"/>
+  <text class="bt" x="662" y="468">города</text>
+  <text class="t" x="662" y="490">большой город тянет округу;</text>
+  <text class="t" x="662" y="508">новое слово прыгает из города</text>
+  <text class="t" x="662" y="526">в город, потом растекается</text>
+  <text class="t" x="662" y="544">по сёлам вокруг</text>
+  <text class="m" x="40" y="594">позже: переселения — люди уносят говор с собой · политика крыши — тянуть к «большому» языку или строить свою норму</text>
+  <rect class="bx" x="40" y="612" width="424" height="78" rx="8"/>
+  <text class="bt" x="54" y="636">рычаг</text>
+  <text class="t" x="54" y="658">двигаешь границы государств · ускоряешь время</text>
+  <rect class="bx" x="496" y="612" width="424" height="78" rx="8"/>
+  <text class="bt" x="510" y="636">сигнал</text>
+  <text class="t" x="510" y="658">карта по выбранному слову · линии, где слово меняется;</text>
+  <text class="t" x="510" y="676">пучок линий = языковая граница · шрамы старых границ</text>
+  <text class="bt" x="40" y="728">Живой пример — слово «воздух», с него началась идея</text>
+  <text class="t" x="40" y="750">powietrze · повітря · паветра — одно народное слово «по-ветер»; в русском было своё «поветрие» (устар. «воздух»)</text>
+  <text class="t" x="40" y="768">рус. воздух — из церковного книжного языка; «поветрие» осталось в значениях «мор» и «мода»</text>
+  <text class="t" x="40" y="786">чеш. vzduch — 1811: Юнгман взял русское слово для перевода Мильтона, своё povětří вытеснено; словаки взяли у чехов</text>
+  <text class="t" x="40" y="804">хорв. zrak / серб. vazduh — один язык, две государственные нормы, два слова</text>
+  <text class="m" x="40" y="826">граница этого слова идёт не по родству языков — её провели крыши: церковь, строители чешской нормы, государства</text>
+</svg>

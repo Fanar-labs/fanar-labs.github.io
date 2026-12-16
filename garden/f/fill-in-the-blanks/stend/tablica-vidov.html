@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Стенд: виды упражнения таблицей (макеты 28.09)</title>
+<style>
+  /* Макеты 28.09 по слову автора: «форматы заданий — тайлы по два на ряд, выглядит дезорганизовано… у каждого типа картинка, название и ещё
+     что-то — это подходит под формат таблицы, одно под другим… панель узкая — можно расширить, отобрав место у листа». Окно листа как в
+     расширении (лист слева, колонка настроек справа), материал — дизайн-код dizajn/KOD.md. ?v=a · b · c. Картинки видов — настоящие,
+     из extension/panel.js (CARD_PIC). Это макет: ничего не сохраняет. */
+  :root{--sys:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+  html,body{margin:0;height:100%;overflow:hidden;background:#dfe4d8;font:14px/1.45 var(--sys);color:#1d1c17}
+  .pv{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .pvbar{display:flex;justify-content:space-between;align-items:center;padding:7px 12px 7px 16px;background:#f7f2e7;border-bottom:1px solid #d6cfbf}
+  .pvbar b{font-size:14.5px}.pvbar i{font-style:normal;color:#8a8579}
+  .body{display:grid;min-height:0;grid-template-columns:minmax(0,1fr) var(--col)}
+  .main{display:flex;flex-direction:column;align-items:center;padding:10px 40px 14px;min-width:0}
+  .thumbs{display:flex;gap:10px;margin-bottom:8px}.thumbs span{width:44px;height:58px;background:#fff;border:1px solid #cfc9bb;border-radius:3px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+  .thumbs span.on{outline:2px solid #8fb27d}
+  .sheet{flex:none;height:calc(100vh - 200px);width:auto;aspect-ratio:210/297;max-width:100%;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.2);padding:5% 6%;box-sizing:border-box;
+    font:11px/1.9 Helvetica,Arial,sans-serif;color:#222;overflow:hidden}
+  .sheet h3{font-size:15px;margin:0}.sheet .ins{font-style:italic;font-size:10px;margin:0 0 6px}
+  .sheet .bank{border:1px solid #333;padding:3px 8px;margin:6px 0 10px;word-spacing:14px;font-size:10px}
+  .sheet .g{display:inline-block;width:62px;border-bottom:1px solid #333;height:10px}.sheet sup{font-size:7px}
+  /* колонка настроек */
+  .col{position:relative;background:linear-gradient(90deg,#8a6a45,#a78257 40%,#8a6a45) left/9px 100% no-repeat,#e7e0d0;padding:10px 12px 12px 21px;
+    overflow:auto;border-left:1px solid #6f5536}
+  .tabs{display:flex;gap:4px;padding-left:4px}.tabs span{flex:1;height:34px;border-radius:9px 9px 0 0;background:#d9d1c0;border:1px solid #c9bfab;border-bottom:0;
+    display:grid;place-items:center;color:#6f6a5c;font-size:15px}.tabs span.on{background:#eef3e8;color:#2f4a26;position:relative;top:1px}
+  .mod{background:#eef3e8;border:1px solid #c9d6bd;border-radius:0 10px 10px 10px;padding:10px 10px 12px}
+  .cap{font:700 10.5px/1.2 var(--sys);letter-spacing:.9px;text-transform:uppercase;color:#6f7a64;margin:2px 2px 8px}
+  .grp{font:700 9px/1.2 var(--sys);letter-spacing:.8px;text-transform:uppercase;color:#8a8579;margin:10px 2px 5px;display:flex;gap:6px;align-items:center}
+  .grp:after{content:"";flex:1;border-top:1px dashed #c9bfab}
+  /* клавиша-строка */
+  .key{display:grid;align-items:center;gap:0 10px;width:100%;box-sizing:border-box;text-align:left;cursor:pointer;font:inherit;color:inherit;
+    border:1px solid #cbbfa7;border-radius:9px;background:linear-gradient(180deg,#fffdf7,#f1eadc);box-shadow:0 2px 0 #c9bca3,0 1px 0 #fff inset;padding:5px 10px 5px 8px;margin:0 0 7px}
+  .key.on{background:linear-gradient(180deg,#f3f8ee,#d9e8cd);border-color:#8fb27d;box-shadow:0 0 0 #c9bca3,0 1px 0 #fff inset;transform:translateY(2px);margin-bottom:9px}
+  .key.off{opacity:.55;cursor:default}
+  .led{width:7px;height:7px;border-radius:50%;background:#cfc4ad}.key.on .led{background:#46c233;box-shadow:0 0 6px 1px rgba(70,194,51,.7)}
+  .pic{width:64px;height:36px;color:#1d1c17}.pic svg{width:64px;height:36px;display:block}.key.off .pic{color:#8a8579}
+  .nm{font:700 11px/1.15 var(--sys);letter-spacing:.7px;text-transform:uppercase;color:#3b3a32}.key.on .nm{color:#2f4a26}
+  .fit{font:600 10px/1.2 var(--sys);color:#5b7152;margin-top:3px}.fit.part{color:#a4573a}.fit.none{color:#8a8579}
+  .var{font:500 10.5px/1.2 var(--sys);color:#6f6a5c}
+  /* ползунок вариантов (упрощённо: паз, ручка, подписи, клин) */
+  .vs{margin:4px 2px 2px;padding:8px 6px 4px;border-top:1px dashed #c9d6bd}
+  .vs .lb{display:flex;justify-content:space-between;font:600 10px/1.2 var(--sys);color:#6f6a5c;margin-bottom:6px}.vs .lb b{color:#2f4a26}
+  .vs .rail{position:relative;height:6px;border-radius:3px;background:#cfc4ad;box-shadow:inset 0 1px 1px rgba(0,0,0,.2);margin:0 8px}
+  .vs .knob{position:absolute;top:-6px;width:18px;height:18px;margin-left:-9px;border-radius:5px;background:linear-gradient(180deg,#fffdf7,#e9e1cf);
+    border:1px solid #b9ab8f;box-shadow:0 1px 2px rgba(0,0,0,.25)}
+  .vs .ramp{height:5px;margin:8px 8px 0;background:linear-gradient(90deg,transparent,#d9c9a8);clip-path:polygon(0 100%,100% 0,100% 100%)}
+  .keys2{display:flex;gap:6px;margin:4px 0 2px}.keys2 span{flex:1;text-align:center;font:600 10.5px/1 var(--sys);padding:7px 4px;border-radius:7px;border:1px solid #cbbfa7;
+    background:linear-gradient(180deg,#fffdf7,#f1eadc);box-shadow:0 2px 0 #c9bca3}.keys2 span.on{background:linear-gradient(180deg,#f3f8ee,#d9e8cd);border-color:#8fb27d;color:#2f4a26;box-shadow:none;transform:translateY(2px)}
+  /* A и B: строка — светодиод · картинка · имя и «сколько слов» */
+  .v-a .key,.v-b .key{grid-template-columns:7px 64px minmax(0,1fr)}
+  .v-b .key.on{grid-template-columns:7px 64px minmax(0,1fr)}
+  .v-b .key.on .vs{grid-column:1/-1}
+  /* C: таблица в широкой колонке — шапка и столбцы */
+  .v-c .thead,.v-c .key{grid-template-columns:7px 64px minmax(0,1.1fr) minmax(0,1fr) 44px}
+  .v-c .thead{display:grid;gap:0 10px;padding:0 10px 4px 8px;font:700 8.5px/1.2 var(--sys);letter-spacing:.8px;text-transform:uppercase;color:#8a8579}
+  .v-c .num{font:700 12px/1 var(--sys);color:#5b7152;text-align:right}.v-c .num.part{color:#a4573a}.v-c .num.none{color:#8a8579}
+  .v-c .key.on .vs{grid-column:1/-1}
+  .note{position:fixed;left:12px;bottom:12px;max-width:520px;background:rgba(29,28,23,.86);color:#f3efe6;font:12px/1.45 var(--sys);padding:8px 11px;border-radius:9px}
+  .note b{color:#bff0b0}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="pv">
+  <div class="pvbar"><b>The sheet as it will print</b><i>✕</i></div>
+  <div class="body">
+    <div class="main">
+      <div class="thumbs"><span class="on"></span><span></span></div>
+      <div class="sheet">
+        <h3>My City Has Changed</h3>
+        <p class="ins">Fill in the gaps with the words from the box. There is one example.</p>
+        <div class="bank">busier disappeared faster market buildings better bought</div>
+        My city has <sup>(0)</sup> <u>changed</u> a lot since I was a child. When I was young, people <sup>(1)</sup> <span class="g"></span> food at the <sup>(2)</sup> <span class="g"></span>.<br>
+        Now there are modern <sup>(3)</sup> <span class="g"></span> everywhere, and the old houses have <sup>(4)</sup> <span class="g"></span>. The streets are <sup>(5)</sup> <span class="g"></span>
+        and the air is not as clean as it used to be.<br>However, some things are <sup>(6)</sup> <span class="g"></span>. There is a new park near my house, and the buses are
+        <sup>(7)</sup> <span class="g"></span> than before.
+      </div>
+    </div>
+    <div class="col"><div class="tabs"><span class="on">✎</span><span>▤</span></div><div class="mod" id="mod"></div></div>
+  </div>
+</div>
+<div class="note" id="note"></div>
+<script>
+(function () {
+  var v = (new URLSearchParams(location.search).get('v') || 'a').toLowerCase();
+  // виды, как в панели: id, имя, группа (что делает ученик), сколько слов годится из 8, варианты
+  var T = [
+    { id: 'box', nm: 'Box', g: 'w', k: 8, vars: ['in order', 'mixed', '+ extra'], sl: 1, line: 1 },
+    { id: 'letters', nm: 'First letter', g: 'w', k: 8, vars: ['mixed up', 'first + length', 'first only'], sl: 1, line: 1 },
+    { id: 'open', nm: 'Empty', g: 'w', k: 8, vars: ['your picks', 'every 7th'], sl: 0 },
+    { id: 'choice', nm: 'Choice', g: 'w', k: 7, vars: ['3 options'], sl: 0 },
+    { id: 'brackets', nm: 'Brackets', g: 'f', k: 7, vars: ['(go)'], sl: 0 },
+    { id: 'basebox', nm: 'Base forms', g: 'f', k: 7, vars: ['no extra', '+ extra'], sl: 0, line: 1 },
+    { id: 'formation', nm: 'Word formation', g: 'f', k: 0, vars: ['root in capitals'], sl: 0 }
+  ];
+  var ON = 'box', N = 8;
+  var GRP = { w: 'Find the word', f: 'Change the form' };
+  var W = { a: 286, b: 286, c: 404 }[v] || 286;
+  document.documentElement.style.setProperty('--col', W + 'px');
+  fetch('../extension/panel.js').then(function (r) { return r.text(); }).then(function (src) {
+    var m = src.match(/var CARD_PIC = (\{[\s\S]*?\n  \});/);
+    var PIC = m ? new Function('return ' + m[1])() : {};
+    draw(PIC);
+  });
+  function fit(t) { return t.k === N ? ['all ' + N + ' words', ''] : t.k ? [t.k + ' of ' + N + ' words', 'part'] : ['0 of ' + N + ' words', 'none']; }
+  function slider(t) {
+    if (t.vars.length < 2) return '';
+    if (!t.line) return '<div class="vs"><div class="keys2">' + t.vars.map(function (x, i) { return '<span class="' + (i === t.sl ? 'on' : '') + '">' + x + '</span>'; }).join('') + '</div></div>';
+    var n = t.vars.length, i = t.sl;
+    return '<div class="vs"><div class="lb">' + t.vars.map(function (x, j) { return j === i ? '<b>' + x + '</b>' : '<span>' + x + '</span>'; }).join('') + '</div>' +
+      '<div class="rail"><span class="knob" style="left:' + (100 * i / (n - 1)) + '%"></span></div><div class="ramp"></div></div>';
+  }
+  function row(t, PIC, extra) {
+    var f = fit(t), on = t.id === ON, off = !t.k;
+    return '<div class="key' + (on ? ' on' : '') + (off ? ' off' : '') + '"><span class="led"></span><span class="pic">' + (PIC[t.id] || '') + '</span>' + extra(t, f, on) + '</div>';
+  }
+  function draw(PIC) {
+    var h = '<div class="cap">Exercise type</div>', mod = document.getElementById('mod'), note = document.getElementById('note');
+    mod.className = 'mod v-' + v;
+    var nmFit = function (t, f) { return '<span><div class="nm">' + t.nm + '</div><div class="fit ' + f[1] + '">' + f[0] + '</div></span>'; };
+    if (v === 'a') {
+      h += T.map(function (t) { return row(t, PIC, nmFit); }).join('') + slider(T[0]);
+      note.innerHTML = '<b>A · список клавиш</b> — та же колонка 286 px. Семь видов одной колонкой: светодиод · картинка · имя и «сколько слов подходит». ' +
+        'Варианты выбранного вида — ползунком под списком, как сейчас.';
+    } else if (v === 'b') {
+      ['w', 'f'].forEach(function (g) {
+        h += '<div class="grp">' + GRP[g] + '</div>' + T.filter(function (t) { return t.g === g; }).map(function (t) {
+          return row(t, PIC, function (t, f, on) { return nmFit(t, f) + (on ? slider(t) : ''); });
+        }).join('');
+      });
+      note.innerHTML = '<b>B · две группы по действию ученика</b> — колонка 286 px. «Find the word» (ученик вспоминает или выбирает слово) и «Change the form» ' +
+        '(ставит данное слово в форму) — классификация из пульта 25.09. Варианты раскрываются внутри выбранной строки — настройка рядом с тем, что меняет.';
+    } else {
+      h += '<div class="thead"><span></span><span></span><span>Type</span><span>Version</span><span style="text-align:right">Fits</span></div>';
+      ['w', 'f'].forEach(function (g) {
+        h += '<div class="grp">' + GRP[g] + '</div>' + T.filter(function (t) { return t.g === g; }).map(function (t) {
+          return row(t, PIC, function (t, f, on) {
+            return '<span class="nm">' + t.nm + '</span><span class="var">' + (t.vars.length > 1 ? t.vars[t.sl] + ' <i style="color:#a39c8c;font-style:normal">· ' + t.vars.length + '</i>' : t.vars[0]) + '</span>' +
+              '<span class="num ' + f[1] + '">' + t.k + '/' + N + '</span>' + (on ? slider(t) : '');
+          });
+        }).join('');
+      });
+      note.innerHTML = '<b>C · таблица в широкой колонке</b> — 404 px (лист теряет пустые поля по бокам, сам не мельчает). Столбцы: картинка · вид · вариант · ' +
+        'сколько слов подходит. Группы как в B; варианты — внутри выбранной строки.';
+    }
+    mod.innerHTML = h;
+  }
+})();
+</script>
+</body>
+</html>

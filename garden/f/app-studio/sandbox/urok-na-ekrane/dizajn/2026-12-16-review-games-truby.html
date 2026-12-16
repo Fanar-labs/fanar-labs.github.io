@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review Games: трубы и первый экран</title>
+<style>
+:root{color-scheme:light;--bg:#eceadf;--paper:#fcfbf7;--ink:#1c2722;--ink2:#58665f;--line:#dcdccf;--wire:#35564b;--lamp:#ffcf3d;--lampS:#9a6d00;--off:#98a19b;--page:#1f4a40;
+ --u:#1f6fd1;--k:#e0642a;--s:#7a4fd6;--v:#00957a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1500px;margin:0 auto;padding:10px 18px 60px}
+.top{display:flex;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin:0 4px 8px}
+h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em}
+nav{margin-left:auto;display:flex;gap:4px 16px;flex-wrap:wrap}
+nav a{color:var(--ink2);text-decoration:none;font-size:14px}nav a:hover{color:var(--ink);text-decoration:underline}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px 16px;margin:0 0 20px;scroll-margin-top:8px}
+h2{font-size:21px;line-height:1.2;margin:4px 0 2px;letter-spacing:-.01em}h3{font-size:16px;margin:18px 0 8px}
+.lead{margin:0 0 12px;color:var(--ink2);max-width:90ch}.lead b{color:var(--ink)}
+/* the controls of the scheme */
+.ctl{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:0 0 4px;min-height:42px}
+.seg{display:inline-flex;background:#e7e6da;border-radius:10px;padding:3px}
+.seg button{font:600 13.5px/1 inherit;font-family:inherit;border:0;background:none;color:var(--ink2);padding:8px 11px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.16)}
+.seg button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #d9692c;outline-offset:2px}
+.seg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+#cap{margin:0;font-size:14px;color:var(--ink);flex:1 1 320px;min-width:0}
+svg#sv{display:block;width:100%;height:auto}
+svg text{fill:var(--ink)}
+.t1{font-size:15.5px;font-weight:700}.t2{font-size:12.8px;font-weight:500;fill:var(--ink2)!important}.num{font-size:16px;font-weight:800;text-anchor:end;font-variant-numeric:tabular-nums}
+.hd{font-size:11.5px;font-weight:700;letter-spacing:.07em;fill:var(--ink2)!important}.lb{font-size:12px;font-weight:650;text-anchor:middle}
+.r1{font-size:14.5px;font-weight:700}.r2{font-size:12.8px;font-weight:500;fill:var(--ink2)!important}
+.wire{stroke:var(--wire);stroke-linecap:butt;transition:stroke-width .5s}
+.rung{cursor:default;transition:opacity .25s}.dot,.bus,.buslab,.doorg{transition:opacity .25s}
+.dim{opacity:.13}
+.hit{fill:transparent}.rung:hover .hit,.rung:focus .hit{fill:rgba(217,105,44,.09)}.rung:focus{outline:none}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--ink2);margin:6px 4px 0;align-items:center}
+.leg svg{vertical-align:-6px;margin-right:6px}
+.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+.cuts a{display:flex;gap:10px;align-items:flex-start;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px}
+.cuts a:hover{border-color:var(--ink2)}.cuts b{display:block}.cuts span span{color:var(--ink2);font-size:14px}
+.no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font:800 14px/24px inherit;font-family:inherit;text-align:center}
+#tip{position:fixed;z-index:9;max-width:360px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.2);padding:11px 13px;font-size:13.5px;pointer-events:none}
+#tip[hidden]{display:none}#tip b.h{font-size:15px}#tip table{border-collapse:collapse;margin:6px 0;width:100%}#tip td,#tip th{padding:1px 0 1px 12px;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+#tip th{color:var(--ink2);font-size:12px}#tip td:first-child,#tip th:first-child{text-align:left;padding-left:0}#tip p{margin:5px 0 0;color:var(--ink2)}#tip p b{color:var(--ink)}
+/* the panel of lamps */
+.head{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}.head .lead{margin:0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.bcol{display:flex;flex-direction:column;gap:12px}.bcol .sub:last-child{flex:1}
+.sub{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px 12px}
+.sub h4{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px}.sub h4 em{font-style:normal;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}
+.meter{height:7px;border-radius:4px;background:#e3e4dc;margin:6px 0 9px;overflow:hidden}.meter i{display:block;height:100%;background:var(--lamp);border-right:2px solid #fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #d3d5cb;border-radius:9px;padding:4px 9px;font-size:13.5px;background:#f4f4ee;color:var(--ink2);transition:opacity .2s}
+.pill::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--off);background:#fff}
+.pill.on{background:#fff3c6;border-color:#e0b63c;color:var(--ink);font-weight:600}
+.pill.on::before{border-color:var(--lampS);background:var(--lamp);box-shadow:0 0 0 3px rgba(255,207,61,.45)}
+.pill em{font-style:normal;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}
+.pill.rest{background:none;border-style:dashed}.pill.rest::before{display:none}
+.pill.dim{opacity:.2}
+.stairs{display:grid;grid-template-columns:repeat(6,1fr);align-items:end;gap:0}
+.st{border-top:5px solid var(--wire);background:#e9eee6;padding:10px 10px 12px;border-right:1px solid #fff}
+.st b{display:block;margin-bottom:7px;font-size:14px}.st:nth-child(1){height:156px}.st:nth-child(2){height:176px}.st:nth-child(3){height:196px}.st:nth-child(4){height:216px}.st:nth-child(5){height:236px}.st:nth-child(6){height:256px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.two p{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+/* frames */
+.row3{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:8px;align-items:start}
+.row3>i{font-style:normal;font-size:26px;color:var(--ink2);align-self:center;text-align:center}
+figure{margin:0;min-width:0}figure a{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid #c9ccc0}
+figure img{display:block;width:100%;height:auto}figcaption{font-size:14px;margin-top:5px}
+.bx{position:absolute;border:3px solid #e0322b;border-radius:8px;box-shadow:0 0 0 1.5px #fff,inset 0 0 0 1.5px #fff}.bx b{position:absolute;left:50%;top:-15px;margin-left:-12px;width:24px;height:24px;border-radius:50%;background:#e0322b;color:#fff;font-size:14px;line-height:24px;text-align:center;box-shadow:0 0 0 2px #fff}.bx.dn b{top:auto;bottom:-15px}
+.strip{position:relative;margin:4px 0 26px}.strip img{display:block;width:100%;height:auto;border-radius:18px}.strip+.lbl{margin-top:0}.lbl{font-weight:700;margin:14px 0 14px}
+.want{border:1px dashed #b9bdaf;border-radius:12px;padding:12px 14px;align-self:stretch}.want b{display:block;margin-bottom:6px}.want ul{margin:0;padding-left:18px}.want li{margin:4px 0}
+.want a{color:inherit}
+.stack{display:flex;gap:2px;margin:6px 0 6px}
+.stack div{border-top:6px solid #a9b0aa;background:#edeee7;padding:6px 8px;font-size:13.5px;min-width:0;line-height:1.25}.stack b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+table.eye{border-collapse:collapse;width:100%;margin:6px 0 0}.eye th,.eye td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}.eye th{color:var(--ink2);font-size:13px;font-weight:600;border-top:0;padding-bottom:4px}
+.eye svg{vertical-align:-6px;margin-right:7px}.eye td:first-child{font-weight:700;white-space:nowrap}.eye i.c{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cols h3{margin:6px 0 8px}.cat .no{display:inline-block;width:22px;height:22px;line-height:22px;font-size:13px;margin-right:7px}.cols ol{margin:10px 0 0;padding:0;list-style:none}.cols li{display:flex;gap:9px;margin:7px 0}.cols li .no{width:22px;height:22px;line-height:22px;font-size:13px}
+.mk{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:#e0322b;color:#fff;font:800 14px/26px inherit;font-family:inherit;text-align:center;box-shadow:0 0 0 2px #fff}
+.no.red{background:#e0322b}
+.go{display:inline-block;background:var(--page);color:#fff!important;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:700}
+details{color:var(--ink2);font-size:14px;margin:0 6px}details li{margin:4px 0}summary{cursor:pointer}
+@media (max-width:1080px){.board{grid-template-columns:repeat(2,1fr)}.cuts,.two,.cols{grid-template-columns:1fr}.row3{grid-template-columns:1fr}.row3>i{display:none}.stairs{grid-template-columns:repeat(2,1fr)}.st{height:auto!important}.wrapsv{overflow-x:auto}svg#sv{min-width:980px}}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:1080px){.shots{grid-template-columns:1fr}}
+.need{margin-top:12px}code{font-size:13px}
+</style>
+<style>
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:6px 0 0}
+table.el td:nth-child(3){color:var(--ink2)}table.el td:first-child{white-space:normal;width:30%}
+.need{border:1px dashed #b9bdaf;border-radius:12px;padding:10px 14px;margin-top:14px}.need b{display:block;margin-bottom:4px}.need ul{margin:0;padding-left:18px}.need li{margin:4px 0}
+@media (max-width:1080px){.shots{grid-template-columns:1fr}}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media (max-width:1080px){.shots{grid-template-columns:1fr}}
+.need{margin-top:12px}code{font-size:13px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><main>
+<div class="top"><h1>Review Games: какие поиски сюда ведут и каким должен быть первый экран</h1>
+ <nav><a href="#shema">1. Схема</a><a href="#put">2. Главный путь</a><a href="#ekran">3. Где на экране</a><a href="#elementy">4. Каждый элемент</a></nav></div>
+
+<section id="shema" aria-label="Схема">
+ <div class="ctl">
+  <div class="seg" id="who" role="group" aria-label="Какой класс показать"><button type="button" data-w="" aria-pressed="true">Все</button><button type="button" data-w="m" aria-pressed="false"><i style="background:var(--u)"></i>6–8</button><button type="button" data-w="h" aria-pressed="false"><i style="background:var(--k)"></i>9–12</button><button type="button" data-w="ap" aria-pressed="false"><i style="background:var(--s)"></i>AP-экзамены</button><button type="button" data-w="x" aria-pressed="false"><i style="background:var(--v)"></i>Класс не назван</button></div>
+  <p id="cap" aria-live="polite"></p>
+ </div>
+ <div class="wrapsv"><svg id="sv" viewBox="0 0 1400 652" role="group" aria-label="Схема: для какого класса ищут, что ищут, видно ли это на первом экране, что есть на экране игры и что находят"></svg></div>
+ <div class="leg"><span><svg width="26" height="22" viewBox="-14 -11 28 22"><g id="lgon"></g></svg>горит — да</span><span><svg width="26" height="22" viewBox="-14 -11 28 22"><g id="lghalf"></g></svg>вполсилы — частью</span><span><svg width="26" height="22" viewBox="-14 -11 28 22"><g id="lgoff"></g></svg>погасла — нет</span>
+  <span><svg width="40" height="16" viewBox="0 0 40 16"><path d="M0 8h18" stroke="var(--wire)" stroke-width="3"/><path d="M22 8h18" stroke="var(--wire)" stroke-width="12"/></svg>толщина провода — сколько ищут</span>
+  <span><svg width="40" height="16" viewBox="0 0 40 16"><path d="M0 8h40" stroke="var(--lampS)" stroke-width="3" stroke-dasharray="7 5"/></svg>поиском не измерить — видно в голосах</span>
+  <span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="var(--ink)"/></svg>в основном этот класс</span><span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.5" fill="#fff" stroke="var(--ink)" stroke-width="3"/></svg>тоже бывает</span></div>
+ <div class="cuts">
+  <a href="#ekran"><span class="no">1</span><span><b>Выбор игры</b><span>Самая толстая труба. Пять игр картинками есть только на обложке, а на экране игры выбор сжат до «Trashketball ▾» внизу.</span></span></a>
+  <a href="#ekran"><span class="no">2</span><span><b>Предмет и AP</b><span>Предмет виден только за кнопкой. Экзамены AP — 1 300 поисков, а наборов AP нет.</span></span></a>
+  <a href="#ekran"><span class="no">3</span><span><b>Как пройдёт в классе</b><span>На обложке неподвижная картинка и три шага. Раунда в классе не видно (правило 43).</span></span></a>
+ </div>
+</section>
+
+<section id="put">
+ <h2>Главный путь и первый экран</h2>
+ <div class="cols">
+  <div>
+   <h3>Что видно по трубам</h3>
+   <ol>
+    <li><span class="no">✓</span><span><b>Целевое действие — ▶ Play.</b> Игра идёт на экране класса с вопросами учителя. Запасные выходы — PowerPoint, Answer key, карточки Quiz Quiz Trade.</span></li>
+    <li><span class="no">✓</span><span><b>Три толстые трубы ведут к одному.</b> <span id="tri"></span> Все кончаются двумя ответами — «во что играем» и «какие вопросы», — а потом Play.</span></li>
+    <li><span class="no">✓</span><span><b>Оба ответа уже стоят по умолчанию:</b> Trashketball (самая искомая игра) и 20 вопросов Math (самый искомый предмет вне AP). Значит, самый прямой путь — один клик: Play.</span></li>
+    <li><span class="no red">✗</span><span><b>Сейчас пути два клика, и первый — пустой.</b> На обложке ни одного элемента инструмента: Make the game → и только потом Play. Тот, кто пришёл с главной (<code>?g=trash</code>), обложку уже пропускает.</span></li>
+   </ol>
+  </div>
+  <div>
+   <h3>Обложка по трубам</h3>
+   <ol>
+    <li><span class="no">1</span><span><b>Пять картинок игр</b> служат выбору — самой толстой трубе. Оставить, но перенести на экран игры полоской сверху.</span></li>
+    <li><span class="no">3</span><span><b>Картинка и три шага</b> служат «понять, как идёт». Заменить демонстрацией раунда (правило 43).</span></li>
+    <li><span class="no red">✗</span><span><b>Make the game →</b> служит только переходу. Строки на схеме у неё нет — убрать вместе с обложкой.</span></li>
+   </ol>
+   <div class="want" style="margin-top:12px"><b>Предлагаю: первым экраном — экран игры</b><ul>
+    <li>Сверху — полоска из пяти игр картинками вместо «Trashketball ▾» внизу (1).</li>
+    <li>Справа, на месте неподвижного слайда «What the class sees», — фильм раунда выбранной игры: класс, учитель и экран, на котором стоят вопросы самого учителя. Слайды ‹ › остаются вторым видом той же рамки (3).</li>
+    <li>Вопросы, наборы, ✨, Save и ▶ Play стоят там же, где сейчас. Play виден сразу.</li>
+    <li>Другой вариант — как у Classroom Bingo: слева фильм, справа игра, набор и Play, а список вопросов — за «Edit questions». Он проще на вид, но правка вопросов уходит на шаг глубже.</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="ekran">
+ <h2>Где это на экране</h2>
+ <p class="lead">Песочная версия 4.54, окно 1280 × 800. Слева обложка: её видит тот, кто пришёл из поиска. Справа экран игры за кнопкой Make the game →. Красным — три разрыва со схемы.</p>
+ <div class="shots">
+  <figure><a href="kadry/2026-12-16-review-truby/rg454-1280x800-0.jpg" target="_blank"><img src="kadry/2026-12-16-review-truby/rg454-1280x800-0.jpg" width="1280" height="800" alt="Обложка 4.54: пять игр картинками, Trashketball, три шага, Make the game"><span class="bx" style="left:4.4%;top:11%;width:91%;height:20.5%"><b>1</b></span><span class="bx dn" style="left:4.6%;top:33.8%;width:86%;height:46%"><b>3</b></span></a><figcaption><b>Обложка.</b> 1 — пять игр картинками. 3 — неподвижная картинка и три шага. Других элементов нет, кроме Make the game →.</figcaption></figure>
+  <figure><a href="kadry/2026-12-16-review-truby/rg454-1280x800-1.jpg" target="_blank"><img src="kadry/2026-12-16-review-truby/rg454-1280x800-1.jpg" width="1280" height="800" alt="Экран игры 4.54: тема, наборы, 20 вопросов, What the class sees, Play"><span class="bx dn" style="left:3.6%;top:82.4%;width:16.4%;height:6%"><b>1</b></span><span class="bx" style="left:3.6%;top:32.6%;width:11.8%;height:23.2%"><b>2</b></span><span class="bx" style="left:58%;top:24.2%;width:38.2%;height:37.4%"><b>3</b></span></a><figcaption><b>Экран игры.</b> 1 — выбор игры: «Trashketball ▾» внизу. 2 — наборы по предметам, AP нет. 3 — неподвижный слайд «What the class sees»: здесь может идти фильм раунда.</figcaption></figure>
+ </div>
+</section>
+
+<section id="elementy">
+ <h2>Каждый элемент: кому служит</h2>
+ <p class="lead">Элемент без строки на схеме — кандидат убрать. Строка без элемента — то, чего не хватает.</p>
+ <table class="eye el"><thead><tr><th>Элемент</th><th>Кому служит</th><th>Что с ним делать</th></tr></thead><tbody id="els"></tbody></table>
+ <div class="need"><b>Не хватает</b><ul>
+  <li>Выбора игры на экране игры: картинками, а не «▾» внизу (1).</li>
+  <li>Наборов AP — US History и Government: 1 300 поисков. Это новое содержание, отдельная задача (2).</li>
+  <li>Демонстрации раунда: как игра пройдёт в классе (3, правило 43).</li>
+  <li>Строки, что телефоны ученикам не нужны: так отвечают ищущим «online» (360).</li>
+  <li>Darts и Capture the flag (370 поисков): правила не читали. Connect Four есть только в пробе мейкера.</li></ul></div>
+</section>
+
+<details><summary>Откуда числа и чего мы не знаем</summary><ul>
+ <li>Поиски — Semrush, США, ноябрь 2026: все 72 ключа кластера (выписка 24.11) и четыре голых имени игр из разбора 25.11 (trashketball, quiz quiz trade, grudgeball, how to play trashketball). Платных замеров нет.</li>
+ <li>AP (Advanced Placement) — курсы уровня колледжа в старших классах; в мае по ним экзамен, хорошая оценка засчитывается в колледже. APUSH — AP по истории США, AP Gov — по правительству США.</li>
+ <li>Каждый ключ лёг в одну нужду по словам в нём; сборщик проверяет, что лёг ровно один раз (<code>sborka/sobrat_truby_review.py</code>). Класс — тоже по словам ключа: средняя, старшая, AP. У остальных ключей класса нет.</li>
+ <li>Сезон: trashketball ищут больше всего в апреле, перед тестами — 5 400 против 2 900 в ноябре (DataForSEO, ноябрь 2025 — октябрь 2026).</li>
+ <li>Пунктирные строки поиском не измерить: боли — 11 учительских страниц (разбор 25.11); голоса — сниппеты Reddit; правила для учеников — наука Connect Four 16.12.</li>
+ <li>Лампы — проход по песочной версии 4.54 настоящими касаниями, окно 1280 × 800, 16.12. На сайте сейчас 4.39: обложка та же.</li>
+ <li>Не знаем: что посетители делают на сайте; сколько ищущих «review games» уже знают какую-то игру; кто из 9–12 готовится к AP, а кто нет.</li></ul></details>
+</main>
+<div id="tip" hidden></div>
+<script type="application/json" id="d">{"tot":12790,"v":{"vybor":4680,"predmet":2990,"drugie":630,"nashi":3120,"online":360,"svoi":130,"ne":120,"qqt":880},"a":{"vybor":{"m":550,"h":850,"ap":0,"x":3280},"predmet":{"m":70,"h":40,"ap":1300,"x":1580},"drugie":{"m":0,"h":0,"ap":0,"x":630},"nashi":{"m":0,"h":0,"ap":0,"x":3120},"online":{"m":0,"h":0,"ap":0,"x":360},"svoi":{"m":0,"h":0,"ap":0,"x":130},"ne":{"m":0,"h":0,"ap":0,"x":120},"qqt":{"m":0,"h":0,"ap":0,"x":880}},"top":{"vybor":[["review games",1300,"x"],["review games for high school",480,"h"],["classroom review games",390,"x"],["review games for middle school",390,"m"],["review games for high schoolers",260,"h"],["review games in the classroom",210,"x"],["fun review games",210,"x"]],"predmet":[["apush review games",480,"ap"],["math review games",480,"x"],["ap gov review games",110,"ap"],["ap government review games",110,"ap"],["ap us history review games",110,"ap"],["apush review game",110,"ap"],["math review game",110,"x"]],"drugie":[["darts review game classroom",260,"x"],["capture the flag review game",110,"x"],["connect 4 review game",90,"x"],["connect four review game",90,"x"],["keep or pass review game",40,"x"],["zonk review game",40,"x"]],"nashi":[["trashketball",1900,"x"],["grudgeball",390,"x"],["trashketball review game",260,"x"],["stinky feet review game",210,"x"],["how to play trashketball",140,"x"],["grudgeball review game",110,"x"],["zap review game",110,"x"]],"online":[["classroom review games online",170,"x"],["online classroom review games",90,"x"],["online review games for the classroom",50,"x"],["online review games for students",50,"x"]],"svoi":[["review game maker",90,"x"],["create a review game",40,"x"]],"ne":[["tell me why video game review",70,"x"],["classical conversations review games",50,"x"]],"qqt":[["quiz quiz trade",880,"x"]]},"n":{"vybor":21,"predmet":33,"drugie":6,"nashi":7,"online":4,"svoi":2,"ne":2,"qqt":1}}</script>
+<script>
+(() => {
+'use strict';
+const D = JSON.parse(document.getElementById('d').textContent), $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg', PIC = 'kadry/2026-12-16-review-truby/rg454-1280x800-';
+const E = (n, a, p, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; };
+const H = (n, c, t, p) => { const e = document.createElement(n); if (c) e.className = c; if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; };
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const W = v => 2 + 14 * Math.sqrt(v / 4680);
+let WHO = '';
+function lamp(g, x, y, st, r = 10.5) {
+  const s = E('g', {transform: `translate(${x} ${y})`}, g), on = st === 'on', off = st === 'off', k = off ? 'var(--off)' : 'var(--lampS)', c = r * .7;
+  if (on) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; E('path', {d: `M${(r + 2.8) * Math.cos(a)} ${(r + 2.8) * Math.sin(a)}L${(r + 5.8) * Math.cos(a)} ${(r + 5.8) * Math.sin(a)}`, stroke: '#e0a400', 'stroke-width': 2.4, 'stroke-linecap': 'round'}, s); }
+  E('circle', {r, fill: on ? 'var(--lamp)' : off ? '#efefe8' : '#fff'}, s);
+  if (st === 'half') E('path', {d: `M0 ${-r}A${r} ${r} 0 0 0 0 ${r}Z`, fill: 'var(--lamp)'}, s);
+  E('circle', {r, fill: 'none', stroke: k, 'stroke-width': 2.2}, s);
+  E('path', {d: `M${-c} ${-c}L${c} ${c}M${c} ${-c}L${-c} ${c}`, stroke: k, 'stroke-width': 1.5}, s); return s;
+}
+for (const st of ['on', 'half', 'off']) lamp($('lg' + st), 0, 0, st, st === 'on' ? 6.5 : 8.5);
+
+/* ——— 1. the wiring diagram. Buses: which grade the search names */
+const BX = {x: 44, ap: 113, h: 177, m: 240}, WN = {m: '6–8', h: '9–12', ap: 'AP', x: 'Не назван'}, SUB = {m: 'средняя', h: 'старшая', ap: 'экзамены', x: 'класс'};
+const COL = {m: 'u', h: 'k', ap: 's', x: 'v'};
+const R = [
+ {k: 'vybor', y: 100, n: 'Выбрать игру для урока', q: 'review games · for high school · classroom', l1: ['on', '5 картинок'], l2: ['half', 'внизу ▾'], r: ['Пять игр картинками — на обложке', 'на экране игры — «Trashketball ▾» внизу'], no: 1,
+  who: 'Первые девять результатов Google — статьи-списки «7 Review Games…»: учитель выбирает, во что играть (выдачи 15.11 и 24.11).', path: 'обложка: картинка игры → Make the game →; на экране игры — Trashketball ▾'},
+ {k: 'nashi', y: 148, n: 'Наша игра по имени', q: 'trashketball · grudgeball · stinky feet · zap', l1: ['on', 'да'], l2: ['on', 'да'], r: ['Игра, три шага, How to play', 'играть — только за Make the game →'],
+  who: 'Выдача trashketball — правила и шаблоны: блоги, TpT, Pinterest, TikTok «How to play». Игру знают и ищут, чем её провести. Больше всего ищут в апреле, перед тестами.', path: 'обложка → Make the game → ▶ Play'},
+ {k: 'qqt', y: 196, n: 'Quiz Quiz Trade', q: 'карточки · ученики меняются парами', l1: ['on', 'да'], l2: ['on', 'да'], r: ['Карточки на печать из тех же вопросов', 'и таймер раундов на экране'],
+  who: 'Выдача — приём Kagan для работы в парах (Kagan, Edutopia), не всегда повторение. По выдаче это свой кластер — кандидат на потом (концепция, 01.12).', path: 'обложка: Quiz Quiz Trade → Make the game → карточки'},
+ {k: 'drugie', y: 244, n: 'Другая игра по имени', q: 'darts · capture the flag · connect 4', l1: ['off', 'нет'], l2: ['half', 'проба'], r: ['Darts и Capture the flag — нет', 'Connect Four — только в пробе мейкера'],
+  who: 'Darts 260 и Connect 4 180 больше, чем Zap 110 (записано 26.11). Правила Darts и Capture the flag не читали.', path: ''},
+ {k: 'predmet', y: 304, n: 'Предмет или экзамен', q: 'apush · math · ap gov · biology · spanish', l1: ['off', 'нет'], l2: ['half', 'без AP'], r: ['Готовые наборы и ✨ по теме', 'экзамены AP — 1 300 поисков, наборов AP нет'], no: 2,
+  who: 'AP — экзамены Advanced Placement в 9–12, почти всё история (APUSH) и правительство США (AP Gov). Математика — 970 с хвостами. Готовые наборы: Math · English · Science · History · Mixed для 6–8 и 9–12.', path: 'Make the game → Ready sets или Topic → ✨ Write 20 questions'},
+ {k: 'svoi', y: 352, n: 'Свои вопросы', q: 'review game maker · create a review game', l1: ['off', 'нет'], l2: ['on', 'да'], r: ['Your questions, правка, Save', 'вопросы своей контрольной'],
+  who: 'Поиском мало. Подготовка (карты, слайды, вопросы) — боль пяти учительских страниц из 11.', path: 'Make the game → Your questions → вставить'},
+ {k: 'online', y: 412, n: 'Играть на экране, онлайн', q: 'classroom review games online', l1: ['off', 'нет'], l2: ['on', 'да'], r: ['▶ Play на экране класса', 'что телефоны ученикам не нужны — не сказано'],
+  who: 'Под «online» часто ждут игру с телефонами, как Kahoot. Голоса: «Kahoot надоел», «my class groans» (r/Teachers, 470+ комментариев).', path: 'Make the game → ▶ Play'},
+ {k: 'pravila', y: 460, n: 'Понять, как идёт игра', q: 'кто отвечает · кто бросает · что делает учитель', l1: ['half', 'картинка'], l2: ['half', 'слайд'], r: ['Картинка и три шага на обложке', 'как раунд пройдёт в классе, не видно'], no: 3,
+  who: 'Ученики не знают правил, спорят — боли из голосов учителей (наука Connect Four, 16.12). Правило 43: экран показывает, как это пройдёт в классе.', path: 'обложка: три шага; экран игры: ▶ How to play и слайд How to play'},
+ {k: 'vesti', y: 508, n: 'Вести игру: счёт, ход, часы', q: 'споры о счёте · команды ждут · проигравшие сдаются', l1: ['off', 'нет'], l2: ['on', 'да'], r: ['Экран ведёт счёт, чей ход и часы', '▶ Play — главная кнопка'],
+  who: 'Пять учительских страниц из 11: команды простаивают, проигравшие выключаются. Четыре: счёт путается, нечестно.', path: 'Make the game → ▶ Play'},
+ {k: 'ppt', y: 556, n: 'Слайды PowerPoint', q: 'шаблон игры в слайдах', l1: ['off', 'нет'], l2: ['on', 'да'], r: ['PowerPoint · 42 slides', 'спрос для этих игр не мерили'],
+  who: 'Шаблоны trashketball и grudgeball в слайдах продаются на TpT. По общему слову автора 02.12 — на всех страницах.', path: 'Make the game → ⬇ PowerPoint'},
+ {k: 'ne', y: 616, n: 'Не наши', q: 'tell me why video game · classical conversations', l1: null, l2: null, r: ['Двери нет', 'обзор видеоигры; программа домашнего обучения'], who: '', path: ''}];
+for (const r of R) { const v = D.v[r.k], a = D.a[r.k]; r.a = {};
+  if (!v) r.a.x = 2; else for (const b in a) if (a[b]) r.a[b] = a[b] / v >= .3 ? 2 : 1; }
+const by = Object.fromEntries(R.map(r => [r.k, r]));
+const sv = $('sv'), LX = 268, RX = 616, PX = 690, PW = 296, L1 = 653, L2 = 1023, TX = 1054, WY = -3;
+const layW = E('g', {}, sv), layB = E('g', {}, sv), layD = E('g', {}, sv), layC = E('g', {}, sv);
+{ const df = E('defs', {}, sv), p = E('pattern', {id: 'gr', width: 26, height: 26, patternUnits: 'userSpaceOnUse'}, df); E('path', {d: 'M26 0H0V26', fill: 'none', stroke: '#efeee4', 'stroke-width': 1}, p);
+  sv.insertBefore(E('rect', {x: 0, y: 0, width: 1400, height: 652, fill: 'url(#gr)'}), sv.firstChild); }
+const pnl = E('g', {}, layC); E('rect', {x: PX, y: 42, width: PW, height: 558, rx: 14, fill: 'var(--page)'}, pnl);
+{ const t = E('text', {x: PX + PW / 2, y: 63, 'text-anchor': 'middle', class: 'hd'}, pnl, 'ЭКРАН ИГРЫ (за кнопкой)'); t.style.setProperty('fill', '#dfeae4', 'important'); }
+[['ЧТО ИЩУТ', LX + 34, 'start'], ['РАЗ В МЕСЯЦ', RX - 10, 'end'], ['ЭКРАНЕ?', L1 - 2, 'middle'], ['ЕСТЬ?', L2, 'middle'], ['ЧТО НАШЛИ', TX, 'start']].forEach(([t, x, an]) => E('text', {x, y: 63, 'text-anchor': an, class: 'hd'}, layC, t));
+E('text', {x: L1 - 2, y: 50, 'text-anchor': 'middle', class: 'hd'}, layC, 'НА ПЕРВОМ');
+const last = {}; for (const a in BX) last[a] = Math.max(...R.filter(r => r.a[a]).map(r => r.y)) + WY;
+for (const a in BX) { const g = E('g', {class: 'buslab', 'data-a': a}, layB);
+  E('text', {x: BX[a], y: 18, 'text-anchor': 'middle', style: 'font-size:13.5px;font-weight:700'}, g, WN[a]); E('text', {x: BX[a], y: 34, 'text-anchor': 'middle', class: 't2'}, g, SUB[a]);
+  E('path', {d: `M${BX[a]} 45V${last[a]}`, stroke: `var(--${COL[a]})`, 'stroke-width': a === 'x' ? 8 : 5, 'stroke-linecap': 'round'}, g); }
+const tab = (y1, y2, label) => { E('rect', {x: LX, y: y1, width: RX - LX, height: y2 - y1, rx: 10, fill: '#fff', stroke: '#bfc6bd'}, layC);
+  E('path', {d: `M${LX + 24} ${y1}H${LX + 10}a10 10 0 0 0 -10 10V${y2 - 10}a10 10 0 0 0 10 10H${LX + 24}Z`, fill: 'var(--wire)'}, layC);
+  const t = E('text', {transform: `translate(${LX + 16.5} ${(y1 + y2) / 2}) rotate(-90)`, 'text-anchor': 'middle', class: 'hd'}, layC, label); t.style.setProperty('fill', '#fff', 'important'); };
+tab(76, 268, 'ИГРА'); tab(280, 376, 'ВОПРОСЫ'); tab(388, 580, 'В КЛАССЕ'); tab(592, 640, 'ПРОЧЕЕ');
+[124, 172, 220, 328, 436, 484, 532].forEach(y => E('path', {d: `M${LX + 30} ${y}H${RX - 4}`, stroke: '#e4e6db'}, layC));
+/* the doors: true crops of the game screen (4.54, 1280 × 800) */
+const door = (keys, y) => { const g = E('g', {class: 'doorg', 'data-ks': keys}, layC); E('rect', {x: PX + 8, y, width: PW - 16, height: 44, rx: 9, fill: '#fdf8ee', stroke: 'rgba(255,255,255,.28)'}, g); return g; };
+const crop = (g, f, sx, sy, sw, sh, x, y, h) => { const w = sw * h / sh, s = E('svg', {x: PX + x, y, width: w, height: h, viewBox: `${sx} ${sy} ${sw} ${sh}`, preserveAspectRatio: 'xMinYMin slice'}, g);
+  E('image', {href: PIC + f + '.jpg', x: 0, y: 0, width: 1280, height: 800}, s); return w; };
+const labD = (g, t, x, y) => E('text', {x: PX + x, y, class: 't2'}, g, t);
+{ let g = door('vybor', 78); let w = crop(g, 1, 48, 660, 210, 46, 12, 86, 28); labD(g, 'на обложке —', 20 + w, 97); labD(g, 'пять картинок', 20 + w, 112);
+  g = door('nashi', 126); w = crop(g, 1, 606, 666, 144, 52, 14, 130, 36); labD(g, 'и три шага на обложке', 22 + w, 152);
+  g = door('qqt', 174); crop(g, 0, 996, 92, 222, 156, 14, 177, 38); labD(g, '→ карточки на печать', 80, 200);
+  g = door('drugie', 222); labD(g, 'Connect Four — только в пробе', 18, 249);
+  g = door('predmet', 282); w = crop(g, 1, 50, 284, 146, 36, 12, 290, 28); crop(g, 1, 540, 132, 226, 52, 18 + w, 290, 28);
+  g = door('svoi', 330); w = crop(g, 1, 976, 150, 136, 32, 12, 339, 26); crop(g, 1, 1002, 82, 226, 46, 18 + w, 339, 26);
+  g = door('online', 390); w = crop(g, 1, 1118, 664, 112, 58, 14, 393, 38); labD(g, 'на экране класса', 24 + w, 417);
+  g = door('pravila', 438); w = crop(g, 1, 744, 196, 486, 294, 14, 441, 38); labD(g, 'неподвижный слайд', 24 + w, 457); labD(g, 'и ✓ How to play slide', 24 + w, 472);
+  g = door('vesti', 486); w = crop(g, 1, 752, 666, 174, 52, 12, 494, 28); crop(g, 1, 1008, 640, 222, 26, 18 + w, 499, 18);
+  g = door('ppt', 534); crop(g, 1, 1004, 491, 226, 50, 14, 537, 38); }
+for (const r of R) { const y = r.y + WY, x0 = Math.min(...Object.keys(r.a).map(a => BX[a])), gone = r.k === 'ne', dash = !gone && !D.v[r.k];
+  const gw = E('g', {class: 'rung', 'data-k': r.k}, layW), wire = (x1, x2, cls) => { const p = E('path', {d: `M${x1} ${y}H${x2}`, class: 'wire', fill: 'none'}, gw); if (dash) { p.setAttribute('stroke-dasharray', '7 5'); p.style.stroke = 'var(--lampS)'; } if (cls) p.style.stroke = cls; (r.w = r.w || []).push(p); return p; };
+  r.in = wire(x0, LX + 2); r.x0 = x0; r.yw = y;
+  if (gone) { wire(RX, RX + 22, '#a9b0aa'); E('path', {d: `M${RX + 22} ${y}L${RX + 50} ${y - 17}`, stroke: '#8b948e', 'stroke-width': 4, 'stroke-linecap': 'round'}, gw); E('circle', {cx: RX + 22, cy: y, r: 5, fill: '#8b948e'}, gw); E('circle', {cx: RX + 56, cy: y, r: 5, fill: '#fff', stroke: '#8b948e', 'stroke-width': 2.5}, gw); }
+  else { wire(RX, L1 - 10); wire(L1 + 10, PX); wire(PX + PW, L2 - 10); wire(L2 + 10, TX - 9); }
+  for (const a in r.a) { const full = r.a[a] === 2, c = `var(--${COL[a]})`; E('circle', {cx: BX[a], cy: y, r: full ? 9 : 7.5, fill: full ? c : '#fff', stroke: full ? '#fff' : c, 'stroke-width': full ? 2.5 : 3.5, class: 'dot', 'data-d': r.k + ' ' + a}, layD); }
+  const g = E('g', {class: 'rung', 'data-k': r.k, tabindex: 0, role: 'img', 'aria-label': r.n + '. ' + r.r.join('. ')}, layC);
+  E('rect', {class: 'hit', x: LX + 26, y: r.y - 24, width: 1398 - LX - 26, height: 48, rx: 9}, g);
+  E('text', {x: LX + 34, y: r.y - 4, class: 't1'}, g, r.n); E('text', {x: LX + 34, y: r.y + 14, class: 't2'}, g, r.q);
+  r.num = E('text', {x: RX - 10, y: r.y - 3, class: 'num'}, g, '');
+  if (r.l1) { lamp(g, L1, y, r.l1[0]); E('text', {x: L1, y: y + 25.5, class: 'lb'}, g, r.l1[1]); }
+  if (r.l2) { lamp(g, L2, y, r.l2[0]); E('text', {x: L2, y: y + 25.5, class: 'lb'}, g, r.l2[1]); }
+  const tx = gone ? PX + 8 : TX; E('text', {x: tx, y: r.y - 4, class: 'r1'}, g, r.r[0]); E('text', {x: tx, y: r.y + 14, class: 'r2'}, g, r.r[1]);
+  if (r.no) mark(g, r.y - 3, r.no);
+  tipOn(g, r); }
+function mark(g, y, n) { E('circle', {cx: 1384, cy: y, r: 11.5, fill: 'var(--ink)'}, g); E('text', {x: 1384, y: y + 5, 'text-anchor': 'middle', style: 'fill:#fff;font-size:14px;font-weight:800'}, g, n); }
+const tip = $('tip');
+function tipOn(g, r) {
+  const show = (x, y) => { tip.textContent = ''; H('b', 'h', r.n, tip);
+    if (D.top[r.k]) { const t = H('table', '', null, tip), hr = H('tr', '', null, t); ['ищут', 'в месяц'].forEach(x => H('th', '', x, hr)); D.top[r.k].forEach(([w, a]) => { const tr = H('tr', '', null, t); H('td', '', w, tr); H('td', '', fmt(a), tr); });
+      if (D.n[r.k] > D.top[r.k].length) H('p', '', `и ещё ${D.n[r.k] - D.top[r.k].length} ключей`, tip); }
+    if (r.who) { const p = H('p', '', null, tip); H('b', '', 'Кто и откуда знаем: ', p); p.append(r.who); } if (r.path) { const p = H('p', '', null, tip); H('b', '', 'Что нажать: ', p); p.append(r.path); }
+    tip.hidden = false; const b = tip.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(x + 16, innerWidth - b.width - 10)) + 'px'; tip.style.top = Math.max(8, Math.min(y + 18, innerHeight - b.height - 10)) + 'px'; };
+  g.addEventListener('mousemove', e => show(e.clientX, e.clientY)); g.addEventListener('mouseleave', () => { tip.hidden = true; });
+  g.addEventListener('focus', () => { if (!g.matches(':focus-visible')) return; const b = g.getBoundingClientRect(); show(b.left + 40, b.bottom - 10); }); g.addEventListener('blur', () => { tip.hidden = true; });
+}
+const sumA = a => Object.keys(D.a).filter(k => k !== 'ne').reduce((s, k) => s + D.a[k][a], 0);
+function cap() {
+  const t = {'': `На страницу ведут ${fmt(D.tot)} поисков в месяц, почти все — учителя. Ещё три нужды поиском не измерить: они видны в голосах учителей.`,
+    m: `6–8 назван в ${fmt(sumA('m'))} поисках: в основном «выбрать игру» и STAAR.`, h: `9–12 назван в ${fmt(sumA('h'))} поисках: в основном «выбрать игру».`,
+    ap: `AP (Advanced Placement) — курсы уровня колледжа в 9–12, в мае по ним экзамен. AP назван в ${fmt(sumA('ap'))} поисках — все про предмет: история США (APUSH), правительство (AP Gov), биология, психология.`,
+    x: `Класс не назван в ${fmt(sumA('x'))} поисках: выбрать игру, игры по имени, математика.`}[WHO];
+  $('cap').textContent = t;
+}
+function paint() {
+  for (const r of R) { const v = D.v[r.k]; r.num.textContent = v == null ? '?' : fmt(v); r.w.forEach(p => { p.style.strokeWidth = (v == null ? 3 : W(v)).toFixed(1) + 'px'; }); }
+  const hit = k => !WHO || !!by[k].a[WHO];
+  sv.querySelectorAll('[data-k]').forEach(e => e.classList.toggle('dim', !hit(e.dataset.k)));
+  sv.querySelectorAll('[data-ks]').forEach(e => e.classList.toggle('dim', !e.dataset.ks.split(' ').some(hit)));
+  sv.querySelectorAll('[data-d]').forEach(e => { const [k, a] = e.dataset.d.split(' '); e.classList.toggle('dim', !!WHO && (a !== WHO || !hit(k))); });
+  for (const r of R) r.in.setAttribute('d', `M${WHO && r.a[WHO] ? BX[WHO] : r.x0} ${r.yw}H${LX + 2}`);
+  sv.querySelectorAll('[data-a]').forEach(e => e.classList.toggle('dim', !!WHO && e.dataset.a !== WHO)); cap();
+}
+$('who').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$('who').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); WHO = b.dataset.w; paint(); });
+paint();
+$('tri').textContent = `Выбрать игру — ${fmt(D.v.vybor)}, наша игра по имени — ${fmt(D.v.nashi)}, предмет или экзамен — ${fmt(D.v.predmet)} в месяц.`;
+
+/* ——— 4. every element */
+const mini = st => { const s = E('svg', {width: 24, height: 22, viewBox: '-14 -13 28 26'}); lamp(s, 0, 0, st, st === 'on' ? 6.5 : 9); return s; };
+[['Обложка: пять картинок игр', 'выбрать игру', ['half', 'оставить, но на экране игры — полоской сверху (1)']],
+ ['Обложка: картинка и три шага', 'понять, как идёт', ['half', 'заменить фильмом раунда на экране игры (3)']],
+ ['Обложка: Make the game →', 'только переход', ['off', 'убрать вместе с обложкой']],
+ ['6–8 · 9–12', 'класс в поиске: 550 и 850', ['on', 'оставить']],
+ ['☆ Save · My sets', 'свои вопросы — сохранить', ['on', 'оставить']],
+ ['Topic · ✨ Write 20 questions · 🎲', 'вопросы по теме', ['on', 'оставить']],
+ ['Your questions · Empty board', 'свои вопросы', ['on', 'оставить']],
+ ['New every time: Math problems', 'математика — 970', ['on', 'оставить']],
+ ['Ready sets: Math · English · Science · History · Mixed', 'предмет', ['half', 'оставить; добавить AP — отдельная задача (2)']],
+ ['Christmas · Halloween · Valentine’s · Thanksgiving', 'праздник — в спросе страницы строки нет', ['half', 'держится на сценариях главной; проверить, нужен ли первым экраном']],
+ ['20 карточек вопросов', 'свои вопросы, правка набора', ['on', 'оставить']],
+ ['What the class sees ‹ ›', 'что увидит класс', ['half', 'отдать место фильму раунда; слайды — вторым видом (3)']],
+ ['✓ How to play slide · PowerPoint · 42 slides', 'слайды', ['on', 'оставить; спрос не мерили']],
+ ['Trashketball ▾ и строка «4 teams · trash can…»', 'выбрать игру; что нужно в классе', ['half', 'выбор — в полоску картинок; строку оставить (1)']],
+ ['▶ How to play · 4 teams · rules', 'понять правила, команды', ['on', 'оставить']],
+ ['⬇ Answer key · PDF', 'учитель проверяет', ['on', 'оставить']],
+ ['✓ 20 — each of 4 teams answers 5', 'хватит ли вопросов', ['on', 'оставить']],
+ ['▶ Play', 'целевое действие', ['on', 'оставить; виден с первого экрана']],
+ ['Ниже: How Trashketball goes · How it works · исследования', 'понять; поиск', ['on', 'оставить']]].forEach(([n, w, [st, t]]) => {
+  const tr = H('tr', '', null, $('els')); H('td', '', n, tr); H('td', '', w, tr); const c = H('td', '', null, tr); c.append(mini(st), t); });
+})();
+</script></body></html>

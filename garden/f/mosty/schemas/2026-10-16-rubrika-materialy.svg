@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 980" width="1240" height="980" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<rect width="1240" height="980" fill="#FBF9F4"/>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d6656"/></marker></defs>
+<text x="30" y="44" font-size="26" font-weight="700" fill="#1f2a24" text-anchor="start">Рубрика «Материалы» на fanarlabs.com — скелет</text>
+<text x="30" y="72" font-size="15" font-weight="400" fill="#5c5648" text-anchor="start">Слово автора 16.10: «это явно не проекты, а статьи, материалы… у них должно быть своё место… пока это первая (ну ещё</text>
+<text x="30" y="94" font-size="15" font-weight="400" fill="#5c5648" text-anchor="start">деконструкции игр — вижу их в одном ряду)». Работы — карточками, материалы — списком строк ниже. Пока без вёрстки.</text>
+<rect x="30" y="122" width="770" height="830" rx="16" fill="#fff" stroke="#1f2a24" stroke-width="2.5"/>
+<text x="52" y="154" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">ГЛАВНАЯ  fanarlabs.com</text>
+<text x="52" y="184" font-size="17" font-weight="700" fill="#1f2a24" text-anchor="start">Fanarlabs is a small studio making software and games.</text>
+<rect x="52" y="202" width="56" height="24" rx="4" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="1.2"/>
+<text x="59" y="219" font-size="11.5" font-weight="400" fill="#5c5648" text-anchor="start">All 10</text>
+<rect x="114" y="202" width="77" height="24" rx="4" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="1.2"/>
+<text x="121" y="219" font-size="11.5" font-weight="400" fill="#5c5648" text-anchor="start">Education</text>
+<rect x="197" y="202" width="133" height="24" rx="4" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="1.2"/>
+<text x="204" y="219" font-size="11.5" font-weight="400" fill="#5c5648" text-anchor="start">Chrome extensions</text>
+<rect x="336" y="202" width="119" height="24" rx="4" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="1.2"/>
+<text x="343" y="219" font-size="11.5" font-weight="400" fill="#5c5648" text-anchor="start">Working with AI</text>
+<rect x="461" y="202" width="49" height="24" rx="4" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="1.2"/>
+<text x="468" y="219" font-size="11.5" font-weight="400" fill="#5c5648" text-anchor="start">Focus</text>
+<rect x="516" y="202" width="112" height="24" rx="4" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="1.2"/>
+<text x="523" y="219" font-size="11.5" font-weight="400" fill="#5c5648" text-anchor="start">Games and sims</text>
+<rect x="634" y="202" width="42" height="24" rx="4" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="1.2"/>
+<text x="641" y="219" font-size="11.5" font-weight="400" fill="#5c5648" text-anchor="start">Data</text>
+<text x="778" y="219" font-size="12" font-weight="400" fill="#8a8270" text-anchor="end">теги — как есть</text>
+<rect x="52" y="244" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="53" y="245" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="62" y="314" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">Fill in the Blank</text>
+<rect x="238" y="244" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="239" y="245" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="248" y="314" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">Worksheet generator</text>
+<rect x="424" y="244" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="425" y="245" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="434" y="314" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">Teacher's companion</text>
+<rect x="610" y="244" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="611" y="245" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="620" y="314" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">ExportGPT</text>
+<rect x="52" y="350" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="53" y="351" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="62" y="420" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">Site editor</text>
+<rect x="238" y="350" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="239" y="351" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="248" y="420" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">Brown Noise</text>
+<rect x="424" y="350" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="425" y="351" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="434" y="420" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">Game &amp; Sim Lab</text>
+<rect x="610" y="350" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="611" y="351" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="620" y="420" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">Evolution simulator</text>
+<rect x="52" y="456" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="53" y="457" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="62" y="526" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">Foton</text>
+<rect x="238" y="456" width="172" height="92" rx="6" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<rect x="239" y="457" width="170" height="46" rx="5" fill="#EDE7DB" stroke="none" stroke-width="0"/>
+<text x="248" y="526" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">Poster stand</text>
+<text x="52" y="592" font-size="12.5" font-weight="700" fill="#8a8270" text-anchor="start">РАБОТЫ — карточки, как сейчас: ничего не меняется</text>
+<rect x="44" y="608" width="742" height="280" rx="12" fill="#f2f8ee" stroke="#4fa83a" stroke-width="3"/>
+<text x="60" y="636" font-size="11" font-weight="700" fill="#3f7a2c" text-anchor="start">НОВОЕ</text>
+<text x="60" y="666" font-size="22" font-weight="800" fill="#1f2a24" text-anchor="start">Materials  ·  Материалы</text>
+<rect x="360" y="647" width="174.70000000000002" height="22" rx="6" fill="#fdf5dc" stroke="#b8860b" stroke-width="1.5"/>
+<text x="368" y="663" font-size="12.5" font-weight="700" fill="#b8860b" text-anchor="start">название — слово автора</text>
+<line x1="60" y1="684" x2="770" y2="684" stroke="#1f2a24" stroke-width="2"/>
+<text x="60" y="714" font-size="15" font-weight="700" fill="#1f2a24" text-anchor="start">Twelve illustrators of dry humour</text>
+<line x1="60" y1="718" x2="333.90000000000003" y2="718" stroke="#1f2a24" stroke-width="2"/>
+<text x="60" y="736" font-size="13" font-weight="400" fill="#8a8270" text-anchor="start">a collection: twelve artists in four manners, a picture by each</text>
+<text x="770" y="714" font-size="12" font-weight="400" fill="#8a8270" text-anchor="end">подборка · 10.2026</text>
+<text x="770" y="736" font-size="11.5" font-weight="400" fill="#3f7a2c" text-anchor="end">/projects/illustrators.html</text>
+<line x1="60" y1="750" x2="770" y2="750" stroke="#DBD4C7" stroke-width="1"/>
+<text x="60" y="772" font-size="15" font-weight="700" fill="#1f2a24" text-anchor="start">Game deconstructions</text>
+<line x1="60" y1="776" x2="226.0" y2="776" stroke="#1f2a24" stroke-width="2"/>
+<rect x="234.0" y="761" width="22" height="13" rx="1" fill="#fff" stroke="#8a8270" stroke-width="1"/>
+<text x="245.0" y="771" font-size="8.5" font-weight="700" fill="#8a8270" text-anchor="middle">RU</text>
+<text x="60" y="794" font-size="13" font-weight="400" fill="#8a8270" text-anchor="start">Papers, Please and Beholder taken apart layer by layer</text>
+<text x="770" y="772" font-size="12" font-weight="400" fill="#8a8270" text-anchor="end">разборы · 2026</text>
+<text x="770" y="794" font-size="11.5" font-weight="400" fill="#3f7a2c" text-anchor="end">/dekonstrukcii/</text>
+<line x1="60" y1="808" x2="770" y2="808" stroke="#DBD4C7" stroke-width="1"/>
+<text x="60" y="850" font-size="12.5" font-weight="400" fill="#5c5648" text-anchor="start">Строка: название-ссылка · метка RU, если по-русски · одна строка что это · вид и дата.</text>
+<text x="60" y="868" font-size="12.5" font-weight="400" fill="#5c5648" text-anchor="start">Тот же список строк, что был у «Исследований» до 07.10, — сборщик его уже умеет.</text>
+<text x="52" y="926" font-size="13" font-weight="400" fill="#8a8270" text-anchor="start">Fanarlabs is Igor Panarin's studio. hello@fanarlabs.com</text>
+<text x="778" y="926" font-size="12" font-weight="400" fill="#8a8270" text-anchor="end">подпись студии — как есть</text>
+<rect x="828" y="122" width="382" height="280" rx="14" fill="#fff" stroke="#4fa83a" stroke-width="2.5"/>
+<text x="848" y="152" font-size="13" font-weight="700" fill="#3f7a2c" text-anchor="start">ЧТО МЕНЯЕТСЯ</text>
+<text x="848" y="184" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Главная</text>
+<text x="940" y="184" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">под карточками — полка «Материалы»:</text>
+<text x="940" y="203" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">две строки, в том же порядке, как</text>
+<text x="940" y="222" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">появлялись (новое сверху)</text>
+<text x="848" y="255" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Подборка</text>
+<text x="940" y="255" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">«назад» ведёт на главную, к полке,</text>
+<text x="940" y="274" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">а не «ко всем работам»</text>
+<text x="848" y="307" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Разборы</text>
+<text x="940" y="307" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">остаются разделом лаборатории;</text>
+<text x="940" y="326" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">на полке — ещё одна дверь к ним</text>
+<text x="848" y="359" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Код</text>
+<text x="940" y="359" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">почти ничего: якорь у заголовка</text>
+<text x="940" y="378" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">полки, чтобы «назад» попадал к ней</text>
+<rect x="828" y="422" width="382" height="210" rx="14" fill="#f8ebe6" stroke="#b5523b" stroke-width="2"/>
+<text x="848" y="452" font-size="13" font-weight="700" fill="#b5523b" text-anchor="start">НЕ МЕНЯЕТСЯ</text>
+<text x="848" y="484" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Адрес подборки</text>
+<text x="848" y="505" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">/projects/illustrators.html — ссылка</text>
+<text x="848" y="524" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">уже в посте, ломать нельзя</text>
+<text x="848" y="559" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Карточки работ</text>
+<text x="848" y="580" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">материалы в сетку работ не идут:</text>
+<text x="848" y="599" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">«это явно не проекты»</text>
+<rect x="828" y="652" width="382" height="200" rx="14" fill="#fdf5dc" stroke="#b8860b" stroke-width="2"/>
+<text x="848" y="682" font-size="13" font-weight="700" fill="#b8860b" text-anchor="start">ДРУГОЙ ВАРИАНТ</text>
+<text x="848" y="710" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Если «своё место в лаборатории» —</text>
+<text x="848" y="729" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">это Game &amp; Sim Lab: полка «Материалы»</text>
+<text x="848" y="748" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">встаёт разделом на её странице, рядом</text>
+<text x="848" y="767" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">с разборами, а с главной её не видно.</text>
+<text x="848" y="786" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Минус: подборка художников — не про</text>
+<text x="848" y="805" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">игры, и «назад» уводил бы в игровую лабу.</text>
+</svg>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Работа оборвалась. Что оставить следующему?</title>
+<style>
+:root{color-scheme:light;--ink:#23251e;--muted:#535649;--paper:#f6f3e9;--border:#d9d6c8;--green:#244b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:clamp(22px,5vw,70px) clamp(18px,4vw,48px) 60px}header{border-bottom:1px solid var(--border);padding-bottom:12px;display:flex;justify-content:space-between;gap:14px;font-size:14px;color:var(--muted)}
+h1,h2{line-height:1.04;font-family:Georgia,serif;font-weight:normal;letter-spacing:-.035em}h1{font-size:clamp(38px,7vw,80px);margin:clamp(22px,5vw,56px) 0 14px;max-width:770px}h2{font-size:clamp(32px,4.2vw,50px);margin:0 0 14px}p{margin:0 0 14px}.intro{max-width:650px;font-size:clamp(17px,2vw,21px)}
+.flow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;margin:24px 0;padding:0}.flow li{background:#fffdf7;border:1px solid var(--border);border-radius:12px;padding:16px;min-width:0}.flow li:nth-child(2){background:#eaf0e6;border-color:#b4c5b6}.flow strong,.flow small{display:block}.flow small{font-size:14px;color:var(--muted);margin-top:4px}
+a{color:var(--green);text-underline-offset:4px}.primary{display:inline-block;border-radius:8px;padding:12px 19px;color:white;background:var(--green);font-weight:650;text-decoration:none}a:focus-visible{outline:3px solid #9c5718;outline-offset:4px}.note{margin:9px 0 0;font-size:14px;color:var(--muted)}
+section{margin-top:58px;border-top:1px solid var(--border);padding-top:28px;scroll-margin-top:22px}.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.compare details{background:#fffdf7;border:1px solid var(--border);border-radius:12px;padding:16px}.compare summary{min-height:28px;font-weight:650;cursor:pointer}.compare details[open]{border-color:#769386;background:#edf2ea}.compare details p{padding-top:10px}.garden{margin-top:22px;color:var(--muted);font-size:15px}.compare p{font-size:15px;margin:0}.evidence{max-width:700px}
+@media(max-width:590px){.flow,.compare{grid-template-columns:1fr}.flow{margin:17px 0}.flow li{padding:9px 12px}.flow small{margin-top:1px}.intro br{display:none}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><main>
+<header><strong>Fanar Labs</strong><span>Исследовательская проба</span></header>
+<h1>Работа оборвалась.<br> Что оставить следующему?</h1>
+<p class="intro">Один ИИ-агент не успел закончить редактор игры для урока. Другой продолжил с того же места, и автору не пришлось объяснять всё заново.</p>
+<ol class="flow" aria-label="Что произошло">
+<li><strong>01 · Работа оборвалась</strong><small>Осталась незаконченная версия редактора.</small></li>
+<li><strong>02 · Сохранились замечания</strong><small>На карточке остались указания автора к этой версии.</small></li>
+<li><strong>03 · Другой агент продолжил</strong><small>Он взял прежнюю версию и собрал следующую по карточке.</small></li>
+</ol>
+<a class="primary" href="#compare">Сравнить, что можно передать ↓</a>
+<p class="note">История реальная. Сравнительные прогоны ещё не сделаны.</p>
+<section id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">Одна задача, три способа передать её</h2>
+<p>Во всех трёх случаях задача одна: продолжить редактор игры с одной и той же версии. Нажми на вариант, чтобы увидеть, что именно получит следующий агент.</p>
+<div class="compare">
+<details name="handoff" id="variant-code"><summary>1 · Только код</summary><p>Агент получит общую задачу и файлы редактора. Отдельной записки нет.</p></details>
+<details name="handoff" id="variant-next"><summary>2 · Код + следующий шаг</summary><p>То же, плюс записка: «Раздели математические задачи и игру по произвольной теме».</p></details>
+<details name="handoff" id="variant-why"><summary>3 · Код + шаг + причина</summary><p>Та же записка, плюс причина: «В математике редактор должен сам строить и проверять задачи, а по другим темам работать с готовыми или заданными вопросами».</p></details>
+</div>
+<p class="evidence"><strong>Что проверим:</strong> запустился ли редактор, чем отличаются два режима на деле и понадобилось ли уточнение у автора. Итогов сравнения пока нет.</p>
+<p class="garden"><strong>Откуда вырос вопрос:</strong> из <a href="/deux-ex-machina/karta/sledy-proba.html?route=bypass&amp;step=2">истории передачи Jeopardy на карте Сада</a>. Сад — рабочая среда, где произошёл этот случай. На этой странице мы отдельно проверяем, что помогает одному агенту продолжить работу другого.</p>
+<details><summary>Откуда взялась история</summary><p class="note">Исходная версия: v4.2. Следующая версия: v4.3, собрана в мастерской, не опубликована как результат этой передачи.</p><a href="/app-studio/sandbox/urok-na-ekrane/peredacha/jeopardy.md">Открыть карточку передачи</a></details>
+</section></main></body></html>

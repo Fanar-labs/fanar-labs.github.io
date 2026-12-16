@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Тени — какой персонаж</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--card:#fbfaf6;--c:#1d3328;--d:#c75e00;--soft:#e7e1d4;--mute:#6b7a71;--line:#d9d2c3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17201b;--card:#1f2a24;--c:#e8ece9;--d:#ffb97b;--soft:#2c3a32;--mute:#9fb0a6;--line:#34443b}}
+:root[data-theme="dark"]{--bg:#17201b;--card:#1f2a24;--c:#e8ece9;--d:#ffb97b;--soft:#2c3a32;--mute:#9fb0a6;--line:#34443b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--c);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.15;margin:0}
+h1{font-size:34px}h2{font-size:24px;margin:44px 0 10px}h3{font-size:19px}
+p{margin:6px 0;max-width:780px}.mute{color:var(--mute)}
+a{color:var(--d)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 16px;justify-content:center}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{font:600 13px Inter,sans-serif;color:var(--c);background:none;border:0;padding:7px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--c);color:var(--bg)}
+.lab{font-size:12px;color:var(--mute);margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px;cursor:pointer;margin:0}
+.scn svg{display:block;width:100%;height:auto}
+.scn figcaption{font-size:12.5px;font-weight:600;text-align:center;margin-top:2px}
+.scn figcaption small{display:block;font-weight:400;color:var(--mute)}
+.concept{background:color-mix(in srgb,var(--card) 55%,var(--bg));border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0}
+.concept .head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.concept .tag{font:700 13px Inter;background:var(--c);color:var(--bg);border-radius:6px;padding:2px 8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px;font-size:14px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.cols b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:2px}
+.cols ul{margin:0;padding-left:18px}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.3fr;gap:12px;align-items:start}
+@media (max-width:860px){.now{grid-template-columns:1fr 1fr}}
+.note{background:var(--card);border-left:3px solid var(--d);border-radius:8px;padding:10px 12px;font-size:14px}
+.rules{counter-reset:r;list-style:none;padding:0;margin:8px 0;display:grid;gap:8px;max-width:880px}
+.rules li{counter-increment:r;padding-left:34px;position:relative}
+.rules li::before{content:counter(r);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--d);color:#fff;font:700 13px/24px Inter;text-align:center}
+.feed{display:flex;gap:12px;flex-wrap:wrap}
+.cover{width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px}
+.cover b{display:block;font-size:13.5px;margin-top:4px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;font-size:12.5px;width:100%;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{position:sticky;top:52px;background:var(--bg)}
+.tw{overflow-x:auto}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:14px;max-width:1000px}
+@media (max-width:860px){.refs{grid-template-columns:1fr}}
+.pick{font-weight:700;color:var(--d)}
+@media (max-width:600px){.bar{position:static}th{top:0}}
+/* «как есть»: точная копия схемы jump() главной v7.18 */
+.asis .jump{transform-box:fill-box;animation:j .9s ease-in-out infinite}
+@keyframes j{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.asis .arms{transform-box:fill-box;transform-origin:50% 0;animation:a .9s ease-in-out infinite}
+@keyframes a{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-1)}}
+@media (prefers-reduced-motion:reduce){.asis .jump,.asis .arms{animation:none}}
+:root{--k1:#2f6fd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k1:#8bb4ff}}
+:root[data-theme="dark"]{--k1:#8bb4ff}
+.list{max-width:820px;padding-left:20px}.list li{margin:4px 0}
+.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0;font-size:14px}
+.ages>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.ag{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}.alab{align-self:center}
+.alab b{display:block;font:700 18px "Bricolage Grotesque",Inter,sans-serif}
+@media (max-width:700px){.ages{grid-template-columns:1fr}.ag{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.alab{grid-column:1/-1;margin-top:6px}.scn figcaption{font-size:10.5px}}
+.scn{overflow:hidden;padding:0}.scn svg{border-radius:12px 12px 0 0}.scn figcaption{padding:4px 0 6px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+  <pattern id="h0" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v5" stroke="var(--c)" stroke-width="1.3"/></pattern>
+  <pattern id="h1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0v5" stroke="var(--d)" stroke-width="1.5"/></pattern>
+  <pattern id="h2" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0v6" stroke="var(--c)" stroke-width="1.3"/></pattern>
+  <pattern id="h3" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6" stroke="var(--d)" stroke-width="1.5"/></pattern>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <radialGradient id="beam" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".65" stop-color="#f3e8d2"/><stop offset="1" stop-color="#dccdb0"/></radialGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".8"/></filter>
+  <filter id="pen" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</svg>
+<style>
+.vg{display:grid;grid-template-columns:130px repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+@media (max-width:700px){.vg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.vg .alab{grid-column:1/-1}}
+</style>
+<main>
+<h1>Тени — какой персонаж</h1>
+<p class="mute">29.11.2026 · после <a href="2026-11-29-ten-personazh.html">Тени-человека</a>. Стиль тот же: чёрная тень с мягкими краями в пятне луча, глаза — отверстия света. Меняется только форма: четыре персонажа, каждый в четырёх позах, без анимации.</p>
+<div id="species"></div>
+<h2>Что общего у всех четырёх</h2>
+<ul class="list">
+  <li><b>Короткие руки и ноги</b> — длинные тонкие давали таракана и мрачность.</li>
+  <li><b>Масса в теле и голове</b>, а не в конечностях: так тень выглядит дружелюбно.</li>
+  <li><b>Руки и ноги есть</b> — чтобы показывать движения разминок (колени, прыжок, руки вверх).</li>
+</ul>
+</main>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let AGE='k2',MODE='two';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── «как есть»: точная копия схемы jump() главной v7.18 ── */
+const ASIS='<g class="jump"><circle cx="100" cy="40" r="10" fill="currentColor"/><path d="M100 50v34M100 84l-14 26M100 84l14 26" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><g class="arms"><path d="M100 58l-22-14M100 58l22-14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>'+
+ '<path d="M60 126h80" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/><rect x="40" y="136" width="120" height="6" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/><rect x="40" y="136" width="70" height="6" rx="3" fill="var(--d)"/>';
+
+/* ── поза: суставы в своей системе координат (ноги на y=148, центр x=80) ── */
+const P=o=>Object.assign({},STAND,o);
+const STAND={nk:[80,46],hp:[80,92],le:[71,68],lh:[68,90],re:[89,68],rh:[92,90],lk:[76,120],lf:[75,148],rk:[84,120],rf:[85,148]};
+const LIPS=P({re:[93,62],rh:[83,39]});
+const WALK=P({lk:[73,121],lf:[66,148],rk:[87,121],rf:[94,148],le:[70,68],lh:[63,87],re:[90,68],rh:[97,87]});
+const RUN_A={hp:[78,94],nk:[86,48],re:[97,66],rh:[106,54],le:[73,66],lh:[65,80],rk:[98,108],rf:[94,132],lk:[74,122],lf:[57,136]};
+const RUN_B={hp:[78,96],nk:[86,50],le:[97,68],lh:[106,56],re:[73,68],rh:[65,82],lk:[98,110],lf:[94,134],rk:[74,124],rf:[57,138]};
+const H_HEAD={hp:[80,92],nk:[81,46],re:[97,40],rh:[86,21],le:[94,42],lh:[83,23],rk:[83,120],rf:[86,148],lk:[79,120],lf:[80,148]};
+const H_SH=Object.assign({},H_HEAD,{re:[99,62],rh:[87,49],le:[96,64],lh:[84,51]});
+const H_KN={hp:[78,93],nk:[97,60],re:[102,90],rh:[93,117],le:[99,92],lh:[90,119],rk:[88,121],rf:[86,148],lk:[85,121],lf:[82,148]};
+const H_TOE={hp:[76,92],nk:[104,100],re:[106,124],rh:[97,145],le:[103,125],lh:[94,146],rk:[80,121],rf:[85,148],lk:[77,121],lf:[81,148]};
+const SIT={hp:[72,110],nk:[74,64],re:[83,88],rh:[97,106],le:[80,90],lh:[94,108],rk:[98,111],rf:[98,146],lk:[95,113],lf:[95,146]};
+const SIT_IN=Object.assign({},SIT,{nk:[74,58],re:[84,84],le:[81,86]});
+const lerp=(a,b,k)=>a+(b-a)*k, mix=(A,B,k)=>{const o={};for(const j in A)o[j]=[lerp(A[j][0],B[j][0],k),lerp(A[j][1],B[j][1],k)];return o};
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const back=k=>{const c=1.9;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+function keyed(keys,u){for(let i=0;i<keys.length-1;i++){const [a,A]=keys[i],[b,B]=keys[i+1];if(u>=a&&u<=b)return mix(A,B,b>a?ease((u-a)/(b-a)):1)}return keys[keys.length-1][1]}
+
+/* ── сцены: state(u) → фигуры и реквизит; poster — поза-плакат ── */
+const SLOTS=[28,76,124,172],H=[.86,.7,.96,.78],FROM=[0,3,1,2],TO=[2,0,3,1];
+const SC={
+ race:{n:'Slow-motion race',s:'бег на месте очень медленно',dur:2.8,end:1,side:1,
+  st:u=>({f:[{p:keyed([[0,RUN_A],[.5,RUN_B],[1,RUN_A]],u)}]}),poster:()=>({f:[{p:RUN_A}],trail:1})},
+ hskt:{n:'Head, shoulders, knees…',s:'голова, плечи, колени, носки',dur:2.6,end:1,side:1,
+  st:u=>{const k=[[0,H_HEAD],[.1,H_HEAD],[.25,H_SH],[.35,H_SH],[.5,H_KN],[.6,H_KN],[.75,H_TOE],[.85,H_TOE],[1,H_HEAD]];
+   const hit=[.25,.5,.75].some(a=>u>=a&&u<a+.07)||u<.05;return {f:[{p:keyed(k,u),hit}]}},poster:()=>({f:[{p:H_HEAD,hit:1}]})},
+ line:{n:'Silent line-up',s:'молча строятся по росту',dur:3.4,end:.8,team:1,
+  st:u=>{const m=u<.55?ease(u/.55):u<.8?1:1-ease((u-.8)/.2),moving=(u>.03&&u<.55)||u>.8;
+   return {f:H.map((h,i)=>{const x=lerp(SLOTS[FROM[i]],SLOTS[TO[i]],m),w=moving?(Math.sin(u*Math.PI*14+i)>0?WALK:STAND):STAND;
+    return {p:i===0?Object.assign({},w,{re:LIPS.re,rh:LIPS.rh}):w,x,s:h,k:i}}),line:u>=.55&&u<=.8?Math.min(1,(u-.55)/.12):0}},
+  poster:()=>({f:H.map((h,i)=>({p:i===0?LIPS:STAND,x:SLOTS[TO[i]],s:h,k:i})),line:1})},
+ box:{n:'Box breathing',s:'вдох · задержка · выдох · задержка',dur:4.4,end:1,calm:1,side:1,
+  st:u=>{const b=u<.25?ease(u/.25):u<.5?1:u<.75?1-ease((u-.5)/.25):0;return {f:[{p:mix(SIT,SIT_IN,b),shut:u>.15&&u<.9}],chair:1,sq:u}},
+  poster:()=>({f:[{p:SIT,shut:1}],chair:1,sq:1})}
+};
+
+/* ── «одежда»: четыре стиля одного скелета ── */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],len=v=>Math.hypot(v[0],v[1])||1,unit=v=>{const l=len(v);return [v[0]/l,v[1]/l]};
+const f1=n=>n.toFixed(1);
+let boil=0;
+const nz=(s)=>{const x=Math.sin((boil+1)*12.9898+s*78.233)*43758.5453;return x-Math.floor(x)-.5};
+function seg(a,b,w,col,extra,wob,seed){
+  if(!wob)return '<path d="M'+f1(a[0])+' '+f1(a[1])+'L'+f1(b[0])+' '+f1(b[1])+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"'+(extra||'')+'/>';
+  const d=sub(b,a),l=len(d),nx=-d[1]/l,ny=d[0]/l,o=nz(seed)*3.2;
+  return '<path d="M'+f1(a[0]+nz(seed+1)*1.2)+' '+f1(a[1]+nz(seed+2)*1.2)+'Q'+f1((a[0]+b[0])/2+nx*o)+' '+f1((a[1]+b[1])/2+ny*o)+' '+f1(b[0]+nz(seed+3)*1.2)+' '+f1(b[1]+nz(seed+4)*1.2)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"'+(extra||'')+'/>'}
+function headAt(p,r,gap){const u=unit(sub(p.nk,p.hp));return [p.nk[0]+u[0]*(r+gap),p.nk[1]+u[1]*(r+gap)]}
+const shoulder=p=>{const u=unit(sub(p.hp,p.nk));return [p.nk[0]+u[0]*5,p.nk[1]+u[1]*5]};
+function face(h,r,side,o){ /* o: {eyes:'big'|'dot'|null, smile, shut, blink, ink, bg} */
+  if(!o.eyes)return '';const dx=side?r*.32:0,ex=r*.34,ey=h[1]-r*.05,x0=h[0]+dx;let s='';
+  if(o.shut||o.blink){s+='<path d="M'+f1(x0-ex-2.4)+' '+f1(ey+.6)+'q2.4 2 4.8 0M'+f1(x0+ex-2.4)+' '+f1(ey+.6)+'q2.4 2 4.8 0" stroke="'+o.ink+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>'}
+  else if(o.eyes==='big')s+='<circle cx="'+f1(x0-ex)+'" cy="'+f1(ey)+'" r="3.4" fill="'+o.bg+'"/><circle cx="'+f1(x0+ex)+'" cy="'+f1(ey)+'" r="3.4" fill="'+o.bg+'"/><circle cx="'+f1(x0-ex+.8)+'" cy="'+f1(ey+.4)+'" r="1.7" fill="'+o.ink+'"/><circle cx="'+f1(x0+ex+.8)+'" cy="'+f1(ey+.4)+'" r="1.7" fill="'+o.ink+'"/>';
+  else s+='<circle cx="'+f1(x0-ex)+'" cy="'+f1(ey)+'" r="'+(o.eyeR||1.7)+'" fill="'+o.ink+'"/><circle cx="'+f1(x0+ex)+'" cy="'+f1(ey)+'" r="'+(o.eyeR||1.7)+'" fill="'+o.ink+'"/>';
+  if(o.smile)s+='<path d="M'+f1(x0-r*.3)+' '+f1(h[1]+r*.32)+'q'+f1(r*.3)+' '+f1(r*.28)+' '+f1(r*.6)+' 0" stroke="'+o.ink+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  return s}
+
+/* ── Тени-персонажи без анимации: четыре формы × четыре позы ── */
+const add=(a,v,k)=>[a[0]+v[0]*k,a[1]+v[1]*k];
+const deg=v=>Math.atan2(v[1],v[0])*180/Math.PI;
+const ell=(c,rx,ry,a,fill,extra)=>'<ellipse cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" rx="'+f1(rx)+'" ry="'+f1(ry)+'" transform="rotate('+f1(a)+' '+f1(c[0])+' '+f1(c[1])+')" fill="'+fill+'"'+(extra||'')+'/>';
+const SH='#24262c',HOLE='#fbf3e2';
+const Pt=q=>f1(q[0])+' '+f1(q[1]);
+function tseg(a,b,wa,wb,op){const d=unit(sub(b,a)),n=[-d[1],d[0]],q=[add(a,n,wa/2),add(b,n,wb/2),add(b,n,-wb/2),add(a,n,-wa/2)],ex=op?' fill-opacity="'+op+'"':'';
+  return '<path d="M'+q.map(Pt).join('L')+'Z" fill="'+SH+'"'+ex+'/><circle cx="'+f1(a[0])+'" cy="'+f1(a[1])+'" r="'+f1(wa/2)+'" fill="'+SH+'"'+ex+'/><circle cx="'+f1(b[0])+'" cy="'+f1(b[1])+'" r="'+f1(wb/2)+'" fill="'+SH+'"'+ex+'/>'}
+
+/* позы */
+const JOY=P({le:[68,46],lh:[60,32],re:[92,46],rh:[100,32]});
+const SLUMP=P({nk:[84,50],le:[73,70],lh:[74,88],re:[93,70],rh:[90,88]});
+const POSES=[['stoit','стоит',STAND,'norm',0],['rad','радуется',JOY,'happy',0],['skep','скептик',SLUMP,'skep',8],['kol','колени',H_KN,'wide',0]];
+
+/* укоротить руки и ноги (короткие конечности — не таракан), ноги остаются на полу */
+function shorten(p,kl,ka){const q=Object.assign({},p),sh=shoulder(p);
+  const leg=(k,f)=>{const k2=add(p.hp,sub(p[k],p.hp),kl);q[k]=k2;return add(k2,sub(p[f],p[k]),kl)};
+  q.lf=leg('lk','lf');q.rf=leg('rk','rf');
+  const arm=(e,h)=>{const e2=add(sh,sub(p[e],sh),ka);q[e]=e2;q[h]=add(e2,sub(p[h],p[e]),ka)};arm('le','lh');arm('re','rh');
+  const dy=148-Math.max(q.lf[1],q.rf[1]);for(const j in q)q[j]=[q[j][0],q[j][1]+dy];return q}
+
+/* глаза — отверстия света; скептик: один щёлкой, другой выше */
+function eyes(c,er,mode,a){let s='';const sep=er*1.8;
+  for(const i of [0,1]){const sg=i?1:-1,x=c[0]+sg*sep,y=c[1];
+    if(mode==='happy')s+='<path d="M'+f1(x-er)+' '+f1(y+er*.5)+'q'+f1(er)+' '+f1(-er*1.9)+' '+f1(er*2)+' 0" stroke="'+HOLE+'" stroke-width="'+f1(er*.62)+'" fill="none" stroke-linecap="round"/>';
+    else if(mode==='skep')s+=i?ell([x,y-er*.5],er*.95,er*1.15,0,HOLE):ell([x,y],er*1.05,er*.34,6,HOLE);
+    else if(mode==='wide')s+=ell([x,y],er*1.15,er*1.3,0,HOLE);
+    else s+=ell([x,y],er*.95,er*1.2,0,HOLE)}
+  return '<g transform="rotate('+f1(a)+' '+f1(c[0])+' '+f1(c[1])+')">'+s+'</g>'}
+
+/* четыре формы; у каждой: укорочение ног/рук, толщина, тело+голова, где глаза */
+const FORMS=[
+ {k:'pear',name:'А · Груша',note:'голова и тело — одно целое, книзу шире; короткие толстые ноги',kl:.55,ka:.8,lw:7.5,S:1.35,shw:15,shy:28,
+  draw(p,u,mode,tilt){let s=ell(add(p.hp,u,12),19,22,deg(u)-90,SH)+ell(add(p.hp,u,36),14,16,deg(u)-90,SH);
+   return {s,eye:add(p.hp,u,40),er:3.4,a:deg(u)+90+tilt}}},
+ {k:'cape',name:'Б · Накидка',note:'голова и мягкая накидка до колен, волнистый край; рукава',kl:.5,ka:.85,lw:7,S:1.3,shw:8,shy:44,
+  draw(p,u,mode,tilt){const L0=len(sub(p.nk,p.hp)),n=[-u[1],u[0]],top=add(p.nk,u,-2),hem=add(p.hp,u,-16);
+   const A=add(top,n,-9),B=add(top,n,9),Cc=add(hem,n,19),D=add(hem,n,-19);let w='';for(let i=1;i<=3;i++){const m=add(add(Cc,sub(D,Cc),(i-.5)/3),u,-4.5),e=add(Cc,sub(D,Cc),i/3);w+='Q'+Pt(m)+' '+Pt(e)}
+   let s='<path d="M'+Pt(A)+'Q'+Pt(add(top,u,6))+' '+Pt(B)+'L'+Pt(Cc)+w+'Z" fill="'+SH+'" stroke="'+SH+'" stroke-width="3" stroke-linejoin="round"/>';
+   const h=add(p.nk,u,11);s+=ell(h,13,13.5,deg(u)-90,SH);return {s,eye:add(h,u,1),er:3.2,a:deg(u)+90+tilt}}},
+ {k:'smoke',name:'В · Малыш-дымок',note:'детские пропорции: большая голова, короткие руки-ноги; на макушке вьётся дымок из луча',kl:.6,ka:.8,lw:7,S:1.15,shw:9,shy:40,
+  draw(p,u,mode,tilt){const L0=len(sub(p.nk,p.hp)),n=[-u[1],u[0]];let s=ell(add(p.hp,u,L0*.45),12,L0*.5+5,deg(u)-90,SH);
+   const h=add(p.nk,u,13),top=add(h,u,15);
+   const w1=add(add(top,u,9),n,-6),w2=add(add(top,u,15),n,4),w3=add(add(top,u,21),n,-2);
+   s+='<path d="M'+Pt(add(top,n,-4))+'Q'+Pt(w1)+' '+Pt(add(add(top,u,12),n,1))+'T'+Pt(w3)+'" stroke="'+SH+'" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"/>';
+   s+='<path d="M'+Pt(add(top,n,3))+'Q'+Pt(add(add(top,u,7),n,8))+' '+Pt(w2)+'" stroke="'+SH+'" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/>';
+   s+=ell(h,16,15.5,deg(u)-90,SH);return {s,eye:add(h,u,1),er:3.5,a:deg(u)+90+tilt}}},
+ {k:'ball',name:'Г · Кругляш',note:'круглое тело, глаза прямо на нём; короткие лапки',kl:.5,ka:.75,lw:7,S:1.45,shw:22,shy:24,
+  draw(p,u,mode,tilt){const L0=len(sub(p.nk,p.hp)),c=add(p.hp,u,L0*.42);let s=ell(c,25,26,deg(u)-90,SH);
+   return {s,eye:add(c,u,10),er:3.6,a:deg(u)+90+tilt}}}];
+
+function figure(F,pose,mode,tilt){const p=shorten(pose,F.kl,1),u=unit(sub(p.nk,p.hp)),n=[-u[1],u[0]],sh=shoulder(pose),lw=F.lw,FAR=.55;
+  /* руки растут от края тела, а не изнутри: иначе толстое тело их прячет */
+  const arm=(e,h,sg)=>{const r=add(add(p.hp,u,F.shy),n,sg*F.shw),e2=add(r,sub(pose[e],sh),F.ka),h2=add(e2,sub(pose[h],pose[e]),F.ka);return [r,e2,h2]};
+  const L=arm('le','lh',-1),R=arm('re','rh',1),A=(q,op)=>tseg(q[0],q[1],lw*.95,lw*.8,op)+tseg(q[1],q[2],lw*.8,lw*.85,op);
+  let s=A(L,FAR)+tseg(p.hp,p.lk,lw*1.1,lw*.9,FAR)+tseg(p.lk,p.lf,lw*.9,lw*.85,FAR);
+  s+=ell([p.lf[0]+2,p.lf[1]],lw*.85,lw*.4,0,SH,' fill-opacity=".55"');
+  const b=F.draw(p,u,mode,tilt);
+  s+=tseg(p.hp,p.rk,lw*1.1,lw*.9)+tseg(p.rk,p.rf,lw*.9,lw*.85)+ell([p.rf[0]+2,p.rf[1]],lw*.85,lw*.4,0,SH);
+  s+=b.s+A(R);
+  return {body:s,eyes:eyes(b.eye,b.er,mode,b.a)}}
+function card(F,pz){const [k,lab,pose,mode,tilt]=pz,r=figure(F,pose,mode,tilt),tr='translate(20 2) translate(80 148) scale('+F.S+') translate(-80 -148)';
+  const svg='<svg viewBox="36 -14 128 170" role="img" aria-label="'+F.name+' — '+lab+'"><rect x="36" y="-14" width="128" height="170" fill="url(#beam)"/><rect x="36" y="150" width="128" height="6" fill="'+SH+'" fill-opacity=".07"/>'+
+   '<g transform="translate(2.5 1.5)" opacity=".2" filter="url(#pen)"><g transform="'+tr+'">'+r.body+'</g></g><g filter="url(#soft)"><g transform="'+tr+'">'+r.body+r.eyes+'</g></g></svg>';
+  return '<figure class="scn">'+svg+'<figcaption>'+lab+'</figcaption></figure>'}
+$('species').innerHTML=FORMS.map(F=>'<section class="concept"><div class="vg"><div class="alab"><b>'+F.name+'</b><span class="mute">'+F.note+'</span></div>'+POSES.map(pz=>card(F,pz)).join('')+'</div></section>').join('');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Прогонялка — много миров под одной ручкой</title>
+<style>
+  :root { --bg:#0e1013; --panel:#16191e; --line:#252a31; --ink:#d7dbe0; --dim:#7c848e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { display:flex; gap:14px; padding:14px; align-items:flex-start; flex-wrap:wrap; }
+  canvas { background:#080a0c; border:1px solid var(--line); border-radius:4px; display:block; }
+  .side { width:290px; }
+  .box { background:var(--panel); border:1px solid var(--line); border-radius:4px;
+         padding:11px 12px; margin-bottom:10px; }
+  h2 { font-size:11px; letter-spacing:.09em; text-transform:uppercase; color:var(--dim);
+       margin:0 0 9px; font-weight:600; }
+  .cap { color:var(--dim); font-size:11px; }
+  .row { display:flex; justify-content:space-between; padding:2px 0; gap:8px; }
+  .row b { font-weight:600; font-variant-numeric:tabular-nums; }
+  button { background:#1e232a; color:var(--ink); border:1px solid var(--line); border-radius:3px;
+           padding:5px 9px; font-size:12px; cursor:pointer; margin:0 4px 4px 0; }
+  button:hover { background:#272d36; }
+  button.on { background:#3a4757; border-color:#4d5d70; }
+  button:disabled { opacity:.45; cursor:default; }
+  input[type=text] { width:100%; background:#0e1116; color:var(--ink); border:1px solid var(--line);
+                     border-radius:3px; padding:4px 6px; font-family:inherit; font-size:12px; }
+  table { width:100%; border-collapse:collapse; font-size:11px; font-variant-numeric:tabular-nums; }
+  th { text-align:left; color:var(--dim); font-weight:600; padding:3px 4px; border-bottom:1px solid var(--line); }
+  td { padding:3px 4px; border-bottom:1px solid #1c2026; }
+  .prog { height:5px; background:#232a33; border-radius:3px; overflow:hidden; margin:8px 0 4px; }
+  .prog i { display:block; height:100%; background:#4d7fc9; width:0; transition:width .2s; }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <canvas id="cv" width="760" height="470"></canvas>
+    <div class="cap" style="margin-top:7px; max-width:760px">
+      Точка — отдельный мир, прожитый от случайного начала до конца прогона. Столбик точек над одним
+      делением — это разные миры при <b>одинаковых</b> правилах. Чем выше разброс столбика, тем меньше
+      значит само деление: линия соединяет медианы.
+    </div>
+  </div>
+
+  <div class="side">
+    <div class="box">
+      <h2>Что крутим</h2>
+      <button data-knob="press" class="on">пресс</button>
+      <button data-knob="mobility">подвижность</button>
+      <div class="cap" style="margin:6px 0 4px">значения через запятую</div>
+      <input type="text" id="vals" value="88, 52, 30, 16">
+      <div class="row" style="margin-top:8px"><span class="cap">миров на значение</span>
+        <span><button data-seeds="2">2</button><button data-seeds="4" class="on">4</button><button data-seeds="6">6</button></span></div>
+      <div class="row"><span class="cap">длина прогона</span>
+        <span><button data-len="30000" class="on">короткий</button><button data-len="80000">средний</button><button data-len="160000">длинный</button></span></div>
+      <div class="cap" id="plan">—</div>
+    </div>
+
+    <div class="box">
+      <h2>Что смотрим</h2>
+      <button data-y="tailFair" class="on">не отнял при случае</button>
+      <button data-y="tail">не отнял вообще</button>
+      <button data-y="revDelta">месть сверх фона</button><br>
+      <button data-y="pop">население</button>
+      <button data-y="repeat">повторные встречи</button>
+    </div>
+
+    <div class="box">
+      <h2>Ход</h2>
+      <button id="go">прогнать</button><button id="stop" disabled>стоп</button>
+      <div class="prog"><i id="bar"></i></div>
+      <div class="cap" id="state">готов</div>
+      <div class="cap" id="cores"></div>
+    </div>
+
+    <div class="box">
+      <h2>Медианы</h2>
+      <table id="tab"><thead><tr><th>ручка</th><th>миров</th><th>медиана</th><th>разброс</th></tr></thead>
+      <tbody id="tbody"><tr><td colspan="4" class="cap">пусто</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+const CORES = Math.max(1, (navigator.hardwareConcurrency || 4) - 1);
+document.getElementById('cores').textContent = 'потоков: ' + CORES;
+
+let knob = 'press', seedsPer = 4, len = 30000, ymetric = 'tailFair';
+let jobs = [], results = [], workers = [], done = 0, running = false;
+let partial = new Map(), tStart = 0;
+
+const YLAB = {
+  tailFair: 'не отняли ни разу, хотя случай был, %',
+  tail: 'не отняли ни разу, среди поживших (без учёта случая), %',
+  revDelta: 'месть минус фон, в процентных пунктах',
+  pop: 'население на конец прогона',
+  repeat: 'доля встреч с уже знакомым',
+};
+
+function yval(r){
+  if (ymetric === 'tailFair') return r.tailFair === null ? null : r.tailFair*100;
+  if (ymetric === 'tail')     return r.tail === null ? null : r.tail*100;
+  if (ymetric === 'repeat')   return r.repeat === null ? null : r.repeat*100;
+  if (ymetric === 'pop')      return r.pop;
+  if (ymetric === 'revDelta') return (r.revenge === null || r.revengeBase === null)
+                                     ? null : (r.revenge - r.revengeBase)*100;
+  return null;
+}
+
+function plan(){
+  const vals = parseVals();
+  document.getElementById('plan').textContent =
+    vals.length + ' знач. × ' + seedsPer + ' миров = ' + (vals.length*seedsPer) +
+    ' прогонов по ' + (len/1000) + 'k тактов · грубо ' +
+    Math.max(1, Math.round(vals.length*seedsPer*len/7500/CORES)) + ' мин';
+}
+function parseVals(){
+  return document.getElementById('vals').value.split(',')
+    .map(s => parseFloat(s.trim())).filter(v => !isNaN(v));
+}
+
+document.querySelectorAll('button[data-knob]').forEach(b => b.onclick = () => {
+  knob = b.dataset.knob;
+  document.querySelectorAll('button[data-knob]').forEach(x => x.classList.toggle('on', x === b));
+  document.getElementById('vals').value = knob === 'press' ? '88, 52, 30, 16' : '0.9, 0.6, 0.3, 0.1';
+  plan();
+});
+document.querySelectorAll('button[data-seeds]').forEach(b => b.onclick = () => {
+  seedsPer = +b.dataset.seeds;
+  document.querySelectorAll('button[data-seeds]').forEach(x => x.classList.toggle('on', x === b));
+  plan();
+});
+document.querySelectorAll('button[data-len]').forEach(b => b.onclick = () => {
+  len = +b.dataset.len;
+  document.querySelectorAll('button[data-len]').forEach(x => x.classList.toggle('on', x === b));
+  plan();
+});
+document.querySelectorAll('button[data-y]').forEach(b => b.onclick = () => {
+  ymetric = b.dataset.y;
+  document.querySelectorAll('button[data-y]').forEach(x => x.classList.toggle('on', x === b));
+  draw(); table();
+});
+document.getElementById('vals').oninput = plan;
+
+document.getElementById('go').onclick = start;
+document.getElementById('stop').onclick = stop;
+
+function start(){
+  const vals = parseVals();
+  if (!vals.length) return;
+  stop();
+  results = []; jobs = []; done = 0; running = true; partial = new Map(); tStart = performance.now();
+  const SEEDS = [1570, 7, 42, 101, 888, 3003];
+  for (const v of vals)
+    for (let i=0;i<seedsPer;i++)
+      jobs.push({ job: jobs.length, seed: SEEDS[i % SEEDS.length],
+                  press: knob === 'press' ? v : 52,
+                  mobility: knob === 'mobility' ? v : 0.75,
+                  warm: Math.round(len*0.8), meas: Math.round(len*0.2) });
+  document.getElementById('go').disabled = true;
+  document.getElementById('stop').disabled = false;
+  let next = 0;
+  for (let i=0;i<Math.min(CORES, jobs.length);i++){
+    const w = new Worker('progon-worker.js');
+    workers.push(w);
+    w.onmessage = e => {
+      const d = e.data;
+      if (d.ready) return;
+      if (d.progress !== undefined){ partial.set(d.job, d.progress); progress(); return; }
+      if (d.error){ console.warn('мир упал:', d.error); }
+      else results.push(d);
+      partial.set(d.job, 1); done++;
+      draw(); table(); progress();
+      if (next < jobs.length && running) w.postMessage(jobs[next++]);
+      else if (done >= jobs.length) finish();
+    };
+    w.postMessage(jobs[next++]);
+  }
+  progress();
+}
+function stop(){
+  running = false;
+  workers.forEach(w => w.terminate());
+  workers = [];
+  document.getElementById('go').disabled = false;
+  document.getElementById('stop').disabled = true;
+}
+function finish(){
+  stop();
+  document.getElementById('state').textContent = 'готово: ' + results.length + ' миров';
+}
+function progress(){
+  const total = jobs.length || 1;
+  let acc = 0; for (const v of partial.values()) acc += v;
+  const frac = Math.min(1, acc/total);
+  document.getElementById('bar').style.width = (frac*100) + '%';
+  if (!running){ document.getElementById('state').textContent = 'готово: ' + results.length + ' миров'; return; }
+  const spent = (performance.now() - tStart)/1000;
+  const eta = frac > 0.02 ? Math.round(spent*(1-frac)/frac) : null;
+  document.getElementById('state').textContent =
+    'мир ' + done + ' из ' + total + ' · ' + Math.round(frac*100) + '%' +
+    (eta !== null ? ' · осталось ~' + (eta > 90 ? Math.round(eta/60) + ' мин' : eta + ' с') : '');
+}
+
+function groups(){
+  const map = new Map();
+  for (const r of results){
+    const k = knob === 'press' ? r.press : r.mobility;
+    if (!map.has(k)) map.set(k, []);
+    const v = yval(r);
+    if (v !== null) map.get(k).push(v);
+  }
+  return [...map.entries()].sort((a,b) => a[0]-b[0]);
+}
+function median(a){ const s = [...a].sort((x,y)=>x-y); return s.length ? s[Math.floor(s.length/2)] : null; }
+
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+function draw(){
+  const W = cv.width, H = cv.height, L = 62, R = 18, T = 30, B = 44;
+  ctx.fillStyle = '#080a0c'; ctx.fillRect(0,0,W,H);
+  const g = groups();
+  ctx.fillStyle = '#7c848e'; ctx.font = '11px -apple-system,sans-serif';
+  ctx.fillText(YLAB[ymetric], L, 18);
+  if (!g.length){ ctx.fillText('нет данных — нажми «прогнать»', L, H/2); return; }
+
+  const all = g.flatMap(([,v]) => v);
+  let lo = Math.min(...all), hi = Math.max(...all);
+  if (ymetric === 'tail' || ymetric === 'tailFair' || ymetric === 'repeat'){ lo = Math.min(0, lo); hi = Math.max(hi, 10); }
+  if (hi - lo < 1e-6) { hi = lo + 1; }
+  const pad = (hi-lo)*0.12; lo -= pad; hi += pad;
+  const px = i => L + (g.length === 1 ? (W-L-R)/2 : i*(W-L-R)/(g.length-1));
+  const py = v => H-B - (v-lo)/(hi-lo)*(H-T-B);
+
+  ctx.strokeStyle = '#252a31'; ctx.lineWidth = 1;
+  for (let i=0;i<=4;i++){
+    const v = lo + (hi-lo)*i/4, y = py(v);
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(W-R, y); ctx.stroke();
+    ctx.fillStyle = '#5f666f'; ctx.textAlign = 'right';
+    ctx.fillText(v.toFixed(ymetric==='pop'?0:1), L-8, y+4); ctx.textAlign = 'left';
+  }
+
+  ctx.beginPath();
+  g.forEach(([, vals], i) => {
+    const m = median(vals);
+    if (i === 0) ctx.moveTo(px(i), py(m)); else ctx.lineTo(px(i), py(m));
+  });
+  ctx.strokeStyle = '#4d7fc9'; ctx.lineWidth = 1.6; ctx.stroke();
+
+  g.forEach(([k, vals], i) => {
+    for (const v of vals){
+      ctx.beginPath(); ctx.arc(px(i), py(v), 3.2, 0, 6.2832);
+      ctx.fillStyle = 'rgba(215,219,224,.62)'; ctx.fill();
+    }
+    const m = median(vals);
+    ctx.beginPath(); ctx.arc(px(i), py(m), 4.6, 0, 6.2832);
+    ctx.fillStyle = '#ffd479'; ctx.fill();
+    ctx.fillStyle = '#9aa2ab'; ctx.textAlign = 'center';
+    ctx.fillText(String(k), px(i), H-B+18);
+  });
+  ctx.fillStyle = '#5f666f';
+  ctx.fillText(knob === 'press' ? 'изобилие мира →' : 'подвижность →', W/2, H-10);
+  ctx.textAlign = 'left';
+}
+
+function table(){
+  const g = groups();
+  const tb = document.getElementById('tbody');
+  if (!g.length){ tb.innerHTML = '<tr><td colspan="4" class="cap">пусто</td></tr>'; return; }
+  tb.innerHTML = g.map(([k, vals]) => {
+    const s = [...vals].sort((a,b)=>a-b);
+    const d = ymetric === 'pop' ? 0 : 1;
+    return '<tr><td>' + k + '</td><td>' + vals.length + '</td><td>' +
+      (median(vals)).toFixed(d) + '</td><td>' + s[0].toFixed(d) + '–' + s[s.length-1].toFixed(d) + '</td></tr>';
+  }).join('');
+}
+
+plan(); draw();
+</script>
+</body>
+</html>

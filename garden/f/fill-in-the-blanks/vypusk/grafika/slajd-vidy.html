@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Кадр витрины — виды упражнений из одного текста (черновик Б, 03.10)</title>
+<style>
+  /* Слово автора 03.10: «на баннере не видно вариантов задания — box/gaps и т. д., неплохо бы показать». Черновик Б: отдельный кадр —
+     одно предложение и семь видов упражнения, каждый мини-лист — настоящий вывод сборки 1.0.2 (FIB.pdfLayout + FIB.drawPdfPage, те же
+     команды, что уходят в PDF; заголовок листа срезан, строка задания — словами продукта). Варианты и корни для Choice и Word formation —
+     настоящий ответ /opts из ролика (rolik/kak-rabotaet/sceny/syroe/opts-po-slovam-3.json), трат нет. Текст — своя демо-статья ролика
+     (sceny/gonki.json, «Pit Lane Weekly»). Порядок видов — как в галерее окна листа (panel.js CARDS). */
+  :root{ --b1:#2f6b8f; --b2:#1d4a63; --green:#76d662 }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1280px;height:800px;overflow:hidden;background:linear-gradient(135deg,var(--b1) 0%,var(--b2) 100%);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff;position:relative}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,rgba(255,255,255,.10),transparent 60%)}
+  h1{position:absolute;left:56px;top:34px;margin:0;font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  .grid{position:absolute;left:56px;right:56px;top:116px;height:604px;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:1fr 1fr;gap:20px}
+  .card{position:relative;background:#fff;border-radius:14px;box-shadow:0 18px 40px rgba(8,24,36,.35);overflow:hidden;display:flex;flex-direction:column}
+  .chip{flex:none;align-self:flex-start;margin:14px 0 4px 14px;padding:6px 12px;border-radius:10px;background:#1d4a63;color:#fff;font-size:17px;font-weight:700;letter-spacing:-.005em}
+  .card.src .chip{background:var(--green);color:#10240a}
+  .sheet{flex:1;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding:4px 12px 12px}
+  .sheet canvas{display:block}
+  /* исходный текст — как на странице сайта: засечки, выделение маркером */
+  .orig{padding:8px 18px 0;font:22px/1.62 Georgia,"Times New Roman",serif;color:#1d1c17}
+  .orig mark{background:rgba(118,214,98,.55);color:inherit;padding:2px 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+  .brand{position:absolute;left:56px;bottom:26px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:rgba(255,255,255,.9)}
+  .brand img{width:28px;height:28px}
+  .brand .ft{margin-left:4px;padding:5px 11px;border-radius:14px;background:rgba(255,255,255,.14);font-size:15px;font-weight:600}
+  .err{position:absolute;left:400px;top:8px;background:#c0392b;color:#fff;padding:6px 10px;font:14px/1.3 sans-serif;border-radius:6px;z-index:9}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<h1 id="h1">Seven exercise types from one text</h1>
+<div class="grid" id="grid"></div>
+<div class="brand"><img src="icon128.png" alt="">Fill in the Blank Generator<span class="ft">for teachers</span></div>
+<script src="../../dist/unpacked-1.0.2-dev/formy.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/core.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/ttf.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/pdfout.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var TEXT = 'When the rain started, the weather became unpredictable, and every driver had to make a quick decision.';
+  // настоящий ответ ИИ (/opts, прогон 3 из ролика 02.10): варианты для Choice и корни для Word formation
+  var xo = new XMLHttpRequest(); xo.open('GET', '../../rolik/kak-rabotaet/sceny/syroe/opts-po-slovam-3.json', false); xo.send();
+  var AUX = JSON.parse(xo.responseText);
+  // вид → ступень ядра (panel.js CARDS): l — ступень, f — рамка начальных форм, clue — вид букв; слова — те, что учитель спрятал бы
+  // для этого вида: формы глагола — для скобок и рамки форм, производные — для выбора и слова от корня
+  var TYPES = [
+    { nm: 'Box', words: ['started', 'unpredictable', 'decision'], l: 2 },
+    { nm: 'First letter', words: ['unpredictable', 'decision'], l: 5, clue: 'firstlen' },
+    { nm: 'Empty', words: ['started', 'unpredictable', 'decision'], l: 6 },
+    { nm: 'Choice', words: ['started', 'decision'], l: 7, pt: 28 },   // варианты — одним куском с линией: крупнее не лезут в строку листа
+    { nm: 'Brackets', words: ['started', 'became'], l: 4 },
+    { nm: 'Base forms', words: ['started', 'became'], l: 2, f: 1 },
+    { nm: 'Word formation', words: ['unpredictable', 'decision'], l: 8 }
+  ];
+  var PT = +(q.get('pt') || 34);                  // размер печати листа до уменьшения в плитку: крупно, чтобы читалось в кадре
+  var grid = document.getElementById('grid');
+  function err(t) { var d = document.createElement('div'); d.className = 'err'; d.textContent = t; document.body.appendChild(d); }
+  function gapsOf(words) {
+    var at = 0;
+    return words.map(function (w) {
+      var m = new RegExp('\\b' + w + '\\b').exec(TEXT.slice(at));
+      if (!m) { err('нет слова: ' + w); return null; }
+      var s = at + m.index; at = s + w.length; return [s, s + w.length];
+    }).filter(Boolean).sort(function (a, b) { return a[0] - b[0]; });
+  }
+  // плитка исходного текста — выделенное маркером на странице
+  var src = document.createElement('div');
+  src.className = 'card src';
+  src.innerHTML = '<span class="chip">Highlighted text</span><div class="orig"><mark>' + TEXT + '</mark></div>';
+  grid.appendChild(src);
+  TYPES.forEach(function (t) {
+    var model = [{ text: TEXT, gaps: gapsOf(t.words) }];
+    var o = { level: t.l, clue: t.clue || 'firstlen', extra: '', listen: false, title: '', bank: 'mix', bankForms: !!t.f, hint: 'none',
+      baseBr: false, bankBase: false, src: '', levels: null };
+    var r = FIB.rungOpts(o, t.l, !!t.f, t.clue || 'firstlen', '');
+    ['bank', 'baseBr', 'hint', 'bankBase', 'extra', 'choice', 'root'].forEach(function (k) { o[k] = r[k]; });
+    o.aux = AUX; o.key = 'text'; o.styleKey = 'std'; o.bankPos = 'top'; o.markMode = 'shapes'; o.source = ''; o.eol = false;
+    var pt = t.pt || PT;
+    o.styleOver = { font: 'sans', pt: pt, lead: 24 / 12.5 };
+    o.head = { name: false, klass: false, date: false };
+    o.example = false;
+    var card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = '<span class="chip">' + t.nm + '</span><div class="sheet"></div>';
+    grid.appendChild(card);
+    var d = FIB.pdfLayout(model, o, true), R = 2, s0 = 1;
+    var full = document.createElement('canvas');
+    full.width = Math.round(d.W * s0 * R); full.height = Math.round(d.H * s0 * R);
+    FIB.drawPdfPage(full.getContext('2d'), d, 0, s0 * R);
+    // срез: без заголовка листа (первая полоса чернил) — от строки задания до конца текста; поля страницы по бокам
+    var cx = full.getContext('2d'), W = full.width, H = full.height, px = cx.getImageData(0, 0, W, H).data, ink = [];
+    for (var y = 0; y < H; y++) {
+      var on = false;
+      for (var x = 0; x < W; x += 2) { var i = (y * W + x) * 4; if (px[i] < 200 || px[i + 1] < 200 || px[i + 2] < 200) { on = true; break; } }
+      ink.push(on);
+    }
+    var runs = [], y0 = -1;
+    for (y = 0; y < H; y++) { if (ink[y] && y0 < 0) y0 = y; if (!ink[y] && y0 >= 0) { runs.push([y0, y]); y0 = -1; } }
+    if (y0 >= 0) runs.push([y0, H]);
+    // первая полоса чернил — заголовок листа «Fill in the gaps» (одна строка); дальше — строка задания, рамка слов и текст
+    if (runs.length < 2) { err(t.nm + ': не нашёл строку задания'); return; }
+    var top = runs[1][0] - 6, bot = runs[runs.length - 1][1] + 8;
+    // столбцы: чернила слева и справа по всей высоте среза
+    var left = W, right = 0;
+    for (y = top; y < bot; y++) for (x = 0; x < W; x++) { i = (y * W + x) * 4; if (px[i] < 200 || px[i + 1] < 200 || px[i + 2] < 200) { if (x < left) left = x; if (x > right) right = x; } }
+    left -= 6; right += 6;
+    var cw = right - left, ch = bot - top, box = card.querySelector('.sheet'), bw = box.clientWidth - 24, bh = box.clientHeight - 16;
+    var k = Math.min(bw / cw, bh / ch), out = document.createElement('canvas');
+    out.width = Math.round(cw * k * 2); out.height = Math.round(ch * k * 2);
+    out.style.width = Math.round(cw * k) + 'px'; out.style.height = Math.round(ch * k) + 'px';
+    out.getContext('2d').drawImage(full, left, top, cw, ch, 0, 0, out.width, out.height);
+    box.appendChild(out);
+    card.dataset.k = k.toFixed(3);
+  });
+})();
+</script>
+</body>
+</html>

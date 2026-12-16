@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Комбинатор игр</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#FBF9F4; --panel:#F7F4EE; --line:#E2DCCF; --line2:#CFC8BA; --ink:#222; --dim:#6f6a60; --faint:#9a948a;
+    --aes:#7A5BA6; --aes-bg:#F6F1FA; --dyn:#4A6FA5; --dyn-bg:#F1F5FA; --mech:#4d6b3c; --mech-bg:#F4F7EF;
+    --red:#C0392B; --red-bg:#FFF7F5; --gold:#C98A1E;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         display:grid; grid-template-rows:auto 1fr; overflow:hidden; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--line2); background:#fff; color:var(--ink);
+           border-radius:6px; padding:4px 10px; }
+  button:hover { border-color:#a99f8c; }
+  button.main { background:var(--dyn); border-color:var(--dyn); color:#fff; }
+  input, select, textarea { font:inherit; color:var(--ink); }
+  a { color:var(--dyn); }
+
+  /* верх */
+  header { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:10px 14px; background:#F3EFE6;
+           border-bottom:1px solid var(--line); }
+  header .lbl { font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--dim); }
+  #tema { max-width:400px; padding:5px 8px; border:1px solid var(--gold); border-radius:16px; background:#fff; }
+  #temaSvoya { width:180px; padding:5px 8px; border:1px solid var(--line2); border-radius:6px; }
+  .pillar { width:150px; padding:5px 8px; border:1px dashed var(--line2); border-radius:6px; background:#fff; }
+  header .sp { flex:1; }
+
+  /* три колонки */
+  main { display:grid; grid-template-columns:270px 1fr 320px; min-height:0; }
+  aside { background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  #insp { border-right:0; border-left:1px solid var(--line); overflow:auto; padding:14px; }
+  .cap { font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--faint); text-transform:uppercase; margin:10px 0 6px; }
+
+  /* каталог */
+  #poisk { margin:12px 12px 6px; padding:6px 9px; border:1px solid var(--line2); border-radius:6px; background:#fff; }
+  #katalog { flex:1; overflow:auto; padding:0 12px 10px; }
+  .sem > .h, .razd > .h { cursor:pointer; user-select:none; padding:3px 0; }
+  .sem > .h { font-weight:600; }
+  .sem > .h .n, .razd > .h .n { color:var(--faint); font-weight:400; }
+  .razd { margin-left:12px; }
+  .razd > .h { color:var(--dim); }
+  .item { display:flex; align-items:baseline; gap:6px; padding:2px 0 2px 12px; }
+  .razd .item { padding-left:12px; }
+  .item .nm { cursor:pointer; flex:1; min-width:0; }
+  .item .nm:hover b { text-decoration:underline; }
+  .item .ru { color:var(--faint); font-size:12px; }
+  .plus { border:0; background:none; padding:0 4px; color:var(--dyn); font-weight:700; }
+  .plus.on { color:var(--mech); }
+  #recepty { border-top:1px solid var(--line); padding:6px 12px 12px; max-height:28%; overflow:auto; }
+  .rec { display:flex; gap:6px; align-items:baseline; padding:2px 0; }
+  .rec .nm { cursor:pointer; color:var(--dyn); flex:1; }
+  .rec .del { border:0; background:none; color:var(--faint); padding:0 4px; }
+
+  /* доска */
+  #centr { display:grid; grid-template-rows:1fr auto; min-height:0; }
+  #doska { position:relative; overflow:auto; }
+  #strelki { position:absolute; left:0; top:0; pointer-events:none; overflow:visible; z-index:2; }
+  .polosa { position:relative; padding:10px 14px 14px; min-height:150px; display:grid; grid-template-columns:230px 1fr;
+            column-gap:18px; align-content:start; }
+  .polosa .t { grid-column:1 / -1; }
+  .polosa .lev { grid-column:1; }
+  .polosa .karty { grid-column:2; grid-row:2 / span 3; align-self:start; }
+  .polosa.aes { background:var(--aes-bg); } .polosa.dyn { background:var(--dyn-bg); } .polosa.mech { background:var(--mech-bg); }
+  .polosa + .polosa { border-top:2px solid var(--bg); }
+  .polosa .t { font-size:12px; font-weight:700; letter-spacing:.08em; }
+  .polosa .t span { font-weight:400; letter-spacing:0; color:var(--dim); }
+  .aes .t { color:var(--aes); } .dyn .t { color:var(--dyn); } .mech .t { color:var(--mech); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0 4px; align-items:center; }
+  .chips .lb { flex-basis:100%; }
+  .chips .lb { font-size:12px; font-weight:700; color:var(--dyn); margin-right:2px; }
+  .chip { border-radius:13px; padding:2px 11px; font-size:12px; background:#fff; color:var(--dim); }
+  .aes .chip { border-color:#D5C8E3; } .dyn .chip { border-color:#c3d2e6; }
+  .aes .chip.on { background:var(--aes); border-color:var(--aes); color:#fff; }
+  .dyn .chip.on { background:var(--dyn); border-color:var(--dyn); color:#fff; }
+  .karty { display:flex; flex-wrap:wrap; gap:22px 34px; margin-top:8px; }
+  .karta { position:relative; background:#fff; border:1px solid; border-radius:8px; padding:7px 26px 7px 11px;
+           min-width:130px; max-width:240px; cursor:pointer; }
+  .aes .karta { border-color:var(--aes); } .dyn .karta { border-color:var(--dyn); } .mech .karta { border-color:var(--mech); }
+  .karta.sel { box-shadow:0 0 0 2px var(--ink); }
+  .karta.konf { border-color:var(--red); }
+  .karta b { display:block; font-size:13px; }
+  .karta i { font-style:normal; font-size:11px; color:var(--dim); }
+  .karta .x { position:absolute; right:4px; top:3px; border:0; background:none; color:var(--faint); padding:0 4px; }
+  .pusto { color:var(--faint); font-size:12px; margin-top:10px; }
+  #mehanika { display:block; margin-top:10px; width:100%; padding:7px 10px; border:1.5px dashed var(--gold);
+              border-radius:8px; background:#FFFDF7; color:#8a5d10; }
+
+  /* низ доски */
+  #niz { border-top:1px solid var(--line); background:#fff; padding:8px 14px; max-height:30vh; overflow:auto; }
+  #niz .w { color:var(--red); }
+  #niz .s { color:var(--dyn); }
+  #niz .row { padding:2px 0; }
+  .lnk { cursor:pointer; text-decoration:underline dotted; }
+
+  /* inspector */
+  #insp h2 { font-size:19px; margin:2px 0 0; }
+  #insp .ru { color:var(--dim); margin-bottom:8px; }
+  #insp .gl { margin:8px 0; }
+  #insp .meta { font-size:12px; color:var(--faint); }
+  #insp .note { font-size:12px; color:#8a5d10; background:#FFFDF7; border:1px solid #f0dfb8; border-radius:6px; padding:6px 8px; margin:8px 0; }
+  .rel h4 { margin:14px 0 4px; font-size:12px; color:var(--dyn); }
+  .rel.k h4 { color:var(--red); }
+  .rel .list { display:flex; flex-wrap:wrap; gap:4px 10px; }
+  .rel .it { white-space:nowrap; }
+  .rel .it .nm { cursor:pointer; }
+  .rel .it .nm:hover { text-decoration:underline; }
+  .rel .it.on .nm { color:var(--mech); font-weight:600; }
+  .rel .it.bad .nm { color:var(--red); }
+  .knopki { display:flex; gap:8px; margin:12px 0; flex-wrap:wrap; }
+  .igry h4 { margin:12px 0 4px; font-size:12px; color:var(--ink); }
+  .igry .list { display:flex; flex-wrap:wrap; gap:3px 12px; }
+  .igry .vid { color:var(--faint); font-size:11px; }
+  .poyasn { font-size:12px; color:var(--dim); background:#fff; border:1px solid var(--line); border-radius:6px; padding:7px 9px; margin:12px 0 4px; }
+
+  /* окно рецепта */
+  #okno { position:fixed; inset:0; z-index:20; background:rgba(30,25,15,.35); display:none; align-items:center; justify-content:center; }
+  #okno.on { display:flex; }
+  #okno .box { background:#fff; border-radius:10px; padding:16px; width:min(720px,92vw); }
+  #receptTxt { width:100%; height:52vh; font:12px/1.5 ui-monospace,Menlo,monospace; border:1px solid var(--line2); border-radius:6px; padding:10px; }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <span class="lbl">THEME</span>
+  <select id="tema" title="Тема jam: из Ludum Dare, своя или без темы"></select>
+  <input id="temaSvoya" placeholder="своя тема" hidden>
+  <button id="temaSluch" title="Случайная тема Ludum Dare">↻</button>
+  <span class="lbl" style="margin-left:10px">PILLARS</span>
+  <input class="pillar" data-i="0" placeholder="опора 1">
+  <input class="pillar" data-i="1" placeholder="опора 2">
+  <input class="pillar" data-i="2" placeholder="опора 3">
+  <span class="sp"></span>
+  <button id="sluch" title="Случайный расклад: theme + objective + conflict + 2 pattern">Случайный расклад</button>
+  <button id="ochist">Очистить</button>
+  <button id="recept" class="main">Recipe card</button>
+</header>
+<main>
+  <aside>
+    <input id="poisk" placeholder="найти pattern — по-английски или по-русски">
+    <div id="katalog"></div>
+    <div id="recepty"></div>
+  </aside>
+  <section id="centr">
+    <div id="doska">
+      <svg id="strelki"></svg>
+      <div class="polosa aes" data-sloy="aes">
+        <div class="t">AESTHETICS <span>· что чувствует игрок (MDA)</span></div>
+        <div class="lev"><div class="chips" id="chipsAes"></div></div>
+        <div class="karty" id="kartyAes"></div>
+      </div>
+      <div class="polosa dyn" data-sloy="dyn">
+        <div class="t">DYNAMICS <span>· что происходит в игре</span></div>
+        <div class="lev"><div class="chips" id="chipsObj"></div><div class="chips" id="chipsConf"></div></div>
+        <div class="karty" id="kartyDyn"></div>
+      </div>
+      <div class="polosa mech" data-sloy="mech">
+        <div class="t">MECHANICS <span>· правила, предметы, действия</span></div>
+        <div class="lev"><input id="mehanika" placeholder="наша mechanic — решаем сами (например: фитиль)"></div>
+        <div class="karty" id="kartyMech"></div>
+      </div>
+    </div>
+    <div id="niz"></div>
+  </section>
+  <aside id="insp"></aside>
+</main>
+<div id="okno"><div class="box">
+  <textarea id="receptTxt" readonly></textarea>
+  <div class="knopki">
+    <button id="kopir" class="main">Скопировать</button>
+    <button id="sohr">Сохранить в «Мои рецепты»</button>
+    <span style="flex:1"></span>
+    <button id="zakr">Закрыть</button>
+  </div>
+</div></div>
+
+<script src="../dannye.js"></script>
+<script>
+"use strict";
+const D = window.DANNYE, P = D.p;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ru1 = s => s.charAt(0).toLowerCase() + s.slice(1);
+
+// ── состояние ─────────────────────────────────────────────────────────────
+const PUSTO = () => ({ tema:"", temaSvoya:"", pillars:["","",""], aes:[], obj:null, conf:[], doska:[], meh:"", sel:null });
+let S = PUSTO();
+const KLYUCH = "kombinator.tekushchee", RECEPTY = "kombinator.recepty";
+function hranit(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function dostat(k, def) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? def : v; } catch (e) { return def; } }
+function sohranit() { hranit(KLYUCH, S); }
+
+const naDoske = i => S.doska.includes(i);
+function konfliktSDoskoy(i) { return S.doska.filter(j => j !== i && (P[i].conf.includes(j) || P[j].conf.includes(i))); }
+
+// ── шапка ─────────────────────────────────────────────────────────────────
+function shapka() {
+  const sel = $("#tema"); let h = '<option value="">— без темы —</option><option value="svoya">своя тема…</option>';
+  const gr = {};
+  D.temy.forEach((t, i) => (gr[t.gruppa] = gr[t.gruppa] || []).push([t, i]));
+  for (const g in gr) {
+    h += `<optgroup label="${esc(g)}">` + gr[g].map(([t, i]) =>
+      `<option value="ld${i}">${esc(t.en)} — ${esc(t.ru)} (LD ${t.ld}, ${t.god})</option>`).join("") + "</optgroup>";
+  }
+  sel.innerHTML = h;
+}
+function temaTekst() {
+  if (S.tema === "svoya") return S.temaSvoya.trim();
+  if (S.tema.startsWith("ld")) { const t = D.temy[+S.tema.slice(2)]; return `${t.en} (Ludum Dare ${t.ld}, ${t.god}) — ${t.ru}`; }
+  return "";
+}
+
+// ── каталог слева ─────────────────────────────────────────────────────────
+const otkryto = dostat("kombinator.otkryto", {});
+function stroka(i) {
+  const p = P[i];
+  return `<div class="item"><span class="nm" data-p="${i}"><b>${esc(p.en)}</b> <span class="ru">${esc(ru1(p.ru))}</span></span>` +
+         `<button class="plus${naDoske(i) ? " on" : ""}" data-add="${i}" title="${naDoske(i) ? "уже на доске" : "на доску"}">${naDoske(i) ? "✓" : "+"}</button></div>`;
+}
+function katalog() {
+  const q = $("#poisk").value.trim().toLowerCase();
+  const box = $("#katalog");
+  if (q) {
+    const hits = P.map((p, i) => [p, i]).filter(([p]) => (p.en + " " + p.ru + " " + p.gl).toLowerCase().includes(q));
+    box.innerHTML = `<div class="cap">найдено: ${hits.length}</div>` + hits.slice(0, 120).map(([, i]) => stroka(i)).join("");
+    return;
+  }
+  let h = `<div class="cap">patterns · ${P.length}</div>`;
+  for (const [sem, opis, razdely] of D.semi) {
+    const chleny = P.map((p, i) => i).filter(i => P[i].sem === sem);
+    const k = "s:" + sem;
+    h += `<div class="sem"><div class="h" data-tog="${esc(k)}">${otkryto[k] ? "▾" : "▸"} ${esc(sem)} <span class="n">${chleny.length}</span></div>`;
+    if (otkryto[k]) {
+      if (!razdely.length) h += chleny.map(stroka).join("");
+      for (const r of razdely) {
+        const v = P.map((p, i) => i).filter(i => P[i].tipy.includes(r));
+        const kr = "r:" + r;
+        h += `<div class="razd"><div class="h" data-tog="${esc(kr)}">${otkryto[kr] ? "▾" : "▸"} ${esc(r.replace(" Patterns", ""))} · ${esc(D.razdely[r].toLowerCase())} <span class="n">${v.length}</span></div>`;
+        if (otkryto[kr]) h += v.map(stroka).join("");
+        h += "</div>";
+      }
+    }
+    h += "</div>";
+  }
+  box.innerHTML = h;
+}
+
+// ── доска ─────────────────────────────────────────────────────────────────
+function doska() {
+  $("#chipsAes").innerHTML = D.mda.map(([en, ru], i) =>
+    `<button class="chip${S.aes.includes(i) ? " on" : ""}" data-aes="${i}" title="${esc(en)} — ${esc(ru)}">${esc(en)}</button>`).join("");
+  $("#chipsObj").innerHTML = '<span class="lb">objective:</span>' + D.obj.map(([en, ru], i) =>
+    `<button class="chip${S.obj === i ? " on" : ""}" data-obj="${i}" title="${esc(en)} — ${esc(ru)}">${esc(en)}</button>`).join("");
+  $("#chipsConf").innerHTML = '<span class="lb">conflict:</span>' + D.conf.map(([en, ru], i) =>
+    `<button class="chip${S.conf.includes(i) ? " on" : ""}" data-conf="${i}" title="${esc(en)} — ${esc(ru)}">${esc(en)}</button>`).join("");
+  for (const [sloy, id] of [["aes", "#kartyAes"], ["dyn", "#kartyDyn"], ["mech", "#kartyMech"]]) {
+    const v = S.doska.filter(i => P[i].sloy === sloy);
+    $(id).innerHTML = v.length ? v.map(i => {
+      const k = konfliktSDoskoy(i).length ? " konf" : "";
+      const s = S.sel && S.sel.t === "p" && S.sel.i === i ? " sel" : "";
+      return `<div class="karta${k}${s}" data-p="${i}" id="k${i}"><b>${esc(P[i].en)}</b><i>${esc(ru1(P[i].ru))}</i>` +
+             `<button class="x" data-del="${i}" title="убрать с доски">×</button></div>`;
+    }).join("") : `<div class="pusto">${sloy === "aes" ? "pattern из семьи «Чувства и переживание» встанут сюда" :
+                    sloy === "dyn" ? "цели, динамика, игроки — сюда" : "механика, мир, история, интерфейс — сюда"}</div>`;
+  }
+  $("#mehanika").value = S.meh;
+  requestAnimationFrame(strelki);
+}
+
+function svyazi() {   // только relations каталога между pattern на доске
+  const out = [], seen = new Set();
+  for (const a of S.doska) for (const b of S.doska) {
+    if (a === b) continue;
+    if (P[a].inst.includes(b)) out.push({ a, b, t: "inst" });
+    else if (P[a].mod.includes(b)) out.push({ a, b, t: "mod" });
+    if (P[a].conf.includes(b) || P[b].conf.includes(a)) {
+      const key = Math.min(a, b) + "-" + Math.max(a, b);
+      if (!seen.has(key)) { seen.add(key); out.push({ a, b, t: "conf" }); }
+    }
+  }
+  return out;
+}
+
+function strelki() {
+  const svg = $("#strelki"), box = $("#doska");
+  svg.setAttribute("width", box.scrollWidth); svg.setAttribute("height", box.scrollHeight);
+  const b0 = box.getBoundingClientRect();
+  const rect = i => { const r = $("#k" + i).getBoundingClientRect();
+    return { x: r.left - b0.left + box.scrollLeft, y: r.top - b0.top + box.scrollTop, w: r.width, h: r.height }; };
+  const kray = (r, tx, ty) => {   // точка на краю прямоугольника в сторону (tx,ty)
+    const cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = tx - cx, dy = ty - cy;
+    if (!dx && !dy) return [cx, cy];
+    const s = Math.min(Math.abs((r.w / 2) / (dx || 1e-9)), Math.abs((r.h / 2) / (dy || 1e-9)));
+    return [cx + dx * s, cy + dy * s];
+  };
+  let h = `<defs>
+    <marker id="mi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A6FA5"/></marker>
+    <marker id="mm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8A8A8A"/></marker></defs>`;
+  for (const { a, b, t } of svyazi()) {
+    const ra = rect(a), rb = rect(b);
+    const [x1, y1] = kray(ra, rb.x + rb.w / 2, rb.y + rb.h / 2), [x2, y2] = kray(rb, ra.x + ra.w / 2, ra.y + ra.h / 2);
+    const mx = (x1 + x2) / 2 + (y2 - y1) * 0.12, my = (y1 + y2) / 2 - (x2 - x1) * 0.12;   // лёгкий изгиб
+    const d = `M${x1.toFixed(1)} ${y1.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+    if (t === "inst") h += `<path d="${d}" stroke="#4A6FA5" stroke-width="1.6" fill="none" marker-end="url(#mi)"/>`;
+    if (t === "mod") h += `<path d="${d}" stroke="#8A8A8A" stroke-width="1.4" stroke-dasharray="5 4" fill="none" marker-end="url(#mm)"/>`;
+    if (t === "conf") {
+      h += `<path d="${d}" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/>`;
+      const qx = 0.25 * x1 + 0.5 * mx + 0.25 * x2, qy = 0.25 * y1 + 0.5 * my + 0.25 * y2;
+      h += `<rect x="${qx - 9}" y="${qy - 9}" width="18" height="18" rx="4" fill="#fff" stroke="#C0392B"/>` +
+           `<text x="${qx}" y="${qy + 4.5}" font-size="12" font-weight="700" fill="#C0392B" text-anchor="middle">✕</text>`;
+    }
+  }
+  svg.innerHTML = h;
+}
+
+// ── низ: предупреждения и подсказки ───────────────────────────────────────
+function niz() {
+  const L = [];
+  for (const { a, b, t } of svyazi()) if (t === "conf")
+    L.push(`<div class="row w">⚠ <span class="lnk" data-p="${a}">${esc(P[a].en)}</span> conflicts with <span class="lnk" data-p="${b}">${esc(P[b].en)}</span> — по каталогу эти два pattern плохо уживаются вместе.</div>`);
+  for (const i of S.doska) if (P[i].stub)
+    L.push(`<div class="row" style="color:#8a5d10">У <span class="lnk" data-p="${i}">${esc(P[i].en)}</span> страница в каталоге пустая — пояснение по названию.</div>`);
+  if (S.doska.length) {
+    const cand = [];
+    P.forEach((p, i) => {
+      if (naDoske(i)) return;
+      const daet = p.inst.filter(naDoske);
+      if (!daet.length) return;
+      if (S.doska.some(j => p.conf.includes(j) || P[j].conf.includes(i))) return;
+      cand.push([daet.length, p.inst.length + p.by.length, i, daet]);
+    });
+    cand.sort((x, y) => y[0] - x[0] || y[1] - x[1]);
+    if (cand.length) L.push(`<div class="row s">Подсказка — эти pattern могут вызвать то, что уже на доске (Can Instantiate), и ни с чем на ней не конфликтуют:</div>` +
+      cand.slice(0, 7).map(([, , i, daet]) => `<div class="row"><button class="plus" data-add="${i}">+</button>` +
+        `<span class="lnk" data-p="${i}">${esc(P[i].en)}</span> <span style="color:var(--faint)">${esc(ru1(P[i].ru))}</span> → ` +
+        daet.map(j => esc(P[j].en)).join(", ") + "</div>").join(""));
+  } else {
+    L.push(`<div class="row" style="color:var(--faint)">Положите на доску pattern — здесь появятся конфликты и подсказки. Слева — каталог и поиск; щелчок по имени открывает его справа.</div>`);
+  }
+  $("#niz").innerHTML = L.join("");
+}
+
+// ── inspector справа ──────────────────────────────────────────────────────
+function spisok(zag, ids, klass) {
+  if (!ids.length) return `<div class="rel ${klass || ""}"><h4>${zag} — 0</h4><div class="meta">—</div></div>`;
+  return `<div class="rel ${klass || ""}"><h4>${zag} — ${ids.length}</h4><div class="list">` + ids.map(j => {
+    const on = naDoske(j), bad = !on && konfliktSDoskoy(j).length;
+    return `<span class="it${on ? " on" : ""}${bad ? " bad" : ""}"><span class="nm" data-p="${j}" title="${esc(P[j].ru)}">${esc(P[j].en)}</span>` +
+           (on ? " ✓" : `<button class="plus" data-add="${j}">+</button>`) + "</span>";
+  }).join("") + "</div></div>";
+}
+function insp() {
+  const box = $("#insp"), s = S.sel;
+  if (!s) {
+    box.innerHTML = `<div class="cap">inspector</div><p>Щёлкните pattern в каталоге или на доске — здесь будут его примеры
+      из игр и связи с другими pattern: что может его вызвать, что может вызвать он сам, с чем он плохо уживается.</p>
+      <p class="meta">Стрелки на доске: <span style="color:#4A6FA5">→ Can Instantiate — может вызвать</span> ·
+      <span style="color:#8A8A8A">⇢ Can Modulate — меняет</span> · <span style="color:#C0392B">✕ Potentially Conflicting With — плохо уживаются</span>.
+      Это не родство, а «причина → следствие»: Lives → Tension значит, что в игре с жизнями легко возникает напряжение.
+      Все связи — из каталога Бьорка и Холопайнена; слой на доске — по семье pattern (наша группировка).</p>
+      <p class="meta">Каталог — живая вики: почти все описания написаны одним автором и ждут проверки вторым («Needs revision»).
+      Отдельно помечены только пустые страницы и те, что требуют доработки.</p>`;
+    return;
+  }
+  if (s.t !== "p") {
+    const [spis, nazv, ist] = s.t === "aes" ? [D.mda, "aesthetics · MDA", "MDA (Ханике, Леблан, Зубек, 2004)"] :
+      s.t === "obj" ? [D.obj, "objective · Фуллертон", "Трейси Фуллертон, «Game Design Workshop»"] :
+      [D.conf, "conflict · Фуллертон", "Трейси Фуллертон, «Game Design Workshop»"];
+    const [en, ru, op] = spis[s.i];
+    const prim = s.t === "aes" ? Object.entries(D.mdaPrimery).filter(([, a]) => a.includes(en)).map(([g]) => g) : [];
+    box.innerHTML = `<div class="cap">${nazv}</div><h2>${esc(en)}</h2><div class="ru">${esc(ru)}</div><div class="gl">${esc(op)}</div>
+      ${prim.length ? `<div class="igry"><h4>Examples — игры из статьи MDA</h4><div class="list">${prim.map(g => `<span>${esc(g)}</span>`).join("")}</div></div>` : ""}
+      <div class="meta" style="margin-top:10px">${esc(ist)}. Канон этих списков с pattern напрямую не связывает — сочетание выбираете вы.</div>`;
+    return;
+  }
+  const i = s.i, p = P[i];
+  box.innerHTML = `<div class="cap">pattern · ${esc(p.sem)}</div>
+    <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.en)} ↗</a></h2>
+    <div class="ru">${esc(p.ru)}</div><div class="gl">${esc(p.gl)}</div>
+    <div class="meta">раздел: ${p.tipy.length ? p.tipy.map(t => esc(t.replace(" Patterns", ""))).join(" · ") : "без раздела"}</div>
+    ${p.stub ? '<div class="note">Страница в каталоге пустая — пояснение написано по названию.</div>' :
+      p.dorab ? '<div class="note">Авторы отметили страницу «Needs work»: известно, что описание нужно доработать.</div>' : ""}
+    <div class="knopki">${naDoske(i) ? `<button data-del="${i}">Убрать с доски</button>` : `<button class="main" data-add="${i}">На доску</button>`}</div>
+    <div class="igry"><h4>Examples — игры из каталога (${p.ig.length})</h4>${p.ig.length ? `<div class="list">` + p.ig.map(g =>
+      `<span><a href="${esc(D.igry[g].url)}" target="_blank" rel="noopener">${esc(D.igry[g].t)}</a>${D.igry[g].vid ? ` <span class="vid">${esc(D.igry[g].vid)}</span>` : ""}</span>`).join("") +
+      `</div><div class="meta" style="margin-top:4px">Как именно pattern устроен в этих играх — на странице оригинала ↗.</div>` : '<div class="meta">в каталоге примеров нет</div>'}</div>
+    <div class="poyasn">Связи ниже — не родство, а «причина → следствие». <b>${esc(p.en)}</b> может возникнуть в игре,
+      где есть что-то из первого списка, и сам может вызвать что-то из второго. Пример: Lives → Tension — в игре с жизнями
+      легко возникает напряжение. Один pattern вызывают многие, и он вызывает многих: это сеть, а не дерево.</div>
+    ${spisok("Can Be Instantiated By — что может его вызвать", p.by)}
+    ${spisok("Can Instantiate — что может вызвать он сам", p.inst)}
+    ${spisok("Can Modulate — что он меняет, не создавая", p.mod)}
+    ${spisok("Can Be Modulated By — что меняет его", p.modby)}
+    ${spisok("Potentially Conflicting With — с чем плохо уживается", p.conf, "k")}
+    <p class="meta">Красным — pattern, который конфликтует с чем-то на вашей доске; ✓ — уже на доске.</p>`;
+}
+
+// ── рецепт ────────────────────────────────────────────────────────────────
+function receptTekst() {
+  const d = new Date().toISOString().slice(0, 10), t = temaTekst();
+  const L = [`# Рецепт — ${t ? t.split(" (")[0] : "без темы"} · ${d}`, ""];
+  L.push(`Theme: ${t || "—"}`);
+  L.push(`Pillars: ${S.pillars.map((x, k) => `${k + 1}) ${x.trim() || "…"}`).join("  ")}`);
+  L.push(`Aesthetics (MDA): ${S.aes.length ? S.aes.map(k => `${D.mda[k][0]} — ${D.mda[k][1]}`).join(", ") : "—"}`);
+  L.push(`Objective (Фуллертон): ${S.obj == null ? "—" : `${D.obj[S.obj][0]} — ${D.obj[S.obj][1]}`}`);
+  L.push(`Conflict (Фуллертон): ${S.conf.length ? S.conf.map(k => `${D.conf[k][0]} — ${D.conf[k][1]}`).join(", ") : "—"}`);
+  L.push("", "Patterns:");
+  for (const sloy of ["aes", "dyn", "mech"]) for (const i of S.doska.filter(i => P[i].sloy === sloy))
+    L.push(`- ${P[i].en} — ${ru1(P[i].ru)}${/^Цель:/.test(P[i].gl) ? " (goal)" : ""}: ${ru1(P[i].gl.replace(/^Цель:\s*/, ""))} [${sloy === "aes" ? "aesthetics" : sloy === "dyn" ? "dynamics" : "mechanics"}]`);
+  if (!S.doska.length) L.push("- —");
+  const sv = svyazi();
+  if (sv.length) {
+    L.push("", "Relations на доске (каталог Бьорка и Холопайнена):");
+    for (const { a, b, t } of sv) L.push(t === "inst" ? `- ${P[a].en} → ${P[b].en} (Can Instantiate — может вызвать)` :
+      t === "mod" ? `- ${P[a].en} ⇢ ${P[b].en} (Can Modulate — меняет)` : `- ⚠ ${P[a].en} ✕ ${P[b].en} (Potentially Conflicting With — плохо уживаются)`);
+  }
+  L.push("", `Mechanic: ${S.meh.trim() || "? — решаем сами"}`);
+  return L.join("\n");
+}
+function recepty() {
+  const R = dostat(RECEPTY, []);
+  $("#recepty").innerHTML = `<div class="cap">мои рецепты · ${R.length}</div>` + (R.length ? R.map((r, k) =>
+    `<div class="rec"><span class="nm" data-rec="${k}">${esc(r.nazv)}</span><button class="del" data-recdel="${k}" title="удалить">×</button></div>`).join("") :
+    '<div class="meta" style="color:var(--faint)">Пока пусто: Recipe card → «Сохранить».</div>');
+}
+
+// ── всё сразу ─────────────────────────────────────────────────────────────
+function vsyo() {
+  $("#tema").value = S.tema; $("#temaSvoya").hidden = S.tema !== "svoya"; $("#temaSvoya").value = S.temaSvoya;
+  document.querySelectorAll(".pillar").forEach(el => el.value = S.pillars[+el.dataset.i]);
+  katalog(); doska(); niz(); insp(); recepty(); sohranit();
+}
+function dobavit(i) { if (!naDoske(i)) S.doska.push(i); S.sel = { t: "p", i }; vsyo(); }
+function ubrat(i) { S.doska = S.doska.filter(j => j !== i); vsyo(); }
+const sluch = a => a[Math.floor(Math.random() * a.length)];
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-add],[data-del],[data-p],[data-tog],[data-aes],[data-obj],[data-conf],[data-rec],[data-recdel]");
+  if (!el) return;
+  const ds = el.dataset;
+  if (ds.add != null) { e.stopPropagation(); dobavit(+ds.add); return; }
+  if (ds.del != null) { e.stopPropagation(); ubrat(+ds.del); return; }
+  if (ds.p != null) { S.sel = { t: "p", i: +ds.p }; doska(); insp(); sohranit(); return; }
+  if (ds.tog != null) { otkryto[ds.tog] = !otkryto[ds.tog]; hranit("kombinator.otkryto", otkryto); katalog(); return; }
+  if (ds.aes != null) { const k = +ds.aes; S.aes = S.aes.includes(k) ? S.aes.filter(x => x !== k) : S.aes.concat(k); S.sel = { t: "aes", i: k }; vsyo(); return; }
+  if (ds.obj != null) { const k = +ds.obj; S.obj = S.obj === k ? null : k; S.sel = { t: "obj", i: k }; vsyo(); return; }
+  if (ds.conf != null) { const k = +ds.conf; S.conf = S.conf.includes(k) ? S.conf.filter(x => x !== k) : S.conf.concat(k); S.sel = { t: "conf", i: k }; vsyo(); return; }
+  if (ds.rec != null) { const r = dostat(RECEPTY, [])[+ds.rec]; if (r) { S = Object.assign(PUSTO(), r.sost); vsyo(); } return; }
+  if (ds.recdel != null) { const R = dostat(RECEPTY, []); const r = R[+ds.recdel];
+    if (r && confirm(`Удалить рецепт «${r.nazv}»?`)) { R.splice(+ds.recdel, 1); hranit(RECEPTY, R); recepty(); } return; }
+});
+$("#poisk").addEventListener("input", katalog);
+$("#tema").addEventListener("change", e => { S.tema = e.target.value; vsyo(); });
+$("#temaSvoya").addEventListener("input", e => { S.temaSvoya = e.target.value; sohranit(); });
+$("#temaSluch").addEventListener("click", () => { S.tema = "ld" + Math.floor(Math.random() * D.temy.length); vsyo(); });
+document.querySelectorAll(".pillar").forEach(el => el.addEventListener("input", () => { S.pillars[+el.dataset.i] = el.value; sohranit(); }));
+$("#mehanika").addEventListener("input", e => { S.meh = e.target.value; sohranit(); });
+$("#ochist").addEventListener("click", () => { if (confirm("Очистить доску, тему и опоры?")) { S = PUSTO(); vsyo(); } });
+$("#sluch").addEventListener("click", () => {
+  if ((S.doska.length || S.obj != null) && !confirm("Заменить текущий набор случайным раскладом?")) return;
+  const goal = sluch(P.map((p, i) => i).filter(i => P[i].tipy.includes("Goal Patterns") && !P[i].stub));
+  const vtoroy = sluch(P.map((p, i) => i).filter(i => i !== goal && !P[i].stub && P[i].inst.length + P[i].by.length >= 8 &&
+    !P[i].conf.includes(goal) && !P[goal].conf.includes(i)));
+  S = Object.assign(PUSTO(), { pillars: S.pillars, tema: "ld" + Math.floor(Math.random() * D.temy.length),
+    obj: Math.floor(Math.random() * D.obj.length), conf: [Math.floor(Math.random() * D.conf.length)],
+    doska: [goal, vtoroy], sel: { t: "p", i: goal } });
+  vsyo();
+});
+$("#recept").addEventListener("click", () => { $("#receptTxt").value = receptTekst(); $("#okno").classList.add("on"); });
+$("#zakr").addEventListener("click", () => $("#okno").classList.remove("on"));
+$("#okno").addEventListener("click", e => { if (e.target.id === "okno") $("#okno").classList.remove("on"); });
+$("#kopir").addEventListener("click", async () => {
+  const t = $("#receptTxt").value;
+  try { await navigator.clipboard.writeText(t); $("#kopir").textContent = "Скопировано"; }
+  catch (e) { $("#receptTxt").select(); document.execCommand("copy"); $("#kopir").textContent = "Скопировано"; }
+  setTimeout(() => $("#kopir").textContent = "Скопировать", 1500);
+});
+$("#sohr").addEventListener("click", () => {
+  const R = dostat(RECEPTY, []), t = temaTekst();
+  const nazv = (t ? t.split(" (")[0] : (S.pillars.find(x => x.trim()) || "без темы")) + " · " + new Date().toISOString().slice(0, 10);
+  R.unshift({ nazv, sost: JSON.parse(JSON.stringify(S)) }); hranit(RECEPTY, R); recepty();
+  $("#sohr").textContent = "Сохранено"; setTimeout(() => $("#sohr").textContent = "Сохранить в «Мои рецепты»", 1500);
+});
+window.addEventListener("resize", () => requestAnimationFrame(strelki));
+$("#doska").addEventListener("scroll", () => requestAnimationFrame(strelki));
+
+shapka();
+S = Object.assign(PUSTO(), dostat(KLYUCH, {}));
+vsyo();
+</script>
+</body>
+</html>

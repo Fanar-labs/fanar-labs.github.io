@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" font-family="-apple-system, 'Segoe UI', Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a8a99"/>
+    </marker>
+    <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#EA4C3A"/>
+    </marker>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.10"/>
+    </filter>
+    <path id="tick" d="M3 8 l3.4 3.4 L14 3.6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </defs>
+
+  <rect x="0" y="0" width="960" height="600" fill="#ffffff"/>
+
+  <text x="34" y="40" fill="#1a1a1a" font-size="19" font-weight="600">ExportGPT — what “Select all” actually does</text>
+  <text x="34" y="62" fill="#8a8a99" font-size="12.5">It does not tick a hundred boxes. It turns the selection inside out.</text>
+
+  <!-- ══ LEFT: manual pick ═══════════════════════════════════════════ -->
+  <rect x="34" y="92" width="420" height="232" rx="14" fill="#fcfcfd" stroke="#e3e3e8"/>
+  <text x="54" y="118" fill="#1a1a1a" font-size="13.5" font-weight="600">Manual pick</text>
+  <text x="54" y="137" fill="#8a8a99" font-size="11.5">the export is built UP from what you clicked</text>
+
+  <rect x="54" y="152" width="380" height="30" rx="8" fill="#fff" stroke="#e3e3e8"/>
+  <rect x="410" y="159" width="16" height="16" rx="3" fill="#fff" stroke="#c9c9d2"/>
+  <text x="68" y="172" fill="#9a9aa6" font-size="12">your question</text>
+
+  <rect x="54" y="190" width="380" height="30" rx="8" fill="rgba(234,76,58,0.12)" stroke="#EA4C3A"/>
+  <rect x="410" y="197" width="16" height="16" rx="3" fill="#EA4C3A"/>
+  <g transform="translate(411 198)"><use href="#tick"/></g>
+  <text x="68" y="210" fill="#1a1a1a" font-size="12">a paragraph you want</text>
+
+  <rect x="54" y="228" width="380" height="30" rx="8" fill="#fff" stroke="#e3e3e8"/>
+  <rect x="410" y="235" width="16" height="16" rx="3" fill="#fff" stroke="#c9c9d2"/>
+  <text x="68" y="248" fill="#9a9aa6" font-size="12">another paragraph</text>
+
+  <rect x="54" y="266" width="380" height="30" rx="8" fill="#fff" stroke="#e3e3e8" stroke-dasharray="4 4"/>
+  <text x="68" y="286" fill="#b9b9c4" font-size="11.5">…the rest of the chat — never scrolled to, not in the page at all</text>
+
+  <text x="54" y="316" fill="#6e6e80" font-size="11.5">Result: only what you ticked — and nothing you never scrolled to.</text>
+
+  <!-- ══ RIGHT: select all ═══════════════════════════════════════════ -->
+  <rect x="506" y="92" width="420" height="232" rx="14" fill="#fffafa" stroke="#EA4C3A" stroke-opacity="0.35"/>
+  <text x="526" y="118" fill="#1a1a1a" font-size="13.5" font-weight="600">Select all</text>
+  <text x="526" y="137" fill="#8a8a99" font-size="11.5">the export is cut DOWN from the whole conversation</text>
+
+  <rect x="526" y="152" width="380" height="30" rx="8" fill="rgba(234,76,58,0.15)" stroke="#EA4C3A"/>
+  <rect x="882" y="159" width="16" height="16" rx="3" fill="#EA4C3A"/>
+  <rect x="885.5" y="166" width="9" height="2.4" rx="1.2" fill="#fff"/>
+  <text x="540" y="172" fill="#EA4C3A" font-size="12" font-weight="600">Select all</text>
+  <text x="612" y="172" fill="#EA4C3A" font-size="11" opacity="0.75">then uncheck what you don’t need</text>
+
+  <rect x="526" y="190" width="380" height="30" rx="8" fill="rgba(234,76,58,0.12)" stroke="#EA4C3A"/>
+  <rect x="882" y="197" width="16" height="16" rx="3" fill="#EA4C3A"/>
+  <g transform="translate(883 198)"><use href="#tick"/></g>
+  <text x="540" y="210" fill="#1a1a1a" font-size="12">your question</text>
+
+  <rect x="526" y="228" width="380" height="30" rx="8" fill="#fff" stroke="#c9c9d2" stroke-dasharray="5 4"/>
+  <rect x="882" y="235" width="16" height="16" rx="3" fill="#fff" stroke="#c9c9d2"/>
+  <text x="540" y="248" fill="#9a9aa6" font-size="12">a paragraph you unchecked</text>
+  <text x="742" y="248" fill="#EA4C3A" font-size="11">← the only thing removed</text>
+
+  <rect x="526" y="266" width="380" height="30" rx="8" fill="rgba(234,76,58,0.12)" stroke="#EA4C3A"/>
+  <text x="540" y="286" fill="#1a1a1a" font-size="11.5">…the rest of the chat — from the harvest, seen or not</text>
+
+  <text x="526" y="316" fill="#6e6e80" font-size="11.5">Result: the whole conversation, minus that one block.</text>
+
+  <!-- ══ two routes ══════════════════════════════════════════════════ -->
+  <path d="M244 332 V 366" stroke="#8a8a99" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M716 332 V 366" stroke="#EA4C3A" stroke-width="1.4" marker-end="url(#aRed)"/>
+
+  <rect x="34" y="372" width="420" height="74" rx="12" fill="#fff" stroke="#e3e3e8" filter="url(#sh)"/>
+  <text x="54" y="398" fill="#1a1a1a" font-size="13" font-weight="600">block exporter</text>
+  <text x="54" y="418" fill="#6e6e80" font-size="11.5">built from the snapshots taken when you clicked ·</text>
+  <text x="54" y="434" fill="#6e6e80" font-size="11.5">light cleanup, on purpose — it is a sparse pick</text>
+
+  <rect x="506" y="372" width="420" height="74" rx="12" fill="#fff" stroke="#EA4C3A" stroke-opacity="0.45" filter="url(#sh)"/>
+  <text x="526" y="398" fill="#1a1a1a" font-size="13" font-weight="600">full exporter — the normal path</text>
+  <text x="526" y="418" fill="#6e6e80" font-size="11.5">climbs to the first message · keeps the order ·</text>
+  <text x="526" y="434" fill="#6e6e80" font-size="11.5">builds the table of contents — then the hole is cut</text>
+
+  <!-- ══ why ═════════════════════════════════════════════════════════ -->
+  <rect x="34" y="470" width="892" height="104" rx="12" fill="#fafafc" stroke="#e9e9ee"/>
+  <text x="54" y="496" fill="#1a1a1a" font-size="12.5" font-weight="600">Why it cannot be a hundred ticks</text>
+  <text x="54" y="518" fill="#4a4a58" font-size="12">ChatGPT holds only a window of the chat in the page. The blocks you never scrolled to are not there — there is nothing to tick.</text>
+  <text x="54" y="537" fill="#4a4a58" font-size="12">So “all” is not a set of ticks but a rule: take the whole conversation, minus these. And “these” you can only name for blocks you saw.</text>
+  <text x="54" y="560" fill="#8a8a99" font-size="11.5">Each removed block is remembered by its message id + its place inside that message — never by the turn number, which ChatGPT renumbers under us.</text>
+</svg>

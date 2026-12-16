@@ -1,0 +1,46 @@
+/* v7.15 (29.11, skeleton dizajn/2026-11-29-glavnaya-shirina-skelet.svg, author «Да, собирай»): the wall takes the width of the screen, like YouTube.
+   The board is 16:9, like the projector, and is as wide as the screen allows; if it would not fit the first screen, the wall narrows instead.
+   The feed beside it is 380 px (340 on windows under 1440) and shows as many games as its height holds. */
+@media (min-width:901px){
+  .tool.first.v7{--feed:380px;--feedw:380px;height:auto;min-height:0;
+    max-width:min(1760px,calc((100svh - 74px) * 16 / 9 + var(--feedw) + 30px))}
+  .tool.first.v7 .pick .frame{height:auto;aspect-ratio:16/9;align-self:start}
+  .tool.v7 .wallin{grid-template-columns:minmax(0,1fr) var(--feed)}
+  .v7 .acard.wall>.rail{margin-right:calc(var(--feed) + 10px)}
+  .v7 .btable,.tool.v7.sheeting .bsheet{contain:size}   /* the feed and the sheet take the board's height, they never stretch it */
+  /* a game in the feed: its moving scheme on the left, the name and the line on the right */
+  .v7 .btable .tcovers{flex:1;gap:8px;overflow:hidden}
+  .v7 .tcover{flex:none;display:grid;grid-template-columns:142px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:12px;row-gap:2px;padding:7px}
+  .v7 .tcover .tmini{grid-row:1 / span 3;height:80px;min-height:0;margin:0}
+  .v7 .tcover b{align-self:end;padding-top:2px}
+  .v7 .tcover .tl{display:block;max-height:2.7em;overflow:hidden}   /* a grid item can not be a -webkit-box: two lines by height */
+}
+@media (min-width:901px) and (max-width:1439px){
+  .tool.first.v7{--feed:340px;--feedw:340px}
+  .v7 .tcover{grid-template-columns:118px minmax(0,1fr)}
+  .v7 .tcover .tmini{height:70px}
+}
+/* the name of the game and the die — in the bottom-left corner of the board, across from Play (author: «в левом нижнем углу название, ну,
+   плюс кубик»); the head of the board is left to the settings. While the game runs on the projector the name goes back up, beside the clock. */
+.v7 .bfoot .bid{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--u)*.5);min-width:0;flex:1 1 auto}
+.v7 .bfoot .brow{display:flex;align-items:center;gap:calc(var(--u)*1.5);min-width:0}
+.v7 .board.namedown .bfoot .nm{flex:none;max-width:100%;font-size:calc(var(--u)*4.6)}
+.v7 .board.namedown .hset{margin-left:0}
+.v7 .board.namedown:not(.live) .howp{top:max(calc(var(--u)*10.5),calc(var(--headb,0px) + var(--u)*2.5));bottom:calc(var(--u)*16.5)}
+.v7 .board.namedown .bfoot{align-items:flex-end}
+/* the wood has no edges (author: «чтобы у него у самого не было краев… он как бы будет уходить за экран»): the oak runs past the left, right and top
+   of the screen; below it ends in a straight line where the page goes on. Only the board keeps its edge — it is the projector's screen. */
+html{overflow-x:clip}   /* the oak runs past the screen; the page never scrolls sideways (body would cut the oak at its 8 px margin) */
+.v7 .acard.wall{position:relative;isolation:isolate;border-radius:0;box-shadow:none}
+.v7 .acard.wall::before{content:"";position:absolute;z-index:-1;top:-200px;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:inherit;
+  box-shadow:inset 0 -1px 0 rgba(70,45,15,.22)}
+.tool.first.v7{margin-bottom:0}
+.tool.first.v7+*{margin-top:28px}
+/* the sheet is open: the board is narrower, so what the class will see stands above the name, and the foot keeps the name and the ways to play
+   (the line «who · minutes» waits until the sheet closes) */
+.v7 .board.namedown .play.face{top:calc(var(--u)*12.5);bottom:calc(var(--u)*13.5)}
+.v7 .board.namedown.facing .bfoot .brow{display:none}
+.v7 .board.namedown.facing .bfoot .nm{font-size:calc(var(--u)*4)}
+/* the shelf under the board is gone as a thing of its own (author: «эту нижнюю панель… графически отличается от того фона… по углам как бы
+   обрывается… лишний элемент. У нас и так фон»): what lay on it — the light/dark switch and «How it works ↓» — lies on the oak itself */
+.v7 .acard.wall>.plate{background:none;box-shadow:none;border-radius:0;padding-top:6px;padding-bottom:10px}

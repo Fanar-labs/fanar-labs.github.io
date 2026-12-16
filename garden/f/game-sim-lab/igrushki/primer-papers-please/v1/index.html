@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Будка — v1</title>
+<style>
+  html, body { margin:0; height:100%; background:#14161a; color:#d9dcd3; color-scheme:dark; overflow:hidden;
+               font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  #igra { display:grid; grid-template-rows:auto 1fr auto auto; height:100%; }
+  #verh { display:flex; gap:18px; padding:8px 14px; background:#1d2026; font-variant-numeric:tabular-nums; flex-wrap:wrap; }
+  #verh b { color:#f0e6c8; }
+  #seredina { display:grid; grid-template-columns:minmax(180px,240px) 1fr; gap:14px; padding:12px 14px; min-height:0; }
+  #pravila { background:#202329; border:1px solid #333842; border-radius:8px; padding:10px 12px; }
+  #pravila h3 { margin:0 0 6px; font-size:13px; letter-spacing:.06em; color:#a7ad9c; text-transform:uppercase; }
+  #pravila li { margin:5px 0; }
+  .novoe { color:#f2c46b; font-size:11px; margin-left:4px; }
+  #stol { display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:center; justify-content:center; }
+  #chelovek { text-align:center; }
+  #rech { min-height:40px; max-width:240px; margin:8px auto 0; font-style:italic; color:#e7d7b0; }
+  #dok { background:#e9e2cf; color:#2a2620; border-radius:6px; padding:14px 16px; width:280px; box-shadow:0 4px 18px rgba(0,0,0,.5);
+         font-family:ui-monospace,Menlo,monospace; font-size:13px; }
+  #dok .zag { text-align:center; font-weight:700; letter-spacing:.1em; margin-bottom:8px; }
+  #dok .row { display:flex; justify-content:space-between; gap:10px; padding:3px 0; border-bottom:1px dotted #b9ae94; }
+  #dok .foto { display:flex; justify-content:space-between; align-items:center; padding-top:6px; }
+  #knopki { display:flex; gap:14px; justify-content:center; padding:10px; }
+  #knopki button { font:inherit; font-size:16px; font-weight:700; padding:12px 26px; border-radius:8px; cursor:pointer; border:2px solid; }
+  #otkaz { background:#3a1717; border-color:#b04a3a; color:#ffb4a6; }
+  #propusk { background:#16341d; border-color:#4f9a5e; color:#b7f0c2; }
+  #itog { min-height:24px; text-align:center; padding:4px; font-weight:600; }
+  #sloj { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(8,9,12,.75); }
+  #sloj[hidden] { display:none; }
+  #sloj .box { max-width:460px; padding:20px 24px; background:#202329; border:1px solid #3a404c; border-radius:12px; text-align:center; }
+  #sloj h2 { margin:0 0 8px; font-size:20px; color:#f0e6c8; }
+  #sloj p { margin:6px 0; color:#b9bfb0; }
+  #sloj button { margin-top:12px; font:inherit; padding:8px 18px; border-radius:8px; border:1px solid #4f9a5e; background:#16341d; color:#b7f0c2; cursor:pointer; }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="igra">
+  <div id="verh"></div>
+  <div id="seredina">
+    <div id="pravila"></div>
+    <div id="stol">
+      <div id="chelovek"><svg id="lico" width="120" height="140" viewBox="0 0 120 140"></svg><div id="rech"></div></div>
+      <div id="dok"></div>
+    </div>
+  </div>
+  <div id="itog"></div>
+  <div id="knopki"><button id="otkaz">← ОТКАЗАТЬ</button><button id="propusk">ПРОПУСТИТЬ →</button></div>
+</div>
+<div id="sloj"><div class="box"><h2 id="slojZag">Будка</h2><p id="slojTxt"></p><button id="slojBtn">Начать смену</button></div></div>
+<script>
+"use strict";
+// ── ручки (договор игрушки — ../../DOGOVOR.md) ──
+const R = {
+  smena:   { nazv: "смена, секунд",                         min: 20, max: 180, shag: 5,    znach: 60 },
+  plata:   { nazv: "плата за верное решение",               min: 1,  max: 20,  shag: 1,    znach: 5 },
+  shtraf:  { nazv: "штраф за ошибку",                       min: 0,  max: 30,  shag: 1,    znach: 5 },
+  rashody: { nazv: "семье нужно за день",                   min: 0,  max: 80,  shag: 2,    znach: 30 },
+  oshibki: { nazv: "доля людей с неверными документами",    min: 0,  max: 0.9, shag: 0.05, znach: 0.4 },
+  prosby:  { nazv: "доля просьб пропустить без бумаги",     min: 0,  max: 0.8, shag: 0.05, znach: 0.25 },
+  dni:     { nazv: "дней до конца",                         min: 1,  max: 7,   shag: 1,    znach: 3 },
+};
+window.IGRUSHKA = { ruchki: Object.entries(R).map(([id, r]) => ({ id, ...r })), ustanovit(id, v) { if (R[id]) R[id].znach = +v; },
+                    sbros() { start(); }, poslednyaya: null };
+
+const STRANY = ["Ардония", "Белмор", "Вистра", "Галия"], RAZRESHENY = ["Ардония", "Белмор"];
+const IMENA = ["Т. Ковач", "М. Орлен", "А. Сабо", "Е. Линд", "П. Варга", "И. Мерц", "Н. Дрос", "О. Каль", "В. Ремиш", "Л. Бранко"];
+const FORMY = ["круг", "квадрат", "треугольник"], CVETA = ["#9aa7b8", "#b8a58f", "#a3b89a", "#b89ab0"];
+const PROSBY = ["Пропустите, там моя дочь…", "У меня больная мать за границей.", "Я три дня шёл сюда. Прошу.", "Бумагу украли в дороге, клянусь."];
+const PRAVILA = [
+  { den: 1, tekst: "Документ не просрочен: «действует до» не раньше сегодняшней даты" },
+  { den: 2, tekst: "Въезд только гражданам: " + RAZRESHENY.join(", ") },
+  { den: 3, tekst: "Фото в документе совпадает с лицом" },
+];
+const $ = s => document.getElementById(s);
+let G = null, tik = null;
+const fmt = d => d.toLocaleDateString("ru-RU");
+const sluch = a => a[Math.floor(Math.random() * a.length)];
+
+function start() { G = { den: 1, dengi: 0, semya: 3, verno: 0, oshibok: 0, poProsbe: 0, sek: 0 }; denStart(); }
+function sloj(zag, txt, btn, fn) { $("slojZag").textContent = zag; $("slojTxt").innerHTML = txt; $("slojBtn").textContent = btn; $("slojBtn").onclick = fn; $("sloj").hidden = false; }
+function denStart() {
+  G.data = new Date(1982, 10, 22 + G.den); G.ost = R.smena.znach; G.zarab = 0; G.shtrafy = 0; G.oshDen = 0;
+  const pr = PRAVILA.filter(p => p.den <= Math.min(G.den, 3));
+  $("pravila").innerHTML = `<h3>правила · день ${G.den}</h3><ul style="padding-left:18px;margin:0">` +
+    pr.map(p => `<li>${p.tekst}${p.den === G.den ? '<span class="novoe">новое</span>' : ""}</li>`).join("") + "</ul>";
+  sloj(`День ${G.den} · ${fmt(G.data)}`, (G.den === 1 ? "Сверяйте документ с правилами слева и ставьте штамп.<br>Клавиши: ← отказать, → пропустить.<br>" : "") +
+    (G.den <= 3 ? `Новое правило: <b>${PRAVILA[Math.min(G.den, 3) - 1].tekst}</b>` : "Правила те же."), "Начать смену", () => {
+      $("sloj").hidden = true; sleduyushij(); clearInterval(tik); tik = setInterval(sekunda, 1000); verh(); });
+}
+function sekunda() { G.ost--; G.sek++; verh(); if (G.ost <= 0) { clearInterval(tik); denKonec(); } }
+function verh() { $("verh").innerHTML = `<span>день <b>${G.den}</b> из ${R.dni.znach}</span><span>${fmt(G.data)}</span><span>смена: <b>${Math.max(0, G.ost)}</b> с</span>
+  <span>заработано сегодня: <b>${G.zarab}</b></span><span>штрафы: <b>${G.shtrafy}</b></span><span>семья: <b>${"♥".repeat(G.semya)}${"♡".repeat(3 - G.semya)}</b></span>`; }
+
+function sleduyushij() {   // новый человек: верные документы или одно нарушение из действующих правил
+  const pravila = Math.min(G.den, 3), forma = Math.floor(Math.random() * 3);
+  const c = { imya: sluch(IMENA), strana: sluch(RAZRESHENY), do: new Date(G.data.getTime() + (5 + Math.random() * 400) * 864e5), foto: forma, lico: forma,
+              cvet: sluch(CVETA), narushenie: null, prosba: "" };
+  if (pravila < 2) c.strana = sluch(STRANY);
+  if (Math.random() < R.oshibki.znach) {
+    const vozm = ["srok", ...(pravila >= 2 ? ["strana"] : []), ...(pravila >= 3 ? ["foto"] : [])];
+    c.narushenie = sluch(vozm);
+    if (c.narushenie === "srok") c.do = new Date(G.data.getTime() - (1 + Math.random() * 60) * 864e5);
+    if (c.narushenie === "strana") c.strana = sluch(STRANY.filter(s => !RAZRESHENY.includes(s)));
+    if (c.narushenie === "foto") c.foto = (forma + 1 + Math.floor(Math.random() * 2)) % 3;
+    if (Math.random() < R.prosby.znach / Math.max(0.05, R.oshibki.znach)) c.prosba = sluch(PROSBY);
+  }
+  G.c = c; risovat();
+}
+function figura(f, cvet, x, y, r) {
+  if (f === 0) return `<circle cx="${x}" cy="${y}" r="${r}" fill="${cvet}"/>`;
+  if (f === 1) return `<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="${r * 0.15}" fill="${cvet}"/>`;
+  return `<polygon points="${x},${y - r} ${x + r},${y + r * 0.8} ${x - r},${y + r * 0.8}" fill="${cvet}"/>`;
+}
+function risovat() {
+  const c = G.c;
+  $("lico").innerHTML = `<rect x="20" y="78" width="80" height="62" rx="18" fill="#3a3f48"/>` + figura(c.lico, c.cvet, 60, 48, 30);
+  $("rech").textContent = c.prosba ? "«" + c.prosba + "»" : "";
+  $("dok").innerHTML = `<div class="zag">ПАСПОРТ</div><div class="row"><span>Имя</span><span>${c.imya}</span></div>
+    <div class="row"><span>Страна</span><span>${c.strana}</span></div><div class="row"><span>Действует до</span><span>${fmt(c.do)}</span></div>
+    <div class="foto"><span>Фото</span><svg width="44" height="44" viewBox="0 0 44 44">${figura(c.foto, "#6b6355", 22, 22, 15)}</svg></div>`;
+}
+const PRICHINA = { srok: "документ просрочен", strana: "эта страна сегодня не пропускается", foto: "фото не совпадает с лицом" };
+function reshit(propustit) {
+  if (!G || !G.c || !$("sloj").hidden) return;
+  const c = G.c, verno = propustit === !c.narushenie;
+  if (verno) { G.zarab += R.plata.znach; G.verno++; pokazat(`✓ верно · +${R.plata.znach}`, "#9fe0ad"); }
+  else { G.oshibok++; G.oshDen++; G.shtrafy += R.shtraf.znach;
+    pokazat(propustit ? `НАРУШЕНИЕ: ${PRICHINA[c.narushenie]} · штраф ${R.shtraf.znach}` : `ошибка: документы были в порядке · штраф ${R.shtraf.znach}`, "#ff9c8c"); }
+  if (propustit && c.prosba) { G.poProsbe++; setTimeout(() => pokazat("…«Спасибо. Спасибо вам». Штраф пришёл всё равно.", "#e7d7b0"), 900); }
+  if (!propustit && c.prosba && verno) setTimeout(() => pokazat("…Он уходит молча.", "#e7d7b0"), 900);
+  sleduyushij(); verh();
+}
+function pokazat(t, cvet) { $("itog").textContent = t; $("itog").style.color = cvet; }
+function denKonec() {
+  const nado = R.rashody.znach, est = G.dengi + G.zarab - G.shtrafy;
+  G.dengi = est - nado;
+  let semya = "семья сыта и в тепле";
+  if (G.dengi < 0) { G.semya = Math.max(0, G.semya - 1); G.dengi = 0; semya = "денег не хватило — семья голодала и мёрзла"; }
+  const txt = `заработано ${G.zarab}, штрафы ${G.shtrafy}, семье нужно ${nado}<br><b>${semya}</b><br>семья: ${"♥".repeat(G.semya)}${"♡".repeat(3 - G.semya)} · ошибок за день: ${G.oshDen}`;
+  if (G.den >= R.dni.znach || G.semya === 0) return konec(txt);
+  G.den++; sloj(`Вечер · день ${G.den - 1}`, txt, "Следующий день", denStart);
+}
+function konec(txt) {
+  const ishod = G.semya === 3 ? "семья в порядке" : G.semya > 0 ? "семья ослабла" : "семья в беде";
+  IGRUSHKA.poslednyaya = { ishod, vremya: G.sek, dni: G.den, verno: G.verno, oshibok: G.oshibok, dengi: G.dengi, propustil_po_prosbe: G.poProsbe };
+  sloj(`Конец · ${ishod}`, txt + `<br><br>верных решений ${G.verno}, ошибок ${G.oshibok}, пропущено по просьбе ${G.poProsbe}`, "Сначала", start);
+}
+$("propusk").onclick = () => reshit(true); $("otkaz").onclick = () => reshit(false);
+window.addEventListener("keydown", e => { if (e.key === "ArrowRight") reshit(true); if (e.key === "ArrowLeft") reshit(false); });
+G = { den: 1, dengi: 0, semya: 3, verno: 0, oshibok: 0, poProsbe: 0, data: new Date(1982, 10, 23), ost: R.smena.znach, zarab: 0, shtrafy: 0 };
+verh(); $("pravila").innerHTML = `<h3>правила</h3>` + PRAVILA.map(p => `<div style="margin:5px 0">день ${p.den}: ${p.tekst}</div>`).join("");
+sloj("Будка", "Вы — пограничный инспектор. Сверяйте паспорт с правилами дня и с лицом человека, ставьте штамп.<br>За верное решение — деньги, за ошибку — штраф. Вечером семье нужно на еду и тепло.<br>Каждый день — новое правило.", "Начать", start);
+</script>
+</body>
+</html>

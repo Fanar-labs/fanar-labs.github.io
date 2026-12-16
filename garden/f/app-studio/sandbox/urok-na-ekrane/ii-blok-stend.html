@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI block stand</title>
+<!-- The stand of the one AI block (ii-blok.js), not a game: the material editor from the skeleton dizajn/2026-11-27-ii-blok-skelet.svg,
+     section 1, with the four kinds of material. A game page puts the same block into its own «✎ My own» editor.
+     Run: funclass-games/api/posrednik.py --dev --static <this folder> → http://127.0.0.1:8790/ii-blok-stend.html. v1.0, 27.11.2026 -->
+<style>
+:root{--paper:#f4f6f1;--panel:#fff;--ink:#16201c;--muted:#55625c;--line:#dde2da;--soft:#e8ede5;--marker:#d9692c;--marker-ink:#16201c;--marker-text:#b04e16;
+  --marker-edge:#a9501d;--edge:#c7cfc4;--ok:#2f7d4f;--bad:#b4402c;--f-text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#0e1412;--panel:#151d1a;--ink:#e8ece9;--muted:#9eaba4;--line:#26302c;--soft:#1a2420;
+  --marker:#ee8a52;--marker-ink:#13100c;--marker-text:#ee8a52;--marker-edge:#b4602f;--edge:#36433d;--ok:#5cbf86;--bad:#e0705c}}
+:root[data-theme="dark"]{--paper:#0e1412;--panel:#151d1a;--ink:#e8ece9;--muted:#9eaba4;--line:#26302c;--soft:#1a2420;
+  --marker:#ee8a52;--marker-ink:#13100c;--marker-text:#ee8a52;--marker-edge:#b4602f;--edge:#36433d;--ok:#5cbf86;--bad:#e0705c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--f-text)}
+.wrap{max-width:1180px;margin:0 auto;padding:20px 16px 40px}
+.note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.set{display:flex;gap:18px;flex-wrap:wrap;margin:0 0 14px;align-items:center}
+.set span{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--edge);background:var(--panel);color:var(--ink);border-radius:8px;padding:6px 11px;font:600 13.5px var(--f-text);cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--marker);box-shadow:0 0 0 2px var(--marker) inset;color:var(--marker-text)}
+.ed{background:var(--panel);border:2px solid var(--ink);border-radius:14px;padding:16px 18px}
+.edh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.edh h1{font-size:22px;margin:0}
+.edh .sub{color:var(--muted);font-size:13px}
+.sp{flex:1}
+.pill{border:1.5px solid var(--edge);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:600 13.5px var(--f-text);cursor:pointer;box-shadow:0 2px 0 var(--edge)}
+.pill.main{background:var(--ink);color:var(--panel);border-color:var(--ink);box-shadow:none}
+.src{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:12px;margin-bottom:16px}
+@media (max-width:860px){.src{grid-template-columns:1fr}}
+.card{border:1.5px solid var(--edge);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.card b{font-size:15px}
+.card p{margin:0;font-size:13px}
+.card .m{color:var(--muted);font-size:12.5px;margin-top:auto}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);border-radius:6px;padding:5px 10px;font:600 13px var(--f-text);cursor:pointer}
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:left;padding:4px 6px;border-bottom:1.5px solid var(--ink)}
+td{border-bottom:1px solid var(--line);padding:3px 4px;vertical-align:middle}
+td.n{width:26px;color:var(--muted);font-size:13px;text-align:right;padding-right:8px}
+td.k{width:22px;text-align:center}
+td input{width:100%;border:1px solid transparent;background:transparent;color:var(--ink);font:14px var(--f-text);padding:6px 6px;border-radius:6px}
+td input:hover{border-color:var(--line)}td input:focus{border-color:var(--marker);outline:none;background:var(--panel)}
+td.t{width:116px;white-space:nowrap;text-align:right}
+td.t button{border:0;background:none;cursor:pointer;font-size:15px;padding:4px 6px;border-radius:6px;color:var(--ink);opacity:.55}
+td.t button:hover{opacity:1;background:var(--soft)}
+td.t button[aria-pressed="true"]{opacity:1}
+td.t button:disabled{cursor:progress;opacity:.3}
+tr.ai td.k{color:var(--marker)}
+.foot{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.foot .m{color:var(--muted);font-size:12.5px}
+.foot a{color:var(--ink);font-size:13px;cursor:pointer;text-decoration:underline}
+.rowmsg{font-size:12.5px;color:var(--bad);margin:8px 0 0}
+.rowmsg:empty{display:none}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <p class="note">Стенд ИИ-блока (не игра): редактор материала из скелета 27.11. «Game» и «Who is playing» стоят здесь вместо настроек игры — блок берёт класс и вид материала у них.</p>
+  <div class="set">
+    <div><span>Game</span><div class="seg" id="kindSeg"></div></div>
+    <div><span>Who is playing</span><div class="seg" id="whoSeg"></div></div>
+  </div>
+  <section class="ed">
+    <div class="edh"><h1 id="edT">Questions</h1><span class="sub" id="edSub"></span><span class="sp"></span>
+      <button class="pill main" type="button" id="playBtn" title="A stand: the game would start with these lines">▶ Play these</button></div>
+    <div class="src">
+      <div class="card"><b>💡 Ready sets · <span id="rsWho"></span></b><div class="chips" id="rsChips"></div><p class="m">The game’s own sets: one click fills the lines.</p></div>
+      <div id="aiMount"></div>
+      <div class="card"><b>✎ My own</b><p>Type in the lines below.</p><p class="m">A line you type or change is yours: AI and the dice leave it alone.</p></div>
+    </div>
+    <table><thead><tr id="thr"></tr></thead><tbody id="rows"></tbody></table>
+    <p class="rowmsg" id="rowMsg" aria-live="polite"></p>
+    <div class="foot"><button class="pill" type="button" id="addBtn">+ Add a line</button>
+      <span class="m">Pinned lines and yours stay.</span><span class="sp"></span><a id="clearA">Clear all</a></div>
+  </section>
+</div>
+<script src="ii-blok.js"></script>
+<script>
+(function () {
+  const $ = id => document.getElementById(id);
+  const KINDS = {
+    questions: {game: 'Review Games', title: 'Questions', noun: ['question', 'questions'], n: 20, cols: [['q', 'Question'], ['a', 'Answer']],
+      sample: [['What do plants need to make food?', 'Sunlight'], ['How many legs does an insect have?', 'Six'], ['What is 7 × 8?', '56'], ['Which planet is closest to the Sun?', 'Mercury']]},
+    puzzles: {game: 'Escape room', title: 'Puzzles', noun: ['puzzle', 'puzzles'], n: 8, cols: [['q', 'Puzzle'], ['a', 'Answer — opens the lock'], ['h', 'Hint']],
+      sample: [['I have keys but open no locks. What am I?', 'piano', 'You play music on me.'], ['What is 12 + 15?', '27', 'Add the tens, then the ones.']]},
+    pairs: {game: 'Classroom bingo', title: 'Words', noun: ['word', 'words'], n: 25, cols: [['w', 'On the card'], ['c', 'The board shows']],
+      sample: [['evaporation', 'Water turns into vapor and rises'], ['triangle', 'A shape with three sides'], ['noun', 'A word for a person, place or thing']]},
+    prompts: {game: 'Get to know you bingo', title: 'Squares', noun: ['square', 'squares'], n: 25, cols: [['t', 'On the square'], ['q', 'The question']],
+      sample: [['Has a pet', 'Do you have a pet?'], ['Likes to draw', 'Do you like to draw?'], ['Was born in winter', 'Were you born in winter?']]}
+  };
+  /* stand only: the block's «Try:» row (v1.1). A real page gives its own topics — its ready sets, the school calendar. Picks here are 🔶 ours. */
+  const SCHOOL = {'K-2': ['animals', 'shapes', 'the five senses', 'weather', 'Thanksgiving'],
+    '3-5': ['the water cycle', 'fractions', 'the solar system', 'ecosystems', 'Thanksgiving'],
+    '6-8': ['ancient Egypt', 'the human body', 'ratios', 'plate tectonics', 'Thanksgiving'],
+    '9-12': ['the Civil War', 'cell biology', 'algebra', 'World War II', 'Thanksgiving']};
+  const TOPICS = {questions: SCHOOL, puzzles: SCHOOL,
+    pairs: {'K-2': ['sight words', 'animals', 'shapes', 'colors', 'winter'], '3-5': ['parts of speech', 'multiplication', 'the water cycle', 'states of matter', 'winter'],
+      '6-8': ['past simple', 'cell parts', 'geometry terms', 'ancient Rome', 'winter'], '9-12': ['literary devices', 'chemistry terms', 'the Constitution', 'SAT words', 'winter']},
+    prompts: {'K-2': ['pets', 'favorite foods', 'winter break', 'sports'], '3-5': ['winter break', 'hobbies', 'books', 'sports', 'pets'],
+      '6-8': ['winter break', 'music', 'video games', 'travel', 'food'], '9-12': ['winter break', 'music', 'movies', 'travel', 'goals for the year']}};
+  const WHO = [['K-2', 'Grades K–2'], ['3-5', 'Grades 3–5'], ['6-8', 'Grades 6–8'], ['9-12', 'Grades 9–12']];
+  const S = {kind: 'questions', who: '3-5', rows: {}};
+  Object.keys(KINDS).forEach(k => { S.rows[k] = []; });
+  const K = () => KINDS[S.kind], R = () => S.rows[S.kind];
+  const blank = () => ({f: Object.fromEntries(K().cols.map(c => [c[0], ''])), pin: false, own: false, ai: false});
+  const fill = (arr) => ({f: Object.fromEntries(K().cols.map((c, i) => [c[0], arr[i] || ''])), pin: false, own: false, ai: false});
+  const empty = r => K().cols.every(c => !r.f[c[0]].trim());
+
+  function deal() {   // a ready set: the sample repeated to the game's length (a stand stands in for the game's real sets)
+    const s = K().sample, keep = R().filter(r => r.pin || (r.own && !empty(r)));
+    let out = keep.slice(), i = 0;
+    while (out.length < K().n) out.push(fill(s[i++ % s.length]));
+    S.rows[S.kind] = out; ai.dropUndo(); render();
+  }
+  const free = () => R().filter(r => !r.pin && !(r.own && !empty(r)));
+
+  let ai;
+  function mountAi() {
+    $('aiMount').textContent = '';
+    ai = FunclassAI.strip($('aiMount'), {
+      kind: S.kind, noun: K().noun, from: 'Who is playing',
+      examples: S.kind === 'prompts' ? 'winter break, summer, sports' : 'volcanoes, fractions, Minecraft',
+      count: () => free().length || (R().length ? 0 : K().n),
+      grade: () => WHO.find(w => w[0] === S.who),
+      topics: g => (TOPICS[S.kind] || {})[g] || [],
+      put: (lines, topic) => {
+        const before = JSON.parse(JSON.stringify(R()));
+        if (!R().length) S.rows[S.kind] = Array.from({length: K().n}, blank);
+        let j = 0;
+        R().forEach((r, i) => { if (j < lines.length && !r.pin && !(r.own && !empty(r))) R()[i] = {f: lines[j++], pin: false, own: false, ai: topic}; });
+        render();
+        return () => { S.rows[S.kind] = before; render(); };
+      }
+    });
+  }
+
+  function render() {
+    $('edT').textContent = K().title;
+    $('edSub').textContent = R().length + ' lines — ' + K().game + ' plays them all';
+    $('rsWho').textContent = WHO.find(w => w[0] === S.who)[1];
+    $('thr').innerHTML = '<th></th><th></th>' + K().cols.map(c => '<th>' + c[1] + '</th>').join('') + '<th></th>';
+    const tb = $('rows'); tb.textContent = '';
+    R().forEach((r, i) => {
+      const tr = document.createElement('tr'); if (r.ai) tr.className = 'ai';
+      tr.innerHTML = '<td class="n">' + (i + 1) + '</td><td class="k" title="' + (r.pin ? 'Pinned' : r.ai ? 'AI wrote this line' : '') + '">' + (r.pin ? '📌' : r.ai ? '✨' : '') + '</td>';
+      K().cols.forEach(c => {
+        const td = document.createElement('td'), inp = document.createElement('input');
+        inp.value = r.f[c[0]]; inp.setAttribute('aria-label', c[1] + ', line ' + (i + 1));
+        inp.addEventListener('input', () => { r.f[c[0]] = inp.value; r.own = true; r.ai = false; tr.className = ''; tr.children[1].textContent = r.pin ? '📌' : ''; ai.dropUndo(); ai.refresh(); });
+        td.append(inp); tr.append(td);
+      });
+      const t = document.createElement('td'); t.className = 't';
+      const pin = document.createElement('button'); pin.type = 'button'; pin.textContent = '📌'; pin.setAttribute('aria-pressed', String(r.pin));
+      pin.title = r.pin ? 'Unpin: AI and the dice may change this line' : 'Pin: AI and the dice leave this line alone';
+      pin.onclick = () => { r.pin = !r.pin; ai.dropUndo(); render(); };
+      const dice = document.createElement('button'); dice.type = 'button'; dice.textContent = '🎲';
+      dice.title = r.ai ? (FunclassAI.spareLeft(S.kind, r.ai, S.who) ? 'Another AI line on “' + r.ai + '” — from the spare, at once' : 'AI writes another line on “' + r.ai + '” (about 3 seconds)') : 'Another line from the ready set';
+      dice.onclick = async () => {
+        ai.dropUndo();
+        if (!r.ai) { const s = K().sample, have = new Set(R().map(x => x.f[K().cols[0][0]])); const p = s.find(x => !have.has(x[0])) || s[Math.floor(Math.random() * s.length)];
+          R()[i] = fill(p); render(); return; }
+        dice.disabled = true; $('rowMsg').textContent = '';
+        const d = await FunclassAI.one({kind: S.kind, topic: r.ai, grade: S.who, avoid: R().map(x => x.f[K().cols[0][0]]).filter(Boolean)});
+        dice.disabled = false;
+        if (!d.ok) { $('rowMsg').textContent = d.message; return; }
+        R()[i] = {f: d.line, pin: false, own: false, ai: r.ai}; render();
+      };
+      const del = document.createElement('button'); del.type = 'button'; del.textContent = '×'; del.title = 'Remove this line';
+      del.onclick = () => { R().splice(i, 1); ai.dropUndo(); render(); };
+      t.append(pin, dice, del); tr.append(t); tb.append(tr);
+    });
+    ai.refresh();
+  }
+
+  function seg(id, list, cur, pick) {
+    const b = $(id); b.textContent = '';
+    list.forEach(([v, l]) => { const x = document.createElement('button'); x.type = 'button'; x.textContent = l; x.setAttribute('aria-pressed', String(v === cur));
+      x.onclick = () => pick(v); b.append(x); });
+  }
+  function settings() {
+    seg('kindSeg', Object.entries(KINDS).map(([k, v]) => [k, v.game]), S.kind, v => { S.kind = v; mountAi(); settings(); if (!R().length) deal(); else render(); });
+    seg('whoSeg', WHO, S.who, v => { S.who = v; settings(); render(); });
+  }
+  $('rsChips').innerHTML = '';
+  const rb = document.createElement('button'); rb.type = 'button'; rb.textContent = 'Sample set'; rb.onclick = deal; $('rsChips').append(rb);
+  $('addBtn').onclick = () => { R().push(Object.assign(blank(), {own: true})); ai.dropUndo(); render(); };
+  $('clearA').onclick = () => { S.rows[S.kind] = R().map(r => r.pin ? r : blank()); ai.dropUndo(); render(); };
+  $('playBtn').onclick = () => { $('rowMsg').textContent = ''; };
+  mountAi(); settings(); deal();
+})();
+</script>
+</body>
+</html>

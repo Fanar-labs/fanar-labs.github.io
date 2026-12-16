@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classroom Bingo v73: кто приходит и что находит</title>
+<style>
+:root{color-scheme:light;--bg:#eceadf;--paper:#fcfbf7;--ink:#1c2722;--ink2:#58665f;--line:#dcdccf;--wire:#35564b;--lamp:#ffcf3d;--lampS:#9a6d00;--off:#98a19b;--page:#1f4a40;--red:#e0322b;
+ --p1:#1f6fd1;--p2:#8b4fd6;--p3:#4f6f8c;--p4:#d9452b;--p5:#00957a;--p6:#9aa19c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1560px;margin:0 auto;padding:10px 18px 60px}
+.top{display:flex;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin:0 4px 8px}
+h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em}
+nav{margin-left:auto;display:flex;gap:4px 16px;flex-wrap:wrap}
+nav a{color:var(--ink2);text-decoration:none;font-size:14px}nav a:hover{color:var(--ink);text-decoration:underline}
+.ctl{scroll-margin-top:6px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px 16px;margin:0 0 20px;scroll-margin-top:8px}
+h2{font-size:21px;line-height:1.2;margin:4px 0 2px;letter-spacing:-.01em}h3{font-size:16px;margin:18px 0 8px}
+.lead{margin:0 0 12px;color:var(--ink2);max-width:100ch}.lead b{color:var(--ink)}
+/* science → portraits */
+.chain{position:relative;margin:0 0 6px}
+.rowlab{font-size:11.5px;font-weight:700;letter-spacing:.07em;color:var(--ink2);margin:0 2px 5px;display:flex;gap:10px;align-items:baseline}
+.rowlab span{letter-spacing:0;font-weight:500;font-size:13px}
+.sci{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;position:relative;z-index:1}
+.sc{border:1px solid #cfd3c6;background:#fff;border-radius:10px;padding:6px 9px 7px;font-size:13px;line-height:1.25;cursor:default;transition:opacity .2s,box-shadow .2s}
+.sc b{display:flex;gap:7px;align-items:center;font-size:13.5px}.sc small{display:block;color:var(--ink2);font-size:12px;margin-top:2px}
+.lt{flex:none;display:inline-block;width:20px;height:20px;border-radius:6px;background:var(--wire);color:#fff;font:800 12px/20px inherit;font-family:inherit;text-align:center}
+svg.links{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:0}
+svg.links path{fill:none;stroke:#9fb0a6;stroke-width:1.6;transition:opacity .2s,stroke .2s}
+svg.links path.hl{stroke:var(--wire);stroke-width:2.6}
+.ppl{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:30px;position:relative;z-index:1}
+.pc{position:relative;border:1px solid #cfd3c6;border-top:5px solid var(--c);background:#fff;border-radius:10px;padding:8px 10px 9px;font-size:12.8px;line-height:1.3;cursor:pointer;transition:opacity .2s,box-shadow .2s;text-align:left;font-family:inherit;color:inherit}
+.pc:hover{box-shadow:0 2px 10px rgba(0,0,0,.12)}.pc[aria-pressed="true"]{box-shadow:0 0 0 3px var(--c)}
+.pc h4{margin:0 0 4px;font-size:14px;display:flex;gap:7px;align-items:center}
+.nb{flex:none;display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font:800 13px/22px inherit;font-family:inherit;text-align:center}
+.pc p{margin:2px 0;color:var(--ink2)}.pc p b{color:var(--ink);font-weight:600}
+.pc .src{display:flex;gap:3px;margin-left:auto}.pc .vr{display:flex;align-items:center;gap:6px;margin:2px 0}.pc .vr p{margin:0}.pc .src .lt{width:18px;height:18px;line-height:18px;font-size:11px}
+.dimc{opacity:.28}
+.all{font:600 13px inherit;font-family:inherit;border:1px solid #cfd3c6;background:#fff;border-radius:8px;padding:3px 10px;cursor:pointer;color:var(--ink)}
+.all[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* the controls of the scheme */
+.ctl{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:10px 0 4px;min-height:42px}
+.seg{display:inline-flex;background:#e7e6da;border-radius:10px;padding:3px}
+.seg button{font:600 13.5px/1 inherit;font-family:inherit;border:0;background:none;color:var(--ink2);padding:8px 11px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.16)}
+.seg button:focus-visible,a:focus-visible,summary:focus-visible,.pc:focus-visible,.all:focus-visible{outline:3px solid #d9692c;outline-offset:2px}
+#cap{margin:0;font-size:14px;color:var(--ink);flex:1 1 320px;min-width:0}
+svg#sv{display:block;width:100%;height:auto}
+svg text{fill:var(--ink)}
+.t1{font-size:15.5px;font-weight:700}.t2{font-size:12.8px;font-weight:500;fill:var(--ink2)!important}.t3{font-size:11.5px;font-weight:600;fill:#4d5c55!important}
+.num{font-size:16px;font-weight:800;text-anchor:end;font-variant-numeric:tabular-nums}.clk{font-size:17px;font-weight:800;text-anchor:middle;font-variant-numeric:tabular-nums}
+.hd{font-size:11.5px;font-weight:700;letter-spacing:.07em;fill:var(--ink2)!important}.lb{font-size:12px;font-weight:650;text-anchor:middle}
+.r1{font-size:14.5px;font-weight:700}.r2{font-size:12.8px;font-weight:500;fill:var(--ink2)!important}
+.wire{stroke:var(--wire);stroke-linecap:butt;transition:stroke-width .5s}
+.rung{cursor:default;transition:opacity .25s}.dot,.bus,.buslab,.doorg{transition:opacity .25s}
+.dim{opacity:.13}
+.hit{fill:transparent}.rung:hover .hit,.rung:focus .hit{fill:rgba(217,105,44,.09)}.rung:focus{outline:none}
+.leg{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:13px;color:var(--ink2);margin:6px 4px 0;align-items:center}
+.leg svg{vertical-align:-6px;margin-right:6px}
+.cuts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0 0}
+.cuts div{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px}
+.cuts b{display:block}.cuts span span{color:var(--ink2);font-size:14px}
+.no{flex:none;width:24px;height:24px;border-radius:50%;background:var(--red);color:#fff;font:800 14px/24px inherit;font-family:inherit;text-align:center}
+#tip{position:fixed;z-index:9;max-width:380px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 34px rgba(0,0,0,.2);padding:11px 13px;font-size:13.5px;pointer-events:none}
+#tip[hidden]{display:none}#tip b.h{font-size:15px}#tip table{border-collapse:collapse;margin:6px 0;width:100%}#tip td,#tip th{padding:1px 0 1px 12px;text-align:right;font-variant-numeric:tabular-nums;font-weight:500}
+#tip th{color:var(--ink2);font-size:12px}#tip td:first-child,#tip th:first-child{text-align:left;padding-left:0}#tip p{margin:5px 0 0;color:var(--ink2)}#tip p b{color:var(--ink)}
+#tip i.c{display:inline-block;width:9px;height:9px;border-radius:50%;margin:0 4px 0 2px}
+/* the matrix: what is on the screen and for whom */
+table.mx{border-collapse:collapse;width:100%;font-size:13.5px}
+.mx th,.mx td{padding:5px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:middle}
+.mx thead th{border-top:0;color:var(--ink2);font-size:12.5px;font-weight:600}
+.mx th.p,.mx td.p{text-align:center;width:42px;padding:5px 2px}
+.mx thead th.p span{display:inline-block;width:22px;height:22px;border-radius:50%;color:#fff;font:800 13px/22px inherit;font-family:inherit}
+.mx tr.lev td{background:#eef1ea;font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--ink2);padding:6px 8px}
+.mx td.el{font-weight:600;white-space:nowrap}.mx td.wh{color:var(--ink2);white-space:nowrap}
+.mx td.p i{display:inline-block;width:13px;height:13px;border-radius:50%}.mx td.p i.f{background:var(--c)}.mx td.p i.h{border:2.5px solid var(--c)}.mx td.p em{font-style:normal;color:#a3aaa5;font-weight:700}
+.mx td.out{color:var(--ink2)}.mx td.out b{color:var(--ink);font-weight:600}.mx td.out .w{color:var(--red);font-weight:700}
+.mx tbody tr:not(.lev):hover td{background:#fbf3e6}
+/* the panel of lamps */
+.head{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:flex-end;justify-content:space-between;margin-bottom:12px}.head .lead{margin:0}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.bcol{display:flex;flex-direction:column;gap:12px}.bcol .sub:last-child{flex:1}
+.sub{border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px 12px}
+.sub h4{margin:0;font-size:15px;display:flex;justify-content:space-between;gap:8px}.sub h4 em{font-style:normal;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}
+.meter{height:7px;border-radius:4px;background:#e3e4dc;margin:6px 0 9px;overflow:hidden}.meter i{display:block;height:100%;background:var(--lamp);border-right:2px solid #fff}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid #d3d5cb;border-radius:9px;padding:4px 9px;font-size:13.5px;background:#f4f4ee;color:var(--ink2);transition:opacity .2s}
+.pill::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;border:2px solid var(--off);background:#fff}
+.pill.on{background:#fff3c6;border-color:#e0b63c;color:var(--ink);font-weight:600}
+.pill.on::before{border-color:var(--lampS);background:var(--lamp);box-shadow:0 0 0 3px rgba(255,207,61,.45)}
+.pill em{font-style:normal;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}
+.pill.rest{background:none;border-style:dashed}.pill.rest::before{display:none}
+.pill.dim{opacity:.2}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.two p{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+details{color:var(--ink2);font-size:14px;margin:0 6px}details li{margin:4px 0}summary{cursor:pointer}
+@media (max-width:1180px){.sci{grid-template-columns:repeat(4,1fr)}.ppl{grid-template-columns:repeat(3,1fr)}.board{grid-template-columns:repeat(2,1fr)}.cuts,.two{grid-template-columns:1fr}.wrapsv{overflow-x:auto}svg#sv{min-width:1040px}.mxw{overflow-x:auto}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><main>
+<div class="top"><h1>Classroom Bingo v73: кто приходит и что находит</h1>
+ <nav><a href="#karta">1. Наука и портреты</a><a href="#put">Карта</a><a href="#ekran">2. Что на экране и кому</a><a href="#temy">3. Темы урока</a></nav></div>
+
+<section id="karta" aria-label="Карта: наука, портреты, путь по странице">
+ <div class="chain" id="chain">
+  <div class="rowlab">НАУКА <span>откуда мы знаем этих людей · наведите — файл и надёжность</span></div>
+  <div class="sci" id="sci"></div>
+  <svg class="links" id="links" aria-hidden="true"></svg>
+  <div class="ppl" id="ppl" role="group" aria-label="Портреты: щелчок показывает путь одного"></div>
+ </div>
+ <div class="ctl" id="put">
+  <span class="rowlab" style="margin:0">ПОРТРЕТЫ <span>щелчок по карточке — путь одного</span></span>
+  <button type="button" class="all" id="all" aria-pressed="true">Все шестеро</button>
+  <div class="seg" id="mon" role="group" aria-label="Месяц"><button type="button" data-m="0" aria-pressed="true">Обычный месяц</button><button type="button" data-m="1" aria-pressed="false">Декабрь</button></div>
+  <p id="cap" aria-live="polite"></p>
+ </div>
+ <div class="wrapsv"><svg id="sv" viewBox="0 0 1480 748" role="group" aria-label="Схема: кто приходит, что ищет, какую дверь видит на первом экране v73, сколько щелчков до цели и что находит"></svg></div>
+ <div class="leg"><span><svg width="26" height="22" viewBox="-14 -11 28 22"><g id="lgon"></g></svg>горит — да</span><span><svg width="26" height="22" viewBox="-14 -11 28 22"><g id="lghalf"></g></svg>вполсилы — частью</span><span><svg width="26" height="22" viewBox="-14 -11 28 22"><g id="lgoff"></g></svg>погасла — нет</span>
+  <span><svg width="40" height="16" viewBox="0 0 40 16"><path d="M0 8h18" stroke="var(--wire)" stroke-width="3"/><path d="M22 8h18" stroke="var(--wire)" stroke-width="12"/></svg>толщина провода — сколько ищут</span>
+  <span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7" fill="var(--ink)"/></svg>главная строка портрета</span><span><svg width="18" height="18" viewBox="0 0 18 18"><circle cx="9" cy="9" r="5.5" fill="#fff" stroke="var(--ink)" stroke-width="3"/></svg>тоже бывает</span>
+  <span><b style="color:var(--ink)">2</b>&nbsp;— щелчков от первого экрана до цели</span></div>
+ <div class="cuts">
+  <div><span class="no">1</span><span><b>Тема урока</b><span>Самый большой вход учителей. Grade, Topic и список наборов — на полке внизу, кубик этой же темы — вверху справа: между ними ≈ 530 пикселей.</span></span></div>
+  <div><span class="no">2</span><span><b>Таблицы недели</b><span>Times tables — все от 2 × 2 до 9 × 9 одним набором. Выбрать таблицы этой недели нельзя, а учителю 3–5 нужны именно они.</span></span></div>
+  <div><span class="no">3</span><span><b>Готовые на печать</b><span>Слово print на обложке есть только у пустых карточек. Готовые карточки — за «Make the cards». Это наше чтение, людей не спрашивали.</span></span></div>
+ </div>
+</section>
+
+<section id="ekran">
+ <h2>Что на экране v73 и кому оно нужно</h2>
+ <p class="lead">● нужно · ○ иногда · пусто — не тронет · <b>?</b> — наука молчит. Кому что нужно — сводный лист 11.12 (§2–§4), где лежит — v73 настоящими нажатиями. Наведите на строку — источник.</p>
+ <div class="mxw"><table class="mx" id="mx"></table></div>
+</section>
+
+<section id="temy">
+ <div class="head"><div><h2>Темы урока: что горит в v73, чего нет</h2><p class="lead">Горит — готовый набор есть. Число — поисков в месяц. Где погасло, набор может написать ✨ Any topic. Наборы — каталог v73, снятый 12.12.</p></div>
+  <div class="seg" id="kls" role="group" aria-label="Класс"><button type="button" data-k="" aria-pressed="true">Все классы</button><button type="button" data-k="K–2" aria-pressed="false">K–2</button><button type="button" data-k="3–5" aria-pressed="false">3–5</button><button type="button" data-k="6–12" aria-pressed="false">6–12</button><button type="button" data-k="класс не виден" aria-pressed="false">Класс не назван</button></div></div>
+ <div class="board" id="board"></div>
+ <div class="two"><p><b>Тему</b> задаёт школьный стандарт: у каждого класса своя. Поэтому её можно дать готовой.</p><p><b>Слова</b> учитель обычно берёт из своей программы на эту неделю. Поэтому готовый набор нужно уметь поправить: «синонимы, но мои».</p></div>
+</section>
+
+<details><summary>Откуда числа и чего мы не знаем</summary><ul>
+ <li>Поиски — Google, США, в среднем за месяц с ноября 2025 по октябрь 2026; декабрь — 2025 года. Замеры 29.11 и 10.12. Все поиски, без отбора по сложности (KD).</li>
+ <li>Портреты — сводный лист 11.12 (`dizajn/2026-12-11-bingo-kto-prihodit-svod.md`): модели на данных и голосах, не опрос живых людей.</li>
+ <li>Кто в какой строке (● и ○) — наше чтение сводного листа.</li>
+ <li>Лампы, щелчки и кадры — v73 настоящими нажатиями, 12.12: Chrome for Testing, окно 1280 × 800, первый заход с пустой памятью. План прохода — `proverka/2026-12-12-put-portretov-v73.json`. В Safari не проверял.</li>
+ <li>Первый заход открывается на K–2 · Pictures · Weather and nature. Если вы уже выбирали набор, страница помнит ваш.</li>
+ <li>Не знаем: что посетители бинго делают у нас на сайте; сколько людей ищут «тема + свои слова»; кто стоит за «bingo card» (40 500).</li>
+ <li>Прежняя схема по v68 — `dizajn/2026-12-11-bingo-vhody.html`, она не менялась.</li></ul></details>
+</main>
+<div id="tip" hidden></div>
+<script type="application/json" id="d">{"tot":[381840,702990],"teach":44070,"v":{"praz":[49320,260990],"klass":[6640,18740],"k2":[13360,13720],"k35":[3210,2770],"k612":[4030,5990],"kx":[16830,16240],"svoe":[70170,97820],"blank":[18620,35000],"ready":[11480,25580],"prav":[75990,103780],"znak":[7480,5570],"ne":[104710,116790]},"top":{"praz":[["christmas bingo",8100,74000],["christmas bingo games",8100,74000],["christmas bingo cards",4400,33100],["thanksgiving bingo",3600,720],["halloween bingo",3600,260],["valentine bingo",2900,1000],["printable christmas bingo",2400,27100],["holiday bingo",1600,12100]],"klass":[["classroom bingo",2400,14800],["math bingo games",1300,1600],["teacher bingo",320,390],["class bingo",170,110],["kindergarten bingo",140,110]],"k2":[["sight word bingo",2400,2400],["alphabet bingo",1600,1900],["money bingo",1000,1300],["shape bingo",720,720],["animal bingo",720,590],["abc bingo",590,720],["dinosaur bingo",480,720]],"k35":[["multiplication bingo",1000,1000],["fraction bingo",390,390],["synonym bingo",390,260],["planets bingo",320,260],["roman numerals bingo",210,10],["states bingo",140,110],["division bingo",110,140]],"k612":[["spanish bingo",2400,3600],["italian bingo",320,1000],["periodic table bingo",170,210],["french bingo",170,210],["integer bingo",110,90],["chinese bingo",110,110],["japanese bingo",110,140]],"kx":[["math bingo",3600,3600],["number bingo",3600,3600],["countries bingo",1000,1000],["kindness bingo",880,720],["word bingo",720,720],["reading bingo",590,720],["history bingo",590,590]],"svoe":[["bingo card maker",33100,49500],["free bingo card generator",12100,14800],["make a bingo",9900,12100],["bingo generator",8100,12100],["bingo board maker",3600,4400],["custom bingo cards",1900,2900],["make your own bingo",880,1300]],"blank":[["blank bingo card",8100,18100],["template bingo",5400,9900],["bingo sheet",4400,5400],["blank bingo",720,1600]],"ready":[["printable bingo cards",6600,14800],["free printable bingo cards",4400,9900],["print bingo",480,880]],"prav":[["bingo card",40500,60500],["how to play bingo",8100,9900],["let's play bingo",6600,6600],["pattern bingo",5400,6600],["blackout bingo",4400,6600],["4 corner bingo",2400,2900]],"znak":[["human bingo",3600,2900],["get to know you bingo",2400,1600],["find someone bingo",1000,590],["questions for human bingo",480,480]],"ne":[["вечеринки, бары, спорт",67610,65190],["числа 1–75, caller",16340,22640],["картинки, clipart",9280,9190],["личные цели, книги",5910,13080],["пожилые, церковь",5570,6690]]},"cov":{"k2":88,"k35":86,"k612":80,"kx":83},"covAll":85,"miss":{"k2":["phonics, sounds","farm","fruit"],"k35":["nouns, parts of speech"],"k612":["Chinese, Japanese","idioms, figures"],"kx":["reading","food, health","sign language"]},"tema":37430,"board":[{"s":"Математика","v":12310,"lit":11920,"c":[{"t":"math","v":3600,"h":"Numbers, Addition, Times tables…","k":["класс не виден"]},{"t":"numbers","v":3600,"h":"Numbers 1–30","k":["класс не виден"]},{"t":"money, coins","v":1170,"h":"Money","k":["K–2"]},{"t":"multiplication","v":1020,"h":"Times tables","k":["3–5"]},{"t":"shapes","v":740,"h":"Shapes","k":["K–2"]},{"t":"fractions, decimals","v":440,"h":"Fractions and decimals","k":["3–5"]},{"t":"addition","v":320,"h":"Addition to 20","k":["K–2"]},{"t":"time, clock","v":320,"h":"Telling time","k":["K–2"]},{"t":"roman numerals","v":210,"h":"Roman numerals","k":["3–5"]},{"t":"place value","v":170,"h":"Place value","k":["K–2"]},{"t":"subtraction","v":110,"h":"Subtraction to 20","k":["K–2"]},{"t":"division","v":110,"h":"Division","k":["3–5"]},{"t":"integers","v":110,"h":"Integers","k":["6–12"]}],"rest":390,"n":14},{"s":"Буквы и чтение","v":7780,"lit":6660,"c":[{"t":"letters, ABC","v":2580,"h":"Letters, big and small","k":["K–2"]},{"t":"sight words","v":2430,"h":"Sight words, 5 списков","k":["K–2"]},{"t":"words","v":720,"h":"любой список слов","k":["класс не виден"]},{"t":"reading","v":590,"h":"","k":["класс не виден"]},{"t":"phonics, sounds","v":470,"h":"","k":["K–2"]},{"t":"CVC words","v":370,"h":"CVC","k":["K–2"]},{"t":"pictures","v":320,"h":"Pictures","k":["класс не виден"]},{"t":"blends, digraphs","v":130,"h":"Blends and digraphs","k":["K–2"]},{"t":"rhymes","v":110,"h":"Rhymes","k":["K–2"]}],"rest":60,"n":4},{"s":"Чувства, здоровье, музыка","v":4870,"lit":4060,"c":[{"t":"kindness","v":900,"h":"Kindness","k":["класс не виден"]},{"t":"emotions, feelings","v":740,"h":"Feelings","k":["класс не виден"]},{"t":"coping skills","v":590,"h":"Coping skills","k":["класс не виден"]},{"t":"music, instruments","v":510,"h":"Musical instruments","k":["класс не виден"]},{"t":"colors","v":480,"h":"Colors","k":["K–2"]},{"t":"food, health","v":470,"h":"","k":["класс не виден"]},{"t":"safety","v":360,"h":"Safety","k":["класс не виден"]},{"t":"computer","v":260,"h":"Computer","k":["класс не виден"]},{"t":"art","v":220,"h":"Art","k":["класс не виден"]},{"t":"behavior","v":140,"h":"","k":["класс не виден"]}],"rest":200,"n":4},{"s":"Языки","v":3560,"lit":2890,"c":[{"t":"Spanish","v":2400,"h":"Spanish","k":["6–12"]},{"t":"sign language","v":350,"h":"","k":["класс не виден"]},{"t":"Italian","v":320,"h":"Italian","k":["6–12"]},{"t":"Chinese, Japanese","v":220,"h":"","k":["6–12"]},{"t":"French","v":170,"h":"French","k":["6–12"]}],"rest":100,"n":2},{"s":"Малышам","v":3420,"lit":2530,"c":[{"t":"animals","v":720,"h":"Animals","k":["K–2"]},{"t":"dinosaurs","v":480,"h":"Dinosaurs","k":["K–2"]},{"t":"food","v":390,"h":"Food","k":["K–2"]},{"t":"bugs","v":330,"h":"Bugs","k":["K–2"]},{"t":"ocean","v":290,"h":"Ocean animals","k":["K–2"]},{"t":"farm","v":230,"h":"","k":["K–2"]},{"t":"house","v":210,"h":"At home","k":["K–2"]},{"t":"fruit","v":200,"h":"","k":["K–2"]},{"t":"zoo","v":150,"h":"","k":["K–2"]},{"t":"clothes","v":110,"h":"","k":["K–2"]},{"t":"transportation","v":110,"h":"Things that go","k":["K–2"]}],"rest":200,"n":7},{"s":"Страны, история","v":2350,"lit":1630,"c":[{"t":"countries","v":1070,"h":"Countries and capitals","k":["класс не виден"]},{"t":"jobs, careers","v":360,"h":"Jobs","k":["K–2","класс не виден"]},{"t":"states","v":200,"h":"US states and capitals","k":["3–5"]}],"rest":720,"n":9},{"s":"Слова и грамматика","v":1790,"lit":1040,"c":[{"t":"synonyms","v":390,"h":"Synonyms","k":["3–5"]},{"t":"vocabulary","v":390,"h":"Vocabulary","k":["класс не виден"]},{"t":"spelling","v":210,"h":"Spelling","k":["класс не виден"]},{"t":"English, grammar","v":200,"h":"","k":["класс не виден"]},{"t":"nouns, parts of speech","v":170,"h":"","k":["3–5"]},{"t":"idioms, figures","v":110,"h":"","k":["6–12"]},{"t":"verbs","v":50,"h":"Irregular verbs","k":["3–5"]}],"rest":270,"n":9},{"s":"Наука","v":1350,"lit":1060,"c":[{"t":"planets, space","v":560,"h":"Planets and space","k":["3–5","класс не виден"]},{"t":"elements","v":220,"h":"Chemical elements","k":["6–12"]},{"t":"science","v":140,"h":"Science","k":["класс не виден"]},{"t":"weather","v":140,"h":"Weather and nature","k":["K–2"]}],"rest":290,"n":14}]}</script>
+<script>
+(() => {
+'use strict';
+const D = JSON.parse(document.getElementById('d').textContent), $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg', PIC = 'kadry/2026-12-12-bingo-put-v73/';
+const E = (n, a, p, t) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; };
+const H = (n, c, t, p) => { const e = document.createElement(n); if (c) e.className = c; if (t != null) e.textContent = t; if (p) p.appendChild(e); return e; };
+const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const W = v => 2 + 15 * Math.sqrt(v / 260990);
+let M = 0, WHO = 0;
+function lamp(g, x, y, st, r = 10.5) {
+  const s = E('g', {transform: `translate(${x} ${y})`}, g), on = st === 'on', off = st === 'off', k = off ? 'var(--off)' : 'var(--lampS)', c = r * .7;
+  if (on) for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4 + Math.PI / 8; E('path', {d: `M${(r + 2.8) * Math.cos(a)} ${(r + 2.8) * Math.sin(a)}L${(r + 5.8) * Math.cos(a)} ${(r + 5.8) * Math.sin(a)}`, stroke: '#e0a400', 'stroke-width': 2.4, 'stroke-linecap': 'round'}, s); }
+  E('circle', {r, fill: on ? 'var(--lamp)' : off ? '#efefe8' : '#fff'}, s);
+  if (st === 'half') E('path', {d: `M0 ${-r}A${r} ${r} 0 0 0 0 ${r}Z`, fill: 'var(--lamp)'}, s);
+  E('circle', {r, fill: 'none', stroke: k, 'stroke-width': 2.2}, s);
+  E('path', {d: `M${-c} ${-c}L${c} ${c}M${c} ${-c}L${-c} ${c}`, stroke: k, 'stroke-width': 1.5}, s); return s;
+}
+for (const st of ['on', 'half', 'off']) lamp($('lg' + st), 0, 0, st, st === 'on' ? 6.5 : 8.5);
+const tip = $('tip');
+function tipAt(x, y) { tip.hidden = false; const b = tip.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(x + 16, innerWidth - b.width - 10)) + 'px'; tip.style.top = Math.max(8, Math.min(y + 18, innerHeight - b.height - 10)) + 'px'; }
+const hideTip = () => { tip.hidden = true; };
+
+/* ——— 0. science → portraits (сводный лист 11.12, §1–§2) */
+const SCI = [
+ {k: 'А', n: 'Запросы Google', s: 'что и сколько ищут: 381 840 поисков в месяц, США', f: 'dizajn/2026-12-10-bingo-spros-karta.html · research/…/bingo-zamer-2026-12-10/karta-sprosa-razmetka.csv', t: '✅ объём · 🔶 разметка по темам и классам'},
+ {k: 'Б', n: 'Выдача Google', s: 'чьи сайты на первой странице, 30 выдач', f: 'dizajn/2026-12-10-bingo-zamer-i-rozhdestvo.md', t: '✅ места · 🔶 кто за ними стоит'},
+ {k: 'В', n: 'Голоса учителей', s: 'отзывы и форумы: «great print and go»', f: 'dizajn/2026-12-09-bingo-golosa-uchiteley.md', t: '✅ дословно'},
+ {k: 'Г', n: 'Магазин TpT', s: '13 успешных наборов и жалобы на них', f: 'dizajn/2026-12-09-bingo-tpt-oformlenie.md', t: '✅'},
+ {k: 'Д', n: 'Генераторы', s: '10 сайтов «сделать своё бинго»', f: 'dizajn/2026-12-10-bingo-kak-delayut.md', t: '✅'},
+ {k: 'Е', n: 'Момент и ритм года', s: 'когда играют; летом школьный поиск падает', f: 'dizajn/2026-12-10-bingo-vremya-i-moment.md · 2026-12-10-bingo-kto-i-zachem.md', t: '✅ · 🔶 доля учителей'},
+ {k: 'Ж', n: 'Портреты учителей', s: 'Tamika, Jasmine, Rachel, Daniel', f: 'dizajn/PORTRETY.md', t: '🔶 модели на голосах'},
+ {k: 'З', n: 'Прогон «Лора»', s: 'учитель 3–5 проходит страницу', f: 'dizajn/2026-12-09-bingo-progon-laura.md', t: '🔶 модель'}];
+const P = [
+ {n: 1, t: 'Учительница K–2', d: '1-й класс, 20 детей, проектор и принтер', q: 'sight word bingo · alphabet · shapes', v: () => fmt(D.v.k2[M]), need: 'своя тема за секунды → 20 разных карточек → печать → проектор', not: '✨, фото, наборы 6–12', sci: ['А', 'В', 'Е', 'Ж']},
+ {n: 2, t: 'Учитель 3–5, повторение', d: '15 минут перед тестом', q: 'multiplication · fractions · synonyms · math bingo', v: () => fmt(D.v.k35[M]) + ' + часть math', need: '«7 × 8 → 56» на виду и таблицы этой недели', not: 'картинки, детский вид, ✨', sci: ['А', 'Г', 'Е', 'З']},
+ {n: 3, t: 'Предметник 6–12 со своим списком', d: '40 терминов к тесту', q: 'spanish · vocabulary · periodic table', v: () => fmt(D.v.k612[M]), need: 'вставить 40 строк «термин — определение», не детский вид', not: 'наборы K–2, праздник, кубик', sci: ['А', 'Б', 'Ж']},
+ {n: 4, t: 'Праздник в классе', d: 'пятница перед каникулами', q: 'christmas bingo · printable christmas bingo', v: () => fmt(D.v.praz[M]), need: '20–30 карточек с картинками, PDF, бесплатно, 1–2 нажатия', not: 'свой список, размер, правила', sci: ['А', 'Б', 'В', 'Г']},
+ {n: 5, t: '«Мои 12 слов»', d: 'список уже в руках', q: 'bingo card generator · maker · make a bingo', v: () => fmt(D.v.svoe[M]) + ', учителей ≈ 35–50 % 🔶', need: 'окно вставки → разные карточки → PDF; хватает ли слов', not: 'каталог наборов, Grade', sci: ['А', 'Б', 'Д', 'Е']},
+ {n: 6, t: 'Не наши', d: 'вечеринка, бар, зал, пожилые', q: 'mexican bingo · bingo caller 1–75', v: () => fmt(D.v.ne[M]), need: 'числа 1–75, крупный шрифт, музыка; уходят — так и должно быть', not: 'всё школьное', sci: ['А']}];
+const PC = n => `var(--p${n})`, PN = n => '①②③④⑤⑥'[n - 1];
+const scEl = {}, pcEl = {}, links = [];
+for (const s of SCI) { const e = H('div', 'sc', null, $('sci')), b = H('b', '', null, e); H('span', 'lt', s.k, b); b.append(s.n); H('small', '', s.s, e); scEl[s.k] = e;
+  e.addEventListener('mouseenter', () => hl({s: s.k})); e.addEventListener('mouseleave', () => hl(null));
+  e.addEventListener('mousemove', ev => { tip.textContent = ''; H('b', 'h', s.k + ' · ' + s.n, tip); const p1 = H('p', '', null, tip); H('b', '', 'Что: ', p1); p1.append(s.s);
+    const p2 = H('p', '', null, tip); H('b', '', 'Файл: ', p2); p2.append(s.f); const p3 = H('p', '', null, tip); H('b', '', 'Надёжность: ', p3); p3.append(s.t);
+    const p4 = H('p', '', null, tip); H('b', '', 'Питает: ', p4); p4.append(P.filter(p => p.sci.includes(s.k)).map(p => PN(p.n) + ' ' + p.t).join(' · ')); tipAt(ev.clientX, ev.clientY); });
+  e.addEventListener('mouseleave', hideTip); }
+for (const p of P) { const e = H('button', 'pc', null, $('ppl')); e.type = 'button'; e.style.setProperty('--c', PC(p.n)); e.setAttribute('aria-pressed', 'false');
+  const h = H('h4', '', null, e); H('span', 'nb', String(p.n), h); h.append(p.t);
+  H('p', '', p.d, e); const q = H('p', '', null, e); H('b', '', 'Ищет: ', q); q.append(p.q);
+  const vr = H('div', 'vr', null, e); p.vEl = H('p', '', null, vr); const sr = H('div', 'src', null, vr); p.sci.forEach(k => H('span', 'lt', k, sr));
+  const nd = H('p', '', null, e); H('b', '', 'Нужно: ', nd); nd.append(p.need); pcEl[p.n] = e;
+  e.addEventListener('mouseenter', () => hl({p: p.n})); e.addEventListener('mouseleave', () => { hl(null); hideTip(); });
+  e.addEventListener('mousemove', ev => { tip.textContent = ''; H('b', 'h', PN(p.n) + ' ' + p.t, tip); H('p', '', p.d, tip);
+    for (const [k, v] of [['Ищет: ', p.q], ['Нужно: ', p.need], ['Не тронет никогда: ', p.not], ['Откуда знаем: ', p.sci.map(k => k + ' ' + SCI.find(s => s.k === k).n).join(' · ')]]) { const x = H('p', '', null, tip); H('b', '', k, x); x.append(v); }
+    const x = H('p', '', null, tip); H('b', '', 'Источник: ', x); x.append('сводный лист 11.12, §1–§2 (dizajn/2026-12-11-bingo-kto-prihodit-svod.md). Щелчок — путь одного.'); tipAt(ev.clientX, ev.clientY); });
+  e.addEventListener('click', () => pick(WHO === p.n ? 0 : p.n)); }
+function drawLinks() {
+  const sv = $('links'), c = $('chain').getBoundingClientRect(); sv.textContent = ''; links.length = 0;
+  sv.setAttribute('viewBox', `0 0 ${c.width} ${c.height}`);
+  for (const p of P) { const b = pcEl[p.n].getBoundingClientRect(), n = p.sci.length;
+    p.sci.forEach((k, i) => { const a = scEl[k].getBoundingClientRect(), x1 = a.left + a.width / 2 - c.left, y1 = a.bottom - c.top, x2 = b.left + b.width * (i + 1) / (n + 1) - c.left, y2 = b.top - c.top, my = (y1 + y2) / 2;
+      const path = E('path', {d: `M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}`}, sv); links.push({s: k, p: p.n, el: path}); }); }
+  hl(null);
+}
+function hl(o) {
+  for (const l of links) { const on = !o || (o.s && l.s === o.s) || (o.p && l.p === o.p); l.el.classList.toggle('hl', !!o && on); l.el.style.opacity = on ? 1 : .12; }
+  for (const s of SCI) scEl[s.k].classList.toggle('dimc', !!o && !(o.s === s.k || (o.p && P[o.p - 1].sci.includes(s.k))));
+  for (const p of P) pcEl[p.n].classList.toggle('dimc', !!o ? !(o.p === p.n || (o.s && p.sci.includes(o.s))) : (WHO && WHO !== p.n));
+}
+addEventListener('resize', drawLinks);
+
+/* ——— 1. the wiring diagram: v73, real clicks 12.12 */
+const BX = {1: 28, 2: 76, 3: 124, 4: 172, 5: 220, 6: 268}, BL = {1: ['K–2'], 2: ['3–5'], 3: ['6–12'], 4: ['праздник'], 5: ['свой', 'список'], 6: ['не наши']};
+const cov = D.cov, miss = k => (D.miss[k] || []).join(', ');
+const R = [
+ {k: 'praz', y: 100, n: 'Праздник', q: 'christmas · thanksgiving · halloween', a: {4: 2, 1: 1}, l1: ['half', 'внизу'], c: '1', l2: ['on', 'да'], r: ['Christmas: у K–2 картинки', 'до PDF — 3 щелчка'],
+  who: 'По Christmas Google показывает школу и учителей, мам и воспитателей, семью, магазины и генераторы.', path: 'Topic: Christmas ▾ → Make the cards → ⬇ Make the cards · PDF. Рядом своя страница — Holiday Bingo, она собирается.'},
+ {k: 'klass', y: 148, n: 'Бинго для класса', q: 'classroom bingo · class bingo', a: {1: 1, 2: 1, 3: 1}, l1: ['on', 'да'], c: '0', l2: ['on', 'да'], r: ['Игра сразу на обложке', 'ничего нажимать не надо'],
+  who: 'По classroom bingo вся первая страница Google — школьная. Класс в запросе не назван — наше чтение: ①②③.', path: 'игра уже открыта'},
+ {k: 'k2', y: 196, n: 'Тема урока · K–2', q: 'sight words · alphabet · money · shapes', a: {1: 2}, l1: ['half', 'внизу'], c: '1–3', l2: ['half', cov.k2 + ' %'], r: ['Нет: ' + miss('k2'), 'что есть — за 1–3 щелчка'],
+  who: 'По sight word и alphabet вся первая страница Google — школьная.', path: 'sight words: Reading (pre-primer сразу); 1st grade: Reading → ≡ → Sight words · 1st grade; shapes: Math → ≡ → Shapes'},
+ {k: 'k35', y: 244, n: 'Тема урока · 3–5', q: 'multiplication · fractions · synonyms', a: {2: 2}, l1: ['half', 'внизу'], c: '2–4', l2: ['half', cov.k35 + ' %'], r: ['Таблицы недели не выбрать', 'Нет: ' + miss('k35')], no: 2,
+  who: 'По multiplication вся первая страница Google — школьная.', path: 'synonyms: 3–5 → Reading; times tables: 3–5 → Math → ≡ → Times tables (31 пример, 2 × 2 … 9 × 9, все сразу)'},
+ {k: 'k612', y: 292, n: 'Тема урока · 6–12', q: 'spanish · italian · periodic table', a: {3: 2}, l1: ['half', 'внизу'], c: '2', l2: ['half', cov.k612 + ' %'], r: ['Нет: ' + miss('k612'), 'что есть — за 2 щелчка'],
+  who: 'По spanish вся первая страница Google — школьная.', path: 'spanish: 6–12 → Languages; periodic table: 6–12 → Science (Chemical elements — первым)'},
+ {k: 'kx', y: 340, n: 'Тема урока · класс не назван', q: 'math · numbers · countries · kindness', a: {2: 2, 1: 1}, l1: ['half', 'внизу'], c: '1–3', l2: ['half', cov.kx + ' %'], r: ['Нет: ' + miss('kx'), 'что есть — за 1–3 щелчка'],
+  who: 'По math bingo первая страница Google школьная, по number — на две трети, по picture — больше семейная.', path: 'math: Math (Numbers 1–30 сразу); countries: 3–5 → More → ≡ → Countries and capitals; kindness: More → ≡ → Kindness'},
+ {k: 'j', y: 398, n: 'Та же тема, но свои слова', q: 'sight words · synonyms · термины', a: {3: 2, 1: 1}, l1: ['half', 'мелко'], c: '1', l2: ['on', 'да'], r: ['Слова набора меняются', '«29 words ✎» → щелчок по слову'],
+  who: 'В магазине TpT у набора Editable Sight Word Bingo 746 оценок: тема готовая, слова свои. В Google это почти не видно: classroom bingo generator — 30 раз в месяц.', path: '«29 words ✎» на полке справа → второй экран, все слова плитками; щелчок по плитке меняет слово, «+» добавляет'},
+ {k: 'svoe', y: 456, n: 'Своё бинго', q: 'bingo card generator · maker · custom', a: {5: 2, 3: 1, 6: 1}, l1: ['half', 'внизу'], c: '3', l2: ['on', 'да'], r: ['Свой список → карточки → PDF', 'размер карточки — сам по числу слов'],
+  who: 'Учителя — примерно 35–50 %: летом этот поиск падает вместе со школой. Оценка.', path: '✎ My word list → вписать слова → New list → ⬇ Make the cards · PDF. 12 слов → карточка сама стала 3 × 3 (проверено 12.12)'},
+ {k: 'blank', y: 504, n: 'Пустые карточки', q: 'blank bingo card · template · sheet', a: {2: 1, 3: 1, 6: 1}, l1: ['on', 'да'], c: '2', l2: ['on', 'да'], r: ['Конструктор: 32 рамки, PDF', '2 щелчка до файла'],
+  who: 'По blank школы на первой странице нет; рядом цели на год и вечеринки. Карточки от руки — частый приём учителей 3–12.', path: 'Print blank cards → ⬇ Download · PDF (рамки, размер, 1–6 на листе, Letter или A4)'},
+ {k: 'ready', y: 552, n: 'Готовые карточки на печать', q: 'printable bingo cards · free printable', a: {4: 1, 6: 1}, l1: ['half', 'неясно'], c: '2', l2: ['on', 'да'], r: ['PDF: 30 разных карточек', 'слово print — только у пустых'], no: 3,
+  who: 'По printable половина первой страницы — семья, школа — одно место из восьми.', path: 'Make the cards → ⬇ Make the cards · PDF (30 карточек, число меняют «− +» на втором экране)'},
+ {k: 'prav', y: 612, n: 'Как играть', q: 'how to play · rules · bingo card', a: {1: 1, 2: 1}, l1: ['on', 'да'], c: '0', l2: ['on', 'да'], r: ['Три шага на обложке', 'ничего нажимать не надо'],
+  who: 'Больше половины — просто «bingo card». Кто это, неясно.', path: 'How to play уже на обложке'},
+ {k: 'znak', y: 660, n: 'Знакомство', q: 'human bingo · getting to know you', a: {}, l1: ['off', 'нет'], c: '↓4', l2: ['half', 'рядом'], r: ['Это другая наша страница', 'ссылка ≈ 4 экрана ниже'],
+  who: 'Первые дни в классе и встречи на работе. В портретах сводного листа не разбирали.', path: 'прокрутить вниз ≈ 4 экрана → Get to know you bingo'},
+ {k: 'ne', y: 708, n: 'Не наши', q: 'вечеринки · бары · числа 1–75', a: {6: 2}, l1: null, l2: null, r: ['Двери нет — так решили', 'наше ядро — школа'], who: '', path: ''}];
+const by = Object.fromEntries(R.map(r => [r.k, r])), vol = r => r.k === 'j' ? 0 : D.v[r.k][M];
+const sv = $('sv'), LX = 300, RX = 640, PX = 672, PW = 300, LB = 982, L1 = 1012, CX = 1076, L2 = 1140, TX = 1186, WY = -3;
+const layW = E('g', {}, sv), layB = E('g', {}, sv), layD = E('g', {}, sv), layC = E('g', {}, sv);
+{ const df = E('defs', {}, sv), p = E('pattern', {id: 'gr', width: 26, height: 26, patternUnits: 'userSpaceOnUse'}, df); E('path', {d: 'M26 0H0V26', fill: 'none', stroke: '#efeee4', 'stroke-width': 1}, p);
+  sv.insertBefore(E('rect', {x: 0, y: 0, width: 1480, height: 748, fill: 'url(#gr)'}), sv.firstChild); }
+/* our page and the block of lamps */
+const pnl = E('g', {}, layC); E('rect', {x: PX, y: 42, width: PW, height: 698, rx: 14, fill: 'var(--page)'}, pnl);
+{ const t = E('text', {x: PX + PW / 2, y: 63, 'text-anchor': 'middle', class: 'hd'}, pnl, 'ПЕРВЫЙ ЭКРАН · v73'); t.style.setProperty('fill', '#dfeae4', 'important'); }
+E('rect', {x: LB, y: 42, width: 188, height: 698, rx: 14, fill: '#f4f3ea', stroke: '#cfd3c6'}, layW);
+[['ЧТО ИЩУТ', LX + 34, 'start', 'Слова, с которыми приходят из Google. Наведите на строку — главные запросы и числа.'], ['В МЕСЯЦ', RX - 10, 'end', 'Поисков в месяц, Google США, среднее ноябрь 2025 — октябрь 2026; в декабре — декабрь 2025.'],
+  ['ВИДНО', L1, 'middle', 'Видна ли дверь на первом экране v73 при первом заходе, окно 1280 × 800. Вполсилы — есть, но внизу, мелко или под другим словом.'],
+  ['ЩЕЛЧКИ', CX, 'middle', 'Сколько нажатий от первого экрана до цели, сняты настоящими нажатиями 12.12. ↓4 — прокрутить на 4 экрана.'],
+  ['ЕСТЬ', L2, 'middle', 'Есть ли то, за чем пришли. У тем урока — доля поисков строки, для которых в v73 есть готовый набор.'], ['ЧТО НАШЛИ', TX, 'start', 'Что человек получит; красный номер — горлышко, разобрано под схемой.']].forEach(([t, x, an, h]) => { const e = E('text', {x, y: 63, 'text-anchor': an, class: 'hd', style: 'cursor:help'}, layC, t); E('title', {}, e, h); });
+/* who comes: six portraits */
+const last = {}; for (const n in BX) { const ys = R.filter(r => r.a[n]).map(r => r.y); last[n] = Math.max(...ys) + WY; }
+for (const n in BX) { const g = E('g', {class: 'buslab', 'data-a': n}, layB), x = BX[n];
+  E('circle', {cx: x, cy: 20, r: 12, fill: PC(n)}, g); E('text', {x, y: 25, 'text-anchor': 'middle', style: 'fill:#fff;font-size:13.5px;font-weight:800'}, g, n);
+  BL[n].forEach((t, i) => E('text', {x, y: 46 + i * 12, 'text-anchor': 'middle', style: 'font-size:10.5px;font-weight:650;fill:var(--ink2)'}, g, t));
+  E('path', {d: `M${x} ${BL[n].length > 1 ? 66 : 56}V${last[n]}`, stroke: PC(n), 'stroke-width': n == 1 || n == 5 ? 7 : 5, 'stroke-linecap': 'round'}, g);
+  g.style.cursor = 'pointer'; g.addEventListener('click', () => pick(WHO === +n ? 0 : +n)); }
+/* the boxes of the searches */
+const tab = (y1, y2, label) => { E('rect', {x: LX, y: y1, width: RX - LX, height: y2 - y1, rx: 10, fill: '#fff', stroke: '#bfc6bd'}, layC);
+  E('path', {d: `M${LX + 24} ${y1}H${LX + 10}a10 10 0 0 0 -10 10V${y2 - 10}a10 10 0 0 0 10 10H${LX + 24}Z`, fill: 'var(--wire)'}, layC);
+  const t = E('text', {transform: `translate(${LX + 16.5} ${(y1 + y2) / 2}) rotate(-90)`, 'text-anchor': 'middle', class: 'hd'}, layC, label); t.style.setProperty('fill', '#fff', 'important'); };
+tab(76, 364, 'ГОТОВОЕ'); tab(432, 576, 'СВОЁ, ПЕЧАТЬ'); tab(588, 732, 'ПРОЧЕЕ');
+[124, 172, 220, 268, 316, 480, 528, 636, 684].forEach(y => E('path', {d: `M${LX + 30} ${y}H${RX - 4}`, stroke: '#e4e6db'}, layC));
+E('rect', {x: LX + 1, y: 374, width: RX - LX - 2, height: 48, rx: 10, fill: '#fffdf2', stroke: 'var(--lampS)', 'stroke-width': 1.6, 'stroke-dasharray': '6 4'}, layC);
+for (const [y1, y2] of [[364, 374], [422, 432]]) E('path', {d: `M${LX + 190} ${y1}V${y2}`, stroke: 'var(--lampS)', 'stroke-width': 3, 'stroke-dasharray': '4 3'}, layC);
+/* the doors: true crops of v73, 1280 × 800 */
+const door = (keys, y, h, fill, dash) => { const g = E('g', {class: 'doorg', 'data-ks': keys}, layC); E('rect', {x: PX + 8, y, width: PW - 16, height: h, rx: 9, fill, ...(dash ? {stroke: '#ffd24a', 'stroke-width': 1.8, 'stroke-dasharray': '6 4'} : {stroke: 'rgba(255,255,255,.28)'})}, g); return g; };
+const img = (g, f, x, y, w, h) => E('image', {href: PIC + f + '.png', x, y, width: w, height: h}, g);
+const where = (g, x, y, t, light) => { const e = E('text', {x, y, class: 't3'}, g, t); if (light) e.style.setProperty('fill', '#e6efe9', 'important'); return e; };
+const cap3 = (g, x, y, t) => E('text', {x, y, style: 'font-size:9.5px;font-weight:700;letter-spacing:.07em;fill:#6d7a73'}, g, t);
+{ let g = door('praz', 78, 44, '#eaf0ec'); img(g, 'd-hol', PX + 16, 86, 111, 28); where(g, PX + 136, 104, 'Topic, полка внизу');
+  g = door('klass', 126, 44, '#17392f'); { const t = E('text', {x: PX + 18, y: 146, style: 'font-size:14px;font-weight:800'}, g, 'Classroom bingo games'); t.style.setProperty('fill', '#fff', 'important'); } where(g, PX + 18, 162, 'заголовок; игра — на обложке', 1);
+  g = door('k2 k35 k612 kx', 174, 188, '#eaf0ec');
+  cap3(g, PX + 18, 194, 'ОБЛОЖКА, ВВЕРХУ СПРАВА'); img(g, 'd-dice', PX + PW - 22 - 83, 182, 83, 26); where(g, PX + 18, 207, 'кубик: другой набор той же темы');
+  E('path', {d: `M${PX + PW - 63} 210V262`, stroke: 'var(--red)', 'stroke-width': 2.4, 'stroke-dasharray': '5 4'}, g);
+  { const t = E('text', {x: PX + PW - 82, y: 240, 'text-anchor': 'end', style: 'font-size:12px;font-weight:800'}, g, '≈ 530 пикселей'); t.style.setProperty('fill', 'var(--red)', 'important'); }
+  E('circle', {cx: PX + PW - 63, cy: 236, r: 11, fill: 'var(--red)'}, g); E('text', {x: PX + PW - 63, y: 240.5, 'text-anchor': 'middle', style: 'fill:#fff;font-size:13px;font-weight:800'}, g, '1');
+  cap3(g, PX + 18, 268, 'ПОЛКА ВНИЗУ');
+  img(g, 'd-grade', PX + 16, 276, 112, 22); img(g, 'd-ready', PX + 136, 273, 123, 28);
+  img(g, 'd-topic', PX + 16, 308, 262, 20.4);
+  where(g, PX + 18, 348, 'класс меняет список тем; ≡ — наборы темы');
+  g = door('j', 376, 44, '#fffdf2', 1); img(g, 'd-meta', PX + 16, 385, 77, 26); where(g, PX + 102, 396, 'полка, справа →'); where(g, PX + 102, 410, 'плитки слов на втором экране');
+  g = door('svoe', 434, 44, '#eaf0ec'); img(g, 'd-own', PX + 16, 442, 80, 28); where(g, PX + 104, 453, '✨ Any topic — рядом'); where(g, PX + 104, 467, 'полка внизу');
+  g = door('blank', 482, 44, '#eaf0ec'); img(g, 'd-blank', PX + 16, 489, 126, 30); where(g, PX + 152, 508, 'обложка');
+  g = door('ready', 530, 44, '#eaf0ec'); img(g, 'd-make', PX + 16, 537, 136, 30); where(g, PX + 162, 556, 'обложка, главная');
+  g = door('prav', 590, 44, '#fff8ea'); img(g, 'd-how', PX + 16, 597, 172, 30); where(g, PX + 196, 616, 'обложка');
+  g = door('znak', 638, 44, '#17392f'); where(g, PX + 18, 664, 'ссылка ≈ 4 экрана ниже обложки', 1); }
+/* the rungs */
+for (const r of R) { const y = r.y + WY, ks = Object.keys(r.a), x0 = ks.length ? Math.min(...ks.map(a => BX[a])) : null, gone = r.k === 'ne', jj = r.k === 'j';
+  const gw = E('g', {class: 'rung', 'data-k': r.k}, layW), wire = (x1, x2, cls) => { const p = E('path', {d: `M${x1} ${y}H${x2}`, class: 'wire', fill: 'none'}, gw); if (jj) { p.setAttribute('stroke-dasharray', '7 5'); p.style.stroke = 'var(--lampS)'; } if (cls) p.style.stroke = cls; (r.w = r.w || []).push(p); return p; };
+  r.in = x0 == null ? null : wire(x0, LX + 2); r.x0 = x0; r.yw = y;
+  if (gone) { wire(RX, RX + 22, '#a9b0aa'); E('path', {d: `M${RX + 22} ${y}L${RX + 50} ${y - 17}`, stroke: '#8b948e', 'stroke-width': 4, 'stroke-linecap': 'round'}, gw); E('circle', {cx: RX + 22, cy: y, r: 5, fill: '#8b948e'}, gw); E('circle', {cx: RX + 56, cy: y, r: 5, fill: '#fff', stroke: '#8b948e', 'stroke-width': 2.5}, gw); }
+  else { wire(RX, PX); wire(PX + PW, L1 - 10); wire(L1 + 10, CX - 17); wire(CX + 17, L2 - 10); wire(L2 + 10, TX - 9); }
+  for (const a of ks) { const full = r.a[a] === 2; E('circle', {cx: BX[a], cy: y, r: full ? 9 : 7.5, fill: full ? PC(a) : '#fff', stroke: full ? '#fff' : PC(a), 'stroke-width': full ? 2.5 : 3.5, class: 'dot', 'data-d': r.k + ' ' + a}, layD); }
+  const g = E('g', {class: 'rung', 'data-k': r.k, tabindex: 0, role: 'img', 'aria-label': r.n + '. ' + r.r.join('. ')}, layC);
+  E('rect', {class: 'hit', x: LX + 26, y: r.y - 24, width: 1478 - LX - 26, height: 48, rx: 9}, g);
+  E('text', {x: LX + 34, y: r.y - 4, class: 't1'}, g, r.n); E('text', {x: LX + 34, y: r.y + 14, class: 't2'}, g, r.q);
+  r.num = E('text', {x: RX - 10, y: r.y - 3, class: 'num'}, g, '');
+  if (r.l1) { lamp(g, L1, y, r.l1[0]); E('text', {x: L1, y: y + 25.5, class: 'lb'}, g, r.l1[1]); }
+  if (r.c != null && !gone) E('text', {x: CX, y: y + 6, class: 'clk'}, g, r.c);
+  if (r.l2) { lamp(g, L2, y, r.l2[0]); E('text', {x: L2, y: y + 25.5, class: 'lb'}, g, r.l2[1]); }
+  const tx = TX; E('text', {x: tx, y: r.y - 4, class: 'r1'}, g, r.r[0]); E('text', {x: tx, y: r.y + 14, class: 'r2'}, g, r.r[1]);
+  if (r.no) mark(g, r.y - 3, r.no);
+  tipOn(g, r); }
+function mark(g, y, n) { E('circle', {cx: 1462, cy: y, r: 11.5, fill: 'var(--red)'}, g); E('text', {x: 1462, y: y + 5, 'text-anchor': 'middle', style: 'fill:#fff;font-size:14px;font-weight:800'}, g, n); }
+function tipOn(g, r) {
+  const show = (x, y) => { tip.textContent = ''; H('b', 'h', r.n, tip);
+    if (D.top[r.k]) { const t = H('table', '', null, tip), hr = H('tr', '', null, t); ['ищут', 'в месяц', 'в декабре'].forEach(x => H('th', '', x, hr)); D.top[r.k].forEach(([w, a, b]) => { const tr = H('tr', '', null, t); H('td', '', w, tr); H('td', '', fmt(a), tr); H('td', '', fmt(b), tr); }); }
+    const ks = Object.keys(r.a); if (ks.length) { const p = H('p', '', null, tip); H('b', '', 'Портреты: ', p); ks.forEach(n => { const i = H('i', 'c', null, p); i.style.background = PC(n); p.append(PN(+n) + ' ' + P[n - 1].t + (r.a[n] === 2 ? ' — главное' : '') + '  '); }); }
+    if (cov[r.k] != null) { const p = H('p', '', null, tip); H('b', '', 'Есть: ', p); p.append(`готовый набор — у ${cov[r.k]} % поисков этой строки; чего нет — в разделе 3.`); }
+    if (r.who) { const p = H('p', '', null, tip); H('b', '', 'Кто: ', p); p.append(r.who); } if (r.path) { const p = H('p', '', null, tip); H('b', '', 'Что нажать в v73: ', p); p.append(r.path); }
+    tipAt(x, y); };
+  g.addEventListener('mousemove', e => show(e.clientX, e.clientY)); g.addEventListener('mouseleave', hideTip);
+  g.addEventListener('focus', () => { if (!g.matches(':focus-visible')) return; const b = g.getBoundingClientRect(); show(b.left + 40, b.bottom - 10); }); g.addEventListener('blur', hideTip);
+}
+function cap() {
+  $('cap').textContent = WHO ? `${PN(WHO)} ${P[WHO - 1].t}: ${P[WHO - 1].need}.` : M ? `В декабре ${fmt(D.tot[1])} поисков: праздник вырастает впятеро.` : `Всего ${fmt(D.tot[0])} поисков в месяц. Ещё 1,3 миллиона — казино и залы, их на схеме нет.`;
+}
+function paint() {
+  for (const r of R) { const v = vol(r); r.num.textContent = r.k === 'j' ? '?' : fmt(v); r.w.forEach(p => { p.style.strokeWidth = (r.k === 'j' ? 3 : W(v)).toFixed(1) + 'px'; }); }
+  for (const p of P) { p.vEl.textContent = ''; H('b', '', M ? 'В декабре: ' : 'В месяц: ', p.vEl); p.vEl.append(p.v()); pcEl[p.n].setAttribute('aria-pressed', String(WHO === p.n)); }
+  $('all').setAttribute('aria-pressed', String(!WHO));
+  const hit = k => !WHO || !!by[k].a[WHO];
+  sv.querySelectorAll('[data-k]').forEach(e => e.classList.toggle('dim', !hit(e.dataset.k)));
+  sv.querySelectorAll('[data-ks]').forEach(e => e.classList.toggle('dim', !e.dataset.ks.split(' ').some(hit)));
+  sv.querySelectorAll('[data-d]').forEach(e => { const [k, a] = e.dataset.d.split(' '); e.classList.toggle('dim', !!WHO && (+a !== WHO || !hit(k))); });
+  for (const r of R) if (r.in) r.in.setAttribute('d', `M${WHO && r.a[WHO] ? BX[WHO] : r.x0} ${r.yw}H${LX + 2}`);
+  sv.querySelectorAll('[data-a]').forEach(e => e.classList.toggle('dim', !!WHO && +e.dataset.a !== WHO)); hl(null); cap();
+}
+function pick(n) { WHO = n; paint(); }
+$('all').addEventListener('click', () => pick(0));
+$('mon').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$('mon').children].forEach(x => x.setAttribute('aria-pressed', String(x === b))); M = +b.dataset.m; paint(); });
+paint(); drawLinks();
+
+/* ——— 2. the matrix: what is on the screen and for whom (сводный лист §2–§4; v73 — 12.12) */
+const MX = [
+ ['ПЕРВЫЙ ЭКРАН — ОБЛОЖКА'],
+ ['Образец карточки набора', 'обложка, слева', [2, 2, 1, 2, 1, 0], 'нужен почти всем — на виду', '', '§4: «На обложке настоящая карточка набора и её вызов» (TpT)'],
+ ['‹ 🎲 › другой набор', 'обложка, вверху справа', [1, 1, 0, 0, 0, 0], 'на виду; нужен ли — данных нет', '?', '§5: «Нужен ли кубик: голосов и спроса ни за, ни против нет»; ③ его не тронет (§2)'],
+ ['How to play, три шага', 'обложка, справа', [2, 1, 0, 0, 0, 0], 'на виду', '', '§3 «Как играть»: кому ①②'],
+ ['Make the cards →', 'обложка, главная кнопка', [2, 2, 2, 2, 2, 0], 'нужен пятерым — на виду', '', '§4: бумага — «PDF N разных карточек + лист ведущего»'],
+ ['Print blank cards', 'обложка', [0, 1, 1, 0, 0, 0], 'иногда ②③ — на виду', '', '§3 «Карточки от руки»: ②③, K–2 почти нет'],
+ ['? · Save · My games · Light / Dark', 'шапка', [-1, -1, -1, -1, -1, -1], 'в науке нет', '?', 'сводный лист эти кнопки не разбирал; «сохранённые игры — по кнопке» (§4)'],
+ ['ПЕРВЫЙ ЭКРАН — ПОЛКА ВНИЗУ'],
+ ['Grade', 'полка, слева', [2, 2, 2, 1, 0, 0], 'нужен ①②③ — внизу', 'w', '§4.1: «Свою тему за 1–2 нажатия: класс → предмет → набор»; ⑤ Grade не нужен (§2)'],
+ ['Topic', 'полка, по центру', [2, 2, 2, 1, 0, 0], 'нужен ①②③ — внизу, далеко от кубика', 'w', '§4.1; горлышко 1 на карте'],
+ ['≡ список наборов', 'полка, вторая строка', [2, 2, 1, 0, 0, 0], 'нужен ①② — внизу', 'w', '§3 «Выбор между наборами»: «поиск своей темы, не витрина»'],
+ ['✨ Any topic', 'полка, вторая строка', [0, 1, 1, 0, 0, 0], 'иногда ②③ — на виду', '', '§3 «✨ любая тема»: ②③; ① его не тронет (§2)'],
+ ['✎ My word list', 'полка, вторая строка', [1, 0, 2, 0, 2, 0], 'нужен ③⑤ — наравне с наборами', '', '§4.6: «дверь ✎ свои слова видна на главном наравне с наборами»'],
+ ['«29 words ✎» — слова набора', 'полка, справа', [1, 0, 1, 0, 0, 0], 'иногда ①③ — мелко', '', '§3 «Правка набора»: ①③; Editable Sight Word Bingo — 746 оценок'],
+ ['«4 × 4 card ▾» — размер', 'полка, справа', [1, 1, 0, 0, 1, 0], 'иногда — на виду', '', '§4.2: размер карточки на главном; ④ размер не тронет (§2)'],
+ ['Christmas look', 'полка, справа', [1, 0, 0, 1, 0, 0], 'иногда ④ — на виду', '?', '§4 «Christmas look — по кнопке»'],
+ ['ЗА ЩЕЛЧКОМ — MAKE THE CARDS'],
+ ['Число карточек «− 30 +»', 'второй экран', [2, 2, 2, 2, 1, 0], 'нужен четверым — за щелчком; с 30, а не с 20–24', 'w', '§4.2: «число учеников (с 20–24, а не с 30 — Лора, дыра 11)» — на главном экране'],
+ ['⬇ Make the cards · PDF', 'второй экран', [2, 2, 2, 2, 2, 0], 'это и есть шаг печати', '', '§4.3'],
+ ['By hand — без печати', 'второй экран', [0, 1, 1, 0, 0, 0], 'иногда ②③', '', '§3 «Карточки от руки»'],
+ ['▶ Play — проектор', 'второй экран, после PDF', [2, 2, 2, 1, 0, 0], 'после бумаги — так и задумано', '', '§3 «Ведущий на проекторе»: ①②③④; «сам проектор — второй интерфейс»'],
+ ['Часть набора: таблицы недели', 'нет в v73', [0, 2, 0, 0, 0, 0], 'нужно ② — нет', 'x', '§2 ②: «нужную часть набора: таблицы этой недели» (Лора, дыра 5); горлышко 2'],
+ ['Вставить 40 строк «термин — определение»', 'окно ✎', [0, 0, 2, 0, 0, 0], 'есть: «the dog = el perro»', '', '§2 ③'],
+ ['«12 words · 8 on card» — хватает ли слов', 'второй экран', [0, 0, 0, 0, 2, 0], 'есть: размер сам по числу слов', '', '§2 ⑤'],
+ ['ЗА ЩЕЛЧКОМ — PRINT BLANK CARDS'],
+ ['Рамки, размер, 1–6 на листе', 'экран пустых карточек', [0, 1, 1, 0, 0, 0], 'иногда ②③', '', '§3 «Карточки от руки»; наука пустых — 2026-12-11-bingo-pustye-kartochki-nauka.md']];
+{ const t = $('mx'), th = H('thead', '', null, t), hr = H('tr', '', null, th); H('th', '', 'Элемент', hr); H('th', '', 'Где', hr);
+  for (let n = 1; n <= 6; n++) { const c = H('th', 'p', null, hr), s = H('span', '', String(n), c); s.style.background = PC(n); c.title = P[n - 1].t; }
+  H('th', '', 'Вывод', hr); const tb = H('tbody', '', null, t);
+  for (const row of MX) { const tr = H('tr', row.length === 1 ? 'lev' : '', null, tb);
+    if (row.length === 1) { const td = H('td', '', row[0], tr); td.colSpan = 9; continue; }
+    const [el, wh, ps, out, flag, src] = row; H('td', 'el', el, tr); H('td', 'wh', wh, tr);
+    ps.forEach((v, i) => { const td = H('td', 'p', null, tr); td.style.setProperty('--c', PC(i + 1)); if (v === 2) H('i', 'f', null, td); else if (v === 1) H('i', 'h', null, td); else if (v === -1) H('em', '', '?', td); });
+    const o = H('td', 'out', null, tr); if (flag === 'w') { H('span', 'w', '⚠ ', o); } else if (flag === 'x') { H('span', 'w', '✗ ', o); } o.append(out); tr.title = 'Источник: ' + src; } }
+
+/* ——— 3. the panel of lamps: v73 catalog */
+const ORD = [['Математика', 'Наука'], ['Буквы и чтение', 'Слова и грамматика'], ['Чувства, здоровье, музыка', 'Страны, история'], ['Малышам', 'Языки']], SUBJ = Object.fromEntries(D.board.map(b => [b.s, b]));
+for (const col of ORD) { const cw = H('div', 'bcol', null, $('board')); for (const b of col.map(x => SUBJ[x])) { const s = H('div', 'sub', null, cw), p = Math.round(100 * b.lit / b.v), h = H('h4', '', b.s, s); H('em', '', p + ' %', h);
+  const m = H('div', 'meter', null, s); m.title = 'Готовый набор есть у ' + p + ' % поисков — всего ' + fmt(b.v) + ' в месяц'; H('i', '', null, m).style.width = p + '%';
+  const pl = H('div', 'pills', null, s);
+  b.c.forEach(c => { const x = H('span', 'pill' + (c.h ? ' on' : ''), c.t + ' ', pl); H('em', '', fmt(c.v), x); x.dataset.kl = c.k.join('|'); x.title = (c.h ? 'Есть в v73: ' + c.h : 'Готового набора нет') + ' · ' + c.k.join(', '); });
+  if (b.rest) { const x = H('span', 'pill rest', 'ещё ' + b.n + ' мелких ', pl); H('em', '', fmt(b.rest), x); } } }
+$('kls').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$('kls').children].forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('#board .pill').forEach(x => x.classList.toggle('dim', !!b.dataset.k && !(x.dataset.kl || '').split('|').includes(b.dataset.k))); });
+})();
+</script></body></html>

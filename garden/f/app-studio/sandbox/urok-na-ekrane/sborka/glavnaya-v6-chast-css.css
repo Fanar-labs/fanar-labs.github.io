@@ -1,0 +1,37 @@
+/* ── v6 (26.11.2026): the desk under the board (rule 7, dizajn/2026-11-26-obshchij-vid-v4.md). Author, after the morning meeting 1.7:
+   «Мне нравится именно так… давай сделать везде, и в том числе на главный». The board takes the whole width of the frame; under it the
+   teacher's desk: on the left your class (five rows of cards), on the right every game — one line per kind, the line scrolls sideways when
+   it is longer than the desk; under the desk the shelf. Still the whole first screen (rule 6). ── */
+.tool.first .wallin{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px}
+.tool.first .chart.desk{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:6px 16px;padding:10px 12px 8px;max-height:min(282px,38vh);overflow:auto}
+.desk .dset{display:flex;flex-direction:column;gap:4px;min-width:0}
+.desk .dset .frow{grid-template-columns:64px repeat(4,minmax(0,1fr));gap:5px}
+.desk .dset .frow .pc{min-height:27px;font-size:12px}
+.desk .dset .foot{margin-top:2px}
+.desk .dgames{display:flex;flex-direction:column;gap:2px;min-width:0;border-left:1px solid var(--cork-line);padding-left:14px}
+.desk .deck{gap:0}
+.desk .drow{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:center;gap:0 8px;min-width:0}
+.desk .drow .rh{padding-top:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;line-height:1.15}
+.desk .drow .rh span+span{opacity:.8;font-weight:600;letter-spacing:.02em}
+.desk .pockets{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;gap:6px;padding:2px 2px 9px;scrollbar-width:thin}
+.desk .pockets::after{display:none}
+.desk .drow{background:linear-gradient(transparent calc(100% - 12px),var(--cork-pocket) calc(100% - 12px));border-bottom:1px solid rgba(255,255,255,.6);margin-bottom:3px}
+.desk .gc{flex:0 0 100px;height:34px;padding:3px 5px 6px;font-size:11.5px}
+.desk .gc.sunk{transform:translateY(4px)}
+.desk .drow.open .pockets{gap:6px}
+@media (max-width:900px){.tool.first .chart.desk{display:flex;flex-direction:column;max-height:none;overflow:visible}
+  .desk .dgames{border-left:0;padding-left:0;border-top:1px solid var(--cork-line);padding-top:8px}
+  .desk .drow{display:flex;flex-direction:column;align-items:stretch;gap:3px;background:none;border-bottom:0}
+  .desk .drow .rh{flex-direction:row;justify-content:space-between;width:100%}
+  .desk .pockets{flex-wrap:wrap;overflow:visible;width:100%}.desk .pockets::after{display:block}.desk .gc{flex:0 0 calc(33.333% - 4px);height:40px}}
+.desk .drow .rh .gc.more{flex:none;height:22px;width:auto;padding:2px 8px;margin-top:3px;font-size:10.5px;letter-spacing:0;text-transform:none}
+@media (max-width:900px){.desk .drow .rh .gc.more{margin-top:0}}
+@media (max-width:560px){.desk .dset .frow{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}.desk .dset .frow .pc{font-size:11px;letter-spacing:-.015em;padding-inline:1px;min-height:30px}}
+/* v6.1: the funclass.games mark on the shelf (a click goes home) */
+.plate .shelfmark{font-size:16px;gap:6px;margin-right:4px;color:#2c2418}
+.plate .shelfmark small{font-size:16px;color:#6b5a44}
+.plate .shelfmark .tile{width:22px;height:22px;border-radius:6px}
+.plate .shelfmark .tile svg{width:14px;height:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .plate .shelfmark{color:#efe6d6}:root:not([data-theme="light"]) .plate .shelfmark small{color:#cdbfa8}}
+:root[data-theme="dark"] .plate .shelfmark{color:#efe6d6}:root[data-theme="dark"] .plate .shelfmark small{color:#cdbfa8}
+@media (max-width:560px){.plate .shelfmark span:last-child{display:none}}

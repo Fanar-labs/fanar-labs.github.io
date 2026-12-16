@@ -1,0 +1,189 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1080" width="1400" height="1080" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<rect width="1400" height="1080" fill="#FBF9F4"/>
+<text x="30" y="44" font-size="26" font-weight="700" fill="#1f2a24" text-anchor="start">Картотека паттернов на fanarlabs.com — скелет</text>
+<text x="30" y="72" font-size="15" font-weight="400" fill="#5c5648" text-anchor="start">Слово автора 17.10: «хочу выложить себе на сайт студии материалы по этому проекту… оформленную картотеку паттернов — чтобы можно</text>
+<text x="30" y="94" font-size="15" font-weight="400" fill="#5c5648" text-anchor="start">было посмотреть и даже скачать-забрать себе… и тогда мы сможем дать ссылку на эту картотеку в LinkedIn». Пока без вёрстки.</text>
+<rect x="30" y="118" width="840" height="940" rx="16" fill="#fff" stroke="#1f2a24" stroke-width="2.5"/>
+<text x="52" y="148" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="start">СТРАНИЦА  fanarlabs.com/projects/patterns.html  ·  полка «Materials» на главной</text>
+<text x="52" y="182" font-size="24" font-weight="800" fill="#1f2a24" text-anchor="start">Game design patterns — 623 cards</text>
+<text x="52" y="208" font-size="14" font-weight="400" fill="#444" text-anchor="start">Moves that many games repeat, each placed on two axes: MDA layer × part of the game.</text>
+<text x="52" y="228" font-size="14" font-weight="400" fill="#444" text-anchor="start">Explanations in our own words; names and links from the catalog by Staffan Björk and Jussi Holopainen.</text>
+<rect x="52" y="246" width="796" height="74" rx="8" fill="#fff8e8" stroke="#c9a24a" stroke-width="1.5"/>
+<text x="66" y="270" font-size="13" font-weight="800" fill="#8a6a1a" text-anchor="start">⤓ TAKE THEM</text>
+<rect x="66" y="280" width="184" height="32" rx="6" fill="#fff" stroke="#c9a24a" stroke-width="1.2"/>
+<text x="76" y="300" font-size="11.5" font-weight="600" fill="#5a4510" text-anchor="start">Cards · PDF</text>
+<rect x="262" y="280" width="184" height="32" rx="6" fill="#fff" stroke="#c9a24a" stroke-width="1.2"/>
+<text x="272" y="300" font-size="11.5" font-weight="600" fill="#5a4510" text-anchor="start">Data · CSV</text>
+<rect x="458" y="280" width="184" height="32" rx="6" fill="#fff" stroke="#c9a24a" stroke-width="1.2"/>
+<text x="468" y="300" font-size="11.5" font-weight="600" fill="#5a4510" text-anchor="start">Data + links · JSON</text>
+<rect x="654" y="280" width="184" height="32" rx="6" fill="#fff" stroke="#c9a24a" stroke-width="1.2"/>
+<text x="664" y="300" font-size="11.5" font-weight="600" fill="#5a4510" text-anchor="start">Pictograms · SVG</text>
+<text x="52" y="350" font-size="13" font-weight="800" fill="#1f2a24" text-anchor="start">THE TABLE  · search 623 cards… [ поле ]</text>
+<text x="175.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">players</text>
+<text x="245.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">objectives</text>
+<text x="315.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">procedures</text>
+<text x="385.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">rules</text>
+<text x="455.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">resources</text>
+<text x="525.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">conflict</text>
+<text x="595.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">boundaries</text>
+<text x="665.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">outcome</text>
+<text x="735.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">drama</text>
+<text x="805.0" y="376" font-size="10" font-weight="600" fill="#333" text-anchor="middle">interface</text>
+<text x="132" y="414" font-size="11" font-weight="800" fill="#7A5BA6" text-anchor="end">FEELINGS</text>
+<rect x="142" y="386" width="66" height="40" rx="5" fill="#efe7f7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="150" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">9</text>
+<text x="150" y="418" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="212" y="386" width="66" height="40" rx="5" fill="#f4f2ee" stroke="#d8cfbd" stroke-width="1"/>
+<text x="220" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">·</text>
+<rect x="282" y="386" width="66" height="40" rx="5" fill="#efe7f7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="290" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">6</text>
+<text x="290" y="418" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="352" y="386" width="66" height="40" rx="5" fill="#efe7f7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="360" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">2</text>
+<text x="360" y="418" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="422" y="386" width="66" height="40" rx="5" fill="#f4f2ee" stroke="#d8cfbd" stroke-width="1"/>
+<text x="430" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">·</text>
+<rect x="492" y="386" width="66" height="40" rx="5" fill="#efe7f7" stroke="#e8743b" stroke-width="2.5"/>
+<text x="500" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">7</text>
+<text x="500" y="418" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="562" y="386" width="66" height="40" rx="5" fill="#efe7f7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="570" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">2</text>
+<text x="570" y="418" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="632" y="386" width="66" height="40" rx="5" fill="#efe7f7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="640" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">6</text>
+<text x="640" y="418" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="702" y="386" width="66" height="40" rx="5" fill="#efe7f7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="710" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">10</text>
+<text x="710" y="418" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="772" y="386" width="66" height="40" rx="5" fill="#efe7f7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="780" y="402" font-size="12" font-weight="800" fill="#7A5BA6" text-anchor="start">1</text>
+<text x="780" y="418" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<text x="132" y="460" font-size="11" font-weight="800" fill="#4d6b3c" text-anchor="end">DYNAMICS</text>
+<rect x="142" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="150" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">21</text>
+<text x="150" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="212" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="220" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">12</text>
+<text x="220" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="282" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="290" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">33</text>
+<text x="290" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="352" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="360" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">13</text>
+<text x="360" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="422" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="430" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">6</text>
+<text x="430" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="492" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="500" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">14</text>
+<text x="500" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="562" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="570" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">6</text>
+<text x="570" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="632" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="640" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">8</text>
+<text x="640" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="702" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="710" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">5</text>
+<text x="710" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="772" y="432" width="66" height="40" rx="5" fill="#e8f0e2" stroke="#d8cfbd" stroke-width="1"/>
+<text x="780" y="448" font-size="12" font-weight="800" fill="#4d6b3c" text-anchor="start">1</text>
+<text x="780" y="464" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<text x="132" y="506" font-size="11" font-weight="800" fill="#4A6FA5" text-anchor="end">MECHANICS</text>
+<rect x="142" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="150" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">34</text>
+<text x="150" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="212" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="220" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">45</text>
+<text x="220" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="282" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="290" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">64</text>
+<text x="290" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="352" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="360" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">100</text>
+<text x="360" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="422" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="430" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">60</text>
+<text x="430" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="492" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="500" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">14</text>
+<text x="500" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="562" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="570" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">46</text>
+<text x="570" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="632" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="640" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">23</text>
+<text x="640" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="702" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="710" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">28</text>
+<text x="710" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<rect x="772" y="478" width="66" height="40" rx="5" fill="#e6edf7" stroke="#d8cfbd" stroke-width="1"/>
+<text x="780" y="494" font-size="12" font-weight="800" fill="#4A6FA5" text-anchor="start">47</text>
+<text x="780" y="510" font-size="9" font-weight="400" fill="#999" text-anchor="start">◇ ◇ ◇</text>
+<text x="52" y="540" font-size="12" font-weight="400" fill="#5c5648" text-anchor="start">Щелчок по клетке → её карточки ниже (как в библиотеке дизайнера). Поиск — по имени и словам пояснения.</text>
+<text x="52" y="572" font-size="13" font-weight="800" fill="#7A5BA6" text-anchor="start">FEELINGS × CONFLICT — 7 cards</text>
+<rect x="52" y="584" width="188" height="84" rx="8" fill="#fff" stroke="#d8cfbd" stroke-width="1.2"/>
+<circle cx="76" cy="608" r="13" fill="#f3d6d2" stroke="#26272b" stroke-width="1.5"/>
+<text x="96" y="612" font-size="13" font-weight="800" fill="#1f2a24" text-anchor="start">Tension</text>
+<text x="64.0" y="636" font-size="10.5" font-weight="400" fill="#555" text-anchor="start">Worry about the outcome when you</text>
+<text x="64.0" y="650" font-size="10.5" font-weight="400" fill="#555" text-anchor="start">cannot fully control it.</text>
+<rect x="252" y="584" width="188" height="84" rx="8" fill="#fff" stroke="#d8cfbd" stroke-width="1.2"/>
+<circle cx="276" cy="608" r="13" fill="#f3d6d2" stroke="#26272b" stroke-width="1.5"/>
+<text x="296" y="612" font-size="13" font-weight="800" fill="#1f2a24" text-anchor="start">Challenging Gameplay</text>
+<text x="264.0" y="636" font-size="10.5" font-weight="400" fill="#555" text-anchor="start">The player feels the game is</text>
+<text x="264.0" y="650" font-size="10.5" font-weight="400" fill="#555" text-anchor="start">testing their skills to the</text>
+<text x="264.0" y="664" font-size="10.5" font-weight="400" fill="#555" text-anchor="start">limit.</text>
+<rect x="452" y="584" width="188" height="84" rx="8" fill="#fff" stroke="#d8cfbd" stroke-width="1.2"/>
+<circle cx="476" cy="608" r="13" fill="#f3d6d2" stroke="#26272b" stroke-width="1.5"/>
+<text x="496" y="612" font-size="13" font-weight="800" fill="#1f2a24" text-anchor="start">Luck</text>
+<text x="464.0" y="636" font-size="10.5" font-weight="400" fill="#555" text-anchor="start">The feeling that random events</text>
+<text x="464.0" y="650" font-size="10.5" font-weight="400" fill="#555" text-anchor="start">are not fully random and tend to</text>
+<text x="464.0" y="664" font-size="10.5" font-weight="400" fill="#555" text-anchor="start">work out in the player's favor.</text>
+<rect x="652" y="584" width="188" height="84" rx="8" fill="#fff" stroke="#d8cfbd" stroke-width="1.2"/>
+<circle cx="676" cy="608" r="13" fill="#f3d6d2" stroke="#26272b" stroke-width="1.5"/>
+<text x="696" y="612" font-size="13" font-weight="800" fill="#1f2a24" text-anchor="start">…</text>
+<rect x="52" y="690" width="796" height="350" rx="12" fill="#fff" stroke="#26272b" stroke-width="2"/>
+<circle cx="100" cy="742" r="34" fill="#f3d6d2" stroke="#26272b" stroke-width="2"/>
+<text x="150" y="734" font-size="22" font-weight="800" fill="#1f2a24" text-anchor="start">Tension</text>
+<text x="150" y="758" font-size="13" font-weight="700" fill="#7A5BA6" text-anchor="start">feelings × conflict</text>
+<text x="150" y="784" font-size="14" font-weight="400" fill="#333" text-anchor="start">Worry about the outcome when you cannot fully control it.</text>
+<text x="72" y="820" font-size="12" font-weight="800" fill="#26272b" text-anchor="start">Needs to really work</text>
+<text x="72" y="838" font-size="12" font-weight="400" fill="#555" text-anchor="start">Players must care about the result and not control it fully, with real stakes…</text>
+<text x="72" y="862" font-size="12" font-weight="800" fill="#26272b" text-anchor="start">Just a label when</text>
+<text x="72" y="880" font-size="12" font-weight="400" fill="#555" text-anchor="start">Dramatic music and a countdown, but failure costs nothing…</text>
+<text x="72" y="904" font-size="12" font-weight="800" fill="#26272b" text-anchor="start">Knobs to tune</text>
+<text x="72" y="922" font-size="12" font-weight="400" fill="#555" text-anchor="start">size of stakes · amount of randomness · closeness of outcomes</text>
+<text x="72" y="958" font-size="12.5" font-weight="700" fill="#7a4fb0" text-anchor="start">Links:  can cause → 3 ·  caused by ← 47 ·  changes ↝ 2 ·  conflicts × 15</text>
+<text x="72" y="978" font-size="11.5" font-weight="400" fill="#5c5648" text-anchor="start">наведи на имя → «почему» нашими словами (98 % связей)</text>
+<text x="72" y="1008" font-size="12" font-weight="600" fill="#2f6b8f" text-anchor="start">Catalog page ↗  gdp.cse.chalmers.se/…/Tension</text>
+<text x="900" y="148" font-size="13" font-weight="800" fill="#1f2a24" text-anchor="start">ПЕЧАТНАЯ КАРТОЧКА (PDF)</text>
+<rect x="900" y="160" width="230" height="320" rx="12" fill="#fff" stroke="#26272b" stroke-width="2"/>
+<circle cx="1015" cy="215" r="34" fill="#f3d6d2" stroke="#26272b" stroke-width="2"/>
+<text x="1015" y="278" font-size="20" font-weight="800" fill="#1f2a24" text-anchor="middle">Tension</text>
+<text x="1015" y="298" font-size="12" font-weight="700" fill="#7A5BA6" text-anchor="middle">feelings × conflict</text>
+<text x="916" y="324" font-size="10.5" font-weight="400" fill="#333" text-anchor="start">Worry about the outcome when</text>
+<text x="916" y="342" font-size="10.5" font-weight="400" fill="#333" text-anchor="start">you cannot fully control it.</text>
+<text x="916" y="360" font-size="10.5" font-weight="400" fill="#333" text-anchor="start"></text>
+<text x="916" y="378" font-size="10.5" font-weight="700" fill="#333" text-anchor="start">NEEDS  real stakes, not full control</text>
+<text x="916" y="396" font-size="10.5" font-weight="700" fill="#333" text-anchor="start">LABEL WHEN  failure costs nothing</text>
+<text x="916" y="414" font-size="10.5" font-weight="700" fill="#333" text-anchor="start">KNOBS  stakes · randomness · closeness</text>
+<text x="916" y="432" font-size="10.5" font-weight="400" fill="#333" text-anchor="start"></text>
+<text x="916" y="450" font-size="10.5" font-weight="400" fill="#333" text-anchor="start">causes 3 · caused by 47 · conflicts 15</text>
+<text x="900" y="506" font-size="12" font-weight="400" fill="#5c5648" text-anchor="start">63×88 мм — размер игральной карты; 9 на лист A4 → 70 листов.</text>
+<text x="900" y="524" font-size="12" font-weight="400" fill="#5c5648" text-anchor="start">Цвет края — слой (фиолет · зелень · синь), как в дизайнере.</text>
+<rect x="900" y="552" width="470" height="300" rx="12" fill="#fff" stroke="#e8743b" stroke-width="2"/>
+<text x="916" y="580" font-size="13" font-weight="800" fill="#e8743b" text-anchor="start">ТВОЁ СЛОВО</text>
+<text x="916" y="606" font-size="12.5" font-weight="700" fill="#1f2a24" text-anchor="start">1. Что «забрать себе»:</text>
+<text x="916" y="630" font-size="12.5" font-weight="400" fill="#1f2a24" text-anchor="start">   А — печатные карты PDF + данные CSV/JSON + пиктограммы (советую)</text>
+<text x="916" y="654" font-size="12.5" font-weight="400" fill="#1f2a24" text-anchor="start">   Б — только данные CSV/JSON</text>
+<text x="916" y="678" font-size="12.5" font-weight="700" fill="#1f2a24" text-anchor="start">2. Лицензия на наше (пояснения, «почему», пиктограммы):</text>
+<text x="916" y="702" font-size="12.5" font-weight="400" fill="#1f2a24" text-anchor="start">   А — CC BY 4.0: бери, переделывай, укажи источник (советую)</text>
+<text x="916" y="726" font-size="12.5" font-weight="400" fill="#1f2a24" text-anchor="start">   Б — без лицензии: смотреть можно, забирать — нет</text>
+<text x="916" y="750" font-size="12.5" font-weight="700" fill="#1f2a24" text-anchor="start">3. Имена паттернов и связи — из каталога Бьорка и Холопайнена:</text>
+<text x="916" y="774" font-size="12.5" font-weight="400" fill="#1f2a24" text-anchor="start">   у вики нет лицензии → даём имя + ссылку на страницу,</text>
+<text x="916" y="798" font-size="12.5" font-weight="400" fill="#1f2a24" text-anchor="start">   текстов вики нет нигде (как в дизайнере).</text>
+<text x="900" y="884" font-size="12" font-weight="400" fill="#5c5648" text-anchor="start">Потом: пост в LinkedIn со ссылкой на страницу — черновик вестника,</text>
+<text x="900" y="902" font-size="12" font-weight="400" fill="#5c5648" text-anchor="start">строка журнала Game &amp; Sim Lab появится сама («выложил»).</text>
+<text x="900" y="934" font-size="12" font-weight="400" fill="#5c5648" text-anchor="start">Данные — из дизайнера (kombinator/dannye.js, pochemu.json);</text>
+<text x="900" y="952" font-size="12" font-weight="400" fill="#5c5648" text-anchor="start">страница пересобирается скриптом, руками не правится.</text>
+</svg>

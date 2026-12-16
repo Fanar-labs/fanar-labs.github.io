@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1620" width="1400" height="1620" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<rect width="1400" height="1620" fill="#FBF9F4"/>
+<text x="30" y="40" font-size="24" fill="#222" font-weight="700" text-anchor="start" >Режим Worlds — живые миры (скелет, до сборки)</text>
+<text x="30" y="66" font-size="13" fill="#555" font-weight="400" text-anchor="start" >Слово автора 15.10: «хочу развивать в студии автономные миры — симуляции с агентами и нейросетями… чтобы, когда хочу создавать симуляции, я попадал в эту вкладку или режим».</text>
+<text x="30" y="86" font-size="13" fill="#555" font-weight="400" text-anchor="start" >Пример — «Курятник» (порядок клевания). Скелет рецепта — ODD protocol (стандарт описания агентных моделей) плюс наши законы живых миров; стенд — как у NetLogo.</text>
+<rect x="30" y="104" width="1340" height="44" rx="10" fill="#F3EFE6" stroke="#CFC8BA" stroke-width="1" />
+<text x="48" y="124" font-size="14" fill="#222" font-weight="700" text-anchor="start" >Game Designer</text>
+<text x="48" y="139" font-size="10" fill="#999" font-weight="400" text-anchor="start" >v1.1</text>
+<rect x="160" y="113" width="190" height="28" rx="14" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="162" y="115" width="88" height="24" rx="12" fill="#fff" stroke="#fff" stroke-width="1" />
+<text x="206" y="132" font-size="12.5" fill="#888" font-weight="400" text-anchor="middle" >🎮 Games</text>
+<rect x="252" y="115" width="96" height="24" rx="12" fill="#2f6f5e" stroke="#2f6f5e" stroke-width="1" />
+<text x="300" y="132" font-size="12.5" fill="#fff" font-weight="700" text-anchor="middle" >🌍 Worlds</text>
+<circle cx="352" cy="113" r="9" fill="#C0392B"/>
+<text x="352" y="117" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >1</text>
+<rect x="372" y="115" width="110" height="24" rx="7" fill="#fff" stroke="#2f6f5e" stroke-width="1" />
+<text x="384" y="132" font-size="12" fill="#222" font-weight="600" text-anchor="start" >Henhouse ×</text>
+<rect x="488" y="115" width="26" height="24" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="497" y="132" font-size="14" fill="#555" font-weight="400" text-anchor="start" >+</text>
+<text x="540" y="132" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Constructor</text>
+<rect x="538" y="137" width="76" height="2" fill="#2f6f5e"/>
+<text x="636" y="132" font-size="13" fill="#888" font-weight="400" text-anchor="start" >Stand</text>
+<text x="1354" y="132" font-size="11" fill="#999" font-weight="400" text-anchor="end" >у игр и у миров — свои вкладки-проекты; переключатель помнит, где ты был</text>
+<rect x="30" y="160" width="1340" height="760" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1.5" />
+<rect x="42" y="172" width="270" height="736" rx="9" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="54" y="194" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".4">WHERE INGREDIENTS COME FROM</text>
+<rect x="52" y="204" width="94" height="22" rx="6" fill="#2f6f5e" stroke="#2f6f5e" stroke-width="1" />
+<text x="99.0" y="219" font-size="10.5" fill="#fff" font-weight="600" text-anchor="middle" >ingredients</text>
+<rect x="152" y="204" width="94" height="22" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="199.0" y="219" font-size="10.5" fill="#555" font-weight="400" text-anchor="middle" >our worlds</text>
+<rect x="52" y="234" width="250" height="24" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="62" y="250" font-size="11" fill="#aaa" font-weight="400" text-anchor="start" >search classic models</text>
+<text x="56" y="278" font-size="11.5" fill="#2f6f5e" font-weight="700" text-anchor="start" >▾ Life from rules</text>
+<text x="70" y="295" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Game of Life</text>
+<text x="296" y="295" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="70" y="311" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Particle Life</text>
+<text x="296" y="311" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="70" y="327" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Lenia</text>
+<text x="296" y="327" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="56" y="349" font-size="11.5" fill="#2f6f5e" font-weight="700" text-anchor="start" >▾ Flocks and trails</text>
+<text x="70" y="366" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Boids · flock without a leader</text>
+<text x="296" y="366" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="70" y="382" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Ants · stigmergy trails</text>
+<text x="296" y="382" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="56" y="404" font-size="11.5" fill="#2f6f5e" font-weight="700" text-anchor="start" >▾ Society from below</text>
+<text x="70" y="421" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Sugarscape · hunger + sight</text>
+<text x="296" y="421" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="70" y="437" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Schelling · segregation</text>
+<text x="296" y="437" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="70" y="453" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Axelrod · culture</text>
+<text x="296" y="453" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="70" y="469" font-size="11" fill="#222" font-weight="400" text-anchor="start" >El Farol · crowded bar</text>
+<text x="296" y="469" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="56" y="491" font-size="11.5" fill="#2f6f5e" font-weight="700" text-anchor="start" >▾ Ecology</text>
+<text x="70" y="508" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Wolf–Sheep · predator and prey</text>
+<text x="296" y="508" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="70" y="524" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Daisyworld · self-regulation</text>
+<text x="296" y="524" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="70" y="540" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Fire · threshold</text>
+<text x="296" y="540" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="56" y="562" font-size="11.5" fill="#2f6f5e" font-weight="700" text-anchor="start" >▾ Fights and order</text>
+<text x="70" y="579" font-size="11" fill="#8a5d10" font-weight="700" text-anchor="start" >Winner / loser effects  ✓</text>
+<text x="296" y="579" font-size="12" fill="#C98A1E" font-weight="700" text-anchor="end" >✓</text>
+<text x="70" y="595" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Hawk–Dove</text>
+<text x="296" y="595" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="70" y="611" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Prisoner&#x27;s dilemma</text>
+<text x="296" y="611" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="56" y="633" font-size="11.5" fill="#2f6f5e" font-weight="700" text-anchor="start" >▾ Minds with language</text>
+<text x="70" y="650" font-size="11" fill="#222" font-weight="400" text-anchor="start" >Generative agents (LLM)</text>
+<text x="296" y="650" font-size="12" fill="#2f6f5e" font-weight="700" text-anchor="end" >+</text>
+<text x="54" y="676" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >Карточка ингредиента — как Info у NetLogo:</text>
+<text x="54" y="690" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >что это · как устроено · на что смотреть ·</text>
+<text x="54" y="704" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >что попробовать. Новый мир = предок + отличия</text>
+<text x="54" y="718" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >(delta-ODD). «our worlds» — стенд, соседи,</text>
+<text x="54" y="732" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >язык и границы, Долина, Курятник.</text>
+<circle cx="298" cy="186" r="9" fill="#C0392B"/>
+<text x="298" y="190" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >2</text>
+<rect x="326" y="172" width="690" height="736" rx="9" fill="#FCFBF8" stroke="#E2DCCF" stroke-width="1" />
+<text x="342" y="198" font-size="13" fill="#222" font-weight="700" text-anchor="start" >WORLD RECIPE — Henhouse</text>
+<rect x="830" y="182" width="100" height="28" rx="7" fill="#C98A1E" stroke="#C98A1E" stroke-width="1" />
+<text x="880" y="201" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" >🎲 Reroll</text>
+<rect x="936" y="182" width="64" height="28" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="968" y="201" font-size="12" fill="#555" font-weight="400" text-anchor="middle" >↶ undo</text>
+<circle cx="820" cy="186" r="9" fill="#C0392B"/>
+<text x="820" y="190" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >3</text>
+<rect x="338" y="220" width="666" height="46" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="350" y="238" font-size="11" fill="#2f6f5e" font-weight="700" text-anchor="start" letter-spacing=".3">1 · THIS WORLD IS ABOUT</text>
+<text x="992" y="238" font-size="10" fill="#aaa" font-weight="400" text-anchor="end" >ODD: purpose · наш закон «одна фраза»</text>
+<text x="350" y="256" font-size="12" fill="#222" font-weight="600" text-anchor="start" >«Who pecks whom: an order grows from the memory of fights»</text>
+<rect x="338" y="274" width="666" height="80" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="350" y="292" font-size="11" fill="#2f6f5e" font-weight="700" text-anchor="start" letter-spacing=".3">2 · WHAT SHOULD EMERGE · AND THE PREDICTION</text>
+<text x="992" y="292" font-size="10" fill="#aaa" font-weight="400" text-anchor="end" >ODD: patterns · emergence</text>
+<text x="350" y="310" font-size="12" fill="#222" font-weight="400" text-anchor="start" >pecking order — a hierarchy nobody knows   ◉ emerges   ○ built in</text>
+<text x="350" y="327" font-size="12" fill="#555" font-weight="400" text-anchor="start" >prediction, before the run: winner effect only → linear; both → tangled, with cycles</text>
+<text x="350" y="344" font-size="12" fill="#999" font-weight="400" text-anchor="start" >(Dugatkin 1997)</text>
+<rect x="338" y="362" width="666" height="112" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="350" y="380" font-size="11" fill="#2f6f5e" font-weight="700" text-anchor="start" letter-spacing=".3">3 · BEINGS</text>
+<text x="992" y="380" font-size="10" fill="#aaa" font-weight="400" text-anchor="end" >ODD: entities · sensing · objectives</text>
+<text x="350" y="398" font-size="12" fill="#222" font-weight="700" text-anchor="start" >🐔 Hen × 12</text>
+<text x="350" y="415" font-size="12" fill="#333" font-weight="400" text-anchor="start" >body and need: hunger — price: slower, then death</text>
+<text x="350" y="432" font-size="12" fill="#333" font-weight="400" text-anchor="start" >senses: 5 cells · modelled (sees only near, does not «just know»)</text>
+<text x="350" y="449" font-size="12" fill="#333" font-weight="400" text-anchor="start" >actions: walk · eat · peck · flee        memory: each fight won or lost, per rival</text>
+<rect x="338" y="482" width="666" height="64" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="350" y="500" font-size="11" fill="#2f6f5e" font-weight="700" text-anchor="start" letter-spacing=".3">4 · MIND — the ladder by cost</text>
+<text x="992" y="500" font-size="10" fill="#aaa" font-weight="400" text-anchor="end" >ODD: adaptation · learning · prediction</text>
+<rect x="350" y="510" width="49" height="22" rx="11" fill="#2f6f5e" stroke="#2f6f5e" stroke-width="1" />
+<text x="374.5" y="525" font-size="11" fill="#fff" font-weight="600" text-anchor="middle" >rules</text>
+<text x="374.5" y="542" font-size="9.5" fill="#999" font-weight="400" text-anchor="middle" >free</text>
+<rect x="407" y="510" width="119" height="22" rx="11" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="466.5" y="525" font-size="11" fill="#555" font-weight="400" text-anchor="middle" >needs + utility</text>
+<text x="466.5" y="542" font-size="9.5" fill="#999" font-weight="400" text-anchor="middle" >free</text>
+<rect x="534" y="510" width="63" height="22" rx="11" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="565.5" y="525" font-size="11" fill="#555" font-weight="400" text-anchor="middle" >planner</text>
+<text x="565.5" y="542" font-size="9.5" fill="#999" font-weight="400" text-anchor="middle" >free</text>
+<rect x="605" y="510" width="105" height="22" rx="11" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="657.5" y="525" font-size="11" fill="#555" font-weight="400" text-anchor="middle" >evolved brain</text>
+<text x="657.5" y="542" font-size="9.5" fill="#999" font-weight="400" text-anchor="middle" >long runs</text>
+<rect x="718" y="510" width="70" height="22" rx="11" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="753.0" y="525" font-size="11" fill="#555" font-weight="400" text-anchor="middle" >learning</text>
+<text x="753.0" y="542" font-size="9.5" fill="#999" font-weight="400" text-anchor="middle" >compute</text>
+<rect x="796" y="510" width="35" height="22" rx="11" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="813.5" y="525" font-size="11" fill="#555" font-weight="400" text-anchor="middle" >LLM</text>
+<text x="813.5" y="542" font-size="9.5" fill="#999" font-weight="400" text-anchor="middle" >$ per call</text>
+<circle cx="992" cy="484" r="9" fill="#C0392B"/>
+<text x="992" y="488" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >4</text>
+<rect x="338" y="554" width="666" height="64" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="350" y="572" font-size="11" fill="#2f6f5e" font-weight="700" text-anchor="start" letter-spacing=".3">5 · WORLD · PRESSURE · START</text>
+<text x="992" y="572" font-size="10" fill="#aaa" font-weight="400" text-anchor="end" >ODD: scales · initialization · input</text>
+<text x="350" y="590" font-size="12" fill="#333" font-weight="400" text-anchor="start" >yard 30 × 20 · one tick = intent → claim → the world settles it</text>
+<text x="350" y="607" font-size="12" fill="#333" font-weight="400" text-anchor="start" >grain: 1 every 3 s (scarcity) · start: 12 hens, random places</text>
+<rect x="338" y="626" width="666" height="64" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="350" y="644" font-size="11" fill="#2f6f5e" font-weight="700" text-anchor="start" letter-spacing=".3">6 · INGREDIENTS IN THIS WORLD</text>
+<text x="992" y="644" font-size="10" fill="#aaa" font-weight="400" text-anchor="end" >delta-ODD: предок + отличия</text>
+<text x="350" y="662" font-size="12" fill="#8a5d10" font-weight="600" text-anchor="start" >◆ Winner / loser effects (Dugatkin 1997)   + fight only when two hungry hens meet at grain</text>
+<text x="350" y="679" font-size="12" fill="#2f6f5e" font-weight="400" text-anchor="start" >+ ingredient</text>
+<rect x="338" y="698" width="666" height="80" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="350" y="716" font-size="11" fill="#2f6f5e" font-weight="700" text-anchor="start" letter-spacing=".3">7 · ON SCREEN · MEASURES · KNOBS</text>
+<text x="992" y="716" font-size="10" fill="#aaa" font-weight="400" text-anchor="end" >ODD: observation · наш закон наблюдаемости</text>
+<text x="350" y="734" font-size="12" fill="#333" font-weight="400" text-anchor="start" >on screen: rank above each hen · flash when the weak wins</text>
+<text x="350" y="751" font-size="12" fill="#333" font-weight="400" text-anchor="start" >measures: fights per minute · resolved pairs · linearity</text>
+<text x="350" y="768" font-size="12" fill="#333" font-weight="400" text-anchor="start" >knobs: winner effect 0.2 · loser effect 0.2 · grain rate</text>
+<rect x="338" y="786" width="666" height="40" rx="8" fill="#FFF8E6" stroke="#f0dfb8" stroke-width="1" />
+<text x="350" y="802" font-size="11" fill="#8a5d10" font-weight="600" text-anchor="start" >TRAPS CHECK (our living-worlds laws):  ✓ the need has a price   ✓ meetings happen at the grain</text>
+<text x="350" y="818" font-size="11" fill="#8a5d10" font-weight="400" text-anchor="start" >✓ what emerges is visible on screen   ○ LLM not needed here — rules are enough</text>
+<circle cx="992" cy="788" r="9" fill="#C0392B"/>
+<text x="992" y="792" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >5</text>
+<rect x="338" y="834" width="666" height="64" rx="8" fill="#F2F5FA" stroke="#C9D3E3" stroke-width="1" />
+<text x="350" y="852" font-size="11" fill="#4A6FA5" font-weight="700" text-anchor="start" >OUTPUT · what the worker gets   ▸ full text</text>
+<rect x="816" y="840" width="176" height="30" rx="8" fill="#C98A1E" stroke="#8a5d10" stroke-width="1.5" />
+<text x="904" y="860" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" >⚡ Generate world v3</text>
+<circle cx="992" cy="836" r="9" fill="#C0392B"/>
+<text x="992" y="840" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >6</text>
+<rect x="1030" y="172" width="328" height="736" rx="9" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="1042" y="194" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".4">ASSISTANT · this world</text>
+<rect x="1040" y="206" width="308" height="250" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="1050" y="228" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >you: why is the order tangled?</text>
+<text x="1050" y="246" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" ></text>
+<text x="1050" y="264" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >assistant: both effects are on —</text>
+<text x="1050" y="282" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >Dugatkin predicts cycles then.</text>
+<text x="1050" y="300" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >Try loser effect 0 for one series</text>
+<text x="1050" y="318" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >of 10 seeds. Prediction: linear.</text>
+<text x="1050" y="336" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" ></text>
+<text x="1050" y="354" font-size="11.5" fill="#999" font-weight="400" text-anchor="start" >knows: living-worlds laws,</text>
+<text x="1050" y="372" font-size="11.5" fill="#999" font-weight="400" text-anchor="start" >ODD, traps, the ingredients</text>
+<rect x="1040" y="472" width="182" height="24" rx="12" fill="#fff" stroke="#C98A1E" stroke-width="1" />
+<text x="1131.0" y="489" font-size="11" fill="#8a5d10" font-weight="600" text-anchor="middle" >💡 Ingredients for my phrase</text>
+<rect x="1040" y="502" width="140" height="24" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="1110.0" y="519" font-size="11" fill="#555" font-weight="400" text-anchor="middle" >Check against traps</text>
+<rect x="1040" y="532" width="136" height="24" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="1108.0" y="549" font-size="11" fill="#555" font-weight="400" text-anchor="middle" >Plan a test series</text>
+<rect x="1040" y="818" width="308" height="50" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="1050" y="846" font-size="11" fill="#aaa" font-weight="400" text-anchor="start" >message the assistant…</text>
+<rect x="1040" y="876" width="60" height="24" rx="6" fill="#4A6FA5" stroke="#4A6FA5" stroke-width="1" />
+<text x="1070" y="893" font-size="11.5" fill="#fff" font-weight="600" text-anchor="middle" >Send</text>
+<circle cx="1344" cy="186" r="9" fill="#C0392B"/>
+<text x="1344" y="190" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >7</text>
+<text x="30" y="950" font-size="15" fill="#222" font-weight="700" text-anchor="start" >Stand — наблюдатель: мир крупно, пуск и время, мерки, хроника, одно существо крупным планом, серия прогонов</text>
+<rect x="30" y="964" width="1340" height="360" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1.5" />
+<rect x="30" y="964" width="1340" height="38" rx="12" fill="#151b2b"/>
+<text x="44" y="988" font-size="12" fill="#dfe3ea" font-weight="400" text-anchor="start" >v3 ▾   ▶ run  ⏸   step   speed ×1 ×4 max   tick 1240   seed 7 ↻   ⟲ reset   ● run series ×10   ⛶</text>
+<rect x="1266" y="972" width="92" height="22" rx="5" fill="#243049" stroke="#C98A1E" stroke-width="1" />
+<text x="1312" y="987" font-size="11" fill="#ffd98a" font-weight="400" text-anchor="middle" >✎ recipe</text>
+<circle cx="40" cy="966" r="9" fill="#C0392B"/>
+<text x="40" y="970" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >8</text>
+<rect x="30" y="1002" width="560" height="322" fill="#e9e2cf"/>
+<circle cx="110" cy="1060" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="109.51858508367566" y="1047.3268767588786" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >1</text>
+<circle cx="245" cy="1062" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="244.79820666192316" y="1049.117601157886" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >2</text>
+<circle cx="385" cy="1046" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="385.0288121643222" y="1032.9658657771945" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >3</text>
+<circle cx="491" cy="1069" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="490.526719662195" y="1056.1240724628938" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >4</text>
+<circle cx="110" cy="1146" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="110.3741605731203" y="1133.0299288314009" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >5</text>
+<circle cx="270" cy="1153" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="269.8257934204185" y="1140.1079052256734" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >6</text>
+<circle cx="393" cy="1153" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="393.45845805097554" y="1140.29059626098" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >7</text>
+<circle cx="516" cy="1144" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="515.5627256217665" y="1130.5184927207058" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >8</text>
+<circle cx="125" cy="1260" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="125.39442633140754" y="1247.0413592142988" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >9</text>
+<circle cx="251" cy="1256" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="250.92724841533206" y="1243.2375556860447" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >10</text>
+<circle cx="387" cy="1236" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="386.8564590147837" y="1222.92094314681" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >11</text>
+<circle cx="520" cy="1252" r="9" fill="#fff" stroke="#8a6d3b" stroke-width="1.5"/>
+<text x="520.3292098514727" y="1238.7329874879395" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="middle" >12</text>
+<circle cx="223" cy="1051" r="3" fill="#C98A1E"/>
+<circle cx="471" cy="1153" r="3" fill="#C98A1E"/>
+<circle cx="406" cy="1246" r="3" fill="#C98A1E"/>
+<circle cx="404" cy="1256" r="3" fill="#C98A1E"/>
+<circle cx="264" cy="1228" r="3" fill="#C98A1E"/>
+<circle cx="286" cy="1259" r="3" fill="#C98A1E"/>
+<circle cx="380" cy="1154" r="20" fill="none" stroke="#C0392B" stroke-width="2" stroke-dasharray="3 3"/>
+<text x="406" y="1158" font-size="10.5" fill="#C0392B" font-weight="700" text-anchor="start" >the weak won!</text>
+<text x="310.0" y="1312" font-size="11" fill="#6f6a60" font-weight="400" text-anchor="middle" >the world — what emerged is drawn on it: rank above heads</text>
+<text x="602" y="1022" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".4">MEASURES · live</text>
+<text x="602" y="1044" font-size="12" fill="#333" font-weight="400" text-anchor="start" >fights per minute</text>
+<text x="952" y="1044" font-size="12" fill="#222" font-weight="700" text-anchor="end" >9</text>
+<text x="602" y="1062" font-size="12" fill="#333" font-weight="400" text-anchor="start" >resolved pairs</text>
+<text x="952" y="1062" font-size="12" fill="#222" font-weight="700" text-anchor="end" >57%</text>
+<text x="602" y="1080" font-size="12" fill="#333" font-weight="400" text-anchor="start" >linearity</text>
+<text x="952" y="1080" font-size="12" fill="#222" font-weight="700" text-anchor="end" >0.62</text>
+<polyline points="602,1124 617,1119 632,1114 647,1111 662,1105 677,1106 692,1104 707,1104 722,1103 737,1103 752,1102 767,1101 782,1100 797,1098 812,1099 827,1098 842,1098 857,1097 872,1098 887,1101 902,1097" fill="none" stroke="#4A6FA5" stroke-width="1.5"/>
+<text x="602" y="1150" font-size="10" fill="#999" font-weight="400" text-anchor="start" >resolved pairs over time</text>
+<text x="602" y="1176" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".4">CHRONICLE · what happened</text>
+<text x="602" y="1196" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >t 312 · hen 7 beat hen 2 — the first time the weak won</text>
+<text x="602" y="1214" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >t 588 · hen 1 has beaten everyone — top of the order</text>
+<text x="602" y="1232" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >t 940 · cycle: 3 → 5 → 8 → 3</text>
+<circle cx="956" cy="1016" r="9" fill="#C0392B"/>
+<text x="956" y="1020" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >9</text>
+<rect x="974" y="1010" width="384" height="150" rx="8" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="986" y="1030" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".4">ONE BEING · click a hen</text>
+<text x="986" y="1052" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >🐔 Hen 7 · rank 3 · hunger 40</text>
+<text x="986" y="1070" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >memory: beat 2 · lost to 1 and 4</text>
+<text x="986" y="1088" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >mind: rules — winner/loser effect</text>
+<text x="986" y="1106" font-size="11.5" fill="#999" font-weight="400" text-anchor="start" >(for an LLM mind: thought · speech · deed)</text>
+<rect x="974" y="1170" width="384" height="140" rx="8" fill="#F2F5FA" stroke="#C9D3E3" stroke-width="1" />
+<text x="986" y="1190" font-size="10.5" fill="#4A6FA5" font-weight="700" text-anchor="start" letter-spacing=".4">TEST SERIES · 10 seeds</text>
+<text x="986" y="1212" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >prediction: tangled, with cycles</text>
+<text x="986" y="1230" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >result: cycles in 7 of 10 · linearity 0.58 ± 0.09</text>
+<text x="986" y="1248" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >→ the report goes to the assistant</text>
+<text x="986" y="1266" font-size="11.5" fill="#999" font-weight="400" text-anchor="start" >one run proves nothing — so a series</text>
+<circle cx="1352" cy="1004" r="9" fill="#C0392B"/>
+<text x="1352" y="1008" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >10</text>
+<text x="30" y="1358" font-size="15" fill="#C0392B" font-weight="700" text-anchor="start" >Что где и откуда (номера на схеме)</text>
+<text x="30" y="1382" font-size="12" fill="#333" font-weight="400" text-anchor="start" >1  Вход: переключатель 🎮 Games · 🌍 Worlds в шапке. У миров свои вкладки-проекты, свой рецепт, свой стенд и свой ассистент; машина та же.</text>
+<text x="30" y="1401" font-size="12" fill="#333" font-weight="400" text-anchor="start" >2  Ингредиенты — классические модели (Boids, Schelling, Sugarscape, Wolf–Sheep, муравьи…) и наши опыты; из `remeslo/miry-kanon.md`. Новый мир = предок + отличия.</text>
+<text x="30" y="1420" font-size="12" fill="#333" font-weight="400" text-anchor="start" >3  🎲 перебирает ингредиенты к фразе и к тому, что должно возникнуть; 🔒 держит. ↶ назад.</text>
+<text x="30" y="1439" font-size="12" fill="#333" font-weight="400" text-anchor="start" >4  Ум — лестница по цене: правила → нужды → планировщик → эволюция мозга → обучение → языковая модель ($ за каждый вызов). Наш закон: ИИ для эмерджентности не нужен.</text>
+<text x="30" y="1458" font-size="12" fill="#333" font-weight="400" text-anchor="start" >5  Проверка по ловушкам «Живых миров»: у нужды есть цена · встреча случается · возникшее видно на экране · ум не дороже, чем нужно.</text>
+<text x="30" y="1477" font-size="12" fill="#333" font-weight="400" text-anchor="start" >6  Выход — внизу рецепта, как конец конвейера: ровно тот текст, что получит работник, и ⚡.</text>
+<text x="30" y="1496" font-size="12" fill="#333" font-weight="400" text-anchor="start" >7  Ассистент мира — справа на обоих экранах; знает законы живых миров, ODD, ловушки, ингредиенты. Так же — в режиме Games.</text>
+<text x="30" y="1515" font-size="12" fill="#333" font-weight="400" text-anchor="start" >8  Время в руках наблюдателя: пуск, шаг, скорость, видимый seed, сброс. Наблюдатель меняет условия (ручки), но не волю существ.</text>
+<text x="30" y="1534" font-size="12" fill="#333" font-weight="400" text-anchor="start" >9  Мерки и хроника объявлены в рецепте (п. 7): числа на виду, а хроника пересказывает, что случилось — против «Tale-Spin effect» (внутри богато, снаружи не видно).</text>
+<text x="30" y="1553" font-size="12" fill="#333" font-weight="400" text-anchor="start" >10 Одно существо крупным планом и серия прогонов: предсказание до прогона, 10 сидов, результат со средним и разбросом — отчёт ассистенту.</text>
+<text x="30" y="1604" font-size="11" fill="#999" font-weight="400" text-anchor="start" >Под капотом: договор мира window.MIR — шаг, seed, сброс, ручки, мерки, события, существа и «показать одно» — чтобы стенд управлял любым собранным миром.</text>
+</svg>

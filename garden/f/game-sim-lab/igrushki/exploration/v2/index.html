@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Exploration v2</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#111;width:700px;height:500px;overflow:hidden;user-select:none}
+canvas{display:block}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<canvas id="cv" width="700" height="500"></canvas>
+<script>
+const cv=document.getElementById('cv'),g=cv.getContext('2d');
+const P={noch:100,gosti:6,tuman:0.12,gromkost:2.2,peremena:10,glushenie:3};
+const HOOKS=[0,1,2,3,4].map(k=>({x:45+k*32,y:330,hue:[10,50,130,200,280][k]}));
+const MINE={x:110,y:385},HIS={x:600,y:385},HISBELL={x:600,y:330};
+let S,mouse={x:-1,y:-1},blobs=[];
+for(let i=0;i<16;i++)blobs.push({x:Math.random()*700,y:100+Math.random()*350,r:70+Math.random()*80,s:4+Math.random()*8});
+const gauss=()=>(Math.random()+Math.random()+Math.random()-1.5)*2;
+const hue=k=>HOOKS[k].hue;
+function say(t,sec){S.msg=t;S.msgUntil=S.t+(sec||4.5)}
+function sbros(){
+  S={t:0,fog:0,over:false,msg:'',msgUntil:0,ripples:[],mutes:0,fogSaid:false,
+    bells:HOOKS.map((h,k)=>({hung:k===2,v:0})),
+    rv:{v:0,pitch:Math.floor(Math.random()*5),next:2,mutedUntil:0,retuneAt:P.peremena},
+    tr:[]};
+  for(let i=0;i<P.gosti;i++)S.tr.push({x:250+Math.random()*200,y:180+Math.random()*200,h:Math.random()*6.28,f:null,err:0,errT:0,st:'out',home:0,slot:0,fade:1});
+  say('Dusk. Lanterns are lost in the valley. The bronze bell on the other hill is already calling.',6);
+  window.IGRUSHKA.poslednyaya=null;
+}
+function ripple(x,y,col){S.ripples.push({x,y,r:8,life:1,col})}
+function hungCount(){return S.bells.filter(b=>b.hung).length}
+function clickAt(x,y){
+  if(S.over)return;
+  for(let k=0;k<5;k++){
+    const h=HOOKS[k],b=S.bells[k];
+    if(Math.hypot(x-h.x,y-h.y)<17){
+      if(!b.hung){b.hung=true;say(hungCount()>2?'Another voice for the hill. The air grows heavy.':'Another bell on the hook. Its call is richer.');return}
+      if(b.v>0.35){say('That bell still hums.',1.5);return}
+      b.v=1;ripple(h.x,h.y,'hsl('+h.hue+',70%,60%)');
+      const rv=S.rv;
+      if(k===rv.pitch&&S.t>=rv.mutedUntil){
+        rv.mutedUntil=S.t+P.glushenie;rv.v*=0.1;rv.next=rv.mutedUntil+0.8;rv.retuneAt=rv.mutedUntil+P.peremena;
+        S.mutes++;say('Your note meets the bronze one. The other hill falls quiet.',4);
+        let np;do{np=Math.floor(Math.random()*5)}while(np===rv.pitch);rv.pitch=np;
+      }
+      return;
+    }
+  }
+}
+function canClick(x,y){
+  if(S.over)return false;
+  for(let k=0;k<5;k++){const h=HOOKS[k];if(Math.hypot(x-h.x,y-h.y)<17)return !S.bells[k].hung||S.bells[k].v<=0.35}
+  return false;
+}
+function finish(){
+  S.over=true;
+  const a=S.tr.filter(t=>t.st==='mine').length,b=S.tr.filter(t=>t.st==='his').length,c=S.tr.filter(t=>t.st==='lost').length;
+  S.res={a,b,c};
+  window.IGRUSHKA.poslednyaya={ishod:a>b?'победа':(a===b?'ничья':'поражение'),vremya:Math.round(S.t),moi:a,ego:b,poteryano:c,kolokolov:hungCount(),glushenij:S.mutes,tuman:+S.fog.toFixed(2)};
+}
+function step(dt){
+  if(S.over)return;
+  S.t+=dt;
+  const n=hungCount();
+  const target=Math.min(0.9,n*P.tuman);
+  S.fog+=(target-S.fog)*Math.min(1,dt*0.25);
+  if(!S.fogSaid&&S.fog>0.45){S.fogSaid=true;say('You can hardly see the other hill now.',5)}
+  let vm=0;
+  S.bells.forEach(b=>{b.v*=Math.exp(-dt*0.8);vm+=b.v});
+  const rv=S.rv,muted=S.t<rv.mutedUntil;
+  rv.v*=Math.exp(-dt*0.9);
+  if(!muted&&S.t>=rv.retuneAt){let np;do{np=Math.floor(Math.random()*5)}while(np===rv.pitch);rv.pitch=np;rv.retuneAt=S.t+P.peremena}
+  if(!muted&&S.t>=rv.next){rv.v=P.gromkost;rv.next=S.t+3.5;ripple(HISBELL.x,HISBELL.y,'hsl('+hue(rv.pitch)+',70%,60%)')}
+  const vh=muted?rv.v*0.05:rv.v;
+  S.tr.forEach(t=>{
+    if(t.st==='lost'){t.fade=Math.max(0,t.fade-dt*0.6);return}
+    if(t.st!=='out')return;
+    const sa=vm/(1+Math.hypot(t.x-MINE.x,t.y-MINE.y)/200);
+    const sb=vh/(1+Math.hypot(t.x-HIS.x,t.y-HIS.y)/200);
+    const cur=t.f==='a'?sa:t.f==='b'?sb:0,oth=t.f==='a'?sb:sa;
+    if(t.f===null){if(Math.max(sa,sb)>0.05)t.f=sa>=sb?'a':'b'}
+    else if(oth>cur*1.3&&oth>0.05)t.f=t.f==='a'?'b':'a';
+    t.errT-=dt;
+    if(t.errT<=0){t.errT=0.7;t.err=gauss()*(t.f==='a'?Math.min(1.3,S.fog*2.2):t.f==='b'?0.12:0.4)}
+    let want=t.h;
+    if(t.f){const p=t.f==='a'?MINE:HIS;want=Math.atan2(p.y-t.y,p.x-t.x)+t.err}
+    else want=t.h+t.err*0.3;
+    let d=want-t.h;while(d>Math.PI)d-=6.283;while(d<-Math.PI)d+=6.283;
+    t.h+=Math.max(-3*dt,Math.min(3*dt,d));
+    const sp=t.f?30:10;
+    t.x+=Math.cos(t.h)*sp*dt;t.y+=Math.sin(t.h)*sp*dt;
+    if(Math.hypot(t.x-MINE.x,t.y-MINE.y)<45){t.st='mine';t.slot=S.tr.filter(u=>u.st==='mine').length-1;say('A lantern comes up the path to your door.',3.5)}
+    else if(Math.hypot(t.x-HIS.x,t.y-HIS.y)<45){t.st='his';t.slot=S.tr.filter(u=>u.st==='his').length-1;say('A lantern reaches the bronze bell\'s hearth.',3.5)}
+    else if(t.y<105||t.y>455||t.x<8||t.x>692){t.st='lost';say('A lantern goes out in the fog.',3.5)}
+  });
+  S.ripples.forEach(r=>{r.r+=dt*90;r.life-=dt*0.7});
+  S.ripples=S.ripples.filter(r=>r.life>0);
+  const left=S.tr.filter(t=>t.st==='out').length;
+  if(S.t>=P.noch){S.tr.forEach(t=>{if(t.st==='out')t.st='lost'})}
+  if(S.tr.every(t=>t.st!=='out'))finish();
+}
+function draw(){
+  const k=Math.min(1,S.t/P.noch);
+  const sky=g.createLinearGradient(0,0,0,400);
+  const l=(a,b)=>Math.round(a+(b-a)*k);
+  sky.addColorStop(0,'rgb('+l(90,4)+','+l(80,5)+','+l(120,14)+')');
+  sky.addColorStop(1,'rgb('+l(170,14)+','+l(120,14)+','+l(110,22)+')');
+  g.fillStyle=sky;g.fillRect(0,0,700,500);
+  // valley and hills
+  g.fillStyle='#161a16';g.beginPath();g.moveTo(0,500);g.lineTo(0,400);g.quadraticCurveTo(110,300,250,400);g.lineTo(450,400);g.quadraticCurveTo(600,300,700,400);g.lineTo(700,500);g.fill();
+  g.fillStyle='#0f120f';g.fillRect(0,440,700,60);
+  // fog behind lanterns
+  g.save();
+  blobs.forEach(b=>{b.x+=b.s*0.016;if(b.x>800)b.x=-100;
+    const a=S.fog*0.35;const gr=g.createRadialGradient(b.x,b.y,0,b.x,b.y,b.r);
+    gr.addColorStop(0,'rgba(200,200,205,'+a+')');gr.addColorStop(1,'rgba(200,200,205,0)');g.fillStyle=gr;g.fillRect(b.x-b.r,b.y-b.r,b.r*2,b.r*2)});
+  g.restore();
+  // windows of sheltered lanterns
+  S.tr.forEach(t=>{if(t.st==='mine'||t.st==='his'){
+    const p=t.st==='mine'?MINE:HIS;g.fillStyle='#ffd070';g.fillRect(p.x-30+t.slot*10,p.y+22,6,6)}});
+  // hooks and bells
+  S.bells.forEach((b,i)=>{
+    const h=HOOKS[i],c='hsl('+h.hue+',70%,60%)';
+    g.strokeStyle='#777';g.lineWidth=2;g.beginPath();g.moveTo(h.x,h.y-30);g.lineTo(h.x,h.y-12);g.stroke();
+    if(b.hung){
+      g.fillStyle='#b8902f';g.beginPath();g.arc(h.x,h.y,13+b.v*3,0,6.283);g.fill();
+      g.strokeStyle=c;g.lineWidth=3;g.stroke();
+    }else{g.strokeStyle='#888';g.setLineDash([3,3]);g.lineWidth=1.5;g.beginPath();g.arc(h.x,h.y,13,0,6.283);g.stroke();g.setLineDash([])}
+  });
+  // rival bell
+  const rv=S.rv,muted=S.t<rv.mutedUntil;
+  g.strokeStyle='#777';g.lineWidth=2;g.beginPath();g.moveTo(HISBELL.x,HISBELL.y-30);g.lineTo(HISBELL.x,HISBELL.y-14);g.stroke();
+  g.fillStyle=muted?'#3a2c20':'#8a5a2a';g.beginPath();g.arc(HISBELL.x,HISBELL.y,16+rv.v*2,0,6.283);g.fill();
+  g.strokeStyle=muted?'#555':'hsl('+hue(rv.pitch)+',70%,60%)';g.lineWidth=4;g.stroke();
+  // ripples
+  S.ripples.forEach(r=>{g.globalAlpha=Math.max(0,r.life)*0.7;g.strokeStyle=r.col;g.lineWidth=2;g.beginPath();g.arc(r.x,r.y,r.r,0,6.283);g.stroke()});
+  g.globalAlpha=1;
+  // lanterns (dimmed by fog)
+  S.tr.forEach(t=>{
+    if(t.st==='mine'||t.st==='his')return;
+    const a=(t.st==='lost'?t.fade:1)*Math.max(0.35,1-S.fog*0.7);
+    g.globalAlpha=a;
+    const gr=g.createRadialGradient(t.x,t.y,0,t.x,t.y,16);gr.addColorStop(0,'rgba(255,210,110,0.8)');gr.addColorStop(1,'rgba(255,210,110,0)');
+    g.fillStyle=gr;g.fillRect(t.x-16,t.y-16,32,32);
+    g.fillStyle='#ffd070';g.beginPath();g.arc(t.x,t.y,4,0,6.283);g.fill();
+  });
+  g.globalAlpha=1;
+  // fog over valley
+  g.fillStyle='rgba(190,190,200,'+(S.fog*0.28)+')';g.fillRect(0,100,700,360);
+  // top note (the only rules text)
+  g.fillStyle='rgba(0,0,0,0.55)';g.fillRect(0,0,700,48);
+  g.fillStyle='#ddd';g.font='12px sans-serif';g.textAlign='left';
+  g.fillText('Click a bell to strike it; click an empty hook to hang one (more bells = louder call, thicker fog that makes lanterns wander).',8,18);
+  g.fillText('The bronze bell is never blurred by fog. A bell of the same colour as his ring silences him for a moment. Bring lanterns home before night. R — again.',8,36);
+  // journal line
+  if(S.t<S.msgUntil&&!S.over){g.fillStyle='#e8dcc0';g.font='italic 14px serif';g.textAlign='center';g.fillText(S.msg,350,480)}
+  g.textAlign='left';
+  if(S.over)endCard();
+}
+function endCard(){
+  const r=S.res;
+  g.fillStyle='rgba(0,0,0,0.8)';g.fillRect(100,150,500,200);
+  g.strokeStyle='#aaa';g.lineWidth=2;g.strokeRect(100,150,500,200);
+  g.fillStyle='#eee';g.textAlign='center';g.font='italic 17px serif';
+  const w=['no','one','two','three','four','five','six','seven','eight','nine','ten'];
+  const wd=n=>w[n]||n;
+  const L=[];
+  L.push('At dawn the village counted lanterns.');
+  L.push(wd(r.a)+' at your hearth, '+wd(r.b)+' at the bronze bell'+(r.c?', '+wd(r.c)+' gone into the fog.':'.'));
+  L.push(r.a>r.b?(r.c?'The hill remembers your call. It also remembers the ones it could not reach.':'The hill remembers your call.'):r.a===r.b?'Nobody could say whose hill had called louder.':'The village walks to the bronze bell now.');
+  L.push('');L.push('Press R to ring the night again.');
+  L.forEach((s,i)=>g.fillText(s,350,190+i*30));
+  g.textAlign='left';
+}
+function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+cv.addEventListener('mousemove',e=>{mouse=pos(e)});
+cv.addEventListener('mouseleave',()=>{mouse={x:-1,y:-1}});
+cv.addEventListener('click',e=>{const p=pos(e);clickAt(p.x,p.y)});
+document.addEventListener('keydown',e=>{if('rRкК'.includes(e.key)&&e.key.length===1)sbros()});
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000);last=now;
+  step(dt);draw();
+  cv.style.cursor=canClick(mouse.x,mouse.y)?'pointer':'default';
+  requestAnimationFrame(loop);
+}
+const R=(id,nazv,min,max,shag,znach)=>({id,nazv,min,max,shag,znach});
+window.IGRUSHKA={
+  ruchki:[
+    R('noch','night length, seconds',40,200,5,P.noch),
+    R('gosti','lost lanterns',3,10,1,P.gosti),
+    R('tuman','fog added per bell',0.04,0.25,0.01,P.tuman),
+    R('gromkost','bronze bell loudness',0.8,4,0.1,P.gromkost),
+    R('peremena','bronze bell retunes every, seconds',4,25,1,P.peremena),
+    R('glushenie','silence after a match, seconds',1,8,0.5,P.glushenie)
+  ],
+  ustanovit(id,z){
+    P[id]=z;
+    const r=this.ruchki.find(x=>x.id===id);if(r)r.znach=z;
+    if(id==='gosti')sbros();
+  },
+  sbros,
+  poslednyaya:null
+};
+sbros();
+requestAnimationFrame(loop);
+</script></body></html>

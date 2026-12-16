@@ -1,0 +1,44 @@
+<!doctype html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>icon v2</title>
+<!-- Знак под новую палитру (08.10, автор: «тогда нужно переделать и иконку экста» — после серии слайдов на терракоте и плитки «Fill in the Blank»
+     со значком листа). Канон 3.1: простая flat-иконка, 2–3 цвета, прозрачный фон, 128 с рисунком 96 в рамке. Прежний знак F5 — ikonka.html (синий).
+     ?v=a — тот же знак F5 на терракоте · b — лист с зелёным пропуском (как на плитке) · c — F5 кремом на терракоте с тёмной ножкой.
+     ?s=16 — размер; ?frame=1 — 96 в рамке 128 (для стора); ?sheet=1 — лист сравнения всех вариантов в размерах 128·48·32·16 на светлой и тёмной панели. -->
+<style>html,body{margin:0;background:transparent;overflow:hidden}body.sheet{background:#fff;font:14px -apple-system,sans-serif;padding:20px}
+.row{display:flex;align-items:center;gap:22px;margin:0 0 18px}.lab{width:150px;font-weight:700}.bar{display:flex;align-items:center;gap:14px;padding:10px 16px;border-radius:8px}
+.lt{background:#f1f3f4}.dk{background:#35363a}</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><div id="i"></div>
+<script>
+var q = new URLSearchParams(location.search), s = +q.get('s') || 128, fr = q.get('frame') === '1';
+var T = '#c4693f';
+var V = {
+  a: '<rect x="16" y="16" width="96" height="96" rx="22" fill="' + T + '"/>' +
+     '<rect x="34" y="33" width="14" height="62" rx="4" fill="#fff"/><rect x="34" y="33" width="60" height="13" rx="5" fill="#fff"/>' +
+     '<rect x="53" y="56" width="36" height="13" rx="5" fill="#76d662"/>',
+  b: '<rect x="16" y="16" width="96" height="96" rx="22" fill="' + T + '"/>' +
+     '<path d="M40 30h34l16 16v48a5 5 0 0 1-5 5H40a5 5 0 0 1-5-5V35a5 5 0 0 1 5-5z" fill="#fff"/>' +
+     '<path d="M74 30v12a4 4 0 0 0 4 4h12" fill="#f3d9cc"/>' +
+     '<rect x="44" y="52" width="36" height="6" rx="3" fill="#d9c6bb"/>' +
+     '<rect x="44" y="64" width="10" height="6" rx="3" fill="#d9c6bb"/><rect x="57" y="61" width="23" height="12" rx="4" fill="#4fb43c"/>' +
+     '<rect x="44" y="79" width="30" height="6" rx="3" fill="#d9c6bb"/>',
+  c: '<rect x="16" y="16" width="96" height="96" rx="22" fill="' + T + '"/>' +
+     '<rect x="34" y="33" width="14" height="62" rx="4" fill="#fbf1e6"/><rect x="34" y="33" width="60" height="13" rx="5" fill="#fbf1e6"/>' +
+     '<rect x="53" y="56" width="36" height="13" rx="5" fill="#2a2118"/>'
+};
+function svg(v, size, frame) {
+  return '<svg width="' + size + '" height="' + size + '" viewBox="' + (frame ? '0 0 128 128' : '16 16 96 96') + '" style="display:block">' + V[v] + '</svg>';
+}
+if (q.get('sheet') === '1') {
+  document.body.className = 'sheet';
+  var h = '';
+  ['a', 'b', 'c'].forEach(function (v) {
+    h += '<div class="row"><div class="lab">' + { a: 'A · F5 на терракоте', b: 'B · лист с пропуском', c: 'C · F5 кремом' }[v] + '</div>' + svg(v, 128) +
+      '<div class="bar lt">' + svg(v, 48) + svg(v, 32) + svg(v, 16) + '</div><div class="bar dk">' + svg(v, 32) + svg(v, 16) + '</div></div>';
+  });
+  document.getElementById('i').innerHTML = h;
+} else {
+  document.getElementById('i').innerHTML = svg(q.get('v') || 'a', s, fr);
+}
+window.__t = function () {}; window.__dur = 1; window.__ready = true;
+</script></body></html>

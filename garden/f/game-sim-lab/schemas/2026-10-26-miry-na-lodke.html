@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Миры на лодке Коулмана</title>
+<!-- схема для автора, 26.10: 19 моделей машины миров и наши опыты на хребте «лодка Коулмана + DBO» (DECISIONS 26.10) -->
+<style>
+:root{--ink:#111;--g:#555;--g2:#8a8a8a;--hair:#e2e2e2;--red:#e30613;--soft:#f6f6f6}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:13px/1.38 'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.cap{font-size:10px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+header{margin:0 24px;padding:10px 0 8px;border-bottom:4px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+h1{font-size:24px;line-height:1.08;margin:4px 0 4px;font-weight:700;letter-spacing:-.4px}
+.for{font-size:13px;color:var(--g);max-width:820px}
+.leg{display:flex;gap:18px;color:var(--g);font-size:12px;flex:none}
+.leg i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+main{display:grid;grid-template-columns:350px minmax(0,1fr);gap:0 26px;margin:8px 24px 0}
+.boat{border-top:2px solid var(--ink);padding-top:6px}
+.boat svg{width:100%;height:auto;display:block}
+.rail{font-size:12px;margin-top:6px;border-top:1px solid var(--ink);padding-top:5px}
+.rail .rows{display:grid;grid-template-columns:22px 1fr;gap:2px 6px;margin-top:4px}
+.rail b{color:var(--red);font-weight:700;font-variant-numeric:tabular-nums}
+.side{font-size:12px;margin-top:8px;display:grid;grid-template-columns:1fr;gap:4px}
+.side div{border-left:3px solid var(--ink);padding:1px 0 1px 8px}
+.side div span{color:var(--g)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;vertical-align:bottom;border-bottom:2px solid var(--ink);padding:0 10px 4px 0}
+td{vertical-align:top;border-bottom:1px solid var(--hair);padding:4px 10px 4px 0}
+td.fam{width:150px}
+td.fam b{display:block;font-size:14px}
+td.fam span{color:var(--g2);font-size:11px}
+.ch{display:inline-block;border:1px solid var(--ink);padding:0 5px;margin:0 3px 3px 0;cursor:help;white-space:nowrap}
+.ch.our{border-color:var(--red);color:var(--red)}
+.ch:hover{background:var(--ink);color:#fff}
+.ch.our:hover{background:var(--red);color:#fff}
+.dbo{font-weight:700;white-space:nowrap}
+.dbo.full{color:var(--red)}
+.dbo.part{color:var(--ink)}
+.dbo.none{color:var(--g2);font-weight:400}
+.src{color:var(--g);font-size:12px}
+.fix{margin:10px 24px 12px;font-size:12px;border-top:2px solid var(--ink);padding-top:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 20px}
+.fix div{padding-top:4px}
+.fix .n{font-size:18px;font-weight:700;color:var(--red);line-height:1}
+.fix h3{font-size:12.5px;margin:3px 0 2px}
+.fix p{margin:0;color:var(--g)}
+.fix p b{color:var(--ink);font-weight:600}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <div class="cap">Worlds · хребет машины миров · 26.10</div>
+    <h1>Миры на лодке Коулмана</h1>
+    <div class="for">Каждая модель — одна лодка: кто внизу и как решает (D·B·O) → как поступки складываются → что возникает наверху.
+      19 классических моделей машины миров и наши опыты, по шести семьям наук. Наведи на модель — её правило, верх и источник.</div>
+  </div>
+  <div class="leg"><span><i style="border:1px solid #111"></i>классическая модель</span><span><i style="border:1px solid #e30613"></i>наш опыт</span><span><b style="color:#e30613">D·B·O</b> — ум с желаниями и убеждениями</span></div>
+</header>
+
+<main>
+  <section>
+    <div class="boat">
+      <div class="cap">Лодка — общий скелет всех миров</div>
+      <svg viewBox="0 0 400 250" role="img" aria-label="Лодка Коулмана: сверху мир целиком, снизу существо; стрелки ситуация, решение, сложение">
+        <defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#111" stroke-width="1.5"/></marker></defs>
+        <rect x="6" y="8" width="150" height="46" fill="#fff" stroke="#111"/>
+        <text x="81" y="27" text-anchor="middle" font-size="12" font-weight="700">Мир сейчас</text>
+        <text x="81" y="43" text-anchor="middle" font-size="11" fill="#555">ресурсы, соседи, ночь</text>
+        <rect x="244" y="8" width="150" height="46" fill="#fff" stroke="#111"/>
+        <text x="319" y="27" text-anchor="middle" font-size="12" font-weight="700">Что возникает</text>
+        <text x="319" y="43" text-anchor="middle" font-size="11" fill="#555">его и меряем</text>
+        <line x1="158" y1="31" x2="240" y2="31" stroke="#111" stroke-dasharray="4 3" marker-end="url(#a)"/>
+        <text x="199" y="22" text-anchor="middle" font-size="10" fill="#8a8a8a">видно сверху</text>
+        <rect x="40" y="170" width="140" height="46" fill="#fff" stroke="#e30613" stroke-width="1.5"/>
+        <text x="110" y="189" text-anchor="middle" font-size="12" font-weight="700">Being</text>
+        <text x="110" y="205" text-anchor="middle" font-size="11" fill="#555">тело и D·B·O</text>
+        <rect x="220" y="170" width="140" height="46" fill="#fff" stroke="#e30613" stroke-width="1.5"/>
+        <text x="290" y="189" text-anchor="middle" font-size="12" font-weight="700">Поступок</text>
+        <text x="290" y="205" text-anchor="middle" font-size="11" fill="#555">идёт, ест, говорит</text>
+        <line x1="81" y1="56" x2="105" y2="166" stroke="#111" marker-end="url(#a)"/>
+        <text x="100" y="104" font-size="11" font-weight="700">1 ситуация</text>
+        <text x="100" y="118" font-size="10" fill="#555">окно: что видит</text>
+        <line x1="182" y1="193" x2="216" y2="193" stroke="#111" marker-end="url(#a)"/>
+        <text x="200" y="234" text-anchor="middle" font-size="11" font-weight="700">2 решение — ум</text>
+        <line x1="295" y1="166" x2="319" y2="58" stroke="#111" marker-end="url(#a)"/>
+        <text x="300" y="104" text-anchor="end" font-size="11" font-weight="700">3 сложение</text>
+        <text x="300" y="118" text-anchor="end" font-size="10" fill="#555">судья + emergence</text>
+      </svg>
+    </div>
+    <div class="rail">
+      <div class="cap">Стрелка 2 · лестница ума — поперёк всех семей</div>
+      <div class="rows">
+        <b>0</b><span>правило состояния — клетка, дерево, маргаритка</span>
+        <b>1</b><span>реакция на видимое — птица в стае, житель Шеллинга</span>
+        <b>2</b><span>нужда, D — тело с ценой: голод, энергия</span>
+        <b>3</b><span>память и убеждения, B — где еда, кого боюсь</span>
+        <b>4</b><span>истории о других — что говорят, кому верить</span>
+        <b>5</b><span>языковая модель — речь и размышление</span>
+      </div>
+      <div class="src" style="margin-top:4px">O — возможности — есть у всех: окно и досягаемость. Ступень — рычаг: тот же мир можно поднять на ступень выше.</div>
+    </div>
+    <div class="side">
+      <div><b>Стрелка 3 · судья</b> — правила (по умолчанию) · модель (Game Master, как в Concordia) · смесь. <span>Рычаг, не запрет.</span></div>
+      <div><b>Время</b> — лодка плывёт по кругу: новый мир — новая ситуация. <span>Убеждения правятся по итогам — так существо учится.</span></div>
+      <div><b>Вне лодки</b> — вопрос (зачем мир: 7 целей модели + «каково это — быть им») и линза (как мир проживают — игра над миром).</div>
+    </div>
+  </section>
+
+  <section>
+    <table>
+      <thead><tr><th class="cap">Семья наук<br><span style="color:#8a8a8a;font-weight:400;letter-spacing:0;text-transform:none">сейчас в машине</span></th>
+        <th class="cap">Модели</th><th class="cap">Внизу · ум</th><th class="cap">3 · как складывается</th><th class="cap">Наверху · что возникает</th><th class="cap">D·B·O</th><th class="cap">Теория</th></tr></thead>
+      <tbody>
+      <tr><td class="fam"><b>Искусственная жизнь</b><span>Life from rules</span></td>
+        <td><span class="ch" title="Game of Life — Conway, 1970. Клетка живёт при 2–3 живых соседях, рождается при 3. Возникают: глайдеры, мигалки, неподвижные формы. Ум 0.">Game of Life</span><span class="ch" title="Lenia — Chan, 2019. Клеточный автомат с непрерывным пространством, временем и состоянием. Возникают: мягкие почти биологические «существа», 400+ видов. Ум 0.">Lenia</span><span class="ch" title="Particle Life — Ventrella, ~2016. Частицы нескольких видов притягивают и отталкивают друг друга, силы не обязательно взаимны. Возникают: скопления, которые ведут себя как одно тело. Ум 0.">Particle Life</span><span class="ch" title="Tierra / Avida — Ray, 1991; Ofria & Wilke, 2004. Самокопирующиеся программы делят память и процессор, мутируют при копировании. Возникают: паразиты, хозяева, гонка вооружений. Ум выводит эволюция.">Tierra · Avida</span><span class="ch our" title="Стенд — существа без прописанного поведения: тело и чувства, мозг отбирает смерть. Хищничество появляется само, через сотни поколений.">Стенд</span></td>
+        <td>клетки, частицы, программы; ума нет — правило состояния (0); у Tierra и стенда ум выводит эволюция</td>
+        <td>через соседей и силы; у Tierra — через общую память</td>
+        <td>формы и «существа», движение, эволюция нового</td>
+        <td><span class="dbo none">нет</span></td>
+        <td class="src">artificial life (Langton), клеточные автоматы, open-ended evolution</td></tr>
+      <tr><td class="fam"><b>Стаи и тропы</b><span>Flocks and trails</span></td>
+        <td><span class="ch" title="Boids — Reynolds, 1987. Держись в стороне, иди в ту же сторону, держись рядом — только с видимыми соседями. Возникает: стая без лидера. Ум 1.">Boids</span><span class="ch" title="Ants · stigmergy — Grassé, 1959; Wilensky, 1997. Муравей с едой оставляет запах; запах растекается и выветривается; другие идут по нему. Возникают: тропы к ближней еде, потом к дальней. Ум 1.">Ants</span><span class="ch our" title="One Being — 26.10. Одно существо: голод с ценой, окно, память мест, любопытство к неувиденному. Возникает: обучение — путь на ягоду 264 → 180 px за 4 дня, привычки между кустами. Ум 3.">One Being</span></td>
+        <td>реакция на видимое (1); у One Being — нужда и память мест (2–3)</td>
+        <td>через движение соседей и через среду: запах, ягоды — stigmergy</td>
+        <td>стая без лидера, тропы, привычки</td>
+        <td><span class="dbo part">частично</span></td>
+        <td class="src">самоорганизация, swarm intelligence (Reynolds, Grassé), поиск пищи</td></tr>
+      <tr><td class="fam"><b>Экология и эпидемии</b><span>Ecology</span></td>
+        <td><span class="ch" title="Wolf–Sheep — Lotka 1925, Volterra 1926; Wilensky 1997. Овцы едят траву, волки — овец; энергия идёт на потомство или кончается. Возникают: волны численности или вымирание. Ум 2.">Wolf–Sheep</span><span class="ch" title="Daisyworld — Watson & Lovelock, 1983. Чёрные и белые маргаритки греют или остужают землю, каждая растёт лучше при своём тепле. Возникает: планета сама держит температуру. Ум 0.">Daisyworld</span><span class="ch" title="Fire · threshold — Wilensky, 1997. Огонь переходит на соседние деревья. Возникает: резкий порог — при 55% плотности гаснет, при 59% — как повезёт, при 70% проходит лес. Ум 0.">Fire</span><span class="ch" title="Epidemic (SIR) — Kermack & McKendrick, 1927. Больной заражает контакт с шансом, потом выздоравливает с иммунитетом. Возникает: вспышка и спад — или вирус остаётся. Ум 0.">SIR</span></td>
+        <td>популяции с энергией (2) или состояние: дерево, больной (0)</td>
+        <td>через общий ресурс и через контакт</td>
+        <td>волны численности, пороги, саморегуляция</td>
+        <td><span class="dbo none">нет</span></td>
+        <td class="src">популяционная динамика (Lotka–Volterra), эпидемиология, перколяция, Gaia</td></tr>
+      <tr><td class="fam"><b>Игры отбора</b><span>Fights and order</span></td>
+        <td><span class="ch" title="Hawk–Dove — Maynard Smith & Price, 1973. Ястреб дерётся, голубь уступает; драка стоит больше приза. Возникает: устойчивая смесь ястребов и голубей. Ум 1.">Hawk–Dove</span><span class="ch" title="Prisoner's dilemma — Axelrod, 1980–81. Стратегии играют в повторное «дать или взять»; успешные распространяются. Возникает: сотрудничество «око за око» начинается, растёт и держится. Ум 3.">Prisoner's dilemma</span><span class="ch" title="Winner / loser effects — Dugatkin, 1997. Победа повышает шанс следующей победы, поражение — следующего поражения. Возникает: порядок клевания. Ум 3.">Winner / loser</span><span class="ch our" title="Курятник — порядок клевания из памяти стычек; первый мир, собранный в машине.">Курятник</span></td>
+        <td>стратегия (1) или память стычек (3)</td>
+        <td>встречи двоих</td>
+        <td>иерархия, устойчивая смесь, сотрудничество</td>
+        <td><span class="dbo part">частично</span></td>
+        <td class="src">эволюционная теория игр (Maynard Smith, Axelrod), поведенческая экология</td></tr>
+      <tr><td class="fam"><b>Искусственные общества</b><span>Society from below</span></td>
+        <td><span class="ch" title="Schelling segregation — Schelling, 1971. Если похожих соседей мало — переезжаю. Возникает: даже слабое желание (30%) даёт кварталы, где ~70% похожих. Ум 1.">Schelling</span><span class="ch" title="Sugarscape — Epstein & Axtell, 1996. Агенты с обменом веществ и дальностью зрения собирают отрастающий сахар. Возникает: неравенство — немного богатых, много бедных. Ум 2.">Sugarscape</span><span class="ch" title="Axelrod culture — Axelrod, 1997. Соседи встречаются тем чаще, чем похожее; один перенимает одну черту другого. Возникают: похожие рядом, разделённые в целом — застывшие культурные регионы. Ум 1.">Axelrod culture</span><span class="ch" title="El Farol bar — Arthur, 1994. В баре весело, пока не тесно; каждый по-своему угадывает, сколько придёт. Возникает: посещаемость держится у порога, хотя никто не договаривается. Ум 3: убеждения о толпе.">El Farol</span><span class="ch our" title="Язык и границы — сёла перенимают речь соседей и норму государства; линии говоров резкие и сдвигаются по эпохам.">Язык и границы</span></td>
+        <td>жители с желанием и окном (1–2); в El Farol — убеждения о других (3)</td>
+        <td>через соседей, общий ресурс и общую сумму</td>
+        <td>кварталы, неравенство, культурные регионы, порядок без распорядителя</td>
+        <td><span class="dbo full">да</span></td>
+        <td class="src">artificial societies (Epstein & Axtell), analytical sociology (Coleman, Hedström), complexity economics (Arthur)</td></tr>
+      <tr><td class="fam"><b>Знание и истории</b><span>Minds with language</span></td>
+        <td><span class="ch" title="Gossip that distorts — Ryan (Talk of the Town); Kreminski (Gossamer, 2023). Пересказ несёт прочтение рассказчика, а не факт; память ненадёжна. Возникает: знание по городу искажено и неровно. Ум 4 — на правилах.">Gossip</span><span class="ch" title="Generative agents — Park et al., 2023. Ум — языковая модель с потоком памяти, рефлексией и планом дня. Возникает: из одной идеи 25 агентов разослали приглашения и устроили праздник. Ум 5.">Generative agents</span><span class="ch our" title="Соседи — двое жителей с языковой моделью, мир — физика. Сами изобрели договор о воде и очередь полива. Ум 5.">Соседи</span><span class="ch our" title="Долина на четверых — четыре жителя с ИИ и противоречащими желаниями; тело кодом каждый шаг, ум по поводу. Ум 5.">Долина</span></td>
+        <td>убеждения о других, память, речь (4–5); ум — правила или языковая модель</td>
+        <td>через слова: сказанное, пересказанное, обещанное</td>
+        <td>искажённое знание, договоры, общие планы</td>
+        <td><span class="dbo full">да</span></td>
+        <td class="src">культурные аттракторы (Sperber), story sifting (Ryan), generative agents (Park)</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<section class="fix">
+  <div><div class="n">1</div><h3>Принцип отбора не был записан</h3><p>Было: классика, которую цитирует канон (библиотека NetLogo, искусственная жизнь, генеративные агенты), и то, чего касались наши опыты. <b>Теперь: по семье наук — каждая показывает свой способ стрелки 3 давать верх.</b></p></div>
+  <div><div class="n">2</div><h3>Группы смешивали две оси</h3><p>Пять — по тому, что возникает; шестая — по виду ума, и в неё попал Gossip на правилах. <b>Предложение: группа — только по верху лодки; шестая — «Знание и истории».</b></p></div>
+  <div><div class="n">3</div><h3>Ум — не группа, а рычаг</h3><p>Лестница 0–5 идёт поперёк всех семей. <b>Любую модель можно поднять на ступень: тот же мир — другой ум.</b> Так One Being вырос из Sugarscape: нужда + память + любопытство.</p></div>
+  <div><div class="n">4</div><h3>Дыры — кандидаты, не решено</h3><p>Обмен и рынок (торговля в Sugarscape) · общие ресурсы и нормы (Ostrom) · мнения (Hegselmann–Krause) · история: клиодинамика сверху ↔ агенты снизу.</p></div>
+  <div><div class="n">5</div><h3>Чего лодка не даёт</h3><p>Вопроса (зачем мир) и линзы (как его проживают) — они вне лодки. <b>Судья и время — рычаги на ней самой.</b></p></div>
+</section>
+</body>
+</html>

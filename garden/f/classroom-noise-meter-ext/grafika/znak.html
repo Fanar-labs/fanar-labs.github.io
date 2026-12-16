@@ -1,0 +1,56 @@
+<!doctype html>
+<!-- znak — значок расширения (панель Chrome 16/32, страница расширений 48, стор 128) из одного рисунка SVG.
+     ?v=<вариант>&s=<размер> — один значок на прозрачном фоне (для instrumenty/sobrat-znak.mjs);
+     без параметров — лист сравнения вариантов на панелях Chrome (светлая · тёмная · тёмно-зелёная тема автора). -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:transparent;font:14px/1.4 -apple-system,Helvetica,Arial,sans-serif;color:#16201c}
+  body.list{background:#f4f6f1;padding:24px}
+  .row{display:flex;align-items:center;gap:28px;margin:0 0 18px}
+  .name{width:150px;font-weight:600}.name small{display:block;font-weight:400;color:#55625c}
+  .bar{display:flex;align-items:center;gap:10px;height:34px;padding:0 12px;border-radius:8px;min-width:150px}
+  .bar .url{flex:1;height:22px;border-radius:11px;opacity:.35;background:currentColor;min-width:40px}
+  .big{display:flex;gap:14px;align-items:flex-end}
+  h2{font-size:13px;color:#55625c;font-weight:500;margin:0 0 10px 178px;display:flex;gap:28px}
+  h2 span{min-width:174px}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<script>
+// один рисунок, четыре раскраски. Знак: столбик шумомера, черта, выше которой шумно, и точка-«звук».
+const V = {
+  t: { name: 'Now', note: 'тёмная доска', tile: '#1f4a40', edge: null, low: '#7ed087', high: '#3d6b5f', line: '#ffffff', dot: '#f2a33a' },
+  a: { name: 'A · Chalk', note: 'светлая, мел', tile: '#f6f4ec', edge: '#c7cfc4', low: '#3a9742', high: '#cfe3cc', line: '#1f4a40', dot: '#d9692c' },
+  b: { name: 'B · Marker', note: 'оранжевый маркер', tile: '#e8772e', edge: null, low: '#ffffff', high: '#f6b083', line: '#1f4a40', dot: '#ffe08a' },
+  c: { name: 'C · Sun', note: 'жёлтая (сейчас, с 2.12)', tile: '#ffc845', edge: null, low: '#2f8a3a', high: '#f3e3a6', line: '#1f4a40', dot: '#d9692c' },
+  // 9.12, автор: «жёлтая на жёлтом… над шкаликом тоже жёлтый… либо дизайн новый, либо оформление цветовое». Тёмный (t) терялся на тёмно-зелёной панели (2.12).
+  d: { name: 'D · Leaf', note: 'яркий зелёный, белый столбик', tile: '#2f9e46', edge: null, low: '#ffffff', high: '#1f6e31', line: '#ffc845', dot: '#ffc845' },
+  e: { name: 'E · Sun + board', note: 'жёлтая, столбик в тёмной рамке', tile: '#ffc845', edge: null, low: '#2f8a3a', high: '#1f4a40', line: '#d9692c', dot: '#d9692c' },
+  f: { name: 'F · Chalk + green', note: 'белая с зелёной каймой', tile: '#ffffff', edge: '#2f9e46', low: '#2f9e46', high: '#d6ecd8', line: '#1f4a40', dot: '#ffc845' }
+};
+function svg(k, s) {
+  const c = V[k], small = s <= 32, u = s / 16;   // панель Chrome (16 и 32 на Retina) — без точки, столбик и черта толще, иначе не читается
+  const bw = small ? 5 * u : s * 22 / 128, bx = (s - bw) / 2, lineY = s * (small ? .40 : .38), lh = small ? 2 * u : s * .055;
+  const top = s * .12, bot = s * .9, edge = c.edge ? `stroke="${c.edge}" stroke-width="${small ? u : 3}"` : '';
+  const R = small ? 3.5 * u : s / 128 * 26, pad = c.edge ? (small ? .5 * u : 1.5) : 0;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">
+    <rect x="${pad}" y="${pad}" width="${s - 2 * pad}" height="${s - 2 * pad}" rx="${R}" fill="${c.tile}" ${edge}/>
+    <rect x="${bx}" y="${top}" width="${bw}" height="${lineY - top}" fill="${c.high}"/>
+    <rect x="${bx}" y="${lineY}" width="${bw}" height="${bot - lineY}" fill="${c.low}"/>
+    <rect x="${s * (small ? .18 : .29)}" y="${lineY - lh / 2}" width="${s * (small ? .64 : .42)}" height="${lh}" rx="${lh / 2}" fill="${c.line}"/>
+    ${small ? '' : `<circle cx="${s * .24}" cy="${s * .24}" r="${s * .058}" fill="${c.dot}"/>`}
+  </svg>`;
+}
+const q = new URLSearchParams(location.search);
+if (q.get('v')) {   // один значок: s — размер в пикселях; в сторе рисунок 96 в рамке 128 (канон 3.1)
+  const s = +q.get('s'), store = q.get('store');
+  document.body.innerHTML = store ? `<div style="position:absolute;left:16px;top:16px">${svg(q.get('v'), 96)}</div>` : svg(q.get('v'), s);
+} else {
+  document.body.className = 'list';
+  const bars = [['#ffffff', '#5f6368', 'light'], ['#35363a', '#e8eaed', 'dark'], ['#2e3d2f', '#dfe8dc', 'green theme']];
+  document.body.innerHTML = `<h2>${bars.map(b => `<span>${b[2]} · 16 и 32 (Retina)</span>`).join('')}<span>48 · 128</span></h2>` +
+    (q.get('k') || 'c,d,e,f').split(',').map(k =>   // 9.12: лист — нынешний и новые; старые — ?k=t,a,b,c
+     `<div class="row"><div class="name">${V[k].name}<small>${V[k].note}</small></div>` +
+      bars.map(([bg, fg]) => `<div class="bar" style="background:${bg};color:${fg}"><div class="url"></div>${svg(k, 16)}<span style="width:16px;height:16px;display:inline-block;transform:scale(1)">${svg(k, 32).replace('width="32" height="32"', 'width="16" height="16"')}</span></div>`).join('') +
+      `<div class="big">${svg(k, 48)}${svg(k, 128)}</div></div>`).join('');
+}
+</script></body></html>

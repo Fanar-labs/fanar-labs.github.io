@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>From warcraft 2 · v1</title>
+<style>
+html,body{margin:0;background:#1b1b1b;color:#ddd;font-family:sans-serif}
+canvas{display:block;margin:0 auto;background:#2a2a2a}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<canvas id="c" width="700" height="500"></canvas>
+<script>
+(function(){
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const W=700,MY=40,MB=440,CS=20,COLS=35,ROWS=20;
+const P={enemyPace:1,farmSupply:4,trip:10,wave:3};
+const SW={fog:true,cap:true,tech:true,finite:true};
+const ST={worker:{hp:30,spd:50},foot:{hp:55,spd:55,dmg:6,rng:14,cd:1,aggro:70},arch:{hp:30,spd:55,dmg:7,rng:90,cd:1.3,aggro:100},grunt:{hp:65,spd:52,dmg:10,rng:14,cd:1,aggro:80}};
+const BS={hall:{w:50,h:50,hp:600},farm:{w:28,h:28,hp:150,bt:12},barracks:{w:44,h:36,hp:300,bt:22},range:{w:44,h:36,hp:260,bt:20}};
+const TR={worker:{t:8,at:'hall',g:50,w:0},foot:{t:10,at:'barracks',g:60,w:0},arch:{t:11,at:'range',g:50,w:30}};
+const BTN=[
+ {id:'farm',n:'Farm',k:'build',g:0,w:60},{id:'barracks',n:'Barracks',k:'build',g:100,w:80},{id:'range',n:'Range',k:'build',g:80,w:100},
+ {id:'worker',n:'Worker',k:'train',g:50,w:0},{id:'foot',n:'Footman',k:'train',g:60,w:0},{id:'arch',n:'Archer',k:'train',g:50,w:30},
+ {id:'idle',n:'Idle workers',k:'sel'},{id:'army',n:'Army',k:'sel'}];
+const bx=i=>({x:6+i*86,y:448,w:82,h:46});
+
+let S;
+function nid(){return ++S.id}
+function reset(){
+ S={id:0,t:0,over:null,gold:300,wood:100,units:[],blds:[],nodes:[],fx:[],sel:[],mode:null,msg:'',msgT:0,hint:true,
+  explored:new Uint8Array(COLS*ROWS),vis:new Uint8Array(COLS*ROWS),
+  E:{t:0,gold:0,rate:4.5,wave:P.wave,first:40,waves:0},
+  st:{mined:0,lost:0,killed:0,idle:0,cmds:0,built:0,trained:0}};
+ addB('p','hall',70,240,true);addB('p','farm',70,300,true);
+ addB('e','hall',640,240,true);
+ const nd=(k,x,y,a,r)=>S.nodes.push({k,x,y,amt:a,r});
+ nd('gold',60,130,900,20);nd('gold',330,240,1200,20);nd('gold',400,395,1500,20);
+ [[130,390],[150,408],[115,412],[172,388],[140,428]].forEach(p=>nd('wood',p[0],p[1],120,10));
+ [[300,70],[320,88],[285,92],[336,66],[310,108]].forEach(p=>nd('wood',p[0],p[1],120,10));
+ for(let i=0;i<3;i++)addU('p','worker',100+i*8,215+i*8);
+ addU('e','grunt',600,215,true);addU('e','grunt',600,265,true);
+ for(let cy=0;cy<ROWS;cy++)for(let cx=0;cx<COLS;cx++){if(Math.hypot(cx*CS+10-70,cy*CS+MY+10-240)<200)S.explored[cy*COLS+cx]=1}
+}
+function addB(team,type,x,y,done){const d=BS[type];const b={id:nid(),team,type,x,y,w:d.w,h:d.h,hp:done?d.hp:d.hp*0.3,mhp:d.hp,done:!!done,prog:0,bt:d.bt||0,q:[],isB:true};S.blds.push(b);return b}
+function addU(team,type,x,y,guard){const u={id:nid(),team,type,x,y,hp:ST[type].hp,mhp:ST[type].hp,ord:null,tg:null,cd:0,ph:'go',wt:0,carry:0,ck:'',guard:!!guard};S.units.push(u);return u}
+function say(t){S.msg=t;S.msgT=3;}
+function cell(x,y){const cx=Math.floor(x/CS),cy=Math.floor((y-MY)/CS);if(cx<0||cy<0||cx>=COLS||cy>=ROWS)return -1;return cy*COLS+cx}
+function isVis(x,y){if(!SW.fog)return true;const c=cell(x,y);return c>=0&&S.vis[c]===1}
+function isExp(x,y){if(!SW.fog)return true;const c=cell(x,y);return c>=0&&S.explored[c]===1}
+function hall(team){return S.blds.find(b=>b.team===team&&b.type==='hall'&&b.hp>0)}
+function supUsed(){let n=S.units.filter(u=>u.team==='p').length;S.blds.forEach(b=>{if(b.team==='p')n+=b.q.length});return n}
+function supMax(){return 4+S.blds.filter(b=>b.team==='p'&&b.type==='farm'&&b.done).length*P.farmSupply}
+function distTo(u,t){const d=Math.hypot(t.x-u.x,t.y-u.y);return t.isB?Math.max(0,d-t.w/2):Math.max(0,d-5)}
+function go(u,x,y,dt,stop){const dx=x-u.x,dy=y-u.y,d=Math.hypot(dx,dy);if(d-stop<=0.5)return true;const m=Math.min(ST[u.type].spd*dt,d-stop);u.x+=dx/d*m;u.y+=dy/d*m;return false}
+function acquire(u,range){
+ let best=null,bd=1e9;const enemy=u.team==='p'?'e':'p';
+ for(const o of S.units){if(o.team!==enemy||o.hp<=0)continue;if(u.team==='p'&&!isVis(o.x,o.y))continue;const d=distTo(u,o);if(d<=range&&d<bd){bd=d;best=o}}
+ if(best)return best;
+ for(const b of S.blds){if(b.team!==enemy||b.hp<=0)continue;if(u.team==='p'&&!isExp(b.x,b.y))continue;const d=distTo(u,b);if(d<=range&&d<bd){bd=d;best=b}}
+ return best;
+}
+function findNode(u,k){let best=null,bd=1e9;for(const n of S.nodes){if(n.k!==k||n.amt<=0)continue;if(!isExp(n.x,n.y))continue;const d=Math.hypot(n.x-u.x,n.y-u.y);if(d<bd){bd=d;best=n}}return best}
+
+function updWorker(u,dt){
+ const o=u.ord;if(!o){S.st.idle+=dt;return}
+ if(o.t==='move'){if(go(u,o.x,o.y,dt,3))u.ord=null;return}
+ if(o.t==='build'){const b=o.b;if(b.hp<=0){u.ord=u.prev||null;return}
+  if(b.done){u.ord=u.prev||null;return}
+  if(go(u,b.x,b.y,dt,b.w/2+8)){b.prog+=dt;b.hp=Math.min(b.mhp,b.hp+b.mhp*0.7/b.bt*dt);if(b.prog>=b.bt){b.done=true;b.hp=b.mhp;S.st.built++;say(BS[b.type]?cap(b.type)+' ready':'')}}
+  return}
+ if(o.t==='gather'){
+  const n=o.node;
+  if(u.ph==='go'){
+   if(n.amt<=0){const m=findNode(u,n.k);if(m){o.node=m}else{u.ord=null;say('Nothing left to gather');return}return}
+   if(go(u,n.x,n.y,dt,n.r+6)){u.ph='work';u.wt=3}
+  }else if(u.ph==='work'){
+   u.wt-=dt;if(u.wt<=0){const take=SW.finite?Math.min(P.trip,n.amt):P.trip;if(SW.finite)n.amt-=take;u.carry=take;u.ck=n.k;u.ph='ret'}
+  }else if(u.ph==='ret'){
+   const h=hall('p');if(!h){return}
+   if(go(u,h.x,h.y,dt,h.w/2+4)){if(u.ck==='gold')S.gold+=u.carry;else S.wood+=u.carry;S.st.mined+=u.carry;u.carry=0;u.ph='go'}
+  }
+ }
+}
+function cap(s){return s[0].toUpperCase()+s.slice(1)}
+function updSoldier(u,dt){
+ const s=ST[u.type];u.cd-=dt;
+ if(u.tg&&u.tg.hp<=0){u.tg=null;if(u.ord&&u.ord.t==='attack')u.ord=null}
+ if(u.ord&&u.ord.t==='move'){if(go(u,u.ord.x,u.ord.y,dt,4))u.ord=null;return}
+ const am=u.ord&&u.ord.t==='amove';
+ if(!u.tg)u.tg=acquire(u,am?110:s.aggro);
+ const h=hall('e');
+ if(u.guard&&u.tg&&h&&Math.hypot(u.x-h.x,u.y-h.y)>170)u.tg=null;
+ if(u.tg){
+  const d=distTo(u,u.tg);
+  if(d<=s.rng){if(u.cd<=0){u.tg.hp-=s.dmg;u.cd=s.cd;S.fx.push({x1:u.x,y1:u.y,x2:u.tg.x,y2:u.tg.y,t:0.12,r:s.rng>20})}}
+  else go(u,u.tg.x,u.tg.y,dt,s.rng-2);
+  return}
+ if(am){go(u,u.ord.x,u.ord.y,dt,30)}
+ else if(u.guard&&h){if(Math.hypot(u.x-(h.x-35),u.y-h.y)>60)go(u,h.x-35,h.y+(u.id%2?20:-20),dt,4)}
+}
+function update(dt){
+ S.t+=dt;if(S.msgT>0)S.msgT-=dt;
+ // fog
+ if(SW.fog){S.vis.fill(0);
+  const mark=(x,y,r)=>{const c0=Math.max(0,Math.floor((x-r)/CS)),c1=Math.min(COLS-1,Math.floor((x+r)/CS)),r0=Math.max(0,Math.floor((y-r-MY)/CS)),r1=Math.min(ROWS-1,Math.floor((y+r-MY)/CS));
+   for(let cy=r0;cy<=r1;cy++)for(let cx=c0;cx<=c1;cx++)if(Math.hypot(cx*CS+10-x,cy*CS+MY+10-y)<=r){S.vis[cy*COLS+cx]=1;S.explored[cy*COLS+cx]=1}};
+  S.units.forEach(u=>{if(u.team==='p')mark(u.x,u.y,u.type==='arch'?110:90)});
+  S.blds.forEach(b=>{if(b.team==='p'&&b.hp>0)mark(b.x,b.y,110)});
+ }
+ // units
+ for(const u of S.units){if(u.hp<=0)continue;
+  if(u.type==='worker'){if(u.team==='p')updWorker(u,dt)}else updSoldier(u,dt);
+  u.x=Math.max(6,Math.min(W-6,u.x));u.y=Math.max(MY+6,Math.min(MB-6,u.y));
+ }
+ for(let i=0;i<S.units.length;i++)for(let j=i+1;j<S.units.length;j++){const a=S.units[i],b=S.units[j];const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy);if(d>0&&d<9){const p=(9-d)*0.25;a.x-=dx/d*p;a.y-=dy/d*p;b.x+=dx/d*p;b.y+=dy/d*p}}
+ // production
+ for(const b of S.blds){if(b.team!=='p'||!b.done||!b.q.length)continue;const it=b.q[0];it.t-=dt;if(it.t<=0){b.q.shift();const u=addU('p',it.type,b.x+(Math.random()*30-15),b.y+b.h/2+14);S.st.trained++;
+   if(it.type==='worker'){const n=findNode(u,'gold');if(n)u.ord={t:'gather',node:n}}}}
+ // enemy ai
+ const E=S.E;E.t+=dt;const eh=hall('e');
+ if(eh&&E.t>=E.first){E.gold+=E.rate*P.enemyPace*dt;E.rate+=0.01*dt;
+  if(E.gold>=70&&S.units.filter(u=>u.team==='e').length<26){E.gold-=70;addU('e','grunt',eh.x-45+Math.random()*10,eh.y+Math.random()*60-30)}
+  const w=S.units.filter(u=>u.team==='e'&&!u.guard&&!u.ord&&u.hp>0);
+  const ph=hall('p');
+  if(ph&&w.length>=E.wave){w.forEach(u=>u.ord={t:'amove',x:ph.x,y:ph.y});E.waves++;E.wave=Math.min(8,E.wave+1);say('The Orcs are marching!')}
+ }
+ // deaths
+ for(const u of S.units){if(u.hp<=0){if(u.team==='p')S.st.lost++;else S.st.killed++}}
+ S.units=S.units.filter(u=>u.hp>0);S.sel=S.sel.filter(u=>u.hp>0);
+ S.blds=S.blds.filter(b=>b.hp>0||b.type==='hall');
+ S.fx.forEach(f=>f.t-=dt);S.fx=S.fx.filter(f=>f.t>0);
+ const ph=hall('p');
+ if(!ph)finish('defeat');else if(!eh)finish('victory');
+}
+function finish(r){
+ S.over=r;
+ window.IGRUSHKA.poslednyaya={ishod:r,vremya:Math.round(S.t),mined:S.st.mined,units_lost:S.st.lost,orcs_killed:S.st.killed,worker_idle_seconds:Math.round(S.st.idle),commands:S.st.cmds,buildings_finished:S.st.built,units_trained:S.st.trained,waves_sent:S.E.waves,map_explored_pct:Math.round(S.explored.reduce((a,b)=>a+b,0)/S.explored.length*100)};
+}
+
+// ---------- orders & ui
+function status(b){
+ if(b.k==='sel')return '';
+ if(b.id==='range'&&!SW.tech)return 'Range is off';
+ if(S.gold<b.g)return 'Need '+b.g+' gold';
+ if(S.wood<b.w)return 'Need '+b.w+' wood';
+ if(b.k==='build'){
+  if(b.id==='range'&&!S.blds.some(x=>x.team==='p'&&x.type==='barracks'&&x.done))return 'Build a Barracks first';
+  if(!S.units.some(u=>u.team==='p'&&u.type==='worker'))return 'No workers left';
+  return '';}
+ const at=trainAt(b.id);
+ if(!at.length)return 'Need a '+cap(TR[b.id].at==='range'&&!SW.tech?'barracks':TR[b.id].at);
+ if(at.every(x=>x.q.length>=4))return 'Queue is full';
+ if(SW.cap&&supUsed()>=supMax())return 'Food full: build a Farm';
+ return '';
+}
+function trainAt(id){let t=TR[id].at;if(id==='arch'&&!SW.tech)t='barracks';return S.blds.filter(b=>b.team==='p'&&b.type===t&&b.done)}
+function btnClick(i){
+ const b=BTN[i];S.hint=false;S.st.cmds++;
+ if(b.k==='sel'){
+  const l=b.id==='idle'?S.units.filter(u=>u.team==='p'&&u.type==='worker'&&!u.ord):S.units.filter(u=>u.team==='p'&&u.type!=='worker');
+  if(!l.length){say(b.id==='idle'?'No idle workers':'No army yet');return}
+  S.sel=l;say(l.length+' selected');return}
+ const r=status(b);if(r){say(r);S.mode=null;return}
+ if(b.k==='build'){S.mode=b.id;say('Click the map to place the '+b.n);return}
+ const at=trainAt(b.id).sort((a,c)=>a.q.length-c.q.length)[0];
+ S.gold-=b.g;S.wood-=b.w;at.q.push({type:b.id,t:TR[b.id].t});
+}
+function overlaps(x,y,w,h){
+ for(const b of S.blds)if(b.hp>0&&Math.abs(b.x-x)<(b.w+w)/2+4&&Math.abs(b.y-y)<(b.h+h)/2+4)return true;
+ for(const n of S.nodes)if(n.amt>0&&Math.abs(n.x-x)<n.r+w/2+4&&Math.abs(n.y-y)<n.r+h/2+4)return true;
+ return false}
+function placeOk(x,y){const d=BS[S.mode];
+ if(x-d.w/2<4||x+d.w/2>W-4||y-d.h/2<MY+4||y+d.h/2>MB-4)return 'Too close to the edge';
+ if(!isExp(x,y))return 'You can only build on explored ground';
+ if(overlaps(x,y,d.w,d.h))return 'Something is in the way';
+ const eh=hall('e');if(eh&&Math.hypot(eh.x-x,eh.y-y)<150)return 'Too close to the Orc base';
+ return ''}
+function tryPlace(x,y){
+ const r=placeOk(x,y);if(r){say(r);return}
+ const b=BTN.find(q=>q.id===S.mode);const st=status(b);if(st){say(st);S.mode=null;return}
+ S.gold-=b.g;S.wood-=b.w;S.st.cmds++;
+ const nb=addB('p',S.mode,x,y,false);
+ let ws=S.sel.filter(u=>u.type==='worker');if(!ws.length)ws=S.units.filter(u=>u.team==='p'&&u.type==='worker');
+ ws.sort((a,c)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(c.x-x,c.y-y));
+ const w=ws[0];w.prev=(w.ord&&w.ord.t==='gather')?w.ord:null;w.ord={t:'build',b:nb};w.carry=0;
+ S.mode=null;say('A worker goes to build');
+}
+function order(x,y){
+ S.st.cmds++;S.hint=false;
+ const sel=S.sel.filter(u=>u.hp>0);if(!sel.length)return;
+ const sold=sel.filter(u=>u.type!=='worker'),work=sel.filter(u=>u.type==='worker');
+ let eu=null,eb=null,ob=null,nd=null;
+ for(const u of S.units)if(u.team==='e'&&isVis(u.x,u.y)&&Math.hypot(u.x-x,u.y-y)<12)eu=u;
+ for(const b of S.blds){if(Math.abs(b.x-x)<b.w/2+2&&Math.abs(b.y-y)<b.h/2+2){if(b.team==='e'&&isExp(b.x,b.y))eb=b;else if(b.team==='p'&&!b.done)ob=b}}
+ for(const n of S.nodes)if(n.amt>0&&isExp(n.x,n.y)&&Math.hypot(n.x-x,n.y-y)<n.r+6)nd=n;
+ const tg=eu||eb;
+ S.fx.push({x1:x,y1:y,x2:x,y2:y,t:0.4,c:true});
+ if(tg){sold.forEach(u=>{u.ord={t:'attack'};u.tg=tg});work.forEach(u=>{u.ord={t:'move',x:tg.x-30,y:tg.y}});return}
+ if(ob){work.forEach(u=>{u.prev=(u.ord&&u.ord.t==='gather')?u.ord:u.prev;u.ord={t:'build',b:ob}});sold.forEach(u=>{u.ord={t:'move',x,y};u.tg=null});return}
+ if(nd){work.forEach(u=>{if(u.ck!==nd.k)u.carry=0;u.ord={t:'gather',node:nd};u.ph='go'});sold.forEach(u=>{u.ord={t:'move',x,y};u.tg=null});return}
+ sel.forEach((u,i)=>{const a=i*2.4,r=7*Math.sqrt(i);u.ord={t:'move',x:x+Math.cos(a)*r,y:y+Math.sin(a)*r};u.tg=null});
+}
+
+// ---------- mouse
+const mp=e=>{const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}};
+let md=null,mc={x:0,y:0};
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('mousedown',e=>{const p=mp(e);md={x:p.x,y:p.y,b:e.button}});
+cv.addEventListener('mousemove',e=>{mc=mp(e)});
+cv.addEventListener('mouseup',e=>{
+ const p=mp(e);const m=md;md=null;if(!m||S.over)return;
+ if(e.button===2){if(S.mode){S.mode=null;say('Cancelled')}else order(p.x,p.y);return}
+ if(p.y>=MB){for(let i=0;i<BTN.length;i++){const r=bx(i);if(p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h)btnClick(i)}return}
+ if(p.y<MY)return;
+ if(S.mode){tryPlace(p.x,p.y);return}
+ const dd=Math.hypot(p.x-m.x,p.y-m.y);
+ if(dd>6&&m.y>=MY&&m.y<MB){
+  const x0=Math.min(p.x,m.x),x1=Math.max(p.x,m.x),y0=Math.min(p.y,m.y),y1=Math.max(p.y,m.y);
+  S.sel=S.units.filter(u=>u.team==='p'&&u.x>=x0&&u.x<=x1&&u.y>=y0&&u.y<=y1);S.hint=false;return}
+ const own=S.units.find(u=>u.team==='p'&&Math.hypot(u.x-p.x,u.y-p.y)<10);
+ if(own){S.sel=[own];S.hint=false;return}
+ if(S.sel.length)order(p.x,p.y);
+});
+addEventListener('keydown',e=>{
+ if(e.key==='r'||e.key==='R'){reset();return}
+ if(e.key==='Escape'){S.mode=null;S.sel=[]}
+});
+
+// ---------- draw
+function draw(){
+ g.clearRect(0,0,700,500);
+ g.fillStyle='#303030';g.fillRect(0,MY,W,MB-MY);
+ // nodes
+ for(const n of S.nodes){if(n.amt<=0)continue;
+  if(n.k==='gold'){g.fillStyle='#b9a24a';g.fillRect(n.x-n.r,n.y-n.r,n.r*2,n.r*2);g.fillStyle='#000';g.font='10px sans-serif';g.textAlign='center';g.fillText(SW.finite?n.amt:'∞',n.x,n.y+3)}
+  else{g.fillStyle='#4f6b4f';g.beginPath();g.arc(n.x,n.y,n.r,0,7);g.fill()}}
+ // buildings
+ for(const b of S.blds){
+  if(b.team==='e'&&!isExp(b.x,b.y))continue;
+  g.globalAlpha=b.done?1:0.55;
+  g.fillStyle=b.team==='p'?'#9aa3ad':'#5a3a3a';g.fillRect(b.x-b.w/2,b.y-b.h/2,b.w,b.h);
+  g.strokeStyle=b.team==='p'?'#dfe5ea':'#c04a4a';g.lineWidth=2;g.strokeRect(b.x-b.w/2,b.y-b.h/2,b.w,b.h);
+  g.globalAlpha=1;g.fillStyle='#111';g.font='bold 12px sans-serif';g.textAlign='center';g.fillText({hall:'H',farm:'F',barracks:'B',range:'R'}[b.type],b.x,b.y+4);
+  if(b.hp<b.mhp||!b.done)bar(b.x,b.y-b.h/2-6,b.w,b.hp/b.mhp,b.done?'#c04a4a':'#d8c24a');
+  if(b.q.length){g.fillStyle='#fff';g.font='10px sans-serif';g.fillText('▮'.repeat(b.q.length)+' '+Math.ceil(b.q[0].t)+'s',b.x,b.y+b.h/2+12)}
+ }
+ // units
+ for(const u of S.units){
+  if(u.team==='e'&&!isVis(u.x,u.y))continue;
+  const sel=S.sel.includes(u);
+  if(sel){g.strokeStyle='#7fe07f';g.lineWidth=1.5;g.beginPath();g.arc(u.x,u.y,10,0,7);g.stroke()}
+  g.fillStyle=u.team==='p'?'#e6e6e6':'#7a3030';g.strokeStyle=u.team==='p'?'#e6e6e6':'#e06060';g.lineWidth=2;
+  if(u.type==='worker'){g.beginPath();g.arc(u.x,u.y,4,0,7);g.fill();if(u.carry){g.fillStyle=u.ck==='gold'?'#e0c84a':'#6fa06f';g.fillRect(u.x-2,u.y-9,4,4)}}
+  else if(u.type==='foot'){g.fillRect(u.x-5,u.y-5,10,10)}
+  else if(u.type==='arch'){g.beginPath();g.moveTo(u.x,u.y-6);g.lineTo(u.x+6,u.y+5);g.lineTo(u.x-6,u.y+5);g.fill()}
+  else{g.fillRect(u.x-6,u.y-6,12,12);g.strokeRect(u.x-6,u.y-6,12,12)}
+  if(u.hp<u.mhp)bar(u.x,u.y-11,14,u.hp/u.mhp,'#c04a4a');
+ }
+ for(const f of S.fx){g.globalAlpha=Math.min(1,f.t*4);g.strokeStyle=f.c?'#7fe07f':(f.r?'#e0d080':'#fff');g.lineWidth=1.5;
+  if(f.c){g.beginPath();g.arc(f.x1,f.y1,(0.4-f.t)*40,0,7);g.stroke()}else{g.beginPath();g.moveTo(f.x1,f.y1);g.lineTo(f.x2,f.y2);g.stroke()}g.globalAlpha=1}
+ // fog
+ if(SW.fog){for(let cy=0;cy<ROWS;cy++)for(let cx=0;cx<COLS;cx++){const i=cy*COLS+cx;if(S.vis[i])continue;g.fillStyle=S.explored[i]?'rgba(0,0,0,0.55)':'#000';g.fillRect(cx*CS,MY+cy*CS,CS,CS)}}
+ // ghost
+ if(S.mode&&mc.y>MY&&mc.y<MB){const d=BS[S.mode],ok=!placeOk(mc.x,mc.y);g.globalAlpha=0.6;g.fillStyle=ok?'#7fe07f':'#e06060';g.fillRect(mc.x-d.w/2,mc.y-d.h/2,d.w,d.h);g.globalAlpha=1}
+ // drag box
+ if(md&&md.b===0&&!S.mode&&md.y>=MY&&md.y<MB&&Math.hypot(mc.x-md.x,mc.y-md.y)>6){g.strokeStyle='#7fe07f';g.lineWidth=1;g.strokeRect(md.x,md.y,mc.x-md.x,mc.y-md.y)}
+ // top bar
+ g.fillStyle='#161616';g.fillRect(0,0,W,MY);
+ g.textAlign='left';g.font='bold 13px sans-serif';
+ g.fillStyle='#e0c84a';g.fillText('Gold '+Math.floor(S.gold),10,25);
+ g.fillStyle='#8fbf8f';g.fillText('Wood '+Math.floor(S.wood),90,25);
+ const full=SW.cap&&supUsed()>=supMax();g.fillStyle=full?'#e07070':'#ccc';g.fillText('Food '+supUsed()+'/'+(SW.cap?supMax():'∞'),170,25);
+ g.fillStyle='#999';g.fillText('Selected '+S.sel.length,250,25);
+ if(S.msgT>0){g.textAlign='right';g.fillStyle='#fff';g.fillText(S.msg,W-10,25)}
+ if(S.hint&&S.t<25){g.textAlign='center';g.fillStyle='#bbb';g.font='13px sans-serif';g.fillText('Drag to select · click to order · buttons below build and train',W/2,MY+22)}
+ // panel
+ g.fillStyle='#161616';g.fillRect(0,MB,W,60);
+ for(let i=0;i<BTN.length;i++){const b=BTN[i],r=bx(i),ok=!status(b);
+  g.fillStyle=S.mode===b.id?'#4a5a4a':(ok?'#444':'#2a2a2a');g.fillRect(r.x,r.y,r.w,r.h);
+  g.fillStyle=ok?'#eee':'#777';g.textAlign='center';g.font='bold 12px sans-serif';g.fillText(b.n,r.x+r.w/2,r.y+19);
+  g.font='11px sans-serif';g.fillText(b.k==='sel'?(b.id==='idle'?'select':'select all'):((b.g?b.g+'g ':'')+(b.w?b.w+'w':'')),r.x+r.w/2,r.y+35)}
+ // cursor
+ let cur='default';
+ if(!S.over){
+  if(mc.y>=MB){for(let i=0;i<BTN.length;i++){const r=bx(i);if(mc.x>=r.x&&mc.x<=r.x+r.w&&mc.y>=r.y&&mc.y<=r.y+r.h&&!status(BTN[i]))cur='pointer'}}
+  else if(mc.y>=MY){
+   if(S.mode)cur=placeOk(mc.x,mc.y)?'crosshair':'not-allowed';
+   else if(S.units.some(u=>u.team==='p'&&Math.hypot(u.x-mc.x,u.y-mc.y)<10)||S.sel.length)cur='pointer'}}
+ cv.style.cursor=cur;
+ if(S.over){g.fillStyle='rgba(0,0,0,0.7)';g.fillRect(0,0,700,500);g.fillStyle='#fff';g.textAlign='center';g.font='bold 30px sans-serif';
+  g.fillText(S.over==='victory'?'The Orc hall has fallen':'Your hall has fallen',350,230);g.font='14px sans-serif';g.fillText('Time '+Math.round(S.t)+'s · lost '+S.st.lost+' · killed '+S.st.killed,350,262);g.fillText('Press R to play again',350,290);cv.style.cursor='default'}
+}
+function bar(x,y,w,f,c){g.fillStyle='#000';g.fillRect(x-w/2,y,w,3);g.fillStyle=c;g.fillRect(x-w/2,y,w*Math.max(0,f),3)}
+
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;if(!S.over)update(dt);draw();requestAnimationFrame(loop)}
+
+window.IGRUSHKA={
+ ruchki:[
+  {id:'enemyPace',nazv:'Orc income — how fast they build up',min:0.3,max:2.5,shag:0.1,znach:1},
+  {id:'wave',nazv:'First wave size (grunts)',min:2,max:6,shag:1,znach:3},
+  {id:'farmSupply',nazv:'Units per farm',min:2,max:8,shag:1,znach:4},
+  {id:'trip',nazv:'Gold/wood per worker trip',min:5,max:20,shag:1,znach:10}],
+ vyklyuchateli:[
+  {id:'fog',nazv:'Fog — unseen ground is hidden',kirpich:'Fog of War',vkl:true},
+  {id:'cap',nazv:'Food limit — farms cap your units',kirpich:'Resource Caps',vkl:true},
+  {id:'tech',nazv:'Tech — Range needs Barracks, archers need Range',kirpich:'Construction',vkl:true},
+  {id:'finite',nazv:'Mines run dry',kirpich:'Resources',vkl:true}],
+ upravlenie:[
+  {mysh:'drag',chto:'box-select your units'},
+  {mysh:'click',chto:'select a unit; click ground to move, a mine/tree to gather, an enemy to attack'},
+  {mysh:'click',chto:'bottom buttons: build, train, select idle workers / army'},
+  {klavishi:['Esc'],chto:'cancel / deselect'},
+  {klavishi:['R'],chto:'restart'}],
+ cel:'Destroy the Orc hall before they destroy yours.',
+ vvodnaya:'You command a small human camp; the Orcs are hidden somewhere to the east and will march on you.',
+ ustanovit(id,v){if(id in P)P[id]=v;if(id==='wave'&&S)S.E.wave=Math.max(S.E.waves?S.E.wave:0,v)},
+ pereklyuchit(id,v){SW[id]=v},
+ sbros(){reset()},
+ poslednyaya:null};
+reset();requestAnimationFrame(loop);
+})();
+</script></body></html>

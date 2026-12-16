@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Лестница существа</title>
+<!-- схема для автора, 28.10: шесть слоёв существа от тела до сознания; что знает наука; что есть у наших существ; три прежние лестницы сведены в одну (предложение) -->
+<style>
+:root{--ink:#111;--g:#555;--g2:#8a8a8a;--hair:#e2e2e2;--red:#e30613}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:13px/1.38 'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+.cap{font-size:10px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+header{margin:0 24px;padding:10px 0 8px;border-bottom:4px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+h1{font-size:24px;line-height:1.08;margin:4px 0 4px;font-weight:700;letter-spacing:-.4px}
+.for{font-size:13px;color:var(--g);max-width:900px}
+.right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:var(--g);font-size:12px}
+button{font:inherit;font-size:12.5px;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:4px 10px;cursor:pointer;border-radius:0}
+button:hover{background:#f2f2f2}
+button.on{background:var(--ink);color:#fff}
+main{flex:1;min-height:0;margin:6px 24px 8px}
+main svg{width:100%;height:100%;display:block}
+text{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.capt{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;fill:#111}
+.nm{font-size:15px;font-weight:700;fill:#111}
+.gl{font-size:11px;fill:#555}
+.sci{font-size:11px;fill:#111}
+.sci2{font-size:11px;fill:#555}
+.big{font-size:17px;font-weight:700}
+.red{fill:#e30613;font-weight:700}
+.hn{font-size:11.5px;font-weight:700;fill:#111;text-anchor:middle}
+.hv{font-size:10px;fill:#555;text-anchor:middle}
+.cc{font-size:10.5px;fill:#111;text-anchor:middle}
+.cc.e{fill:#8a8a8a}
+.wd{font-size:12.5px;font-weight:700;fill:#111;text-anchor:middle}
+.lad{font-size:10.5px;fill:#111;text-anchor:middle}
+.mk{stroke:#111;stroke-width:1.4}
+[data-k]{cursor:help}
+[data-k]:hover .mk,[data-k]:hover .br{stroke:#e30613}
+.hidden{display:none}
+#tip{position:fixed;z-index:9;max-width:400px;background:#fff;border:1px solid var(--ink);padding:7px 9px 8px;font-size:12px;line-height:1.4;pointer-events:none;display:none}
+#tip .s{color:var(--g);font-size:11px;margin-top:5px;border-top:1px solid var(--hair);padding-top:4px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <div class="cap">Worlds · существо · 28.10</div>
+    <h1>Лестница существа: шесть слоёв от тела до сознания</h1>
+    <div class="for">Из чего делают существо — и что из этого есть у наших. Три прежние лестницы — ступени ума, «кости · жизнь · голос», слои Ричи — здесь сведены в одну: это предложение. Наведи на клетку — что это и откуда.</div>
+  </div>
+  <div class="right">
+    <span>■ есть · ◧ зачаток · □ нет · ✅ сверено · 🔶 пересказ или наше прочтение</span>
+    <button id="pk">Пушкин: из чего собрать</button>
+  </div>
+</header>
+<main><svg id="s" viewBox="0 0 1392 716" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Шесть слоёв существа; слева наука, справа наши существа и прежние лестницы"></svg></main>
+<div id="tip"></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('s');
+const top_ = L => 76 + (6 - L) * 98;
+function el(tag, a, parent, text){ const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (text != null) e.textContent = text; (parent || svg).appendChild(e); return e; }
+function g(k, parent){ const e = el('g', k ? {'data-k': k} : {}, parent); return e; }
+// строка с красными числами: {…}
+function rich(t, x, y, cls, parent, anchor){
+  const e = el('text', {x, y, class: cls}, parent); if (anchor) e.setAttribute('text-anchor', anchor);
+  t.split(/(\{[^}]*\})/).forEach(p => { if (!p) return; const red = p[0] === '{'; const s = el('tspan', red ? {class: 'red'} : {}, e, red ? p.slice(1, -1) : p); });
+  return e;
+}
+
+const ROWS = {
+  6: {name: 'Своё сознание', gl: ['каково это — быть им;', 'открытый верх'], sci: ['нынешние ИИ без сознания; явных преград', 'собрать его признаки нет — Butlin и др., 2023', 'три взгляда: устройство · живое тело · физика']},
+  5: {name: 'Голос', gl: ['речь и размышление', 'словами'], sci: ['поток памяти → размышления → план', '— Park и др., 2023', '{1 052} человека по интервью: {85%} — Park, 2024']},
+  4: {name: 'Ум', gl: ['убеждения о других: кому', 'верить, что обещано'], sci: ['DBO: желания · убеждения · возможности', '— Hedström, 2005', 'theory of mind — Premack & Woodruff, 1978']},
+  3: {name: 'Память', gl: ['места, эпизоды, рубцы'], sci: ['эпизод: что было, где и когда — Tulving, 1972', 'у агентов: свежесть + важность + уместность', '— Park и др., 2023']},
+  2: {name: 'Нервная система', gl: ['как сигнал становится', 'поступком — и кто пишет', 'правило'], sci: ['BIG{302} · {139 255} · {≈86 млрд}', 'нейронов: червь 1986 · мушка 2024', 'человек 2009']},
+  1: {name: 'Тело', gl: ['нужды с ценой, окно', 'восприятия, поступки'], sci: ['гомеостаз: тело держит равновесие — Cannon', 'чувство — голос гомеостаза — Damasio, Solms', 'умвельт — мир его чувств — Uexküll, 1934']}
+};
+const BEINGS = [
+  ['stend', 'Стенд', 'отбор смертью'], ['onebeing', 'One Being', 'v1 · 26.10'], ['onetree', 'One Tree', 'v3 · 26.10'],
+  ['muz', 'Музыканты', 'v10 · 28.10'], ['selo', 'Село', 'svidetel · v1'], ['richi', 'Ричи', 'Reachy Mini'], ['muha', 'Муха', 'DesktopFly']
+];
+// f — есть, h — зачаток, e — нет, w — слово (слой 2)
+const C = {
+  stend:    {1: ['f', 'сытость,', 'окно 6 клеток'], 2: ['w', 'отбор', '176 чисел'], 3: ['h', '8 знакомых'], 4: ['e', '—'], 5: ['e', '—']},
+  onebeing: {1: ['f', 'энергия', 'с ценой'], 2: ['w', 'автор', 'правила'], 3: ['f', 'места'], 4: ['h', 'рука', 'смотрителя'], 5: ['e', '—']},
+  onetree:  {1: ['f', 'еда и тепло,', 'дары'], 2: ['w', 'автор + модель', 'план на закате'], 3: ['f', 'рубцы'], 4: ['f', 'доверие,', 'обещания'], 5: ['f', 'на закате']},
+  muz:      {1: ['f', 'кости,', 'силы, терпение'], 2: ['w', 'учёба', 'сами находят'], 3: ['f', 'таблица', 'ожиданий'], 4: ['e', 'других не', 'угадывают'], 5: ['f', 'в паузах']},
+  selo:     {1: ['f', 'сено, корова,', 'бедность'], 2: ['w', 'автор', 'пороги, обиды'], 3: ['f', 'обиды'], 4: ['f', 'доверие,', 'слухи'], 5: ['e', '—']},
+  richi:    {1: ['f', 'настоящее:', '9 моторов'], 2: ['w', 'автор + модель', 'жесты, речь'], 3: ['f', 'между', 'разговорами'], 4: ['h', 'в разговоре'], 5: ['f', 'речь в речь']},
+  muha:     {1: ['h', 'на экране'], 2: ['w', 'коннектом', '668 нейронов'], 3: ['e', '—'], 4: ['e', '—'], 5: ['e', '—']}
+};
+const LAD = {
+  um:    {1: ['0 правило', 'состояния', '2 нужда'], 2: ['1 реакция', 'на видимое'], 3: ['3 память', 'и убеждения'], 4: ['4 истории', 'о других'], 5: ['5 языковая', 'модель'], 6: ['—', '(новое: 6)']},
+  muz:   {1: ['кости'], '2-3': ['жизнь:', 'слышит →', 'играет →', 'чувствует →', 'помнит'], 4: ['—'], 5: ['голос'], 6: ['—']},
+  richi: {1: ['[0] железо', '[1] сервер', 'тела'], 2: ['[2] SDK', '[3] поведения'], 3: ['—'], '4-5': ['[4] мозг', '[5] души'], 6: ['—']}
+};
+const PUSH = {
+  6: ['Не собирается. Даже собранный целиком — не Пушкин, а существо с его памятью:', 'начнёт расходиться с ним, как близнец.'],
+  5: ['Корпус: стихи, проза, письма, черновики → голос и характер.', 'Так собирали агентов {1 052} живых людей — по двухчасовым интервью.'],
+  4: ['Что он думал о других и чего ждал от них:', 'письма, разговоры в записях современников.'],
+  3: ['Эпизоды с чувствами: «Пушкин в жизни» Вересаева ({1926}–{27})', '— жизнь день за днём по свидетельствам современников.'],
+  2: ['Темперамент и привычки — из тех же свидетельств. Писать ли правило выбора', 'или дать выучить в мире — тот же вопрос, что у всех наших.'],
+  1: ['Тело и нужды: здоровье, деньги, дом.', 'Мир вокруг — двор, цензура, долги.']
+};
+
+// --- сетка ---
+el('line', {x1: 0, y1: 72, x2: 1392, y2: 72, stroke: '#111', 'stroke-width': 2});
+for (let L = 6; L >= 1; L--) el('line', {x1: 60, y1: top_(L) + 98, x2: 1392, y2: top_(L) + 98, stroke: L === 1 ? '#111' : '#e2e2e2', 'stroke-width': L === 1 ? 2 : 1});
+[572, 1132].forEach(x => el('line', {x1: x, y1: 8, x2: x, y2: 664, stroke: '#e2e2e2'}));
+el('text', {x: 66, y: 62, class: 'capt'}, null, 'Слой');
+el('text', {x: 282, y: 62, class: 'capt'}, null, 'Что знает наука');
+const ladHead = g(null); el('text', {x: 1140, y: 18, class: 'capt'}, ladHead, 'Прежние лестницы');
+
+// --- слои: кирпичи, имена, наука ---
+const PIC = {
+  1: c => `<path d="M28 ${c-11} C34 ${c-3} 36 ${c+3} 28 ${c+9} C20 ${c+3} 22 ${c-3} 28 ${c-11} Z" fill="none" stroke="#111" stroke-width="1.5"/>`,
+  2: c => `<circle cx="28" cy="${c}" r="4.5" fill="#111"/><path d="M28 ${c} L18 ${c-9} M28 ${c} L39 ${c-8} M28 ${c} L20 ${c+10} M28 ${c} L37 ${c+10}" stroke="#111" stroke-width="1.4"/>`,
+  3: c => `<path d="M19 ${c-7} H37 M19 ${c} H37 M19 ${c+7} H31" stroke="#111" stroke-width="1.6"/>`,
+  4: c => `<circle cx="21" cy="${c}" r="4.5" fill="none" stroke="#111" stroke-width="1.5"/><circle cx="35" cy="${c}" r="4.5" fill="none" stroke="#111" stroke-width="1.5"/><path d="M26 ${c} H30" stroke="#111" stroke-dasharray="2 2"/>`,
+  5: c => `<path d="M18 ${c-8} H38 V${c+4} H27 L22 ${c+10} V${c+4} H18 Z" fill="none" stroke="#111" stroke-width="1.5"/>`,
+  6: c => `<circle cx="28" cy="${c}" r="10" fill="none" stroke="#111" stroke-width="1.4" stroke-dasharray="3 3"/><text x="28" y="${c+4.5}" text-anchor="middle" font-size="13" font-weight="700" fill="#111">?</text>`
+};
+for (let L = 6; L >= 1; L--) {
+  const t = top_(L), R = ROWS[L];
+  const gl = g('L' + L);
+  el('rect', {x: 0, y: t, width: 270, height: 98, fill: 'transparent'}, gl);
+  el('rect', {class: 'br', x: 10, y: t + 8, width: 36, height: 82, rx: 8, fill: '#fff', stroke: '#111', 'stroke-width': 1.5, 'stroke-dasharray': L === 6 ? '4 3' : 'none'}, gl);
+  gl.insertAdjacentHTML('beforeend', PIC[L](t + 49));
+  el('text', {x: 62, y: t + 30, 'font-size': 22, 'font-weight': 700, fill: '#e30613'}, gl, L);
+  el('text', {x: 86, y: t + 28, class: 'nm'}, gl, R.name);
+  R.gl.forEach((s, i) => el('text', {x: 86, y: t + 45 + i * 14, class: 'gl'}, gl, s));
+  const gs = g('S' + L);
+  el('rect', {x: 276, y: t, width: 292, height: 98, fill: 'transparent'}, gs);
+  R.sci.forEach((s, i) => {
+    if (s.startsWith('BIG')) rich(s.slice(3), 282, t + 34, 'sci big', gs);
+    else rich(s, 282, t + (R.sci[0].startsWith('BIG') ? 54 + (i - 1) * 15 : 28 + i * 16), i === 0 || s.includes('{') ? 'sci' : 'sci2', gs);
+  });
+}
+
+// --- наши существа ---
+const beings = g(null); beings.id = 'beings';
+const ICON = {
+  stend: c => `<g fill="#111">${[[-8,-4],[0,-4],[8,-4],[-8,4],[0,4],[8,4]].map(([dx,dy])=>`<circle cx="${c+dx}" cy="${24+dy}" r="2.6"/>`).join('')}</g>`,
+  onebeing: c => `<circle cx="${c}" cy="24" r="9" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="${c+3}" cy="22" r="2" fill="#111"/>`,
+  onetree: c => `<line x1="${c}" y1="26" x2="${c}" y2="36" stroke="#111" stroke-width="2"/><circle cx="${c}" cy="20" r="9" fill="#fff" stroke="#111" stroke-width="1.5"/>`,
+  muz: c => `<ellipse cx="${c-3}" cy="31" rx="5.5" ry="4" fill="#111" transform="rotate(-20 ${c-3} 31)"/><path d="M${c+2} 30 V12 Q${c+8} 16 ${c+10} 22" fill="none" stroke="#111" stroke-width="1.8"/>`,
+  selo: c => `<path d="M${c-10} 35 V23 L${c} 13 L${c+10} 23 V35 Z" fill="#fff" stroke="#111" stroke-width="1.5"/>`,
+  richi: c => `<rect x="${c-10}" y="17" width="20" height="17" rx="6" fill="#fff" stroke="#111" stroke-width="1.5"/><circle cx="${c-4}" cy="25" r="2" fill="#111"/><circle cx="${c+4}" cy="25" r="2" fill="#111"/><path d="M${c-6} 17 L${c-9} 9 M${c+6} 17 L${c+9} 9" stroke="#111" stroke-width="1.4"/>`,
+  muha: c => `<ellipse cx="${c-6}" cy="20" rx="6" ry="4" fill="#fff" stroke="#111" stroke-width="1.2" transform="rotate(-25 ${c-6} 20)"/><ellipse cx="${c+6}" cy="20" rx="6" ry="4" fill="#fff" stroke="#111" stroke-width="1.2" transform="rotate(25 ${c+6} 20)"/><ellipse cx="${c}" cy="27" rx="4" ry="8" fill="#111"/>`
+};
+BEINGS.forEach(([id, name, v], k) => {
+  const cx = 619 + 78 * k;
+  const gh = g('B_' + id, beings);
+  el('rect', {x: cx - 39, y: 4, width: 78, height: 66, fill: 'transparent'}, gh);
+  gh.insertAdjacentHTML('beforeend', ICON[id](cx));
+  el('text', {x: cx, y: 52, class: 'hn'}, gh, name);
+  el('text', {x: cx, y: 65, class: 'hv'}, gh, v);
+  for (let L = 1; L <= 5; L++) {
+    const [kind, a, b] = C[id][L], t = top_(L);
+    const gc = g('c' + L + '_' + id, beings);
+    el('rect', {x: cx - 39, y: t, width: 78, height: 98, fill: 'transparent'}, gc);
+    if (kind === 'w') {
+      const parts = a.split(' + ');
+      if (parts.length > 1) {
+        el('text', {x: cx, y: t + 34, class: 'wd'}, gc, parts[0]);
+        el('text', {x: cx, y: t + 49, class: 'wd'}, gc, '+ ' + parts[1]);
+        el('text', {x: cx, y: t + 66, class: 'cc'}, gc, b);
+      } else {
+        el('text', {x: cx, y: t + 42, class: 'wd'}, gc, a);
+        el('text', {x: cx, y: t + 60, class: 'cc'}, gc, b);
+      }
+      continue;
+    }
+    const x = cx - 9, y = t + 22;
+    el('rect', {class: 'mk', x, y, width: 18, height: 18, fill: kind === 'f' ? '#111' : '#fff'}, gc);
+    if (kind === 'h') el('rect', {x, y, width: 9, height: 18, fill: '#111'}, gc);
+    [a, b].forEach((s, i) => s && el('text', {x: cx, y: t + 58 + i * 13, class: 'cc' + (kind === 'e' ? ' e' : '')}, gc, s));
+  }
+});
+{
+  const t = top_(6), gc = g('c6', beings);
+  el('rect', {class: 'mk', x: 586, y: t + 22, width: 534, height: 52, fill: '#fff', 'stroke-dasharray': '4 3'}, gc);
+  el('text', {x: 853, y: t + 52, class: 'cc', 'font-size': 12}, gc, 'нет ни у одного — и снаружи этого не проверить');
+}
+
+// --- Пушкин ---
+const push = g(null); push.id = 'push'; push.classList.add('hidden');
+{
+  const gh = g('P0', push);
+  el('rect', {x: 580, y: 4, width: 546, height: 66, fill: 'transparent'}, gh);
+  el('text', {x: 586, y: 40, 'font-size': 18, 'font-weight': 700, fill: '#111'}, gh, 'Пушкин: из чего собрать');
+  el('text', {x: 586, y: 60, class: 'gl'}, gh, 'существо с его памятью — по слоям снизу вверх');
+  for (let L = 1; L <= 6; L++) {
+    const t = top_(L), gp = g('P' + L, push);
+    el('rect', {x: 580, y: t, width: 546, height: 98, fill: 'transparent'}, gp);
+    PUSH[L].forEach((s, i) => rich(s, 590, t + 40 + i * 17, 'sci', gp));
+  }
+}
+
+// --- прежние лестницы ---
+const LADH = [['um', 'ступени ума', 'лодка, 26.10'], ['muz', 'музыканты', '27.10'], ['richi', 'Ричи', 'kurs.md']];
+LADH.forEach(([id, n, v], k) => {
+  const cx = 1182 + 84 * k, gl = g('O_' + id);
+  el('rect', {x: cx - 42, y: 22, width: 84, height: 48, fill: 'transparent'}, gl);
+  el('text', {x: cx, y: 52, class: 'hn'}, gl, n);
+  el('text', {x: cx, y: 65, class: 'hv'}, gl, v);
+  Object.entries(LAD[id]).forEach(([key, lines]) => {
+    const [a, b] = key.split('-').map(Number), hi = Math.max(a, b || a), lo = Math.min(a, b || a);
+    const t = top_(hi), h = 98 * (hi - lo + 1), gc = g('O_' + id, null);
+    el('rect', {x: cx - 39, y: t + 6, width: 78, height: h - 12, fill: 'transparent', stroke: b ? '#cfcfcf' : 'none'}, gc);
+    const y0 = t + h / 2 - (lines.length - 1) * 6.5 + 4;
+    lines.forEach((s, i) => el('text', {x: cx, y: y0 + i * 13, class: 'lad', fill: s === '—' ? '#8a8a8a' : '#111'}, gc, s));
+  });
+});
+
+// --- низ ---
+const foot = g('F');
+el('rect', {x: 0, y: 670, width: 1392, height: 46, fill: 'transparent'}, foot);
+const f1 = rich('Слой {2} — кто пишет правило выбора: автор · отбор · учёба · коннектом · модель.', 0, 690, 'sci', foot);
+f1.setAttribute('font-weight', '700'); f1.id = 'f1';
+const f2 = el('text', {x: 0, y: 708, class: 'sci2', id: 'f2'}, foot, 'Закон живых миров «правило выбора — никогда» держат стенд, музыканты (с v2) и муха; в остальных правило пишет автор — они собраны руками как прототипы.');
+
+const T = {
+  L6: ['Своё сознание — каково это быть им. Открытый верх: снаружи не проверить, и теории спорят, что для него нужно.', 'Butlin, Long и др., 2023 ✅ (arXiv 2308.08708)'],
+  L5: ['Голос — языковая модель: речь, размышление словами, план. Без нижних слоёв это гомункул в колбе.', 'схема «Гомункул — три смысла»; ступень 5 лестницы ума (DECISIONS 26.10)'],
+  L4: ['Ум — убеждения о других: кому верить, кто что обещал, что говорят. Ступень 4 лестницы ума — «истории о других».', 'DECISIONS 26.10 · remeslo/miry-kanon.md'],
+  L3: ['Память — места, эпизоды, рубцы: что было, где и с кем. Делает поступок зависящим от прошлого. Ступень 3 — «память и убеждения», B в DBO.', 'DECISIONS 26.10'],
+  L2: ['Нервная система — как сигналы тела и окна становятся поступком. Главный вопрос слоя — кто пишет правило выбора: автор, отбор, учёба при жизни, коннектом или модель.', 'закон живых миров №2 — remeslo/zhivye-miry.md · stend/PRINTSIPY.md'],
+  L1: ['Тело — нужды с ценой (голод, холод, смерть), окно восприятия и набор поступков. Это дано существу, а не выбрано им. Ступени 0 и 2 лестницы ума.', 'remeslo/zhivye-miry.md, компоненты 1–2'],
+  S6: ['Butlin, Long и др. свели теории сознания — recurrent processing, global workspace, higher-order, predictive processing, attention schema — в список признаков: нынешние ИИ не сознательны, явных технических препятствий собрать признаки нет. Что нужно, по трём взглядам: устройство ума (global workspace, Baars 1988) · живое тело (Seth, «Being You», 2021; BBS, 2025) · особая физическая структура (IIT: обычный компьютер почти без Φ даже при точной модели мозга — Tononi & Koch, 2015).', 'Butlin 2023 ✅ arXiv 2308.08708 · Seth 2025 ✅ Cambridge Core · Baars, Tononi & Koch — по вторичным изложениям 🔶'],
+  S5: ['Generative agents (Park и др., 2023): память = свежесть + важность + уместность, размышления над ней, план дня. Park и др. (2024): агенты 1 052 живых людей по двухчасовым интервью отвечают на General Social Survey на 85% так же точно, как сами люди повторяют свои ответы через две недели.', 'Park 2023 ✅ (remeslo/miry-kanon.md) · Park 2024 ✅ arXiv 2411.10109'],
+  S4: ['DBO — желания · убеждения · возможности: из чего складывается поступок (Hedström, 2005). Theory of mind — приписывать себе и другим знания и желания (Premack & Woodruff, 1978: опыты с шимпанзе Сарой). Родня — BDI (Bratman, 1987): убеждения · желания · намерения; на ней думало существо в Black & White (2001).', 'Hedström ✅ (miry-kanon) · Premack & Woodruff ✅ Behavioral and Brain Sciences, 1978 · Bratman — по вторичным 🔶 · Black & White — по статье Википедии 🔶'],
+  S3: ['Эпизодическая память — о событиях, привязанных ко времени и месту (Tulving, 1972). У агентов на языковой модели что вспомнить решают свежесть, важность и уместность (Park и др., 2023).', 'Tulving — по вторичным изложениям 🔶 · Park 2023 ✅'],
+  S2: ['302 нейрона у червя C. elegans — первая полная карта связей нервной системы (White и др., 1986). 139 255 нейронов и около 50 млн синапсов у мушки (FlyWire, Nature, 2024). Около 86 млрд нейронов у человека (Azevedo и др., 2009).', 'White 1986 ✅ Phil Trans R Soc B 314 · Dorkenwald 2024 ✅ Nature 634 · Azevedo 2009 ✅ J Comp Neurol 513'],
+  S1: ['Гомеостаз — тело само держит постоянство внутренней среды (Cannon, «The Wisdom of the Body», 1932). Чувство — его голос: приятное значит «регуляция идёт хорошо», неприятное — «нехватка или опасность» (Damasio, 2018); сознание начинается в стволе мозга как чувство (Solms, 2021). Умвельт — мир, каким его дают чувства и поступки (Uexküll, 1934).', 'Cannon — по Википедии 🔶 · Damasio, Solms — по рецензиям 🔶 · Uexküll ✅ (remeslo/slovar.md)'],
+  B_stend: ['Стенд — мир 90×60, существа с мозгом из 176 чисел; поведение отбирает смерть, награды нет. Хищничество появляется само, через сотни поколений.', 'stend/PRINTSIPY.md'],
+  B_onebeing: ['One Being v1 — одно существо учится лугу: голод с ценой, окно, память мест, любопытство к неувиденному.', 'igrushki/one-being/NOTES.md'],
+  B_onetree: ['One Tree v3 — Pip, Mo и Kit у дерева на крошечной планете: дары, обещания, которые проверяет мир, дети; ум языковой модели на закате.', 'igrushki/one-tree/NOTES.md'],
+  B_muz: ['Музыканты v10 — трио Нелл, Отто, Бо: тело, уши, поступки и вкус заданы; что делать, каждый выучивает сам.', 'igrushki/muzykanty/NOTES.md'],
+  B_selo: ['Живое село v1 (проект svidetel) — 12 собирательных дворов, февраль–март 1940; каждый двор решает по нуждам, мнениям и возможностям.', 'svidetel/selo/NOTES.md'],
+  B_richi: ['Ричи — робот Reachy Mini автора: говорит изнутри себя, помнит между разговорами, реагирует телом на звук.', 'living-ai/STATE.md · living-ai/kurs.md'],
+  B_muha: ['Муха DesktopFly — чужой открытый код (MIT): цепь «надвигается тень → побег» из коннектома мухи, 668 нейронов, 1 кГц. Собрана и запущена на Маке автора 09.10.', 'app-studio/research/probes/pitomec-na-ekrane-2026-10-09/'],
+  c1_stend: ['Сытость и смерть от голода; окно — шесть клеток вокруг; пять поступков: идти к еде, есть, отнять, отдать, замереть.', 'stend/PRINTSIPY.md, I и III'],
+  c1_onebeing: ['Энергия тает быстрее в движении, слабость ниже 25, без еды смерть через 25 с; окно 70 px, ночью вдвое меньше.', 'igrushki/one-being/NOTES.md, v1'],
+  c1_onetree: ['Еда и тепло с ценой: ночной холод, сильнее зимой. Тела разные — дары: Pip видит в 2,2 раза дальше, рядом с Mo теплее, Kit строит укрытие.', 'igrushki/one-tree/NOTES.md, v1 и v3'],
+  c1_muz: ['Кости: инструмент и что достаёт рука, силы, терпение (Нелл — 3 такта, Отто — 6, Бо — 8); культура трио тоже в костях.', 'igrushki/muzykanty/NOTES.md, v10'],
+  c1_selo: ['Тело двора: сено тает по дню на корову, бедность, молоко для дома.', 'svidetel/selo/NOTES.md, v1'],
+  c1_richi: ['Настоящее тело: 9 моторов, широкоугольная камера, 4 микрофона, динамик, мозг Raspberry Pi CM4.', 'living-ai/telo.md'],
+  c1_muha: ['Тело — картинка на экране; настоящая у мухи только цепь.', 'зонд app-studio 09.10'],
+  c2_stend: ['Отбор: мозг 12 → 8 → 8, 176 чисел. Правило выбора никто не пишет — веса мутируют, остаются копии тех, кто дожил.', 'stend/PRINTSIPY.md, III–IV'],
+  c2_onebeing: ['Автор: правило написано — когда сыто или знакомые места бедны, идти к неувиденному.', 'igrushki/one-being/NOTES.md, v1'],
+  c2_onetree: ['Автор + модель: тело и поступки на правилах (смелый держит дерево, дарит голодному, спит рядом); с умом 1 план на закате пишет языковая модель.', 'igrushki/one-tree/NOTES.md, v1 и v3'],
+  c2_muz: ['Учёба: правило выбора не написано — каждый пробует поступки и запоминает, что из них вышло для него самого. Найденное правило выходит в хронику его словами.', 'DECISIONS 27.10 · igrushki/muzykanty/NOTES.md, v2'],
+  c2_selo: ['Автор: порог Грановеттера (беру, если видел берущими не меньше соседей, чем мой порог), обида и возможность по Каливасу, донос.', 'svidetel/selo/NOTES.md, v1'],
+  c2_richi: ['Автор + модель: жесты, дыхание и реакция телом на громкость и ритм — наш код на Python; что сказать, решает языковая модель.', 'living-ai/kurs.md'],
+  c2_muha: ['Коннектом: правило написала природа — цепь из карты связей настоящей мухи, от детекторов тени к гигантскому волокну побега.', 'зонд app-studio 09.10 · ведро Сада 09.10'],
+  c3_stend: ['Зачаток: три числа состояния и до восьми знакомых со счётом −4…+4 — память о фактах. Учёбы при жизни нет: веса от рождения до смерти не меняются.', 'stend/PRINTSIPY.md, III'],
+  c3_onebeing: ['Память мест: насколько хорош куст и когда был. С памятью и любопытством путь на ягоду 264 → 180 px за 4 дня; без памяти живы 7 из 12.', 'igrushki/one-being/NOTES.md, v1'],
+  c3_onetree: ['Рубцы: «взял последний, когда я голодал» и «спас мне жизнь» навсегда сдвигают доверие.', 'igrushki/one-tree/NOTES.md, v2'],
+  c3_muz: ['Таблица ожиданий: что выходило из каждого поступка в каждой ситуации; копится от вечера к вечеру.', 'igrushki/muzykanty/NOTES.md, v2 и v10'],
+  c3_selo: ['Старые обиды (земля, которую арендовал отец), счёт «видел берущими», обиды на берущих.', 'svidetel/selo/NOTES.md, v1'],
+  c3_richi: ['Помнит между разговорами — медленный слой Claude; память звука 12 с различает тишину, речь и музыку.', 'living-ai/STATE.md · living-ai/kurs.md'],
+  c3_muha: ['Нет: цепь побега — рефлекс, отвечает на то, что сейчас.', 'наше прочтение 🔶'],
+  c4_stend: ['Нет: знакомый — это счёт, а не догадка, чего он хочет.', 'stend/PRINTSIPY.md, III'],
+  c4_onebeing: ['Зачаток: одно существо доверяет руке смотрителя — брошенная ягода поднимает доверие, резкая рука роняет.', 'igrushki/one-being/NOTES.md, v1'],
+  c4_onetree: ['Доверие к каждому — с причинами; обещания (тёплые ночи, плод, укрытие), которые проверяет мир; дети наследуют половину доверия родителя.', 'igrushki/one-tree/NOTES.md, v3'],
+  c4_muz: ['Нет: слушают, но никто не моделирует других.', 'igrushki/muzykanty/NOTES.md, v10 — «Limits»'],
+  c4_selo: ['Доверие к каждому двору с причинами; страх перед новым списком; у колодца пересказывают, кто брал, — так открываются пороги других.', 'svidetel/selo/NOTES.md, v1'],
+  c4_richi: ['Зачаток: своей модели других нет — кто перед ним, держит языковая модель в разговоре. Следующая веха — отличать автора от комнаты.', 'living-ai/STATE.md'],
+  c4_muha: ['Нет.', ''],
+  c5_stend: ['Нет.', ''],
+  c5_onebeing: ['Нет: ум — правила, без языковой модели.', 'igrushki/one-being/NOTES.md'],
+  c5_onetree: ['На закате модель читает день существа словами и пишет доверие, план, предложение и мысль: «Sleep beside me tonight? I\'ll find fruit for us tomorrow.» Только пока мир на экране, раз в 2 дня, потолок 100 вызовов.', 'igrushki/one-tree/NOTES.md, v3'],
+  c5_muz: ['С v3 модель говорит голосом музыканта в паузах между пьесами — до 6 вызовов за вечер; ноты решают правила.', 'STATE.md, «Открытые узлы» · remeslo/slovar.md, «two clocks»'],
+  c5_selo: ['Нет: только правила.', 'svidetel/selo/NOTES.md'],
+  c5_richi: ['Говорит изнутри себя, речь в речь; мозг — языковая модель в облаке.', 'living-ai/STATE.md'],
+  c5_muha: ['Нет.', ''],
+  c6: ['Ни у одного из наших — ни по одной теории, которую мы знаем. И снаружи этого не проверить: даже у людей мы судим по поведению и словам.', 'наше прочтение 🔶 · Butlin и др., 2023 ✅'],
+  O_um: ['Ступени ума 0–5 — лестница со схемы лодки: что берёт в расчёт решение существа, по цене модели. Здесь каждая ступень стоит на своём слое; новое — ступень 6.', 'schemas/2026-10-26-miry-na-lodke.html · DECISIONS 26.10'],
+  O_muz: ['Кости · жизнь · голос — три слоя музыкантов: кости — тело и культура, жизнь — круг «слышит → играет → чувствует → помнит», голос — модель между пьесами.', 'schemas/2026-10-27-komnata-otvechaet-muzykoj.svg'],
+  O_richi: ['Слои Ричи — путь команды сверху вниз: железо → сервер тела → SDK → поведения → мозг → души. Памяти отдельным слоем в его карте нет.', 'living-ai/kurs.md'],
+  F: ['Закон живых миров №2: задаём тело, восприятие и набор поступков — правило выбора никогда; зазор между «мне плохо» и «я делаю» заполняет отбор или модель, но не автор. One Being, One Tree и село собраны руками как прототипы, правило в них пишет автор.', 'remeslo/zhivye-miry.md · DECISIONS 26.10 и 27.10'],
+  P0: ['Пушкин как существо — опыт-кандидат, а не план. Слои те же, что у наших существ.', 'наше прочтение 🔶'],
+  P6: ['Даже собранный целиком, это не Пушкин, а существо с его памятью: оно начнёт расходиться с оригиналом, как близнец. Путь гомункула у Гёте — родиться и пройти своё.', 'наше прочтение 🔶'],
+  P5: ['Голос и характер — из корпуса. Опора: агентов 1 052 живых людей собрали по двухчасовым интервью; на опрос они отвечают на 85% так же точно, как люди повторяют сами себя через две недели.', 'Park и др., 2024 ✅ arXiv 2411.10109'],
+  P4: ['Убеждения о других — из писем и записей разговоров.', 'наше прочтение 🔶'],
+  P3: ['«Пушкин в жизни» Вересаева — жизнь по свидетельствам современников, день за днём.', 'Вересаев, 1926–27 ✅ (издательские данные)'],
+  P2: ['Писать правило или растить — тот же выбор, что у всех наших существ (слой 2).', 'наше прочтение 🔶'],
+  P1: ['Тело и мир — из летописи жизни и писем.', 'наше прочтение 🔶']
+};
+
+// --- Пушкин: переключатель ---
+const pk = document.getElementById('pk');
+const F2_LAW = f2.textContent;
+function setF1(parts){ while (f1.firstChild) f1.removeChild(f1.firstChild); parts.forEach(([s, red]) => el('tspan', red ? {class: 'red'} : {}, f1, s)); }
+T.F0 = T.F;
+T.F1 = ['Болдино, сентябрь — декабрь 1830: дорогу на Москву закрыл холерный карантин. Опыт: существо с памятью Пушкина живёт эту осень в мире; контроль — модель с тем же корпусом без мира.', 'даты — по популярным изложениям 🔶; опыт — предложение'];
+pk.onclick = () => {
+  const on = !pk.classList.contains('on');
+  pk.classList.toggle('on', on);
+  beings.classList.toggle('hidden', on); push.classList.toggle('hidden', !on);
+  if (on) {
+    setF1([['Опыт-кандидат — «Болдинская осень»: осень ', false], ['1830', true], ['-го, карантин из-за холеры.', false]]);
+    f2.textContent = 'Существо в мире против модели с тем же корпусом, но без мира — контроль. Меряем, где они разойдутся.';
+    T.F = T.F1;
+  } else {
+    setF1([['Слой ', false], ['2', true], [' — кто пишет правило выбора: автор · отбор · учёба · коннектом · модель.', false]]);
+    f2.textContent = F2_LAW;
+    T.F = T.F0;
+  }
+};
+
+// --- подсказки ---
+const tip = document.getElementById('tip');
+function place(e){
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 16;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+document.addEventListener('mousemove', e => {
+  const el2 = e.target.closest && e.target.closest('[data-k]');
+  const d = el2 && T[el2.getAttribute('data-k')];
+  if (!d) { tip.style.display = 'none'; return; }
+  tip.innerHTML = '<div>' + d[0] + '</div>' + (d[1] ? '<div class="s">' + d[1] + '</div>' : '');
+  tip.style.display = 'block'; place(e);
+});
+document.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+</script>
+</body>
+</html>

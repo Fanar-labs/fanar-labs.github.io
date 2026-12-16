@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Attention budget · two edits to one screen</title>
+<!-- Проба мастерской Fanar Labs, 15.12.2026. Универсальная версия (слово автора: «поймёт каждый, кто заинтересуется
+     экспериментами про внимание»). Первая, учительская версия — 2026-12-15-byudzhet-vnimaniya-uchitel.html.
+     Два хода взяты из работы над FunClass и перенесены в аэропорт. Первый экран выпадает случайно из четырёх вариантов
+     (A/B). 16.12 подключён общий модуль «как выбрали другие» (social-board/social-board.js): в счёт идёт только первая попытка,
+     мерило — доля «Walk to the gate now», время — медианой. Первая попытка хранится только в этом браузере, ничего не отправляется. -->
+<style>
+:root{--paper:#F7F4EE;--ink:#14110E;--mute:#6B635A;--accent:#D93A00;--hair:#DBD4C7;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+ --app-bg:#f2f4f7;--app-ink:#1d2733;--app-line:#cfd6df;--app-blue:#2f62c4;--board:#18202b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bench{font:12.5px/1.35 system-ui,sans-serif;background:#FFF6C8;border-bottom:2px dashed #B08A00;color:#3D3214;padding:7px 16px}
+.bench a{color:#3D3214}
+main{width:min(760px,100% - 28px);margin:0 auto;padding:clamp(22px,5vw,48px) 0 60px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);display:inline-block;padding:7px 10px 6px}
+h1{font-size:clamp(34px,7vw,56px);line-height:1;letter-spacing:-.04em;margin:14px 0 8px;font-weight:800}
+.zadacha{font-size:clamp(18px,3.4vw,22px);font-weight:700;margin:0 0 16px}
+h2{font:600 11px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin:34px 0 12px;padding-top:12px;border-top:2px solid var(--ink)}
+p{margin:0 0 .8em}
+
+/* ── экран: приложение аэропорта ── */
+.ekran{border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);background:var(--app-bg);color:var(--app-ink);padding:12px;display:grid;gap:10px}
+.tablo{position:relative;background:var(--board);color:#e9edf2;border-radius:12px;padding:8px 10px;height:118px;overflow:hidden}
+.tablo .zag{font:700 10px/1 var(--mono);letter-spacing:.14em;color:#9fb0c4;margin-bottom:6px;display:block}
+.okno{height:84px;overflow:hidden;position:relative}
+.lenta{animation:lenta 9s linear infinite}
+@keyframes lenta{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.ryad{display:grid;grid-template-columns:44px minmax(0,1fr) 32px 78px;gap:6px;font:600 12.5px/21px var(--mono);border-bottom:1px solid #2b3644}
+.ryad .st{text-align:right}
+.ryad .zel{color:#7ed39b}.ryad .zhel{color:#f3c55a;animation:migat 1s steps(2) infinite}.ryad .kr{color:#ff8a73}
+@keyframes migat{50%{opacity:.35}}
+.ekran.stoit .lenta,.ekran.stoit .zhel{animation-play-state:paused}
+.pauza-slova{justify-self:end;border:0;background:none;color:var(--app-blue);font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:2px;padding:2px;margin-top:-4px}
+.pauza-ikona{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;border:1px solid #3b4757;background:#243041;color:#e9edf2;display:grid;place-items:center;padding:0;z-index:2}
+.pauza-ikona svg{width:11px;height:11px}
+.reys{border:1px solid var(--app-line);border-radius:14px;background:#fff;overflow:hidden}
+.reys header{padding:8px 13px;border-bottom:1px solid var(--app-line);font-weight:800;font-size:16px;letter-spacing:-.02em;display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px}
+.reys header span{font-weight:600;color:#56657a;font-size:14px}
+.reys .telo{padding:11px 13px 13px}
+.situ{font-size:18px;font-weight:750;line-height:1.25;margin:0 0 10px}
+.reys h3{font-size:14px;margin:0 0 7px;color:#56657a}
+.vybor{display:grid;gap:7px}
+.vybor button{text-align:left;border:1px solid var(--app-line);border-radius:10px;background:#f8fafc;padding:10px 12px;font-size:15px;font-weight:650;line-height:1.3}
+.vybor button:hover:not(:disabled){border-color:var(--app-blue)}
+.vybor button[aria-pressed=true]{background:var(--app-blue);border-color:var(--app-blue);color:#fff}
+.vybor button:disabled:not([aria-pressed=true]){opacity:.55;cursor:default}
+.ishod{margin:10px 0 0;font-size:14.5px;padding:8px 10px;background:#f8fafc;border-radius:9px;border:1px dashed #9aa8ba}
+
+/* ── под экраном ── */
+.schet{font:600 11px/1.5 var(--mono);letter-spacing:.04em;color:var(--mute);margin:14px 0 0}
+.schet b{color:var(--ink)}
+.pult{display:grid;gap:14px}
+.pereklyuch{display:grid;gap:6px}
+.pereklyuch>span{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid var(--ink);background:var(--paper);padding:7px 11px;font-size:14px;line-height:1.25;text-align:left}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.esche{justify-self:start;border:2px solid var(--ink);background:var(--accent);color:#fff;font-weight:750;padding:9px 16px;box-shadow:3px 3px 0 var(--ink)}
+.esche:hover{background:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:6px}
+th{font:600 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--mute);border-bottom:2px solid var(--ink);padding:5px 6px 5px 0}
+td{border-bottom:1px solid var(--hair);padding:6px 6px 6px 0;vertical-align:top}
+td.n{font-family:var(--mono);white-space:nowrap}
+.tablica{overflow-x:auto}
+.chestno{color:var(--mute);font-size:13.5px;margin-top:8px}
+.hody{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hody article{border:2px solid var(--ink);padding:12px 13px;background:#fff}
+.hody h3{font-size:16px;line-height:1.2;margin:0 0 6px}
+.hody .bylo{font-size:13.5px;color:var(--mute);margin:0 0 4px}
+.hody p{font-size:14.5px;line-height:1.42}
+.itog{font-weight:700;margin-top:14px}
+.ist{font-size:14px;color:var(--mute)}
+.ist a{color:var(--ink)}
+#board{--sb-line:var(--ink);--sb-radius:0;--sb-bg:#fff;--sb-accent:var(--accent);--sb-mute:var(--mute);--sb-mono:var(--mono);--sb-track:#ece6da}
+#board .sb{border-width:2px;margin-top:12px}
+@media(max-width:560px){.hody{grid-template-columns:1fr}.ekran{padding:9px}.ryad{grid-template-columns:40px minmax(0,1fr) 28px 72px;font-size:11.5px}}
+@media(prefers-reduced-motion:reduce){.lenta,.zhel{animation-play-state:paused!important}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="bench" lang="ru">Проба мастерской 15.12 · версия для всех · не выложено · первая попытка хранится только в этом браузере · <a href="2026-12-15-byudzhet-vnimaniya-uchitel.html">первая версия, учительская</a></div>
+<main>
+<span class="kicker">Workshop · Fanar Labs</span>
+<h1>Attention budget</h1>
+<p class="zadacha">You are at the airport. This is on your phone. What do you do?</p>
+
+<section class="ekran" id="ekran" aria-label="An airport app on a phone">
+ <div class="tablo">
+  <span class="zag">DEPARTURES</span>
+  <button type="button" class="pauza-ikona" id="pauzaIkona" data-chto="pause icon" aria-label="Pause the board" hidden><svg viewBox="0 0 12 12" aria-hidden="true"></svg></button>
+  <div class="okno"><div class="lenta" id="lenta"></div></div>
+ </div>
+ <button type="button" class="pauza-slova" id="pauzaSlova" data-chto="“Pause departures”">Pause departures</button>
+ <div class="reys">
+  <header>Your flight <span>Lisbon · 10:40 · Gate B12</span></header>
+  <div class="telo">
+   <div aria-live="polite"><p class="situ" id="situ"></p></div>
+   <h3 id="vopros">What do you do?</h3>
+   <div class="vybor" role="group" aria-labelledby="vopros" id="vybor">
+    <button type="button" aria-pressed="false" data-i="0">Get a coffee first</button>
+    <button type="button" aria-pressed="false" data-i="1">Walk to the gate now</button>
+   </div>
+   <p class="ishod" id="ishod" hidden aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+<p class="schet" id="schet" aria-live="polite"></p>
+<div id="board" aria-live="polite"></div>
+
+<div id="posle" hidden>
+ <h2>Change the screen and choose again</h2>
+ <div class="pult">
+  <div class="pereklyuch"><span>Flight line</span>
+   <div class="seg" role="group" aria-label="Flight line">
+    <button type="button" data-situ="a">Boarding has started.</button>
+    <button type="button" data-situ="b">Boarding closes in 12 min. Gate B12 is a 9-minute walk.</button>
+   </div></div>
+  <div class="pereklyuch"><span>Pause control</span>
+   <div class="seg" role="group" aria-label="Pause control">
+    <button type="button" data-pauza="a">Words: “Pause departures”</button>
+    <button type="button" data-pauza="b">Icon with a hidden label</button>
+   </div></div>
+  <button type="button" class="esche" id="esche">Choose again on this screen</button>
+ </div>
+ <div class="tablica"><table>
+  <thead><tr><th>#</th><th>Flight line</th><th>Pause</th><th>Seconds</th><th>Taps before choosing</th><th>Choice</th></tr></thead>
+  <tbody id="popytki"></tbody>
+ </table></div>
+ <p class="chestno">Your first screen was one of four versions, picked at random. Seconds run from the screen to your choice. Taps are anything else you pressed first. Neither one measures attention, and a second try is faster anyway: by then you know the screen. Only your first try counts. Its version, your choice and the seconds are kept in this browser only. Nothing is sent.</p>
+
+ <h2>Two edits</h2>
+ <div class="hody">
+  <article>
+   <h3>Add a signal that helps the choice</h3>
+   <p class="bylo">“Boarding has started.” → “Boarding closes in 12 min. Gate B12 is a 9-minute walk.”</p>
+   <p>The new line gives the two numbers the choice depends on. The airport is the same in both versions: only the screen tells you or keeps quiet.</p>
+  </article>
+  <article>
+   <h3>Mute a signal that competes with it</h3>
+   <p class="bylo">“Pause departures” → a pause icon</p>
+   <p>The words read like one more thing to do. Pausing still matters, because moving rows pull the eye. So the pause stays, as an icon with a label for screen readers.</p>
+  </article>
+ </div>
+ <p class="itog">One edit adds words, the other takes words away. Both decide what the screen asks of you first.</p>
+
+ <h2>Where this comes from</h2>
+ <p class="ist">Both edits come from work on funclass.games, a site of classroom games, in December 2026. There, a line about a child became “One minute left. Ana hasn’t had a turn.”, and a “Pause examples” link sat under moving game previews. This page moves the same two edits to an airport, so that anyone can try them.</p>
+ <p class="ist">The idea is older. Herbert A. Simon, 1971: “a wealth of information creates a poverty of attention.” From <a href="https://digitalcollections.library.cmu.edu/node/45427">Designing Organizations for an Information-Rich World</a>. Simon is where the idea comes from. He does not show that these two edits work.</p>
+</div>
+</main>
+
+<script src="social-board/social-board.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const SITU={a:'Boarding has started.',b:'Boarding closes in 12 min. Gate B12 is a 9-minute walk.'};
+/* мир один и тот же в обеих версиях: посадка закрывается через 12 минут, идти 9, кофе — 5 */
+const ISHOD=['The coffee takes 5 minutes. You reach the gate 2 minutes after it closes.','You reach the gate with 3 minutes to spare.'];
+const VYBOR=['Get a coffee first','Walk to the gate now'];
+const RYADY=[['10:40','LISBON','B12','BOARDING','zhel'],['10:55','VIENNA','C3','DELAYED','kr'],['11:05','RIGA','A7','ON TIME','zel'],
+ ['11:20','ATHENS','B4','ON TIME','zel'],['11:35','OSLO','C9','ON TIME','zel'],['11:50','TBILISI','A2','GATE OPEN','zel']];
+const PAUZA='<rect x="1.5" y="1" width="3" height="10" fill="currentColor"/><rect x="7.5" y="1" width="3" height="10" fill="currentColor"/>',
+ PUSK='<path d="M2.5 1 11 6 2.5 11Z" fill="currentColor"/>';
+/* первый экран — случайный из четырёх (строка × пауза), его выбирает Social Board; в счёт идёт только первая попытка.
+   Вариант — две буквы: строка рейса и пауза. Мерило — доля «Walk to the gate now», время — медианой. */
+const board=SocialBoard.create({exp:'attention-budget-1',lang:'en',variants:['aa','ab','ba','bb'],
+ choices:{gate:VYBOR[1],coffee:VYBOR[0]},
+ labels:{aa:'“Boarding has started.”, pause in words',ab:'“Boarding has started.”, pause icon',
+  ba:'“Boarding closes in 12 min…”, pause in words',bb:'“Boarding closes in 12 min…”, pause icon'}});
+let situ=board.variant[0],pauza=board.variant[1],t0=null,taps=[],vybrano=false,nomer=0,stoit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const ryady=RYADY.map(r=>`<div class="ryad"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span><span class="st ${r[4]}">${r[3]}</span></div>`).join('');
+/* вторая копия — только для бесшовной ленты, программе чтения экрана она не нужна */
+$('lenta').innerHTML=`<div>${ryady}</div><div aria-hidden="true">${ryady}</div>`;
+function knopki(){
+ document.querySelectorAll('[data-situ]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.situ==situ));
+ document.querySelectorAll('[data-pauza]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pauza==pauza));
+}
+function ekran(){
+ $('situ').textContent=SITU[situ];
+ $('pauzaSlova').hidden=pauza!='a';$('pauzaIkona').hidden=pauza!='b';
+ $('ekran').classList.toggle('stoit',stoit);
+ $('pauzaSlova').textContent=stoit?'Play departures':'Pause departures';
+ $('pauzaIkona').setAttribute('aria-label',stoit?'Play the board':'Pause the board');
+ $('pauzaIkona').querySelector('svg').innerHTML=stoit?PUSK:PAUZA;
+ knopki();
+}
+function nachat(){
+ vybrano=false;taps=[];t0=performance.now();
+ document.querySelectorAll('#vybor button').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')});
+ $('ishod').hidden=true;$('schet').textContent='';$('board').replaceChildren();
+ ekran();
+}
+/* всё, что нажато на экране до выбора, — «другие нажатия» этой попытки */
+$('ekran').addEventListener('click',e=>{
+ if(vybrano||e.target.closest('#vybor'))return;
+ const b=e.target.closest('button');if(!b)return;
+ taps.push(b.dataset.chto);
+ if(b.id=='pauzaSlova'||b.id=='pauzaIkona'){stoit=!stoit;ekran()}
+});
+document.querySelectorAll('#vybor button').forEach(b=>b.onclick=()=>{
+ if(vybrano)return;vybrano=true;nomer++;
+ /* выбор раньше, чем экран показался наполовину: время считаем от загрузки страницы,
+    и наблюдатель за экраном уже не сбросит эту попытку */
+ if(t0===null)t0=0;
+ const i=+b.dataset.i,sek=(performance.now()-t0)/1000;
+ document.querySelectorAll('#vybor button').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x==b)});
+ $('ishod').textContent=ISHOD[i];$('ishod').hidden=false;
+ const pro=taps.length?` · <b>${taps.length}</b> other ${taps.length==1?'tap':'taps'} (${[...new Set(taps)].join(', ')})`:' · no other taps';
+ $('schet').innerHTML=`This try: <b>${sek.toFixed(1)} s</b> to choose${pro}`;
+ const tr=document.createElement('tr');
+ tr.innerHTML=`<td class="n">${nomer}</td><td>${SITU[situ]}</td><td>${pauza=='a'?'words':'icon'}</td><td class="n">${sek.toFixed(1)}</td><td class="n">${taps.length}</td><td>${VYBOR[i]}</td>`;
+ $('popytki').append(tr);
+ $('posle').hidden=false;
+ board.answer($('board'),{variant:situ+pauza,choice:i?'gate':'coffee',seconds:sek,you:VYBOR[i]});
+});
+document.querySelectorAll('[data-situ]').forEach(b=>b.onclick=()=>{situ=b.dataset.situ;nachat()});
+document.querySelectorAll('[data-pauza]').forEach(b=>b.onclick=()=>{pauza=b.dataset.pauza;nachat()});
+$('esche').onclick=()=>{nachat();$('ekran').scrollIntoView({behavior:'smooth',block:'start'})};
+/* время первой попытки идёт с момента, когда экран виден */
+ekran();
+new IntersectionObserver((z,o)=>{if(z[0].isIntersecting&&t0===null){nachat();o.disconnect()}},{threshold:.5}).observe($('ekran'));
+</script>
+</body></html>

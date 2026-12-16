@@ -1,0 +1,133 @@
+/* ── the home page, mock v3 (25.11.2026). The author on v2: two equal squares read «как будто это выбор из 2… нужна какая-то более общая
+   метафора»; «как будто их очень мало»; All games — «в формате общей доски с ячейками»; «сначала покажи мне анимации, как это работает».
+   On the sketch (dizajn/2026-11-25-glavnaya-v3-ideya.svg): «Мы сразу видим механику… Да, давай делаем так»; the board on the left.
+   One wall of the classroom: the board, big, on the left; the pocket chart hangs next to it, smaller. Every game is a card in the chart, rows by
+   how it is played; the cards that fit stand up, the rest sit lower and stay in view. The card on the board leaves an empty pocket.
+   The board shows How to play first — a scheme that moves by itself, for the class; How it works, for the teacher, is on its back. ── */
+.lede{max-width:80ch}
+.cap h2{font-size:20px}
+.cap .pill.main{min-width:230px}
+.pick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,430px);gap:22px;align-items:start;padding:18px;border-radius:18px;
+  background:#ebe4d6;box-shadow:inset 0 -46px 0 -44px #cfc4ad}
+.pick .acard{display:flex;flex-direction:column}
+.pick .frame{flex:none;aspect-ratio:16/11}
+.board.live .nm small{display:none}
+@media (max-width:900px){.pick{grid-template-columns:1fr;padding:12px}.pick .frame{flex:none;aspect-ratio:16/10}}
+@media (max-width:560px){.pick{padding:8px;margin:0 -8px}.pick .frame{aspect-ratio:4/5}.pick .board:not(.live){--u:min(1cqh,1cqw)}}
+/* the pocket chart */
+.chart{border-radius:14px;padding:14px 14px 12px;color:#eaf1f8;background-color:#3c6c9c;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(20,40,70,.4),0 22px 40px -26px rgba(20,40,70,.6);display:flex;flex-direction:column;gap:4px;position:relative}
+.chart::before,.chart::after{content:"";position:absolute;top:6px;width:9px;height:9px;border-radius:50%;background:#d9ba8c;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.chart::before{left:10px}.chart::after{right:10px}
+.chart .rh{font:700 10.5px/1.2 var(--f-text);letter-spacing:.07em;text-transform:uppercase;color:#eaf1f8}
+.frow{display:grid;grid-template-columns:62px repeat(4,minmax(0,1fr));gap:6px;align-items:center}
+.frow .pc{position:relative;border:0;border-radius:4px;background:#fffdf7;color:#16201c;min-height:30px;padding:3px 3px;display:flex;align-items:center;justify-content:center;gap:3px;
+  font:700 12.5px/1.05 var(--f-text);box-shadow:0 1px 0 rgba(0,0,0,.18);transform:translateY(3px);transition:transform .16s ease,box-shadow .16s ease}
+.frow .pc svg{width:20px;height:18px;flex:none}
+.frow .pc svg *{fill:none;stroke:#16201c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.frow .pc svg .a{stroke:#d9692c}
+.frow .pc:hover{transform:translateY(1px)}
+.frow .pc[aria-pressed="true"]{transform:translateY(-3px);box-shadow:0 0 0 2.4px #d9692c,0 6px 10px -6px rgba(0,0,0,.5)}
+.chart .pc:focus-visible,.deck .gc:focus-visible{outline:3px solid #ffb97b;outline-offset:2px}
+.chart .rule{height:1px;background:rgba(255,255,255,.45);margin:8px 0 4px}
+.deck{display:flex;flex-direction:column;gap:2px}
+.drow{display:flex;flex-direction:column;gap:3px}
+.drow .rh{font-size:9.5px;opacity:.92;padding-top:4px;display:flex;justify-content:space-between}
+.pockets{position:relative;display:flex;flex-wrap:wrap;gap:12px 6px;padding:2px 0 7px}
+.pockets::after{content:"";position:absolute;left:-6px;right:-6px;bottom:0;height:15px;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.22));
+  border-top:1px solid rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(0,0,0,.18);pointer-events:none;z-index:2}
+.drow.open .pockets::after{display:none}
+.drow.open .pockets{gap:6px}
+.gc{position:relative;flex:0 0 calc(25% - 4.5px);min-width:0;border:0;border-radius:4px;background:#fffdf7;color:#16201c;height:40px;padding:3px 4px 12px;
+  font:700 12px/1.1 var(--f-text);box-shadow:0 1px 0 rgba(0,0,0,.18);transition:transform .2s ease,opacity .2s ease;z-index:1;display:flex;align-items:center;justify-content:center;text-align:center}
+.gc span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.gc i{position:absolute;right:3px;top:1px;font-style:normal;font-size:10px;color:#b04e16}
+.gc.sunk{transform:translateY(7px);opacity:.48}
+.gc:hover{transform:translateY(-2px);opacity:1}
+.gc.slot{background:transparent;box-shadow:inset 0 0 0 1.6px #fbe3d2;color:#fbe3d2;font-weight:600;opacity:1;transform:none}
+.gc.slot::before{content:"";position:absolute;inset:0;border-radius:4px;background:repeating-linear-gradient(45deg,transparent 0 5px,rgba(251,227,210,.13) 5px 7px)}
+.gc.more{background:transparent;box-shadow:inset 0 0 0 1.4px #fffdf7;color:#fffdf7}
+.chart .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:12px;line-height:1.3}
+.chart .foot b{font:700 13.5px/1.2 var(--f-text);color:#fff}
+.chart .clear{border:0;background:none;color:#eaf1f8;text-decoration:underline;text-underline-offset:3px;font:600 12.5px/1 var(--f-text);padding:4px 0;flex:none}
+.chart .clear:disabled{opacity:0;pointer-events:none}
+/* the shelf */
+.plate .pager{display:inline-flex;align-items:center;gap:6px}
+.plate .pager .pill{padding:6px 12px}
+.plate .count{font:600 14px/1 var(--f-text);color:#2c2418;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.spin svg{width:22px;height:22px;transition:transform 1.1s cubic-bezier(.17,.67,.21,1)}
+.spin svg .s1{fill:#fbe3d2}.spin svg .s2{fill:#e3efe9}
+.spin svg .o{fill:none;stroke:currentColor;stroke-width:1.6}
+.plate .flipb[aria-pressed="true"]{box-shadow:0 0 0 2px #d9692c,0 2px 0 var(--edge)}
+/* the big wheel: about a second; a tap on it stops it at once */
+.board .wheel{position:absolute;inset:0;display:none;place-items:center;background:var(--bg);z-index:5;cursor:pointer}
+.board .wheel.on{display:grid}
+.board .wheel svg{position:absolute;top:6%;height:88%;left:50%;transform:translateX(-50%);width:auto;aspect-ratio:212/220;overflow:visible}
+.board .wheel .rot{transform-origin:100px 100px;transition:transform 1.15s cubic-bezier(.12,.7,.18,1)}
+.board .wheel .seg1{fill:color-mix(in srgb,var(--d) 22%,var(--bg))}.board .wheel .seg2{fill:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.board .wheel .ln{stroke:var(--c);stroke-width:.8;fill:none}
+.board .wheel text{fill:var(--c);font:700 8.2px var(--f-text)}
+.board .wheel .hub{fill:var(--mk)}
+.board .wheel .ptr{fill:var(--c)}
+/* the board: front — How to play for the class; back — How it works for the teacher; live — the game on the projector */
+.board .nm small{font:700 calc(var(--u)*2.5)/1 var(--f-text);letter-spacing:.08em;text-transform:uppercase;opacity:.6;white-space:nowrap;flex:none}
+.board:not(.back):not(.live) .gline,.board:not(.back):not(.live) .gsteps,.board:not(.back):not(.live) .gtags{display:none}
+.board.back .howp,.board.live .howp{display:none}
+.board.back .gtags{display:flex}
+.howp{position:absolute;left:calc(var(--u)*4.5);right:calc(var(--u)*4.5);top:calc(var(--u)*14);bottom:calc(var(--u)*5);display:grid;grid-template-columns:1.15fr 1fr;gap:calc(var(--u)*4);align-items:center}
+.howp .sch{height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.howp .sch svg{width:100%;height:100%;max-height:100%;overflow:visible}
+.howp .bline{font-size:calc(var(--u)*3.2);line-height:1.3;opacity:.8;margin:0 0 calc(var(--u)*2.4)}
+.ksteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:calc(var(--u)*1.8)}
+.ksteps li{display:flex;gap:calc(var(--u)*2);align-items:center;padding:calc(var(--u)*1.5) calc(var(--u)*2);border-radius:calc(var(--u)*1.8);
+  font-size:calc(var(--u)*4.1);font-weight:var(--fw);line-height:1.15;box-shadow:inset 0 0 0 max(1.5px,calc(var(--u)*.35)) transparent;transition:box-shadow .25s,background .25s}
+.ksteps li .k{flex:none;width:calc(var(--u)*5.4);height:calc(var(--u)*5.4);border-radius:50%;background:var(--d);color:var(--bg);display:grid;place-items:center;font:700 calc(var(--u)*3)/1 var(--f-text)}
+.ksteps li.on{box-shadow:inset 0 0 0 max(2px,calc(var(--u)*.45)) var(--d);background:color-mix(in srgb,var(--d) 9%,transparent)}
+@media (max-width:560px){.howp{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:calc(var(--u)*2);top:calc(var(--u)*13)}.ksteps li{font-size:calc(var(--u)*3.6)}.howp .bline{display:none}}
+.board.turn{animation:turn .32s ease}
+@keyframes turn{0%{transform:perspective(900px) rotateY(0)}49%{transform:perspective(900px) rotateY(90deg)}51%{transform:perspective(900px) rotateY(-90deg)}100%{transform:perspective(900px) rotateY(0)}}
+/* the schemes: one SVG per kind of game; the step (data-s 0–2) moves its parts */
+.sch svg .ink{fill:none;stroke:var(--c);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sch svg .thin{fill:none;stroke:color-mix(in srgb,var(--c) 45%,transparent);stroke-width:1.1;stroke-linecap:round}
+.sch svg .fillc{fill:var(--c)}
+.sch svg .acc{fill:var(--d)}
+.sch svg .accs{fill:none;stroke:var(--d);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sch svg .bgf{fill:var(--bg)}
+.sch svg .soft{fill:color-mix(in srgb,var(--c) 8%,transparent)}
+.sch svg text{fill:var(--c);font-family:var(--f-text);font-weight:800}
+.sch svg text.ac{fill:var(--bg)}
+.sch svg .dot{fill:var(--c);transition:transform .9s cubic-bezier(.4,.1,.3,1),fill .3s,opacity .3s}
+.sch svg .pop{opacity:0;transition:opacity .3s}
+.sch svg .mv{transition:transform .9s cubic-bezier(.4,.1,.3,1),opacity .3s}
+/* states: s0 — nothing yet; s1, s2, s3 — steps 1, 2, 3 (the step lights up with its own movement) */
+.sch:is([data-s="1"],[data-s="2"],[data-s="3"]) .dot:not(.dot2),.sch:is([data-s="2"],[data-s="3"]) .dot2{transform:translate(var(--x),var(--y))}
+.sch:is([data-s="1"],[data-s="2"],[data-s="3"]) .m1,.sch:is([data-s="2"],[data-s="3"]) .m2,.sch[data-s="3"] .m3{transform:translate(var(--x),var(--y))}
+.sch:is([data-s="1"],[data-s="2"],[data-s="3"]) .on1,.sch:is([data-s="2"],[data-s="3"]) .on2,.sch[data-s="3"] .on3,.sch[data-s="1"] .only1,
+.sch:is([data-s="0"],[data-s="2"],[data-s="3"]) .not1,.sch:is([data-s="0"],[data-s="1"]) .upto1,.sch:is([data-s="0"],[data-s="1"],[data-s="2"]) .upto2{opacity:1}
+.sch[data-s="3"] .dim{fill:color-mix(in srgb,var(--c) 28%,transparent)}
+.sch .draw{stroke-dasharray:240;stroke-dashoffset:240;transition:stroke-dashoffset 1.6s ease}
+.sch:is([data-s="2"],[data-s="3"]) .draw{stroke-dashoffset:0}
+.sch .wave{transform-box:fill-box;transform-origin:0 100%}
+.sch[data-s="2"] .wave{animation:wave .6s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-22deg)}to{transform:rotate(18deg)}}
+.sch .jump{transform-box:fill-box;animation:jump .9s ease-in-out infinite}
+@keyframes jump{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.sch .arms{transform-box:fill-box;transform-origin:50% 0;animation:arms .9s ease-in-out infinite}
+@keyframes arms{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-1)}}
+.sch .breathe{transform-box:fill-box;transform-origin:50% 50%;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(.7)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.sch .jump,.sch .arms,.sch .breathe,.sch[data-s="1"] .wave{animation:none}.sch svg .dot,.sch svg .mv{transition:none}}
+/* word games on the projector: the word card, eyes closed, my words */
+.play .wordc{flex:1;border:max(2px,calc(var(--u)*.45)) solid var(--d);border-radius:calc(var(--u)*2.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);text-align:center;padding:calc(var(--u)*2)}
+.play .wordc b{font:800 calc(var(--u)*10)/1.05 var(--f-display)}
+.play .wordc span{font-size:calc(var(--u)*3.4);opacity:.8}
+.play .wordc.eyes b{color:var(--d)}
+.play .mine{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*1.4)}
+.play .mine textarea{flex:1;font:500 calc(var(--u)*3)/1.35 var(--f-text);border-radius:calc(var(--u)*1.6);border:2px solid color-mix(in srgb,var(--c) 40%,transparent);background:transparent;color:var(--c);padding:calc(var(--u)*1.6);resize:none}
+.play .mine span{font-size:calc(var(--u)*2.8);opacity:.8}
+.play .two{flex:1;display:grid;grid-template-rows:1.3fr 1fr;gap:calc(var(--u)*2)}
+.play .two .teams b{font-size:calc(var(--u)*11)}
+/* phones: the chart gets three cards a row; the icons on the setting cards step aside for the words */
+@media (max-width:560px){.frow{grid-template-columns:58px repeat(4,minmax(0,1fr));gap:4px}.frow .pc svg{display:none}.frow .pc{font-size:12px}
+  .gc{flex-basis:calc(33.333% - 4px);font-size:11.5px}.chart{padding:12px 10px 10px}}

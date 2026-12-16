@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="1400" height="980" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A6FA5"/></marker></defs>
+<rect width="1400" height="980" fill="#FBF9F4"/>
+<text x="30" y="42" font-size="24" fill="#222" font-weight="700" text-anchor="start" >Созвездие игры — старт карты для любой игры (скелет, до сборки)</text>
+<text x="30" y="68" font-size="14.5" fill="#555" font-weight="400" text-anchor="start" >Открыл игру — карта показывает, из чего она сделана: снизу механика, посередине динамика, сверху чувство; стрелки — «может вызвать». Данные — настоящие.</text>
+<rect x="30" y="84" width="1340" height="640" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1.5"/>
+<rect x="42" y="96" width="252" height="616" rx="9" fill="#F7F4EE" stroke="#E2DCCF"/>
+<text x="56" y="120" font-size="11" fill="#888" font-weight="700" text-anchor="start" letter-spacing="1">ОГЛАВЛЕНИЕ</text>
+<text x="56" y="144" font-size="12.5" fill="#222" font-weight="600" text-anchor="start" >▸ pattern · 623</text>
+<text x="70" y="160" font-size="10.5" fill="#999" font-weight="400" text-anchor="start" >по семьям, как сейчас</text>
+<text x="56" y="190" font-size="12.5" fill="#222" font-weight="600" text-anchor="start" >▾ игры каталога · 609</text>
+<text x="70" y="206" font-size="10.5" fill="#999" font-weight="400" text-anchor="start" >из чего их собрали авторы каталога</text>
+<rect x="56" y="216" width="224" height="24" rx="6" fill="#fff" stroke="#CFC8BA"/>
+<text x="66" y="232" font-size="11" fill="#aaa" font-weight="400" text-anchor="start" >искать игру</text>
+<text x="70" y="262" font-size="12" fill="#222" font-weight="400" text-anchor="start" >Chess</text>
+<text x="276" y="262" font-size="11" fill="#999" font-weight="400" text-anchor="end" >99</text>
+<text x="70" y="284" font-size="12" fill="#222" font-weight="400" text-anchor="start" >Minecraft</text>
+<text x="276" y="284" font-size="11" fill="#999" font-weight="400" text-anchor="end" >53</text>
+<text x="70" y="306" font-size="12" fill="#222" font-weight="400" text-anchor="start" >Civilization</text>
+<text x="276" y="306" font-size="11" fill="#999" font-weight="400" text-anchor="end" >54</text>
+<text x="70" y="328" font-size="12" fill="#222" font-weight="400" text-anchor="start" >Super Mario</text>
+<text x="276" y="328" font-size="11" fill="#999" font-weight="400" text-anchor="end" >42</text>
+<text x="70" y="350" font-size="12" fill="#222" font-weight="400" text-anchor="start" >Poker</text>
+<text x="276" y="350" font-size="11" fill="#999" font-weight="400" text-anchor="end" >34</text>
+<rect x="62" y="359" width="218" height="19" rx="4" fill="#E7EEF8"/>
+<text x="70" y="372" font-size="12" fill="#222" font-weight="700" text-anchor="start" >Asteroids</text>
+<text x="276" y="372" font-size="11" fill="#999" font-weight="400" text-anchor="end" >31</text>
+<text x="70" y="394" font-size="12" fill="#222" font-weight="400" text-anchor="start" >The Legend of Zelda</text>
+<text x="276" y="394" font-size="11" fill="#999" font-weight="400" text-anchor="end" >24</text>
+<text x="70" y="416" font-size="12" fill="#222" font-weight="400" text-anchor="start" >Space Invaders</text>
+<text x="276" y="416" font-size="11" fill="#999" font-weight="400" text-anchor="end" >18</text>
+<text x="70" y="438" font-size="12" fill="#222" font-weight="400" text-anchor="start" >Monopoly</text>
+<text x="276" y="438" font-size="11" fill="#999" font-weight="400" text-anchor="end" >18</text>
+<text x="70" y="460" font-size="12" fill="#222" font-weight="400" text-anchor="start" >Portal</text>
+<text x="276" y="460" font-size="11" fill="#999" font-weight="400" text-anchor="end" >15</text>
+<text x="70" y="482" font-size="12" fill="#222" font-weight="400" text-anchor="start" >Tetris</text>
+<text x="276" y="482" font-size="11" fill="#999" font-weight="400" text-anchor="end" >7</text>
+<text x="70" y="508" font-size="10.5" fill="#999" font-weight="400" text-anchor="start" >… сортировка — по числу pattern</text>
+<rect x="56" y="528" width="224" height="64" rx="7" fill="#FFFDF7" stroke="#f0dfb8"/>
+<text x="66" y="548" font-size="10.5" fill="#8a5d10" font-weight="400" text-anchor="start" >Наш разбор: «Пример — Papers, Please»</text>
+<text x="66" y="564" font-size="10.5" fill="#8a5d10" font-weight="400" text-anchor="start" >— в каталоге этой игры нет, разбор</text>
+<text x="66" y="580" font-size="10.5" fill="#8a5d10" font-weight="400" text-anchor="start" >Клода по памяти об игре (🔶)</text>
+<rect x="310" y="96" width="1050" height="616" rx="9" fill="#FCFBF8" stroke="#E2DCCF"/>
+<text x="324" y="122" font-size="20" fill="#222" font-weight="700" text-anchor="start" >Asteroids</text>
+<text x="430" y="122" font-size="12" fill="#777" font-weight="400" text-anchor="start" >по каталогу: 31 pattern · стрелок между ними 24 · конфликтов 1</text>
+<rect x="1134" y="104" width="212" height="28" rx="7" fill="#C98A1E"/>
+<text x="1240" y="123" font-size="12" fill="#fff" font-weight="700" text-anchor="middle" >сделать примером → новая игра</text>
+<text x="324" y="160" font-size="10.5" fill="#7A5BA6" font-weight="700" text-anchor="start" letter-spacing=".4">ЧУВСТВО · aesthetics — что испытывает игрок</text>
+<text x="324" y="280" font-size="10.5" fill="#4d6b3c" font-weight="700" text-anchor="start" letter-spacing=".4">ДИНАМИКА · dynamics — что происходит в игре</text>
+<text x="324" y="470" font-size="10.5" fill="#4A6FA5" font-weight="700" text-anchor="start" letter-spacing=".4">МЕХАНИКА · mechanics — что кладут руками</text>
+<path d="M1139.0 290 C 1139.0 247.0, 383.0 247.0, 383.0 204" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M509.0 480 C 509.0 454, 635.0 454, 635.0 480" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M509.0 480 C 509.0 454, 887.0 454, 887.0 480" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M509.0 480 C 509.0 402.0, 761.0 402.0, 761.0 324" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M1265.0 324 C 1265.0 402.0, 761.0 402.0, 761.0 480" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M761.0 480 C 761.0 436.0, 635.0 436.0, 635.0 392" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M1013.0 480 C 1013.0 454, 635.0 454, 635.0 480" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M635.0 290 C 635.0 264, 887.0 264, 887.0 290" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M635.0 290 C 635.0 247.0, 383.0 247.0, 383.0 204" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M383.0 480 C 383.0 402.0, 509.0 402.0, 509.0 324" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M383.0 514 C 383.0 531.0, 383.0 531.0, 383.0 548" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M383.0 480 C 383.0 402.0, 383.0 402.0, 383.0 324" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M383.0 480 C 383.0 402.0, 1013.0 402.0, 1013.0 324" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M383.0 480 C 383.0 342.0, 383.0 342.0, 383.0 204" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M887.0 480 C 887.0 454, 635.0 454, 635.0 480" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M1265.0 480 C 1265.0 402.0, 761.0 402.0, 761.0 324" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M887.0 290 C 887.0 247.0, 383.0 247.0, 383.0 204" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M383.0 358 C 383.0 281.0, 383.0 281.0, 383.0 204" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M383.0 290 C 383.0 264, 509.0 264, 509.0 290" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M383.0 290 C 383.0 247.0, 383.0 247.0, 383.0 204" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M383.0 290 C 383.0 247.0, 509.0 247.0, 509.0 204" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M509.0 358 C 509.0 281.0, 383.0 281.0, 383.0 204" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M1013.0 290 C 1013.0 247.0, 509.0 247.0, 509.0 204" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M509.0 548 C 509.0 531.0, 1139.0 531.0, 1139.0 514" stroke="#4A6FA5" stroke-width="1.2" fill="none" opacity=".55" marker-end="url(#ar)"/>
+<path d="M635.0 565.0 L 383.0 187.0" stroke="#C0392B" stroke-width="1.4" fill="none" opacity=".6" stroke-dasharray="5 4"/>
+<rect x="324" y="170" width="118" height="34" rx="7" fill="#fff" stroke="#7A5BA6" stroke-width="2"/>
+<text x="332" y="185" font-size="11" fill="#222" font-weight="700" text-anchor="start" >Tension</text>
+<text x="332" y="198" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Напряжение</text>
+<rect x="450" y="170" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="458" y="185" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Unwinnable Games</text>
+<text x="458" y="198" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Игры без победы</text>
+<rect x="576" y="170" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="584" y="185" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Temporal Consis…</text>
+<text x="584" y="198" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Согласованность вр…</text>
+<rect x="324" y="290" width="118" height="34" rx="7" fill="#fff" stroke="#4d6b3c" stroke-width="2"/>
+<text x="332" y="305" font-size="11" fill="#222" font-weight="700" text-anchor="start" >Player Eliminat…</text>
+<text x="332" y="318" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Выбывание игрока</text>
+<rect x="450" y="290" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="458" y="305" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Game Over</text>
+<text x="458" y="318" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Игра окончена</text>
+<rect x="576" y="290" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="584" y="305" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Life Penalties</text>
+<text x="584" y="318" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Штраф потерей жизни</text>
+<rect x="702" y="290" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="710" y="305" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Multiplayer Gam…</text>
+<text x="710" y="318" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Игры на несколько …</text>
+<rect x="828" y="290" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="836" y="305" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Penalties</text>
+<text x="836" y="318" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Штрафы</text>
+<rect x="954" y="290" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="962" y="305" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Survive</text>
+<text x="962" y="318" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Выжить</text>
+<rect x="1080" y="290" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="1088" y="305" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Evade</text>
+<text x="1088" y="318" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Уклониться</text>
+<rect x="1206" y="290" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="1214" y="305" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Handles</text>
+<text x="1214" y="318" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Игровые имена</text>
+<rect x="324" y="358" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="332" y="373" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Performance Unc…</text>
+<text x="332" y="386" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Неопределённость и…</text>
+<rect x="450" y="358" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="458" y="373" font-size="11" fill="#222" font-weight="600" text-anchor="start" >PvE</text>
+<text x="458" y="386" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Игрок против среды</text>
+<rect x="576" y="358" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="584" y="373" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Social Rewards</text>
+<text x="584" y="386" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Социальные награды</text>
+<rect x="702" y="358" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="710" y="373" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Algorithmic Age…</text>
+<text x="710" y="386" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Персонажи на алгор…</text>
+<rect x="828" y="358" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="836" y="373" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Pay to Play</text>
+<text x="836" y="386" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Платный доступ</text>
+<rect x="954" y="358" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="962" y="373" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Public Player S…</text>
+<text x="962" y="386" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Открытая статистик…</text>
+<rect x="1080" y="358" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="1088" y="373" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Repetitive Game…</text>
+<text x="1088" y="386" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Повторяющиеся дейс…</text>
+<rect x="324" y="480" width="118" height="34" rx="7" fill="#fff" stroke="#4A6FA5" stroke-width="2"/>
+<text x="332" y="495" font-size="11" fill="#222" font-weight="700" text-anchor="start" >Lives</text>
+<text x="332" y="508" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Жизни</text>
+<rect x="450" y="480" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="458" y="495" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Game Servers</text>
+<text x="458" y="508" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Игровые серверы</text>
+<rect x="576" y="480" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="584" y="495" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Game Worlds</text>
+<text x="584" y="508" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Игровые миры</text>
+<rect x="702" y="480" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="710" y="495" font-size="11" fill="#222" font-weight="600" text-anchor="start" >High Score Lists</text>
+<text x="710" y="508" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Таблицы рекордов</text>
+<rect x="828" y="480" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="836" y="495" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Mediated Gamepl…</text>
+<text x="836" y="508" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Игра через систему</text>
+<rect x="954" y="480" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="962" y="495" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Levels</text>
+<text x="962" y="508" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Уровни</text>
+<rect x="1080" y="480" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="1088" y="495" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Movement</text>
+<text x="1088" y="508" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Перемещение</text>
+<rect x="1206" y="480" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="1214" y="495" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Non-Diegetic Fe…</text>
+<text x="1214" y="508" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Вне мира игры</text>
+<rect x="324" y="548" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="332" y="563" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Non-Localized R…</text>
+<text x="332" y="576" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Ресурсы без места</text>
+<rect x="450" y="548" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="458" y="563" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Warp Zones</text>
+<text x="458" y="576" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Зоны переноса</text>
+<rect x="576" y="548" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="584" y="563" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Game Pauses</text>
+<text x="584" y="576" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Паузы</text>
+<rect x="702" y="548" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="710" y="563" font-size="11" fill="#222" font-weight="600" text-anchor="start" >God Views</text>
+<text x="710" y="576" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Вид свыше</text>
+<rect x="828" y="548" width="118" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<text x="836" y="563" font-size="11" fill="#222" font-weight="600" text-anchor="start" >Hotseating</text>
+<text x="836" y="576" font-size="9.5" fill="#777" font-weight="400" text-anchor="start" >Ход за одним экран…</text>
+<text x="324" y="700" font-size="11" fill="#777" font-weight="400" text-anchor="start" >толстая рамка — узел игры (4+ стрелок): Tension, Lives, Player Elimination · щелчок по любому — прогулка от него, как сейчас</text>
+<text x="30" y="762" font-size="15" fill="#222" font-weight="700" text-anchor="start" >Что меняется</text>
+<text x="30" y="788" font-size="13" fill="#333" font-weight="400" text-anchor="start" >1. Карта открывается с созвездия текущей игры: твоей, примера или игры каталога. У каждой игры — своя прогулка: переключил вкладку игры — карта сменилась.</text>
+<text x="30" y="810" font-size="13" fill="#333" font-weight="400" text-anchor="start" >2. Созвездие читается снизу вверх, как MDA: кладут механику (Lives) → она вызывает динамику (Player Elimination) → игрок испытывает чувство (Tension).</text>
+<text x="30" y="832" font-size="13" fill="#333" font-weight="400" text-anchor="start" >3. Слева второй раздел оглавления — «игры каталога · 609»: открыть любую и увидеть, из чего её собрали авторы каталога (✅ их ссылки).</text>
+<text x="30" y="854" font-size="13" fill="#333" font-weight="400" text-anchor="start" >4. «Сделать примером» — новая вкладка-игра с этими pattern; главное действие пусто — Клод предложит при ⚡. Можно убрать лишнее до генерации.</text>
+<text x="30" y="876" font-size="13" fill="#333" font-weight="400" text-anchor="start" >5. Честность: каталог упоминает игры как примеры, а не разбирает их целиком. У Tetris всего 7 pattern, у Space Invaders есть Game Servers — шум.</text>
+<text x="30" y="898" font-size="13" fill="#333" font-weight="400" text-anchor="start" >   Наш разбор (Papers, Please) полнее, но это наше прочтение (🔶). Лучшее сочетание: pattern из каталога + свой разбор по 9 шагам + сверка с разборами разработчиков.</text>
+<text x="30" y="940" font-size="11" fill="#999" font-weight="400" text-anchor="start" >Источник: каталог Бьорка и Холопайнена (gdp.cse.chalmers.se) — у каждого pattern раздел Examples со ссылками на игры; созвездие — обратный взгляд: игра → её pattern.</text>
+</svg>

@@ -1,0 +1,16 @@
+/* ── v5 (26.11.2026): the game wall is the first screen, whole — no header, no menu, no title above it; the menu, the title and the text
+   come right under it. Author: «заголовок, да, и менюшка… А зачем это? Давай поставим это вниз. Давай попробуем сделать из этого реально
+   редактор». Canon: Site Builders 1.0, step 5 — the widget on the whole first screen «без хедера», a full-screen widget that scrolls
+   inside («в редакторе мы скроллим внутри редактора», knowledge-base/site-builders/09-zapis-shag-05.md §5); step 3 §2.1 — «забрать весь
+   фокус на сам сервис»; 2.0 — «на каждой странице виджет встречает сразу» (site-builders-2/90-sravnenie-1-i-2.md). ── */
+body{padding-block:12px 48px}
+.tool.first{max-width:1400px;margin:0 auto 28px;height:calc(100svh - 24px);min-height:560px;display:flex;flex-direction:column}
+.tool.first .pick{flex:1;min-height:0;display:flex;align-self:stretch;width:100%}
+.tool.first .acard.wall{flex:1;min-height:0;display:flex;flex-direction:column}
+.tool.first .wallin{flex:1;min-height:0;grid-template-rows:minmax(0,1fr)}
+.tool.first .pick .frame{min-height:0;height:100%}
+.tool.first .chart{overflow:auto;min-height:0;overscroll-behavior:contain;scrollbar-width:thin}
+.tool.first .plate .home{margin-left:auto;font:700 13px/1 var(--f-text);color:#2c2418;text-decoration:none;opacity:.75;display:inline-flex;align-items:center;gap:6px}
+.tool.first .plate .home:hover{opacity:1;text-decoration:underline}
+.tool.first .plate .fmt{margin-left:0}
+@media (max-width:900px){.tool.first{height:auto;min-height:0}.tool.first .chart{overflow:visible}.tool.first .pick .frame{height:auto}}

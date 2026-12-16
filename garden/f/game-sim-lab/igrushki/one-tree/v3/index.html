@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>One Tree v3</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #0e1220; overflow: hidden; font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif; color: #ddd; }
+  #bar { height: 28px; box-sizing: border-box; padding: 6px 8px; font-size: 12px; background: #1c2029; white-space: nowrap; overflow: hidden; }
+  #knopki { float: right; }
+  #bar button { font-size: 11px; background: #2c313a; color: #ddd; border: 1px solid #555; margin-left: 4px; cursor: pointer; }
+  #bar button.on { background: #6a5520; border-color: #c9a24e; }
+  #scena { display: flex; justify-content: center; }
+  canvas { display: block; cursor: crosshair; }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="bar"><span id="knopki"><button id="bdom">＋ shelter</button></span><span id="hint">Beings who need each other, one old tree, a tiny planet. Click the ground: drop a fruit · click a being: listen · ＋ shelter, then the ground</span></div>
+<div id="scena"><canvas id="c" width="700" height="472"></canvas></div>
+<script>
+(function () {
+  var cv = document.getElementById('c'), g = cv.getContext('2d');
+  var W = 700, H = 472, CX = 350, CY = 236, RP = 140, TPS = 30, DT = 1 / TPS, Z = 1.12;   // Z — only the picture is closer; the world keeps its size
+  var INSIDE = window.parent !== window;
+  var OLD = -Math.PI / 2, START = 0.15, MAXTREES = 8, MAXBEINGS = 6;
+  var FIRST = [['Pip', [224, 162, 74], 'finder'], ['Mo', [143, 176, 216], 'warm'], ['Kit', [196, 150, 210], 'builder']];
+  var KIDS = ['Lu', 'Bo', 'Ri', 'Fen', 'Ash', 'Ty', 'Nim', 'Oro'];
+  var GIFT = { finder: 'finder — sees fruit far away', warm: 'warm — whoever sleeps beside it hardly feels the cold', builder: 'builder — can build a shelter' };
+  var GIVE = { warm: 'warm nights beside you', food: 'fruit', shelter: 'nights in my shelter' }, WANT = { warm: 'warm nights beside me', food: 'fruit', shelter: 'nights in your shelter' }, NOUN = { warm: 'warm nights', food: 'fruit', shelter: 'nights in a shelter' };
+  function nn(x) { return x.n + ' ' + (x.n === 1 ? { warm: 'warm night', food: 'fruit', shelter: 'night in a shelter' }[x.type] : NOUN[x.type]); }
+
+  // knobs live here and survive sbros(); um = 1 — a language model thinks at dusk (only while the world is watched, under the ceiling)
+  var P = { metab: 1.0, rost: 14, okno: 160, den: 60, god: 8, bedy: 1, semena: 0.3, rubcy: 1, chuzhak: 10, deti: 1, um: 1, dumat: 2, potolok: 100 };
+
+  var rng, takt, trees, seeds, drops, shelters, beings, deals, stars, stormT, droughtT, nightsTogether, lastHuddleNight, firsts, seasonWas;
+  var treeSeq, beingSeq, dealSeq, strangerCame, kidNo, births, calls, kept, broken, bornN, quietSaid, dawnDay;
+  var placing = false, paused = false, speed = 1, dayByDay = false, lastDraw = -1e9;
+
+  function mulberry32(a) {
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function rnd(a, b) { return a + rng() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function wrap(a) { while (a > Math.PI) a -= 2 * Math.PI; while (a < -Math.PI) a += 2 * Math.PI; return a; }
+  function sd(a, b) { return Math.abs(wrap(a - b)) * RP; }            // distance along the ground, px
+  function r1(v) { return Math.round(v * 10) / 10; }
+
+  // ── time: the planet turns (day and night), and goes round its sun (summer and winter)
+  function dayLen() { return P.den * TPS; }
+  function clock() { return takt + START * dayLen(); }
+  function dayNo() { return Math.floor(clock() / dayLen()) + 1; }
+  function sunAng() { return OLD - Math.PI / 2 + 2 * Math.PI * clock() / dayLen(); }
+  function light(th) { return Math.max(0, Math.cos(th - sunAng())); }
+  function yearPhase() { return (clock() / dayLen() / P.god) % 1; }
+  function summer() { return 0.5 + 0.5 * Math.cos(2 * Math.PI * yearPhase()); }
+  function seasonName() {
+    var s = summer(), rising = Math.sin(2 * Math.PI * yearPhase()) < 0;
+    return s > 0.66 ? 'summer' : s < 0.33 ? 'winter' : rising ? 'spring' : 'autumn';
+  }
+  function yearNo() { return Math.floor(clock() / dayLen() / P.god) + 1; }
+  function when() { return seasonName() + ' of year ' + yearNo(); }
+  function grow() { return 0.45 + 0.55 * summer(); }
+  function live() { return performance.now() - lastDraw < 1500; }    // the world is being watched (a series draws nothing — no model calls)
+
+  var MIR = window.MIR = {
+    tps: TPS,
+    dlina: 28800,         // two years of 8 days × 60 s
+    takt: 0,
+    ruchki: [
+      { id: 'metab', nazv: 'hunger — how fast food runs out', min: 0.3, max: 2.5, shag: 0.1, znach: 1.0 },
+      { id: 'rost', nazv: 'trees — fruits a grown tree can ripen per minute in full light and summer', min: 1, max: 30, shag: 1, znach: 14 },
+      { id: 'okno', nazv: 'window — how far a being sees along the ground, px (half at night; a finder sees much further)', min: 40, max: 440, shag: 10, znach: 160 },
+      { id: 'den', nazv: 'day length, s', min: 30, max: 180, shag: 10, znach: 60 },
+      { id: 'god', nazv: 'year length, days', min: 2, max: 20, shag: 1, znach: 8 },
+      { id: 'bedy', nazv: 'troubles — how often storms and droughts come (0 = never)', min: 0, max: 3, shag: 0.5, znach: 1 },
+      { id: 'semena', nazv: 'seeds — chance a fruit eaten drops a seed that may grow (0 = no new trees)', min: 0, max: 0.6, shag: 0.05, znach: 0.3 },
+      { id: 'rubcy', nazv: 'scars — big events are never forgotten (1 on, 0 off)', min: 0, max: 1, shag: 1, znach: 1 },
+      { id: 'chuzhak', nazv: 'stranger — the day the builder lands (0 = never)', min: 0, max: 30, shag: 1, znach: 10 },
+      { id: 'deti', nazv: 'children — a close, well-fed pair may have one a year (1 on, 0 off)', min: 0, max: 1, shag: 1, znach: 1 },
+      { id: 'um', nazv: 'mind — 1: a language model thinks at dusk (only while watched), 0: rules', min: 0, max: 1, shag: 1, znach: 1 },
+      { id: 'dumat', nazv: 'the model thinks every N days', min: 1, max: 8, shag: 1, znach: 2 },
+      { id: 'potolok', nazv: 'ceiling — model calls per run, then rules', min: 0, max: 400, shag: 10, znach: 100 }
+    ],
+    ustanovit: function (id, znach) { if (id in P) P[id] = +znach; },
+    sbros: function (sid) { reset(sid); },
+    shag: function () { step(); },
+    risovat: function () { lastDraw = performance.now(); draw(); },
+    izmery: function () {
+      var al = beings.filter(function (b) { return b.alive && b.came; });
+      var pr = pairs(), warm = pr.length ? Math.max.apply(null, pr.map(mutual)) : 0, cold = pr.length ? Math.min.apply(null, pr.map(mutual)) : 0;
+      return [
+        { id: 'kept', nazv: 'promises kept', znach: kept },
+        { id: 'broken', nazv: 'promises broken', znach: broken },
+        { id: 'born', nazv: 'children born', znach: bornN },
+        { id: 'alive', nazv: 'beings alive', znach: al.length },
+        { id: 'warm', nazv: 'the warmest pair: mutual trust, −1…1', znach: r1(warm) },
+        { id: 'cold', nazv: 'the coldest pair: mutual trust, −1…1', znach: r1(cold) }
+      ];
+    },
+    sobytiya: [],
+    vybrano: null,
+    pokazat: function (id) {
+      var b = byId(id); if (!b) return null;
+      var lines = [
+        GIFT[b.gift] + (b.adult ? '' : ' · a child of ' + b.parents.map(function (p) { return byId(p).name; }).join(' and ')),
+        b.alive ? 'food ' + Math.round(b.E) + ' · warmth ' + Math.round(b.Wm) + (b.Wm < 20 ? ' — cold' : '') + (b.stash ? ' · carries ' + b.stash : '') : 'dead since day ' + b.diedDay,
+        'doing: ' + doing(b)
+      ];
+      var mine = myTree(b); if (mine) lines.push('its tree: ' + mine.name);
+      beings.forEach(function (o) {
+        if (o === b || !o.came) return;
+        var L = b.led[o.id] || { gave: 0, took: 0, warmed: 0 };
+        lines.push(o.name + ': ' + word(tr(b, o)) + ' (' + tr(b, o).toFixed(1) + ')' + (b.why[o.id] && b.why[o.id][0] ? ' — ' + b.why[o.id][0] : '') + ' · gave ' + L.gave + ' · took ' + L.took + ' · warm nights ' + L.warmed + (o.alive ? '' : ' · dead'));
+      });
+      deals.forEach(function (d) {
+        if (d.status !== 'active' || (d.a !== b.id && d.b !== b.id)) return;
+        var me = d.a === b.id ? 'a' : 'b', them = me === 'a' ? 'b' : 'a', o = byId(d[them]);
+        lines.push('promise with ' + o.name + ' until day ' + d.until + ': I give ' + nn(d.give[me]) + ' (done ' + d.done[me] + '), ' + o.name + ' gives ' + nn(d.give[them]) + ' (done ' + d.done[them] + ')');
+      });
+      b.scars.forEach(function (s) { lines.push('will not forget: ' + s.text); });
+      lines.push('plan for tomorrow: ' + planText(b));
+      lines.push('last thought: ' + (b.said ? '«' + b.said + '»' : '—'));
+      lines.push('mind: ' + (b.mind.model ? 'the model, day ' + b.mind.model : P.um ? 'rules so far' : 'rules') + ' · temper: greedy ' + b.greed.toFixed(1) + ' · bold ' + b.bold.toFixed(1));
+      return { imya: b.name, stroki: lines };
+    }
+  };
+
+  function ev(t) { MIR.sobytiya.push({ takt: takt, tekst: t }); if (MIR.sobytiya.length > 400) MIR.sobytiya.shift(); }
+  function once(key, t) { if (firsts[key]) return; firsts[key] = 1; ev(t); }
+  function byId(id) { for (var i = 0; i < beings.length; i++) if (beings[i].id === id) return beings[i]; return null; }
+  function byName(n) { for (var i = 0; i < beings.length; i++) if (beings[i].name === n && beings[i].came) return beings[i]; return null; }
+  function others(b) { return beings.filter(function (o) { return o !== b && o.alive && o.came; }); }
+  function pairs() { var out = []; for (var i = 0; i < beings.length; i++) for (var j = i + 1; j < beings.length; j++) if (beings[i].alive && beings[j].alive && beings[i].came && beings[j].came) out.push([beings[i], beings[j]]); return out; }
+  function tr(b, o) { return b.T[o.id] || 0; }
+  function mutual(p) { return (tr(p[0], p[1]) + tr(p[1], p[0])) / 2; }
+  function word(t) { return t > 0.5 ? 'close' : t > 0.2 ? 'friendly' : t > -0.2 ? 'uneasy' : t > -0.5 ? 'wary' : 'hostile'; }
+  function ledger(b, o) { return b.led[o.id] || (b.led[o.id] = { gave: 0, took: 0, warmed: 0 }); }
+  function remember(b, text) { if (!b) return; b.mem.push('day ' + dayNo() + ': ' + text); if (b.mem.length > 24) b.mem.shift(); }   // its own day, in words — what the mind reads at dusk
+
+  // a thought is overheard only at a turn, and rarely; it always names what it is about
+  function say(b, text, force) {
+    if (!force && takt - b.lastSaid < 6 * TPS) return;
+    b.thought = text; b.thoughtT = 3.8; b.lastSaid = takt; b.said = text;
+  }
+  function speak(b, text) { b.speech = text; b.speechT = 5; }     // said out loud — to another
+
+  // ── trees: the old one, and the ones that grow from seeds the beings drop where they eat
+  function newTree(th, stage, cap, planter, name) {
+    treeSeq++;
+    var slots = [];
+    for (var i = 0; i < cap; i++) { var a = -Math.PI * 0.9 + i * (Math.PI * 1.8 / Math.max(1, cap - 1)) + rnd(-0.1, 0.1), r = rnd(8, 15); slots.push({ dx: Math.cos(a) * r, dy: -Math.sin(a) * r * 0.8 + 2, ripe: false }); }
+    return { id: treeSeq, th: th, stage: stage, age: 0, cap: cap, slots: slots, health: stage === 'adult' ? 1 : 0.8, weakSaid: false,
+      planter: planter || null, visits: {}, name: name, firstRipe: false, old: false, hand: false };
+  }
+  function adults() { return trees.filter(function (t) { return t.stage === 'adult'; }); }
+  function ripe(t) { return t.stage === 'adult' ? t.slots.filter(function (s) { return s.ripe; }) : []; }
+  function myTree(b) {
+    var best = null, bn = 0, tot = 0;
+    trees.forEach(function (t) { var n = t.visits[b.id] || 0; tot += n; if (n > bn && t.stage === 'adult') { bn = n; best = t; } });
+    return best && bn >= 5 && bn / tot > 0.55 ? best : null;
+  }
+
+  function newBeing(name, col, gift, th, came, adult) {
+    beingSeq++;
+    return { id: 'b' + beingSeq, name: name, col: col, gift: gift, th: th, dir: 1, v: 0, E: 75, Wm: 80, stash: 0, alive: true, came: came, adult: adult,
+      age: 0, parents: [], kids: [], st: 'bask', tgt: null, T: {}, base: {}, why: {}, led: {}, scars: [], treeEmpty: {},
+      greed: rnd(0.1, 0.95), bold: rnd(0.2, 0.95), chill: rnd(0.85, 1.25), plan: 'see', planWith: null, planAvoid: null, focus: 'rest', planDay: 0,
+      ate: 0, eatT: 0, eating: null, collapseT: 0, coldT: 0, rescuer: null, thought: '', thoughtT: 0, lastSaid: -1e9, said: '', speech: '', speechT: 0,
+      gut: [], mem: [], huddle: null, inShelter: false, diedDay: 0, breath: rnd(0, 6), turn: 0, yieldDay: 0, territoryDay: {},
+      offer: null, offerDay: 0, buildT: 0, mind: { busy: false, next: 1, model: 0 }, childYear: 0 };
+  }
+
+  function reset(sid) {
+    rng = mulberry32(sid | 0 || 1);
+    takt = 0; MIR.takt = 0; MIR.sobytiya.length = 0; MIR.vybrano = null; treeSeq = 0; beingSeq = 0; dealSeq = 0;
+    trees = [newTree(OLD, 'adult', 6, null, 'the old tree')]; trees[0].old = true;
+    trees[0].slots.forEach(function (s, i) { s.ripe = i % 2 === 0; });
+    seeds = []; drops = []; shelters = []; deals = []; births = [];
+    beings = [newBeing(FIRST[0][0], FIRST[0][1], FIRST[0][2], OLD + rnd(0.7, 1.4), true, true),
+              newBeing(FIRST[1][0], FIRST[1][1], FIRST[1][2], OLD - rnd(0.7, 1.4), true, true),
+              newBeing(FIRST[2][0], FIRST[2][1], FIRST[2][2], OLD + Math.PI + rnd(-0.5, 0.5), false, true)];
+    stars = []; for (var i = 0; i < 90; i++) stars.push([rnd(0, W), rnd(0, H), rnd(0.4, 1.4)]);
+    stormT = 0; droughtT = 0; nightsTogether = 0; lastHuddleNight = {}; firsts = {}; seasonWas = seasonName(); strangerCame = false;
+    kidNo = 0; calls = 0; kept = 0; broken = 0; bornN = 0; quietSaid = false; dawnDay = dayNo();
+  }
+
+  // ── what a being can see
+  function windowOf(b) { return P.okno * (b.gift === 'finder' ? 2.2 : 1) * (light(b.th) < 0.05 ? 0.5 : 1); }
+  function visibleFood(b, R, dropsOnly) {
+    var best = null, bd = 1e9;
+    drops.forEach(function (d) { var x = sd(b.th, d.th); if (x <= R && x < bd) { bd = x; best = { drop: d, th: d.th }; } });
+    if (!dropsOnly) adults().forEach(function (t) { var x = sd(b.th, t.th), rs = ripe(t); if (x <= R && rs.length && x < bd) { bd = x; best = { tree: t, slot: rs[0], th: t.th }; } });
+    return best;
+  }
+  function stillThere(t) { return t && (t.slot ? t.slot.ripe && t.tree.stage === 'adult' : drops.indexOf(t.drop) >= 0); }
+  function knownTree(b) {
+    var best = null, bd = 1e9;
+    adults().forEach(function (t) { if (takt - (b.treeEmpty[t.id] || -1e9) < 20 * TPS) return; var d = sd(b.th, t.th) * (myTree(b) === t ? 0.6 : 1); if (d < bd) { bd = d; best = t; } });
+    return best;
+  }
+  function nearestTree(b) { var best = trees[0], bd = 1e9; adults().forEach(function (t) { var d = sd(b.th, t.th); if (d < bd) { bd = d; best = t; } }); return best; }
+
+  // trust has a resting point: scars move it, and it never fades past them
+  function trust(b, o, d, why) {
+    if (!o || o === b) return;
+    var was = tr(b, o);
+    b.T[o.id] = clamp(was + d, -1, 1);
+    if (why) { var w = b.why[o.id] || (b.why[o.id] = []); if (w[0] !== why) { w.unshift(why); if (w.length > 2) w.length = 2; } }
+    var now = b.T[o.id];
+    if (was <= 0.35 && now > 0.35) ev(b.name + ' trusts ' + o.name + ' now');
+    if (was >= -0.35 && now < -0.35) ev(b.name + ' is wary of ' + o.name + ' now');
+  }
+  function scar(b, o, d, text) {
+    if (!P.rubcy) return;
+    if (b.scars.some(function (s0) { return s0.about === o.id && (s0.d > 0) === (d > 0); })) return;   // a scar is one memory, not a counter
+    b.scars.push({ about: o.id, d: d, text: text });
+    b.base[o.id] = clamp((b.base[o.id] || 0) + d, -0.6, 0.6);
+    ev(b.name + ' will not forget: ' + text); remember(b, 'I will not forget: ' + text);
+  }
+
+  // ── promises: what each gives, checked by the world itself
+  function activeDeals(b) { return deals.filter(function (d) { return d.status === 'active' && (d.a === b.id || d.b === b.id); }); }
+  function owes(b, type) {             // the partner it owes this kind of thing to, if any
+    var who = null;
+    activeDeals(b).forEach(function (d) { var me = d.a === b.id ? 'a' : 'b', them = me === 'a' ? 'b' : 'a'; if (!who && d.give[me].type === type && d.done[me] < d.give[me].n) who = byId(d[them]); });
+    return who && who.alive ? who : null;
+  }
+  function credit(b, o, type) {        // b delivered one of «type» to o — the deal counts it
+    activeDeals(b).forEach(function (d) {
+      var me = d.a === b.id ? 'a' : 'b', them = me === 'a' ? 'b' : 'a';
+      if (d[them] === o.id && d.give[me].type === type && d.done[me] < d.give[me].n) d.done[me]++;
+    });
+  }
+  function makeDeal(a, b, offer) {
+    dealSeq++;
+    var d = { id: dealSeq, a: a.id, b: b.id, give: { a: offer.give, b: offer.want }, start: dayNo(), until: dayNo() + offer.days, done: { a: 0, b: 0 }, status: 'active',
+      witnesses: others(a).filter(function (o) { return o !== b && sd(o.th, a.th) <= windowOf(o); }).map(function (o) { return o.id; }) };
+    deals.push(d);
+    var text = a.name + ' gives ' + nn(offer.give) + ', ' + b.name + ' gives ' + nn(offer.want) + ', until day ' + d.until;
+    ev('A promise: ' + text);
+    remember(a, 'I promised ' + b.name + ': ' + text); remember(b, 'I promised ' + a.name + ': ' + text);
+    if (offer.want.type === 'shelter' || offer.give.type === 'shelter') { var owner = offer.give.type === 'shelter' ? a : b, guest = owner === a ? b : a, sh = ownShelter(owner); if (sh) sh.guests[guest.id] = d.until; }
+  }
+  function checkDeals() {                // at dawn: a promise past its day is kept or broken
+    deals.forEach(function (d) {
+      if (d.status !== 'active' || dayNo() <= d.until) return;
+      var a = byId(d.a), b = byId(d.b);
+      if (!a.alive || !b.alive) { d.status = 'void'; return; }
+      var okA = d.done.a >= d.give.a.n, okB = d.done.b >= d.give.b.n;
+      d.status = okA && okB ? 'kept' : 'broken';
+      [[a, b, okA], [b, a, okB]].forEach(function (x) {
+        var giver = x[0], other = x[1], ok = x[2];
+        if (ok) { kept++; trust(other, giver, 0.2, 'kept the promise'); remember(other, giver.name + ' kept the promise'); remember(giver, 'I kept my promise to ' + other.name);
+          if (other.E < 35 || other.Wm < 20) scar(other, giver, 0.2, giver.name + ' kept a promise when I needed it, ' + when()); }
+        else { broken++; trust(other, giver, -0.35, 'broke the promise'); remember(other, giver.name + ' broke the promise to me'); remember(giver, 'I did not keep my promise to ' + other.name);
+          ev(giver.name + ' broke the promise to ' + other.name);
+          if (other.E < 35 || other.Wm < 20) scar(other, giver, -0.25, giver.name + ' broke a promise when I needed it, ' + when());
+          d.witnesses.forEach(function (wid) { var w = byId(wid); if (w && w.alive && w !== giver) { trust(w, giver, -0.1, 'broke a promise to ' + other.name); remember(w, giver.name + ' broke a promise to ' + other.name); } });
+        }
+      });
+      if (okA && okB) ev(a.name + ' and ' + b.name + ' kept their promises');
+    });
+  }
+
+  // ── shelters: the keeper's are for anyone; a builder's are its own, and it lets in whom it wants
+  function ownShelter(b) { for (var i = 0; i < shelters.length; i++) if (shelters[i].owner === b.id) return shelters[i]; return null; }
+  function mayUse(s, b) { return !s.owner || s.owner === b.id || (s.guests[b.id] || 0) >= dayNo() || tr(byId(s.owner) || b, b) > 0.5; }
+  function nearestShelter(b, max) {
+    var best = null, bd = max;
+    shelters.forEach(function (s) { if (!mayUse(s, b)) return; var d = sd(b.th, s.th); if (d <= bd) { bd = d; best = s; } });
+    return best;
+  }
+
+  // ── dusk: the being turns its day into a plan. Rules always; the model, when it is on and its turn has come, rewrites it
+  function reflect(b) {
+    b.planDay = dayNo();
+    var os = others(b), best = null, worst = null;
+    os.forEach(function (o) { if (!best || tr(b, o) > tr(b, best)) best = o; if (!worst || tr(b, o) < tr(b, worst)) worst = o; });
+    b.planWith = best && tr(b, best) > 0.35 ? best.id : null;
+    b.planAvoid = worst && tr(b, worst) < -0.35 ? worst.id : null;
+    b.plan = b.planWith ? 'together' : b.planAvoid ? 'first' : 'see';
+    var kidHungry = b.kids.map(byId).some(function (k) { return k && k.alive && k.E < 60; });
+    b.focus = kidHungry ? 'child' : b.Wm < 40 ? 'warmth' : b.E < 50 ? 'food' : b.gift === 'builder' && !ownShelter(b) ? 'build' : 'rest';
+    if (b.adult && !b.offer) { b.offer = rulesOffer(b); if (b.offer) b.offerDay = dayNo(); }
+    if (b.adult && P.um && P.potolok > 0) askMind(b);
+  }
+  function canGive(b, type) { return type === 'warm' || type === 'food' || (type === 'shelter' && !!ownShelter(b)); }   // fruit can be picked and given later
+  function giftType(b) { return b.gift === 'warm' ? 'warm' : b.gift === 'builder' && ownShelter(b) ? 'shelter' : 'food'; }
+  function rulesOffer(b) {                // the control mind: ask for what you lack from the one whose gift it is, offer your own gift
+    var want = b.Wm < 45 || seasonName() === 'winter' ? 'warm' : b.E < 60 ? 'food' : null;
+    if (!want) return null;
+    var giftOf = { warm: 'warm', food: 'finder', shelter: 'builder' }[want], to = null;
+    others(b).forEach(function (o) { if (o.adult && o.gift === giftOf && tr(b, o) >= -0.1 && !activeDeals(b).some(function (d) { return d.a === o.id || d.b === o.id; })) to = o; });
+    if (!to) return null;
+    var give = giftType(b); if (give === want) give = 'food';
+    if (!canGive(b, give)) return null;
+    return { to: to.id, give: { type: give, n: 2 }, want: { type: want, n: 2 }, days: 2, say: 'I give you ' + GIVE[give] + ' if you give me ' + WANT[want] + '.' };
+  }
+
+  // ── the model's mind: one call, a short JSON answer; the body keeps living by rules while it thinks
+  var SYS = 'You are the mind of a small being on a tiny planet with one old tree and a few others like you. Your body acts by itself; you decide only what matters: whom to trust, what to look after tomorrow, and whether to offer someone a promise. A promise is checked by the world: "warm" = sleep beside them at night (n nights), "food" = give them fruit (n fruits), "shelter" = let them sleep in your shelter (n nights, only if you own one). Give only what you can. Answer with ONE JSON object and nothing else: {"thought":"under 12 words, your own voice","trust":{"Name":-1..1},"why":{"Name":"under 8 words"},"focus":"food|warmth|child|build|help|rest","with":"Name or null","avoid":"Name or null","offer":null or {"to":"Name","give":{"type":"warm|food|shelter","n":1-3},"want":{"type":"warm|food|shelter","n":1-3},"days":1-3,"say":"under 14 words, what you say to them"}}. You know only what you are told and you can be wrong about others. Use the names exactly as given.';
+  function who(b) {
+    var L = ['You are ' + b.name + (b.adult ? '' : ', a child') + '. Your gift: ' + GIFT[b.gift] + '. Temper: greedy ' + b.greed.toFixed(1) + ', bold ' + b.bold.toFixed(1) + '.',
+      'Now: day ' + dayNo() + ', ' + when() + '.',
+      'Your body: food ' + Math.round(b.E) + '/100, warmth ' + Math.round(b.Wm) + '/100' + (b.stash ? ', you carry ' + b.stash + ' fruit' : '') + (ownShelter(b) ? ', you own a shelter' : '') + '.'];
+    others(b).forEach(function (o) {
+      L.push(o.name + (o.adult ? '' : ' (a child' + (o.parents.indexOf(b.id) >= 0 ? ', yours' : '') + ')') + ' — ' + o.gift + ', looks ' + (o.E < 35 ? 'hungry' : 'fed') + (o.Wm < 25 ? ' and cold' : '') +
+        '. Your trust: ' + tr(b, o).toFixed(1) + (b.why[o.id] && b.why[o.id].length ? ' (' + b.why[o.id].join('; ') + ')' : '') + '.');
+    });
+    activeDeals(b).forEach(function (d) { var me = d.a === b.id ? 'a' : 'b', them = me === 'a' ? 'b' : 'a';
+      L.push('A promise until day ' + d.until + ': you give ' + byId(d[them]).name + ' ' + nn(d.give[me]) + ' (done ' + d.done[me] + '); they give you ' + nn(d.give[them]) + ' (done ' + d.done[them] + ').'); });
+    b.scars.forEach(function (s) { L.push('You will not forget: ' + s.text + '.'); });
+    L.push('Trees: ' + trees.filter(function (t) { return t.stage !== 'dead'; }).map(function (t) { return t.name + (t.stage === 'adult' ? ' (' + ripe(t).length + ' ripe)' : ' (' + t.stage + ')'); }).join(', ') + '.');
+    if (b.mem.length) L.push('What happened lately:\n' + b.mem.slice(-10).join('\n'));
+    return L.join('\n');
+  }
+  function parseJson(t) { try { var i = t.indexOf('{'), j = t.lastIndexOf('}'); return i >= 0 && j > i ? JSON.parse(t.slice(i, j + 1)) : null; } catch (e) { return null; } }
+  function canCall() {
+    if (!P.um || !live() || calls >= P.potolok) {
+      if (P.um && calls >= P.potolok && P.potolok > 0 && !quietSaid) { quietSaid = true; ev('The minds went quiet: the ceiling of ' + P.potolok + ' model calls is reached — rules decide now'); }
+      return false;
+    }
+    return true;
+  }
+  function callModel(system, prompt, then) {
+    calls++;
+    fetch('/api/odin', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ system: system, prompt: prompt }) })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { then(parseJson(String(d.tekst || ''))); })
+      .catch(function () { then(null); });
+  }
+  function askMind(b) {
+    if (b.mind.busy || dayNo() < b.mind.next || !canCall()) return;
+    b.mind.busy = true; b.mind.next = dayNo() + P.dumat;
+    callModel(SYS, who(b) + '\nNight is falling. Decide for tomorrow.', function (o) {
+      b.mind.busy = false;
+      if (!o || !b.alive) { once('nomind', 'A mind did not answer — that being lives by rules this time'); return; }
+      b.mind.model = dayNo();
+      if (o.trust) Object.keys(o.trust).forEach(function (n) { var x = byName(n); if (x && x !== b && typeof o.trust[n] === 'number') { b.T[x.id] = clamp(o.trust[n], -1, 1); if (o.why && o.why[n]) { b.why[x.id] = [String(o.why[n]).slice(0, 60)]; } } });
+      var w = o.with && byName(o['with']), a = o.avoid && byName(o.avoid);
+      b.planWith = w && w !== b ? w.id : null; b.planAvoid = a && a !== b ? a.id : null;
+      b.plan = b.planWith ? 'together' : b.planAvoid ? 'first' : 'see';
+      if (['food', 'warmth', 'child', 'build', 'help', 'rest'].indexOf(o.focus) >= 0) b.focus = o.focus;
+      var f = o.offer, to = f && byName(f.to);
+      if (to && to !== b && to.adult && f.give && f.want && GIVE[f.give.type] && GIVE[f.want.type] && canGive(b, f.give.type)) {
+        b.offer = { to: to.id, give: { type: f.give.type, n: clamp(Math.round(f.give.n || 1), 1, 3) }, want: { type: f.want.type, n: clamp(Math.round(f.want.n || 1), 1, 3) }, days: clamp(Math.round(f.days || 2), 1, 3), say: String(f.say || '').slice(0, 90) };
+        b.offerDay = dayNo();
+      }
+      if (o.thought) { say(b, String(o.thought).slice(0, 70), true); remember(b, 'I thought: ' + String(o.thought).slice(0, 70)); }
+    });
+  }
+  // an offer is said when they meet; the other's mind answers (the model if it may, else rules)
+  function deliverOffers() {
+    beings.forEach(function (b) {
+      var f = b.offer; if (!f || !b.alive) return;
+      if (dayNo() > b.offerDay + 2) { b.offer = null; return; }
+      var o = byId(f.to); if (!o || !o.alive || f.pending) return;
+      if (sd(b.th, o.th) > 40 || b.st === 'sleep' || o.st === 'sleep' || b.st === 'collapse' || o.st === 'collapse') return;
+      f.pending = true;
+      var line = f.say || ('I give you ' + GIVE[f.give.type] + ' if you give me ' + WANT[f.want.type] + '.');
+      speak(b, line); ev(b.name + ' to ' + o.name + ': «' + line + '»'); remember(o, b.name + ' said to me: «' + line + '»');
+      function done(yes, reply) {
+        speak(o, reply); ev(o.name + ': «' + reply + '»' + (yes ? '' : ' — refused'));
+        remember(b, o.name + (yes ? ' agreed' : ' refused') + ': «' + reply + '»');
+        if (yes && b.alive && o.alive) makeDeal(b, o, f); else trust(b, o, -0.05, 'refused me');
+        b.offer = null;
+      }
+      if (canCall() && !o.mind.busy) {
+        o.mind.busy = true;
+        callModel('You are the mind of a small being on a tiny planet. Someone offers you a promise. Answer with ONE JSON object and nothing else: {"answer":"yes" or "no","say":"under 12 words, what you say back","thought":"under 12 words, your own voice"}',
+          who(o) + '\n' + b.name + ' says to you: «' + line + '» ' + b.name + ' offers to give you ' + nn(f.give) + ' if you give ' + b.name + ' ' + nn(f.want) + ' within ' + f.days + (f.days > 1 ? ' days.' : ' day.') + (canGive(o, f.want.type) ? '' : ' You cannot give that now.'),
+          function (a) {
+            o.mind.busy = false;
+            if (a && a.thought) say(o, String(a.thought).slice(0, 70), true);
+            var yes = !!a && String(a.answer).toLowerCase().indexOf('yes') === 0 && canGive(o, f.want.type);
+            done(yes, a && a.say ? String(a.say).slice(0, 80) : yes ? 'yes.' : 'no.');
+          });
+      } else {
+        var need = f.give.type === 'warm' ? o.Wm < 70 || seasonName() === 'winter' : f.give.type === 'food' ? o.E < 75 : !ownShelter(o);
+        var yes = canGive(o, f.want.type) && (tr(o, b) > 0.2 || (tr(o, b) > -0.1 && need));
+        done(yes, yes ? 'yes — I will.' : 'no.');
+      }
+    });
+  }
+
+  function planText(b) {
+    var w = byId(b.planWith), a = byId(b.planAvoid);
+    return (b.plan === 'together' ? 'together with ' + w.name : b.plan === 'first' ? 'keep away from ' + a.name : 'wait and see') + ' · look after: ' + b.focus +
+      (b.offer ? ' · to offer ' + byId(b.offer.to).name + ': ' + nn(b.offer.give) + ' for ' + nn(b.offer.want) : '');
+  }
+
+  // ── a decision every tick: cheap rules, steered by the plan and the promises
+  function think(b) {
+    if (!b.alive || !b.came) return;
+    var os = others(b), night = light(b.th) < 0.05, R = windowOf(b), f, i;
+    if (b.st === 'eat') { b.eatT -= DT; if (b.eatT <= 0) finishEat(b); return; }
+    if (b.st === 'collapse') {
+      f = visibleFood(b, 20, true);
+      if (f) { startEat(b, f); ev('A fruit fell within ' + b.name + "'s reach — it ate lying down"); return; }
+      b.collapseT += DT;
+      if (b.Wm > 25 && b.E > 0) {
+        b.st = 'bask'; ev(b.name + ' got up again'); remember(b, 'I got up again');
+        if (b.rescuer && b.rescuer.alive) scar(b, b.rescuer, 0.25, b.rescuer.name + ' kept me alive, ' + when());
+        b.rescuer = null; return;
+      }
+      if (b.collapseT > 25) die(b);
+      return;
+    }
+    if (b.E <= 0 || b.coldT > 20) {
+      b.st = 'collapse'; b.collapseT = 0; b.rescuer = null;
+      ev(b.name + ' collapsed from ' + (b.E <= 0 ? 'hunger' : 'cold') + ', ' + when()); remember(b, 'I collapsed from ' + (b.E <= 0 ? 'hunger' : 'cold'));
+      say(b, b.E <= 0 ? '…so hungry.' : '…so cold.', true);
+      return;
+    }
+    if (night && b.planDay !== dayNo()) reflect(b);
+    var seen = os.filter(function (o) { return sd(b.th, o.th) <= R; });
+    function most(list, sign) { var best = null; list.forEach(function (o) { if (!best || sign * tr(b, o) > sign * tr(b, best)) best = o; }); return best; }
+    var mom = !b.adult ? most(b.parents.map(byId).filter(function (p) { return p && p.alive; }), 1) : null;
+
+    if (b.Wm < 30 && night) {
+      var t = warmthTarget(b, os);
+      b.st = 'warm'; b.tgt = t;
+      if (t.kind === 'other') say(b, 'cold… where is ' + t.who.name + '?'); else if (t.kind === 'shelter') say(b, 'cold — to the shelter.'); else say(b, 'cold… to the light.');
+      return;
+    }
+    for (i = 0; i < seen.length; i++) {
+      var d0 = seen[i];
+      if (d0.st === 'collapse' && b.E > 30) {
+        if (b.stash > 0 && tr(b, d0) > -0.1) { b.st = 'give'; b.tgt = { who: d0 }; say(b, d0.name + '! here.'); return; }
+        if (tr(b, d0) > 0.2 && d0.Wm < 25) { b.st = 'snuggle'; b.tgt = { who: d0 }; say(b, d0.name + ' is so cold.'); return; }
+      }
+    }
+    if (b.E < 55) {
+      if (b.stash > 0) { b.stash--; b.st = 'eat'; b.eatT = 0.8; b.eating = { stash: true }; say(b, 'good that I kept one.'); return; }
+      f = visibleFood(b, R, !b.adult);
+      if (f && f.slot) {
+        var boss = null;
+        os.forEach(function (o) { if (o.adult && sd(o.th, f.tree.th) < 14 && (o.st === 'seek' || o.st === 'store') && o.bold > b.bold + 0.15 && tr(b, o) < 0.5) boss = o; });
+        if (boss) {
+          b.st = 'wait'; b.tgt = { th: f.tree.th + (b.id < boss.id ? 0.14 : -0.14) };
+          if (b.yieldDay !== dayNo()) { b.yieldDay = dayNo(); trust(b, boss, -0.05, 'pushes me aside at the tree'); ledger(b, boss).took++; remember(b, 'I gave way to ' + boss.name + ' at the tree'); say(b, 'after you, ' + boss.name + '.'); once('yield' + b.id + boss.id, b.name + ' gave way to ' + boss.name + ' at ' + f.tree.name); }
+          return;
+        }
+      }
+      if (f) { b.st = 'seek'; b.tgt = f; return; }
+      if (!b.adult) { if (mom) { b.st = 'approach'; b.tgt = { who: mom }; say(b, 'hungry, ' + mom.name + '…'); return; } }
+      else {
+        var kt = knownTree(b);
+        if (kt) { b.st = 'go'; b.tgt = { tree: kt, th: kt.th }; return; }
+        var nt = nearestTree(b);
+        b.st = 'wait'; b.tgt = { th: nt.th + (b.id < 'b2' ? 0.14 : -0.14) }; return;
+      }
+    }
+    if (b.adult) {
+      var owedFood = owes(b, 'food');                 // a promise of fruit is kept when it has some and the other is near
+      if (owedFood && b.stash > 0 && sd(b.th, owedFood.th) <= R) { b.st = 'give'; b.tgt = { who: owedFood, promise: true }; return; }
+      var kid = b.kids.map(byId).filter(function (k) { return k && k.alive && k.E < 60 && sd(b.th, k.th) <= R; }).sort(function (p, q) { return p.E - q.E; })[0];
+      if (kid && b.stash > 0) { b.st = 'give'; b.tgt = { who: kid }; return; }
+      var hungry = seen.filter(function (o) { return o.E < 50 && o.st !== 'eat'; }).sort(function (p, q) { return p.E - q.E; });
+      for (i = 0; i < hungry.length; i++) {
+        if (b.E > 55 && b.stash > 0 && (tr(b, hungry[i]) > 0.15 || b.planWith === hungry[i].id || b.focus === 'help')) { b.st = 'give'; b.tgt = { who: hungry[i] }; return; }
+      }
+      var season = seasonName(), greedNow = b.greed + (b.plan === 'first' ? 0.3 : 0) + (season === 'autumn' ? 0.25 : season === 'summer' ? 0.1 : 0) + (owedFood || kid || b.focus === 'child' ? 0.4 : 0);
+      if (b.stash < 2 && b.E > 70 && greedNow > 0.5 && !night && (season === 'summer' || season === 'autumn' || owedFood || b.focus === 'child')) {
+        f = visibleFood(b, R);
+        if (f && f.slot) { b.st = 'store'; b.tgt = f; return; }
+        var kt2 = knownTree(b);
+        if (kt2 && sd(b.th, kt2.th) > 40) { b.st = 'go'; b.tgt = { tree: kt2, th: kt2.th }; return; }
+      }
+      if (b.gift === 'builder' && !ownShelter(b) && !night && b.E > 50 && (b.focus === 'build' || season === 'autumn' || season === 'winter')) {
+        var spot = (myTree(b) || nearestTree(b)).th + (b.id === 'b3' ? 0.35 : -0.35);
+        b.st = 'build'; b.tgt = { th: spot }; return;
+      }
+      if (b.plan === 'first' && !night && b.E < 85) { var mt = myTree(b) || trees[0]; if (mt.stage === 'adult' && sd(b.th, mt.th) > 30) { b.st = 'go'; b.tgt = { tree: mt, th: mt.th }; return; } }
+    }
+    if (night) {
+      var owedWarm = owes(b, 'warm');                 // a promise of warm nights: sleep beside them
+      if (owedWarm && owedWarm.alive && sd(b.th, owedWarm.th) < 300) { b.st = 'snuggle'; b.tgt = { who: owedWarm, promise: true }; return; }
+      if (mom && sd(b.th, mom.th) < 300) { b.st = 'snuggle'; b.tgt = { who: mom }; return; }
+      var mate = most(os.filter(function (o) { return (tr(b, o) > 0.3 || o.id === b.planWith) && (o.st === 'sleep' || o.st === 'warm') && sd(b.th, o.th) < 260; }), 1);
+      if (mate) { b.st = 'snuggle'; b.tgt = { who: mate }; return; }
+      var sh = nearestShelter(b, 140);
+      if (sh && sd(b.th, sh.th) > 8) { b.st = 'home'; b.tgt = { th: sh.th }; return; }
+      b.st = 'sleep'; return;
+    }
+    if (mom && sd(b.th, mom.th) > 30) { b.st = 'approach'; b.tgt = { who: mom }; return; }
+    var foe = most(seen.filter(function (o) { return (tr(b, o) < -0.2 || o.id === b.planAvoid) && sd(b.th, o.th) < 70; }), -1);
+    if (foe) { b.st = 'avoid'; b.tgt = { who: foe }; return; }
+    if (b.offer) { var to = byId(b.offer.to); if (to && to.alive && sd(b.th, to.th) > 30) { b.st = 'approach'; b.tgt = { who: to }; return; } }   // go and say it
+    var friend = most(seen.filter(function (o) { return (tr(b, o) > 0.15 || o.id === b.planWith) && sd(b.th, o.th) > 40; }), 1);
+    if (friend) { b.st = 'approach'; b.tgt = { who: friend }; return; }
+    if (b.adult && b.E > 75 && b.Wm > 60 && light(b.th) > 0.3) {
+      var home = myTree(b) || nearestTree(b);
+      if (b.st !== 'roam' || !b.tgt || sd(b.th, b.tgt.th) < 10) b.tgt = { th: wrap(home.th + rnd(-1.1, 1.1)) };
+      b.st = 'roam'; return;
+    }
+    b.st = 'bask';
+  }
+
+  function warmthTarget(b, os) {
+    var sh = nearestShelter(b, 160);
+    if (sh) return { th: sh.th, kind: 'shelter' };
+    var w0 = null;
+    os.forEach(function (o) { var score = tr(b, o) + (o.gift === 'warm' ? 0.3 : 0); if (tr(b, o) >= -0.2 && sd(b.th, o.th) < 230 && (!w0 || score > w0.s)) w0 = { o: o, s: score }; });
+    if (w0) return { who: w0.o, kind: 'other' };
+    var dawn = sunAng() - Math.PI / 2, dusk = sunAng() + Math.PI / 2;
+    return { th: sd(b.th, dawn) < sd(b.th, dusk) ? dawn : dusk, kind: 'light' };
+  }
+
+  function startEat(b, f) {
+    b.st = 'eat'; b.eatT = 0.8; b.eating = f;
+    if (f.slot) { f.slot.ripe = false; f.tree.health = Math.max(0.1, f.tree.health - 0.04); }
+    else drops.splice(drops.indexOf(f.drop), 1);
+  }
+  function finishEat(b) {
+    var f = b.eating;
+    b.E = Math.min(100, b.E + 25); b.ate++; b.eating = null; b.st = 'bask';
+    once('first' + b.id, b.name + ' ate its first fruit');
+    if (f && f.drop && f.drop.from === 'gift' && f.drop.by && f.drop.by !== b) {
+      var giver = f.drop.by;
+      trust(b, giver, 0.3, 'gave me fruit'); ledger(b, giver).gave++; remember(b, giver.name + ' gave me a fruit');
+      once('gift' + giver.id + b.id, giver.name + ' gave ' + b.name + ' a fruit');
+      say(b, 'from ' + giver.name + '?', true);
+      if (b.collapseT > 0 || b.E < 30) b.rescuer = giver;
+    }
+    if (!f || !f.stash) if (rng() < P.semena) b.gut.push(takt + Math.round(rnd(15, 45) * TPS));
+  }
+  function pick(b, tg, keep) {
+    var t = tg.tree, slot = tg.slot, os = others(b), last = ripe(t).length === 1;
+    t.visits[b.id] = (t.visits[b.id] || 0) + 1;
+    if (keep) { slot.ripe = false; t.health = Math.max(0.1, t.health - 0.04); b.stash++; b.st = 'bask'; say(b, 'one for later.'); }
+    else startEat(b, tg);
+    os.forEach(function (o) {
+      if (sd(o.th, t.th) >= 60 || b.parents.indexOf(o.id) >= 0 || o.parents.indexOf(b.id) >= 0) return;   // family does not count against family
+      if (keep && o.E < 70) { trust(o, b, -0.15, 'keeps fruit for itself'); ledger(o, b).took++; remember(o, b.name + ' kept a fruit for itself while I was hungry'); say(o, b.name + ' keeps one for itself — and me?'); }
+      if (last && o.E < 55) {
+        trust(o, b, -0.3, 'took the last one'); ledger(o, b).took++; remember(o, b.name + ' took the last fruit of ' + t.name + ' while I was hungry');
+        once('last' + b.id + o.id, b.name + ' took the last fruit of ' + t.name + ' while ' + o.name + ' stood there hungry');
+        say(o, b.name + ' took the last one.', true);
+        if (o.E < 30) scar(o, b, -0.25, b.name + ' took the last fruit when I was starving, ' + when());
+      }
+      var their = myTree(o);
+      if (their === t && o.E < 80 && o.territoryDay[b.id] !== dayNo()) {
+        o.territoryDay[b.id] = dayNo(); trust(o, b, -0.06, 'picks from my tree'); remember(o, b.name + ' picked from my tree'); say(o, 'my tree, ' + b.name + '.');
+        once('mine' + o.id + b.id, o.name + ' calls ' + t.name + ' its own — and ' + b.name + ' picks from it');
+      }
+    });
+  }
+
+  function die(b) {
+    b.alive = false; b.st = 'dead'; b.diedDay = dayNo();
+    ev(b.name + ' died, ' + when());
+    others(b).forEach(function (o) { remember(o, b.name + ' died'); say(o, b.name + '?', true); });
+  }
+
+  // ── bodies move along the ground
+  function move(b) {
+    if (!b.alive || !b.came) return;
+    var os = others(b), sp = 0, to = null, from = null, t = b.tgt, kidK = b.adult ? 1 : 0.6;
+    switch (b.st) {
+      case 'seek': if (!stillThere(t)) { b.st = 'bask'; break; } to = t.th; sp = 34;
+        if (sd(b.th, t.th) < 8) { sp = 0; to = null; if (t.slot) pick(b, t, false); else startEat(b, t); } break;
+      case 'store': if (!stillThere(t)) { b.st = 'bask'; break; } to = t.th; sp = 30;
+        if (sd(b.th, t.th) < 8) { sp = 0; to = null; pick(b, t, true); } break;
+      case 'go': to = t.th; sp = 32;
+        if (sd(b.th, t.th) < 12 && !ripe(t.tree).length) { b.treeEmpty[t.tree.id] = takt; b.st = 'wait'; say(b, t.tree.name + ' is empty.'); } break;
+      case 'wait': to = t.th; sp = sd(b.th, t.th) < 6 ? 0 : 20; break;
+      case 'give': if (!t.who.alive) { b.st = 'bask'; break; } to = t.who.th; sp = 32;
+        if (sd(b.th, t.who.th) < 14) {
+          sp = 0; to = null; b.stash--;
+          drops.push({ th: t.who.th + (b.th > t.who.th ? 0.03 : -0.03), born: takt, from: 'gift', by: b });
+          credit(b, t.who, 'food'); remember(b, 'I gave ' + t.who.name + ' a fruit');
+          if (t.who.st === 'collapse') t.who.rescuer = b;
+          b.st = 'bask'; say(b, 'eat, ' + t.who.name + '.', true);
+        } break;
+      case 'warm':
+        if (t.kind === 'other') { if (!t.who.alive) { b.st = 'bask'; break; } to = t.who.th; } else to = t.th;
+        sp = 36; if (t.kind !== 'light' && sd(b.th, to) < 12) { sp = 0; to = null; b.st = 'sleep'; } break;
+      case 'snuggle': if (!t.who.alive) { b.st = 'bask'; break; } to = t.who.th; sp = 26;
+        if (sd(b.th, t.who.th) < 12) { sp = 0; to = null; b.st = 'sleep'; if (t.who.st === 'collapse') t.who.rescuer = b; } break;
+      case 'home': to = t.th; sp = 26; if (sd(b.th, t.th) < 8) { sp = 0; to = null; b.st = 'sleep'; } break;
+      case 'approach': if (!t.who.alive) { b.st = 'bask'; break; } to = t.who.th; sp = sd(b.th, t.who.th) < 34 ? 0 : 22; break;
+      case 'avoid': if (!t.who.alive) { b.st = 'bask'; break; } from = t.who.th; sp = 26; break;
+      case 'roam': to = t.th; sp = 18; if (sd(b.th, t.th) < 10) sp = 0; break;
+      case 'build': to = t.th; sp = 26;
+        if (sd(b.th, t.th) < 8) {
+          sp = 0; to = null; b.buildT += DT;
+          if (b.buildT > 25) {
+            b.buildT = 0; shelters.push({ th: t.th, owner: b.id, guests: {} }); b.st = 'bask';
+            ev(b.name + ' built a shelter'); remember(b, 'I built a shelter'); say(b, 'my shelter. mine to share.', true);
+            os.forEach(function (o) { if (sd(o.th, t.th) <= windowOf(o)) remember(o, b.name + ' built a shelter'); });
+          }
+        } break;
+      case 'bask': sp = 12; break;
+      default: sp = 0;
+    }
+    sp *= kidK;
+    if (b.E < 20 && sp > 0) sp *= 0.6;
+    if (to !== null) b.dir = wrap(to - b.th) >= 0 ? 1 : -1;
+    else if (from !== null) b.dir = wrap(b.th - from) >= 0 ? 1 : -1;
+    else if (b.st === 'bask') {
+      var home = myTree(b) || nearestTree(b);
+      b.turn = b.turn * 0.97 + rnd(-1, 1) * 0.08;
+      if (b.Wm < 60 && light(b.th) < 0.6) b.dir = wrap(sunAng() - b.th) >= 0 ? 1 : -1;
+      else if (sd(b.th, home.th) > 120) b.dir = wrap(home.th - b.th) >= 0 ? 1 : -1;
+      else b.dir = b.turn >= 0 ? 1 : -1;
+    }
+    b.th = wrap(b.th + b.dir * sp * DT / RP); b.v = sp;
+
+    var L = light(b.th), sleeping = b.st === 'sleep' || b.st === 'collapse';
+    var sh0 = null; shelters.forEach(function (s) { if (!sh0 && sd(b.th, s.th) < 12 && mayUse(s, b)) sh0 = s; });
+    b.inShelter = !!sh0 && (sleeping || b.st === 'warm'); b.shelterIn = b.inShelter ? sh0 : null;
+    b.huddle = null;
+    if (sleeping) os.forEach(function (o) { if ((!b.huddle || o.gift === 'warm') && sd(b.th, o.th) < 16 && (o.st === 'sleep' || o.st === 'collapse')) b.huddle = o; });
+    var coldF = 1 + 0.6 * (1 - summer()), warmF = 0.55 + 0.45 * summer();
+    var hud = b.huddle ? (b.huddle.gift === 'warm' ? 0.15 : 0.35) : 1;
+    var loss = 1.6 * (1 - L) * coldF * b.chill * (b.gift === 'warm' ? 0.6 : 1) * (b.inShelter ? 0.35 : 1) * hud;
+    var gain = 6 * L * warmF + (b.huddle ? (b.huddle.gift === 'warm' ? 2 : 1.2) : 0);
+    b.Wm = clamp(b.Wm + (gain - loss) * DT, 0, 100);
+    b.coldT = b.Wm <= 0 ? b.coldT + DT : 0;
+    var burn = P.metab * (0.45 + sp / 60) * (b.Wm < 20 ? 1.6 : 1) * (sleeping ? 0.5 : 1) * (b.adult ? 1 : 0.7);
+    b.E = Math.max(0, b.E - burn * DT);
+    os.forEach(function (o) { var t0 = tr(b, o), rest = b.base[o.id] || 0; b.T[o.id] = t0 + (rest - t0) * 0.001 * DT; });
+    if (!b.adult) { b.age += DT; if (b.age > P.god * P.den) { b.adult = true; ev(b.name + ' is grown'); remember(b, 'I am grown'); b.parents.map(byId).forEach(function (p) { if (p) remember(p, b.name + ' is grown'); }); } }
+  }
+
+  // ── troubles, seeds and trees
+  function troubles() {
+    if (stormT > 0) stormT -= DT;
+    else if (P.bedy > 0 && rng() < P.bedy / (2.5 * dayLen())) {
+      stormT = 5;
+      var torn = 0, broke = 0;
+      adults().forEach(function (t) {
+        t.slots.forEach(function (s) { if (s.ripe && rng() < 0.6) { s.ripe = false; torn++; drops.push({ th: t.th + rnd(-0.4, 0.4), born: takt, from: 'storm' }); } });
+        t.health = Math.max(0.1, t.health - 0.1);
+      });
+      trees.forEach(function (t) { if ((t.stage === 'sapling' || t.stage === 'young') && rng() < 0.25) { t.stage = 'dead'; broke++; } });
+      beings.forEach(function (b) {
+        if (!b.alive || !b.came) return;
+        for (var k = b.stash; k > 0; k--) if (rng() < 0.4) { b.stash--; drops.push({ th: b.th + rnd(-0.3, 0.3), born: takt, from: 'storm' }); }
+        b.Wm = Math.max(0, b.Wm - 10); say(b, 'the wind!', true); remember(b, 'a storm');
+      });
+      ev('A storm' + (torn ? ': ' + torn + (torn > 1 ? ' fruits' : ' fruit') + ' torn off' : '') + (broke ? ', ' + broke + (broke > 1 ? ' young trees' : ' young tree') + ' broken' : '') + ' — ' + when());
+    }
+    if (droughtT > 0) { droughtT -= DT; if (droughtT <= 0) ev('The drought is over'); }
+    else if (P.bedy > 0 && rng() < P.bedy / (12 * dayLen())) {
+      droughtT = 1.5 * P.den;
+      var lost = 0;
+      trees.forEach(function (t) { if (t.stage === 'sapling' && rng() < 0.3) { t.stage = 'dead'; lost++; } });
+      seeds = seeds.filter(function () { return rng() > 0.5; });
+      ev('Drought: the trees stopped ripening' + (lost ? ', ' + lost + (lost > 1 ? ' saplings' : ' sapling') + ' dried up' : ''));
+      beings.forEach(function (b) { if (b.alive && b.came) remember(b, 'a drought: the trees stopped ripening'); });
+    }
+  }
+  function growTrees() {
+    var g0 = grow(), living = trees.filter(function (t) { return t.stage !== 'dead'; }).length;
+    for (var i = seeds.length - 1; i >= 0; i--) {
+      var s = seeds[i], age = (takt - s.born) / TPS;
+      if (age > 3 * P.den) { seeds.splice(i, 1); continue; }
+      if (age < 15 || summer() < 0.4 || light(s.th) < 0.2 || droughtT > 0 || living >= MAXTREES) continue;
+      if (trees.some(function (t) { return t.stage !== 'dead' && sd(t.th, s.th) < 32; })) continue;
+      if (rng() < 0.05 * DT) {
+        var wild = trees.filter(function (t) { return !t.planter && !t.old && !t.hand; }).length;
+        var nm = s.by ? s.by.name + "'s tree" : s.hand ? 'the tree from your fruit' : 'the wild tree' + (wild ? ' ' + (wild + 1) : '');
+        if (s.by && trees.some(function (t) { return t.name === nm; })) nm = s.by.name + "'s tree " + (trees.filter(function (t) { return t.planter === s.by; }).length + 1);
+        var nt = newTree(s.th, 'sapling', 2 + Math.floor(rng() * 4), s.by, nm); nt.hand = !!s.hand;
+        trees.push(nt); seeds.splice(i, 1); living++;
+        ev(s.by ? 'A sapling came up where ' + s.by.name + ' had eaten — ' + nt.name : s.hand ? 'A sapling came up from the fruit you dropped' : 'A wild sapling came up from a fallen fruit');
+      }
+    }
+    trees.forEach(function (t) {
+      if (t.stage === 'dead') return;
+      if (summer() > 0.3) t.age += DT;
+      if (t.stage === 'sapling' && t.age > 0.8 * P.den) t.stage = 'young';
+      if (t.stage === 'young' && t.age > 2 * P.den) { t.stage = 'adult'; t.health = 0.9; ev(t.name + ' is grown and will bear fruit'); }
+      if (t.stage !== 'adult') return;
+      if (light(t.th) > 0.15 && droughtT <= 0 && rng() < P.rost / 60 / TPS * t.health * g0) {
+        var un = t.slots.filter(function (q) { return !q.ripe; });
+        if (un.length) { un[Math.floor(rng() * un.length)].ripe = true; if (!t.firstRipe && !t.old) { t.firstRipe = true; ev('The first fruit on ' + t.name); } }
+      }
+      t.health = Math.min(1, t.health + 0.01 * g0 * DT);
+      if (t.health < 0.35 && !t.weakSaid) { t.weakSaid = true; ev(t.name + ' is weak — picked too often'); }
+      if (t.health > 0.7) t.weakSaid = false;
+    });
+  }
+
+  // ── children: a close, well-fed pair that sleeps side by side in spring or summer may have one, once a year
+  function birth(pa, pb) {
+    var kid = newBeing(KIDS[kidNo % KIDS.length], [0, 1, 2].map(function (i) { return Math.round((pa.col[i] + pb.col[i]) / 2); }), rng() < 0.5 ? pa.gift : pb.gift, pa.th + 0.05, true, false);
+    kidNo++; bornN++;
+    kid.parents = [pa.id, pb.id]; kid.E = 60; kid.Wm = 75;
+    kid.greed = clamp((pa.greed + pb.greed) / 2 + rnd(-0.2, 0.2), 0, 1); kid.bold = clamp((pa.bold + pb.bold) / 2 + rnd(-0.2, 0.2), 0, 1);
+    others(kid).forEach(function (o) {               // a child starts with half of what its parents feel about each other being
+      if (o === pa || o === pb) { kid.T[o.id] = 0.8; o.T[kid.id] = 0.8; return; }
+      var t0 = (tr(pa, o) + tr(pb, o)) / 2 * 0.5; kid.T[o.id] = t0; kid.base[o.id] = t0 * 0.5;
+      if (Math.abs(t0) > 0.15) kid.why[o.id] = [t0 > 0 ? 'my parents trust it' : 'my parents do not trust it'];
+    });
+    beings.push(kid); pa.kids.push(kid.id); pb.kids.push(kid.id);
+    ev('A child was born to ' + pa.name + ' and ' + pb.name + ': ' + kid.name + ' (' + kid.gift + ')');
+    remember(pa, 'my child ' + kid.name + ' was born'); remember(pb, 'my child ' + kid.name + ' was born');
+    say(pa, kid.name + '.', true);
+  }
+
+  // ── one tick of the world
+  function step() {
+    takt++; MIR.takt = takt;
+    var s = seasonName();
+    if (s !== seasonWas) { if (s === 'winter' || s === 'summer') ev(s === 'winter' ? 'Winter came: fruit ripens slowly, nights are colder' : 'Summer came'); seasonWas = s; }
+    if (dayNo() !== dawnDay) {                       // dawn: promises are checked, children born of the night come
+      dawnDay = dayNo(); checkDeals();
+      births.forEach(function (p) { if (p[0].alive && p[1].alive && beings.filter(function (b) { return b.alive && b.came; }).length < MAXBEINGS) birth(p[0], p[1]); });
+      births = [];
+      if (dayByDay && !INSIDE) { paused = true; var bp = document.getElementById('bpause'); if (bp) bp.textContent = '▶ next day'; }
+    }
+    if (!strangerCame && P.chuzhak > 0 && dayNo() >= P.chuzhak) {
+      strangerCame = true;
+      var k = beings[2]; k.came = true;
+      ev('A stranger landed on the planet: ' + k.name + ', a builder, ' + when());
+      say(k, 'a tree. and someone here.', true); remember(k, 'I landed on this planet');
+      others(k).forEach(function (o) { say(o, 'who is that?', true); remember(o, 'a stranger landed: ' + k.name + ', a builder'); });
+    }
+    growTrees();
+    for (var i = drops.length - 1; i >= 0; i--) if (takt - drops[i].born > (drops[i].from === 'hand' ? 90 : 45) * TPS) {
+      if (rng() < P.semena) seeds.push({ th: drops[i].th, born: takt, by: null, hand: drops[i].from === 'hand' });
+      drops.splice(i, 1);
+    }
+    beings.forEach(function (b) {
+      while (b.alive && b.gut.length && b.gut[0] <= takt) { b.gut.shift(); seeds.push({ th: b.th + rnd(-0.03, 0.03), born: takt, by: b }); }
+      if (b.speechT > 0) b.speechT -= DT;
+      if (b.thoughtT > 0) b.thoughtT -= DT;
+    });
+    troubles();
+    var order = beings.slice(); for (i = order.length - 1; i > 0; i--) { var j = Math.floor(rng() * (i + 1)), x = order[i]; order[i] = order[j]; order[j] = x; }
+    order.forEach(think); order.forEach(move);
+    deliverOffers();
+    pairs().forEach(function (p) {
+      var a = p[0], b = p[1];
+      if (a.huddle === b && b.huddle === a) {
+        var key = a.id + b.id, n = dayNo();
+        if (lastHuddleNight[key] !== n) {
+          lastHuddleNight[key] = n; nightsTogether++;
+          trust(a, b, 0.08, 'slept beside me'); trust(b, a, 0.08, 'slept beside me');
+          ledger(a, b).warmed++; ledger(b, a).warmed++;
+          credit(a, b, 'warm'); credit(b, a, 'warm');
+          remember(a, 'I slept beside ' + b.name); remember(b, 'I slept beside ' + a.name);
+          once('huddle' + key, a.name + ' and ' + b.name + ' slept side by side to keep warm');
+          var sp0 = seasonName();
+          if (P.deti && a.adult && b.adult && mutual(p) > 0.5 && a.E > 70 && b.E > 70 && (sp0 === 'spring' || sp0 === 'summer') &&
+              a.childYear !== yearNo() && b.childYear !== yearNo() && rng() < 0.35) { a.childYear = yearNo(); b.childYear = yearNo(); births.push([a, b]); }
+        }
+      }
+    });
+    beings.forEach(function (b) {                     // a night in someone's shelter counts for a promise of shelter
+      if (!b.alive || !b.shelterIn || !b.shelterIn.owner || b.shelterIn.owner === b.id) return;
+      var owner = byId(b.shelterIn.owner), key = 'sh' + owner.id + b.id, n = dayNo();
+      if (lastHuddleNight[key] !== n) { lastHuddleNight[key] = n; credit(owner, b, 'shelter'); }
+    });
+    pairs().forEach(function (p) {
+      var a = p[0], b = p[1];
+      if (sd(a.th, b.th) < 40 && a.st !== 'sleep' && b.st !== 'sleep') { a.T[b.id] = Math.min(1, tr(a, b) + 0.0008 * DT); b.T[a.id] = Math.min(1, tr(b, a) + 0.0008 * DT); }
+    });
+  }
+
+  function doing(b) {
+    var t = b.tgt, w = t && t.who ? t.who.name : '';
+    switch (b.st) {
+      case 'bask': return b.Wm < 60 && light(b.th) < 0.6 ? 'cool — going toward the light' : 'basking near ' + (myTree(b) || nearestTree(b)).name;
+      case 'seek': return t && t.tree ? 'going to the fruit on ' + t.tree.name : 'going to a fruit it sees';
+      case 'store': return 'picking a fruit to keep, on ' + t.tree.name;
+      case 'go': return 'going to ' + t.tree.name + ' — it expects fruit';
+      case 'wait': return 'waiting by the tree';
+      case 'give': return 'bringing a fruit to ' + w + (t.promise ? ' — as promised' : '');
+      case 'warm': return t.kind === 'other' ? 'cold — going to ' + w : t.kind === 'shelter' ? 'cold — going to the shelter' : 'cold — going toward the light';
+      case 'snuggle': return 'going to lie beside ' + w + (t.promise ? ' — as promised' : '');
+      case 'home': return 'going to sleep in the shelter';
+      case 'sleep': return b.huddle ? 'sleeping beside ' + b.huddle.name : b.inShelter ? 'sleeping in the shelter' : 'sleeping';
+      case 'approach': return b.offer && t.who.id === b.offer.to ? 'going to ' + w + ' — to offer a promise' : 'going to ' + w;
+      case 'avoid': return 'keeping away from ' + w;
+      case 'roam': return 'full and warm — strolling round its tree';
+      case 'build': return 'building a shelter';
+      case 'eat': return 'eating';
+      case 'collapse': return 'lying down — too weak';
+      default: return b.came ? 'dead' : 'not here yet';
+    }
+  }
+
+  // ── drawing
+  function surf(th, h) { return [CX + (RP + h) * Math.cos(th), CY + (RP + h) * Math.sin(th)]; }
+  function drawTree(t) {
+    if (t.stage === 'dead') {
+      var q = surf(t.th, 0), q2 = surf(t.th, 9);
+      g.strokeStyle = '#4a3a2a'; g.lineWidth = 3; g.beginPath(); g.moveTo(q[0], q[1]); g.lineTo(q2[0], q2[1]); g.stroke(); g.lineWidth = 1; return;
+    }
+    var size = t.stage === 'adult' ? (t.old ? 1 : 0.8) : t.stage === 'young' ? 0.55 : 0.3;
+    var nx = Math.cos(t.th), ny = Math.sin(t.th), tx = -ny, ty = nx;
+    var base = surf(t.th, 0), top = surf(t.th, 42 * size), hl = t.health, sm = summer();
+    g.globalAlpha = 0.45 + 0.55 * light(t.th);
+    g.strokeStyle = '#6b4e33'; g.lineWidth = Math.max(2, 5 * size); g.beginPath(); g.moveTo(base[0], base[1]); g.lineTo(top[0] - nx * 8 * size, top[1] - ny * 8 * size); g.stroke(); g.lineWidth = 1;
+    g.fillStyle = 'rgb(' + Math.round(60 + 60 * (1 - hl)) + ',' + Math.round(110 - 20 * (1 - hl)) + ',' + Math.round(62 + 10 * (1 - sm)) + ')';
+    [[0, 0, 20], [-13, -5, 13], [13, -5, 13], [0, 10, 14]].forEach(function (c) {
+      g.beginPath(); g.arc(top[0] + tx * c[0] * size + nx * c[1] * size, top[1] + ty * c[0] * size + ny * c[1] * size, c[2] * size * (0.7 + 0.3 * hl), 0, Math.PI * 2); g.fill();
+    });
+    if (t.stage === 'adult') t.slots.forEach(function (s) {
+      if (!s.ripe) return;
+      g.fillStyle = '#d2483c'; g.beginPath(); g.arc(top[0] + tx * s.dx * size + nx * s.dy * size, top[1] + ty * s.dx * size + ny * s.dy * size, 3.2, 0, Math.PI * 2); g.fill();
+    });
+    g.globalAlpha = 1;
+  }
+  function draw() {
+    lastDraw = performance.now();
+    var sa = sunAng(), sm = summer(), i, k = cv.width / W;
+    g.setTransform(k * Z, 0, 0, k * Z, k * CX * (1 - Z), k * CY * (1 - Z));
+    g.fillStyle = '#0e1220'; g.fillRect(-60, -60, W + 120, H + 120);
+    g.fillStyle = 'rgba(220,225,255,0.55)'; stars.forEach(function (s) { g.fillRect(s[0], s[1], s[2], s[2]); });
+    var sx = CX + 204 * Math.cos(sa), sy = CY + 204 * Math.sin(sa);
+    g.fillStyle = sm > 0.5 ? '#f3d27a' : '#e6dcb8'; g.beginPath(); g.arc(sx, sy, 11, 0, Math.PI * 2); g.fill();
+    var gr = Math.round(58 - 14 * (1 - sm)), gg = Math.round(78 - 10 * (1 - sm)), gb = Math.round(60 + 30 * (1 - sm));
+    g.fillStyle = 'rgb(' + gr + ',' + gg + ',' + gb + ')'; g.beginPath(); g.arc(CX, CY, RP, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgb(' + (gr - 14) + ',' + (gg - 18) + ',' + (gb - 10) + ')'; g.beginPath(); g.arc(CX, CY, RP - 10, 0, Math.PI * 2); g.fill();
+    g.fillStyle = 'rgba(4,7,18,0.62)'; g.beginPath(); g.arc(CX, CY, RP, sa + Math.PI / 2, sa + 3 * Math.PI / 2); g.closePath(); g.fill();
+    seeds.forEach(function (s) { var p = surf(s.th, 1); g.fillStyle = 'rgba(150,120,80,0.8)'; g.fillRect(p[0] - 1, p[1] - 1, 2, 2); });
+    shelters.forEach(function (s) {
+      var p = surf(s.th, 0), nx = Math.cos(s.th), ny = Math.sin(s.th), tx = -ny, ty = nx, o = s.owner ? byId(s.owner) : null;
+      g.globalAlpha = 0.45 + 0.55 * light(s.th); g.fillStyle = o ? 'rgb(' + o.col.map(function (c) { return Math.round(c * 0.55); }).join(',') + ')' : '#7a5a3a'; g.beginPath();
+      g.moveTo(p[0] + tx * 13, p[1] + ty * 13); g.lineTo(p[0] - tx * 13, p[1] - ty * 13);
+      g.lineTo(p[0] - tx * 13 + nx * 13, p[1] - ty * 13 + ny * 13); g.lineTo(p[0] + nx * 24, p[1] + ny * 24);
+      g.lineTo(p[0] + tx * 13 + nx * 13, p[1] + ty * 13 + ny * 13); g.closePath(); g.fill(); g.globalAlpha = 1;
+    });
+    trees.forEach(drawTree);
+    drops.forEach(function (d) { var p = surf(d.th, 3); g.globalAlpha = 0.5 + 0.5 * light(d.th); g.fillStyle = d.from === 'gift' ? '#f08a5d' : '#c8463a'; g.beginPath(); g.arc(p[0], p[1], 3.4, 0, Math.PI * 2); g.fill(); });
+    g.globalAlpha = 1;
+    if (stormT > 0) {
+      g.strokeStyle = 'rgba(200,210,230,0.35)';
+      for (i = 0; i < 28; i++) { var x = (i * 97 + takt * 9) % W, y = (i * 53 + takt * 4) % H; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 18, y + 6); g.stroke(); }
+    }
+    pairs().forEach(function (pr) {                   // the line of trust between each two; a knot on it when a promise binds them
+      var m = mutual(pr), pa = surf(pr[0].th, 12), pb = surf(pr[1].th, 12), family = pr[0].parents.indexOf(pr[1].id) >= 0 || pr[1].parents.indexOf(pr[0].id) >= 0;
+      var cxq = CX + (pa[0] + pb[0] - 2 * CX) * 0.9, cyq = CY + (pa[1] + pb[1] - 2 * CY) * 0.9;
+      g.strokeStyle = family ? 'rgba(240,230,210,0.3)' : m > 0.3 ? 'rgba(255,190,120,0.55)' : m < -0.2 ? 'rgba(120,170,255,0.55)' : 'rgba(200,200,200,0.14)';
+      g.setLineDash(family ? [1, 3] : [2, 5]); g.beginPath(); g.moveTo(pa[0], pa[1]); g.quadraticCurveTo(cxq, cyq, pb[0], pb[1]); g.stroke(); g.setLineDash([]);
+      var bound = deals.some(function (d) { return d.status === 'active' && ((d.a === pr[0].id && d.b === pr[1].id) || (d.a === pr[1].id && d.b === pr[0].id)); });
+      if (bound) { var mx = 0.25 * pa[0] + 0.5 * cxq + 0.25 * pb[0], my = 0.25 * pa[1] + 0.5 * cyq + 0.25 * pb[1]; g.fillStyle = '#f2d38a'; g.beginPath(); g.arc(mx, my, 3.5, 0, Math.PI * 2); g.fill(); }
+    });
+    beings.forEach(function (b) { if (b.came) drawBeing(b); });
+    g.setTransform(k, 0, 0, k, 0, 0);
+    drawHud();
+    if (!INSIDE) drawChronicle();
+    if (!INSIDE && MIR.vybrano) drawCard();
+  }
+
+  function drawBeing(b) {
+    var sleeping = b.st === 'sleep' || b.st === 'collapse' || !b.alive;
+    b.breath += DT * (sleeping ? 1.3 : 2.6);
+    var r = (b.adult ? 10 : 6.5) + Math.sin(b.breath) * (b.alive ? 0.6 : 0), k = b.E / 100, c = b.col;
+    var p = surf(b.th, r + 1), nx = Math.cos(b.th), ny = Math.sin(b.th), tx = -ny * b.dir, ty = nx * b.dir;
+    if (b.huddle) { g.fillStyle = b.huddle.gift === 'warm' || b.gift === 'warm' ? 'rgba(255,170,90,0.22)' : 'rgba(255,190,110,0.16)'; g.beginPath(); g.arc(p[0], p[1], 26, 0, Math.PI * 2); g.fill(); }
+    g.globalAlpha = b.alive ? 1 : 0.4;
+    var cr = Math.round(138 + (c[0] - 138) * k), cg = Math.round(144 + (c[1] - 144) * k), cb = Math.round(153 + (c[2] - 153) * k);
+    g.fillStyle = 'rgb(' + cr + ',' + cg + ',' + cb + ')'; g.beginPath(); g.arc(p[0], p[1], r, 0, Math.PI * 2); g.fill();
+    if (b.Wm < 30 && b.alive) { g.strokeStyle = 'rgba(190,225,255,' + (0.3 + 0.5 * (1 - b.Wm / 30)).toFixed(2) + ')'; g.lineWidth = 2; g.beginPath(); g.arc(p[0], p[1], r + 2.5, 0, Math.PI * 2); g.stroke(); g.lineWidth = 1; }
+    if (b.stash) { g.fillStyle = '#d2483c'; for (var s = 0; s < b.stash; s++) { g.beginPath(); g.arc(p[0] - tx * (r + 4) + nx * (4 - s * 6), p[1] - ty * (r + 4) + ny * (4 - s * 6), 2.6, 0, Math.PI * 2); g.fill(); } }
+    for (var e = -1; e <= 1; e += 2) {
+      var es = b.adult ? 1 : 0.7, ex = p[0] + nx * 2.5 * es - ny * 3.6 * e * es, ey = p[1] + ny * 2.5 * es + nx * 3.6 * e * es;
+      if (sleeping) { g.strokeStyle = '#2a2a2a'; g.lineWidth = 1.3; g.beginPath(); g.moveTo(ex - tx * 1.8 * es, ey - ty * 1.8 * es); g.lineTo(ex + tx * 1.8 * es, ey + ty * 1.8 * es); g.stroke(); g.lineWidth = 1; }
+      else { g.fillStyle = '#f4f1e8'; g.beginPath(); g.arc(ex, ey, 2.5 * es, 0, Math.PI * 2); g.fill(); g.fillStyle = '#1b1b1b'; g.beginPath(); g.arc(ex + tx * 1.1 * es, ey + ty * 1.1 * es, 1.2 * es, 0, Math.PI * 2); g.fill(); }
+    }
+    g.globalAlpha = 1;
+    if (MIR.vybrano === b.id) { g.strokeStyle = 'rgba(255,255,255,0.65)'; g.beginPath(); g.arc(p[0], p[1], r + 8, 0, Math.PI * 2); g.stroke(); }
+    var lab = surf(b.th, r * 2 + 16);
+    g.font = '11px sans-serif'; g.textAlign = 'center'; g.fillStyle = 'rgba(232,226,212,0.7)';
+    g.fillText(b.name + (b.mind.busy ? ' · …' : '') + (sleeping && b.alive ? ' · z' : ''), lab[0], lab[1]);
+    if (b.speechT > 0 && b.alive) {                    // said out loud: a small box
+      var sp = surf(b.th, r * 2 + 50), tw = Math.min(260, g.measureText(b.speech).width + 14), bx = clamp(sp[0], 30 + tw / 2, W - 30 - tw / 2), by = clamp(sp[1], 22, H - 40);
+      g.globalAlpha = Math.min(1, b.speechT / 1.2);
+      g.fillStyle = 'rgba(240,232,214,0.92)'; g.fillRect(bx - tw / 2, by - 13, tw, 18);
+      g.fillStyle = '#1c1c1c'; g.font = '11px sans-serif'; g.fillText(b.speech.length > 44 ? b.speech.slice(0, 43) + '…' : b.speech, bx, by); g.globalAlpha = 1;
+    } else if (b.thoughtT > 0 && b.alive) {           // overheard: no box, italic
+      var tp = surf(b.th, r * 2 + 32);
+      g.globalAlpha = Math.min(1, b.thoughtT / 1.2); g.font = 'italic 12px Georgia, serif'; g.fillStyle = '#f2ead8';
+      g.fillText(b.thought, clamp(tp[0], 110, W - 110), clamp(tp[1], 16, H - 40)); g.globalAlpha = 1;
+    }
+    g.textAlign = 'left';
+  }
+
+  function drawHud() {
+    var shown = beings.filter(function (b) { return b.came; });
+    g.fillStyle = 'rgba(14,16,24,0.78)'; g.fillRect(8, 8, 230, 46 + shown.length * 21);
+    g.font = '12px sans-serif'; g.fillStyle = '#e8e2d4';
+    g.fillText('Day ' + dayNo() + ' · ' + seasonName() + ' · year ' + yearNo() + (!INSIDE && paused ? ' · paused' : ''), 16, 24);
+    shown.forEach(function (b, i) {
+      var y = 38 + i * 21;
+      g.fillStyle = b.alive ? 'rgb(' + b.col.join(',') + ')' : '#777'; g.font = '11px sans-serif'; g.fillText(b.name, 16, y + 6);
+      g.fillStyle = '#8a9099'; g.font = '9px sans-serif'; g.fillText(b.adult ? b.gift : 'child', 16, y + 15);
+      g.fillStyle = '#3a3f46'; g.fillRect(70, y - 1, 70, 5); g.fillRect(154, y - 1, 70, 5);
+      g.fillStyle = b.E < 25 ? '#c9604a' : '#d8a24e'; g.fillRect(70, y - 1, 70 * b.E / 100, 5);
+      g.fillStyle = b.Wm < 25 ? '#9ec9ff' : '#e58f5a'; g.fillRect(154, y - 1, 70 * b.Wm / 100, 5);
+      g.fillStyle = '#8a9099'; g.fillText('food', 70, y + 11); g.fillText('warmth', 154, y + 11);
+    });
+    g.fillStyle = '#a8a294'; g.font = '10px sans-serif';
+    g.fillText(P.um ? 'mind: the model at dusk · calls ' + calls + ' of ' + P.potolok + (live() ? '' : ' · not watched — rules') : 'mind: rules', 16, 46 + shown.length * 21);
+  }
+  function drawChronicle() {
+    var evs = MIR.sobytiya.slice(-4), y = H - 8 - (evs.length - 1) * 15;
+    if (!evs.length) return;
+    g.fillStyle = 'rgba(14,16,24,0.7)'; g.fillRect(8, y - 13, 470, evs.length * 15 + 6);
+    g.font = '11px sans-serif';
+    evs.forEach(function (e, i) {
+      var d = Math.floor((e.takt + START * dayLen()) / dayLen()) + 1, t = 'day ' + d + ' — ' + e.tekst;
+      if (t.length > 80) t = t.slice(0, 79) + '…';
+      g.fillStyle = i === evs.length - 1 ? '#e8e2d4' : '#9a9488'; g.fillText(t, 14, y + i * 15);
+    });
+  }
+  function drawCard() {
+    var s = MIR.pokazat(MIR.vybrano); if (!s) return;
+    var lines = [s.imya];
+    s.stroki.forEach(function (l) {
+      while (l.length > 54) { var k = l.lastIndexOf(' ', 54); if (k < 20) k = 54; lines.push(l.slice(0, k)); l = '   ' + l.slice(k).trim(); }
+      lines.push(l);
+    });
+    var w = 306, h = 10 + lines.length * 14, x = W - w - 8, y = Math.max(8, H - h - 8);
+    g.fillStyle = 'rgba(14,16,24,0.9)'; g.fillRect(x, y, w, h);
+    g.font = '11px sans-serif';
+    lines.forEach(function (l, i) { g.fillStyle = i ? '#c8c2b4' : '#f2ead8'; g.fillText(l, x + 8, y + 15 + i * 14); });
+  }
+
+  // ── the keeper: changes the planet, not the beings' will
+  function pos(e) {
+    var r = cv.getBoundingClientRect();
+    var x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height;
+    return { x: CX + (x - CX) / Z, y: CY + (y - CY) / Z };
+  }
+  var bdom = document.getElementById('bdom');
+  bdom.addEventListener('click', function (e) { placing = !placing; bdom.className = placing ? 'on' : ''; e.target.blur(); });
+  cv.addEventListener('click', function (e) {
+    var p = pos(e), hit = null;
+    beings.forEach(function (b) { if (!b.came) return; var q = surf(b.th, 11); if (Math.hypot(q[0] - p.x, q[1] - p.y) < 22) hit = b; });
+    if (hit && !placing) { MIR.vybrano = MIR.vybrano === hit.id ? null : hit.id; return; }
+    var d = Math.hypot(p.x - CX, p.y - CY);
+    if (d < RP - 40 || d > RP + 70) return;
+    var th = Math.atan2(p.y - CY, p.x - CX);
+    if (placing) {
+      var mine = shelters.filter(function (s) { return !s.owner; });
+      if (mine.length >= 2) shelters.splice(shelters.indexOf(mine[0]), 1);
+      shelters.push({ th: th, owner: null, guests: {} }); placing = false; bdom.className = '';
+      once('shelter', 'A shelter appeared on the planet — for anyone');
+      return;
+    }
+    if (drops.length < 10) drops.push({ th: th, born: takt, from: 'hand' });
+  });
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    if (!INSIDE && k === ' ') { paused = !paused; e.preventDefault(); }
+    else if (!INSIDE && k === 'arrowright' && paused) { for (var i = 0; i < TPS; i++) step(); }
+    else if (!INSIDE && (k === 'f' || k === 'а')) speed = speed === 1 ? 4 : 1;
+    else if (!INSIDE && (k === 'r' || k === 'к')) reset((Date.now() & 0x7fffffff) || 1);
+  });
+
+  function fit() {
+    var k = Math.max(0.5, Math.min(window.innerWidth / W, (window.innerHeight - 28) / H)), d = window.devicePixelRatio || 1;
+    cv.style.width = Math.floor(W * k) + 'px'; cv.style.height = Math.floor(H * k) + 'px';
+    cv.width = Math.round(W * k * d); cv.height = Math.round(H * k * d);
+  }
+  reset(1);
+  if (!INSIDE) {
+    fit(); window.addEventListener('resize', fit);
+    var kn = document.getElementById('knopki');
+    kn.insertAdjacentHTML('afterbegin', '<button id="bpause">‖ pause</button><button id="bday">day by day</button><button id="bfast">×4</button><button id="bnew">new planet</button>');
+    document.getElementById('bpause').onclick = function (e) { paused = !paused; e.target.textContent = paused ? (dayByDay ? '▶ next day' : '▶ run') : '‖ pause'; e.target.blur(); };
+    document.getElementById('bday').onclick = function (e) { dayByDay = !dayByDay; e.target.className = dayByDay ? 'on' : ''; e.target.blur(); };
+    document.getElementById('bfast').onclick = function (e) { speed = speed === 1 ? 4 : 1; e.target.textContent = speed === 1 ? '×4' : '×1'; e.target.blur(); };
+    document.getElementById('bnew').onclick = function (e) { reset((Date.now() & 0x7fffffff) || 1); e.target.blur(); };
+    reset((Date.now() & 0x7fffffff) || 1);
+    var acc = 0, prev = performance.now();
+    (function loop(now) {
+      acc += Math.min(0.1, (now - prev) / 1000); prev = now;
+      while (acc >= DT) { if (!paused) for (var k = 0; k < speed; k++) step(); acc -= DT; }
+      draw();
+      requestAnimationFrame(loop);
+    })(prev);
+  } else {
+    draw();
+  }
+})();
+</script>
+</body>
+</html>

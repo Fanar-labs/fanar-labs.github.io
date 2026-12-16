@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Attrition — grey</title>
+<style>html,body{margin:0;background:#111;color:#ccc;font-family:monospace}canvas{display:block;margin:0 auto;background:#1a1a1a}</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const N = 5, TURNS = 6, ROUNDS = 3;
+const K = { pool: 70, ratio: 0.5, fortCost: 3, pushPen: 3, aggr: 0.5 };
+const SW = { forts: true, initiative: true, penalty: true };
+const OPTS = [4, 8, 12];
+
+let P, E, P0, fp, fe, m, sel, turn, round, order, idx, phase, aiTimer, log, over, outcome, t0, lastTie, flash, mouse = { x: -1, y: -1 };
+
+function reset() {
+  P = E = P0 = K.pool;
+  fp = Array(N).fill(0); fe = Array(N).fill(0); m = Array(N).fill(0);
+  sel = 2; turn = 1; round = 1; over = false; outcome = ''; log = ['', ''];
+  t0 = performance.now(); lastTie = 'e'; flash = Array(N).fill(0);
+  say('The line holds. Every point you spend is gone for good.');
+  startRound();
+  publish();
+}
+function say(s) { log.push(s); if (log.length > 2) log.shift(); }
+function fl(side, i) { return SW.forts ? (side === 'p' ? fp[i] : fe[i]) : 0; }
+function need(f) { return 4 + 3 * f; }
+function dmgFor(n, f) { return Math.max(1, Math.round(n * K.ratio / (1 + 0.4 * f))); }
+
+function startRound() {
+  let first = 'p';
+  if (SW.initiative) {
+    if (P > E) first = 'p'; else if (E > P) first = 'e';
+    else { first = lastTie === 'e' ? 'p' : 'e'; lastTie = first; }
+  }
+  order = [first, first === 'p' ? 'e' : 'p']; idx = 0;
+  nextActor();
+}
+function nextActor() {
+  if (over) return;
+  if (idx >= 2) return endRound();
+  if (order[idx] === 'e') { phase = 'enemy'; aiTimer = 0.9; } else phase = 'player';
+}
+function endRound() {
+  round++;
+  if (round > ROUNDS) { round = 1; turn++; if (turn > TURNS) return finish('time'); }
+  startRound();
+}
+function acted() { idx++; if (!checkEnd()) nextActor(); }
+
+function broken(side) { // sectors lost by `side`
+  let c = 0; for (let i = 0; i < N; i++) if (side === 'p' ? m[i] <= -3 : m[i] >= 3) c++; return c;
+}
+function checkEnd() {
+  if (P <= 0 && E <= 0) { finish('both'); return true; }
+  if (E <= 0 || broken('e') >= 3) { finish('win'); return true; }
+  if (P <= 0 || broken('p') >= 3) { finish('lose'); return true; }
+  return false;
+}
+function finish(why) {
+  over = true; phase = 'over';
+  if (why === 'time') outcome = P > E ? 'win' : E > P ? 'lose' : 'draw';
+  else outcome = why === 'both' ? 'draw' : why;
+  publish();
+}
+
+function attack(side, i, n) {
+  const f = fl(side === 'p' ? 'e' : 'p', i);
+  const d = dmgFor(n, f), push = n >= need(f);
+  const who = side === 'p' ? 'You' : 'Enemy';
+  let extra = 0;
+  if (side === 'p') { P -= n; E -= d; if (push) { m[i] = Math.min(3, m[i] + 1); if (SW.penalty) { E -= K.pushPen; extra = K.pushPen; } } }
+  else { E -= n; P -= d; if (push) { m[i] = Math.max(-3, m[i] - 1); if (SW.penalty) { P -= K.pushPen; extra = K.pushPen; } } }
+  if (push) flash[i] = 1;
+  say(`${who} attack S${i + 1} with ${n}: ${who === 'You' ? 'enemy' : 'you'} lose ${d}${extra ? ' +' + extra + ' for the lost ground' : ''}; ${who === 'You' ? 'you' : 'enemy'} lose ${n}. ${push ? 'Line moves.' : 'Line holds.'}`);
+  P = Math.max(0, P); E = Math.max(0, E);
+  acted();
+}
+function fortify(side, i) {
+  if (side === 'p') { P -= K.fortCost; fp[i]++; say(`You dig in at S${i + 1} (-${K.fortCost}). It cannot be undone.`); }
+  else { E -= K.fortCost; fe[i]++; say(`Enemy digs in at S${i + 1}.`); }
+  P = Math.max(0, P); E = Math.max(0, E);
+  acted();
+}
+function hold(side) { say(side === 'p' ? 'You hold your points.' : 'Enemy holds.'); acted(); }
+
+// ---- enemy ----
+function aiMove() {
+  const a = K.aggr;
+  // target: player sector with weakest fort, among those not broken
+  let best = -1, bs = 1e9;
+  for (let i = 0; i < N; i++) { if (m[i] <= -3) continue; const s = fl('p', i) * 10 - (-m[i]) * 2 + Math.random(); if (s < bs) { bs = s; best = i; } }
+  if (best >= 0 && E > 14 && Math.random() < a) {
+    const nd = need(fl('p', best));
+    const n = OPTS.find(o => o >= nd);
+    if (n && E - n > 8) return attack('e', best, n);
+  }
+  if (SW.forts && E > K.fortCost + 8 && Math.random() < 0.45) {
+    let fi = -1, fs = -1;
+    for (let i = 0; i < N; i++) if (fe[i] < 3 && m[i] + Math.random() > fs && m[i] > -3) { fs = m[i] + Math.random(); fi = i; }
+    if (fi >= 0) return fortify('e', fi);
+  }
+  hold('e');
+}
+
+// ---- player buttons ----
+const BTN = [
+  { id: 'a4', n: 4 }, { id: 'a8', n: 8 }, { id: 'a12', n: 12 }, { id: 'fort' }, { id: 'hold' }
+].map((b, k) => Object.assign(b, { x: 20 + k * 132, y: 424, w: 124, h: 44 }));
+function btnState(b) {
+  if (phase !== 'player' || over) return { ok: false, why: '' };
+  if (b.n) {
+    if (m[sel] >= 3) return { ok: false, why: 'S' + (sel + 1) + ' is already broken.' };
+    if (P < b.n) return { ok: false, why: 'Not enough points (' + b.n + ').' };
+    return { ok: true };
+  }
+  if (b.id === 'fort') {
+    if (!SW.forts) return { ok: false, why: 'Forts are switched off.' };
+    if (fp[sel] >= 3) return { ok: false, why: 'S' + (sel + 1) + ' is fully fortified.' };
+    if (P < K.fortCost) return { ok: false, why: 'Not enough points.' };
+    return { ok: true };
+  }
+  return { ok: true };
+}
+function press(b) {
+  if (!btnState(b).ok) return;
+  if (b.n) attack('p', sel, b.n); else if (b.id === 'fort') fortify('p', sel); else hold('p');
+}
+function pos(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; }
+const inR = (p, x, y, w, h) => p.x >= x && p.x <= x + w && p.y >= y && p.y <= y + h;
+cv.addEventListener('mousemove', e => { mouse = pos(e); });
+cv.addEventListener('mouseleave', () => { mouse = { x: -1, y: -1 }; });
+cv.addEventListener('click', e => {
+  const p = pos(e);
+  if (over) { reset(); return; }
+  if (phase !== 'player') return;
+  for (let i = 0; i < N; i++) if (inR(p, 20, 80 + i * 50, 660, 42)) { sel = i; return; }
+  for (const b of BTN) if (inR(p, b.x, b.y, b.w, b.h)) { press(b); return; }
+});
+addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') reset(); });
+
+// ---- draw ----
+function txt(s, x, y, c, size, al) { g.fillStyle = c || '#ccc'; g.font = (size || 12) + 'px monospace'; g.textAlign = al || 'left'; g.fillText(s, x, y); }
+function hand() {
+  if (over) return false;
+  if (phase !== 'player') return false;
+  for (let i = 0; i < N; i++) if (inR(mouse, 20, 80 + i * 50, 660, 42)) return true;
+  for (const b of BTN) if (inR(mouse, b.x, b.y, b.w, b.h) && btnState(b).ok) return true;
+  return false;
+}
+function draw(dt) {
+  g.clearRect(0, 0, 700, 500);
+  txt('Click a sector, then an action. Drain the enemy pool before yours runs out.', 20, 16, '#888', 12);
+  // pools
+  g.fillStyle = '#333'; g.fillRect(20, 28, 300, 24); g.fillRect(380, 28, 300, 24);
+  g.fillStyle = '#ccc'; g.fillRect(20, 28, 300 * Math.max(0, P) / P0, 24);
+  g.fillStyle = '#666'; g.fillRect(680 - 300 * Math.max(0, E) / P0, 28, 300 * Math.max(0, E) / P0, 24);
+  txt('YOU ' + P, 26, 45, '#111', 14); txt('ENEMY ' + E, 674, 45, '#eee', 14, 'right');
+  txt('T' + Math.min(turn, TURNS) + '/' + TURNS + ' R' + round + '/' + ROUNDS, 350, 38, '#aaa', 12, 'center');
+  txt(order[0] === 'p' ? 'you lead' : 'enemy leads', 350, 52, '#777', 11, 'center');
+  // sectors
+  for (let i = 0; i < N; i++) {
+    const y = 80 + i * 50;
+    g.fillStyle = '#262626'; g.fillRect(20, y, 660, 42);
+    if (i === sel) { g.strokeStyle = '#eee'; g.lineWidth = 2; g.strokeRect(21, y + 1, 658, 40); }
+    txt('S' + (i + 1), 24, y + 15, '#888', 11);
+    const cw = 500 / 7;
+    for (let k = 0; k < 7; k++) {
+      g.fillStyle = k <= m[i] + 3 ? '#8a8a8a' : '#444';
+      g.fillRect(100 + k * cw + 1, y + 8, cw - 2, 26);
+    }
+    flash[i] = Math.max(0, flash[i] - dt * 1.5);
+    g.fillStyle = flash[i] > 0 ? '#fff' : '#ddd';
+    g.beginPath(); g.arc(100 + (m[i] + 3) * cw + cw / 2, y + 21, 9 + flash[i] * 5, 0, 7); g.fill();
+    for (let k = 0; k < 3; k++) {
+      const a = SW.forts && fp[i] > k, b = SW.forts && fe[i] > k;
+      g.strokeStyle = '#777'; g.lineWidth = 1;
+      g.fillStyle = a ? '#ddd' : '#262626'; g.fillRect(40 + k * 18, y + 12, 14, 18); g.strokeRect(40 + k * 18, y + 12, 14, 18);
+      g.fillStyle = b ? '#777' : '#262626'; g.fillRect(612 + k * 18, y + 12, 14, 18); g.strokeRect(612 + k * 18, y + 12, 14, 18);
+    }
+    if (m[i] >= 3) txt('BROKEN', 640, y + 15, '#ddd', 9, 'center');
+    if (m[i] <= -3) txt('BROKEN', 60, y + 15, '#ddd', 9, 'center');
+  }
+  // log
+  txt(log[0] || '', 20, 352, '#777', 11); txt(log[1] || '', 20, 368, '#bbb', 11);
+  // info
+  let info = '';
+  if (phase === 'enemy') info = 'The enemy is deciding…';
+  else if (!over) {
+    const f = fl('e', sel), nd = need(f);
+    info = `S${sel + 1}: enemy fort ${f}. Needs ${nd}+ to move the line. 4 -> enemy -${dmgFor(4, f)}, 8 -> -${dmgFor(8, f)}, 12 -> -${dmgFor(12, f)}`;
+    if (SW.penalty) info += ' (+' + K.pushPen + ' if the line moves)';
+  }
+  let why = '';
+  for (const b of BTN) if (inR(mouse, b.x, b.y, b.w, b.h)) why = btnState(b).why;
+  txt(info, 20, 398, '#aaa', 11);
+  txt(why, 20, 414, '#c88', 11);
+  for (const b of BTN) {
+    const s = btnState(b), hov = inR(mouse, b.x, b.y, b.w, b.h) && s.ok;
+    g.fillStyle = s.ok ? (hov ? '#999' : '#6a6a6a') : '#2c2c2c'; g.fillRect(b.x, b.y, b.w, b.h);
+    const lab = b.n ? 'Attack ' + b.n : b.id === 'fort' ? 'Dig in (' + K.fortCost + ')' : 'Hold';
+    txt(lab, b.x + b.w / 2, b.y + 20, s.ok ? '#111' : '#555', 13, 'center');
+    const sub = b.n ? 'costs ' + b.n : b.id === 'fort' ? 'permanent' : 'save points';
+    txt(sub, b.x + b.w / 2, b.y + 35, s.ok ? '#222' : '#444', 10, 'center');
+  }
+  txt('You: ' + broken('p') + ' sectors broken · Enemy: ' + broken('e') + ' (3 loses)   R = restart', 20, 488, '#666', 11);
+  if (over) {
+    g.fillStyle = 'rgba(0,0,0,0.82)'; g.fillRect(0, 0, 700, 500);
+    txt(outcome === 'win' ? 'THE ENEMY IS SPENT' : outcome === 'lose' ? 'YOU ARE SPENT' : 'NOBODY WON', 350, 220, '#eee', 28, 'center');
+    txt('You ' + P + ' · Enemy ' + E + ' · turn ' + Math.min(turn, TURNS), 350, 252, '#aaa', 14, 'center');
+    txt('Click or press R to play again', 350, 290, '#888', 13, 'center');
+  }
+  cv.style.cursor = hand() ? 'pointer' : 'default';
+}
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (phase === 'enemy' && !over) { aiTimer -= dt; if (aiTimer <= 0) aiMove(); }
+  draw(dt);
+  requestAnimationFrame(loop);
+}
+
+function publish() {
+  window.IGRUSHKA.poslednyaya = over ? { ishod: outcome, vremya: Math.round((performance.now() - t0) / 1000), turn: Math.min(turn, TURNS), pool_you: P, pool_enemy: E } : null;
+}
+window.IGRUSHKA = {
+  ruchki: [
+    { id: 'pool', nazv: 'starting pool (restarts the game)', min: 30, max: 120, shag: 5, znach: 70 },
+    { id: 'ratio', nazv: 'damage to the defender per point spent', min: 0.2, max: 1.2, shag: 0.05, znach: 0.5 },
+    { id: 'fortCost', nazv: 'cost of digging in', min: 1, max: 8, shag: 1, znach: 3 },
+    { id: 'pushPen', nazv: 'pool lost when the line is pushed', min: 0, max: 8, shag: 1, znach: 3 },
+    { id: 'aggr', nazv: 'how often the enemy attacks', min: 0, max: 1, shag: 0.05, znach: 0.5 }
+  ],
+  vyklyuchateli: [
+    { id: 'forts', nazv: 'Forts — dig in, make attacks cost more', kirpich: 'Entrenching Gameplay', vkl: true },
+    { id: 'initiative', nazv: 'Initiative — richer side acts first', kirpich: 'Initiative', vkl: true },
+    { id: 'penalty', nazv: 'Lost ground costs pool points', kirpich: 'Penalties', vkl: true }
+  ],
+  upravlenie: [
+    { mysh: 'click', chto: 'pick a sector' },
+    { mysh: 'click', chto: 'press Attack / Dig in / Hold' },
+    { klavishi: ['R'], chto: 'restart' }
+  ],
+  cel: 'Drain the enemy pool to zero (or break 3 sectors) before yours runs out; at turn 6 the bigger pool wins.',
+  vvodnaya: 'You command one side of a frozen front. Every point is attack, loss or trench — and never comes back.',
+  ustanovit(id, v) { K[id] = v; if (id === 'pool') reset(); },
+  pereklyuchit(id, v) { SW[id] = v; },
+  sbros() { reset(); },
+  poslednyaya: null
+};
+reset();
+requestAnimationFrame(loop);
+</script>
+</body></html>

@@ -1,0 +1,9 @@
+Local FunClass demo. Knight upright piano: Versilian Community Sample Library (CC0), https://github.com/sgossner/VCSL . Solo contrabass pizzicato: VSCO 2 Community Edition (CC0), https://github.com/sgossner/VSCO-2-CE . Excerpts adapted from the local Muzykanty project. Music motifs are original.
+Clarinet: FluidR3_GM SoundFont (Frank Wen et al.), MIDI.js rendered sounds by Benjamin Gleitzman, https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/clarinet-mp3/ ; CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Converted to mono WAV, onset trimmed, short excerpt normalized and faded.
+Flute: FluidR3_GM SoundFont (Frank Wen et al.), MIDI.js rendered sounds by Benjamin Gleitzman, https://gleitz.github.io/midi-js-soundfonts/FluidR3_GM/flute-mp3/ ; CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ . Converted to mono WAV, onset trimmed, short excerpt normalized and faded.
+
+Dandy wing clap: “Clap 1.wav” by Sorinious_Genious (CC0),
+https://freesound.org/people/Sorinious_Genious/sounds/561089/
+Dandy knee pat / wing-clap fabric accent: “FOLEY pat on the jacket.wav” by krnfa (CC0),
+https://freesound.org/people/krnfa/sounds/413634/
+Both excerpts: public audio previews edited to short, filtered 24 kHz mono clips.

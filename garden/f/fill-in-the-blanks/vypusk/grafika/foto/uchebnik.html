@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Страница учебника — своя, для слайда «Photo» (04.10)</title>
+<style>
+  /* Своя страница учебника для слайда «Photo» (04.10). Слово автора: «возьми реальную страницу учебника… для русской локали — из Спотлайта,
+     для общей — Макмиллан, Кембридж»; чужую страницу не берём (авторское право и аккаунт стора — DECISIONS 04.10), автор: «давай» —
+     своя страница, похожая на снимок настоящего учебника. Текст и задания — наши, картинки — генератор (gen_foto.py), без букв.
+     ?v=ru — «русский школьный» (Module, задания по-английски, слова с переводом) · ?v=en — «международный курс» (6B Reading, статья в две
+     колонки) · ?v=ru-l / en-l — левая страница разворота (видна краем). Снять: bash ../snyat.sh "foto/uchebnik.html?v=ru" foto/stranica-ru.png 1240 1754 */
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1240px;height:1754px;overflow:hidden;background:#fffefb;color:#1b1b1b;position:relative}
+  .a{position:absolute}
+  .pic{position:absolute;overflow:hidden;background:#e9e4da}
+  .pic img{display:block;width:100%;height:100%;object-fit:cover}
+  /* ——— «русский школьный» */
+  .ru{font-family:"PT Sans",Arial,sans-serif}
+  .ru .band{left:0;right:0;top:0;height:96px;background:#ee7d22}
+  .ru .mod{left:110px;top:22px;font-size:42px;font-weight:700;color:#fff;letter-spacing:.01em}
+  .ru .topic{right:190px;top:28px;font-size:34px;font-style:italic;color:#fff}
+  .ru .code{right:80px;top:12px;width:72px;height:72px;border-radius:50%;background:#fff;color:#ee7d22;font-size:34px;font-weight:700;
+    display:grid;place-items:center}
+  .ru h1{position:absolute;left:110px;top:128px;margin:0;font-size:62px;line-height:1;font-weight:700;color:#1c5fa8}
+  .ru .ex{position:absolute;left:110px;right:80px;font-size:30px;line-height:1.35;padding-left:62px}
+  .ru .ex b.n{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:6px;background:#1c5fa8;color:#fff;font-size:28px;
+    display:grid;place-items:center}
+  .ru .words{left:900px;top:300px;width:260px;padding:20px 22px;background:#fff4c9;border:2px solid #f2c94c;border-radius:10px;font-size:26px;line-height:1.55}
+  .ru .words h4{margin:0 0 8px;font-size:26px;color:#c0611a}
+  .ru .words i{color:#555;font-style:normal}
+  .ru .txt{left:110px;width:1050px;font-size:31px;line-height:1.52}
+  .ru .txt h2{margin:0 0 10px;font-size:44px;color:#ee7d22}
+  .ru .txt p{margin:0 0 14px;text-indent:1.4em}
+  .ru .vb{display:flex;gap:26px;flex-wrap:wrap;margin-top:12px;font-size:29px;font-weight:700;color:#1c5fa8}
+  .ru .pn{right:80px;bottom:56px;width:70px;height:70px;border-radius:50%;background:#ee7d22;color:#fff;font-size:32px;font-weight:700;display:grid;place-items:center}
+  .ru .foot{left:110px;bottom:76px;font-size:24px;color:#9a9a9a}
+  /* ——— «международный курс» */
+  .en{font-family:"Avenir Next",Avenir,"Helvetica Neue",sans-serif}
+  .en .sq{left:110px;top:78px;width:126px;height:104px;background:#0b6e75;color:#fff;font-size:54px;font-weight:700;display:grid;place-items:center}
+  .en .kind{left:262px;top:80px;font-size:28px;font-weight:700;letter-spacing:.14em;color:#e4572e}
+  .en h1{position:absolute;left:260px;top:112px;margin:0;font-size:60px;line-height:1.1;font-weight:700;color:#14282b}
+  .en .unit{right:80px;top:92px;font-size:24px;letter-spacing:.2em;color:#8a9a9c;font-weight:600}
+  .en .rule{left:110px;right:80px;top:212px;height:3px;background:#0b6e75}
+  .en .ex{position:absolute;left:110px;right:80px;font-size:29px;line-height:1.4;padding-left:58px}
+  .en .ex b.n{position:absolute;left:0;top:-1px;width:42px;height:42px;border-radius:50%;background:#e4572e;color:#fff;font-size:26px;
+    display:grid;place-items:center}
+  .en .art{left:110px;width:1050px}
+  .en .art h2{margin:0;font:700 50px/1.1 Charter,Georgia,serif;color:#14282b}
+  .en .art .by{margin:8px 0 18px;font:italic 24px/1.2 Charter,Georgia,serif;color:#5f6b6d}
+  .en .art .cols{column-count:2;column-gap:44px;font:28px/1.52 Charter,Georgia,serif}
+  .en .art p{margin:0 0 12px}
+  .en .art p:first-child:first-letter{float:left;font-size:92px;line-height:.82;padding:6px 10px 0 0;color:#0b6e75;font-weight:700}
+  .en .tf{margin-top:8px;font-size:27px;line-height:1.5}
+  .en .tf span{display:inline-block;width:40px;font-weight:700;color:#0b6e75}
+  .en .vocab{right:80px;top:1512px;width:340px;padding:16px 20px;border:2px solid #0b6e75;border-radius:4px;font-size:24px;line-height:1.45;color:#14282b}
+  .en .vocab b{color:#0b6e75;letter-spacing:.12em;font-size:21px}
+  .en .pn{right:80px;bottom:56px;font-size:30px;font-weight:700;color:#0b6e75}
+  .en .foot{left:110px;bottom:58px;font-size:23px;color:#8a9a9c;letter-spacing:.06em}
+  /* левая страница разворота — видна краем, мягко */
+  .left .gl{height:14px;background:#d4d0c6;border-radius:2px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  var v = new URLSearchParams(location.search).get('v') || 'ru', b = document.body;
+  function add(h) { b.insertAdjacentHTML('beforeend', h); }
+  if (v === 'ru') {
+    b.className = 'ru';
+    add('<div class="a band"></div><div class="a mod">Module 4</div><div class="a topic">Free time</div><div class="a code">4b</div>' +
+      '<h1>Weekend fun</h1>' +
+      '<div class="ex" style="top:236px"><b class="n">1</b>Look at the picture. What is the family doing? Use the words in the box.</div>' +
+      '<div class="pic" style="left:110px;top:300px;width:760px;height:500px;border-radius:10px"><img src="kartinki/ru-semya.png" alt=""></div>' +
+      '<div class="a words"><h4>Check these words</h4>wall <i>— стена</i><br>drop <i>— уронить</i><br>pie <i>— пирог</i><br>chess <i>— шахматы</i><br>' +
+      'space <i>— космос</i><br>together <i>— вместе</i></div>' +
+      '<div class="ex" style="top:832px"><b class="n">2</b>Read Dasha’s blog. What did her family do on Saturday? And on Sunday?</div>' +
+      '<div class="a txt" style="top:904px"><h2>A Weekend in Kazan</h2>' +
+      '<p>Hi! My name is Dasha and I live in Kazan. Last Saturday my family visited the Kremlin. We walked along the old walls and took a lot of ' +
+      'photos. My little brother Timur bought an ice cream and dropped it on the ground! Then we had lunch in a small café near the river.</p>' +
+      '<p>On Sunday it rained, so we stayed at home. Mum baked a pie, Dad and Timur played chess, and I read a book about space. In the evening ' +
+      'we watched a film together. It was a great weekend!</p></div>' +
+      '<div class="ex" style="top:1418px"><b class="n">3</b>Find the past forms of these verbs in the text.' +
+      '<div class="vb"><span>visit</span><span>walk</span><span>take</span><span>buy</span><span>drop</span><span>have</span><span>stay</span>' +
+      '<span>bake</span><span>play</span><span>read</span><span>watch</span></div></div>' +
+      '<div class="ex" style="top:1560px"><b class="n">4</b>Work in pairs. Ask and answer: What did you do last weekend?</div>' +
+      '<div class="a foot">Module 4 · Free time</div><div class="a pn">53</div>');
+  } else if (v === 'en') {
+    b.className = 'en';
+    add('<div class="a sq">6B</div><div class="a kind">READING</div><h1>Night markets</h1><div class="a unit">UNIT 6</div><div class="a rule"></div>' +
+      '<div class="ex" style="top:244px"><b class="n">1</b>Work in pairs. Look at the photo. What can you buy at a night market? Would you like to go to one?</div>' +
+      '<div class="pic" style="left:110px;top:352px;width:1050px;height:500px"><img src="kartinki/en-rynok.png" alt=""></div>' +
+      '<div class="ex" style="top:878px"><b class="n">2</b>Read the article quickly. What time does the market open and close?</div>' +
+      '<div class="a art" style="top:950px"><h2>A Night at the Market</h2><div class="by">by Sam Reed</div><div class="cols">' +
+      '<p>Every evening at six, the empty car park behind the station turns into a busy night market. Sellers arrive in small vans, put up ' +
+      'their tables and switch on hundreds of bright lights. By seven o’clock, the air smells of grilled corn, spicy noodles and fresh bread.</p>' +
+      '<p>Lina has sold dumplings here for twelve years. ‘People come for the food,’ she says, ‘but they stay for the conversation.’ ' +
+      'Families share long tables, students meet after class, and tourists try dishes they can’t pronounce. When the last stall closes at ' +
+      'midnight, the cleaners arrive, and by morning the car park is empty again.</p></div></div>' +
+      '<div class="ex" style="top:1470px"><b class="n">3</b>Read again. Are the sentences true (T) or false (F)?' +
+      '<div class="tf"><span>a</span>The market opens every morning.<br><span>b</span>Lina sells dumplings.<br><span>c</span>The car park is empty in the morning.</div></div>' +
+      '<div class="a vocab"><b>VOCABULARY</b><br>stall (n) · grill (v) · pronounce (v)</div>' +
+      '<div class="a foot">UNIT 6 · STREET LIFE</div><div class="a pn">71</div>');
+  } else {                                                          // левая страница разворота: блоки и строки без смысла — она в кадре краем
+    b.className = (v === 'en-l' ? 'en' : 'ru') + ' left';
+    var c = v === 'en-l' ? '#0b6e75' : '#ee7d22', h = '';
+    if (v !== 'en-l') h += '<div class="a" style="left:0;right:0;top:0;height:96px;background:' + c + '"></div>';
+    // текст левой страницы — серыми строками, но у корешка чистое поле 200 px: в кадр попадает только поле (распознавание не ловит обрывки)
+    for (var y = 200; y < 1600; y += 46) if ((y / 46 | 0) % 9 !== 0) h += '<div class="a gl" style="top:' + y + 'px;right:200px;left:' + (80 + (y * 7 % 90)) + 'px"></div>';
+    h += '<div class="a" style="left:80px;top:150px;width:46px;height:46px;border-radius:' + (v === 'en-l' ? '50%' : '6px') + ';background:' + c + '"></div>';
+    h += '<div class="a" style="left:80px;bottom:56px;font:700 30px/1 sans-serif;color:' + c + '">' + (v === 'en-l' ? '70' : '52') + '</div>';
+    add(h);
+  }
+})();
+</script>
+</body>
+</html>

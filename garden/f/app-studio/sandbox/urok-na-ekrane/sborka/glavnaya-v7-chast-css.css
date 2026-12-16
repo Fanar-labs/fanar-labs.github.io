@@ -1,0 +1,196 @@
+/* ── v7 (27.11.2026): settings as buttons in the board's head, the values open on the board; no desk — the wall is the board and the shelf.
+   Author: «интерфейс гораздо легче и понятнее, когда у нас кнопки на самом борде всплывающие»; sketch dizajn/2026-11-27-glavnaya-v7-eskiz.svg. ── */
+.tool.v7 .wallin{grid-template-rows:minmax(0,1fr);gap:0}
+.tool.v7 .pager,.tool.v7 .plate .spin,.tool.v7 .board .wheel,.tool.v7 .dset .foot,.tool.v7 .dgames>.rh,.tool.v7 .frow>.rh{display:none}
+/* the head: the name, ▾ and the die on the left; five buttons on the right */
+.v7 .board .nm small,.v7 .board:not(.live) .tm{display:none}
+.v7 .board #bName{cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-decoration:underline dashed color-mix(in srgb,var(--c) 45%,transparent);
+  text-decoration-thickness:max(1.5px,calc(var(--u)*.25));text-underline-offset:calc(var(--u)*1.6)}
+.v7 .board .nm{flex:1 1 auto;gap:calc(var(--u)*1.2);font-size:calc(var(--u)*5.6)}   /* a smaller name than v6 — the five buttons share the line */
+.v7 .hb{flex:none;width:clamp(30px,calc(var(--u)*6),46px);height:clamp(30px,calc(var(--u)*6),46px);border-radius:50%;border:max(1.5px,calc(var(--u)*.25)) solid color-mix(in srgb,var(--c) 28%,transparent);
+  background:var(--bg);color:var(--c);display:grid;place-items:center;cursor:pointer;padding:0;font:800 clamp(16px,calc(var(--u)*3.4),24px)/1 var(--f-text)}
+.v7 .hb.die{border-radius:calc(var(--u)*1.4)}
+.v7 .hb svg{width:58%;height:58%}
+.v7 .hb svg rect{fill:none;stroke:currentColor;stroke-width:2}
+.v7 .hb svg circle{fill:currentColor}
+.v7 .hb:hover,.v7 .hb[aria-expanded="true"]{border-color:var(--d);color:var(--d)}
+.v7 .hb[aria-expanded="true"]{background:color-mix(in srgb,var(--d) 14%,var(--bg))}
+.v7 .hb:disabled{opacity:.35;cursor:default}
+.v7 .hb:focus-visible,.v7 .hp:focus-visible{outline:3px solid var(--d);outline-offset:2px}
+.v7 .hb.die.roll svg{animation:fc-roll .45s cubic-bezier(.3,.7,.3,1)}
+@keyframes fc-roll{0%{transform:rotate(0) scale(1)}50%{transform:rotate(200deg) scale(.8)}100%{transform:rotate(360deg) scale(1)}}
+.v7 .hset{flex:none;display:flex;gap:calc(var(--u)*1.1);margin-left:auto}
+.v7 .hp{display:inline-flex;align-items:center;gap:calc(var(--u)*.9);white-space:nowrap;cursor:pointer;border-radius:999px;
+  border:max(1.5px,calc(var(--u)*.25)) solid color-mix(in srgb,var(--c) 22%,transparent);background:color-mix(in srgb,var(--c) 6%,var(--bg));color:var(--c);
+  font:700 clamp(12.5px,calc(var(--u)*2.35),17px)/1 var(--f-text);padding:clamp(7px,calc(var(--u)*1.35),11px) clamp(11px,calc(var(--u)*2.1),17px)}
+.v7 .hp i{font-style:normal;font-size:.7em;opacity:.6}
+.v7 .hp.set{border-color:color-mix(in srgb,var(--d) 60%,transparent)}
+.v7 .hp:hover{border-color:var(--d)}
+.v7 .hp[aria-expanded="true"]{border-color:var(--d);background:color-mix(in srgb,var(--d) 16%,var(--bg));box-shadow:0 0 0 max(1px,calc(var(--u)*.2)) var(--d)}
+.v7 .board.live .hset,.v7 .board.live .hb,.v7 .board.making .hset,.v7 .board.making .hb{display:none}
+/* the panel: the same cork, now a sheet on the board under the head */
+.v7 .bpanel{position:absolute;left:calc(var(--u)*3);right:calc(var(--u)*3);top:calc(var(--u)*11.5);bottom:calc(var(--u)*3);z-index:6;display:flex;flex-direction:column;
+  background:var(--cork);color:var(--cork-ink);border-radius:calc(var(--u)*1.6);box-shadow:0 0 0 1px var(--cork-line),0 calc(var(--u)*2) calc(var(--u)*5) calc(var(--u)*-2) rgba(0,0,0,.45);overflow:hidden}
+.v7 .bpanel[hidden]{display:none}
+.v7 .bpanel .phead{display:flex;align-items:flex-start;gap:12px;padding:14px 16px 8px}
+.v7 .bpanel .phead div{flex:1;min-width:0}
+.v7 .bpanel .phead b{display:block;font:800 19px/1.2 var(--f-display,var(--f-text))}
+.v7 .bpanel .phead span{display:block;font:500 13px/1.35 var(--f-text);opacity:.8;margin-top:3px}
+.v7 .bpanel .px{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--cork-line);background:var(--cork-card,#fffdf7);color:inherit;font:700 18px/1 var(--f-text);cursor:pointer}
+.v7 .bpanel .px:hover{border-color:#d9692c}
+.v7 .bpanel .chart.desk{display:block;flex:1;min-height:0;max-height:none;overflow:auto;padding:4px 16px 16px;background:none;border:0;box-shadow:none}
+.v7 .bpanel .chart .dset,.v7 .bpanel .chart .dgames{display:none}
+.v7 .bpanel[data-k="games"] .chart .dgames{display:flex;border:0;padding:0}
+.v7 .bpanel:not([data-k="games"]) .chart .dset{display:block}
+.v7 .bpanel .dset .frow{display:none}
+.v7 .bpanel[data-k="grade"] .frow[data-k="grade"],.v7 .bpanel[data-k="min"] .frow[data-k="min"],.v7 .bpanel[data-k="goal"] .frow[data-k="goal"],
+.v7 .bpanel[data-k="hol"] .frow[data-k="hol"],.v7 .bpanel[data-k="sub"] .frow[data-k="sub"]{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.v7 .bpanel .dset .frow .pc{min-height:62px;font-size:15px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;padding:10px 14px;text-align:left}
+.v7 .bpanel .dset .frow .pc svg{display:none}
+.v7 .bpanel .dset .frow .pc .cnt{font:500 12.5px/1 var(--f-text);opacity:.7}
+.v7 .bpanel .desk .drow{grid-template-columns:170px minmax(0,1fr);background:none;border-bottom:1px solid var(--cork-line);padding:8px 0;margin:0}
+.v7 .bpanel .desk .pockets{flex-wrap:wrap;overflow:visible;padding:2px;gap:8px}
+.v7 .bpanel .desk .gc{flex:0 0 auto;min-width:118px;width:auto;height:38px;padding:4px 12px;font-size:13px}
+.v7 .bpanel .desk .gc.sunk{transform:none;opacity:.5}
+.v7 .board.paneling .bfoot,.v7 .board.paneling .nav{visibility:hidden}
+.v7 .board.paneling .howp{opacity:.18;transition:opacity .15s}   /* the game stays faintly under the sheet; a click there closes it */
+/* the board switch on the shelf: two keys in a socket, no words — the pressed one sits down in it (author: «как аналоговый… селектор») */
+.v7 .plate .fmt{display:inline-flex;gap:3px;padding:4px;border-radius:10px;background:#2e1f14;box-shadow:inset 0 2px 4px rgba(0,0,0,.65),0 1px 0 rgba(255,255,255,.18)}
+.v7 .plate .fmt button{padding:0;border-radius:5px;line-height:0}
+.v7 .plate .fmt .sw{width:40px;height:24px;border-radius:5px;transition:transform .12s,box-shadow .12s}
+.v7 .plate .fmt button[aria-pressed="false"] .sw{transform:translateY(-2px);box-shadow:0 3px 0 rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.35)}
+.v7 .plate .fmt button[aria-pressed="true"] .sw{transform:translateY(1px);box-shadow:inset 0 2px 4px rgba(0,0,0,.4)}
+.v7 .plate .fmt button[aria-pressed="false"]:hover .sw{transform:translateY(-1px)}
+.v7 .plate .fmt button:focus-visible{outline:3px solid #d9692c;outline-offset:2px}
+@media (max-width:760px){
+  .v7 .board .top{flex-wrap:wrap;row-gap:8px}
+  .v7 .board .nm{flex:1 1 100%}
+  .v7 .hset{flex:1 1 100%;margin-left:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+  .v7 .board:not(.live) .howp{top:calc(var(--u)*13 + 46px)}
+  .v7 .bpanel{top:calc(var(--u)*11.5 + 46px)}
+  .v7 .bpanel .desk .drow{grid-template-columns:1fr}
+  .v7 .bpanel .dset .frow .pc{min-height:54px}
+}
+/* the panel is as tall as what it holds, at most down to the board foot */
+.v7 .bpanel{bottom:auto;max-height:calc(100% - var(--u)*14.5)}
+@media (max-width:760px){.v7 .bpanel{max-height:calc(100% - var(--u)*14.5 - 46px)}}
+.v7 .plate .fmt .sw::before,.v7 .plate .fmt .sw::after{display:none}   /* plain white and green keys, no marks (author: «не нужно никаких пояснений») */
+/* phones: the board is taller so the sheet has room; game cards sit side by side, not one per line */
+@media (max-width:760px){.tool.first.v7 .pick .frame{aspect-ratio:auto;min-height:540px}
+  .v7 .bpanel .desk .drow{display:block}.v7 .bpanel .desk .drow .rh{flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:6px}
+  .v7 .bpanel .desk .pockets{display:flex;flex-direction:row;flex-wrap:wrap;width:auto;gap:6px}
+  .v7 .bpanel .desk .gc{flex:0 0 auto;width:auto;min-width:0;height:34px;padding:4px 10px;font-size:12.5px}}
+.v7 .bpanel .desk .pockets::after{display:none}
+/* v7.1: the holiday dress — a strip along the top of the board; the teacher's line says what is inside */
+.v7 .hdecor{position:absolute;left:0;right:0;top:0;height:calc(var(--u)*3.6);pointer-events:none;z-index:1;display:none;overflow:hidden}
+.v7 .hdecor.on{display:block}
+.v7 .hdecor svg{position:absolute;inset:0 0 auto 0;width:100%;height:calc(var(--u)*1.8)}
+.v7 .hdecor .bulbs{position:absolute;inset:0;display:flex;justify-content:space-around;padding:0 calc(var(--u)*1.2)}
+.v7 .hdecor .bulbs i{width:calc(var(--u)*1.2);height:calc(var(--u)*1.6);border-radius:50% 50% 45% 45%;background:var(--c);margin-top:calc(var(--u)*1.1);box-shadow:0 0 calc(var(--u)*.8) var(--c)}
+.v7 .hdecor .hrow{position:absolute;inset:0;display:flex;justify-content:space-around;align-items:center;font-size:calc(var(--u)*2.7);line-height:1;opacity:.95}
+.v7 .board .who.dressed{color:color-mix(in srgb,var(--d) 75%,var(--c))}
+.v7 .board.live .hdecor{opacity:.8}
+.v7 .bpanel .desk .gc.dressed{box-shadow:inset 0 -3px 0 #2f6a5a}   /* dressed for the day or the subject */
+.v7 .board .make .mkex .dtopic{border-color:var(--d);color:var(--d);font-weight:800}
+.v7 .hdecor .hrow b{font-weight:400}
+/* v7.2: the time you have — a clock on the button; panel cards with an icon on the left (time and kind) */
+.v7 .hp svg.pi{width:1.25em;height:1.25em;flex:none}
+.v7 .hp svg.pi .pr,.v7 .bpanel .pc svg .pr{fill:none;stroke:currentColor;stroke-width:2}
+.v7 .hp svg.pi .pf,.v7 .bpanel .pc svg .pf{fill:#d9692c;opacity:.85}
+.v7 .hp svg.pi .ph,.v7 .bpanel .pc svg .ph{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.v7 .bpanel .dset .frow .pc:has(svg){display:grid;grid-template-columns:34px 1fr;column-gap:10px;align-items:center}
+.v7 .bpanel .dset .frow .pc:has(svg) svg{display:block;grid-row:1/3;width:34px;height:30px}
+.v7 .bpanel .dset .frow .pc:has(svg) span,.v7 .bpanel .dset .frow .pc:has(svg) .cnt{grid-column:2}
+/* v7.4: line icons on every button and on the Holiday and Subject cards */
+.v7 svg.li{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.v7 svg.li *{fill:none;stroke:currentColor}
+.v7 .hp svg.li{width:1.25em;height:1.25em;flex:none}
+.v7 .hp.set svg.li{color:#d9692c}
+.v7 .bpanel .dset .frow .pc svg.li *{stroke:#16201c}
+/* v7.5: two groups in the head — what picks the game | what fills it */
+.v7 .hset .hdiv{flex:none;width:max(1.5px,calc(var(--u)*.25));align-self:stretch;margin:calc(var(--u)*.6) calc(var(--u)*.8);background:color-mix(in srgb,var(--c) 25%,transparent);border-radius:2px}
+/* v7.7: the mark top left — the way home where people look for it. v7.10: no paper strip — the board goes on up to the oak and the mark is
+   written in its corner, in the board's own ink (the paint comes from the board: --rb, --rc, set by the code) */
+.v7 .acard.wall{display:flex;flex-direction:column}
+.v7 .acard.wall>.rail{flex:none;display:flex;align-items:center;padding:9px 14px 0;background:var(--rb,#f2f7f4);transition:background-color .35s;
+  border-radius:5px 5px 0 0;box-shadow:none;margin-bottom:-1px;position:relative;z-index:1}   /* one surface with the board: no ring, no seam (the page's older .rail rule for phones drew both) */
+.v7 .acard.wall #frame{border-top-left-radius:0;border-top-right-radius:0}
+.v7 .rail .railmark{font-size:15px;gap:7px;color:var(--rc,#0f382d)}
+.v7 .rail .railmark small{font-size:15px;color:inherit;opacity:.62}
+.v7 .rail .railmark .tile{width:20px;height:20px;border-radius:5px}
+.v7 .rail .railmark .tile svg{width:13px;height:13px}
+.v7 .rail .railmark:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+/* v7.8: the name's tails (y, g, p) are not cut: room under the line for the dashed underline and the descenders */
+.v7 .board #bName{line-height:1.25;padding-bottom:.14em}
+/* v7.10: no «All games» button — the name itself opens every game, a dashed line under it (as on Classroom Bingo: «нажимаешь на название игры…
+   подчеркнуто отрывистой линией, и вот это побуждает нажать»); orange when you point at it or the list is open */
+.v7 .board #bName{text-decoration:none;border-bottom:max(2px,calc(var(--u)*.35)) dashed color-mix(in srgb,var(--c) 38%,transparent);padding-bottom:.08em;transition:border-color .15s,color .15s}
+.v7 .board #bName:hover{border-bottom-color:var(--mk)}
+.v7 .board #bName[aria-expanded="true"]{border-bottom-color:var(--mk);color:var(--m)}
+/* v7.11: a small ▾ after the name — no button, no ring, just the hint that a list drops down here (author: «треугольничка вниз справа…
+   без кнопки, без окружности… элегантный намек на то, что здесь выпадающий список») */
+.v7 .board .ncar{flex:none;display:grid;place-items:center;cursor:pointer;margin-left:calc(var(--u)*-.4);padding:calc(var(--u)*.6);color:color-mix(in srgb,var(--c) 55%,transparent);transition:color .15s,transform .2s}
+.v7 .board .ncar svg{width:calc(var(--u)*1.9);height:auto;fill:currentColor}
+.v7 .board .nm:has(#bName:hover) .ncar,.v7 .board .ncar:hover{color:var(--mk)}
+.v7 .board #bName[aria-expanded="true"]+.ncar{color:var(--mk);transform:rotate(180deg)}
+.v7 .board.live .ncar{display:none}
+/* v7.12: the screen and the feed — three covers beside the board and the door to every game (skeleton dizajn/2026-11-28-glavnaya-stolik-skelet.svg) */
+.v7 .btable{display:flex;flex-direction:column;gap:8px;min-height:0;min-width:0}
+.v7 .btable .tlab{margin:2px 2px 0;font:800 12.5px/1.25 var(--f-text,Inter,sans-serif);color:#4a3a22}
+.v7 .btable .tcovers{display:flex;flex-direction:column;gap:8px;min-height:0;flex:1}
+.v7 .tcover{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:2px;text-align:left;padding:7px 8px 8px;border-radius:9px;border:1px solid #d8cdb8;background:#fffdf8;
+  cursor:pointer;font:inherit;color:#16201c;box-shadow:0 2px 5px rgba(60,40,15,.16);transition:transform .15s,box-shadow .15s,border-color .15s;overflow:hidden}
+.v7 .tcover:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(60,40,15,.22);border-color:#d9692c}
+.v7 .tcover:focus-visible{outline:3px solid #d9692c;outline-offset:2px}
+.v7 .tcover .tmini{flex:1 1 0;min-height:34px;display:flex;align-items:center;justify-content:center;background:var(--bg);border-radius:5px;padding:4px;margin-bottom:4px}
+.v7 .tcover .tmini svg{width:100%;height:100%;max-height:100%;overflow:visible}
+.v7 .tcover b{font:800 14.5px/1.2 var(--f-display,var(--f-text,Inter,sans-serif))}
+.v7 .tcover small{font:600 11.5px/1.3 var(--f-text,Inter,sans-serif);color:#55625c}
+.v7 .tcover .tl{font:500 11.5px/1.35 var(--f-text,Inter,sans-serif);color:#55625c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v7 .btable .tnone{margin:8px 4px;font:600 13px/1.4 var(--f-text,Inter,sans-serif);color:#4a3a22}
+.v7 .tdoor{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 8px;border-radius:9px;border:2px dashed #d9692c;background:#fff7f0;cursor:pointer;
+  font:inherit;color:#b04e16}
+.v7 .tdoor b{font:800 15px/1.2 var(--f-text,Inter,sans-serif)}
+.v7 .tdoor span{font:600 11.5px/1.3 var(--f-text,Inter,sans-serif);color:#55625c}
+.v7 .tdoor:hover{background:#ffeedf}
+.v7 .tdoor:focus-visible{outline:3px solid #d9692c;outline-offset:2px}
+@media (min-width:901px){
+  .tool.v7 .wallin{grid-template-columns:minmax(0,1fr) clamp(200px,19vw,250px);column-gap:10px}
+  .v7 .acard.wall>.rail{margin-right:calc(clamp(200px,19vw,250px) + 10px)}
+}
+@media (max-width:900px){
+  .v7 .btable{margin-top:10px}
+  .v7 .btable .tcovers{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+  .v7 .tcover{flex:0 0 62%;min-height:190px;scroll-snap-align:start}
+}
+/* v7.13: Grade — three buttons in the head, the picked one dark (master design of bingo, rule 7) */
+.v7 .hseg{flex:none;display:inline-flex;align-items:center;gap:2px;border-radius:999px;padding:3px;
+  border:max(1.5px,calc(var(--u)*.25)) solid color-mix(in srgb,var(--c) 22%,transparent);background:color-mix(in srgb,var(--c) 6%,var(--bg));color:var(--c);
+  font:700 clamp(12.5px,calc(var(--u)*2.35),17px)/1 var(--f-text)}
+.v7 .hseg>svg.li{width:1.25em;height:1.25em;flex:none;margin:0 .25em 0 .5em}
+.v7 .hseg button{font:inherit;color:inherit;border:0;background:transparent;cursor:pointer;white-space:nowrap;border-radius:999px;
+  padding:clamp(5px,calc(var(--u)*1.05),8px) clamp(8px,calc(var(--u)*1.5),12px)}
+.v7 .hseg button:hover{background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.v7 .hseg button[aria-pressed="true"]{background:var(--c);color:var(--bg)}
+.v7 .hseg button:focus-visible{outline:3px solid var(--d);outline-offset:1px}
+/* v7.13: the die — a big square key in a place of its own; under the mouse it goes dark, not orange (orange on the site means AI; bingo rule 11) */
+.v7 .hb.die{width:44px;height:44px;border-radius:11px;border:1.5px solid color-mix(in srgb,var(--c) 30%,transparent);box-shadow:0 2px 0 color-mix(in srgb,var(--c) 22%,transparent)}
+.v7 .hb.die svg{width:28px;height:28px;transition:transform .15s}
+.v7 .hb.die:hover{border-color:var(--c);color:var(--c);box-shadow:0 2px 0 var(--c)}
+.v7 .hb.die:hover svg{transform:rotate(-12deg)}
+.v7 .hb.die:active{transform:translateY(1px);box-shadow:0 1px 0 var(--c)}
+@media (max-width:760px){.v7 .hb.die{width:40px;height:40px;border-radius:10px}.v7 .hb.die svg{width:25px;height:25px}}
+/* v7.13: the settings take a line of their own under the name, at every width — the name is not cut (bingo rule 14: «уже 1180 px… встаёт под словом»).
+   Measured in one line: at 1280 the name had 218 px — Would you rather (264), Jeopardy-style (229), Get to Know You Bingo (349) were cut;
+   at 1600 — 274 px, Slow-motion race was cut. */
+@media (min-width:761px){
+  .v7 .board:not(.live) .top{flex-wrap:wrap;row-gap:calc(var(--u)*1.2)}
+  .v7 .board:not(.live) .nm{flex:1 1 100%}   /* not in the game itself: there the clock stands on the name's line */
+  .v7 .hset{flex:1 1 100%;margin-left:0}
+}
+/* v7.13: the scheme and the panel start under the head as it really is (--headb, measured by the script) — the big die and the second line make the
+   head taller, and the scheme must not lie over the buttons and eat the tap */
+@media (min-width:761px){
+  .v7 .board:not(.live) .howp{top:max(calc(var(--u)*13),calc(var(--headb,0px) + var(--u)*2.5))}
+  .v7 .bpanel{top:max(calc(var(--u)*11.5),calc(var(--headb,0px) + var(--u)*1));max-height:calc(100% - var(--u)*3 - max(calc(var(--u)*11.5),calc(var(--headb,0px) + var(--u)*1)))}
+}

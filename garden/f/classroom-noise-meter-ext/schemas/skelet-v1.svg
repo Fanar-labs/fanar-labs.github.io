@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" font-family="Helvetica, Arial, sans-serif">
+<style>
+.bg{fill:#ffffff}.ink{fill:#111111}.mute{fill:#666666}.line{stroke:#111111;fill:none;stroke-width:1.5}.thin{stroke:#999999;fill:none;stroke-width:1}
+.acc{fill:#e4572e}.accs{stroke:#e4572e;stroke-width:3}.paper{fill:#f4f4f2}.star{fill:#f2b705}
+@media (prefers-color-scheme:dark){.bg{fill:#151515}.ink{fill:#eeeeee}.mute{fill:#aaaaaa}.line{stroke:#eeeeee}.thin{stroke:#666666}.paper{fill:#222222}}
+</style>
+<rect class="bg" width="960" height="560"/>
+<text class="ink" x="32" y="40" font-size="22" font-weight="700">Classroom Noise Meter — first version, three steps</text>
+<text class="mute" x="32" y="62" font-size="13">One function: a noise meter on top of whatever is already on screen · proposal for the author, 26.11.2026</text>
+
+<!-- step 1 -->
+<text class="acc" x="32" y="104" font-size="28" font-weight="700">1</text>
+<text class="ink" x="56" y="102" font-size="15" font-weight="700">Toolbar button → small window</text>
+<rect class="paper" x="32" y="120" width="260" height="300"/>
+<rect class="line" x="32" y="120" width="260" height="300"/>
+<text class="ink" x="48" y="148" font-size="13" font-weight="700">Classroom Noise Meter</text>
+<text class="mute" x="48" y="176" font-size="11">Type of work</text>
+<rect class="line" x="48" y="184" width="72" height="26"/><text class="ink" x="54" y="201" font-size="10">Quiet work</text>
+<rect x="124" y="184" width="76" height="26" fill="#111"/><text x="129" y="201" font-size="10" fill="#fff">Partner talk</text>
+<rect class="line" x="204" y="184" width="72" height="26"/><text class="ink" x="210" y="201" font-size="10">Group work</text>
+<text class="mute" x="48" y="232" font-size="11">Minutes</text>
+<text class="ink" x="48" y="252" font-size="12">5 · 10 · <tspan font-weight="700">15</tspan> · 20 · 30</text>
+<rect x="48" y="272" width="228" height="34" class="acc"/><text x="140" y="294" font-size="14" fill="#fff" font-weight="700">Start</text>
+<text class="mute" x="48" y="330" font-size="10">Hears loudness only. Records nothing.</text>
+<text class="mute" x="48" y="344" font-size="10">Stops listening when you press Stop.</text>
+<text class="ink" x="48" y="392" font-size="11" text-decoration="underline">Open the big board → funclass.games</text>
+
+<!-- step 2 -->
+<text class="acc" x="332" y="104" font-size="28" font-weight="700">2</text>
+<text class="ink" x="356" y="102" font-size="15" font-weight="700">10-second ritual on the current page</text>
+<rect class="line" x="332" y="120" width="280" height="300"/>
+<rect class="thin" x="348" y="140" width="200" height="12"/><rect class="thin" x="348" y="162" width="160" height="8"/><rect class="thin" x="348" y="178" width="180" height="8"/>
+<rect class="bg" x="372" y="214" width="200" height="120" stroke="#111" stroke-width="1.5"/>
+<circle cx="472" cy="256" r="22" class="line"/><path d="M472 234 A22 22 0 0 1 494 256" class="accs" fill="none"/>
+<text class="ink" x="465" y="261" font-size="14" font-weight="700">5</text>
+<text class="ink" x="392" y="300" font-size="12" font-weight="700">Everyone silent — 5 seconds</text>
+<text class="mute" x="392" y="318" font-size="10">then: Now talk with your partner — 5 s</text>
+<text class="mute" x="348" y="378" font-size="11">The line sets itself. Next time for this class</text>
+<text class="mute" x="348" y="394" font-size="11">and work — only 5 s of silence.</text>
+
+<!-- step 3 -->
+<text class="acc" x="652" y="104" font-size="28" font-weight="700">3</text>
+<text class="ink" x="676" y="102" font-size="15" font-weight="700">Work — over Google Slides</text>
+<rect x="652" y="120" width="276" height="300" fill="#2b2b2b"/>
+<text x="672" y="168" font-size="18" fill="#fff" font-weight="700">Photosynthesis</text>
+<rect x="672" y="184" width="150" height="6" fill="#777"/><rect x="672" y="198" width="120" height="6" fill="#777"/>
+<!-- bar -->
+<rect x="904" y="140" width="10" height="260" fill="#444"/><rect x="904" y="300" width="10" height="100" fill="#8fd18f"/>
+<line x1="898" y1="232" x2="920" y2="232" class="accs"/>
+<!-- scene card -->
+<rect x="728" y="300" width="160" height="96" fill="#f4f4f2"/>
+<path d="M748 380 Q768 352 790 376 Q812 352 832 380 Z" fill="none" stroke="#111" stroke-width="1.5"/>
+<path d="M752 382 L830 382" stroke="#111" stroke-width="1.5"/>
+<text x="796" y="350" font-size="10" fill="#666">z</text><text x="806" y="342" font-size="8" fill="#666">z</text>
+<polygon class="star" points="760,318 763,325 770,325 764,329 767,336 760,331 753,336 756,329 750,325 757,325"/>
+<polygon class="star" points="786,312 789,319 796,319 790,323 793,330 786,325 779,330 782,323 776,319 783,319"/>
+<polygon points="812,320 815,327 822,327 816,331 819,338 812,333 805,338 808,331 802,327 809,327" fill="none" stroke="#999"/>
+<text class="ink" x="652" y="440" font-size="11">Edge bar: loudness + the line. Corner: kittens sleep,</text>
+<text class="ink" x="652" y="456" font-size="11">stars light up while the class is in its level.</text>
+<text class="mute" x="652" y="472" font-size="11">Noise &gt; 2.5 s: an ear twitches, stars stop. No red.</text>
+
+<line x1="32" y1="500" x2="928" y2="500" class="thin"/>
+<text class="mute" x="32" y="524" font-size="11">Not in v1: other scenes · jar · draw your own · strict mode · many classes · full-screen Slides, timer, games.</text>
+<text class="mute" x="32" y="542" font-size="11">Check first: bar visible over full-screen Slides · mic keeps listening across tabs · readable from the back row.</text>
+</svg>

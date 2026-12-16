@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Кадр 2 витрины — просто (08.10)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  /* slajd2-prosto (08.10, автор: «следующий слайд тоже так же упростим максимально… там главное — что можно сфоткать учебник»).
+     Рецепт slajd1-prosto: формула · один предмет «до → после» · рука и вынос. Слева — телефон в режиме камеры над страницей учебника (своя страница
+     «A dog's day out», снимок reklama/blogery-2026-10-05/kartinka/foto/snimok-avtobus.jpg — тот, что прошёл настоящее распознавание), вынос
+     «snap the page» у спуска; справа — лист из того же абзаца (текст — ответ распознавания otvet-avtobus.json). Ниже — шапка исходника.
+     slajd1-prosto (08.10, автор: «давай совместим, но нужно очень сильно упростить»; «мы ушли в детальность и художество»). По принципам образцов
+     урока 3.1 (knowledge-base/module-3/3.1-obrazcy/): одна мысль — подпись-формула «web page → gap-fill worksheet» (идея автора); один ровный яркий
+     фон (терракота — палитра, выбранная автором); один крупный предмет «до → после» — ОДНА фраза: слева кусок страницы с выделением, справа она же
+     на листе с пропусками. Фраза — дословно из en.wikipedia «Jimmy (raven)» (раздел Career). Больше ничего.
+     Снять: DSF=1 W=1280 H=800 URL=http://localhost:8811/vypusk/grafika/slajd1-prosto.html node ../../rolik/sceny/snyat.mjs <папка> check 0 */
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1280px;height:800px;overflow:hidden;position:relative;background:#c4693f;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+  .cap{position:absolute;left:0;right:0;top:62px;text-align:center;font:900 72px/1 "Nunito",-apple-system,sans-serif;color:#fff;letter-spacing:-.01em}
+  .cap .ar{display:inline-block;margin:0 22px;color:#ffe2cf}
+  .card{position:absolute;top:226px;width:520px;height:640px;overflow:hidden;background:#fff;border-radius:10px;box-shadow:0 18px 40px rgba(60,20,5,.32)}
+  .web{left:60px}
+  .web .bar{height:44px;border-radius:10px 10px 0 0;background:#eef0f2;border-bottom:1px solid #d9dcdf;display:flex;align-items:center;gap:8px;padding:0 16px}
+  .web .bar i{width:11px;height:11px;border-radius:50%;background:#cdd1d5;display:block}
+  .web .bar span{margin-left:10px;flex:1;height:26px;border-radius:13px;background:#fff;font:15px/26px -apple-system,sans-serif;color:#5f6368;padding:0 12px;white-space:nowrap;overflow:hidden}
+  .web .wp{display:flex;align-items:center;gap:10px;padding:16px 38px 0}
+  .web .wp b{display:block;font:400 17px/1 "Linux Libertine",Georgia,serif;letter-spacing:.14em;color:#202122}
+  .web .wp small{display:block;font:italic 12px/1.4 Georgia,serif;color:#54595d}
+  .web .body{padding:14px 38px 30px}
+  .web h2{margin:0 0 6px;font:400 34px/1.15 "Linux Libertine","Georgia","Times",serif;color:#202122;border-bottom:1px solid #a2a9b1;padding-bottom:6px}
+  .web .src{font:14px/1.3 sans-serif;color:#54595d;margin-bottom:22px}
+  .web p{margin:0;font:26px/1.55 sans-serif;color:#202122}
+  .web .pen{position:relative;display:inline-block;width:0;height:0}
+  .web .pen svg{position:absolute;left:-8px;top:-54px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.25))}
+  .web p.more{margin-top:14px}
+  .web mark{background:rgba(118,214,98,.55);color:inherit;padding:2px 0}
+  .ws{right:60px;transform:rotate(1.2deg)}
+  .ws .body{padding:30px 38px}
+  .ws .nm{font:15px/1 sans-serif;color:#555;display:flex;justify-content:space-between;margin-bottom:16px}
+  .ws h3{margin:0 0 6px;font:700 30px/1.15 sans-serif;color:#111}
+  .ws .ins{font:italic 18px/1.3 sans-serif;color:#333;margin-bottom:14px}
+  .ws p{margin:0;font:24px/1.7 sans-serif;color:#111}
+  .ws .box{display:flex;gap:34px;justify-content:center;border:2px solid #111;border-radius:6px;padding:8px 0;margin-bottom:18px;font:26px/1.2 sans-serif;color:#111}
+  .ws .g{white-space:nowrap}
+  .ws p small{font-size:16px;color:#555;margin-right:2px}
+  .gap{display:inline-block;min-width:96px;border-bottom:2.5px solid #111;margin:0 4px}
+  .ws em{font-style:italic;color:#333}
+  .arr{position:absolute;left:584px;top:418px;width:112px;height:60px}
+  .fast{position:absolute;left:550px;width:180px;top:488px;text-align:center;font:800 23px/1 "Nunito",-apple-system,sans-serif;color:#fff;opacity:.92}
+  .card:after{content:"";position:absolute;left:0;right:0;bottom:0;height:60px;background:linear-gradient(rgba(255,255,255,0),#fff 85%)}
+  .hand{position:absolute;z-index:8;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+  .tip{position:absolute;z-index:9;padding:9px 16px 10px;border-radius:12px;background:#1d1c17;color:#fff;font:800 22px/1 "Nunito",-apple-system,sans-serif;white-space:nowrap}
+  .tip:after{content:"";position:absolute;left:50%;top:-8px;margin-left:-8px;border:8px solid transparent;border-top:0;border-bottom-color:#1d1c17}
+  /* учебник на столе (фото) — снизу, повёрнут; телефон над ним, видоискатель показывает ту же страницу крупно — «навели камеру и сняли» (автор 08.10) */
+  .book{position:absolute;left:36px;top:214px;width:470px;height:640px;overflow:hidden;border-radius:6px;transform:rotate(-5deg);box-shadow:0 16px 36px rgba(60,20,5,.4)}
+  .book img{width:470px;display:block}
+  .phone{position:absolute;left:262px;top:226px;width:290px;height:580px;border-radius:44px;padding:9px;background:#1b1b1d;transform:rotate(4deg);box-shadow:0 26px 50px rgba(30,10,0,.5),inset 0 0 0 2px #444;z-index:3}
+  .phone .scr{position:relative;width:100%;height:100%;border-radius:36px;overflow:hidden;background:#000}
+  .phone .isl{position:absolute;left:50%;top:9px;width:86px;height:25px;margin-left:-43px;border-radius:13px;background:#000;z-index:2}
+  .phone .vf{position:absolute;left:0;right:0;top:48px;height:362px;overflow:hidden}
+  .phone .vf img{position:absolute;width:560px;left:-118px;top:-300px}
+  .phone .fc{position:absolute;width:26px;height:26px;border:0 solid #ffd60a}
+  .phone .fc.tl{left:40px;top:70px;border-width:3px 0 0 3px}.phone .fc.tr{right:40px;top:70px;border-width:3px 3px 0 0}
+  .phone .fc.bl{left:40px;bottom:40px;border-width:0 0 3px 3px}.phone .fc.br{right:40px;bottom:40px;border-width:0 3px 3px 0}
+  .phone .mode{position:absolute;left:0;right:0;top:424px;text-align:center;font:600 12px/1 -apple-system,sans-serif;letter-spacing:.08em;color:#ffd60a}
+  .phone .shut{position:absolute;left:50%;top:448px;width:60px;height:60px;margin-left:-30px;border-radius:50%;border:4px solid #fff}
+  .phone .shut:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+  .tipl{position:absolute;z-index:9;padding:9px 16px 10px;border-radius:12px;background:#1d1c17;color:#fff;font:800 22px/1 "Nunito",-apple-system,sans-serif;white-space:nowrap}
+  .tipl:after{content:"";position:absolute;top:50%;left:-8px;margin-top:-8px;border:8px solid transparent;border-left:0;border-right-color:#1d1c17}
+  .who{position:absolute;left:0;right:0;top:156px;text-align:center}
+  .who span{display:inline-block;padding:7px 16px 8px;border-radius:8px;background:#f4c542;color:#2a2118;font:900 22px/1 "Nunito",-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase}   /* жёлтая, как на слайде 1 (автор 08.10: «плашку поставь») */
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="cap">coursebook<span class="ar">→</span>gap-fill worksheet</div>
+<div class="who"><span>for ELT teachers</span></div>   <!-- автор 08.10: «да, плашку поставь» — на всех трёх кадрах одна и та же, на одном месте (карусель можно крутить с любого) -->
+<div class="book"><img src="../../reklama/blogery-2026-10-05/kartinka/foto/snimok-avtobus.jpg"></div>
+<div class="phone"><div class="scr"><div class="isl"></div><div class="vf"><img src="../../reklama/blogery-2026-10-05/kartinka/foto/snimok-avtobus.jpg"><i class="fc tl"></i><i class="fc tr"></i><i class="fc bl"></i><i class="fc br"></i></div><div class="mode">PHOTO</div><div class="shut" id="shut"></div></div></div>
+<svg class="arr" viewBox="0 0 112 60"><path d="M8 30 H 90" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M74 12 L 96 30 L 74 48" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<!-- «in seconds» убрано (автор 08.10) -->
+<div class="card ws">
+  <div class="body">
+    <div class="nm"><span>Name: ____________</span><span>Date: ________</span></div>
+    <h3>The Dog Who Takes the Bus</h3>
+    <div class="ins">Fill in the gaps with the words from the box.</div>
+    <div class="box"><span>arrives</span><span>know</span><span>sits</span><span>waits</span></div>
+    <p>Every morning in Seattle, a black Labrador called Eclipse <span class="g"><small>(1)</small><span class="gap"></span></span> at the bus stop near her home. When the bus <span class="g"><small>(2)</small><span class="gap"></span></span>, she gets on and <span class="g"><small>(3)</small><span class="gap"></span></span> by the window. She doesn't have a ticket, but the drivers <span class="g"><small>(4)</small><span class="gap"></span></span> her well. Three or four stops later, she gets off at the dog park.</p>
+  </div>
+</div>
+<script>window.__t = function () {}; window.__dur = 1; document.fonts.ready.then(function () { window.__ready = true; });</script>
+<script>
+// вынос — у спуска телефона: главное действие слайда — сфотографировать страницу (автор 08.10)
+(function () {
+  var TIP = new URLSearchParams(location.search).get('tip') || 'snap the page';
+  document.fonts.ready.then(function () {
+    var b = document.getElementById('shut').getBoundingClientRect();
+    var t = document.createElement('div'); t.className = 'tipl'; t.textContent = TIP; document.body.appendChild(t);
+    var th = t.getBoundingClientRect().height;
+    t.style.left = Math.round(b.right + 44) + 'px'; t.style.top = Math.round(b.top + b.height / 2 - th / 2) + 'px';
+  });
+})();
+</script>
+</body>
+</html>

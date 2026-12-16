@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Question workshop mock</title>
+<!-- Макет мастерской вопроса (слово автора 21.10: «Да, собери сначала кликабельный макет мастерской вопроса на основе свода — потыкаю»).
+     Свод — ../../remeslo/voprosy-k-prototipu.md. Пять шагов: риск → чувство → признак → момент → yes и no; вопрос складывается вверху.
+     Две игры-примера — чтобы видно было: слова мастерской общие, вещи — из игры. Ничего не сохраняет. -->
+<style>
+  :root { color-scheme: dark; --bg:#12151c; --panel:#171b24; --card:#1d222d; --field:#161a22; --line:#2b3240; --line2:#3a4252;
+          --ink:#e7e3da; --dim:#a8a194; --faint:#7f796e; --acc:#6c97d4; --acc-bg:#1b2638; --ok:#8cc07a; --red:#ef7d6e; --gold:#e2b04a;
+          --cel:#b89be0; --safe:#c2410c; --safe-bg:#24170f; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--bg); color:var(--ink); font:14px/1.4 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  button { font:inherit; color:inherit; cursor:pointer; }
+  textarea, input { font:inherit; color:var(--ink); background:var(--field); border:1px solid var(--line2); border-radius:7px; padding:6px 8px; width:100%; }
+  textarea { resize:vertical; min-height:44px; }
+  header { display:flex; align-items:center; gap:14px; padding:8px 16px; background:var(--panel); border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; line-height:1.1; } header .ver { font-size:11px; color:var(--faint); }
+  .mock { display:flex; align-items:center; gap:6px; font-size:12px; color:var(--dim); border:1px dashed var(--line2); border-radius:9px; padding:3px 4px 3px 9px; }
+  .seg { display:flex; gap:4px; }
+  .seg button { border:1px solid var(--line2); background:var(--card); border-radius:14px; padding:2px 10px; font-size:12px; }
+  .seg button.on { background:var(--acc); border-color:var(--acc); color:#0e1420; font-weight:600; }
+  .sp { flex:1; }
+  .btn { border:1px solid var(--line2); background:var(--card); border-radius:8px; padding:5px 11px; }
+  .link { border:0; background:none; color:var(--acc); padding:0; }
+  .glav { border:1px solid var(--safe); background:var(--safe); color:#fff; border-radius:8px; padding:7px 14px; font-weight:700; }
+  .glav:disabled { opacity:.4; cursor:default; }
+  main { display:grid; grid-template-columns:300px minmax(0, 1fr); gap:14px; padding:14px 16px 20px; max-width:1480px; margin:0 auto; }
+  @media (max-width:1000px) { main { grid-template-columns:1fr; } }
+  .col { display:flex; flex-direction:column; gap:12px; min-width:0; }
+  .pan { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:11px 13px; }
+  .cap { font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--dim); text-transform:uppercase; margin:0 0 6px; }
+  .cap small { text-transform:none; letter-spacing:0; font-weight:400; color:var(--faint); margin-left:6px; }
+  .ideya { color:var(--dim); font-size:13px; display:-webkit-box; -webkit-line-clamp:4; -webkit-box-orient:vertical; overflow:hidden; }
+  .ideya.vsya { display:block; }
+  .ruki { font-size:13px; margin:2px 0 0; }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:4px; }
+  .chip { border:1px solid var(--line2); border-radius:12px; padding:1px 8px; font-size:12px; color:var(--dim); background:var(--card); }
+  .chip.lit { border-color:var(--gold); color:var(--gold); background:#2a2416; }
+  .chip.v { color:var(--ink); }
+  .blk + .blk { margin-top:9px; }
+  .lest { list-style:none; margin:0; padding:0; }
+  .lest li { display:flex; gap:8px; align-items:baseline; padding:4px 0; color:var(--faint); font-size:13px; border-top:1px dashed var(--line); }
+  .lest li:first-child { border-top:0; }
+  .lest li b { width:34px; flex:none; font-size:12px; }
+  .lest li.on { color:var(--ink); } .lest li.on b { color:var(--safe); }
+  /* вопрос */
+  .qcard { background:var(--panel); border:1px solid var(--line2); border-radius:12px; padding:12px 14px; }
+  .qtop { display:flex; align-items:baseline; gap:10px; }
+  .q { font-size:21px; font-weight:600; line-height:1.35; margin:6px 0 8px; }
+  .q .slot { display:inline-block; border:1px dashed var(--line2); border-radius:7px; padding:0 8px; color:var(--faint); font-weight:400; font-size:17px; }
+  .q .slot.on { border-color:var(--safe); color:#f0a57a; }
+  .q .vesh { border-bottom:2px dotted var(--gold); }
+  .q .svoj { color:#d9c7f2; }
+  .tegi { display:flex; flex-wrap:wrap; gap:5px; }
+  .teg { border:1px solid var(--line2); border-radius:12px; padding:1px 9px; font-size:12px; color:var(--dim); }
+  .teg b { color:var(--faint); font-weight:600; margin-right:4px; font-size:11px; text-transform:uppercase; letter-spacing:.05em; }
+  .teg.pust { border-style:dashed; color:var(--faint); }
+  .prov { display:flex; flex-wrap:wrap; gap:5px 12px; margin-top:8px; font-size:12px; color:var(--dim); }
+  .prov span.ok::before { content:"✓ "; color:var(--ok); font-weight:700; }
+  .prov span.bad { color:var(--red); } .prov span.bad::before { content:"✗ "; font-weight:700; }
+  .prov span.wait { color:var(--faint); } .prov span.wait::before { content:"○ "; }
+  .svojaQ { margin-top:6px; }
+  .stv { font-size:15px; color:var(--dim); margin:6px 0 2px; } .stv .lb, .lb2 { font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin-right:8px; }
+  .stv .dey { color:var(--ink); border-bottom:1px solid var(--line2); }
+  .stv .slot { display:inline-block; border:1px dashed var(--line2); border-radius:7px; padding:0 7px; color:var(--faint); font-size:13px; } .stv .slot.on { border-color:var(--safe); color:#f0a57a; }
+  .dpick { display:flex; flex-wrap:wrap; align-items:center; margin:4px 0 8px; font-size:12px; color:var(--faint); } .dpick .pill { font-size:12px; padding:1px 9px; margin:0 0 0 5px; }
+  .lb2 { display:block; margin-top:4px; }
+  /* шаги */
+  .shagi { display:flex; gap:6px; align-items:stretch; }
+  .sh { flex:1; min-width:0; border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:6px 10px; text-align:left; }
+  .sh .n { display:inline-flex; width:19px; height:19px; border-radius:50%; align-items:center; justify-content:center; font-size:11px; font-weight:700; background:var(--line2); color:var(--ink); margin-right:6px; }
+  .sh .t { font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--dim); }
+  .sh .vy { display:block; font-size:12px; color:var(--faint); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sh.done .n { background:var(--ok); color:#0e1420; } .sh.done .vy { color:var(--ink); }
+  .sh.now { border-color:var(--safe); background:var(--safe-bg); } .sh.now .n { background:var(--safe); color:#fff; } .sh.now .t { color:var(--ink); }
+  .sh:disabled { cursor:default; opacity:.55; }
+  .now { font-size:14px; padding:7px 12px; border:1px solid #6b3a1c; border-radius:9px; background:var(--safe-bg); color:#f0a57a; }
+  .now b { color:var(--safe); letter-spacing:.08em; font-size:11px; margin-right:8px; }
+  /* шаг */
+  .aktiv { background:var(--panel); border:1px solid var(--safe); border-radius:12px; padding:11px 13px 13px; }
+  .ahead { display:flex; align-items:baseline; gap:10px; margin-bottom:8px; }
+  .ahead h2 { font-size:15px; margin:0; }
+  .pom { font-size:13px; color:var(--dim); background:var(--field); border:1px solid var(--line); border-radius:9px; padding:8px 11px; margin:0 0 10px; }
+  .kar { display:flex; gap:10px; align-items:stretch; }
+  .svojK { flex:none; width:150px; border:1px dashed var(--line2); border-radius:11px; background:none; color:#d9c7f2; padding:10px; text-align:left; display:flex; flex-direction:column; gap:6px; }
+  .svojK small { color:var(--faint); }
+  .svojK.otkr { width:260px; cursor:default; }
+  .lenta { flex:1; min-width:0; display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px; scrollbar-width:thin; scrollbar-color:var(--line2) transparent; }
+  .kart { flex:none; width:248px; scroll-snap-align:start; background:var(--card); border:1px solid var(--line2); border-radius:11px; padding:10px 11px; display:flex; flex-direction:column; gap:5px; }
+  .kart.vzyata { border-color:var(--ok); box-shadow:0 0 0 1px var(--ok) inset; }
+  .kart.zamok { opacity:.62; border-style:dashed; }
+  .kart .nm { font-size:16px; font-weight:700; line-height:1.25; }
+  .kart .kn { font-size:11px; color:var(--cel); }
+  .kart .gl { font-size:13px; color:var(--dim); }
+  .kart .ln { font-size:12px; color:var(--dim); }
+  .kart .ln b { color:var(--faint); font-weight:600; }
+  .kart .dvoe { font-size:12px; color:var(--gold); border-left:2px solid var(--gold); padding-left:7px; }
+  .kart .ost { font-size:12px; color:#f0b4ab; border-left:2px solid var(--red); padding-left:7px; }
+  .kart .ot { font-size:12px; color:var(--gold); }
+  .kart .zm { font-size:12px; color:var(--faint); border-top:1px dashed var(--line2); padding-top:5px; }
+  .kart .src { font-size:11px; color:var(--faint); margin-top:auto; padding-top:4px; border-top:1px solid var(--line); }
+  .kart .vz { align-self:flex-start; border:1px solid var(--line2); background:var(--acc-bg); color:#cfe0f7; border-radius:7px; padding:4px 12px; font-weight:600; }
+  .kart.vzyata .vz { background:var(--ok); border-color:var(--ok); color:#0e1420; }
+  .nav { flex:none; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:6px; width:44px; color:var(--faint); font-size:12px; }
+  .nav button { width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); background:var(--card); }
+  .vse { margin-top:8px; font-size:12px; }
+  /* шаг 5 */
+  .forma { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  .forma .pole label { display:block; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--dim); margin-bottom:4px; }
+  .forma .pole label small { text-transform:none; letter-spacing:0; font-weight:400; color:var(--faint); }
+  .pill { border:1px solid var(--line2); background:var(--card); border-radius:14px; padding:3px 11px; font-size:13px; margin:0 5px 5px 0; }
+  .pill.on { background:var(--acc); border-color:var(--acc); color:#0e1420; font-weight:600; }
+  .pill.on.plokho { background:#5a2a24; border-color:var(--red); color:#ffd9d2; }
+  .resh { grid-column:1/-1; font-size:13px; color:var(--dim); background:var(--field); border:1px solid var(--line); border-radius:9px; padding:8px 11px; }
+  .resh b { color:var(--ink); }
+  .niz { grid-column:1/-1; display:flex; align-items:center; gap:12px; }
+  /* готово */
+  .gotovo h2 { font-size:16px; margin:0 0 6px; }
+  .gotovo ol { margin:6px 0 10px 18px; padding:0; color:var(--dim); } .gotovo ol li { margin:2px 0; } .gotovo ol b { color:var(--ink); }
+  #tip { position:fixed; z-index:50; max-width:380px; background:#0b0e14; border:1px solid var(--line2); border-radius:9px; padding:8px 10px; font-size:12.5px; color:var(--ink); pointer-events:none; box-shadow:0 8px 24px rgba(0,0,0,.5); white-space:pre-line; }
+  #tip[hidden] { display:none; }
+  #okno { position:fixed; inset:0; background:rgba(5,7,11,.72); display:flex; align-items:center; justify-content:center; z-index:40; }
+  #okno[hidden] { display:none; }
+  #okno .box { width:min(680px, 92vw); max-height:86vh; overflow:auto; background:var(--panel); border:1px solid var(--line2); border-radius:14px; padding:18px 22px; }
+  #okno h2 { margin:0 0 8px; font-size:18px; } #okno p, #okno li { color:var(--dim); } #okno b { color:var(--ink); }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div><h1>Question workshop</h1><div class="ver">mock v0.2 · 21 Oct 2026 · the question of v1, on ② Machine</div></div>
+  <div class="mock" data-tip="Only in this mock: switch the example game. The workshop's own words stay the same — only the things from the game change.">example game <span class="seg" id="igry"></span></div>
+  <span class="sp"></span>
+  <button class="btn" id="kak">? how it works</button>
+</header>
+<main>
+  <aside class="col">
+    <div class="pan" id="mash"></div>
+    <div class="pan" id="lest"></div>
+  </aside>
+  <section class="col">
+    <div class="qcard" id="qcard"></div>
+    <div class="shagi" id="shagi"></div>
+    <div class="now" id="now"></div>
+    <div class="aktiv" id="aktiv"></div>
+  </section>
+</main>
+<div id="tip" hidden></div>
+<div id="okno" hidden><div class="box" id="oknoBox"></div></div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ── две игры-примера: настоящие данные машин автора (skelet.json: ochem, shagi[3].x — главное действие, karty)
+const IGRY = {
+  lamp: { nazv: "Lamp Beside Him", ward: "the boy",
+    ideya: "A boy of about eight leaves home on a winter night and walks away through the snow with a kerosene lamp. You are a small light beside him — the grown man he will become, come back so that he is not alone: you can't carry him and neither of you speaks; you can only shine, warm him and show him things, and he decides and does by himself. Two forces follow him: the Beast — a roar, a rumble, a shadow on the wall, rage without a face — and the Cold, which freezes whatever it reaches. Light reveals the world and warms by reflecting off things; home things — a blanket, a stool, a cup — still work as they do at home. The road is the frame and the stops are the game: at each stop the boy must get through the night, and no action is free.",
+    ruki: "Move the mouse to aim your small light at things; hold the button to focus warmth on one thing. Warmth is limited, so each use costs something. The boy walks and chooses on his own.",
+    deystviya: ["holding warmth on one thing", "aiming the light at things"],
+    kirpichi: ["No Direct Player Influence", "Environmental Effects", "Context Dependent Reactions", "Scenes", "Trade-Offs", "Survive", "Environmental Storytelling", "Clickability"],
+    veshchi: ["the boy", "the light", "warmth", "the Beast", "the Cold", "a blanket", "a stool", "a cup", "the stove", "a stop"],
+    risk: { spark: "The light may not make me feel anything: the core may give no feeling at all.",
+            choice: "What I warm may not matter: one order may always win.",
+            ponyat: "I may not see what a thing does — or why the boy got cold." },
+    momenty: ["the boy and the stove both need warmth", "the Beast roars", "the light runs low", "a new stop begins", "the Cold reaches the boy"],
+    pochemu: { choice: "Trade-Offs", care: "No Direct Player Influence", tension: "Survive", curiosity: "Context Dependent Reactions",
+               discovery: "Environmental Storytelling", control: "Clickability", calm: "Scenes" },
+    poryadok: ["care", "choice", "tension", "curiosity", "discovery", "fiero", "control", "challenge", "completion", "captivation", "calm", "humor", "frustration", "wonder", "together"] },
+  caesar: { nazv: "From caesar 3", ward: "my houses",
+    ideya: "caesar 3: A 1998 Roman city-builder where you lay roads and buildings, and citizens walk the streets to deliver services, while you meet Caesar's rating targets.",
+    ruki: "Place roads and buildings so that walkers reach every house, and balance them against your budget and workforce.",
+    deystviya: ["placing roads and buildings", "balancing buildings against workers and money"],
+    kirpichi: ["Construction", "Agents", "Resources", "Strategic Planning", "Trade-Offs", "Goal Indicators", "Upgrades", "Real-Time Games"],
+    veshchi: ["roads", "buildings", "walkers", "a house", "my houses", "a market", "a temple", "workers", "the money", "Caesar's rating", "a district"],
+    risk: { spark: "Laying roads and buildings may give no feeling at all.",
+            choice: "What I build may not matter: one build order may always win.",
+            ponyat: "I may not see why a house lost its services." },
+    momenty: ["a second market and a temple both need workers", "the money runs low", "a house starts losing its services", "Caesar's rating comes due", "a new district opens"],
+    pochemu: { choice: "Trade-Offs", control: "Construction", curiosity: "Agents", challenge: "Strategic Planning", completion: "Goal Indicators",
+               fiero: "Upgrades", tension: "Real-Time Games" },
+    poryadok: ["choice", "control", "completion", "challenge", "curiosity", "tension", "fiero", "captivation", "care", "discovery", "calm", "humor", "frustration", "wonder", "together"] } };
+
+// ── шаг 1: что может помешать игре (виды вопроса — remeslo/ot-prototipa-k-igre.md; лестница — Шрайбер, Фуллертон)
+const RISKI = [
+  { id: "spark", nm: "No spark", vid: "spark", sch: "counts in rounds 1–3", kto: "you can check it",
+    src: "Schreiber, lessons 11–12: fun first — if there is no pleasure from the start, it rarely comes later ✅ · Fullerton, ch. 10: foundation — potential for fun ✅" },
+  { id: "choice", nm: "A fake choice", vid: "choice", sch: "counts after 2–3 rounds — a winning order shows once you have learned what pays", kto: "you can check it",
+    src: "Schreiber, lesson 16: dominant strategy ✅ · Schell, lens #39 Meaningful Choices ✅" },
+  { id: "ponyat", nm: "Can't see why", vid: "understanding", zamok: "needs a fresh player", sch: "the first round — and not yours", kto: "you know the rules",
+    t: "You already know what every thing does — the curse of knowledge. Someone who has not seen the game must play it.",
+    src: "Bromley: internal playtests can't check a tutorial, the first experience or difficulty ✅ · Hodent: the curse of knowledge ✅ · Barendregt 2006: problems of knowing vanish after the first play ✅" },
+  { id: "legko", nm: "Too easy or too hard", zamok: "not a question",
+    t: "The test strip on ③ Run answers it: one number ×2 or ÷2 between rounds, no build.",
+    src: "Schreiber, lesson 7: the flow channel — between boredom and too much ✅ · here the test strip on ③ Run tunes it, no build" },
+  { id: "vid", nm: "Looks and sounds right", zamok: "not for a grey prototype",
+    t: "Look and feel is checked later, with art and sound. A grey prototype checks the player's role.",
+    src: "Houde & Hill 1997: role · look and feel · implementation ✅" } ];
+
+// ── шаг 2: чувства (Лаццаро — четыре ключа; PLEX — 22 вида, семьи PLEXQ)
+const CHUVSTVA = [
+  { id: "choice", fr: "a real choice", nm: "A real choice", kn: "Schell · Meaningful Choices", gl: "my choice matters — and costs me something", zn: ["hesitate", "freeze", "again"],
+    src: "Schell, lens #39 Meaningful Choices and #40 Triangularity ✅ · PLEX: Challenge ✅" },
+  { id: "tension", fr: "tension", nm: "Tension", kn: "PLEX · Thrill · pragmatic", gl: "the excitement of risk: waiting while it is decided", zn: ["freeze", "pulse", "hesitate"],
+    src: "PLEX: Thrill ✅ · Lazzaro 2004: excitement (Altered States) ✅" },
+  { id: "fiero", fr: "a feeling of triumph", nm: "Triumph", kn: "Lazzaro · Fiero · Hard Fun", gl: "beating something hard", zn: ["yes", "again", "glow"],
+    src: "Lazzaro 2004, p. 17–19: fiero — the main emotion of Hard Fun ✅" },
+  { id: "challenge", fr: "a challenge", nm: "Challenge", kn: "PLEX · Challenge · stimulation", gl: "testing my skill on a hard task", zn: ["newway", "again", "time"],
+    src: "PLEX: Challenge ✅ · Lazzaro: Hard Fun ✅" },
+  { id: "curiosity", fr: "curiosity", nm: "Curiosity", kn: "PLEX · Exploration · stimulation", gl: "wanting to see what happens", zn: ["trysee", "freeze", "stoplook"],
+    src: "Lazzaro 2004: Easy Fun — curiosity (p. 4, 13, 29) ✅ · PLEX: Exploration ✅" },
+  { id: "discovery", fr: "the joy of finding", nm: "Discovery", kn: "PLEX · Discovery · stimulation", gl: "finding something new", zn: ["surprised", "stoplook"],
+    src: "PLEX: Discovery — often with surprise (PLEXQ, Boberg 2015) ✅" },
+  { id: "care", fr: "a feeling of care", nm: "Care", kn: "PLEX · Nurture · stimulation", gl: "looking after someone", zn: ["checkon", "again"],
+    src: "PLEX: Nurture ✅ · its other side — irritation at constant demands (Korhonen 2009) ✅" },
+  { id: "control", fr: "a feeling of control", nm: "Control", kn: "PLEX · Control · pragmatic", gl: "the outcome is in my hands; the game answers at once", zn: ["nothink", "newway"],
+    src: "PLEX: Control; a short action → response loop was read as Control (Lucero 2013) ✅" },
+  { id: "completion", fr: "a feeling of completion", nm: "Completion", kn: "PLEX · Completion · pragmatic", gl: "closing something big — and relief", zn: ["relief", "yes"],
+    src: "PLEX: Completion ✅" },
+  { id: "captivation", fr: "absorption", nm: "Captivation", kn: "PLEX · Captivation · momentary", gl: "forgetting the room and the time", zn: ["rounds", "time"],
+    src: "PLEX: Captivation — most players lost track of time (Korhonen 2009) ✅ · GEQ: losing track of time held up in both checks (Law 2018) ✅" },
+  { id: "calm", fr: "calm", nm: "Calm", kn: "PLEX · Relaxation · momentary", gl: "rest — calm because I am on top of it", zn: ["notense"],
+    src: "PLEX: Relaxation ✅" },
+  { id: "humor", fr: "laughter", nm: "Humor", kn: "PLEX · Humor · momentary", gl: "laughing at what the game does", zn: ["laugh"],
+    src: "PLEX: Humor ✅" },
+  { id: "frustration", fr: "frustration worth it", nm: "Frustration worth it", kn: "PLEX · Suffering · negative", gl: "the dark side: anger at a goal that matters", zn: ["angryagain"],
+    src: "PLEX: Suffering — part of the price of flow (Korhonen 2009) ✅ · Lazzaro 2004, p. 20, 23–24: frustration at a goal rewards, at the controls it kills the fun ✅" },
+  { id: "wonder", fr: "wonder", nm: "Wonder", kn: "Lazzaro · Wonder · Easy Fun", gl: "the impossible that still feels possible", zn: [], zamok: "needs art and sound",
+    src: "Lazzaro 2004, p. 27–28: wonder, awe; their main means are visuals and sound (p. 10, 28) ✅ — a grey prototype can hardly show them 🔶" },
+  { id: "together", fr: "fellowship", nm: "Fellowship", kn: "Lazzaro · People Fun", gl: "playing with others", zn: [], zamok: "needs people in the room",
+    src: "Lazzaro 2004, p. 32–33: in one room there are far more emotions ✅ · PLEX: Fellowship ✅" } ];
+
+// ── шаг 3: признаки — что заметить в себе. q(m) — вопрос целиком; da/net — заготовки «yes» и «no»
+const ZNAKI = {
+  hesitate: { nm: "hesitate before I choose", q: m => `When ${m}, do I hesitate before I choose?`, chto: "a hard choice — or not knowing what to do",
+    dvoe: ["both are good — a real choice", "I don't know what to do"], kogda: "moment",
+    da: m => `Most times when ${m}, I stop and weigh one thing against the other.`, net: () => "I pick the same one every time, without a thought.",
+    src: "Barendregt 2006: Puzzled — in tests of players, a sign that something is broken ✅ · in design it may be the planned hard choice: decide by the intended experience (Pagulayan, via Barendregt; Hodent) ✅" },
+  freeze: { nm: "freeze and watch how it ends", q: m => `When ${m}, do I freeze and watch how it ends?`, chto: "waiting for the outcome — or stuck",
+    dvoe: ["I wait to see how it ends", "I can't see what to do next"], kogda: "moment",
+    da: m => `When ${m}, I stop and watch how it ends.`, net: () => "I keep doing the same thing — there is nothing to wait for.",
+    src: "Lazzaro 2004: «freeze» is curiosity (p. 4, 29), frustration — can't see what to do (p. 16), or deep focus (p. 12) ✅ · Barendregt 2006: Passive — no input for over 5 s where action is expected ✅" },
+  pulse: { nm: "feel my pulse go up", q: m => `When ${m}, do I feel my pulse go up?`, chto: "excitement in the body", kogda: "moment",
+    da: m => `When ${m}, I feel it in my body — a faster pulse.`, net: () => "It feels the same as any other moment.",
+    src: "Lazzaro 2004: excitement — a faster pulse (p. 43) ✅" },
+  yes: { nm: "feel a small «yes!» once I'm through", q: m => `When ${m}, do I feel a small «yes!» once I'm through?`, chto: "triumph after effort", kogda: "after",
+    da: () => "Getting through feels like a small win.", net: () => "Getting through feels like nothing.",
+    src: "Lazzaro 2004, p. 19: fiero — arms over the head, a jump for joy after several tries ✅" },
+  again: { nm: "want another go at once after losing", q: m => `When ${m} and I lose, do I want another go at once?`, chto: "the pull to try again", kogda: "after",
+    da: () => "After losing, I press restart at once.", net: () => "After a loss, I don't want another go.",
+    src: "Lazzaro 2004, p. 20: players start again after a mistake ✅ · Schell, lens #72 Projection ✅" },
+  glow: { nm: "still feel good after the round", q: m => `After a round where ${m}, do I still feel good about it?`, chto: "the warm glow of a win", kogda: "after",
+    da: () => "After the round, I still feel good about how I handled it.", net: () => "After the round, nothing stays with me.",
+    src: "Lazzaro 2004, p. 17: fiero leaves a warm glow long after play ✅" },
+  newway: { nm: "try another way after I fail", q: m => `When ${m} and I fail, do I try another way?`, chto: "learning by doing", kogda: "moment",
+    da: () => "After a fail, I change how I do it.", net: () => "After a fail, I repeat the same thing or give up.",
+    src: "PLEX: Challenge — «I learn new things» (PLEXQ, Boberg 2015) ✅ · this sign is our reading 🔶" },
+  time: { nm: "lose track of time", q: m => `When ${m}, do I lose track of time?`, chto: "absorption", kogda: "after",
+    da: () => "I look up and more time has passed than I thought.", net: () => "I keep glancing at the clock.",
+    src: "GEQ: «lost track of time» is the part of flow that held up (Law 2018) ✅ · PLEX: Captivation ✅" },
+  trysee: { nm: "try something just to see what it does", q: m => `When ${m}, do I try something just to see what it does?`, chto: "curiosity", kogda: "moment",
+    da: () => "I try at least one thing only to see what it does.", net: () => "I only do what the game needs.",
+    src: "Lazzaro 2004, p. 13, 29: «what happens if I do this?» ✅ · PLEX: Exploration ✅" },
+  stoplook: { nm: "stop to look at what changed", q: m => `When ${m}, do I stop to look at what changed?`, chto: "curiosity, discovery", kogda: "moment",
+    da: () => "I stop to look at what changed.", net: () => "I move on without looking.",
+    src: "Lazzaro 2004, p. 4: players linger and stop ✅ · the phrase is ours 🔶" },
+  surprised: { nm: "say «oh!» at what I find", q: m => `When ${m}, do I say «oh!» at what I find?`, chto: "discovery", kogda: "moment",
+    da: () => "Something I find surprises me.", net: () => "Nothing surprises me.",
+    src: "PLEX: Discovery — often with surprise (PLEXQ, Boberg 2015) ✅" },
+  nothink: { nm: "act before I think about the controls", q: m => `When ${m}, do my hands act before I think about the controls?`, chto: "control without effort", kogda: "moment",
+    da: () => "My hands do it before I think about the controls.", net: () => "I keep thinking which button does what.",
+    src: "Schell, lens #62 Transparency: can I use it without thinking, even under stress? ✅ · PLEX: Control ✅" },
+  relief: { nm: "feel relief once it's behind me", q: m => `When ${m}, do I feel relief once it's behind me?`, chto: "completion", kogda: "after",
+    da: () => "Once it's behind me, I feel relief.", net: () => "It ends and I feel nothing.",
+    src: "PLEX: Completion — managed it, a weight off (PLEXQ) ✅ · Lazzaro 2004, p. 19: success together with relief ✅" },
+  rounds: { nm: "play more rounds than I planned", q: () => "Do I play more rounds than I planned?", chto: "captivation", kogda: "after", bezMomenta: true,
+    ost: "Your «one more round» runs high: you want this game to work, a player doesn't (Bromley: you are not your players). Read it next to «I quit» and «I'm bored».",
+    da: () => "I play more rounds than I meant to.", net: () => "I stop after one or two.",
+    src: "PLEX: Captivation — most players played longer than they meant (Korhonen 2009) ✅" },
+  checkon: { nm: "check on {ward} with no need", q: (m, g) => `When ${m}, do I check on ${g.ward} even with no need?`, chto: "care", kogda: "moment",
+    da: (m, g) => `I look at ${g.ward} even when nothing is wrong.`, net: () => "I only look when the game makes me.",
+    src: "PLEX: Nurture ✅ · this sign is our reading 🔶" },
+  notense: { nm: "play without tension", q: m => `When ${m}, do I play without tension?`, chto: "calm", kogda: "after",
+    da: () => "I play calmly; my shoulders are loose.", net: () => "I'm tense the whole time.",
+    src: "PLEX: Relaxation — «I relaxed» (PLEXQ) ✅" },
+  laugh: { nm: "laugh out loud at what it does", q: m => `When ${m}, do I laugh out loud at what it does?`, chto: "humor", kogda: "moment",
+    da: () => "I laugh out loud at least once.", net: () => "Nothing makes me smile.",
+    src: "PLEX: Humor ✅ · smiles and laughter = engagement (Hanna 1997, via Barendregt 2006) ✅" },
+  angryagain: { nm: "get angry — and still press «again»", q: m => `When ${m} and I lose, do I get angry — and still press «again»?`, chto: "frustration that pays", kogda: "after",
+    dvoe: ["angry at the goal — it matters", "angry at the controls"],
+    da: () => "I'm angry at the goal, and I press «again».", net: () => "I'm angry at the controls, or I quit.",
+    src: "Lazzaro 2004, p. 20, 23–24: frustration at a goal that matters rewards; at the controls it kills the fun ✅" } };
+
+const KOGDA = {
+  moment: ["in the moment", "press N on the game the moment it happens — a glance at yourself, then play on",
+    "Schell, ch. 2: sneak glances ✅ · GEQ: a question in the middle of play breaks absorption — keep it to a glance ✅"],
+  after: ["right after the round", "play without analysing, then note it at once",
+    "Schell, ch. 2: analyze memories ✅ · GEQ: asked right after the session ✅ · Lazzaro 2004, p. 18: the pleasure of a challenge often comes afterwards ✅"],
+  second: ["a second round with notes", "first play for the experience, then a second round taking notes", "Schell, ch. 2: two passes ✅"] };
+
+const SHAGI = [[1, "Risk"], [2, "Feeling"], [3, "Sign"], [4, "Moment"], [5, "Yes & no"]];
+const NOW = { 1: "Pick what could stop this game — the question will check it.", 2: "If it works, what should you feel? Pick one.",
+  3: "How will you notice it in yourself? Pick a sign.", 4: "When exactly? Pick the moment — with things from your game.",
+  5: "Before you play: write what counts as yes and what counts as no.", 6: "The question is ready — use it for v1." };
+const POM = {
+  1: "Start from what could stop this version, not from a form: one risk → one question → how will I know the answer? (Schell, lenses #16 Risk Mitigation and #14 Problem Statement ✅; Zimmerman 2003, p. 3: the fastest playable version that starts answering the chief uncertainties ✅). The game does not exist yet — so the question of v1 is made from what you decided before the build: the feeling you aim for, the main risk, the core action, games you know (Fullerton, ch. 1; Zimmerman, p. 6; Schreiber, lesson 2 ✅).",
+  2: "Names from two maps of play: Lazzaro's Four Keys (GDC 2004) and PLEX — 22 kinds of playful experience, checked with players (Korhonen 2009; Lucero; Boberg 2015) ✅. Cards are ordered by your machine: a gold «from your brick» says which brick of yours asks for this feeling. Wonder and awe live on art and sound; play with others needs people in the room — a grey prototype alone can't show them.",
+  3: "A feeling counts when you can notice it in yourself — as a sign, not a name: what you do, or what your body does (Lazzaro: arms up, goosebumps, pulse ✅; PLEX: marks ✅; Barendregt 2006: 15 observable signs with thresholds ✅). One verb can mean different things — «freeze» is curiosity, frustration or focus (Lazzaro, p. 4, 12, 16) ✅ — so a sign always goes with a feeling.",
+  4: "One moment, with things named the way your game names them: a word from someone else's answer may mean another thing in your game. The more concrete the question, the more useful the answer (Pozzi & Zimmerman, A Primer for Playtesting, rule S ✅).",
+  5: "Write before you play what counts as yes and what as no — otherwise you can't tell whether five deaths is a lot (Bromley ✅). Every check is tied to the decision it will make (Bromley; RITE, Microsoft ✅). If the sign can be read two ways, pick now which reading you are testing." };
+
+let G = "lamp";
+const novo = () => ({ d: 0, dSvoj: "", dOtkr: false, shag: 1, risk: null, rSvoj: "", ch: null, chSvoj: "", zn: null, znSvoj: "", m: null, mSvoj: "", chtenie: 0, da: null, net: null,
+  kogda: null, svojaQ: null, gotovo: false, vseZnaki: false, pom: false, svojOtkr: false });
+const S = { lamp: novo(), caesar: novo() };
+const st = () => S[G], ig = () => IGRY[G];
+const CH = id => CHUVSTVA.find(c => c.id === id), RK = id => RISKI.find(r => r.id === id);
+const znNm = (k, g) => ZNAKI[k].nm.replace("{ward}", g.ward);
+
+function momentTxt(s) { return s.m === "svoj" ? s.mSvoj : s.m; }
+function voprosTxt(s, g) {   // вопрос целиком или null, пока не хватает частей
+  if (s.svojaQ != null) return s.svojaQ;
+  const m = momentTxt(s);
+  if (s.zn === "svoj") return s.znSvoj ? (m ? `When ${m}, do I ${s.znSvoj}?` : `Do I ${s.znSvoj}?`) : null;
+  if (!s.zn) return null;
+  const z = ZNAKI[s.zn];
+  if (z.bezMomenta) return z.q();
+  return m ? z.q(m, g) : null;
+}
+function svetVeshchi(html, g) {   // вещи игры в вопросе — подчеркнуть
+  let h = html;
+  [...g.veshchi].sort((a, b) => b.length - a.length).forEach(v => {
+    const re = new RegExp("(^|[^\\w>])(" + v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![\\w<])", "gi");
+    h = h.replace(re, (x, p, w) => `${p}<span class="vesh" data-tip="A thing from your game, named as in your idea">${w}</span>`);
+  });
+  return h;
+}
+function deystvieTxt(s, g) { return s.d === "svoj" ? s.dSvoj : g.deystviya[s.d]; }
+function stavkaHtml(s, g) {   // ставка: на что надеешься — действие из «the hands», чувство, одно условие
+  const slot = (t, on) => `<span class="slot${on ? " on" : ""}">${t}</span>`;
+  const c = s.ch && s.ch !== "svoj" ? CH(s.ch) : null, ch = s.ch === "svoj" ? esc(s.chSvoj) : c ? esc(c.fr) : null;
+  const z = s.zn && s.zn !== "svoj" ? ZNAKI[s.zn] : null, m = momentTxt(s);
+  return "«Does " + `<span class="dey">${esc(deystvieTxt(s, g) || "…")}</span>` + " give " + (ch || slot("a feeling", s.shag === 2)) +
+    (z && z.bezMomenta ? "" : " when " + (m ? svetVeshchi(esc(m), g) : slot("one condition", s.shag === 4))) + "?»";
+}
+function voprosHtml(s, g) {
+  const q = voprosTxt(s, g);
+  if (q) return "«" + svetVeshchi(esc(q), g) + "»";
+  const slot = (t, on) => `<span class="slot${on ? " on" : ""}">${t}</span>`;
+  const m = momentTxt(s), z = s.zn && s.zn !== "svoj" ? ZNAKI[s.zn] : null;
+  const zt = s.zn === "svoj" ? esc(s.znSvoj || "your sign") : z ? esc(znNm(s.zn, g)) : null;
+  return "«When " + (m ? svetVeshchi(esc(m), g) : slot("the moment", s.shag === 4)) + ", do I " + (zt ? `<span class="${s.zn === "svoj" ? "svoj" : ""}">${zt}</span>` : slot("the sign", s.shag === 3)) + "?»";
+}
+function proverki(s, g) {   // проверки формы вопроса — без числа слов
+  const q = voprosTxt(s, g), out = [];
+  out.push(["ok", "one question", "One version — one question. «What is the one key question that you want your playtest to answer?» (Pozzi & Zimmerman, A Primer for Playtesting, rule C) ✅"]);
+  const z = s.zn && s.zn !== "svoj" ? ZNAKI[s.zn] : null;
+  if (s.svojaQ != null) {
+    const whens = (s.svojaQ.match(/\bwhen\b/gi) || []).length;
+    out.push([whens > 1 || /\band when\b/i.test(s.svojaQ) ? "bad" : "ok", whens > 1 ? "two moments — keep one" : "one moment", "One condition: two moments make two questions (Primer, rule D: change one thing at a time) ✅"]);
+  } else out.push([z && z.bezMomenta ? "ok" : momentTxt(s) ? "ok" : "wait", z && z.bezMomenta ? "no moment needed" : "one moment", "One condition: two moments make two questions (Primer, rule D: change one thing at a time) ✅"]);
+  const est = q && g.veshchi.some(v => q.toLowerCase().includes(v.toLowerCase()));
+  out.push([!q ? "wait" : est || (z && z.bezMomenta) ? "ok" : "bad", z && z.bezMomenta ? "no thing needed" : !q || est ? "things from your game" : "no thing from your game — name it as the game does",
+    "Things named the way your game names them: a word from someone else's answer may mean another thing in your game"]);
+  const mnenie = q && /\b(fun|good|like|enjoy|boring|interesting|cool|nice|great)\b/i.test(q);
+  out.push([!q ? "wait" : mnenie ? "bad" : "ok", mnenie ? "an opinion — say what you would do" : "about what you do",
+    "Ask about behaviour, not opinion: Do I …? (Bromley: objectives as yes/no questions about behaviour ✅; Valve: what people do, not what they say ✅)"]);
+  const vedet = q && /^(don't|isn't|wouldn't|surely|doesn't|aren't)\b/i.test(q.trim());
+  out.push([!q ? "wait" : vedet ? "bad" : "ok", vedet ? "leads to the answer" : "doesn't lead", "A question must not hint at its answer (Fullerton, ch. 9: Do Not Lead 🔶 seen only in the contents; TUM course: beware leading questions ✅)"]);
+  out.push([s.da && s.net ? "ok" : "wait", "yes and no written before play", "Write what counts as yes and no before you play (Bromley ✅)"]);
+  return out;
+}
+
+function igryRis() {
+  $("#igry").innerHTML = Object.entries(IGRY).map(([k, g]) => `<button data-igra="${k}" class="${k === G ? "on" : ""}">${esc(g.nazv)}</button>`).join("");
+}
+function mashRis() {
+  const g = ig(), s = st(), lit = s.ch && s.ch !== "svoj" ? g.pochemu[s.ch] : null;
+  $("#mash").innerHTML = `<div class="cap" data-tip="The game does not exist yet. The question of v1 is made from what is decided before the build: the feeling you aim for, the main risk, the core action, games you know (Fullerton, ch. 1; Zimmerman 2003, p. 3, 6; Schreiber, lesson 2 ✅)">Your machine<small>v1 · not built yet</small></div>
+    <div class="blk"><div class="ideya" id="ideya">${esc(g.ideya)}</div><button class="link" id="ideyaVsya" style="font-size:12px">more ▾</button></div>
+    <div class="blk"><div class="cap" data-tip="The main action — what the player does moment to moment (Zimmerman 2003, p. 6: the core). It is on your machine as «the hands».">✋ the hands</div><div class="ruki">${esc(g.ruki)}</div></div>
+    <div class="blk"><div class="cap" data-tip="The bricks of your machine — patterns from the catalog (Björk & Holopainen). Gold: the brick that asks for the feeling you picked.">bricks</div>
+      <div class="chips">${g.kirpichi.map(k => `<span class="chip${k === lit ? " lit" : ""}">${esc(k)}</span>`).join("")}</div></div>
+    <div class="blk"><div class="cap" data-tip="Things named in your idea and your hands. The question uses these words — not words from someone else's answer.">things in your words</div>
+      <div class="chips">${g.veshchi.map(v => `<span class="chip v">${esc(v)}</span>`).join("")}</div></div>`;
+  $("#lest").innerHTML = `<div class="cap" data-tip="The ladder of playtests: what kind of question fits which version (Schreiber, lesson 12; Fullerton, ch. 10; Zimmerman 2003 ✅). It is a guide, not a law.">Where the game is</div>
+    <ul class="lest"><li class="on" data-tip="Foundation: is there potential for fun in the core at all? (Fullerton, ch. 10; Schreiber, lessons 11–12 ✅)"><b>v1</b>is there a spark?</li>
+    <li data-tip="Do the rules hold: holes (where rules are silent), dead ends (stuck but not over) — solo check questions (Schreiber, lesson 12 ✅)"><b>then</b>does it play through?</li>
+    <li data-tip="Balance: does one way always win? (Schreiber, lesson 16 ✅)"><b>then</b>balance</li>
+    <li data-tip="Does someone new get it without you? Usability and accessibility — with a fresh player (Schreiber, lesson 15; Fullerton, ch. 11 ✅)"><b>last</b>a stranger gets it</li></ul>`;
+}
+function qRis() {
+  const s = st(), g = ig(), r = s.risk ? (s.risk === "svoj" ? null : RK(s.risk)) : null, c = s.ch && s.ch !== "svoj" ? CH(s.ch) : null;
+  const z = s.zn && s.zn !== "svoj" ? ZNAKI[s.zn] : null, kg = s.kogda || (z ? z.kogda : null);
+  const teg = (b, t, tip) => t ? `<span class="teg"${tip ? ` data-tip="${esc(tip)}"` : ""}><b>${b}</b>${esc(t)}</span>` : `<span class="teg pust"><b>${b}</b>…</span>`;
+  const tegi = [teg("risk", s.risk === "svoj" ? s.rSvoj || "your own" : r ? r.nm : "", r ? r.src : ""),
+    teg("kind", r ? r.vid : s.risk === "svoj" ? "your own" : "", "Kinds of question: spark — is the feeling there at all · choice — do my choices matter · understanding — do I see what a thing does and why · holding — does it last after a yes"),
+    teg("feeling", s.ch === "svoj" ? s.chSvoj || "your own" : c ? c.nm : "", c ? c.src : ""),
+    z && z.dvoe ? teg("counts", z.dvoe[s.chtenie], "Which reading of the sign you are testing — picked before play") : "",
+    teg("notice", kg ? KOGDA[kg][0] : "", kg ? KOGDA[kg][2] : ""),
+    teg("who", s.risk ? (r && r.zamok ? "a fresh player" : "you") : "", "Who can see this sign honestly (Bromley; Hodent: the curse of knowledge ✅)")].join("");
+  $("#qcard").innerHTML = `<div class="qtop"><div class="cap" style="margin:0" data-tip="What this version will check. It goes to the builder with the machine, and comes back on ③ Run in tray 1.">The question of v1<small>what this version will check</small></div><span class="sp"></span>
+      ${s.svojaQ == null ? `<button class="link" id="svojaQ" style="font-size:13px">✎ write it all yourself</button>` : `<button class="link" id="svojaQnet" style="font-size:13px">↺ back to the parts</button>`}</div>
+    <div class="stv"><span class="lb" data-tip="The bet — what you hope this version gives. The formula: Does <what the player does> give <a feeling> when <one condition>? The action is the core — what the player does moment to moment (Zimmerman 2003, p. 6 ✅); the feeling is the experience goal (Fullerton, ch. 1 ✅); a version tests one bet (Schreiber, lesson 2: iteration as an experiment ✅).">the bet</span>${stavkaHtml(s, g)}</div>
+    <div class="dpick" data-tip="What the player does — from ✋ the hands on your machine. In v1 the question is about the core action.">✋ ${g.deystviya.map((d, i) => `<button class="pill${s.d === i ? " on" : ""}" data-dey="${i}">${esc(d)}</button>`).join("")}${s.dOtkr ? `<input id="dPole" value="${esc(s.dSvoj)}" placeholder="what the player does" style="width:220px;display:inline-block;margin-left:5px"><button class="pill" data-deyvz="1" style="margin-left:5px">take</button>` : `<button class="pill${s.d === "svoj" ? " on" : ""}" data-deyotkr="1">${s.d === "svoj" ? "✎ " + esc(s.dSvoj) : "✎ my own"}</button>`}</div>
+    <div class="lb2" data-tip="The same question, turned into something you can notice in yourself: the feeling becomes a sign — what you do or what your body does (Lazzaro 2004 ✅; Bromley: ask about behaviour ✅). The moment is the same; the action is what you do anyway.">what you check in yourself — the same question, as a sign</div>
+    ${s.svojaQ == null ? `<div class="q">${voprosHtml(s, g)}</div>` : `<div class="svojaQ"><input id="svojaQpole" value="${esc(s.svojaQ)}" placeholder="Do I …?"></div><div class="q" style="font-size:17px">${voprosHtml(s, g)}</div>`}
+    <div class="tegi">${tegi}</div>
+    <div class="prov" data-tip="Checks of the question's form. There is no word limit: what matters is one condition, things from your game, and what you do — not an opinion.">${proverki(s, g).map(([k, t, tip]) => `<span class="${k}" data-tip="${esc(tip)}">${esc(t)}</span>`).join("")}</div>`;
+}
+function shagiRis() {
+  const s = st(), g = ig();
+  const vy = { 1: s.risk === "svoj" ? s.rSvoj : s.risk ? RK(s.risk).nm : "", 2: s.ch === "svoj" ? s.chSvoj : s.ch ? CH(s.ch).nm : "",
+    3: s.zn === "svoj" ? s.znSvoj : s.zn ? znNm(s.zn, g) : "", 4: s.zn && s.zn !== "svoj" && ZNAKI[s.zn].bezMomenta ? "no moment needed" : momentTxt(s) || "",
+    5: s.da && s.net ? "written" : "" };
+  const gotov = n => n === 1 ? !!s.risk : n === 2 ? !!s.ch : n === 3 ? !!s.zn : n === 4 ? !!(momentTxt(s) || (s.zn && s.zn !== "svoj" && ZNAKI[s.zn].bezMomenta)) : !!(s.da && s.net && s.gotovo);
+  const dostup = n => n === 1 || gotov(n - 1) || gotov(n);
+  $("#shagi").innerHTML = SHAGI.map(([n, t]) => `<button class="sh${gotov(n) ? " done" : ""}${s.shag === n ? " now" : ""}" data-shag="${n}"${dostup(n) ? "" : " disabled"}>
+    <span class="n">${gotov(n) ? "✓" : n}</span><span class="t">${t}</span><span class="vy">${esc(vy[n] || (s.shag === n ? "now" : "—"))}</span></button>`).join("");
+  $("#now").innerHTML = `<b>NOW</b>${esc(s.gotovo ? "The question is set for v1. Build the machine when you are ready — ⚡ run it." : NOW[s.shag])}`;
+}
+function kartaVz(id, vzyata, tekst = "Take") { return `<button class="vz" data-vz="${id}">${vzyata ? "✓ taken" : tekst}</button>`; }
+function svojKnopka(s, chto, pole, ph) {
+  if (!s.svojOtkr) return `<button class="svojK" data-svojotkr="1">✎ my own ${chto}<small>your words go in the slot</small></button>`;
+  return `<div class="svojK otkr"><span>✎ my own ${chto}</span><input id="svojPole" value="${esc(s[pole])}" placeholder="${esc(ph)}"><button class="vz" data-svojvz="1">Take mine</button></div>`;
+}
+function aktivRis() {
+  const s = st(), g = ig(), box = $("#aktiv");
+  if (s.gotovo) return gotovoRis();
+  const zag = { 1: "1 · What could stop this game?", 2: "2 · If it works, what do I feel?", 3: "3 · How will I notice it in myself?", 4: "4 · When exactly?", 5: "5 · Before you play — yes and no" }[s.shag];
+  let h = `<div class="ahead"><h2>${zag}</h2><button class="link" data-pom="1" style="font-size:13px">? why this step</button></div>` + (s.pom ? `<div class="pom">${esc(POM[s.shag])}</div>` : "");
+  if (s.shag === 1) {
+    h += `<div class="kar">${svojKnopka(s, "risk", "rSvoj", "what could stop it?")}<div class="lenta" id="lenta">` + RISKI.map(r => {
+      const t = r.zamok ? r.t : g.risk[r.id];
+      return `<div class="kart${s.risk === r.id ? " vzyata" : ""}${r.zamok ? " zamok" : ""}"><div class="nm">${esc(r.nm)}</div><div class="gl">${esc(t)}</div>` +
+        (r.vid ? `<div class="ln"><b>kind</b> ${esc(r.vid)}</div>` : "") + (r.sch ? `<div class="ln"><b>counts</b> ${esc(r.sch)}</div>` : "") +
+        (r.kto ? `<div class="ln"><b>who</b> ${esc(r.kto)}</div>` : "") +
+        (r.zamok ? `<div class="zm">🔒 ${esc(r.zamok)}</div>` : "") + `<div class="src">${esc(r.src)}</div>` +
+        (r.zamok && r.id !== "ponyat" ? "" : r.zamok ? `<div class="ln" style="color:var(--faint)">later — the workshop for someone else's round</div>` : kartaVz(r.id, s.risk === r.id)) + `</div>`;
+    }).join("") + `</div>${navHtml()}</div>`;
+  }
+  if (s.shag === 2) {
+    const por = s.risk === "choice" ? ["choice", ...g.poryadok.filter(x => x !== "choice")] : g.poryadok;
+    h += `<div class="kar">${svojKnopka(s, "feeling", "chSvoj", "what should I feel?")}<div class="lenta" id="lenta">` + por.map(id => {
+      const c = CH(id), br = g.pochemu[id];
+      return `<div class="kart${s.ch === id ? " vzyata" : ""}${c.zamok ? " zamok" : ""}"><div class="nm">${esc(c.nm)}</div><div class="kn">${esc(c.kn)}</div><div class="gl">${esc(c.gl)}</div>` +
+        (c.zn.length ? `<div class="ln"><b>you notice it by</b> ${c.zn.slice(0, 3).map(k => esc(znNm(k, g))).join(" · ")}</div>` : "") +
+        (br ? `<div class="ot" data-tip="This brick of your machine asks for this feeling — theory meets your idea here">from your brick «${esc(br)}»</div>` : "") +
+        (c.zamok ? `<div class="zm">🔒 ${esc(c.zamok)} — not in a grey prototype</div>` : "") + `<div class="src">${esc(c.src)}</div>` + (c.zamok ? "" : kartaVz(id, s.ch === id)) + `</div>`;
+    }).join("") + `</div>${navHtml()}</div>`;
+  }
+  if (s.shag === 3) {
+    const c = s.ch && s.ch !== "svoj" ? CH(s.ch) : null, svoi = c && !s.vseZnaki ? c.zn : Object.keys(ZNAKI);
+    h += `<div class="kar">${svojKnopka(s, "sign", "znSvoj", "what will I do? e.g. hold my breath")}<div class="lenta" id="lenta">` + svoi.map(k => {
+      const z = ZNAKI[k];
+      return `<div class="kart${s.zn === k ? " vzyata" : ""}"><div class="nm">I ${esc(znNm(k, g))}</div><div class="gl"><b style="color:var(--faint)">means</b> ${esc(z.chto)}</div>` +
+        (z.dvoe ? `<div class="dvoe" data-tip="One sign, two readings: you will pick which one counts as yes in step 5">⚠ two readings: ${esc(z.dvoe[0])} — or ${esc(z.dvoe[1])}</div>` : "") +
+        (z.ost ? `<div class="ost">${esc(z.ost)}</div>` : "") +
+        `<div class="ln" data-tip="${esc(KOGDA[z.kogda][2])}"><b>notice</b> ${esc(KOGDA[z.kogda][0])}</div><div class="ln"><b>who</b> you can notice it yourself</div>` +
+        `<div class="src">${esc(z.src)}</div>${kartaVz(k, s.zn === k)}</div>`;
+    }).join("") + `</div>${navHtml()}</div>` +
+      (c ? `<div class="vse"><button class="link" data-vsezn="1">${s.vseZnaki ? `only the signs of «${esc(c.nm)}»` : `all ${Object.keys(ZNAKI).length} signs`}</button></div>` : "");
+  }
+  if (s.shag === 4) {
+    const z = s.zn && s.zn !== "svoj" ? ZNAKI[s.zn] : null;
+    if (z && z.bezMomenta) h += `<div class="pom" style="margin:0">This sign needs no moment: «${esc(z.q())}» — you count it over the whole session. <button class="link" data-dalee="5">next → yes &amp; no</button></div>`;
+    else h += `<div class="kar">${svojKnopka(s, "moment", "mSvoj", "when …? e.g. the fire goes out")}<div class="lenta" id="lenta">` + g.momenty.map(m => {
+      const v = g.veshchi.filter(x => m.toLowerCase().includes(x.toLowerCase()));
+      return `<div class="kart${s.m === m ? " vzyata" : ""}"><div class="nm" style="font-size:15px">when ${svetVeshchi(esc(m), g)}</div>` +
+        (v.length ? `<div class="ln"><b>things</b> ${v.map(esc).join(" · ")} — named as in your idea</div>` : `<div class="ln"><b>things</b> —</div>`) +
+        `<div class="ln"><b>reads</b> «${esc(voprosTxt(Object.assign({}, s, { m, svojaQ: null }), g) || "")}»</div>${kartaVz("m:" + m, s.m === m)}</div>`;
+    }).join("") + `</div>${navHtml()}</div>`;
+  }
+  if (s.shag === 5) {
+    const z = s.zn && s.zn !== "svoj" ? ZNAKI[s.zn] : null, m = momentTxt(s) || "it happens";
+    const zDa = z ? z.da(m, g) : "", zNet = z ? z.net(m, g) : "";
+    const kg = s.kogda || (z ? z.kogda : "moment");
+    h += `<div class="forma">` +
+      (z && z.dvoe ? `<div class="pole" style="grid-column:1/-1"><label>which reading counts as yes <small>— the sign can mean two things; pick before you play</small></label>
+         <button class="pill${s.chtenie === 0 ? " on" : ""}" data-cht="0">${esc(z.dvoe[0])}</button><button class="pill${s.chtenie === 1 ? " on plokho" : ""}" data-cht="1">${esc(z.dvoe[1])}</button>
+         <div style="font-size:12px;color:var(--faint)">${s.chtenie === 0 ? `the other one — «${esc(z.dvoe[1])}» — is a no of the sort «didn't get it» → Show why it happened` : `you are testing a breakage: a yes here means the game is unclear`}</div></div>` : "") +
+      `<div class="pole"><label>yes — it worked, if <small>(your words — or take the suggestion)</small></label><textarea id="daPole" placeholder="${esc(zDa)}">${esc(s.da || "")}</textarea>
+         ${zDa && !s.da ? `<button class="link" data-zag="da" style="font-size:12px">↵ take the suggestion</button>` : ""}</div>
+       <div class="pole"><label>no — it didn't, if</label><textarea id="netPole" placeholder="${esc(zNet)}">${esc(s.net || "")}</textarea>
+         ${zNet && !s.net ? `<button class="link" data-zag="net" style="font-size:12px">↵ take the suggestion</button>` : ""}</div>
+       <div class="pole" style="grid-column:1/-1"><label>when you notice it</label>${Object.entries(KOGDA).map(([k, v]) => `<button class="pill${kg === k ? " on" : ""}" data-kogda="${k}" data-tip="${esc(v[1] + "\n" + v[2])}">${esc(v[0])}</button>`).join("")}</div>
+       <div class="resh" data-tip="Every check is tied to the decision it will make (Bromley ✅). The names after the arrows are next steps on ③ Run."><b>What the answer decides:</b> yes → this moment may be the core — write the core when it comes back in v2 ·
+         no → a move by the sort of no: too easy or too hard → the test strip · didn't get it → Show why it happened · one way always wins → Break the order that always wins · partly → keep what worked, change the rest</div>
+       <div class="niz"><button class="glav" id="ispolzovat"${voprosTxt(s, g) && s.da && s.net ? "" : " disabled"}>Use this question for v1</button><span style="font-size:12px;color:var(--faint)" id="ispPodp">${s.da && s.net ? "it goes to the builder with your machine" : "write yes and no first"}</span></div></div>`;
+  }
+  box.innerHTML = h;
+  schet();
+}
+function navHtml() { return `<div class="nav"><button data-kar="-1" aria-label="back">←</button><span id="schet"></span><button data-kar="1" aria-label="forward">→</button></div>`; }
+function schet() {
+  const l = $("#lenta"), el = $("#schet"); if (!l || !el) return;
+  const k = l.querySelectorAll(".kart"), w = k[0] ? k[0].offsetWidth + 10 : 1, vid = Math.max(1, Math.floor((l.clientWidth + 10) / w));
+  const i = Math.min(k.length, Math.round(l.scrollLeft / w) + 1);
+  el.textContent = `${i}–${Math.min(k.length, i + vid - 1)} / ${k.length}`;
+}
+function gotovoRis() {
+  const s = st(), g = ig(), q = voprosTxt(s, g), z = s.zn && s.zn !== "svoj" ? ZNAKI[s.zn] : null, kg = s.kogda || (z ? z.kogda : "moment");
+  $("#aktiv").innerHTML = `<div class="gotovo"><h2>v1 will be built to answer this question</h2>
+    <div style="color:var(--dim)">What the builder gets, together with your machine:</div>
+    <ol><li><b>the bet</b> — ${stavkaHtml(s, g)}</li><li><b>the question</b> — «${esc(q)}»</li><li><b>the feeling</b> — ${esc(s.ch === "svoj" ? s.chSvoj : CH(s.ch).nm)}${z && z.dvoe ? ` · counts as yes: ${esc(z.dvoe[s.chtenie])}` : ""}</li>
+      <li><b>yes</b> — ${esc(s.da)} · <b>no</b> — ${esc(s.net)}</li><li><b>you notice it</b> — ${esc(KOGDA[kg][0])}: ${esc(KOGDA[kg][1])}</li></ol>
+    <div style="color:var(--dim);font-size:13px">On ③ Run, tray 1 shows this question before you play; the builder makes the moment happen often enough to answer it.
+      After the round, the question comes back with your yes and no — to answer while it is fresh.</div>
+    <div class="niz" style="margin-top:10px"><button class="btn" data-shag="5">✎ change something</button><button class="link" id="snova">↺ start the question again</button></div></div>`;
+}
+function vse() { igryRis(); mashRis(); qRis(); shagiRis(); aktivRis(); }
+
+// ── события
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, [data-shag]"); if (!t || t.disabled) return;
+  const s = st(), g = ig();
+  if (t.dataset.igra) { G = t.dataset.igra; return vse(); }
+  if (t.dataset.dey) { s.d = +t.dataset.dey; s.dOtkr = false; return vse(); }
+  if (t.dataset.deyotkr) { s.dOtkr = true; qRis(); const p = $("#dPole"); if (p) p.focus(); return; }
+  if (t.dataset.deyvz) { const v = ($("#dPole").value || "").trim(); if (v) { s.dSvoj = v; s.d = "svoj"; } s.dOtkr = false; return vse(); }
+  if (t.id === "kak") return okno();
+  if (t.id === "ideyaVsya") { const i = $("#ideya"); i.classList.toggle("vsya"); t.textContent = i.classList.contains("vsya") ? "less ▴" : "more ▾"; return; }
+  if (t.dataset.shag) { s.shag = +t.dataset.shag; s.gotovo = false; s.svojOtkr = false; return vse(); }
+  if (t.dataset.pom) { s.pom = !s.pom; return aktivRis(); }
+  if (t.dataset.kar) { const l = $("#lenta"); if (l) l.scrollBy({ left: +t.dataset.kar * (l.querySelector(".kart").offsetWidth + 10) * 2, behavior: "smooth" }); return; }
+  if (t.dataset.vsezn) { s.vseZnaki = !s.vseZnaki; return aktivRis(); }
+  if (t.dataset.svojotkr) { s.svojOtkr = true; aktivRis(); const p = $("#svojPole"); if (p) p.focus(); return; }
+  if (t.dataset.svojvz) { const v = ($("#svojPole").value || "").trim(); if (!v) return;
+    const pole = { 1: "rSvoj", 2: "chSvoj", 3: "znSvoj", 4: "mSvoj" }[s.shag]; s[pole] = v;
+    if (s.shag === 1) s.risk = "svoj"; if (s.shag === 2) s.ch = "svoj"; if (s.shag === 3) { s.zn = "svoj"; s.da = s.net = null; } if (s.shag === 4) { s.m = "svoj"; s.da = s.net = null; }
+    s.svojOtkr = false; s.shag = Math.min(5, s.shag + 1); return vse(); }
+  if (t.dataset.vz) { const v = t.dataset.vz;
+    if (s.shag === 1) { s.risk = v; }
+    if (s.shag === 2) { if (s.ch !== v) { s.zn = null; s.da = s.net = null; } s.ch = v; }
+    if (s.shag === 3) { if (s.zn !== v) { s.da = s.net = null; s.kogda = null; s.chtenie = 0; } s.zn = v; if (ZNAKI[v].bezMomenta) { s.shag = 5; s.pom = false; return vse(); } }
+    if (s.shag === 4) { s.m = v.slice(2); s.da = s.net = null; }
+    s.shag = Math.min(5, s.shag + 1); s.pom = false; s.svojOtkr = false; return vse(); }
+  if (t.dataset.dalee) { s.shag = +t.dataset.dalee; return vse(); }
+  if (t.dataset.cht) { s.chtenie = +t.dataset.cht; return vse(); }
+  if (t.dataset.zag) { const z = s.zn && s.zn !== "svoj" ? ZNAKI[s.zn] : null, m = momentTxt(s) || "it happens"; if (z) s[t.dataset.zag] = z[t.dataset.zag](m, g); return vse(); }
+  if (t.dataset.kogda) { s.kogda = t.dataset.kogda; return vse(); }
+  if (t.id === "ispolzovat") { s.da = $("#daPole").value.trim(); s.net = $("#netPole").value.trim(); if (!s.da || !s.net) return; s.gotovo = true; return vse(); }
+  if (t.id === "snova") { S[G] = novo(); return vse(); }
+  if (t.id === "svojaQ") { s.svojaQ = voprosTxt(s, g) || ""; qRis(); const p = $("#svojaQpole"); if (p) { p.focus(); p.setSelectionRange(p.value.length, p.value.length); } return; }
+  if (t.id === "svojaQnet") { s.svojaQ = null; return vse(); }
+  if (t.closest("#okno") && (t.id === "zakr")) { $("#okno").hidden = true; return; }
+});
+document.addEventListener("input", e => {
+  const s = st();
+  if (e.target.id === "daPole" || e.target.id === "netPole") { s[e.target.id === "daPole" ? "da" : "net"] = e.target.value.trim() ? e.target.value : "";
+    qRis(); shagiRis(); const b = $("#ispolzovat"); if (b) { b.disabled = !(voprosTxt(s, ig()) && s.da && s.net); $("#ispPodp").textContent = b.disabled ? "write yes and no first" : "it goes to the builder with your machine"; } }
+  if (e.target.id === "svojaQpole") { s.svojaQ = e.target.value; const q = $("#qcard .q"); if (q) q.innerHTML = voprosHtml(s, ig());
+    const pr = $("#qcard .prov"); if (pr) pr.innerHTML = proverki(s, ig()).map(([k, t, tip]) => `<span class="${k}" data-tip="${esc(tip)}">${esc(t)}</span>`).join(""); }
+});
+document.addEventListener("keydown", e => {
+  if (e.target.matches("input, textarea")) { if (e.key === "Enter" && e.target.id === "svojPole") document.querySelector("[data-svojvz]")?.click();
+    if (e.key === "Enter" && e.target.id === "dPole") document.querySelector("[data-deyvz]")?.click(); return; }
+  if (e.key === "Escape") $("#okno").hidden = true;
+  const l = $("#lenta"); if (!l) return;
+  if (e.key === "ArrowRight" || e.key === "ArrowLeft") l.scrollBy({ left: (e.key === "ArrowRight" ? 1 : -1) * (l.querySelector(".kart").offsetWidth + 10), behavior: "smooth" });
+});
+document.addEventListener("scroll", e => { if (e.target.id === "lenta") schet(); }, true);
+$("#okno").addEventListener("click", e => { if (e.target.id === "okno") $("#okno").hidden = true; });
+// подсказки: всё, что видно, объясняет себя — с источником
+const tip = $("#tip");
+document.addEventListener("mouseover", e => { const t = e.target.closest("[data-tip]"); if (!t) { tip.hidden = true; return; } tip.textContent = t.dataset.tip; tip.hidden = false; });
+document.addEventListener("mousemove", e => { if (tip.hidden) return; const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(innerWidth - w - 8, e.clientX + 14) + "px"; tip.style.top = (e.clientY + 18 + h > innerHeight ? e.clientY - h - 12 : e.clientY + 18) + "px"; });
+function okno() {
+  $("#oknoBox").innerHTML = `<h2>How the question workshop works</h2>
+    <p>A version is a check, and the check needs one question — made <b>before</b> you play. For v1 the game does not exist yet, so the question is made from what you decided: the feeling you aim for, the main risk, the core action, games you know.</p>
+    <ol><li><b>Risk</b> — what could stop this game? It sets the kind of question.</li><li><b>Feeling</b> — what you should feel if it works.</li>
+      <li><b>Sign</b> — how you will notice that feeling in yourself: something you do or your body does.</li><li><b>Moment</b> — when exactly, with things from your game.</li>
+      <li><b>Yes &amp; no</b> — what counts as each, written before play.</li></ol>
+    <p>Every card says where it comes from — hover it. Six studies stand behind the cards: Lazzaro (Four Keys), PLEX, the GEQ questionnaire, Schell's lenses, Schreiber · Fullerton · Zimmerman on playtesting, and games user research (Barendregt, Valve, Hodent, Bromley). There is no word limit.</p>
+    <p><b>This is a mock.</b> Two example games show that the workshop's words stay the same — only the things from your game change. Nothing is saved.</p>
+    <div style="text-align:right"><button class="btn" id="zakr">Got it</button></div>`;
+  $("#okno").hidden = false;
+}
+vse();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 292" role="img">
+<title>Направления рынка компаньонов по зрелости и монетизации</title>
+<desc>Сегменты рынка компаньон-роботов по зрелости: монетизирован — уход за пожилыми и одиночество; растёт и платит — психическое здоровье, дети и образование, дом-помощник; новизна и конкуренция — питомец-развлечение и гостеприимство B2B.</desc>
+<style>
+text{font-family:'Anthropic Sans',system-ui,sans-serif}
+.tt{font-size:14px;font-weight:500}
+.ss{font-size:12px;font-weight:400}
+</style>
+<rect x="40" y="30" width="130" height="64" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="tt" x="105" y="62" fill="#444441" text-anchor="middle" dominant-baseline="central">монетизирован</text>
+<rect x="185" y="45" width="240" height="34" rx="6" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text class="ss" x="305" y="62" fill="#173404" text-anchor="middle" dominant-baseline="central">Уход за пожилыми + одиночество</text>
+<text class="ss" x="437" y="62" fill="#888780" text-anchor="start" dominant-baseline="central">ElliQ: −95% одиночества</text>
+<rect x="40" y="106" width="130" height="64" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="tt" x="105" y="138" fill="#444441" text-anchor="middle" dominant-baseline="central">растёт</text>
+<rect x="185" y="121" width="162" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="266" y="138" fill="#04342C" text-anchor="middle" dominant-baseline="central">Психическое здоровье</text>
+<rect x="359" y="121" width="146" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="432" y="138" fill="#04342C" text-anchor="middle" dominant-baseline="central">Дети / образование</text>
+<rect x="517" y="121" width="116" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="575" y="138" fill="#04342C" text-anchor="middle" dominant-baseline="central">Дом / помощник</text>
+<rect x="40" y="182" width="130" height="64" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="tt" x="105" y="214" fill="#444441" text-anchor="middle" dominant-baseline="central">новизна</text>
+<rect x="185" y="197" width="168" height="34" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text class="ss" x="269" y="214" fill="#444441" text-anchor="middle" dominant-baseline="central">Питомец / развлечение</text>
+<rect x="365" y="197" width="154" height="34" rx="6" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text class="ss" x="442" y="214" fill="#444441" text-anchor="middle" dominant-baseline="central">Гостеприимство / B2B</text>
+<rect x="40" y="262" width="14" height="14" rx="3" fill="#EAF3DE" stroke="#3B6D11" stroke-width="0.5"/>
+<text class="ss" x="60" y="269" fill="#888780" text-anchor="start" dominant-baseline="central">деньги и валидация есть</text>
+<rect x="280" y="262" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="300" y="269" fill="#888780" text-anchor="start" dominant-baseline="central">растёт, платят</text>
+<rect x="470" y="262" width="14" height="14" rx="3" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="0.5"/>
+<text class="ss" x="490" y="269" fill="#888780" text-anchor="start" dominant-baseline="central">новизна / тесно</text>
+</svg>

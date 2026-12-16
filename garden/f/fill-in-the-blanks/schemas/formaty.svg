@@ -1,0 +1,237 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1230" height="891" viewBox="0 0 1230 891" role="img" aria-label="Fill in the blanks: форматы пропуска">
+<style>
+.bg{fill:#fbf9f4}
+.t{fill:#1d1c17;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.h1{font-size:21px;font-weight:700}
+.sub{font-size:12.5px;fill:#5a564c}
+.ch{font-size:14.5px;font-weight:700}
+.it{font-size:13px}
+.sm{font-size:12px}
+.b{font-weight:700}
+.m{fill:#5a564c}
+.gr{fill:#9b968a}
+.g1{fill:#1d1c17}.g2{fill:#8a8579}.g3{fill:#cfc9bb}
+.ok{fill:#2e7d4f;font-weight:700}.no{fill:#9b968a}
+.col{fill:#ffffff;stroke:#dcd7ca}
+.in{fill:#e8f1f7;stroke:#9cc0d6}
+.wk{fill:#fff4cf;stroke:#d9b64a}
+.out{fill:#e3f1e5;stroke:#8fbf97}
+.star{stroke:#1d1c17;stroke-width:2}
+.req{fill:none;stroke:#b9b4a8}
+.later{fill:none;stroke:#b9b4a8;stroke-dasharray:5 4}
+.band{fill:#f1ede3;stroke:#dcd7ca}
+.grp{fill:#f1ede3}
+.line{stroke:#e6e1d5}
+.ar{stroke:#5a564c;stroke-width:2;fill:none}
+.arh{fill:#5a564c}
+@media (prefers-color-scheme:dark){
+.bg{fill:#1c1b18}.t{fill:#ece8df}.sub,.m{fill:#a8a396}.gr{fill:#77726a}
+.g1{fill:#ece8df}.g2{fill:#8f8a7e}.g3{fill:#45423b}.ok{fill:#7cc79a}.no{fill:#77726a}
+.col{fill:#24231f;stroke:#3a3832}.in{fill:#1f3340;stroke:#3f6a85}.wk{fill:#3a3218;stroke:#8a7430}.out{fill:#1f3524;stroke:#4f7f58}
+.star{stroke:#ece8df}.req,.later{stroke:#5a564c}.band,.grp{fill:#2a2925;stroke:#3a3832}.line{stroke:#33312c}
+.ar{stroke:#a8a396}.arh{fill:#a8a396}
+}
+</style>
+<rect class="bg" x="0" y="0" width="1230" height="891"/>
+<text x="24" y="38" class="t h1" text-anchor="start">Форматы пропуска: что видит ученик × что тренирует урок</text>
+<text x="24" y="60" class="t sub" text-anchor="start">● естественно  ·  ◐ можно  ·  — бессмысленно (подсказка выдаёт ответ или не к чему)  ·  «есть» — уже в панели</text>
+<text x="30" y="114" class="t sm b" text-anchor="start">Что видит ученик</text>
+<text x="410" y="114" class="t sm b" text-anchor="start">Что остаётся ученику</text>
+<text x="677" y="98" class="t sm b" text-anchor="middle">Грамматика</text>
+<text x="677" y="114" class="t sm m" text-anchor="middle">форма</text>
+<text x="767" y="98" class="t sm b" text-anchor="middle">Словообра-</text>
+<text x="767" y="114" class="t sm m" text-anchor="middle">зование</text>
+<text x="857" y="98" class="t sm b" text-anchor="middle">Лексика</text>
+<text x="857" y="114" class="t sm m" text-anchor="middle">слова</text>
+<text x="947" y="98" class="t sm b" text-anchor="middle">Служебные</text>
+<text x="947" y="114" class="t sm m" text-anchor="middle">предлоги</text>
+<text x="1037" y="98" class="t sm b" text-anchor="middle">Функции</text>
+<text x="1037" y="114" class="t sm m" text-anchor="middle">фразы</text>
+<text x="1127" y="98" class="t sm b" text-anchor="middle">Связки</text>
+<text x="1127" y="114" class="t sm m" text-anchor="middle">however</text>
+<text x="1190" y="114" class="t sm b" text-anchor="middle">у нас</text>
+<rect class="grp" x="24" y="126" width="1182" height="22" rx="4"/>
+<text x="32" y="141" class="t sm b m" text-anchor="start">В РАМКЕ — общий банк слов</text>
+<text x="30" y="171" class="t it b" text-anchor="start">a b c</text>
+<text x="112" y="171" class="t sm" text-anchor="start">банк по порядку пропусков</text>
+<text x="410" y="171" class="t sm m" text-anchor="start">найти место слову</text>
+<text x="677" y="172" class="t it g2" text-anchor="middle">◐</text>
+<text x="767" y="172" class="t it g3" text-anchor="middle">—</text>
+<text x="857" y="172" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="172" class="t it g1" text-anchor="middle">●</text>
+<text x="1037" y="172" class="t it g1" text-anchor="middle">●</text>
+<text x="1127" y="172" class="t it g1" text-anchor="middle">●</text>
+<text x="1190" y="171" class="t sm ok" text-anchor="middle">есть</text>
+<line class="line" x1="24" y1="180" x2="1206" y2="180"/>
+<text x="30" y="201" class="t it b" text-anchor="start">c a b</text>
+<text x="112" y="201" class="t sm" text-anchor="start">банк вперемешку</text>
+<text x="410" y="201" class="t sm m" text-anchor="start">выбрать слово по смыслу</text>
+<text x="677" y="202" class="t it g2" text-anchor="middle">◐</text>
+<text x="767" y="202" class="t it g3" text-anchor="middle">—</text>
+<text x="857" y="202" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="202" class="t it g1" text-anchor="middle">●</text>
+<text x="1037" y="202" class="t it g1" text-anchor="middle">●</text>
+<text x="1127" y="202" class="t it g1" text-anchor="middle">●</text>
+<text x="1190" y="201" class="t sm ok" text-anchor="middle">есть</text>
+<line class="line" x1="24" y1="210" x2="1206" y2="210"/>
+<text x="30" y="231" class="t it b" text-anchor="start">c a b +</text>
+<text x="112" y="231" class="t sm" text-anchor="start">банк с лишними словами</text>
+<text x="410" y="231" class="t sm m" text-anchor="start">выбрать и отбросить лишнее</text>
+<text x="677" y="232" class="t it g2" text-anchor="middle">◐</text>
+<text x="767" y="232" class="t it g3" text-anchor="middle">—</text>
+<text x="857" y="232" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="232" class="t it g1" text-anchor="middle">●</text>
+<text x="1037" y="232" class="t it g1" text-anchor="middle">●</text>
+<text x="1127" y="232" class="t it g1" text-anchor="middle">●</text>
+<text x="1190" y="231" class="t sm ok" text-anchor="middle">есть</text>
+<line class="line" x1="24" y1="240" x2="1206" y2="240"/>
+<text x="30" y="261" class="t it b" text-anchor="start">go, take</text>
+<text x="112" y="261" class="t sm" text-anchor="start">банк начальных форм</text>
+<text x="410" y="261" class="t sm m" text-anchor="start">выбрать и поставить в форму</text>
+<text x="677" y="262" class="t it g1" text-anchor="middle">●</text>
+<text x="767" y="262" class="t it g1" text-anchor="middle">●</text>
+<text x="857" y="262" class="t it g2" text-anchor="middle">◐</text>
+<text x="947" y="262" class="t it g3" text-anchor="middle">—</text>
+<text x="1037" y="262" class="t it g3" text-anchor="middle">—</text>
+<text x="1127" y="262" class="t it g3" text-anchor="middle">—</text>
+<text x="1190" y="261" class="t sm ok" text-anchor="middle">есть</text>
+<line class="line" x1="24" y1="270" x2="1206" y2="270"/>
+<rect class="grp" x="24" y="272" width="1182" height="22" rx="4"/>
+<text x="32" y="287" class="t sm b m" text-anchor="start">У ПРОПУСКА — слово дано, спрятана форма</text>
+<text x="30" y="317" class="t it b" text-anchor="start">(go)</text>
+<text x="112" y="317" class="t sm" text-anchor="start">начальная форма в скобках</text>
+<text x="410" y="317" class="t sm m" text-anchor="start">поставить в нужную форму</text>
+<text x="677" y="318" class="t it g1" text-anchor="middle">●</text>
+<text x="767" y="318" class="t it g2" text-anchor="middle">◐</text>
+<text x="857" y="318" class="t it g2" text-anchor="middle">◐</text>
+<text x="947" y="318" class="t it g3" text-anchor="middle">—</text>
+<text x="1037" y="318" class="t it g3" text-anchor="middle">—</text>
+<text x="1127" y="318" class="t it g3" text-anchor="middle">—</text>
+<text x="1190" y="317" class="t sm ok" text-anchor="middle">есть</text>
+<line class="line" x1="24" y1="326" x2="1206" y2="326"/>
+<text x="30" y="347" class="t it b" text-anchor="start">… HAPPY</text>
+<text x="112" y="347" class="t sm" text-anchor="start">ЗАГЛАВНЫМИ в конце строки — ЕГЭ, B2 First ч.3</text>
+<text x="410" y="347" class="t sm m" text-anchor="start">образовать форму или слово</text>
+<text x="677" y="348" class="t it g1" text-anchor="middle">●</text>
+<text x="767" y="348" class="t it g1" text-anchor="middle">●</text>
+<text x="857" y="348" class="t it g3" text-anchor="middle">—</text>
+<text x="947" y="348" class="t it g3" text-anchor="middle">—</text>
+<text x="1037" y="348" class="t it g3" text-anchor="middle">—</text>
+<text x="1127" y="348" class="t it g3" text-anchor="middle">—</text>
+<text x="1190" y="347" class="t sm no" text-anchor="middle">нет</text>
+<line class="line" x1="24" y1="356" x2="1206" y2="356"/>
+<rect class="grp" x="24" y="358" width="1182" height="22" rx="4"/>
+<text x="32" y="373" class="t sm b m" text-anchor="start">У ПРОПУСКА — выбор</text>
+<text x="30" y="403" class="t it b" text-anchor="start">a / b / c</text>
+<text x="112" y="403" class="t sm" text-anchor="start">варианты к пропуску — B2 First ч.1</text>
+<text x="410" y="403" class="t sm m" text-anchor="start">выбрать из 3–4</text>
+<text x="677" y="404" class="t it g1" text-anchor="middle">●</text>
+<text x="767" y="404" class="t it g2" text-anchor="middle">◐</text>
+<text x="857" y="404" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="404" class="t it g1" text-anchor="middle">●</text>
+<text x="1037" y="404" class="t it g2" text-anchor="middle">◐</text>
+<text x="1127" y="404" class="t it g1" text-anchor="middle">●</text>
+<text x="1190" y="403" class="t sm no" text-anchor="middle">нет</text>
+<line class="line" x1="24" y1="412" x2="1206" y2="412"/>
+<rect class="grp" x="24" y="414" width="1182" height="22" rx="4"/>
+<text x="32" y="429" class="t sm b m" text-anchor="start">У ПРОПУСКА — часть слова</text>
+<text x="30" y="459" class="t it b" text-anchor="start">h___</text>
+<text x="112" y="459" class="t sm" text-anchor="start">первая буква</text>
+<text x="410" y="459" class="t sm m" text-anchor="start">вспомнить слово, форму, буквы</text>
+<text x="677" y="460" class="t it g2" text-anchor="middle">◐</text>
+<text x="767" y="460" class="t it g2" text-anchor="middle">◐</text>
+<text x="857" y="460" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="460" class="t it g1" text-anchor="middle">●</text>
+<text x="1037" y="460" class="t it g1" text-anchor="middle">●</text>
+<text x="1127" y="460" class="t it g1" text-anchor="middle">●</text>
+<text x="1190" y="459" class="t sm ok" text-anchor="middle">есть</text>
+<line class="line" x1="24" y1="468" x2="1206" y2="468"/>
+<text x="30" y="489" class="t it b" text-anchor="start">h _ _ _</text>
+<text x="112" y="489" class="t sm" text-anchor="start">первая буква + длина</text>
+<text x="410" y="489" class="t sm m" text-anchor="start">то же, чуть легче</text>
+<text x="677" y="490" class="t it g2" text-anchor="middle">◐</text>
+<text x="767" y="490" class="t it g2" text-anchor="middle">◐</text>
+<text x="857" y="490" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="490" class="t it g1" text-anchor="middle">●</text>
+<text x="1037" y="490" class="t it g2" text-anchor="middle">◐</text>
+<text x="1127" y="490" class="t it g1" text-anchor="middle">●</text>
+<text x="1190" y="489" class="t sm ok" text-anchor="middle">есть</text>
+<line class="line" x1="24" y1="498" x2="1206" y2="498"/>
+<text x="30" y="519" class="t it b" text-anchor="start">(tnwe)</text>
+<text x="112" y="519" class="t sm" text-anchor="start">буквы вперемешку</text>
+<text x="410" y="519" class="t sm m" text-anchor="start">собрать слово из букв</text>
+<text x="677" y="520" class="t it g2" text-anchor="middle">◐</text>
+<text x="767" y="520" class="t it g2" text-anchor="middle">◐</text>
+<text x="857" y="520" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="520" class="t it g2" text-anchor="middle">◐</text>
+<text x="1037" y="520" class="t it g3" text-anchor="middle">—</text>
+<text x="1127" y="520" class="t it g2" text-anchor="middle">◐</text>
+<text x="1190" y="519" class="t sm ok" text-anchor="middle">есть</text>
+<line class="line" x1="24" y1="528" x2="1206" y2="528"/>
+<text x="30" y="549" class="t it b" text-anchor="start">walk__</text>
+<text x="112" y="549" class="t sm" text-anchor="start">спрятана часть: окончание, приставка</text>
+<text x="410" y="549" class="t sm m" text-anchor="start">дописать -ed, un-, -ness</text>
+<text x="677" y="550" class="t it g1" text-anchor="middle">●</text>
+<text x="767" y="550" class="t it g1" text-anchor="middle">●</text>
+<text x="857" y="550" class="t it g2" text-anchor="middle">◐</text>
+<text x="947" y="550" class="t it g3" text-anchor="middle">—</text>
+<text x="1037" y="550" class="t it g3" text-anchor="middle">—</text>
+<text x="1127" y="550" class="t it g3" text-anchor="middle">—</text>
+<text x="1190" y="549" class="t sm no" text-anchor="middle">нет</text>
+<line class="line" x1="24" y1="558" x2="1206" y2="558"/>
+<rect class="grp" x="24" y="560" width="1182" height="22" rx="4"/>
+<text x="32" y="575" class="t sm b m" text-anchor="start">У ПРОПУСКА — смысл</text>
+<text x="30" y="605" class="t it b" text-anchor="start">(купил)</text>
+<text x="112" y="605" class="t sm" text-anchor="start">перевод на родной язык</text>
+<text x="410" y="605" class="t sm m" text-anchor="start">вспомнить английское слово</text>
+<text x="677" y="606" class="t it g2" text-anchor="middle">◐</text>
+<text x="767" y="606" class="t it g3" text-anchor="middle">—</text>
+<text x="857" y="606" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="606" class="t it g2" text-anchor="middle">◐</text>
+<text x="1037" y="606" class="t it g1" text-anchor="middle">●</text>
+<text x="1127" y="606" class="t it g2" text-anchor="middle">◐</text>
+<text x="1190" y="605" class="t sm no" text-anchor="middle">нет</text>
+<line class="line" x1="24" y1="614" x2="1206" y2="614"/>
+<text x="30" y="635" class="t it b" text-anchor="start">(= shop)</text>
+<text x="112" y="635" class="t sm" text-anchor="start">толкование или синоним</text>
+<text x="410" y="635" class="t sm m" text-anchor="start">вспомнить слово по смыслу</text>
+<text x="677" y="636" class="t it g3" text-anchor="middle">—</text>
+<text x="767" y="636" class="t it g2" text-anchor="middle">◐</text>
+<text x="857" y="636" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="636" class="t it g3" text-anchor="middle">—</text>
+<text x="1037" y="636" class="t it g2" text-anchor="middle">◐</text>
+<text x="1127" y="636" class="t it g3" text-anchor="middle">—</text>
+<text x="1190" y="635" class="t sm no" text-anchor="middle">нет</text>
+<line class="line" x1="24" y1="644" x2="1206" y2="644"/>
+<rect class="grp" x="24" y="646" width="1182" height="22" rx="4"/>
+<text x="32" y="661" class="t sm b m" text-anchor="start">НИЧЕГО</text>
+<text x="30" y="691" class="t it b" text-anchor="start">____</text>
+<text x="112" y="691" class="t sm" text-anchor="start">открытый пропуск — B2 First ч.2</text>
+<text x="410" y="691" class="t sm m" text-anchor="start">всё сам: слово, форма, буквы</text>
+<text x="677" y="692" class="t it g3" text-anchor="middle">—</text>
+<text x="767" y="692" class="t it g3" text-anchor="middle">—</text>
+<text x="857" y="692" class="t it g2" text-anchor="middle">◐</text>
+<text x="947" y="692" class="t it g1" text-anchor="middle">●</text>
+<text x="1037" y="692" class="t it g2" text-anchor="middle">◐</text>
+<text x="1127" y="692" class="t it g1" text-anchor="middle">●</text>
+<text x="1190" y="691" class="t sm ok" text-anchor="middle">есть</text>
+<line class="line" x1="24" y1="700" x2="1206" y2="700"/>
+<text x="30" y="721" class="t it b" text-anchor="start">____ ♪</text>
+<text x="112" y="721" class="t sm" text-anchor="start">на слух: песня, запись</text>
+<text x="410" y="721" class="t sm m" text-anchor="start">расслышать и записать</text>
+<text x="677" y="722" class="t it g1" text-anchor="middle">●</text>
+<text x="767" y="722" class="t it g2" text-anchor="middle">◐</text>
+<text x="857" y="722" class="t it g1" text-anchor="middle">●</text>
+<text x="947" y="722" class="t it g1" text-anchor="middle">●</text>
+<text x="1037" y="722" class="t it g1" text-anchor="middle">●</text>
+<text x="1127" y="722" class="t it g2" text-anchor="middle">◐</text>
+<text x="1190" y="721" class="t sm ok" text-anchor="middle">лист</text>
+<line class="line" x1="24" y1="730" x2="1206" y2="730"/>
+<text x="24" y="746" class="t sm"><tspan class="b">Не одна ось.</tspan><tspan class="m"> У пропуска три работы: какое слово · какая форма · как пишется. Подсказка снимает одну из них — поэтому строки не встают</tspan></text>
+<text x="24" y="765" class="t sm"><tspan class="b"></tspan><tspan class="m">   в одну линию по сложности. Видимая ось в панели одна — «сколько ответа видит ученик»: рамка → (go) → буквы → ничего; остальное — варианты ступеней.</tspan></text>
+<text x="24" y="784" class="t sm"><tspan class="b">Годится ли подсказка — решают спрятанные слова:</tspan><tspan class="m"> у предлога нет начальной формы, «(in)» выдаёт ответ.</tspan></text>
+<text x="24" y="803" class="t sm"><tspan class="b">«Движок» — не угадывать язык за учителя,</tspan><tspan class="m"> а одно правило на подсказку: ступень гаснет с пояснением, если не годится ни одному спрятанному слову.</tspan></text>
+<text x="24" y="822" class="t sm"><tspan class="b">Произношение</tspan><tspan class="m"> на бумажный пропуск не ложится — только «на слух».</tspan></text>
+<text x="24" y="841" class="t sm"><tspan class="b">Источники:</tspan><tspan class="m"> живые инструменты и голоса (teacher-lab, 22–23.09) · форматы экзаменов (Cambridge B2 First) · CELTA, тема 2:</tspan></text>
+<text x="24" y="860" class="t sm"><tspan class="b"></tspan><tspan class="m">   грамматика, лексика, произношение · Core Inventory (British Council–EAQUALS): функции, грамматика, связки, лексика, темы по уровням A1–C1.</tspan></text>
+</svg>

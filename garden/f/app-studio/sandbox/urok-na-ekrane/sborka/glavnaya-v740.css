@@ -1,0 +1,6 @@
+/* v7.40 (02.12): the list of every page instead of the cork — by the canon «see also»: the page's H1 is the link, one short line after it */
+.see40{columns:2;column-gap:32px;margin:0;padding:0;max-width:980px}
+.see40 li{list-style:none;break-inside:avoid;padding:7px 0;color:var(--muted);line-height:1.45}
+.see40 a{font:700 16.5px/1.3 var(--f-display);color:var(--ink,#16201c);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.see40 a:hover{text-decoration-color:currentColor}
+@media (max-width:760px){.see40{columns:1}}

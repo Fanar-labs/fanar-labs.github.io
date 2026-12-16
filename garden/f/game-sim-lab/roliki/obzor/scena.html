@@ -1,0 +1,318 @@
+<!doctype html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Game Prototyper — how it works, overview</title>
+<!-- Обзорный ролик серии (раскадровка, третья версия 26.10). Наверху — карта из шести шагов, общая для серии; горит шаг, о котором речь.
+     Внизу — только короткий заголовок шага, без поясняющей прозы (слово автора 26.10). Всё на экране — из ОДНОГО настоящего прогона идеи про
+     вора через копию v0.5 (прогон E, dannye/progon.js ← zapisat-progon.mjs + sobrat-progon.mjs): связи слов с кирпичами и причины, обороты
+     карточек (как в интерфейсе: слой · часть, определение, пример, игры), выброшенные, доска, строки предложения, вопрос, кадры игры и форма
+     ответа — этого прогона. Ответ в форме — пример (takty.js «otvet_primer»), не опыт игрока. Кадр задаёт window.__t(t); ?t=10 — стоп-кадр. -->
+<style>html,body{margin:0;background:#f3efe6} canvas{display:block}</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<canvas id="c" width="1080" height="1350"></canvas>
+<script src="takty.js"></script>
+<script src="dannye/progon.js"></script>
+<script>
+const C = document.getElementById("c"), g = C.getContext("2d"), W = 1080, H = 1350;
+const BG = "#f3efe6", INK = "#26272b", MUT = "#8a8478", PALE = "#cfc8bb", GOLD = "#d9a420", CARD = "#fffdf8", GHOST = "#a59e90";
+const LC = { mech: "#4A6FA5", dyn: "#4d6b3c", aes: "#7A5BA6" }, LB = { mech: "#b9c9e2", dyn: "#c4d4b8", aes: "#d3c4e6" };
+const LN = { mech: ["MECHANICS", "the rules"], dyn: ["DYNAMICS", "what happens in play"], aes: ["FEELINGS", "what the player feels"] };   // как в шапке доски
+const T = TAKTY.vremya, S = TAKTY.slova, PR = window.PROGON;
+const FONT = '-apple-system, "SF Pro Display", "Helvetica Neue", Arial, sans-serif', SERIF = 'Georgia, "Times New Roman", serif';
+const cl = x => Math.max(0, Math.min(1, x)), ramp = (t, a, b) => cl((t - a) / (b - a));
+const ease = x => { x = cl(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+const lerp = (a, b, k) => a + (b - a) * k;
+const loc = (t, t0) => t0 + (t - t0) / (TAKTY.temp || 1);   // время внутри шага, медленнее в temp раз
+const win = (t, a, b, f = 0.45) => Math.min(ramp(t, a, a + f), 1 - ramp(t, b - f, b));
+function txt(s, x, y, size, col, w = 700, al = "left", a = 1, font = FONT, it = false) {
+  if (a <= 0.003 || !s) return; g.globalAlpha = a; g.font = `${it ? "italic " : ""}${w} ${size}px ${font}`; g.fillStyle = col; g.textAlign = al; g.textBaseline = "alphabetic";
+  g.fillText(s, x, y); g.globalAlpha = 1; }
+function lines(s, maxW, size, w = 700, font = FONT, it = false) { g.font = `${it ? "italic " : ""}${w} ${size}px ${font}`; const out = []; let line = "";
+  for (const wd of String(s).split(" ")) { const tt = line ? line + " " + wd : wd; if (g.measureText(tt).width > maxW && line) { out.push(line); line = wd; } else line = tt; }
+  return line ? [...out, line] : out; }
+function rr(x, y, w, h, r, fill, stroke, lw = 2, a = 1, dash = null) {
+  if (a <= 0.003) return; g.globalAlpha = a; g.beginPath(); g.roundRect(x, y, w, h, r);
+  if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.setLineDash(dash || []); g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); g.setLineDash([]); }
+  g.globalAlpha = 1; }
+function head(x2, y2, ang, col) { g.fillStyle = col; g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - 13 * Math.cos(ang - .45), y2 - 13 * Math.sin(ang - .45)); g.lineTo(x2 - 13 * Math.cos(ang + .45), y2 - 13 * Math.sin(ang + .45)); g.closePath(); g.fill(); }
+function arrow(x1, y1, x2, y2, col, lw = 2.5, a = 1, dash = null) {
+  if (a <= 0.003) return; g.globalAlpha = a; g.strokeStyle = col; g.lineWidth = lw; g.setLineDash(dash || []); g.beginPath(); g.moveTo(x1, y1);
+  const mx = (x1 + x2) / 2; g.bezierCurveTo(mx, y1, mx, y2, x2 - 10, y2); g.stroke(); g.setLineDash([]); head(x2, y2, 0, col); g.globalAlpha = 1; }
+
+// ── картинки: пиктограммы каталога (как на кирпичах), кадры игры и формы ответа из прогона ──
+const IMG = {}, IK = {};
+const svgIk = ik => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${ik}</svg>`);
+[...PR.karty, ...PR.kirpichi, ...PR.prizraki].forEach(b => { if (b.ik && !IK[b.n]) { const im = new Image(); im.src = svgIk(b.ik); IK[b.n] = im; } });
+(PR.kadry_igry || []).forEach((src, i) => { const im = new Image(); im.src = src; IMG["igra" + i] = im; });
+(PR.kadry_v2 || []).forEach((src, i) => { const im = new Image(); im.src = src; IMG["v2_" + i] = im; });
+const gotov = im => im && im.complete && im.naturalWidth;
+function ikon(n, x, y, s, a = 1) { const im = IK[n]; if (!gotov(im) || a <= 0) return; g.globalAlpha = a; g.drawImage(im, x, y, s, s); g.globalAlpha = 1; }
+
+// ── карта и заголовок ──
+function petlya(a) {   // на карте: из «play & answer» обратно в «sentence» — ход правит предложение, оттуда версия 2
+  if (a <= 0) return; const xs = 60, w = (W - 120) / 6, y = 142, x1 = xs + 5.5 * w, x2 = xs + 3.5 * w;
+  g.globalAlpha = a; g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(x1, y); g.bezierCurveTo(x1, y + 34, x2, y + 34, x2, y + 6); g.stroke(); head(x2, y, -Math.PI / 2, GOLD); g.globalAlpha = 1; }
+function karta(tek) { const xs = 60, w = (W - 120) / 6, y = 92;
+  TAKTY.karta.forEach((s, i) => { const on = i + 1 === tek, past = i + 1 < tek, col = on ? INK : past ? MUT : PALE, x = xs + i * w;
+    g.fillStyle = on ? GOLD : past ? "#bdb5a6" : "#e5dfd3"; g.fillRect(x + 4, y + 34, w - 8, on ? 6 : 3);
+    txt(String(i + 1), x + 4, y - 4, 24, on ? GOLD : col, 800); txt(s, x + 4, y + 22, 17, col, on ? 800 : 600); }); }
+const M = TAKTY.metki || {}, MCOL = "#a07a12";
+function metka(key, x, y, a, al = "left") { if (a > 0 && M[key]) txt(M[key], x, y, 19, MCOL, 700, al, a); }   // 1–4 слова у самого действия
+function zag(t, a, b, key) { const k = win(t, a + 0.2, b, 0.4); if (k > 0) txt(S[key].replace("{n}", PR.ostalis.length), 70, 1236, 44, INK, 800, "left", k); }
+
+// ── идея ──
+const IDEA = PR.ideya, low = IDEA.toLowerCase();
+function ideaLayout(maxW, size) { g.font = `400 ${size}px ${SERIF}`; const sp = g.measureText(" ").width, out = []; let x = 0, y = 0, i = 0;
+  for (const wd of IDEA.split(" ")) { const w = g.measureText(wd).width; if (x + w > maxW && x > 0) { x = 0; y++; } out.push({ wd, x, y, w, a: i, b: i + wd.length }); x += w + sp; i += wd.length + 1; }
+  return out; }
+// frazy: [{a, b, k, key}] — подчеркнуть; точка линии — на последней строке фразы, правее текста строк ниже (линия вниз не режет текст)
+function ideaCard(x, y, w, size, lh, typed, a, frazy = []) {
+  if (a <= 0) return { pos: {} }; const L = ideaLayout(w - 68, size), rows = L[L.length - 1].y + 1, h = 74 + rows * lh, pos = {};
+  rr(x, y, w, h, 18, CARD, "#d8d0c2", 2, a); txt("your idea", x + 34, y + 44, 20, MUT, 700, "left", a);
+  L.forEach(o => { if (o.a >= typed) return; txt(o.wd.slice(0, Math.max(0, typed - o.a)), x + 34 + o.x, y + 90 + o.y * lh, size, INK, 400, "left", a, SERIF); });
+  frazy.forEach(({ a: fa, b: fb, k, key }) => { const F = L.filter(o => o.a < fb && o.b > fa); if (!F.length) return;
+    const ly = Math.max(...F.map(o => o.y)), niz = Math.max(-1, ...L.filter(o => o.y > ly).map(o => o.x + o.w)), seg = F.filter(o => o.y === ly), pr = seg.filter(o => o.x > niz + 12);
+    const sL = Math.min(...seg.map(o => o.x)), sR = Math.max(...seg.map(o => o.x + o.w)), o1 = pr.length ? pr[Math.floor(pr.length / 2)] : seg[Math.floor((seg.length - 1) / 2)];
+    const px = pr.length ? o1.x + o1.w / 2 : sR > niz + 24 ? (Math.max(niz + 12, sL) + sR) / 2 : o1.x + o1.w / 2; pos[key] = [x + 34 + px, y + 101 + ly * lh];
+    if (k <= 0) return;
+    F.forEach(o => { const yy = y + 98 + o.y * lh, x0 = x + 34 + o.x;
+      g.globalAlpha = a; g.fillStyle = GOLD; g.fillRect(x0, yy, (o.w + (o.b < fb ? 8 : 0)) * cl(k * 1.6), 3); g.globalAlpha = 1; }); });
+  return { h, pos }; }
+
+// ── шаг 2: твои слова + каталог → два прохода → блоки; шаг 2б: блоки → три карточки к своим словам → оборот.
+// Порядок — слово автора 26.10: «сначала… промпт, потом от него некое устройство, соединяем с каталогом, видно, как фильтруются паттерны,
+// раз, два… и вот они эти карточки, которые получились» (раньше карточки шли первыми, а откуда они — потом).
+const KARTY = PR.karty.map((c, i) => { const a = low.indexOf(c.fraza.toLowerCase()); return { ...c, a, b: a + c.fraza.length, key: "k" + i }; });
+// flip 0 — лицо (кирпич и почему он здесь), 1 — оборот (как в интерфейсе: слой · часть, определение, пример, игры); s — размер в полёте
+function karta2(c, x, y, w, h, flip, k, s = 1) {
+  const sx = Math.abs(Math.cos(flip * Math.PI)), back = flip > 0.5;
+  g.save(); g.translate(x + w * s / 2, y); g.scale(Math.max(sx, 0.02) * s, s); g.translate(-w / 2, 0);
+  rr(0, 0, w, h, 14, back ? "#fbf8f1" : "#ffffff", LC[c.sloy] || INK, 3, k);
+  ikon(c.n, 20, 18, 46, k); txt(c.n, 78, 50, 25, INK, 800, "left", k);
+  if (!back) { txt("WHY", 22, 106, 15, MUT, 800, "left", k);
+    lines(c.why, w - 44, 21, 400).slice(0, 7).forEach((l, j) => txt(l, 22, 136 + j * 28, 21, "#4f4b45", 400, "left", k)); }
+  else { txt(`${LN[c.sloy][0]} · ${c.chast}`, 78, 76, 14, LC[c.sloy], 800, "left", k); let yy = 118;
+    lines(c.gl, w - 44, 20, 500).slice(0, 4).forEach(l => { txt(l, 22, yy, 20, INK, 500, "left", k); yy += 26; });
+    if (c.primer) { yy += 8; lines(c.primer, w - 44, 18, 400, FONT, true).slice(0, 4).forEach(l => { txt(l, 22, yy, 18, "#5a5650", 400, "left", k, FONT, true); yy += 24; }); }
+    yy = Math.max(yy + 10, h - 66); lines(c.igry.join(" · "), w - 44, 16, 600).slice(0, 3).forEach((l, j) => txt(l, 22, yy + j * 21, 16, GHOST, 600, "left", k)); }
+  g.restore(); }
+
+// шаг 2: каталог 623 — по именам 14 — что подходит игре 6; слова идеи входят в оба прохода (золотые стрелки)
+function filtr(t, a) {
+  if (a <= 0) return; const t0 = T.s2, OST = PR.ostalis, KAND = [...OST, ...PR.otbrosheno.map(x => x.name)].sort(), N = TAKTY.koloda_n, SL = TAKTY.sloi;
+  ideaCard(70, 170, 940, 30, 44, IDEA.length, a);
+  const X = [70, 400, 740], Y = 470, P = TAKTY.tri_chisla, k2 = ramp(t, t0 + 0.8, t0 + 1.3) * a, k3 = ramp(t, t0 + 2.4, t0 + 2.9) * a;
+  [[N, a], [KAND.length, k2], [OST.length, k3]].forEach(([n, k], i) => { txt(String(n), X[i], Y, 84, i === 2 ? INK : "#5a5650", 800, "left", k); txt(P[i], X[i], Y + 40, 21, MUT, 700, "left", k); });
+  arrow(300, Y - 28, 380, Y - 28, INK, 2.5, k2); arrow(640, Y - 28, 720, Y - 28, INK, 2.5, k3);
+  [[340, t0 + 0.4], [680, t0 + 2.0]].forEach(([x, tt]) => { const kg = ramp(t, tt, tt + 0.4) * a; if (kg <= 0) return;   // слова идеи — в проход
+    g.globalAlpha = kg; g.strokeStyle = GOLD; g.lineWidth = 3; g.beginPath(); g.moveTo(x, 340); g.lineTo(x, 340 + (Y - 52 - 340) * kg); g.stroke(); head(x, 340 + (Y - 44 - 340) * kg, Math.PI / 2, GOLD); g.globalAlpha = 1; });
+  metka("slova", 360, 400, ramp(t, t0 + 0.4, t0 + 0.8) * a);
+  const cs = 8, gp = 2; for (let i = 0; i < N; i++) { const sl = i < SL.mech ? "mech" : i < SL.mech + SL.dyn ? "dyn" : "aes"; rr(X[0] + (i % 24) * (cs + gp), Y + 80 + Math.floor(i / 24) * (cs + gp), cs, cs, 2, LB[sl], null, 1, a); }
+  txt(TAKTY.koloda[1], X[0], Y + 80 + Math.ceil(N / 24) * (cs + gp) + 28, 17, GHOST, 600, "left", a);   // авторы каталога — второй план
+  const dim = ramp(t, t0 + 2.4, t0 + 2.9);
+  KAND.forEach((n, i) => { const ost = OST.includes(n); txt(n, X[1], Y + 104 + i * 36, 21, "#4f4b45", 600, "left", ramp(t, t0 + 1.0 + i * 0.05, t0 + 1.3 + i * 0.05) * a * (ost ? 1 : lerp(1, 0.3, dim)));
+    if (!ost && dim > 0) { g.font = `600 21px ${FONT}`; g.globalAlpha = dim * a * 0.5; g.fillStyle = MUT; g.fillRect(X[1], Y + 97 + i * 36, g.measureText(n).width * dim, 1.5); g.globalAlpha = 1; } });
+  OST.forEach((n, i) => { const e = ease(ramp(t, t0 + 2.6 + i * 0.08, t0 + 3.2 + i * 0.08)); if (e <= 0) return; const i0 = KAND.indexOf(n);
+    txt(n, lerp(X[1], X[2], e), lerp(Y + 104 + i0 * 36, Y + 104 + i * 40, e), lerp(21, 24, e), INK, 700, "left", a); });
+}
+
+// шаг 2б: отобранные блоки — рядом внизу; три из них, чьи причины цитируют слова идеи, поднимаются карточками к своим словам и переворачиваются
+const FISH = (() => { const out = [], y0 = 905, gp = 14; let x = 70, y = y0; g.font = `700 20px ${FONT}`;
+  PR.ostalis.forEach(n => { const w = 58 + g.measureText(n).width + 16; if (x + w > 1010) { x = 70; y += 62; } out.push({ n, x, y, w }); x += w + gp; }); return out; })();
+const SLOJ = n => (PR.kirpichi.find(b => b.n === n) || {}).sloy || "mech";
+function kartochki(t, a) {
+  if (a <= 0) return; const t0 = T.s2b, CW = 296, GAPX = 26, X0 = 70, Y = 430, CH = 340;
+  const fr = KARTY.map((c, i) => ({ a: c.a, b: c.b, key: c.key, k: ramp(t, t0 + 0.4 + i * 0.8, t0 + 0.8 + i * 0.8) }));
+  const card = ideaCard(70, 170, 940, 30, 44, IDEA.length, a, fr);
+  metka("slova", 1010, 380, a * win(t, t0 + 0.5, t0 + 3.4, 0.3), "right"); metka("oborot", 1010, 380, a * ramp(t, t0 + 3.5, t0 + 3.8), "right");
+  const mesto = KARTY.map(c => c.key).sort((p, r) => (card.pos[p] || [0])[0] - (card.pos[r] || [0])[0]);
+  const vyl = {}; KARTY.forEach((c, i) => vyl[c.n] = ramp(t, t0 + 0.7 + i * 0.8, t0 + 1.4 + i * 0.8));
+  FISH.forEach(f => { const s = SLOJ(f.n), u = vyl[f.n] || 0;   // ряд отобранных блоков; улетевший — остаётся контуром
+    rr(f.x, f.y, f.w, 48, 10, u > 0 ? null : "#ffffff", LC[s], 2.5, a * (u > 0 ? 0.35 : 1), u > 0 ? [6, 5] : null);
+    ikon(f.n, f.x + 10, f.y + 10, 28, a * (1 - u)); txt(f.n, f.x + 46, f.y + 32, 20, INK, 700, "left", a * (1 - u * 0.7)); });
+  KARTY.forEach((c, i) => { const ka = vyl[c.n]; if (ka <= 0) return; const f = FISH.find(z => z.n === c.n) || { x: 70, y: 905 };
+    const e = ease(ka), xs = X0 + mesto.indexOf(c.key) * (CW + GAPX), x = lerp(f.x, xs, e), y = lerp(f.y, Y, e), p = card.pos[c.key];
+    const flip = ease(ramp(t, t0 + 3.6 + mesto.indexOf(c.key) * 0.4, t0 + 4.1 + mesto.indexOf(c.key) * 0.4));
+    karta2(c, x, y, CW, CH, flip, a, lerp(0.42, 1, e));
+    if (p && e > 0.98) { const tx = xs + CW / 2, kl = ramp(t, t0 + 1.4 + i * 0.8, t0 + 1.7 + i * 0.8); g.globalAlpha = a * kl; g.strokeStyle = GOLD; g.lineWidth = 2.5; g.beginPath(); g.moveTo(p[0], p[1]);
+      g.bezierCurveTo(p[0], p[1] + 60, tx, Y - 70, tx, Y - 10); g.stroke(); head(tx, Y - 2, Math.PI / 2, GOLD); g.globalAlpha = 1; } }); }
+
+// ── шаг 3: доска; шаг 4: ряды становятся строками предложения; 4б: строка и чувство уходят в вопрос ──
+const PART = { act: "procedures", goal: "objectives", obst: "conflict", end: "outcome", pla: "players", rul: "rules", res: "resources", bnd: "boundaries", dra: "drama", int: "interface" };
+const ROWS = ["act", "goal", "obst", "end", "pla", "rul", "res", "bnd", "dra", "int"].filter(id => PR.stroki.some(s => s.id === id) || PR.kirpichi.some(b => b.ot === id));
+const COLX = { mech: 240, dyn: 500, aes: 760 }, BW = 232, BH = 46, RY0 = 300;
+const strokaL = s => lines(s.t, 800, s.id === "act" ? 27 : 24, s.id === "act" ? 700 : 400, SERIF).slice(0, 3);
+const RHS = ROWS.map(id => { const v = {}; PR.kirpichi.filter(b => b.ot === id).forEach(b => v[b.sloy] = (v[b.sloy] || 0) + 1); const s = PR.stroki.find(x => x.id === id);
+  return Math.max(Math.max(1, ...Object.values(v)) > 1 ? 112 : 92, s ? strokaL(s).length * (s.id === "act" ? 33 : 30) + 34 : 0); });
+const rowY = id => RY0 + RHS.slice(0, Math.max(0, ROWS.indexOf(id))).reduce((p, q) => p + q, 0), RY_END = RY0 + RHS.reduce((p, q) => p + q, 0);
+// два кирпича в одной клетке — второй ниже первого (так стоят на доске); у призрака — свободная клетка
+const SLOT = {}; PR.kirpichi.forEach(b => { const c = b.ot + b.sloy; SLOT[b.n] = SLOT[c] = (SLOT[c] ?? -1) + 1; });
+const zanyato = new Set(PR.kirpichi.map(b => b.ot + b.sloy));
+const GH = PR.prizraki.filter(p => ROWS.includes(p.ot) && !zanyato.has(p.ot + p.sloy)).slice(0, TAKTY.prizrakov || 1)
+  .map(p => ({ ...p, causes: PR.svyazi.filter(w => w[1] === p.n && w[2] === 1).map(w => w[0]) }));
+function doska(t, a, sh, q, mv = 0) {   // q — подсветка главной строки и чувства (4б), прочее гаснет; mv > 0 — они уехали в вопрос
+  if (a <= 0) return; const t0 = T.s3, ash = a * (1 - ramp(sh, 0, 0.25)), dq = 1 - q;
+  Object.entries(LN).forEach(([l, [h1, h2]]) => { txt(h1, COLX[l], 252, 19, LC[l], 800, "left", ash); txt(h2, COLX[l], 276, 17, MUT, 600, "left", ash); });
+  ROWS.forEach(id => { const y = rowY(id), s = PR.stroki.find(x => x.id === id);
+    txt(PART[id], 60, y + 34, 20, INK, 700, "left", a * (1 - ramp(sh, 0.3, 0.4)));
+    if (s && s.svyaz) txt(s.svyaz, 150, y + 32, 24, MUT, 400, "right", a * ramp(sh, 0.42, 0.55) * dq, SERIF, true);
+    g.globalAlpha = ash; g.fillStyle = "#e2dbcd"; g.fillRect(60, y - 6, 960, 1.2); g.globalAlpha = 1; });
+  const pos = {}, chips = {}, e = ease(ramp(sh, 0.05, 0.4));
+  PR.kirpichi.forEach((b, i) => { const k = ease(ramp(t, t0 + 0.3 + i * 0.2, t0 + 0.8 + i * 0.2)) * a, x0 = COLX[b.sloy], y0 = rowY(b.ot) + 8 + (SLOT[b.n] ? BH + 8 : 0);
+    const ci = chips[b.ot] = (chips[b.ot] || 0) + 1, cx = 160 + (ci - 1) * 16, cy = rowY(b.ot) + 20;
+    pos[b.n] = [x0, y0];
+    if (k <= 0) return;
+    const x = lerp(x0, cx, e), y = lerp(y0 + (1 - k) * 24, cy, e), w = lerp(BW, 12, e), h = lerp(BH, 12, e), lab = 1 - ramp(sh, 0, 0.12);
+    rr(x, y, w, h, lerp(10, 6, e), e > 0.2 ? LC[b.sloy] : "#ffffff", LC[b.sloy], 3, k * (sh > 0 ? dq : 1));
+    ikon(b.n, x + 10, y + 9, 28, k * lab); txt(b.n, x + 46, y + 31, 21, INK, 700, "left", k * lab); });
+  metka("chasti", 60, 262, ramp(t, t0 + 0.3, t0 + 0.8) * ash); metka("stroki", 1010, 262, a * win(sh, 0.1, 0.95, 0.1), "right");
+  const kw = ramp(t, t0 + 1.8, t0 + 2.4) * ash;
+  const dl = PR.svyazi.filter(w => w[2] === 0 && pos[w[0]] && pos[w[1]] && pos[w[1]][0] > pos[w[0]][0] + BW / 2)
+    .map(([p, r]) => [pos[p][0] + BW, pos[p][1] + BH / 2, pos[r][0], pos[r][1] + BH / 2]).sort((u, v) => Math.hypot(v[2] - v[0], v[3] - v[1]) - Math.hypot(u[2] - u[0], u[3] - u[1]))[0];
+  if (dl) metka("svyaz", (dl[0] + dl[2]) / 2 + 10, (dl[1] + dl[3]) / 2 - 8, kw);
+  PR.svyazi.filter(w => w[2] === 0 && pos[w[0]] && pos[w[1]]).forEach(([p, r]) => { const [x1, y1] = pos[p], [x2, y2] = pos[r]; if (x2 <= x1 + BW / 2) return; arrow(x1 + BW, y1 + BH / 2, x2, y2 + BH / 2, INK, 2.2, kw); });
+  const kg = ramp(t, t0 + 2.6, t0 + 3.3) * ash;
+  GH.forEach(gh => { const x = COLX[gh.sloy], y = rowY(gh.ot) + 8;
+    gh.causes.forEach(n => { const p0 = pos[n]; if (p0 && p0[0] + BW / 2 < x) arrow(p0[0] + BW, p0[1] + BH / 2, x, y + BH / 2, GHOST, 2, kg, [7, 6]); });
+    rr(x, y, BW, BH, 10, BG, GHOST, 2.5, kg, [8, 6]); ikon(gh.n, x + 10, y + 9, 28, kg * 0.55);
+    let fs = 20; g.font = `600 ${fs}px ${FONT}`; while (fs > 14 && g.measureText(gh.n).width > BW - 58) { fs--; g.font = `600 ${fs}px ${FONT}`; } txt(gh.n, x + 46, y + 30, fs, "#8f887b", 600, "left", kg);
+    txt("may arise", x + 46, y + 72, 17, "#8f887b", 600, "left", kg); });
+  // строки — на месте рядов; чувство — под ними
+  if (sh > 0) PR.stroki.filter(s => ROWS.includes(s.id)).forEach((s, i) => { const k = ramp(sh, 0.5 + i * 0.06, 0.62 + i * 0.06) * a, y = rowY(s.id), big = s.id === "act"; if (big && mv > 0) return;
+    const sz = big ? 27 : 24, L = strokaL(s);
+    L.forEach((l, j) => { txt(l, 200, y + 32 + j * (sz + 6), sz, big ? INK : "#4f4b45", big ? 700 : 400, "left", k * (big ? 1 : dq), SERIF);
+      if (big && q > 0) { g.font = `700 ${sz}px ${SERIF}`; g.globalAlpha = q; g.fillStyle = GOLD; g.fillRect(200, y + 39 + j * (sz + 6), g.measureText(l).width * cl(q * 1.5), 3); g.globalAlpha = 1; } }); });
+  const kf = ramp(sh, 0.9, 1) * a, yf = RY_END + 30;
+  if (kf > 0) { txt("gives", 150, yf, 28, INK, 400, "right", kf * dq, SERIF, true); if (mv <= 0) txt(PR.feel, 200, yf, 44, LC.aes, 700, "left", kf, SERIF);
+    if (q > 0 && mv <= 0) { g.font = `700 44px ${SERIF}`; g.globalAlpha = q; g.fillStyle = GOLD; g.fillRect(200, yf + 8, g.measureText(PR.feel).width * cl(q * 1.5), 3); g.globalAlpha = 1; } }
+}
+const AKT = PR.stroki.find(x => x.id === "act").t.replace(/[.\s]+$/, ""), VY0 = 380;
+// вопрос — как на странице: «Does «главная строка» give чувство?» (строка «I'll know it if…» в обзор не идёт — она для ролика шага)
+// вопрос: «Does «главная строка» give чувство?» — главная строка переезжает из предложения теми же строками
+const AKL = lines(AKT, 800, 27, 700, SERIF);
+function vopros(t, a) {
+  if (a <= 0) return; const u = t - T.s4b, mv = ease(ramp(u, 1.6, 3.0)); if (mv <= 0) return;
+  const kc = ramp(u, 3.2, 3.8) * a, kw = ramp(u, 2.6, 3.2) * a, ok = ramp(u, 4.6, 5.0), yL = VY0 + 168, yG = yL + (AKL.length - 1) * 36 + 72, hh = yG - VY0 + 46;
+  metka("vopros", 90, VY0 - 22, a * ramp(u, 1.6, 2.2));
+  rr(90, VY0, 900, hh, 18, "#fbf6ea", GOLD, 2.5, kc);
+  g.globalAlpha = kc; g.beginPath(); g.arc(132, VY0 + 43, 14, 0, 7); g.fillStyle = ok > 0.5 ? LC.dyn : "#fbf6ea"; g.fill();   // ✓ — вопрос взят до игры
+  g.strokeStyle = ok > 0.5 ? LC.dyn : MUT; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1;
+  if (ok > 0.5) txt("✓", 132, VY0 + 51, 20, "#ffffff", 800, "center", kc);
+  txt("ASK YOURSELF WHILE YOU PLAY", 158, VY0 + 50, 17, MUT, 800, "left", kc);
+  txt("Does", 130, VY0 + 112, 32, INK, 400, "left", kw, SERIF);
+  const ya = rowY("act") + 32, yf = RY_END + 30;   // откуда: строка procedures и чувство на месте предложения
+  AKL.forEach((l, j) => { const x = lerp(200, 150, mv), y = lerp(ya + j * 33, yL + j * 36, mv); txt(l, x, y, 27, INK, 700, "left", a, SERIF);
+    if (j === 0) txt("«", x, y, 27, INK, 700, "right", kw, SERIF);
+    if (j === AKL.length - 1) { g.font = `700 27px ${SERIF}`; txt("»", x + g.measureText(l).width, y, 27, INK, 700, "left", kw, SERIF); } });
+  txt("give", 130, yG, 32, INK, 400, "left", kw, SERIF); g.font = `400 32px ${SERIF}`; const gx = 130 + g.measureText("give ").width;
+  const fx = lerp(200, gx, mv), fy = lerp(yf, yG, mv); txt(PR.feel, fx, fy, 44, LC.aes, 700, "left", a, SERIF);
+  g.font = `700 44px ${SERIF}`; txt("?", fx + g.measureText(PR.feel).width + 2, fy, 44, INK, 700, "left", kw, SERIF);
+}
+
+// ── шаг 5: сборка; шаг 6: раунд (кадры игры прогона) и форма ответа (кадр формы прогона, ответ — пример) ──
+const GX = 70, GY = 260, GW = 940, GHh = Math.round(940 * (PR.igra_ramka || [0, 0, 2121, 1512])[3] / (PR.igra_ramka || [0, 0, 2121, 1512])[2]);
+function kartinka(im, x, y, w, h, a) { if (!gotov(im) || a <= 0) return; g.save(); g.globalAlpha = a; g.beginPath(); g.roundRect(x, y, w, h, 14); g.clip(); g.drawImage(im, x, y, w, h); g.restore(); g.globalAlpha = 1; }
+function igra(t, a) {
+  if (a <= 0) return; const t0 = T.s5, kb = win(t, t0, t0 + 2.0, 0.3) * a, press = ramp(t, t0 + 0.8, t0 + 1.0) - ramp(t, t0 + 1.1, t0 + 1.2);
+  rr(W / 2 - 240, 560 + press * 4, 480, 90, 45, "#efe5cf", GOLD, 3, kb); txt("⚡ Build the first version", W / 2, 618 + press * 4, 32, INK, 800, "center", kb);
+  metka("sborka", W / 2, 700, kb, "center");
+  const n = (PR.kadry_igry || []).length; if (!n) return;
+  const k = ramp(t, t0 + 1.7, t0 + 2.4) * a, i = t < T.s6 ? 0 : Math.min(n - 1, Math.floor((t - T.s6) / (TAKTY.raund / n)));
+  kartinka(IMG["igra" + i], GX, GY, GW, GHh, k);
+  const ko = 1 - ramp(t, T.s6 + TAKTY.raund, T.s6 + TAKTY.raund + 0.5);
+  txt(PR.cel, GX, GY + GHh + 48, 22, "#5a5650", 600, "left", ramp(t, t0 + 2.6, t0 + 3.1) * a * ko);
+  metka("igraesh", GX + GW, GY - 16, a * win(t, T.s6, T.s6 + TAKTY.raund, 0.3), "right");
+}
+// окно после раунда (слово автора 26.10): тот же вопрос, что взят до игры · yes / no / partly · одно поле · «Next →» · ↻ ещё раунд. Ответ — пример.
+function otvet(t, a) {
+  const u = t - T.s6 - TAKTY.raund, k = ease(ramp(u, 0, 0.5)) * a; if (k <= 0) return;
+  g.globalAlpha = k * 0.95; g.fillStyle = "#14171e"; g.beginPath(); g.roundRect(GX, GY, GW, GHh, 14); g.fill(); g.globalAlpha = 1;
+  metka("otvet", GX + GW, GY - 16, k, "right");
+  const X = GX + 60, F = "#f1ece2"; let y = GY + 92;
+  lines(`Does «${AKT}» give ${PR.feel}?`, 820, 32, 700, SERIF).forEach(l => { txt(l, X, y, 32, F, 700, "left", k, SERIF); y += 42; }); y += 22;
+  const yes = ramp(u, 1.8, 2.0);
+  ["yes", "no", "partly"].forEach((s, i) => { const x = X + i * 150, on = i === 0 && yes > 0;
+    rr(x, y, 130, 56, 28, on ? "#ece3d0" : null, on ? "#ece3d0" : "#8d877b", 2, k); txt(s, x + 65, y + 37, 22, on ? "#1b1d23" : F, 700, "center", k); });
+  y += 90; const kf = ramp(u, 2.1, 2.3);
+  rr(X, y, 820, 128, 10, "#1c2029", kf > 0 ? "#8fb7e8" : "#3a4252", 2, k);
+  const typed = TAKTY.otvet_primer.slice(0, Math.round(ramp(u, 2.3, 4.6) * TAKTY.otvet_primer.length));
+  lines(typed, 780, 24, 500).forEach((l, j) => txt(l, X + 20, y + 44 + j * 32, 24, F, 500, "left", k));
+  y += 160; const pr = ramp(u, 5.2, 5.35) - ramp(u, 5.5, 5.6), ks = ramp(u, 5.2, 5.4);
+  rr(X, y + pr * 3, 220, 62, 31, "#ece3d0", ks > 0 ? GOLD : null, 3, k); txt(TAKTY.otvet_knopka, X + 110, y + 40 + pr * 3, 23, "#1b1d23", 800, "center", k);
+  g.globalAlpha = k; g.beginPath(); g.arc(X + 270, y + 31, 31, 0, 7); g.strokeStyle = "#8d877b"; g.lineWidth = 2; g.stroke(); g.globalAlpha = 1;
+  txt("↻", X + 270, y + 42, 30, F, 700, "center", k);   // ещё раунд — значком (слово автора: «просто значком… repeat»)
+}
+// что меняем к версии 2 — ходы ассистента из прогона («✦ proposed for you» — первый; показан тот, что прогон взял), потом ⚡ версия 2
+function hod(t, a) {
+  const H = PR.hody || [], u = t - T.s7, k = ease(ramp(u, 0, 0.5)) * a; if (k <= 0 || !H.length) return;
+  const j = PR.hod_vzyat || 0, x = H[j], X = GX + 60, F = "#f1ece2";
+  rr(GX, GY, GW, GHh, 14, "#14171e", null, 1, k * 0.97);
+  metka("hod", GX + GW, GY - 16, k, "right");
+  txt(`${j + 1} of ${H.length}`, X, GY + 70, 18, "#a8a194", 700, "left", k); if (j === 0) txt("✦ proposed for you", X + 90, GY + 70, 18, GOLD, 700, "left", k);
+  txt(x.hod, X, GY + 132, 38, F, 800, "left", k, SERIF);
+  let y = GY + 190; lines(x.peremena, 820, 25, 500).slice(0, 6).forEach(l => { txt(l, X, y, 25, "#e7e3da", 500, "left", k); y += 34; });
+  const kb = ramp(u, 1.2, 1.6), pr = ramp(u, 4.0, 4.15) - ramp(u, 4.3, 4.4), ks = ramp(u, 4.0, 4.2); y += 40;
+  const lab = x.predl ? "→ Change the sentence" : "⚡ Build version 2";   // как на листе: ход, что правит предложение, ведёт на машину
+  rr(X, y + pr * 3, 420, 66, 33, "#efe5cf", ks > 0 ? GOLD : null, 3, k * kb); txt(lab, X + 210, y + 43 + pr * 3, 26, INK, 800, "center", k * kb);
+}
+// ход на машине: над предложением THE MOVE, подсвечены строки, которые он трогает; ⚡ строит версию 2 с ходом (кадр m3 прогона)
+function predlV2(t, a) {
+  const N = PR.na_mashine, u = t - T.s7b; if (a <= 0 || !N) return; const k = ease(ramp(u, 0, 0.5)) * a, x = (PR.hody || [])[PR.hod_vzyat || 0] || {};
+  rr(70, 200, 940, 150, 14, "#fbf6ea", GOLD, 2, k);
+  txt("THE MOVE", 100, 238, 16, MUT, 800, "left", k); txt(x.hod || "", 196, 238, 22, INK, 800, "left", k, SERIF);
+  lines(N.peremena && N.peremena.tekst || "", 870, 20, 500).slice(0, 3).forEach((l, j) => txt(l, 100, 274 + j * 26, 20, "#4f4b45", 500, "left", k));
+  let y = 410, litY = 0; const ks = ramp(u, 1.0, 1.6);
+  N.stroki.forEach(s => { const lit = N.svet.includes(s.id), big = s.id === "act", sz = big ? 26 : 23, L = lines(s.t, 800, sz, big ? 700 : 400, SERIF).slice(0, 3), hgt = L.length * (sz + 6) + 18;
+    if (lit && !litY) litY = y;
+    if (lit && ks > 0) { rr(180, y - sz - 4, 840, hgt, 8, "#f6e7b8", null, 1, k * ks); g.globalAlpha = k * ks; g.fillStyle = GOLD; g.fillRect(180, y - sz - 4, 5, hgt); g.globalAlpha = 1; }
+    if (s.svyaz) txt(s.svyaz, 150, y, 22, MUT, 400, "right", k, SERIF, true);
+    L.forEach((l, j) => txt(l, 200, y + j * (sz + 6), sz, big ? INK : "#4f4b45", big ? 700 : 400, "left", k, SERIF)); y += hgt + 14; });
+  if (PR.feel) { txt("gives", 150, y + 8, 26, INK, 400, "right", k, SERIF, true); txt(PR.feel, 200, y + 8, 38, LC.aes, 700, "left", k, SERIF); }
+  if (litY) metka("svet", 1000, litY, k * ks, "right");
+  const kb = ramp(u, 2.2, 2.6), pr = ramp(u, 4.0, 4.15) - ramp(u, 4.3, 4.4), sb = ramp(u, 4.0, 4.2), yb = Math.max(y + 60, 1040);
+  rr(W / 2 - 220, yb + pr * 3, 440, 70, 35, "#efe5cf", sb > 0 ? GOLD : null, 3, k * kb); txt("⚡ Build version 2", W / 2, yb + 46 + pr * 3, 28, INK, 800, "center", k * kb);
+}
+function versiya2(t, a) {
+  const u = t - T.s8, n = (PR.kadry_v2 || []).length; if (a <= 0 || !n) return;
+  const i = Math.min(n - 1, Math.floor(u / ((T.konec - T.s8 - 0.6) / n)));
+  kartinka(IMG["v2_" + i], GX, GY, GW, GHh, ease(ramp(u, 0, 0.6)) * a);
+  metka("v2", GX + GW, GY - 16, a * ramp(u, 0.3, 0.8), "right");
+  if (PR.cel_v2) txt(PR.cel_v2, GX, GY + GHh + 48, 22, "#5a5650", 600, "left", ramp(u, 0.6, 1.1) * a);
+}
+
+function kadr(t) {
+  g.fillStyle = BG; g.fillRect(0, 0, W, H);
+  const tek = t < T.s1 ? 0 : t < T.s2 ? 1 : t < T.s3 ? 2 : t < T.s4 ? 3 : t < T.s5 ? 4 : t < T.s6 ? 5 : t < T.s7b ? 6 : t < T.s8 ? 4 : 5;   // ход — снова «sentence», версия 2 — «build»
+  const kk = ramp(t, 2.4, 3.2) * (1 - ramp(t, T.konec, T.konec + 0.5)); if (kk > 0) { g.globalAlpha = kk; karta(tek); g.globalAlpha = 1; petlya(kk * win(t, T.s7b - 0.3, T.konec, 0.5)); }
+  const kd = 1 - ramp(t, T.s1 - 0.5, T.s1); txt(S.dver[0], W / 2, 560, 84, INK, 800, "center", kd);   // титул — с первого кадра: первый кадр — обложка там, где своей нет (слово автора 26.10)
+  lines(S.dver[1], 520, 38, 500).forEach((l, i) => txt(l, W / 2, 640 + i * 50, 38, MUT, 500, "center", kd));   // две ровные строки
+  const k1 = win(t, T.s1, T.s2, 0.4);
+  if (k1 > 0) { ideaCard(110, 420, 860, 34, 48, Math.round(ramp(t, T.s1 + 0.4, T.s1 + 4.0) * IDEA.length), k1);
+    rr(110, 700, 240, 56, 12, "#ffffff", "#d8d0c2", 2, k1); txt("🎲  another idea", 132, 737, 22, INK, 600, "left", k1); }
+  filtr(t, win(t, T.s2, T.s2b, 0.4));
+  kartochki(loc(t, T.s2b), win(t, T.s2b, T.s3, 0.4));
+  const sh = ramp(t, T.s4 + 0.3, T.s4 + 5.0), q = ramp(t, T.s4b + 0.2, T.s4b + 1.2), mv = ramp(t, T.s4b + 1.6, T.s4b + 1.7);
+  doska(loc(t, T.s3), win(t, T.s3, T.s5, 0.5), sh, q, mv);
+  vopros(t, 1 - ramp(t, T.s5 - 0.4, T.s5));
+  igra(t, win(t, T.s5, T.s7 + 0.3, 0.5));
+  otvet(t, win(t, T.s6, T.s7 + 0.3, 0.5));
+  hod(t, win(t, T.s7, T.s7b, 0.5));
+  predlV2(t, win(t, T.s7b, T.s8, 0.5));
+  versiya2(t, win(t, T.s8, T.konec, 0.5));
+  const ke = ramp(t, T.konec, T.konec + 0.6); if (ke > 0) txt(S.konec, W / 2, 640, 44, INK, 800, "center", ke);
+  [["s1", T.s1, T.s2], ["s2", T.s2, T.s2b], ["s2b", T.s2b, T.s3], ["s3", T.s3, T.s4], ["s4", T.s4, T.s4b], ["s4b", T.s4b, T.s5], ["s5", T.s5, T.s6], ["s6", T.s6, T.s7], ["s7", T.s7, T.s7b], ["s7b", T.s7b, T.s8], ["s8", T.s8, T.konec]]
+    .forEach(([k, a, b]) => zag(t, a, b, k));
+}
+// обложка «слова + кадр» (?oblozhka): титул ролика, карточка идеи, стрелка, кадр игры версии 1 — всё из ролика, ничего нового
+function oblozhka() {
+  g.fillStyle = BG; g.fillRect(0, 0, W, H); g.save(); g.translate(0, 40);   // поля сверху и снизу поровну
+  txt(S.dver[0], W / 2, 160, 80, INK, 800, "center");
+  lines(S.dver[1], 520, 36, 500).forEach((l, i) => txt(l, W / 2, 222 + i * 46, 36, MUT, 500, "center"));
+  const c = ideaCard(70, 330, 940, 30, 44, IDEA.length, 1);
+  const y1 = 330 + c.h + 18, y2 = y1 + 56; g.strokeStyle = GOLD; g.lineWidth = 4; g.beginPath(); g.moveTo(W / 2, y1); g.lineTo(W / 2, y2 - 10); g.stroke(); head(W / 2, y2, Math.PI / 2, GOLD);
+  const h = Math.min(GHh, H - 60 - (y2 + 14)); kartinka(IMG.igra1 || IMG.igra0, GX + (GW - h * GW / GHh) / 2, y2 + 14, h * GW / GHh, h, 1); g.restore();
+}
+window.__dur = T.dur; window.__t = new URLSearchParams(location.search).has("oblozhka") ? oblozhka : kadr;
+Promise.all([...Object.values(IMG), ...Object.values(IK)].map(im => im.complete ? 1 : new Promise(r => { im.onload = im.onerror = r; }))).then(() => { window.__ready = true; const q = new URLSearchParams(location.search);
+  if (q.has("oblozhka")) oblozhka(); else if (q.has("t")) kadr(+q.get("t")); else if (!q.has("cap")) { const t0 = performance.now(); const loop = () => { kadr(((performance.now() - t0) / 1000) % T.dur); requestAnimationFrame(loop); }; loop(); } });
+</script>
+</body></html>

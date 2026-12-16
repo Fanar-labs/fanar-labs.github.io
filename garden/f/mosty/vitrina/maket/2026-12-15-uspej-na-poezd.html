@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Успей на поезд · Три дизайна одной задачи</title>
+<style>
+:root{--paper:#f7f4ee;--ink:#1c2423;--muted:#52605b;--line:#cec9bc;--mint:#deefe4;--green:#175644;--orange:#9d321a;--yellow:#f8eaca;--white:#fffcf5;--mono:ui-monospace,Menlo,Consolas,monospace}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}main{width:min(900px,100% - 32px);margin:auto;padding:clamp(20px,5vw,55px) 0 36px}h1,h2,h3,p{margin:0}h1{font-size:clamp(39px,8vw,76px);line-height:1;letter-spacing:-.055em;margin:8px 0 10px}h2{font-size:clamp(21px,4vw,28px);line-height:1.2;letter-spacing:-.03em}h3{font-size:16px}.kicker,.mono,.label{font:700 12px/1.3 var(--mono);letter-spacing:.025em}.kicker,.label{color:var(--green)}.sub{font-size:clamp(17px,3vw,22px);color:var(--muted)}
+.station{margin:23px 0 0;border:1px solid var(--line);border-radius:19px;overflow:hidden;background:var(--white);box-shadow:0 7px 0 #e8e3d8}.board{background:#243a33;color:#fbf8ea;padding:clamp(12px,3vw,22px);display:grid;gap:12px}.board p{font-size:16px;max-width:51ch}.clockbox{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:530px}.clockbox div{display:grid;gap:2px;border-left:2px solid #97b9a5;padding-left:8px}.clockbox small{color:#e0e6da;font-size:12px}.clockbox strong{font:800 clamp(17px,4vw,26px)/1.25 var(--mono);white-space:nowrap}
+.play{padding:clamp(10px,2.5vw,22px)}fieldset{padding:0;border:0;margin:0;min-width:0}.toolbar,.nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.toolbar{margin-bottom:12px}.toolbar legend{margin-bottom:7px}.mode,.plain,.check{font:700 14px/1.2 system-ui,sans-serif;min-height:44px;padding:9px 12px;cursor:pointer;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:var(--white)}.mode[aria-pressed=true]{background:var(--mint);border-color:var(--green);color:#144738}.check{background:var(--green);color:#fff;border-color:var(--green)}.check:disabled{background:#e8e5dc;color:#534e45;border-color:var(--line);cursor:default}.mode:hover,.plain:hover{border-color:var(--green)}:focus-visible{outline:3px solid #a3371c;outline-offset:3px}
+.legend{display:flex;gap:13px;flex-wrap:wrap;font:700 12px/1.4 var(--mono);color:var(--muted);margin:4px 0 8px}.legend i{display:inline-block;width:11px;height:11px;margin-right:4px;vertical-align:-1px;border:1px solid #5b7066}.legend i:nth-child(1){background:#cbded3}.legend span:nth-child(2) i{background:repeating-linear-gradient(135deg,#f5e9cd 0 2px,#ba9862 2px 3px,#f5e9cd 3px 6px)}
+.routes{display:grid;gap:7px}.route{position:relative;display:grid;grid-template-columns:23px minmax(0,1fr);align-items:start;gap:8px;background:#fffdfa;border:1px solid var(--line);border-radius:10px;padding:9px 10px;cursor:pointer}.route:has(input:checked){border-color:var(--green);box-shadow:0 0 0 1px var(--green);background:#f6fbf6}.route input{width:17px;height:17px;accent-color:var(--green);margin:4px 0 0}.rbody{min-width:0;display:grid;gap:5px}.rtitle{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}.rtitle strong{font-size:16px}.reading{font:750 13px/1.45 var(--mono);color:#40534d}.flag{display:inline-block;padding:2px 6px;margin-left:5px;white-space:nowrap;border-radius:5px;font:700 11px/1.4 system-ui,sans-serif;background:var(--yellow);color:#72391c}.flag.yes{background:var(--mint);color:#174f3f}.bar{position:relative;height:13px;border-radius:4px;background:#eeeae1;display:flex;width:100%}.bar span{display:block;height:100%;background:#85b8a6;border-right:1px solid #536d63}.bar .wait{background:repeating-linear-gradient(135deg,#f2dfb6 0 3px,#9e7a43 3px 4px,#f2dfb6 4px 7px)}.bar::before,.bar::after{content:"";position:absolute;height:19px;top:-3px;z-index:1;pointer-events:none}.bar::before{left:77.777%;border-left:1px dashed #6d4f1b}.bar::after{left:88.888%;border-left:2px solid #564f44}.ticks{display:flex;justify-content:space-between;color:var(--muted);font:11px/1 var(--mono);margin-bottom:1px}.ticks span:last-child{margin-right:9%}.nav{margin-top:12px}.result{margin-top:14px;padding:12px 14px;background:var(--mint);border:1px solid #99b6a7;border-radius:10px;display:grid;gap:5px}.result[data-ok=false]{background:#fdf1da;border-color:#c6ae78}.result p{max-width:65ch}.compare{margin:24px 0 0;display:grid;gap:12px}.compare p{max-width:64ch}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.cards>div{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:12px}.cards h3{margin-bottom:4px}.cards p{font-size:14px;color:var(--muted)}details{border-top:1px solid var(--line);padding:11px 0 0;margin-top:5px;color:var(--muted)}summary{cursor:pointer;width:fit-content;color:var(--ink);font-weight:700}details p{margin:6px 0}a{color:var(--green);text-underline-offset:3px}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.counter{color:var(--muted);margin-left:auto}
+.testbar{display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px;padding:9px 11px;border:1px dashed var(--green);border-radius:10px;background:#fbf8ef}.testbar p{font-size:14.5px;line-height:1.4;max-width:58ch;flex:1 1 260px}.testbar .nav{margin:0}.station.testing .testbar{background:var(--yellow);border:1px solid #c6ae78}.mode:disabled{cursor:default;opacity:.55}.mode[aria-pressed=true]:disabled{opacity:1}.route:has(input:disabled){cursor:default}
+#response{--sb-line:var(--line);--sb-bg:var(--white);--sb-accent:#5f9a85;--sb-mono:var(--mono);--sb-mute:var(--muted);--sb-track:#eeeae1}
+@media(max-width:600px){.cards{grid-template-columns:1fr}.mode{padding-inline:7px;font-size:13px}.route{padding-inline:7px}.clockbox{gap:4px}.counter{margin-left:0}.nav{justify-content:flex-start}.station{border-radius:13px}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><main>
+<header><div class="kicker">ТРИ ДИЗАЙНА ОДНОЙ ЗАДАЧИ</div><h1>Успей на поезд</h1><p class="sub">Какую часть работы интерфейс забрал на себя?</p></header>
+<section class="station" aria-label="Игровое табло">
+<div class="board">
+<div class="clockbox"><div><small>Сейчас</small><strong id="now">17:20</strong></div><div><small>Поезд</small><strong id="train">18:00</strong></div><div><small>Нужен запас</small><strong>5 мин</strong></div></div>
+<p>Какой маршрут довезёт до вокзала хотя бы за пять минут до отправления?</p>
+</div>
+<div class="play" id="play">
+<div class="testbar" id="testbar"><p id="testtext"></p><div class="nav"><button class="plain" type="button" id="testgo"></button><button class="plain" type="button" id="testout" hidden></button></div></div>
+<fieldset class="toolbar"><legend class="label">Вид табло</legend><button class="mode" type="button" data-mode="0" aria-pressed="true">Список</button><button class="mode" type="button" data-mode="1" aria-pressed="false">Шкала времени</button><button class="mode" type="button" data-mode="2" aria-pressed="false">Шкала с подсказкой</button></fieldset>
+<p id="legend" class="legend" hidden><span><i></i>Дорога</span><span><i></i>Пересадка</span><span id="cutoff">┆ Запас 5 мин</span><span>│ Отправление</span></p>
+<form id="game">
+<fieldset><legend class="sr">Выберите маршрут</legend><div class="routes" id="routes"></div></fieldset>
+<div class="nav"><button class="check" id="check" type="submit" disabled>Проверить маршрут</button><button class="plain" id="next" type="button">Следующая задача ↗</button><span class="mono counter" id="counter">Задача 1 из 3</span></div>
+</form>
+<div id="response" aria-live="polite"></div>
+</div></section>
+<section class="compare" id="compare" hidden>
+<h2>Что изменилось, кроме табло?</h2>
+<p>Правило и правильный маршрут остались прежними. Попробуй переключить вид и посмотреть на тот же выбор другими глазами.</p>
+<div class="cards"><div><h3>Список</h3><p>Ты складываешь минуты, переводишь их во время прибытия и проверяешь запас.</p></div><div><h3>Шкала времени</h3><p>Табло складывает минуты за тебя. Ты сравниваешь прибытие с границей запаса.</p></div><div><h3>Шкала с подсказкой</h3><p>Табло ещё проверяет запас. Ты выбираешь маршрут и можешь перепроверить расчёт.</p></div></div>
+<details><summary>Поменять сложность самой задачи</summary><p>Добавь два маршрута. Правило и вид табло не меняются, но теперь вариантов для сравнения больше.</p><button type="button" class="plain" id="difficulty" aria-pressed="false">Показать 5 маршрутов</button></details>
+<details><summary>Зачем это учителю или дизайнеру?</summary><p>Спроси себя, что человек должен сделать сам. Если упражнение на сложение, итоговое время подскажет часть ответа. Если задача на выбор маршрута, готовое время убирает лишнее вычисление.</p><p>Это демонстрация, не IQ-тест. Если повторить одну задачу, ответ уже знаком. Для сравнения результатов нужны другие задачи и разный порядок показа.</p><p><a href="https://www.w3.org/WAI/WCAG2/supplemental/patterns/o6p05-low-cognition/">W3C: когда не стоит требовать вычислений от пользователя</a> · <a href="https://www.ets.org/Media/Research/pdf/CBT-2011.pdf#page=12">ETS: как адаптивный тест подбирает задания</a></p></details>
+</section>
+<noscript>Для переключения табло и проверки ответа нужен JavaScript.</noscript>
+</main>
+<script src="social-board/social-board.js"></script>
+<script>
+const rounds=[
+ {start:1040, routes:[[12,9,13],[10,12,15],[15,6,21],[15,5,16],[18,6,19]]},
+ {start:740, routes:[[14,6,19],[13,4,16],[19,5,17],[14,10,13],[21,4,17]]},
+ {start:560, routes:[[18,8,13],[16,6,16],[12,10,13],[14,8,14],[19,8,16]]}
+];
+/* тестовый ход: своя задача, которой нет в свободной игре; с запасом успевает только Б (34 мин, запас 6) */
+const TEST={start:490, routes:[[11,7,19],[16,5,13],[13,9,18]]};
+const names=['А','Б','В','Г','Д'];
+const VIDY=['list','timeline','hint'], VID=['Список','Шкала времени','Шкала с подсказкой'];
+/* Social Board: в счёт идёт первый тестовый ход в этом браузере; успех — маршрут с запасом 5 мин с первого выбора */
+const board=SocialBoard.create({exp:'uspej-na-poezd-1',lang:'ru',variants:VIDY,
+ choices:{ok:'Маршрут с нужным запасом',no:'Маршрут без нужного запаса'},
+ labels:{list:VID[0],timeline:VID[1],hint:VID[2]},
+ text:{others:'Другие · первые попытки на этом табло',screen:'Табло: ',none:'Других первых попыток на этом табло пока нет.'}});
+const $=id=>document.getElementById(id);
+let ix=0,mode=0,more=false,choice=-1,test=null;
+const forms=[...document.querySelectorAll('[data-mode]')];
+const sum=a=>a.reduce((n,x)=>n+x,0);
+const time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+const cur=()=>test?TEST:rounds[ix];
+const toggleCheck=()=>$('check').disabled=choice<0||!!(test&&test.done);
+function render(){
+ const {start,routes}=cur();
+ $('now').textContent=time(start);$('train').textContent=time(start+40);$('cutoff').textContent='┆ Последнее прибытие '+time(start+35);$('legend').hidden=mode===0;
+ $('counter').textContent=test?'Тестовая задача':'Задача '+(ix+1)+' из '+rounds.length;
+ $('next').hidden=!!test;
+ $('routes').innerHTML=routes.slice(0,test?3:more?5:3).map((leg,i)=>{
+  const total=sum(leg), gap=40-total;
+  const flag=gap>=5?['✓ Успевает','yes']:gap>=0?['! Запаса мало','']:['! Поезд ушёл',''];
+  const source=leg[0]+' мин дорога · '+leg[1]+' мин пересадка · '+leg[2]+' мин дорога';
+  return '<label class="route"><input type="radio" name="route" value="'+i+'"'+(choice===i?' checked':'')+(test&&test.done?' disabled':'')+'><span class="rbody"><span class="rtitle"><strong>Маршрут '+names[i]+'</strong>'+ (mode ? '<span class="reading">Прибытие '+time(start+total)+(mode===2?' <span class="flag '+flag[1]+'">'+flag[0]+'</span>':'')+'</span>' : '') +'</span>'+
+   (mode ? '<span class="bar" aria-hidden="true">'+leg.map((v,j)=>'<span style="width:'+v/45*100+'%"'+(j===1?' class="wait"':'')+'></span>').join('')+'</span><span class="ticks" aria-hidden="true"><span>'+time(start)+'</span><span>'+time(start+40)+'</span></span>' : '<span class="reading">'+source+'</span>')+'</span></label>';
+ }).join('');
+ toggleCheck();
+}
+const clear=()=>{$('response').replaceChildren();choice=-1;};
+const modes=()=>forms.forEach(f=>{f.setAttribute('aria-pressed',String(Number(f.dataset.mode)===mode));f.disabled=!!test;});
+forms.forEach(b=>b.onclick=()=>{if(test)return;mode=Number(b.dataset.mode);modes();clear();render();});
+$('game').addEventListener('change',e=>{if(e.target.name==='route'&&!(test&&test.done)){choice=Number(e.target.value);$('response').replaceChildren();toggleCheck();}});
+$('game').addEventListener('submit',e=>{
+ e.preventDefault();if(choice<0||(test&&test.done))return;
+ const {start,routes}=cur(), leg=routes[choice], total=sum(leg), gap=40-total, ok=gap>=5;
+ const title=ok?'Ты успеваешь.':gap>=0?'До отправления успеваешь, но запаса не хватает.':'Поезд уже ушёл.';
+ const lead='Маршрут '+names[choice]+': '+leg.join(' + ')+' = '+total+' мин. Прибытие в '+time(start+total)+'. ';
+ const tail=gap===0?'Это ровно время отправления.':gap>0?'До отправления '+gap+' мин.':'Опоздание на '+(-gap)+' мин.';
+ $('response').innerHTML='<div class="result" data-ok="'+ok+'"><h3>'+title+'</h3><p>'+lead+tail+'</p></div>';
+ $('compare').hidden=false;
+ if(!test)return;
+ /* тестовый ход: принимается один выбор, дальше — свой результат рядом с первыми попытками других на этом табло */
+ test.done=true;
+ const sec=(performance.now()-test.t0)/1000;
+ $('routes').querySelectorAll('input').forEach(x=>x.disabled=true);toggleCheck();
+ const box=document.createElement('div');$('response').append(box);
+ const you='Маршрут '+names[choice]+', '+(gap>0?'запас '+gap+' мин':gap===0?'прибытие ровно к отправлению':'опоздание '+(-gap)+' мин');
+ board.answer(box,{variant:VIDY[test.mode],choice:ok?'ok':'no',seconds:sec,you}).then(testbar);
+});
+$('next').onclick=()=>{ix=(ix+1)%rounds.length;clear();render();$('routes').querySelector('input').focus({preventScroll:true});};
+/* добровольный тестовый ход. Первый — на табло, которое модуль выбрал случайно при загрузке, и отмена его не меняет */
+function testbar(){
+ const go=$('testgo'),out=$('testout'),txt=$('testtext');
+ $('play').closest('.station').classList.toggle('testing',!!test);
+ $('difficulty').disabled=!!test;
+ if(!test){
+  txt.innerHTML=board.counted
+   ?'<b>Тестовый ход засчитан.</b> Его можно пройти ещё раз, но повтор в сравнение не войдёт.'
+   :'<b>Тестовый ход.</b> Новая задача на одном из трёх табло, оно выпадет случайно. Засчитывается только первый выбор, после него видно, как выбирали другие. Ответ хранится только в этом браузере.';
+  go.textContent=board.counted?'Пройти тестовый ход ещё раз':'Начать тестовый ход';go.hidden=false;out.hidden=true;
+  return;
+ }
+ const vid='табло «'+VID[test.mode]+'»';
+ txt.innerHTML=test.done
+  ?'<b>Тестовый ход закончен.</b> Под маршрутами твой результат и первые попытки других на этом табло.'
+  :test.repeat
+   ?'<b>Повтор тестового хода, '+vid+'.</b> В сравнение не войдёт.'
+   :'<b>Тестовый ход, '+vid+'.</b> Табло выпало случайно и не переключается. Маршрут проверяется один раз.';
+ go.hidden=true;out.hidden=false;out.textContent=test.done?'Вернуться к свободной игре':'Отменить тестовый ход';
+}
+$('testgo').onclick=()=>{
+ const v=board.counted?board.pick():board.variant;
+ test={mode:VIDY.indexOf(v),prev:mode,t0:0,done:false,repeat:board.counted};
+ mode=test.mode;modes();clear();render();testbar();test.t0=performance.now();
+ $('routes').querySelector('input').focus({preventScroll:true});
+};
+$('testout').onclick=()=>{mode=test.prev;test=null;modes();clear();render();testbar();$('testgo').focus({preventScroll:true});};
+$('difficulty').onclick=()=>{
+ if(test)return;
+ more=!more;
+ $('difficulty').setAttribute('aria-pressed',String(more));
+ $('difficulty').textContent=more?'Оставить 3 маршрута':'Показать 5 маршрутов';
+ clear();render();$('routes').querySelector('input').focus();
+};
+render();testbar();
+</script></body></html>

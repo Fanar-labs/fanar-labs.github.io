@@ -1,0 +1,3 @@
+/* v7.32 (02.12): after ☆ Save, My sets opens beside the buttons — the new set on top, marked */
+.bsheet .s25r.s32new .s25o{background:color-mix(in srgb,var(--marker,#d9692c) 16%,transparent);outline:1.5px solid color-mix(in srgb,var(--marker,#d9692c) 55%,transparent)}
+.bsheet .s25r.s32new .s25o small{color:inherit}

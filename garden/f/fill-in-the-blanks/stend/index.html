@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Стенд · Fill in the blanks</title>
+<style>
+  body{margin:0;background:#eceae4;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#1d1c17}
+  .bar{position:sticky;top:0;display:flex;gap:12px;align-items:center;padding:10px 16px;background:#dfdcd4;border-bottom:1px solid #dcd7ca}
+  .bar b{font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:#6b675c}
+  .bar button{font:inherit;font-weight:600;padding:7px 14px;border-radius:8px;border:0;background:#2f6b8f;color:#fff;cursor:pointer}
+  .page{background:#fff;min-height:100vh}
+  .site{max-width:680px;margin:0 auto;padding:28px 28px 80px}
+  .site header{font:700 13px/1 Georgia,serif;letter-spacing:2px;text-transform:uppercase;color:#8a5a2b;border-bottom:2px solid #8a5a2b;padding-bottom:8px;margin-bottom:22px}
+  .site h1{font:700 30px/1.2 Georgia,serif;margin:0 0 6px}
+  .site .by{color:#888;font-size:13px;margin-bottom:18px}
+  .site p{font:17px/1.75 Georgia,serif;margin:0 0 16px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="bar"><b>Стенд прототипа</b><button id="open">Открыть панель</button>
+  <span style="font-size:13px;color:#6b675c">Выдели кусок текста и нажми кнопку — панель возьмёт выделение. Без выделения берётся вся статья.</span></div>
+<div class="page">
+  <article class="site">
+    <header>Neighbourhood Notes</header>
+    <h1>My City Has Changed</h1>
+    <div class="by">Reader story · 3 min read</div>
+    <p>I moved to Tbilisi five years ago, and the city has changed a lot since then.</p>
+    <p>Many new cafés have opened in the old town, and the streets near the river have become much busier. The government has repaired the old bridge, so now people walk across it every evening.</p>
+    <p>My neighbours have planted trees in our yard, and children play there after school. I have met a lot of interesting people at the market on Saturdays. Some of them have taught me how to cook local food.</p>
+    <p>Prices have gone up, of course, but I still love living here. Last summer my sister visited me for the first time, and she said that the city looked like a different place.</p>
+  </article>
+</div>
+<script>window.FIB_STEND = true;</script>
+<script src="../extension/formy.js"></script>
+<script src="../extension/core.js"></script>
+<script src="../extension/fokusy.js"></script>
+<script src="../extension/export.js"></script>
+<script src="../extension/ttf.js"></script>
+<script src="../extension/pdfout.js"></script>
+<script src="../extension/qr.js"></script>
+<script src="../extension/panel.js"></script>
+<script src="inpage.js"></script>
+<script>document.getElementById('open').onclick = function(){ FIB.toggle(); };</script>
+</body>
+</html>

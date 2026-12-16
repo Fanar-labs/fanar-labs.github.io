@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Кадр 1 витрины — страница и панель (08.10)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800;900&display=swap" rel="stylesheet">
+<style>
+  /* slajd1-panel (08.10, автор: «мы фиксировались на том, что нужно показать результат, и пропустили сам экран приложения… там можно
+     показать, что мы сами создаём упражнение; что это экспортируется в PDF — человек догадается, тем более на втором и третьем слайде»;
+     «первый слайд не говорит, что можно не только из учебника, но и со страницы»). Одно окно Chrome, как у учителя: слева настоящая
+     en.wikipedia «Rubber duck» (снимок varianty/slajd1-wiki-2026-10-08/wiki_utka.mjs — крупное фото, абзац закрашен), справа — боковая панель
+     расширения (стенд, живой код extension/, varianty/…/panel_utka.mjs ×2): три слова уже пропуски (shaped — пример, made, invented),
+     настоящая мышь наведена на «believed» — подсветка наведения панели; рука — как у курсора панели (cursor:pointer). Подпись — первая строка
+     истории из трёх слайдов: «Make a gap-fill worksheet / from any web page».
+     Снять: DSF=1 W=1280 H=800 URL=http://localhost:8811/vypusk/grafika/slajd1-panel.html node ../../rolik/sceny/snyat.mjs <папка> check 0 */
+  :root{ --b1:#2f6b8f; --b2:#1d4a63; --green:#76d662 }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1280px;height:800px;overflow:hidden;background:linear-gradient(135deg,var(--b1) 0%,var(--b2) 100%);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff;position:relative}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,rgba(255,255,255,.10),transparent 60%)}
+  .cap{position:absolute;left:46px;bottom:30px;margin:0;font-size:58px;line-height:1.08;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .cap mark{background:linear-gradient(transparent 12%,rgba(118,214,98,.9) 12%,rgba(118,214,98,.9) 88%,transparent 88%);color:#10240a;padding:0 .12em;border-radius:6px}
+  .win{position:absolute;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 26px 60px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.14)}
+  .tabs{height:36px;background:#dee1e6;position:relative}
+  .tab{position:absolute;left:8px;top:6px;width:300px;height:30px;border-radius:10px 10px 0 0;background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;
+    font-size:13px;color:#202124;white-space:nowrap;overflow:hidden}
+  .tab b{flex:none;width:16px;height:16px;border-radius:3px;background:#000;color:#fff;display:grid;place-items:center;font:700 11px/1 Georgia,serif}
+  .tbar{height:40px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 10px;border-bottom:1px solid #dadce0}
+  .nav{color:#5f6368;font-size:14px;letter-spacing:5px;white-space:nowrap}
+  .url{flex:1;min-width:0;height:28px;border-radius:14px;background:#f1f3f4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#202124;white-space:nowrap;overflow:hidden}
+  .url i{font-style:normal;color:#5f6368}
+  .tool{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:#dfe3e7}
+  .tool img{width:18px;height:18px;display:block}
+  .pagearea,.sidearea{position:absolute;top:76px;bottom:0;overflow:hidden}
+  .sidearea{border-left:1px solid #cfc9bb;background:#efe7d6}
+  .pagearea img,.sidearea img{position:absolute;left:0;top:0;transform-origin:0 0}
+  .cur{position:absolute;z-index:5;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+  /* ?style=linen | desk (08.10, автор: «учителя любят другой стиль… сейчас базовый гладкий минималистичный… даже интерфейс у нас в ином
+     стиле») — язык интерфейса «спокойный класс» (dizajn/KOD.md): лён с переплетением, деревянная щека, крем, шалфей, терракота;
+     подпись — округлым Nunito. Без параметра — прежний синий. */
+  body.linen{color:#2a2118;background:repeating-linear-gradient(0deg,rgba(90,70,40,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(90,70,40,.045) 0 1px,transparent 1px 3px),var(--linen)}
+  body.linen:before,body.desk:before{display:none}
+  body.linen .cheek{position:absolute;left:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,rgba(255,236,205,.18),transparent 30%,transparent 70%,rgba(0,0,0,.22)),var(--wood);box-shadow:inset -1px 0 0 rgba(0,0,0,.28),1px 0 3px rgba(0,0,0,.18)}
+  body.linen .win,body.desk .win{box-shadow:0 18px 44px rgba(60,40,20,.28),0 0 0 1px rgba(60,40,20,.12)}
+  body.linen .cap,body.desk .cap{font-family:"Nunito",-apple-system,sans-serif;font-weight:900;letter-spacing:-.01em}
+  body.linen .cap{color:#2a2118;left:52px}
+  body.desk{background:url(foto/kartinki/stol.png) center/cover}
+  body.desk .cap{color:#2a2118;left:40px;bottom:16px;font-size:52px;padding:14px 24px 16px;background:#fffdf7;border-radius:4px;transform:rotate(-1.2deg);
+    box-shadow:0 10px 24px rgba(60,40,20,.35),0 1px 0 rgba(0,0,0,.05)}
+  body.desk .cap.top{bottom:auto;top:22px;transform:rotate(-1.6deg)}
+  body.desk .cap:before{content:"";position:absolute;left:46%;top:-14px;width:120px;height:30px;background:rgba(236,226,196,.82);transform:rotate(2deg);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  function el(cls, css, html) { var d = document.createElement('div'); d.className = cls; if (css) d.style.cssText = css; if (html) d.innerHTML = html; document.body.appendChild(d); return d; }
+  window.__t = function () {}; window.__dur = 1;
+  var STYLE = new URLSearchParams(location.search).get('style') || '';
+  var IMG = new URLSearchParams(location.search).get('img') || '';
+  // ?t=voron (08.10, выбор автора «чёрный ворон — весьма интересный персонаж»): en.wikipedia «Ravens of the Tower of London», своё фото ворона,
+  // закрашены три предложения легенды; панель — panel_voron.mjs (believed — пример, protect, lost; мышь на «fly»)
+  var TOPIC = { duck: { tab: 'Rubber duck - Wikipedia', path: '/wiki/Rubber_duck', page: IMG ? 'wiki-utka-' + IMG + '-580.png' : 'wiki-utka-580.png', h: 497,
+      panel: 'panel-utka-2x.png', hx: 1137.8, hy: 465.9 },
+    voron: { tab: 'Ravens of the Tower of London - Wikipedia', path: '/wiki/Ravens_of_the_Tower_of_London', page: 'wiki-voron-580.png', h: 476,
+      panel: 'panel-voron-2x.png', hx: 1240.0, hy: 439.7 } }[new URLSearchParams(location.search).get('t') || 'duck'];   // ?img=vanna|dve|ozero — спокойное фото уточки (08.10, gen_utka.py)
+  if (STYLE) document.body.classList.add(STYLE);
+  function svgUrl(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'; }
+  // фактуры — те же, что в панели (extension/panel.js: WOOD, LINEN)
+  document.body.style.setProperty('--linen', svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.29  0 0 0 0 0.19  0 0 0 0.46 -0.05"/></filter><rect width="100%" height="100%" fill="#efe7d6"/><rect width="100%" height="100%" filter="url(#n)"/></svg>'));
+  document.body.style.setProperty('--wood', svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="28" height="1600"><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.5 0.007" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0 0.04  0 0 0 -2.8 2"/></filter><rect width="100%" height="100%" fill="#b07d4e"/><rect width="100%" height="100%" filter="url(#g)" opacity=".95"/></svg>'));
+  if (STYLE === 'linen') el('cheek', '', '');
+  var V = 'varianty/slajd1-wiki-2026-10-08/';
+  // окно Chrome; справа — боковая панель (400 css стенда) ×KS; слева — страница (снимок 580 css ×2) ×KP, чтобы абзац влез целиком
+  // ?edgar=1 (08.10, автор: «возьмём этот сюжет — ворон-учитель опирается на книги и иронично смотрит на нас»): Edgar со стопкой учебников
+  // сидит на верхней кромке окна браузера (вне страницы — нет спора статьи и картинки); окно ниже, бумажка с подписью — вверху слева
+  var EDG = new URLSearchParams(location.search).get('edgar') === '1';
+  var WIN = EDG ? { x: 36, y: 214, w: 1208, h: 572 } : { x: 36, y: 24, w: 1208, h: 600 }, CH = WIN.h - 76, KS = 1.04, SW = Math.round(400 * KS), PW = WIN.w - SW, KP = CH / TOPIC.h;
+  var w = el('win', 'left:' + WIN.x + 'px;top:' + WIN.y + 'px;width:' + WIN.w + 'px;height:' + WIN.h + 'px',
+    '<div class="tabs"><div class="tab" style="width:340px"><b>W</b><span>' + TOPIC.tab + '</span></div></div>' +
+    '<div class="tbar"><span class="nav">←→↻</span><div class="url">en.wikipedia.org<i>' + TOPIC.path + '</i></div><span class="tool"><img src="icon32.png"></span></div>' +
+    '<div class="pagearea" style="left:0;width:' + PW + 'px"><img id="pimg" src="' + V + TOPIC.page + '" style="left:24px"></div>' +
+    '<div class="sidearea" style="left:' + PW + 'px;width:' + SW + 'px"><img id="simg" src="' + V + TOPIC.panel + '"></div>');
+  w.querySelector('#pimg').style.transform = 'scale(' + (KP * 580 / 1160).toFixed(4) + ')';          // 1160 px = 580 css ×2
+  // панель стенда: x 1041…1441 css (2× — 2082…2882), сверху — шапка боковой панели Chrome «Fill in the Blank»
+  var si = w.querySelector('#simg'); si.style.transform = 'translate(' + (-1041 * KS) + 'px,0) scale(' + (KS / 2) + ')';
+  // рука-курсор: кончик пальца — у нижнего края «believed» (замер panel_utka.mjs: центр x 1137.8, низ 465.9 css стенда)
+  var X = WIN.x + PW + (TOPIC.hx - 1041) * KS, Y = WIN.y + 76 + TOPIC.hy * KS, HW = 34, HH = 40;
+  el('cur', 'left:' + Math.round(X - 9 * HW / 24) + 'px;top:' + Math.round(Y - 2.5 * HH / 28) + 'px',
+    '<svg viewBox="0 0 24 28" width="' + HW + '" height="' + HH + '"><path d="M7.2 4.3a1.8 1.8 0 0 1 3.6 0v6a1.8 1.8 0 0 1 3.6 0v.9a1.75 1.75 0 0 1 3.5 0v1.1a1.65 1.65 0 0 1 3.3 0V20' +
+    'c0 3.6-2.7 6-6.3 6h-2.2c-2.2 0-3.6-.9-4.9-2.6l-4.4-5.6c-.6-.8-.5-1.9.3-2.5.8-.6 1.8-.5 2.4.2l1.1 1.3z" fill="#fff" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>' +
+    '<path d="M10.8 10.3v5.2M14.4 11.2v4.6M17.9 12.3v4" stroke="#111" stroke-width="1" stroke-linecap="round"/></svg>');
+  el('cap', '', '<h1 style="margin:0;font:inherit">Make a <mark>gap‑fill</mark> worksheet<br>from any web page</h1>');
+  if (EDG) {
+    document.querySelector('.cap').classList.add('top');
+    var ed = document.createElement('img'); ed.className = 'edgar'; ed.src = '../../personazh/edgar-kursbuki-vyrez.png';
+    ed.style.cssText = 'position:absolute;z-index:6;height:300px;right:56px;top:' + (WIN.y - 300 + 14) + 'px;filter:drop-shadow(0 6px 8px rgba(60,40,20,.35))';
+    document.body.appendChild(ed);
+  }
+  var n = 0, done = function () { if (++n === 2) document.fonts.ready.then(function () { window.__ready = true; }); };
+  ['#pimg', '#simg'].forEach(function (s) { var im = w.querySelector(s); if (im.complete) done(); else im.onload = done; });
+})();
+</script>
+</body>
+</html>

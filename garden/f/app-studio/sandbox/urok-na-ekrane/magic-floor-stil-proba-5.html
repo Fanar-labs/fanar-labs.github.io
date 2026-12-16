@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Magic Floor — style test 5</title>
+<style>
+@font-face{font-family:"Lexend";src:url("brain-breaks-release-candidate/fonts/lexend-normal-latin-0bc413.woff2") format("woff2");font-weight:400 700}
+*{box-sizing:border-box}
+html,body{margin:0;background:#2b2433;color:#fff7e5;font:16px/1.3 Lexend,system-ui,sans-serif}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 16px}
+.bar button{font:inherit;font-weight:600;border:3px solid #514167;background:#fff7e5;color:#514167;border-radius:12px;padding:8px 18px;cursor:pointer}
+.bar button[aria-pressed="true"]{background:#514167;color:#fff7e5;border-color:#fff7e5}
+.bar .gap{width:12px}
+.bar .note{margin-left:auto;opacity:.75;font-size:14px}
+.bar a{color:#cbd9ef}
+/* Projector size: 16:9, full width, like the live screen. */
+.stage{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#fff7e5}
+.stage>svg,.stage>.cover>svg{width:100%;height:100%;display:block}
+.stage .cover{position:absolute;inset:0}
+.stage .cover svg+svg{display:none}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.bare .bar{display:none}
+/* The desk options live in the drawing, hidden; the stand switch shows one. */
+.stage[data-desk="strip"] [data-mf-desk-mode~="strip"],.stage[data-desk="in"] [data-mf-desk-mode~="in"]{display:inline}
+.say{position:absolute;left:0;right:0;top:4%;text-align:center;font-weight:700;font-size:clamp(28px,6vw,96px);color:#514167;pointer-events:none}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="bar" role="toolbar" aria-label="Surface">
+  <button data-phase="foam">Sponge</button>
+  <button data-phase="foam1">Sponge · test 1</button>
+  <button data-phase="lava">Lava</button>
+  <button data-phase="biglava">Big lava</button>
+  <button data-phase="ready">3–2–1</button>
+  <button data-phase="cover">Cover</button>
+  <span class="gap"></span>
+  <button id="desk">Desk: none</button>
+  <span class="note" id="note"></span>
+</div>
+<div class="stage" id="stage"></div>
+<script>
+// ?v=live loads today's script for a before/after look; default is this style test.
+// ?phase=lava opens on a surface; ?t=1.2 holds the clock at that second; ?desk=strip|in picks the desk; ?bare hides the buttons.
+const q=new URLSearchParams(location.search),live=q.get('v')==='live',hold=q.has('t')?Number(q.get('t')):null;
+if(q.has('bare'))document.body.classList.add('bare');
+const src=live?'brain-breaks-release-candidate/magic-floor-materials-live.js':'magic-floor-stil-proba-5.js';
+document.getElementById('note').innerHTML=(live?'Before (today\'s live script) · <a href="?">show style test 5</a>':'Style test 5 · <a href="magic-floor-stil-proba-4.html">test 4</a> · <a href="?v=live">before</a>');
+const s=document.createElement('script');s.src=src+'?t='+Date.now();s.onload=start;document.head.append(s);
+const coverReady=fetch('magic-floor-oblozhka-proba-2.svg').then(r=>r.text());
+const stage=document.getElementById('stage');
+let phase='foam',t0=performance.now(),count=null;
+// Desk options, in the order the button cycles them. "none" is the default, as in the game.
+const deskModes=[['none','none'],['strip','corner strip'],['in','in the surface']], deskBtn=document.getElementById('desk');
+let desk=Math.max(0,deskModes.findIndex(([m])=>m===q.get('desk')));
+function setDesk(i){desk=i;stage.dataset.desk=deskModes[i][0];deskBtn.textContent='Desk: '+deskModes[i][1];}
+async function pick(p){
+  phase=p;t0=performance.now();
+  document.querySelectorAll('[data-phase]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.phase===p));
+  if(p==='cover'){stage.innerHTML='<div class="cover">'+await coverReady+'</div>';return;}
+  // Test 1's sponge runs in its own page, so both scripts never share one window.
+  if(p==='foam1'){stage.innerHTML='<iframe title="Sponge, style test 1" src="magic-floor-stil-proba-1.html?bare&phase=foam'+(hold!==null?'&t='+hold:'')+'"></iframe>';return;}
+  stage.replaceChildren();
+  window.FunClassMagicFloor.show(stage,p);
+  if(p==='ready'){count=document.createElement('div');count.className='say';stage.append(count);}
+}
+function loop(now){
+  const e=hold??(now-t0)/1000;
+  if(phase!=='cover'&&phase!=='foam1')window.FunClassMagicFloor.tick(phase,e);
+  if(phase==='ready'&&count)count.textContent=String(3-Math.floor(e%3));
+  requestAnimationFrame(loop);
+}
+function start(){
+  document.querySelectorAll('[data-phase]').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.phase)));
+  deskBtn.addEventListener('click',()=>setDesk((desk+1)%deskModes.length));
+  setDesk(desk);
+  pick(q.get('phase')||'foam');
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

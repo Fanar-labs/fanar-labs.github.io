@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1300" width="1400" height="1300" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A6FA5"/></marker><marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a8273"/></marker><marker id="av" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7A5BA6"/></marker></defs>
+<rect width="1400" height="1300" fill="#FBF9F4"/>
+<text x="30" y="40" font-size="24" fill="#222" font-weight="700" text-anchor="start" >Конструктор, доросший до двигателя (скелет, до сборки)</text>
+<text x="30" y="66" font-size="13" fill="#555" font-weight="400" text-anchor="start" >Слово автора 15.10: «engine и constructor — не уверен, что хочу две разные сущности» → «согласен»: отдельной вкладки нет, двигатель — слой на карточках рецепта.</text>
+<text x="30" y="86" font-size="13" fill="#555" font-weight="400" text-anchor="start" >Пример — игра «test» v2: карточки, связи каталога и ручки v2 настоящие; привязка ручек к карточкам, состояния и мерки — то, что предстоит сделать.</text>
+<rect x="30" y="104" width="1340" height="44" rx="10" fill="#F3EFE6" stroke="#CFC8BA" stroke-width="1" />
+<text x="48" y="124" font-size="14" fill="#222" font-weight="700" text-anchor="start" >Game Designer</text>
+<text x="48" y="139" font-size="10" fill="#999" font-weight="400" text-anchor="start" >v1.x</text>
+<rect x="160" y="115" width="64" height="24" rx="7" fill="#fff" stroke="#4A6FA5" stroke-width="1" />
+<text x="172" y="132" font-size="12" fill="#222" font-weight="600" text-anchor="start" >test ×</text>
+<text x="260" y="132" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Constructor</text>
+<rect x="258" y="137" width="76" height="2" fill="#4A6FA5"/>
+<text x="356" y="132" font-size="13" fill="#888" font-weight="400" text-anchor="start" >Stand</text>
+<text x="1352" y="132" font-size="11" fill="#999" font-weight="400" text-anchor="end" >две вкладки, как сейчас</text>
+<rect x="30" y="160" width="300" height="760" rx="10" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="42" y="182" font-size="11" fill="#888" font-weight="700" text-anchor="start" letter-spacing=".5">← tree   ·   NODE</text>
+<text x="42" y="206" font-size="15" fill="#222" font-weight="700" text-anchor="start" >Incompatible Goals</text>
+<text x="42" y="224" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >dynamics · two goals that exclude each other</text>
+<circle cx="316" cy="174" r="9" fill="#C0392B"/>
+<text x="316" y="178" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >1</text>
+<text x="42" y="252" font-size="10.5" fill="#2f6f5e" font-weight="700" text-anchor="start" letter-spacing=".4">WHAT IT NEEDS TO EMERGE</text>
+<text x="42" y="269" font-size="11" fill="#333" font-weight="400" text-anchor="start" >the goals must force a choice: one player</text>
+<text x="42" y="284" font-size="11" fill="#333" font-weight="400" text-anchor="start" >cannot complete both at once</text>
+<text x="42" y="299" font-size="11" fill="#999" font-weight="400" text-anchor="start" >(the catalog&#x27;s «Using the pattern»)</text>
+<text x="42" y="324" font-size="10.5" fill="#2f6f5e" font-weight="700" text-anchor="start" letter-spacing=".4">WHAT IT LEADS TO</text>
+<text x="42" y="341" font-size="11" fill="#333" font-weight="400" text-anchor="start" >competition, internal conflicts, social</text>
+<text x="42" y="356" font-size="11" fill="#333" font-weight="400" text-anchor="start" >dilemmas; varied play between rounds</text>
+<text x="42" y="371" font-size="11" fill="#999" font-weight="400" text-anchor="start" >(«Consequences» — where arrows come from)</text>
+<text x="42" y="396" font-size="10.5" fill="#C0392B" font-weight="700" text-anchor="start" letter-spacing=".4">A LABEL WHEN</text>
+<text x="42" y="413" font-size="11" fill="#C0392B" font-weight="400" text-anchor="start" >the goals look different but play the same —</text>
+<text x="42" y="428" font-size="11" fill="#C0392B" font-weight="400" text-anchor="start" >you just take the nearer one (test v1)</text>
+<text x="42" y="453" font-size="10.5" fill="#4A6FA5" font-weight="700" text-anchor="start" letter-spacing=".4">IN v2</text>
+<text x="42" y="470" font-size="11" fill="#4d6b3c" font-weight="400" text-anchor="start" >● real — near 1 pt, far 3 pts in the fog</text>
+<text x="42" y="485" font-size="11" fill="#999" font-weight="400" text-anchor="start" >no knob: the points are fixed in the code</text>
+<rect x="42" y="504" width="276" height="26" rx="13" fill="#fff" stroke="#C98A1E" stroke-width="1" />
+<text x="180.0" y="521" font-size="11" fill="#8a5d10" font-weight="600" text-anchor="middle" >ask: expose the points as knobs</text>
+<text x="42" y="546" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".4">THE CATALOG SUGGESTS</text>
+<text x="42" y="563" font-size="11" fill="#4d6b3c" font-weight="400" text-anchor="start" >can be voiced by: Excluding Goals +</text>
+<text x="42" y="578" font-size="11" fill="#4d6b3c" font-weight="400" text-anchor="start" >Preventing Goals +   Tiebreakers +</text>
+<rect x="344" y="160" width="690" height="760" rx="10" fill="#FCFBF8" stroke="#E2DCCF" stroke-width="1" />
+<text x="360" y="184" font-size="13" fill="#222" font-weight="700" text-anchor="start" >RECIPE</text>
+<text x="424" y="184" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >cards show what v2 built: ● real · ⚠ a label · ○ not built · knobs move the live v2</text>
+<circle cx="414" cy="174" r="9" fill="#C0392B"/>
+<text x="414" y="178" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >2</text>
+<rect x="858" y="194" width="160" height="104" rx="7" fill="#0b1020" stroke="#33405a" stroke-width="1" />
+<text x="866" y="210" font-size="10.5" fill="#dfe3ea" font-weight="700" text-anchor="start" >v2 · live</text>
+<rect x="866" y="218" width="17" height="13" fill="#2a3550"/>
+<rect x="929" y="218" width="17" height="13" fill="#2a3550"/>
+<rect x="992" y="218" width="17" height="13" fill="#2a3550"/>
+<rect x="908" y="236" width="17" height="13" fill="#2a3550"/>
+<rect x="971" y="236" width="17" height="13" fill="#2a3550"/>
+<rect x="887" y="254" width="17" height="13" fill="#2a3550"/>
+<rect x="950" y="254" width="17" height="13" fill="#2a3550"/>
+<rect x="866" y="272" width="17" height="13" fill="#2a3550"/>
+<rect x="929" y="272" width="17" height="13" fill="#2a3550"/>
+<rect x="992" y="272" width="17" height="13" fill="#2a3550"/>
+<circle cx="904" cy="270" r="4" fill="#ffd98a"/><rect x="974" y="230" width="10" height="13" fill="#4A6FA5"/><rect x="994" y="272" width="10" height="13" fill="#C98A1E"/>
+<circle cx="858" cy="194" r="9" fill="#C0392B"/>
+<text x="858" y="198" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >6</text>
+<rect x="354" y="200" width="490" height="210" rx="7" fill="#F6F2FA"/>
+<text x="364" y="216" font-size="10" fill="#7A5BA6" font-weight="700" text-anchor="start" letter-spacing=".4">FEELINGS · the goal and its forms</text>
+<rect x="364" y="220" width="120" height="22" rx="11" fill="#7A5BA6" stroke="#7A5BA6" stroke-width="1" />
+<text x="424" y="235" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" >goal · discovery</text>
+<rect x="364" y="252" width="230" height="99" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="364" y="252" width="5" height="99" rx="2" fill="#7A5BA6"/>
+<text x="377" y="271" font-size="12" fill="#222" font-weight="700" text-anchor="start" >Varied Gameplay</text>
+<text x="585" y="271" font-size="12.5" fill="#4d6b3c" font-weight="700" text-anchor="end" >●</text>
+<text x="377" y="286" font-size="10.5" fill="#7A5BA6" font-weight="400" text-anchor="start" >◆ expresses the goal</text>
+<text x="377" y="301" font-size="10.5" fill="#555" font-weight="400" text-anchor="start" >wall density</text>
+<text x="581" y="301" font-size="10.5" fill="#222" font-weight="700" text-anchor="end" >0.3</text>
+<rect x="377" y="306" width="204" height="4" rx="2" fill="#e6e1d6"/><rect x="377" y="306" width="122" height="4" rx="2" fill="#7A5BA6"/><circle cx="499" cy="308" r="5" fill="#fff" stroke="#7A5BA6" stroke-width="1.5"/>
+<text x="377" y="321" font-size="10.5" fill="#555" font-weight="400" text-anchor="start" >sight radius</text>
+<text x="581" y="321" font-size="10.5" fill="#222" font-weight="700" text-anchor="end" >3</text>
+<rect x="377" y="326" width="204" height="4" rx="2" fill="#e6e1d6"/><rect x="377" y="326" width="82" height="4" rx="2" fill="#7A5BA6"/><circle cx="459" cy="328" r="5" fill="#fff" stroke="#7A5BA6" stroke-width="1.5"/>
+<rect x="614" y="252" width="210" height="64" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="614" y="252" width="5" height="64" rx="2" fill="#7A5BA6"/>
+<text x="627" y="271" font-size="12" fill="#222" font-weight="700" text-anchor="start" >Challenging Gameplay</text>
+<text x="815" y="271" font-size="12.5" fill="#4d6b3c" font-weight="700" text-anchor="end" >●</text>
+<text x="627" y="288" font-size="10.5" fill="#555" font-weight="400" text-anchor="start" >gates taken / round</text>
+<rect x="744" y="280" width="66" height="7" rx="3" fill="#e6e1d6"/><rect x="744" y="280" width="30" height="7" rx="3" fill="#C98A1E"/>
+<rect x="354" y="422" width="670" height="150" rx="7" fill="#F1F5EC"/>
+<text x="364" y="438" font-size="10" fill="#4d6b3c" font-weight="700" text-anchor="start" letter-spacing=".4">DYNAMICS</text>
+<rect x="364" y="444" width="230" height="59" rx="8" fill="#fff" stroke="#4A6FA5" stroke-width="2.5" />
+<rect x="364" y="444" width="5" height="59" rx="2" fill="#4d6b3c"/>
+<text x="377" y="463" font-size="12" fill="#222" font-weight="700" text-anchor="start" >Incompatible Goals</text>
+<text x="585" y="463" font-size="12.5" fill="#4d6b3c" font-weight="700" text-anchor="end" >●</text>
+<text x="377" y="478" font-size="10.5" fill="#4d6b3c" font-weight="400" text-anchor="start" >v1 ⚠ label · v2 ● 1 pt vs 3 pts</text>
+<rect x="674" y="444" width="220" height="84" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="674" y="444" width="5" height="84" rx="2" fill="#4d6b3c"/>
+<text x="687" y="463" font-size="12" fill="#222" font-weight="700" text-anchor="start" >Ephemeral Goals</text>
+<text x="885" y="463" font-size="12.5" fill="#4d6b3c" font-weight="700" text-anchor="end" >●</text>
+<text x="687" y="478" font-size="10.5" fill="#555" font-weight="400" text-anchor="start" >gate life, seconds</text>
+<text x="881" y="478" font-size="10.5" fill="#222" font-weight="700" text-anchor="end" >15</text>
+<rect x="687" y="483" width="194" height="4" rx="2" fill="#e6e1d6"/><rect x="687" y="483" width="43" height="4" rx="2" fill="#4d6b3c"/><circle cx="730" cy="485" r="5" fill="#fff" stroke="#4d6b3c" stroke-width="1.5"/>
+<text x="687" y="500" font-size="10.5" fill="#555" font-weight="400" text-anchor="start" >gates faded / round</text>
+<rect x="814" y="492" width="66" height="7" rx="3" fill="#e6e1d6"/><rect x="814" y="492" width="20" height="7" rx="3" fill="#C98A1E"/>
+<rect x="914" y="460" width="100" height="26" rx="7" fill="#fff" stroke="#8a8273" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="922" y="477" font-size="10.5" fill="#6f6a60" font-weight="400" text-anchor="start" >Time Limits ⇢ +</text>
+<path d="M914 473 L896 473" stroke="#8a8273" stroke-width="1.3" fill="none" stroke-dasharray="4 3" marker-end="url(#am)"/>
+<circle cx="1014" cy="460" r="9" fill="#C0392B"/>
+<text x="1014" y="464" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >4</text>
+<rect x="354" y="584" width="670" height="110" rx="7" fill="#EEF2F8"/>
+<text x="364" y="600" font-size="10" fill="#4A6FA5" font-weight="700" text-anchor="start" letter-spacing=".4">MECHANICS</text>
+<rect x="364" y="606" width="230" height="59" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="364" y="606" width="5" height="59" rx="2" fill="#4A6FA5"/>
+<text x="377" y="625" font-size="12" fill="#222" font-weight="700" text-anchor="start" >Open Destiny</text>
+<text x="585" y="625" font-size="12.5" fill="#999" font-weight="700" text-anchor="end" >○</text>
+<text x="377" y="640" font-size="10.5" fill="#999" font-weight="400" text-anchor="start" >no characters yet — not built</text>
+<rect x="354" y="706" width="670" height="140" rx="7" fill="#FBF6EC"/>
+<text x="364" y="722" font-size="10" fill="#8a5d10" font-weight="700" text-anchor="start" letter-spacing=".4">CORE MECHANIC · the one action and its resources</text>
+<rect x="364" y="728" width="420" height="104" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="364" y="728" width="5" height="104" rx="2" fill="#8a5d10"/>
+<text x="377" y="747" font-size="12" fill="#222" font-weight="700" text-anchor="start" >break walls, build with blocks</text>
+<text x="775" y="747" font-size="12.5" fill="#8a5d10" font-weight="700" text-anchor="end" >◆</text>
+<text x="377" y="762" font-size="10.5" fill="#555" font-weight="400" text-anchor="start" >starting blocks</text>
+<text x="771" y="762" font-size="10.5" fill="#222" font-weight="700" text-anchor="end" >2</text>
+<rect x="377" y="767" width="394" height="4" rx="2" fill="#e6e1d6"/><rect x="377" y="767" width="79" height="4" rx="2" fill="#8a5d10"/><circle cx="456" cy="769" r="5" fill="#fff" stroke="#8a5d10" stroke-width="1.5"/>
+<text x="377" y="782" font-size="10.5" fill="#555" font-weight="400" text-anchor="start" >block piles on map</text>
+<text x="771" y="782" font-size="10.5" fill="#222" font-weight="700" text-anchor="end" >4</text>
+<rect x="377" y="787" width="394" height="4" rx="2" fill="#e6e1d6"/><rect x="377" y="787" width="130" height="4" rx="2" fill="#8a5d10"/><circle cx="507" cy="789" r="5" fill="#fff" stroke="#8a5d10" stroke-width="1.5"/>
+<text x="377" y="802" font-size="10.5" fill="#555" font-weight="400" text-anchor="start" >wall break time, s</text>
+<text x="771" y="802" font-size="10.5" fill="#222" font-weight="700" text-anchor="end" >1.0</text>
+<rect x="377" y="807" width="394" height="4" rx="2" fill="#e6e1d6"/><rect x="377" y="807" width="118" height="4" rx="2" fill="#8a5d10"/><circle cx="495" cy="809" r="5" fill="#fff" stroke="#8a5d10" stroke-width="1.5"/>
+<circle cx="784" cy="728" r="9" fill="#C0392B"/>
+<text x="784" y="732" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >3</text>
+<path d="M439.0 606 C 439.0 555.5, 479.0 555.5, 479.0 505" stroke="#4A6FA5" stroke-width="1.6" fill="none" opacity=".75" marker-end="url(#ar)"/>
+<path d="M564 606 C 564 546, 644 580, 644 490 S 534 391, 534 353" stroke="#4A6FA5" stroke-width="1.6" fill="none" opacity=".75" marker-end="url(#ar)"/>
+<path d="M499.0 444 C 499.0 398.5, 439.0 398.5, 439.0 353" stroke="#4A6FA5" stroke-width="1.6" fill="none" opacity=".75" marker-end="url(#ar)"/>
+<path d="M744.0 444 C 744.0 398.5, 539.0 398.5, 539.0 353" stroke="#4A6FA5" stroke-width="1.6" fill="none" opacity=".75" marker-end="url(#ar)"/>
+<path d="M594 280 L612 280" stroke="#4A6FA5" stroke-width="1.6" fill="none" opacity=".75" marker-end="url(#ar)"/>
+<path d="M424 252 L424 244" stroke="#7A5BA6" stroke-width="1.4" fill="none" stroke-dasharray="4 3" marker-end="url(#av)"/>
+<text x="364" y="866" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >blue arrows — «can bring about» (the catalog&#x27;s Can Instantiate) · grey dashed ⇢ — «changes how it works» (Can Modulate)</text>
+<text x="364" y="882" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >· purple dashed — expresses the goal (our table) · red dashed — conflict · click a card — it opens on the left</text>
+<circle cx="360" cy="860" r="9" fill="#C0392B"/>
+<text x="360" y="864" font-size="10.5" fill="#fff" font-weight="700" text-anchor="middle" >5</text>
+<text x="364" y="906" font-size="11" fill="#4A6FA5" font-weight="700" text-anchor="start" >OUTPUT · what the worker gets   ▸ full text    ⚡ Generate v3</text>
+<rect x="1048" y="160" width="322" height="760" rx="10" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="1060" y="182" font-size="11" fill="#888" font-weight="700" text-anchor="start" letter-spacing=".5">ASSISTANT · this game</text>
+<rect x="1058" y="194" width="302" height="150" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="1068" y="214" font-size="11" fill="#333" font-weight="400" text-anchor="start" >the far gate is taken 3 of 10 —</text>
+<text x="1068" y="232" font-size="11" fill="#333" font-weight="400" text-anchor="start" >try far = 4 pts: one change,</text>
+<text x="1068" y="250" font-size="11" fill="#333" font-weight="400" text-anchor="start" >then a test. Time Limits would</text>
+<text x="1068" y="268" font-size="11" fill="#333" font-weight="400" text-anchor="start" >also tune Ephemeral Goals:</text>
+<text x="1068" y="286" font-size="11" fill="#333" font-weight="400" text-anchor="start" >you already have it as the</text>
+<text x="1068" y="304" font-size="11" fill="#333" font-weight="400" text-anchor="start" >«gate life» knob.</text>
+<rect x="1058" y="840" width="302" height="44" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="1068" y="866" font-size="11" fill="#aaa" font-weight="400" text-anchor="start" >message the assistant…</text>
+<text x="30" y="950" font-size="15" fill="#C0392B" font-weight="700" text-anchor="start" >Что где (номера на схеме)</text>
+<text x="30" y="976" font-size="12" fill="#C0392B" font-weight="700" text-anchor="start" >1</text>
+<text x="52" y="976" font-size="12" fill="#333" font-weight="400" text-anchor="start" >Щелчок по карточке — слева её страница вместо дерева: что нужно, чтобы паттерн возник; к чему ведёт; как</text>
+<text x="52" y="993" font-size="12" fill="#333" font-weight="400" text-anchor="start" >выглядит ярлык; что вышло в v2; что ещё предлагает каталог. «← tree» — назад.</text>
+<text x="1370" y="993" font-size="11" fill="#8a5d10" font-weight="600" text-anchor="end" >новое: по полным статьям вики, нашими словами</text>
+<text x="30" y="1016" font-size="12" fill="#C0392B" font-weight="700" text-anchor="start" >2</text>
+<text x="52" y="1016" font-size="12" fill="#333" font-weight="400" text-anchor="start" >Карточки показывают собранную версию: ● настоящая · ⚠ ярлык · ○ не воплощена. Правишь рецепт — это уже рецепт</text>
+<text x="52" y="1033" font-size="12" fill="#333" font-weight="400" text-anchor="start" >v3.</text>
+<text x="1370" y="1033" font-size="11" fill="#8a5d10" font-weight="600" text-anchor="end" >новое: план работника по карточкам</text>
+<text x="30" y="1056" font-size="12" fill="#C0392B" font-weight="700" text-anchor="start" >3</text>
+<text x="52" y="1056" font-size="12" fill="#333" font-weight="400" text-anchor="start" >Главное действие — нижняя полка: его ресурсы и их ручки.</text>
+<text x="1370" y="1056" font-size="11" fill="#8a5d10" font-weight="600" text-anchor="end" >новое: ручка помечена «core»</text>
+<text x="30" y="1079" font-size="12" fill="#C0392B" font-weight="700" text-anchor="start" >4</text>
+<text x="52" y="1079" font-size="12" fill="#333" font-weight="400" text-anchor="start" >Связи «меняет» (Can Modulate) — тонким пунктиром: «Time Limits меняет Ephemeral Goals» — подсказка, какую ручку</text>
+<text x="52" y="1096" font-size="12" fill="#333" font-weight="400" text-anchor="start" >крутить.</text>
+<text x="1370" y="1096" font-size="11" fill="#2f6f5e" font-weight="600" text-anchor="end" >есть в данных (2956 связей)</text>
+<text x="30" y="1119" font-size="12" fill="#C0392B" font-weight="700" text-anchor="start" >5</text>
+<text x="52" y="1119" font-size="12" fill="#333" font-weight="400" text-anchor="start" >Стрелки «может воплотить» и «меняет» — разными линиями; ручки — прямо на карточках.</text>
+<text x="1370" y="1119" font-size="11" fill="#8a5d10" font-weight="600" text-anchor="end" >новое: ruchki[].karta в договоре</text>
+<text x="30" y="1142" font-size="12" fill="#C0392B" font-weight="700" text-anchor="start" >6</text>
+<text x="52" y="1142" font-size="12" fill="#333" font-weight="400" text-anchor="start" >Живой прототип в углу рецепта: двигаешь ручку на карточке — меняется игра; мерки на карточках — проявилась ли</text>
+<text x="52" y="1159" font-size="12" fill="#333" font-weight="400" text-anchor="start" >динамика.</text>
+<text x="1370" y="1159" font-size="11" fill="#8a5d10" font-weight="600" text-anchor="end" >новое: izmery()[].karta</text>
+</svg>

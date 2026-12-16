@@ -583,3 +583,5 @@ footer.afoot .aph a{border-bottom-width:1px}
 .wide .ex td:not(:first-child),.wide .ex th:not(:first-child){text-align:right;font-variant-numeric:tabular-nums}
 .wide .ex th{text-transform:none}
 @media(max-width:760px){.wide .ex{font-size:12.5px}.wide .ex th{font-size:9.5px;letter-spacing:0}.wide .ex td,.wide .ex th{padding-right:3px}}
+
+.who a{display:inline-block;margin:.36em 0 .1em;color:inherit;text-underline-offset:.16em;font-size:.54em;letter-spacing:.01em}

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Larry's Lounge — v1</title>
+<style>
+html,body{margin:0;background:#1b1b1b;color:#ddd;font-family:sans-serif}
+canvas{display:block;margin:0 auto;background:#2a2a2a}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const W=700,H=500;
+let S;            // game state
+let mouse={x:-1,y:-1};
+let opt={luckMax:6,pen:1,obstacles:true,locks:true,story:true};
+
+const BEATS=[
+ "1. Larry stands outside the Lounge. Miss Penthouse waits upstairs.",
+ "2. The way is clear. Inside, the Lounge is loud and sticky.",
+ "3. The back room: a doorman guards the private elevator.",
+ "4. The elevator hums upward..."
+];
+
+function fresh(){
+ return {room:'street',inv:[],sel:null,luck:opt.luckMax,msg:"Click things to look at them. Click an item below, then click a target to use it.",
+  beat:0,over:null,t0:performance.now(),active:0,lastIn:performance.now(),wrong:0,tries:0,
+  f:{fountain:false,trash:false,stool:false,bouncer:!opt.obstacles,hotdog:false,rose:false,key:false,door:!opt.locks,doorman:!opt.obstacles}};
+}
+S=fresh();
+
+function say(m){S.msg=m}
+function addItem(n){if(!S.inv.includes(n))S.inv.push(n)}
+function dropItem(n){S.inv=S.inv.filter(i=>i!==n);if(S.sel===n)S.sel=null}
+function setBeat(b){if(b>S.beat)S.beat=b}
+function wrong(m){
+ S.tries++;S.wrong++;
+ if(opt.pen>0){
+  S.luck-=opt.pen;m+=" (Luck -"+opt.pen+")";
+  if(S.luck<=0){S.luck=0;say(m);finish('lost');return}
+ }
+ say(m);
+}
+function finish(r){
+ S.over=r;S.sel=null;
+ window.IGRUSHKA.poslednyaya={ishod:r==='won'?'won':'thrown out',vremya:Math.round((performance.now()-S.t0)/1000),wrong_tries:S.wrong,luck_left:S.luck,beat:S.beat+1};
+}
+function go(room){S.room=room;S.sel=null}
+
+// hotspots per room. use(item) returns true if it handled the item correctly.
+function spots(){
+ const f=S.f,r=S.room,L=[];
+ if(r==='street'){
+  L.push({n:'Fountain',r:[40,190,120,110],vis:1,
+   look(){if(f.fountain)say("Just water now.");else{f.fountain=true;addItem('Coin');say("Something shiny at the bottom. You fish out a Coin.")}}});
+  L.push({n:'Trash can',r:[190,230,60,70],vis:1,
+   look(){if(f.trash)say("Empty.");else{f.trash=true;addItem('Flyer');say("You find a crumpled Flyer: «Larry's Lounge — free drink!»")}}});
+  L.push({n:'Hot dog cart',r:[280,170,120,130],vis:1,
+   look(){say(f.hotdog?"The cart is empty of hot dogs.":"Hot dogs, one Coin each.")},
+   use(i){if(i==='Coin'&&!f.hotdog){f.hotdog=true;dropItem('Coin');addItem('Hot dog');say("The vendor swaps your Coin for a Hot dog.");return true}return false}});
+  L.push({n:'Lounge door',r:[470,110,190,190],vis:1,
+   look(){if(!f.bouncer)go('bar');else say("The Bouncer stands in the way.")},
+   use(){return false}});
+  if(f.bouncer)L.push({n:'Bouncer',r:[500,150,60,150],vis:1,
+   look(){say("Big. Arms crossed. Been on shift since dawn. His stomach growls.")},
+   use(i){if(i==='Hot dog'){f.bouncer=false;dropItem('Hot dog');setBeat(1);say("He sniffs, grabs the Hot dog and wanders off. The door is free.");return true}return false}});
+ }
+ if(r==='bar'){
+  L.push({n:'Street',r:[10,320,90,40],vis:1,look(){go('street')},use(){return false}});
+  L.push({n:'Flower girl',r:[110,150,90,150],vis:1,
+   look(){say(f.rose?"«Thanks, hon!»":"«Roses! One Coin, hon.»")},
+   use(i){if(i==='Coin'&&!f.rose){f.rose=true;dropItem('Coin');addItem('Rose');say("She hands you a red Rose.");return true}return false}});
+  L.push({n:'Stool',r:[225,270,70,60],vis:1,
+   look(){if(f.stool)say("A wobbly stool.");else{f.stool=true;addItem('Coin');say("Something is wedged under the stool. A Coin!")}}});
+  L.push({n:'Bartender',r:[320,120,110,170],vis:1,
+   look(){say(f.key?"He wipes the bar happily.":"He sighs at the sticky bar. He has nothing to wipe it with.")},
+   use(i){if(i==='Flyer'&&!f.key){f.key=true;dropItem('Flyer');addItem('Key');say("He wipes the bar with the Flyer and slides you a Key.");return true}return false}});
+  L.push({n:'Jukebox',r:[455,170,80,130],vis:1,
+   look(){say("Plays one song. Costs a Coin.")},
+   use(i){if(i==='Coin'){wrong("The song is awful. The Coin rattles back out.");return true}return false}});
+  L.push({n:f.door?'Back room':'Locked door',r:[565,120,110,180],vis:1,
+   look(){if(f.door){go('back');setBeat(2)}else say("Locked. Staff only.")},
+   use(i){if(!f.door&&i==='Key'){f.door=true;setBeat(2);say("Click! The door opens.");return true}return false}});
+ }
+ if(r==='back'){
+  L.push({n:'Bar',r:[10,320,90,40],vis:1,look(){go('bar')},use(){return false}});
+  L.push({n:'Crates',r:[70,200,110,100],vis:1,look(){say("Boxes of lemons. Nothing useful.")},use(){return false}});
+  L.push({n:'Elevator',r:[270,100,230,200],vis:1,
+   look(){if(!f.doorman){setBeat(3);finish('won')}else say("The Doorman stands in front of it.")},use(){return false}});
+  if(f.doorman)L.push({n:'Doorman',r:[350,140,70,160],vis:1,
+   look(){say("Stiff as a post. «Miss Penthouse is expecting a gentleman caller,» he mutters.")},
+   use(i){if(i==='Rose'){f.doorman=false;dropItem('Rose');say("«Ah. A gentleman.» He steps aside. The elevator is open.");return true}return false}});
+ }
+ return L;
+}
+function invRect(i){return [20+i*72,425,64,56]}
+function inR(x,y,r){return x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]&&y<=r[1]+r[3]}
+function hit(x,y){
+ if(S.over)return null;
+ for(let i=0;i<S.inv.length;i++)if(inR(x,y,invRect(i)))return {inv:S.inv[i]};
+ const L=spots();
+ for(let i=L.length-1;i>=0;i--)if(inR(x,y,L[i].r))return {sp:L[i]};
+ return null;
+}
+function click(x,y){
+ S.lastIn=performance.now();
+ if(S.over){return}
+ const h=hit(x,y);
+ if(h&&h.inv){S.sel=S.sel===h.inv?null:h.inv;say(S.sel?"Using "+S.sel+". Click a target.":"Put the "+h.inv+" away.");return}
+ if(h&&h.sp){
+  if(S.sel){
+   const it=S.sel;
+   if(h.sp.use&&h.sp.use(it)){S.sel=null;return}
+   if(h.sp.use&&!S.over){wrong("The "+it+" does nothing to "+h.sp.n+".")}
+   else if(!h.sp.use)wrong("You can't use the "+it+" on "+h.sp.n+".");
+   return;
+  }
+  h.sp.look();return;
+ }
+ if(S.sel)say("Nothing there to use it on.");
+}
+function pos(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+cv.addEventListener('mousemove',e=>{mouse=pos(e);S.lastIn=performance.now()});
+cv.addEventListener('mousedown',e=>{const p=pos(e);if(e.button===2){S.sel=null;return}click(p.x,p.y)});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('keydown',e=>{S.lastIn=performance.now();if(e.key==='r'||e.key==='R')reset()});
+function reset(){S=fresh()}
+
+function wrapText(t,x,y,w,lh){
+ const words=t.split(' ');let line='';
+ for(const wd of words){const test=line+wd+' ';if(g.measureText(test).width>w&&line){g.fillText(line,x,y);y+=lh;line=wd+' '}else line=test}
+ g.fillText(line,x,y);
+}
+const COL={Fountain:'#5a6a7a','Trash can':'#555','Hot dog cart':'#7a6a4a','Lounge door':'#4a4a5a',Bouncer:'#7a4a4a',
+ 'Flower girl':'#7a5a6a',Stool:'#6a5a4a',Bartender:'#5a7a5a',Jukebox:'#6a4a7a','Locked door':'#4a3a3a','Back room':'#4a5a4a',
+ Crates:'#6a6a4a',Elevator:'#5a5a6a',Doorman:'#7a4a4a',Street:'#444',Bar:'#444'};
+const ROOMNAME={street:'Street outside the Lounge',bar:'Inside the Lounge',back:'Back room'};
+
+function frame(){
+ const now=performance.now();
+ if(!S.over&&now-S.lastIn<5000)S.active+=1/60;
+ g.clearRect(0,0,W,H);
+ // top: controls + story
+ g.fillStyle='#111';g.fillRect(0,0,W,50);
+ g.fillStyle='#ccc';g.font='12px sans-serif';
+ g.fillText("Mouse: click things to look/take/walk · click an item below, then a target to use it · right-click or click item again to put away · R restarts",8,15);
+ if(opt.story){g.fillStyle='#e8c872';g.font='bold 13px sans-serif';g.fillText(BEATS[Math.min(S.beat,3)],8,38)}
+ else{g.fillStyle='#777';g.font='13px sans-serif';g.fillText(ROOMNAME[S.room],8,38)}
+ // scene
+ g.fillStyle='#343434';g.fillRect(0,50,W,250);
+ g.fillStyle='#262626';g.fillRect(0,300,W,70);
+ g.fillStyle='#777';g.font='12px sans-serif';g.fillText(ROOMNAME[S.room],W-190,68);
+ const L=spots();const h=hit(mouse.x,mouse.y);
+ for(const s of L){
+  g.fillStyle=COL[s.n]||'#555';g.fillRect(...s.r);
+  g.strokeStyle=(h&&h.sp===s)?'#fff':'#222';g.lineWidth=(h&&h.sp===s)?3:1;g.strokeRect(...s.r);
+  g.fillStyle='#eee';g.font='12px sans-serif';g.textAlign='center';g.fillText(s.n,s.r[0]+s.r[2]/2,s.r[1]+s.r[3]/2+4);g.textAlign='left';
+ }
+ // Larry
+ g.fillStyle='#b9c97a';g.fillRect(S.room==='street'?10:W/2-15,250,26,50);g.fillStyle='#ddd';g.fillRect((S.room==='street'?10:W/2-15)+4,236,18,16);
+ // message
+ g.fillStyle='#111';g.fillRect(0,370,W,48);
+ g.fillStyle='#fff';g.font='14px sans-serif';wrapText(S.msg,10,390,W-20,18);
+ // inventory
+ g.fillStyle='#1a1a1a';g.fillRect(0,418,W,82);
+ g.fillStyle='#888';g.font='11px sans-serif';g.fillText("ITEMS",20,424+0);
+ for(let i=0;i<S.inv.length;i++){const r=invRect(i);
+  g.fillStyle=S.sel===S.inv[i]?'#8a7a2a':'#444';g.fillRect(...r);
+  g.strokeStyle=(h&&h.inv===S.inv[i])?'#fff':'#222';g.lineWidth=2;g.strokeRect(...r);
+  g.fillStyle='#fff';g.font='12px sans-serif';g.textAlign='center';g.fillText(S.inv[i],r[0]+r[2]/2,r[1]+r[3]/2+4);g.textAlign='left'}
+ // luck
+ g.fillStyle='#ccc';g.font='12px sans-serif';
+ g.fillText(opt.pen>0?"LUCK (wrong tries cost it)":"LUCK (wrong tries are free)",480,440);
+ for(let i=0;i<opt.luckMax;i++){g.fillStyle=i<S.luck?'#d6b84a':'#3a3a3a';g.fillRect(480+i*(Math.min(30,200/opt.luckMax)),452,Math.min(30,200/opt.luckMax)-4,18)}
+ // cursor with item
+ if(S.sel&&!S.over&&mouse.x>=0){g.fillStyle='#8a7a2a';g.fillRect(mouse.x+8,mouse.y+8,54,18);g.fillStyle='#fff';g.font='11px sans-serif';g.fillText(S.sel,mouse.x+12,mouse.y+21)}
+ else if(h&&!S.over&&mouse.x>=0&&h.sp){g.fillStyle='#000a';g.fillRect(mouse.x+10,mouse.y-22,g.measureText(h.sp.n).width+14,18);g.fillStyle='#fff';g.font='12px sans-serif';g.fillText(h.sp.n,mouse.x+16,mouse.y-9)}
+ cv.style.cursor=(h&&!S.over)?'pointer':'default';
+ // end curtain
+ if(S.over){
+  g.fillStyle='#000c';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.textAlign='center';
+  g.font='bold 26px sans-serif';
+  g.fillText(S.over==='won'?"Miss Penthouse smiles. THE END":"Out of luck. The Bouncer throws you out.",W/2,210);
+  g.font='15px sans-serif';
+  g.fillText("Time "+Math.round((now-S.t0)/1000)+" s · wrong tries "+S.wrong+" · luck left "+S.luck,W/2,245);
+  g.fillText("Press R to play again",W/2,280);g.textAlign='left';
+ }
+ requestAnimationFrame(frame);
+}
+// Click on the end curtain does nothing; R restarts.
+
+window.IGRUSHKA={
+ ruchki:[
+  {id:'luckMax',nazv:'Luck — how many wrong tries you can afford',min:1,max:12,shag:1,znach:6},
+  {id:'pen',nazv:'Luck lost per wrong try',min:0,max:3,shag:1,znach:1}
+ ],
+ vyklyuchateli:[
+  {id:'obstacles',nazv:'Bouncer and Doorman — people in the way',kirpich:'Obstacles',vkl:true},
+  {id:'locks',nazv:'Locked back-room door (needs the Key)',kirpich:'Conditional Passageways',vkl:true},
+  {id:'story',nazv:'Story captions — chapter line on top',kirpich:'Narration Structures',vkl:true},
+  {id:'cost',nazv:'Cost of wrong tries — Luck',kirpich:'Solution Uncertainty',vkl:true}
+ ],
+ ustanovit(id,v){
+  if(id==='luckMax'){const d=v-opt.luckMax;opt.luckMax=v;S.luck=Math.max(1,Math.min(v,S.luck+d))}
+  if(id==='pen'){opt.pen=v;opt._pen=v}
+ },
+ pereklyuchit(id,on){
+  if(id==='obstacles'){opt.obstacles=on;S.f.bouncer=on&&S.beat<1;S.f.doorman=on&&S.beat<3}
+  if(id==='locks'){opt.locks=on;if(!on)S.f.door=true;else if(S.beat<2)S.f.door=false}
+  if(id==='story')opt.story=on;
+  if(id==='cost'){opt.pen=on?Math.max(1,opt._pen||1):0;if(on)S.luck=Math.max(S.luck,1)}
+ },
+ sbros(){reset()},
+ poslednyaya:null
+};
+requestAnimationFrame(frame);
+</script></body></html>

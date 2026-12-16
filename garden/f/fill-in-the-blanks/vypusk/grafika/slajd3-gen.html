@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Кадр 3 витрины — Generate → PDF (08.10)</title>
+<style>
+  /* slajd3-gen (08.10, автор: «третий слайд вторит второму, это выглядит как-то глупо»): Generate в раскладке первого слайда — две колонки.
+     Слева — форма Generate крупно (стенд, живой код extension/, те же настройки, что ушли воркеру в принятом кадре slajd6-gen: A2 · 12–14 ·
+     Story · Medium · тема о Марко; снимок ×2 — varianty/slajd1-wiki-2026-10-08/gen_forma.mjs); стрелка «AI writes the text · ≈5 s» (замер
+     27.09/01.10 — как в slajd6-gen); справа — лист в окне просмотра PDF: НАСТОЯЩИЙ ответ воркера (syroe-gen/otvet-5.json, текст — из
+     slajd6-gen), вид Brackets, те же пропуски. Подпись — продолжение истории: «…or from a new text for your lesson».
+     Снять: PORT=8811 BUDGET=8000 bash snyat.sh "slajd3-gen.html?x=1" varianty/slajd1-wiki-2026-10-08/slajd3-gen.png 1280 800 */
+  :root{ --b1:#2f6b8f; --b2:#1d4a63; --green:#76d662 }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1280px;height:800px;overflow:hidden;background:linear-gradient(135deg,var(--b1) 0%,var(--b2) 100%);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff;position:relative}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,rgba(255,255,255,.10),transparent 60%)}
+  .cap{position:absolute;left:46px;bottom:36px;margin:0;font-size:58px;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .card{position:absolute;border-radius:14px;overflow:hidden;background:#efe7d6;box-shadow:0 26px 60px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.14)}
+  .card img{position:absolute;display:block}
+  .pv{position:absolute;border-radius:12px;overflow:hidden;background:#525659;box-shadow:0 26px 60px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.14)}
+  .pvt{height:36px;background:#dee1e6;position:relative}
+  .tab{position:absolute;left:8px;top:6px;height:30px;border-radius:10px 10px 0 0;background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;font-size:13px;color:#202124;white-space:nowrap;overflow:hidden}
+  .tab b{flex:none;width:16px;height:16px;border-radius:3px;background:#d93025;color:#fff;display:grid;place-items:center;font:700 8px/16px sans-serif}
+  .pvb{height:36px;background:#323639;color:#f1f3f4;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px;white-space:nowrap}
+  .pvb .nm{flex:1;overflow:hidden;text-overflow:ellipsis}
+  .pvb .pill{background:#191b1c;border-radius:4px;padding:1px 8px}
+  .pg{position:absolute;background:#fff;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .pg canvas{position:absolute;display:block}
+  .pg:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+  .ai{position:absolute;padding:9px 10px;border-radius:15px;background:rgba(255,255,255,.18);font-size:18px;line-height:1;font-weight:700;color:#fff;white-space:nowrap;z-index:7}
+  .arr{position:absolute;left:0;top:0;width:1280px;height:800px;pointer-events:none;overflow:visible;z-index:6}
+  .err{position:absolute;left:10px;top:10px;background:#c0392b;color:#fff;padding:6px 10px;font:14px/1.3 sans-serif;border-radius:6px;z-index:9}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script src="../../dist/unpacked-1.0.2-dev/formy.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/core.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/ttf.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/pdfout.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  function el(cls, css, html) { var d = document.createElement('div'); d.className = cls; if (css) d.style.cssText = css; if (html) d.innerHTML = html; document.body.appendChild(d); return d; }
+  function err(t) { el('err', '', t); }
+  window.__t = function () {}; window.__dur = 1;
+  var TITLE = "Marco's Day at the Zoo";
+  var P = ["Marco works at the city zoo. Every morning he arrives at six o'clock and checks all the animals. He feeds the lions first because they are very hungry! Then Marco waters the plants in the monkey house. The monkeys always follow him and make a lot of noise. Marco loves his job because he learns something new every day.",
+    "At lunchtime Marco eats with his friend Yuki. They discuss the animals and Yuki asks lots of questions. Marco explains how each animal behaves and what it eats. After lunch Marco cleans the bird cages and gives them fresh water. At five o'clock Marco leaves the zoo and goes home. He is tired but happy because he helps animals every single day."];
+  var HIDE = [['arrives', 'feeds', 'waters', 'learns'], ['eats', 'explains', 'cleans']];
+
+  // 1. форма Generate: снимок ×2 (1440×1100 css → 2880×2200); форма — css x 1066…1430, y 46…700 (вкладки входов — шапка панели)
+  var CROP = { x: 1066, y: 46, w: 364, h: 652 }, CARD = { x: 40, y: 34, h: 640 }, k = CARD.h / CROP.h, cw = Math.round(CROP.w * k);
+  var card = el('card', 'left:' + CARD.x + 'px;top:' + CARD.y + 'px;width:' + cw + 'px;height:' + CARD.h + 'px',
+    '<img src="varianty/slajd1-wiki-2026-10-08/gen-forma-2x.png" style="width:' + Math.round(1440 * k) + 'px;left:' + Math.round(-CROP.x * k) + 'px;top:' + Math.round(-CROP.y * k) + 'px">');
+
+  // 2. лист — настоящий код листа (сборка 1.0.2), вид Brackets (уровень 4), пропуски — те же, что поставила панель; крупная печать pt 18
+  var model = P.map(function (t, i) { var at = 0; return { text: t, gaps: HIDE[i].map(function (w) { var m = new RegExp('\\b' + w + '\\b').exec(t.slice(at)); if (!m) { err('нет: ' + w); return null; } var s0 = at + m.index; at = s0 + w.length; return [s0, s0 + w.length]; }).filter(Boolean) }; });
+  var o = { level: 4, clue: 'firstlen', extra: '', listen: false, title: TITLE, bank: 'off', bankForms: false, hint: 'none', baseBr: true, bankBase: false, src: '', levels: null };
+  var r = FIB.rungOpts(o, 4, false, 'firstlen', '');
+  ['bank', 'baseBr', 'hint', 'bankBase', 'extra', 'choice', 'root'].forEach(function (kk) { o[kk] = r[kk]; });
+  o.key = 'text'; o.styleKey = 'std'; o.bankPos = 'top'; o.markMode = 'shapes'; o.source = '';
+  o.styleOver = { font: 'sans', pt: 18, lead: 24 / 12.5 }; o.head = { name: true, klass: false, date: true }; o.example = true;
+  var d = FIB.pdfLayout(model, o, true);
+  var PV = { x: CARD.x + cw + 196, y: 34, h: 640 }; PV.w = 1244 - PV.x;   // просвет 196 — под стрелку и подпись «AI writes the text»
+  var pv = el('pv', 'left:' + PV.x + 'px;top:' + PV.y + 'px;width:' + PV.w + 'px;height:' + PV.h + 'px',
+    '<div class="pvt"><div class="tab" style="width:280px"><b>PDF</b><span>' + TITLE + '.pdf</span></div></div>' +
+    '<div class="pvb"><span>☰</span><span class="nm">' + TITLE + '.pdf</span><span class="pill">1</span><span>/ 1</span><span>⤓</span><span>⎙</span></div>');
+  var mx = 22, side = 12, top = 22, s = (PV.w - 2 * side) / (d.W - 2 * mx), R = 2, dpr = window.devicePixelRatio || 1;
+  var pg = document.createElement('div'); pg.className = 'pg';
+  pg.style.cssText = 'left:' + side + 'px;top:' + (72 + side) + 'px;width:' + (PV.w - 2 * side) + 'px;height:' + (PV.h - 72 - side + 4) + 'px';
+  var big = document.createElement('canvas'), cv = document.createElement('canvas'), cx;
+  big.width = Math.round(d.W * s * R); big.height = Math.round(d.H * s * R);
+  FIB.drawPdfPage(big.getContext('2d'), d, 0, s * R);
+  cv.width = Math.round(d.W * s * dpr); cv.height = Math.round(d.H * s * dpr);
+  cx = cv.getContext('2d'); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(big, 0, 0, cv.width, cv.height);
+  cv.style.width = Math.round(d.W * s) + 'px'; cv.style.height = Math.round(d.H * s) + 'px';
+  cv.style.left = Math.round(-mx * s) + 'px'; cv.style.top = Math.round(-top * s) + 'px';
+  pg.appendChild(cv); pv.appendChild(pg);
+
+  // 3. стрелка от кнопки «Write the text» к листу + «AI writes the text · ≈5 s» (замер 27.09 / 01.10)
+  var bx = CARD.x + cw, by = CARD.y + Math.round((652 - 26) * k), ex = PV.x - 6, ey = 300;   // ey — верх подписи; стрелка входит в лист ниже
+  var ey2 = 440;
+  var A = 'M' + (bx - 30) + ' ' + by + ' C ' + (bx + 90) + ' ' + by + ', ' + (ex - 80) + ' ' + (ey2 + 40) + ', ' + ex + ' ' + ey2;
+  var col = '#5fbf4b';
+  document.body.insertAdjacentHTML('beforeend', '<svg class="arr" viewBox="0 0 1280 800"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + col + '" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></marker></defs>' +
+    '<path d="' + A + '" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="' + A + '" fill="none" stroke="' + col + '" stroke-width="11" stroke-linecap="round" marker-end="url(#ah)"/></svg>');
+  el('ai', 'left:' + (bx + 22) + 'px;top:' + (ey - 2) + 'px;width:' + (PV.x - bx - 44) + 'px;white-space:normal;text-align:center;line-height:1.25', 'AI writes<br>the text<br><span style="opacity:.75">≈ 5 s</span>');
+
+  document.body.insertAdjacentHTML('beforeend', '<h1 class="cap">…or from a new text for your lesson</h1>');
+  var im = card.querySelector('img'); if (im.complete) window.__ready = true; else im.onload = function () { window.__ready = true; };
+})();
+</script>
+</body>
+</html>

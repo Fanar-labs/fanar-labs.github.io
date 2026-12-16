@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 900" width="1240" height="900" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<rect width="1240" height="900" fill="#FBF9F4"/>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d6656"/></marker></defs>
+<text x="30" y="44" font-size="26" font-weight="700" fill="#1f2a24">Карточка игровой лаборатории на fanarlabs.com — скелет</text>
+<text x="30" y="72" font-size="15" fill="#5c5648">Где живут играбельные прототипы: своя карточка в разделе «Games and simulations» и своя страница. Пока без вёрстки — смысл и порядок блоков.</text>
+<text x="30" y="118" font-size="13" font-weight="700" fill="#8a8270" text-anchor="start">ГЛАВНАЯ fanarlabs.com · раздел «Games and simulations»</text>
+<rect x="30" y="132" width="280" height="112" rx="12" fill="#e2f0d8" stroke="#4fa83a" stroke-width="3"/>
+<text x="46" y="162" font-size="17" font-weight="700" fill="#1f2a24" text-anchor="start">Game &amp; Sim Lab</text>
+<text x="294" y="162" font-size="11" font-weight="700" fill="#4fa83a" text-anchor="end">НОВАЯ</text>
+<text x="46" y="190" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">дизайнер игр + прототипы,</text>
+<text x="46" y="210" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">в которые можно сыграть</text>
+<rect x="330" y="132" width="280" height="112" rx="12" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>
+<text x="346" y="162" font-size="17" font-weight="700" fill="#1f2a24" text-anchor="start">Foton</text>
+<text x="594" y="162" font-size="11" font-weight="700" fill="#8a8270" text-anchor="end">есть</text>
+<text x="346" y="190" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">тихая пиксельная игра,</text>
+<text x="346" y="210" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">первая глава</text>
+<rect x="630" y="132" width="280" height="112" rx="12" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>
+<text x="646" y="162" font-size="17" font-weight="700" fill="#1f2a24" text-anchor="start">Evolution simulator</text>
+<text x="894" y="162" font-size="11" font-weight="700" fill="#8a8270" text-anchor="end">есть</text>
+<text x="646" y="190" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">существа без правил,</text>
+<text x="646" y="210" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">отбор смертью</text>
+<rect x="930" y="132" width="280" height="112" rx="12" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>
+<text x="946" y="162" font-size="17" font-weight="700" fill="#1f2a24" text-anchor="start">Game deconstructions</text>
+<text x="1194" y="162" font-size="11" font-weight="700" fill="#8a8270" text-anchor="end">есть · RU</text>
+<text x="946" y="190" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">Papers, Please и Beholder</text>
+<text x="946" y="210" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">по слоям</text>
+<path d="M170 248 V 296" stroke="#4fa83a" stroke-width="3" fill="none" marker-end="url(#m)"/>
+<text x="186" y="280" font-size="13" font-weight="400" fill="#3f7a2c" text-anchor="start">щелчок → страница лаборатории</text>
+<rect x="30" y="300" width="820" height="570" rx="16" fill="#fff" stroke="#4fa83a" stroke-width="3"/>
+<text x="54" y="336" font-size="13" font-weight="700" fill="#3f7a2c" text-anchor="start">СТРАНИЦА  fanarlabs.com/projects/game-lab</text>
+<rect x="54" y="352" width="772" height="88" rx="10" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="2"/>
+<text x="72" y="380" font-size="16" font-weight="700" fill="#1f2a24" text-anchor="start">1 · Что это</text>
+<text x="72" y="404" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Одна строка: инструмент, который из рецепта игровых паттернов собирает серый прототип, —</text>
+<text x="72" y="424" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">и сами прототипы. Плюс полка разборов: из разбора родился первый прототип.</text>
+<rect x="54" y="452" width="772" height="96" rx="10" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="2"/>
+<text x="72" y="480" font-size="16" font-weight="700" fill="#1f2a24" text-anchor="start">2 · Как это работает</text>
+<text x="72" y="504" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Ролик generator-tour-2 (уже снят для поста) + четыре шага списком:</text>
+<text x="72" y="524" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">рецепт из 623 паттернов → ИИ собирает v1 → играю и говорю ассистенту, что почувствовал → v2.</text>
+<rect x="54" y="560" width="772" height="176" rx="10" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="2"/>
+<text x="72" y="588" font-size="16" font-weight="700" fill="#1f2a24" text-anchor="start">3 · Сыграть в прототипы</text>
+<rect x="54" y="748" width="772" height="100" rx="10" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="2"/>
+<text x="72" y="776" font-size="16" font-weight="700" fill="#1f2a24" text-anchor="start">4 · Откуда прототипы</text>
+<text x="72" y="800" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Разбор Beholder (RU) ↔ его прототип; связи каталога паттернов (Björk &amp; Holopainen).</text>
+<text x="72" y="820" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Дизайнер — локальный, не выкладывается: на странице его устройство, не он сам.</text>
+<rect x="72" y="600" width="234" height="120" rx="10" fill="#fff" stroke="#2f6b8f" stroke-width="2"/>
+<rect x="84" y="612" width="82" height="58" rx="6" fill="#2a2a2a" stroke="#2a2a2a" stroke-width="1"/>
+<text x="125" y="646" font-size="11" font-weight="400" fill="#c9d0dc" text-anchor="middle">кадр</text>
+<text x="176" y="630" font-size="12.5" font-weight="700" fill="#1f2a24" text-anchor="start">Deconstruction —</text>
+<text x="176" y="648" font-size="12.5" font-weight="700" fill="#1f2a24" text-anchor="start">Beholder · v2</text>
+<text x="176" y="666" font-size="12" font-weight="400" fill="#5c5648" text-anchor="start">узнаётся ли Beholder?</text>
+<rect x="84" y="682" width="210" height="26" rx="7" fill="#2f6b8f" stroke="#2f6b8f" stroke-width="1"/>
+<text x="189" y="700" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">▶ Play</text>
+<rect x="324" y="600" width="234" height="120" rx="10" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="441" y="652" font-size="13" font-weight="400" fill="#8a8270" text-anchor="middle">следующий прототип —</text>
+<text x="441" y="672" font-size="13" font-weight="400" fill="#8a8270" text-anchor="middle">только какие выберешь</text>
+<rect x="576" y="600" width="234" height="120" rx="10" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="693" y="652" font-size="13" font-weight="400" fill="#8a8270" text-anchor="middle">…</text>
+<rect x="890" y="300" width="320" height="250" rx="16" fill="#0b1020" stroke="#2f6b8f" stroke-width="3"/>
+<text x="910" y="334" font-size="13" font-weight="700" fill="#9fb3d1" text-anchor="start">СТРАНИЦА ИГРЫ  /play/…-v2/</text>
+<rect x="906" y="348" width="288" height="26" rx="4" fill="#151b2b" stroke="#151b2b" stroke-width="1"/>
+<text x="916" y="366" font-size="12" font-weight="700" fill="#fff" text-anchor="start">Beholder v2 · a grey prototype</text>
+<text x="1186" y="366" font-size="11" font-weight="400" fill="#9fb3d1" text-anchor="end">Game &amp; Sim Lab ↗</text>
+<rect x="906" y="384" width="288" height="144" rx="4" fill="#1a1a1a" stroke="#333" stroke-width="1"/>
+<text x="1050" y="460" font-size="13" font-weight="400" fill="#888" text-anchor="middle">игра во весь экран</text>
+<path d="M296 696 C 620 790, 820 640, 900 520" stroke="#2f6b8f" stroke-width="3" fill="none" marker-end="url(#m)"/>
+<path d="M906 361 H 856" stroke="#9fb3d1" stroke-width="2" fill="none" stroke-dasharray="5 4" marker-end="url(#m)"/>
+<text x="1050" y="546" font-size="11" font-weight="400" fill="#9fb3d1" text-anchor="middle">строка сверху ведёт назад, на страницу лаборатории</text>
+<rect x="890" y="600" width="320" height="118" rx="12" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>
+<text x="910" y="630" font-size="13" font-weight="700" fill="#8a8270" text-anchor="start">ПОСТ в LinkedIn</text>
+<text x="910" y="656" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">видео партии — в самом посте;</text>
+<text x="910" y="676" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">ссылка на /play/… — первым</text>
+<text x="910" y="696" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">комментарием</text>
+<path d="M1050 596 V 556" stroke="#6d6656" stroke-width="2" fill="none" marker-end="url(#m)"/>
+<rect x="890" y="742" width="320" height="128" rx="12" fill="#fffbe8" stroke="#e2d49a" stroke-width="2"/>
+<text x="910" y="770" font-size="13" font-weight="700" fill="#8a6d1a" text-anchor="start">РЕШАЕШЬ ТЫ</text>
+<text x="910" y="794" font-size="13" font-weight="400" fill="#1f2a24" text-anchor="start">• имя: Game &amp; Sim Lab (как в коде</text>
+<text x="922" y="812" font-size="13" font-weight="400" fill="#1f2a24" text-anchor="start">и на странице игры) или своё</text>
+<text x="910" y="836" font-size="13" font-weight="400" fill="#1f2a24" text-anchor="start">• Foton и стенд — свои карточки</text>
+<text x="922" y="854" font-size="13" font-weight="400" fill="#1f2a24" text-anchor="start">рядом или внутри лаборатории</text>
+</svg>

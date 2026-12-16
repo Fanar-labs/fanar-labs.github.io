@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 368" role="img">
+<title>Карта рынка оболочек для оживления ИИ — по цене и открытости</title>
+<desc>Робо-оболочки по ценовым уровням (до 150, 250-500, 1-3К, 3К+ долларов) и по открытости: открытые (можно влить свой ИИ), закрытые (витрина рынка) и киты для сборки.</desc>
+<style>
+text{font-family:'Anthropic Sans',system-ui,sans-serif}
+.tt{font-size:14px;font-weight:500}
+.ss{font-size:12px;font-weight:400}
+</style>
+<rect x="40" y="30" width="110" height="64" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="tt" x="95" y="62" fill="#444441" text-anchor="middle" dominant-baseline="central">≤ $150</text>
+<rect x="165" y="45" width="132" height="34" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="ss" x="231" y="62" fill="#633806" text-anchor="middle" dominant-baseline="central">Elegoo Smart Car</text>
+<rect x="309" y="45" width="72" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="345" y="62" fill="#04342C" text-anchor="middle" dominant-baseline="central">PiCar-X</text>
+<rect x="393" y="45" width="96" height="34" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="ss" x="441" y="62" fill="#633806" text-anchor="middle" dominant-baseline="central">ESP32-киты</text>
+<rect x="40" y="106" width="110" height="64" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="tt" x="95" y="138" fill="#444441" text-anchor="middle" dominant-baseline="central">$250–500</text>
+<rect x="165" y="121" width="100" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="215" y="138" fill="#04342C" text-anchor="middle" dominant-baseline="central">Reachy Mini</text>
+<rect x="277" y="121" width="58" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="306" y="138" fill="#04342C" text-anchor="middle" dominant-baseline="central">Petoi</text>
+<rect x="347" y="121" width="48" height="34" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text class="ss" x="371" y="138" fill="#4A1B0C" text-anchor="middle" dominant-baseline="central">EMO</text>
+<rect x="407" y="121" width="58" height="34" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text class="ss" x="436" y="138" fill="#4A1B0C" text-anchor="middle" dominant-baseline="central">ElliQ</text>
+<rect x="477" y="121" width="110" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="532" y="138" fill="#04342C" text-anchor="middle" dominant-baseline="central">SO-101 рука</text>
+<rect x="40" y="182" width="110" height="64" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="tt" x="95" y="214" fill="#444441" text-anchor="middle" dominant-baseline="central">$1–3K</text>
+<rect x="165" y="197" width="74" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="202" y="214" fill="#04342C" text-anchor="middle" dominant-baseline="central">Go2 Air</text>
+<rect x="251" y="197" width="76" height="34" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="ss" x="289" y="214" fill="#633806" text-anchor="middle" dominant-baseline="central">MarsCat</text>
+<rect x="339" y="197" width="52" height="34" rx="6" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text class="ss" x="365" y="214" fill="#4A1B0C" text-anchor="middle" dominant-baseline="central">Aibo</text>
+<rect x="403" y="197" width="84" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="445" y="214" fill="#04342C" text-anchor="middle" dominant-baseline="central">CyberDog</text>
+<rect x="499" y="197" width="52" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="525" y="214" fill="#04342C" text-anchor="middle" dominant-baseline="central">Temi</text>
+<rect x="40" y="258" width="110" height="64" rx="8" fill="#F1EFE8" stroke="#888780" stroke-width="0.5"/>
+<text class="tt" x="95" y="290" fill="#444441" text-anchor="middle" dominant-baseline="central">$3K+</text>
+<rect x="165" y="273" width="80" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="205" y="290" fill="#04342C" text-anchor="middle" dominant-baseline="central">Go2 EDU</text>
+<rect x="257" y="273" width="96" height="34" rx="6" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="305" y="290" fill="#04342C" text-anchor="middle" dominant-baseline="central">Unitree G1</text>
+<text class="ss" x="365" y="290" fill="#888780" text-anchor="start" dominant-baseline="central">предел шкалы</text>
+<rect x="40" y="338" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="60" y="345" fill="#888780" text-anchor="start" dominant-baseline="central">оживить своим ИИ</text>
+<rect x="250" y="338" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text class="ss" x="270" y="345" fill="#888780" text-anchor="start" dominant-baseline="central">закрытый (витрина)</text>
+<rect x="470" y="338" width="14" height="14" rx="3" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+<text class="ss" x="490" y="345" fill="#888780" text-anchor="start" dominant-baseline="central">кит / собрать</text>
+</svg>

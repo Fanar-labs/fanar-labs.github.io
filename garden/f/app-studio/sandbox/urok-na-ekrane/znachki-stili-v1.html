@@ -1,0 +1,147 @@
+<title>Greeting Picture Styles</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&family=Lexend:wght@500..700&family=Playpen+Sans:wght@500..700&display=swap">
+<style>
+:root{--bg:#f4f1ea;--fg:#2a2620;--muted:#6f675b;--card:#fffdf8;--line:#ddd5c6;--acc:#c2560a;
+  --board:#f2f7f4;--ink:#0f382d;--d:#cb5a00;--skin:#f0bf8c;--skin2:#a86c43;--hair:#3b2a20;--sh1:#ef8a3c;--sh2:#4f97cf;--glb:#7cc4a4;--pen:#3d3a36;
+  --f-text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--f-head:"Bricolage Grotesque","Inter",system-ui,sans-serif;--f-board:"Lexend","Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1916;--fg:#efe9df;--muted:#a79e90;--card:#24211d;--line:#3a352e;--acc:#f0a35e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1b1916;--fg:#efe9df;--muted:#a79e90;--card:#24211d;--line:#3a352e;--acc:#f0a35e;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-text)}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:800 clamp(26px,4vw,38px)/1.1 var(--f-head);margin:0 0 8px;text-wrap:balance}
+.lede{max-width:68ch;color:var(--muted);margin:0 0 6px}
+.ver{font:600 12px/1 var(--f-text);color:var(--muted);letter-spacing:.06em;margin:0 0 22px}
+section.st{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;margin:0 0 18px}
+.sh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+.sh .k{font:800 22px/1 var(--f-head);color:var(--acc)}
+.sh h2{font:700 20px/1.2 var(--f-head);margin:0}
+.sh button{margin-left:auto;font:600 13px/1 var(--f-text);padding:8px 14px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);cursor:pointer}
+.sh button:hover{background:var(--acc);color:var(--card)}
+.why{margin:0 0 14px;color:var(--muted);max-width:80ch;font-size:14px}
+.why b{color:var(--fg);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+figure{margin:0;min-width:0}
+.mb{aspect-ratio:16/8;max-width:100%;background:var(--board);border-radius:10px;border:6px solid #b98f5b;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06);display:flex;align-items:center;gap:4%;padding:0 5%;overflow:hidden}
+.mb svg{width:40%;height:auto;flex:none;overflow:visible}
+.mb p{margin:0;font:700 clamp(17px,2.6vw,27px)/1.15 var(--f-board);color:var(--ink);min-width:0}
+figcaption{font:600 13px/1.3 var(--f-text);color:var(--muted);margin-top:7px}
+.note{border-left:3px solid var(--acc);padding:4px 0 4px 14px;margin:24px 0 0;color:var(--muted);max-width:80ch;font-size:14px}
+
+/* ── the four styles: one drawing, four looks ── */
+svg .ac{fill:none;stroke:var(--d);stroke-width:3.5;stroke-linecap:round}
+svg .eye{fill:var(--ink)} svg .mouth{fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round}
+svg .tx{font:700 15px var(--f-board);fill:var(--ink);text-anchor:middle}
+/* A — line */
+.st-line :is(.sk,.s1,.s2,.bub,.glb){fill:none;stroke:var(--d);stroke-width:4;stroke-linejoin:round}
+.st-line :is(.a1,.a2,.mer){fill:none;stroke:var(--d);stroke-width:4;stroke-linecap:round}
+.st-line .hd{display:none}
+.st-line .tx{fill:var(--d)}
+/* B — color */
+.st-color .sk{fill:var(--skin);stroke:var(--ink);stroke-width:2.4}
+.st-color .sk.b{fill:var(--skin2)}
+.st-color .hd{fill:var(--hair)}
+.st-color .s1{fill:var(--sh1);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.st-color .s2{fill:var(--sh2);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.st-color .a1{fill:none;stroke:var(--sh1);stroke-width:9;stroke-linecap:round}
+.st-color .a2{fill:none;stroke:var(--sh2);stroke-width:9;stroke-linecap:round}
+.st-color .bub{fill:#fff;stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.st-color .glb{fill:var(--glb);stroke:var(--ink);stroke-width:2.4}
+.st-color .mer{fill:none;stroke:var(--ink);stroke-width:2;opacity:.7}
+/* C — pencil */
+.st-pencil .pg{filter:url(#pencil)}
+.st-pencil :is(.sk,.s1,.s2,.bub,.glb,.hd){stroke:var(--pen);stroke-width:2.6;stroke-linejoin:round}
+.st-pencil .sk,.st-pencil .bub{fill:none}
+.st-pencil .s1{fill:url(#hatch1)} .st-pencil .s2{fill:url(#hatch2)} .st-pencil .glb{fill:url(#hatch2)} .st-pencil .hd{fill:url(#hatch3)}
+.st-pencil :is(.a1,.a2,.mer){fill:none;stroke:var(--pen);stroke-width:2.8;stroke-linecap:round}
+.st-pencil .ac{stroke:var(--pen);stroke-width:2.4}
+.st-pencil :is(.eye){fill:var(--pen)} .st-pencil .mouth{stroke:var(--pen)}
+.st-pencil .tx{fill:var(--pen);font-family:"Playpen Sans",var(--f-board)}
+/* D — line that moves: twice when shown, then still; ▶ plays again */
+.st-anim :is(.sk,.s1,.s2,.bub,.glb){fill:none;stroke:var(--d);stroke-width:4;stroke-linejoin:round}
+.st-anim :is(.a1,.a2,.mer){fill:none;stroke:var(--d);stroke-width:4;stroke-linecap:round}
+.st-anim .hd{display:none} .st-anim .tx{fill:var(--d)}
+.mv{transform-box:view-box}
+.st-anim .go .wave{animation:wave .7s ease-in-out 4 alternate}
+@keyframes wave{from{transform:rotate(0)}to{transform:rotate(-24deg)}}
+.st-anim .go .bl{animation:bl 1.3s ease-in-out 2}
+.st-anim .go .br{animation:br 1.3s ease-in-out 2}
+@keyframes bl{0%,100%{transform:translateX(0)}35%,60%{transform:translateX(-12px)}}
+@keyframes br{0%,100%{transform:translateX(0)}35%,60%{transform:translateX(12px)}}
+.spark{opacity:1}
+.st-anim .go .spark{animation:spark 1.3s ease-in-out 2}
+@keyframes spark{0%,30%,62%{opacity:0}5%,100%{opacity:1}}
+.st-anim .go .shL{animation:shL .45s ease-in-out 6 alternate}
+.st-anim .go .shR{animation:shR .45s ease-in-out 6 alternate}
+@keyframes shL{to{transform:rotate(-7deg)}} @keyframes shR{to{transform:rotate(7deg)}}
+.st-anim .go .pop{animation:pop 1.4s cubic-bezier(.3,1.5,.5,1) 2}
+@keyframes pop{0%{transform:scale(.2);opacity:0}25%{transform:scale(1);opacity:1}100%{transform:scale(1);opacity:1}}
+.st-anim .go .spin{animation:spin 1.4s linear 2}
+@keyframes spin{0%{transform:scaleX(1)}50%{transform:scaleX(.15)}100%{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.st-anim .go *{animation:none!important}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter>
+  <pattern id="hatch1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><path d="M0 3h6" stroke="#c96a2b" stroke-width="1.6"/></pattern>
+  <pattern id="hatch2" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><path d="M0 3h6" stroke="#3d78a8" stroke-width="1.6"/></pattern>
+  <pattern id="hatch3" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(60)"><path d="M0 2h4" stroke="#3d3a36" stroke-width="1.4"/></pattern>
+</svg>
+
+<div class="wrap">
+  <h1>Стиль картинок у приветствий</h1>
+  <p class="lede">Четыре приветствия, каждое в четырёх стилях. Картинка рисует само действие — машет, кулачок к кулачку, рукопожатие, «¡Hola!» — и стоит рядом со словами, как на доске для K–2. Выбери стиль; можно смешать (например, цвет + движение).</p>
+  <p class="ver">v1 · 27.11 · разбор: dizajn/2026-11-27-kartinki-po-vozrastam.md</p>
+  <div id="styles"></div>
+  <p class="note">Для 6–8 классов фигурок не будет ни в каком стиле — там нейтральный значок или только текст (учителя пишут, что старшим нельзя «babyish»). Для 3–5 картинка становится мельче, как подсказка. Системных эмодзи нет нигде: на разных устройствах они выглядят по-разному и читаются двояко.</p>
+</div>
+
+<script>
+(() => {
+  const fig = (cx, s, face) => `<path class="${s}" d="M${cx - 17} 112 L${cx - 17} 76 Q${cx - 17} 60 ${cx} 60 Q${cx + 17} 60 ${cx + 17} 76 L${cx + 17} 112 Z"/>`
+    + `<circle class="sk${s === 's2' ? ' b' : ''}" cx="${cx}" cy="38" r="14"/><path class="hd" d="M${cx - 14} 36 A14 14 0 0 1 ${cx + 14} 36 Q${cx} 29 ${cx - 14} 36 Z"/>`
+    + (face ? `<circle class="eye" cx="${cx - 5}" cy="37" r="1.9"/><circle class="eye" cx="${cx + 5}" cy="37" r="1.9"/><path class="mouth" d="M${cx - 6} 43 Q${cx} 49 ${cx + 6} 43"/>` : '');
+  const SC = [
+    {name: 'Mood wave', line: 'Your name + a wave. Show how you feel!', svg:
+      fig(70, 's1', true)
+      + `<path class="a1" d="M57 70 Q47 86 51 100"/><circle class="sk" cx="51" cy="103" r="5.5"/>`
+      + `<g class="mv wave" style="transform-origin:84px 68px"><path class="a1" d="M84 68 Q101 60 105 42"/><circle class="sk" cx="105" cy="38" r="6.5"/>`
+      + `<path class="ac" d="M116 30 q6 8 0 16"/><path class="ac" d="M123 25 q9 13 0 26"/></g>`},
+    {name: 'Weekend word · fist bump', line: 'Fist bump: “Good morning, ___!”', svg:
+      fig(38, 's1', false) + fig(122, 's2', false)
+      + `<g class="mv bl"><path class="a1" d="M51 72 Q62 66 69 68"/><rect class="sk" x="68" y="61" width="12" height="13" rx="4"/></g>`
+      + `<g class="mv br"><path class="a2" d="M109 72 Q98 66 91 68"/><rect class="sk b" x="80" y="61" width="12" height="13" rx="4"/></g>`
+      + `<g class="spark"><path class="ac" d="M80 52 v-9"/><path class="ac" d="M71 55 l-6 -6"/><path class="ac" d="M89 55 l6 -6"/></g>`},
+    {name: 'Handshake menu', line: '“Good morning, ___!” — and shake hands', svg:
+      fig(38, 's2', false) + fig(122, 's1', false)
+      + `<g class="mv shL" style="transform-origin:51px 72px"><path class="a2" d="M51 72 Q64 78 74 78"/></g>`
+      + `<g class="mv shR" style="transform-origin:109px 72px"><path class="a1" d="M109 72 Q96 78 86 78"/><ellipse class="sk" cx="80" cy="78" rx="10" ry="6.5"/></g>`},
+    {name: 'Hello around the world', line: '¡Hola, ___! (Spanish)', svg:
+      fig(46, 's1', false)
+      + `<path class="a1" d="M33 72 Q25 88 29 100"/><circle class="sk" cx="29" cy="103" r="5.5"/><path class="a1" d="M59 72 Q66 84 70 92"/><circle class="sk" cx="71" cy="95" r="5.5"/>`
+      + `<g class="mv pop" style="transform-origin:84px 50px"><path class="bub" d="M84 14 h52 a12 12 0 0 1 12 12 v10 a12 12 0 0 1 -12 12 h-38 l-12 10 v-10 h-2 a12 12 0 0 1 -12 -12 v-10 a12 12 0 0 1 12 -12 z"/><text class="tx" x="111" y="37">¡Hola!</text></g>`
+      + `<circle class="glb" cx="124" cy="96" r="19"/><g class="mv spin" style="transform-origin:124px 96px"><ellipse class="mer" cx="124" cy="96" rx="8" ry="19"/></g><path class="mer" d="M105 96 h38 M108 86 q16 5 32 0 M108 106 q16 -5 32 0"/>`}
+  ];
+  const ST = [
+    {k: 'A', cls: 'st-line', name: 'Линия — как сейчас', why: '<b>Самый отвлечённый вид:</b> по руководству о визуальных опорах контурный рисунок стоит на ступень раньше слова. Чисто и спокойно, но малыш может не узнать действие.'},
+    {k: 'B', cls: 'st-color', name: 'Цветной рисунок', why: '<b>Конкретнее для тех, кто ещё не читает</b> и учит английский (цветной рисунок — ступень понятнее контура). Разные цвета кожи и одежды. Риск — пестрота, если картинок много.'},
+    {k: 'C', cls: 'st-pencil', name: 'Карандаш', why: '<b>Рисованный от руки</b>, тёплый, как твой «Фотон». Это вкус, не опора из разбора. В коде — набросок; для сайта можно нарисовать генератором по этому скелету.'},
+    {k: 'D', cls: 'st-anim', name: 'Линия + движение', why: '<b>Движение — только там, где оно и есть задание:</b> анимация сильно выигрывает, когда учит действию руками. Играет дважды, когда часть открывается, потом стоит. ▶ — ещё раз.', play: true}
+  ];
+  const box = document.getElementById('styles');
+  ST.forEach(st => {
+    const sec = document.createElement('section'); sec.className = 'st ' + st.cls;
+    sec.innerHTML = `<div class="sh"><span class="k">${st.k}</span><h2>${st.name}</h2>${st.play ? '<button type="button">▶ Play</button>' : ''}</div><p class="why">${st.why}</p>`
+      + `<div class="grid">${SC.map(s => `<figure><div class="mb"><svg viewBox="0 0 160 124" role="img" aria-label="${s.name}"><g class="pg">${s.svg}</g></svg><p>${s.line}</p></div><figcaption>${s.name}</figcaption></figure>`).join('')}</div>`;
+    box.append(sec);
+    if (st.play) {
+      const play = () => sec.querySelectorAll('svg').forEach(v => { v.classList.remove('go'); void v.getBoundingClientRect(); v.classList.add('go'); });
+      sec.querySelector('button').addEventListener('click', play);
+      sec.querySelectorAll('.mb').forEach(m => m.addEventListener('click', () => { const v = m.querySelector('svg'); v.classList.remove('go'); void v.getBoundingClientRect(); v.classList.add('go'); }));
+      try { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { play(); io.disconnect(); } }, {threshold: .4}); io.observe(sec); } catch (e) { play(); }
+    }
+  });
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

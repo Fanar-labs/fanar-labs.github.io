@@ -1,0 +1,39 @@
+/* ══ v4.16 (01.12, the author's scenario «учитель физкультуры с нуля»): Topic and Focus are named; ✨ Write the board is the orange
+     pill; the chips are ready sets; Empty board is a button and asks first; a square and the final have «About what?» + ✨ Write ══ */
+.tbar{align-items:flex-end}
+.tbar .tin{flex-direction:column;gap:2px}
+.tbar .tin .tfl{font:700 max(10.5px,calc(var(--u)*1.75))/1.1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;color:var(--c);opacity:.6;padding-left:2px}
+.tbar #topicAI{width:auto;padding:0 calc(var(--u)*2.6);border-radius:999px;background:var(--marker);color:#fff;font:800 max(14px,calc(var(--u)*2.6))/1 var(--f-text);
+  box-shadow:0 3px 0 var(--marker-edge);white-space:nowrap;transition:box-shadow .2s}
+.tbar #topicAI:hover,.tbar #topicAI:focus-visible{background:color-mix(in srgb,var(--marker) 88%,#fff)}
+.tbar #topicAI:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--marker-edge)}
+.tbar #topicAI.want{box-shadow:0 3px 0 var(--marker-edge),0 0 0 max(4px,calc(var(--u)*.8)) color-mix(in srgb,var(--marker) 38%,transparent)}
+.tbar .tlab{font:700 max(10.5px,calc(var(--u)*1.75))/1.1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;color:var(--c);opacity:.6;align-self:center;margin-right:calc(var(--u)*.4)}
+.tbar .tchips{margin-left:0;align-items:center}
+.tbar #tClear{font-weight:800;opacity:1;text-decoration:none;background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:999px;padding:calc(var(--u)*.7) calc(var(--u)*1.7)}
+.tbar #tClear:hover,.tbar #tClear[aria-expanded="true"]{background:color-mix(in srgb,var(--c) 22%,transparent)}
+.tbar .tmore{position:relative;align-self:center;order:4;margin-left:auto}   /* Your questions · Empty board — on the first line, the ready sets get the whole second one */
+.tbar .tchips{order:5;flex:1 1 100%}
+/* Empty board? — asks first */
+.empc{position:absolute;z-index:8;right:0;top:calc(100% + 8px);width:max-content;max-width:280px;background:#fffdf7;color:#16201c;border-radius:12px;padding:12px 14px;
+  box-shadow:0 12px 32px -10px rgba(0,0,0,.5);font:600 14px/1.35 var(--f-text)}
+.empc[hidden]{display:none}
+.empc p{margin:0 0 10px}
+.empc small{display:block;font-weight:500;font-size:12.5px;opacity:.7;margin-top:2px}
+.empc .eb{display:flex;gap:8px}
+.empc button{border:0;border-radius:999px;padding:8px 14px;font:800 13.5px/1 var(--f-text);cursor:pointer}
+.empc .yes{background:#16201c;color:#fff}
+.empc .no{background:#eef2ef;color:#16201c}
+.empc button:focus-visible{outline:2px solid var(--marker);outline-offset:2px}
+/* «About what?» + ✨ Write — the field of a category, a square, the final */
+.cellpop .ask{flex-wrap:wrap;gap:4px 6px}
+.cellpop .ask .askl{flex:1 1 100%;font:700 11px/1.2 var(--f-text);letter-spacing:.05em;text-transform:uppercase;color:#55625c}
+.cellpop .askin{border-style:solid}
+.cellpop .askb{background:var(--marker);color:#fff;font:800 13.5px/1 var(--f-text);padding:9px 12px;border-radius:999px;box-shadow:0 2px 0 var(--marker-edge);white-space:nowrap}
+.cellpop .askb:hover{background:color-mix(in srgb,var(--marker) 88%,#fff)}
+.cellpop .qr .bt button:disabled{opacity:.3;cursor:default}
+@media (max-width:900px){
+  .tbar .tlab{display:none}
+  .tbar #topicAI{flex:1 1 auto}
+  .tbar .tmore{margin-left:auto}
+}

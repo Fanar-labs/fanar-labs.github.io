@@ -1,0 +1,362 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1778" width="1800" height="1778">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#111111"/></marker></defs>
+<rect width="1800" height="1778" fill="#ffffff"/>
+<text x="48" y="46" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">GAME PROTOTYPER  ·  ЯДРО (CORE)  ·  МОДЕЛЬ</text>
+<text x="48" y="98" font-size="46" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Ядро игры — пара «действие + чувство»</text>
+<text x="48" y="134" font-size="17" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">До игры машина строит догадку, как одно ведёт к другому. Версия проверяет её в игре. После «yes» автор записывает пару — это и есть ядро.</text>
+<text x="48" y="162" font-size="14" font-weight="400" fill="#767676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Пример — вор, стражник и ключ.   ✅ есть в источнике   ·   🔶 наше прочтение или вывод   ·   🎨 наше решение   ·   наведи на строку — откуда она</text>
+<rect x="48" y="182" width="1704" height="4" fill="#111111"/>
+<text x="48" y="236" font-size="34" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">1</text>
+<text x="84" y="222" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Что такое ядро</text>
+<text x="84" y="242" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">две половины — и откуда каждая</text>
+<g><title>Действие — глагол, который игрок повторяет. В машине — ✋ в столбце procedures (Фуллертон, formal elements: procedures — «что делают руки» ✅). Форма ядра берёт его текст отсюда же.</title>
+<rect x="48" y="268" width="400" height="150" fill="transparent"/>
+<text x="48" y="284" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">ACTION · ДЕЙСТВИЕ</text>
+<text x="48" y="314" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«sneak past the guard</text>
+<text x="48" y="339" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">from shadow to shadow»</text>
+<text x="48" y="376" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">глагол, который игрок повторяет снова и снова;</text>
+<text x="48" y="394" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">берётся из ✋ в машине — столбец procedures,</text>
+<text x="48" y="412" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«что делают руки» (Фуллертон ✅)</text>
+</g>
+<text x="470" y="334" font-size="40" font-weight="300" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">+</text>
+<g><title>Чувство — свободный текст автора. Форма «✎ write down the core» подставляет в поле FEELING момент из его ответа после раунда; его можно переписать. Наше решение 21.10 🎨.</title>
+<rect x="520" y="268" width="380" height="150" fill="transparent"/>
+<text x="520" y="284" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">FEELING · ЧУВСТВО</text>
+<text x="520" y="314" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«I hold my breath</text>
+<text x="520" y="339" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">when he turns»</text>
+<text x="520" y="376" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">своими словами, из заметки после раунда,</text>
+<text x="520" y="394" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">а не пункт из списка: форма ядра</text>
+<text x="520" y="412" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">подставляет твой момент 🎨</text>
+</g>
+<text x="916" y="334" font-size="40" font-weight="300" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">=</text>
+<g><title>Шрайбер, урок 3 (Formal Elements of Games): «Core — одно повторяемое действие, оно же главное удовольствие» ✅ — remeslo/kurs-shrajbera.md. Термин core mechanic — Сален и Циммерман, «Rules of Play» (2004); в нашем словаре помечен «по памяти, проверить по книге» 🔶. Записывают после «yes», без версии-подтверждения — DECISIONS 21.10 🔶.</title>
+<rect x="968" y="268" width="410" height="150" fill="transparent"/>
+<text x="968" y="284" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">CORE · ЯДРО</text>
+<text x="968" y="314" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">пара, записанная</text>
+<text x="968" y="339" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">после «yes»</text>
+<text x="968" y="376" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">факт, найденный в игре. «Core — одно повторяемое</text>
+<text x="968" y="394" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">действие, оно же главное удовольствие» — Шрайбер,</text>
+<text x="968" y="412" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">урок 3 ✅. Слово «core mechanic» — Сален и Циммерман,</text>
+<text x="968" y="430" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">2004; в словаре «по памяти, проверить» 🔶</text>
+</g>
+<rect x="1400" y="270" width="1" height="150" fill="#111111"/>
+<g><title>Крыша машины — 8 видов удовольствия MDA (Hunicke, LeBlanc, Zubek 2004 ✅): sensation, fantasy, narrative, challenge, fellowship, discovery, expression, submission. 📌 — закреплённый вид, до двух. Различение «крыша до игры, ядро в игре» — наше 🔶.</title>
+<rect x="1430" y="268" width="322" height="150" fill="transparent"/>
+<text x="1430" y="284" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">≠ КРЫША · KIND OF FUN 📌</text>
+<text x="1430" y="314" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«challenge»</text>
+<text x="1430" y="351" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">гипотеза до игры: к чему стремимся —</text>
+<text x="1430" y="369" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">один из 8 видов удовольствия MDA ✅.</text>
+<text x="1430" y="387" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Крышу выбирают до игры,</text>
+<text x="1430" y="405" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">ядро находят в игре 🔶</text>
+</g>
+<rect x="48" y="458" width="1704" height="1" fill="#111111"/>
+<text x="48" y="512" font-size="34" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">2</text>
+<text x="84" y="498" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">До игры: машина тянет провода от действия к чувству</text>
+<text x="84" y="518" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">это догадка — «может вызвать», а не «вызовет»</text>
+<text x="150" y="566" font-size="11" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">КОНЕЦ «ЧУВСТВО» — крыша и верхний ряд</text>
+<g><title>Крыша — 8 видов удовольствия MDA ✅ (зачем играют). 📌 challenge закреплён: к нему стремимся. Это гипотеза до игры.</title>
+<rect x="150.0" y="576" width="88.5" height="38" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="194.25" y="600" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">sensation</text>
+<rect x="238.5" y="576" width="88.5" height="38" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="282.75" y="600" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">fantasy</text>
+<rect x="327.0" y="576" width="88.5" height="38" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="371.25" y="600" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">narrative</text>
+<rect x="415.5" y="576" width="88.5" height="38" fill="#ffffff" stroke="#111111" stroke-width="2.6"/>
+<text x="459.75" y="600" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">📌 challenge</text>
+<rect x="504.0" y="576" width="88.5" height="38" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="548.25" y="600" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">fellowship</text>
+<rect x="592.5" y="576" width="88.5" height="38" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="636.75" y="600" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">discovery</text>
+<rect x="681.0" y="576" width="88.5" height="38" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="725.25" y="600" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">expression</text>
+<rect x="769.5" y="576" width="88.5" height="38" fill="#ffffff" stroke="#111111" stroke-width="1"/>
+<text x="813.75" y="600" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">submission</text>
+</g>
+<text x="48" y="600" font-size="10" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.2">KIND OF FUN</text>
+<rect x="48" y="640" width="810" height="1" fill="#111111"/>
+<text x="48" y="684" font-size="10" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.2">FEELINGS</text>
+<text x="48" y="700" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">чувство</text>
+<rect x="48" y="736" width="810" height="1" fill="#b8b8b8"/>
+<text x="48" y="780" font-size="10" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.2">DYNAMICS</text>
+<text x="48" y="796" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">что происходит</text>
+<rect x="48" y="832" width="810" height="1" fill="#b8b8b8"/>
+<text x="48" y="876" font-size="10" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.2">MECHANICS</text>
+<text x="48" y="892" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">правила</text>
+<rect x="48" y="928" width="810" height="1" fill="#111111"/>
+<rect x="327" y="640" width="1" height="288" fill="#e4e4e4"/>
+<rect x="504" y="640" width="1" height="288" fill="#e4e4e4"/>
+<rect x="681" y="640" width="1" height="288" fill="#e4e4e4"/>
+<text x="238.5" y="948" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">procedures</text>
+<text x="238.5" y="964" font-size="11" font-weight="400" fill="#767676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">что делают руки</text>
+<text x="415.5" y="948" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">objectives</text>
+<text x="415.5" y="964" font-size="11" font-weight="400" fill="#767676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">чего добивается</text>
+<text x="592.5" y="948" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">boundaries</text>
+<text x="592.5" y="964" font-size="11" font-weight="400" fill="#767676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">где и в каких пределах</text>
+<text x="769.5" y="948" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">conflict</text>
+<text x="769.5" y="964" font-size="11" font-weight="400" fill="#767676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">что мешает</text>
+<g><title>Tension — паттерн каталога, ряд чувств, столбец conflict: «переживание за исход, когда нельзя полностью им управлять» ✅.</title>
+<rect x="694.5" y="666.0" width="150" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="769.5" y="685.0" font-size="13" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">Tension</text>
+<text x="769.5" y="701.0" font-size="11" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">напряжение</text>
+</g>
+<g><title>Stealth — ряд динамики, столбец objectives ✅ (слой — наш проход по страницам каталога).</title>
+<rect x="340.5" y="762.0" width="150" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="415.5" y="781.0" font-size="13" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">Stealth</text>
+<text x="415.5" y="797.0" font-size="11" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">скрытность</text>
+</g>
+<g><title>Evade — ряд правил, столбец objectives.</title>
+<rect x="340.5" y="858.0" width="150" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="415.5" y="877.0" font-size="13" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">Evade</text>
+<text x="415.5" y="893.0" font-size="11" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">уклониться</text>
+</g>
+<g><title>Movement — ряд правил, столбец procedures: на нём сидит главное действие ✋.</title>
+<rect x="163.5" y="858.0" width="150" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="238.5" y="877.0" font-size="13" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">Movement</text>
+<text x="238.5" y="893.0" font-size="11" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">перемещение</text>
+</g>
+<g><title>Hiding Places — ряд правил, столбец boundaries.</title>
+<rect x="517.5" y="858.0" width="150" height="44" fill="#ffffff" stroke="#111111" stroke-width="1.3"/>
+<text x="592.5" y="877.0" font-size="13" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">Hiding Places</text>
+<text x="592.5" y="893.0" font-size="11" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">укрытия</text>
+</g>
+<g><title>Призрак: его могут вызвать 3 кирпича на доске — Movement, Evade, Stealth (связи каталога ✅). Никто его не клал; вывод «может возникнуть» — наш 🔶. Сборщику не уходит, пока не щёлкнешь по нему 🎨. В дизайнере — золотой пунктир.</title>
+<rect x="163.5" y="762.0" width="150" height="44" fill="#ffffff" stroke="#767676" stroke-width="1.3" stroke-dasharray="3 3"/>
+<text x="238.5" y="781.0" font-size="13" font-weight="700" fill="#767676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">Tactical Planning</text>
+<text x="238.5" y="797.0" font-size="11" font-weight="400" fill="#767676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">may arise ×3</text>
+</g>
+<g><title>can cause — связь каталога Can Instantiate (Бьорк и Холопайнен ✅): Movement может вызвать Evade.</title>
+<line x1="313.5" y1="880.0" x2="338.5" y2="880.0" stroke="#111111" stroke-width="1.4" marker-end="url(#ar)"/>
+</g>
+<g><title>can cause — Hiding Places может вызвать Stealth ✅ (каталог).</title>
+<line x1="547.5" y1="858.0" x2="470.5" y2="808.0" stroke="#111111" stroke-width="1.4" marker-end="url(#ar)"/>
+</g>
+<g><title>can cause — Stealth может вызвать Tension ✅ (каталог).</title>
+<line x1="490.5" y1="774.0" x2="692.5" y2="702.0" stroke="#111111" stroke-width="1.4" marker-end="url(#ar)"/>
+</g>
+<g><title>can cause — Evade может вызвать Tension ✅ (каталог).</title>
+<line x1="490.5" y1="868.0" x2="714.5" y2="712.0" stroke="#111111" stroke-width="1.4" marker-end="url(#ar)"/>
+</g>
+<g><title>is a form of — Tension есть форма challenge. Это наше прочтение страницы паттерна 🔶 (remeslo/patterny/vidy.json, 17.10): каталог сам паттерны с видами MDA не связывает. В дизайнере — фиолетовый провод.</title>
+<line x1="769.5" y1="666.0" x2="479.75" y2="616" stroke="#111111" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="654.625" y="629.0" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">is a form of 🔶</text>
+</g>
+<g><title>Главное действие — не паттерн, а глагол автора (или предложенный ассистентом) в столбце procedures; паттерны садятся на него 🎨. Его текст идёт и в вопрос v1, и в форму ядра.</title>
+<text x="150" y="994" font-size="11" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">КОНЕЦ «ДЕЙСТВИЕ» — ✋ в столбце procedures</text>
+<text x="150" y="1016" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">✋ «sneak past the guard from shadow to shadow» — твой глагол, кирпичи садятся на него 🎨</text>
+</g>
+<rect x="48" y="1034" width="810" height="1" fill="#b8b8b8"/>
+<g><title>Каталог: 623 паттерна, вики gdp.cse.chalmers.se. Связь значит «где есть A, там легко возникает B», не «обязательно возникнет».</title>
+<rect x="48" y="1038" width="810" height="22" fill="transparent"/>
+<line x1="48" y1="1048" x2="92" y2="1048" stroke="#111111" stroke-width="1.4" marker-end="url(#ar)"/>
+<text x="104" y="1052" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">can cause · может вызвать — связь каталога (Can Instantiate), Бьорк и Холопайнен ✅</text>
+</g>
+<g><title>Два прохода работника по страницам 43 паттернов ряда Feelings (remeslo/patterny/vidy.json, vidy-2.json), narrative сверен по странице вручную. Каталог сам паттерны с видами MDA не связывает. Как сделан провод — schemas/2026-10-23-svyaz-chuvstvo-vid.svg.</title>
+<rect x="48" y="1062" width="810" height="22" fill="transparent"/>
+<line x1="48" y1="1072" x2="92" y2="1072" stroke="#111111" stroke-width="1.4" stroke-dasharray="7 5" marker-end="url(#ar)"/>
+<text x="104" y="1076" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">is a form of · есть форма — чувство-паттерн → вид удовольствия: наше прочтение 43 страниц 🔶</text>
+</g>
+<g><title>Число — подсчёт по связям каталога ✅; вывод «может появиться сам» — наш 🔶. Щелчок кладёт призрак на доску — тогда уйдёт.</title>
+<rect x="48" y="1086" width="810" height="22" fill="transparent"/>
+<rect x="48" y="1088" width="44" height="14" fill="#ffffff" stroke="#767676" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="104" y="1100" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">may arise ×N · может возникнуть — его могут вызвать 2+ кирпича на доске; сборщику не уходит 🎨</text>
+</g>
+<g><title>MDA (Hunicke, LeBlanc, Zubek 2004) ✅: дизайнер пишет только механику; динамика и чувство вырастают, когда играют. Шрайбер, урок 5 ✅: проверить можно только игрой.</title>
+<text x="48" y="1136" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Машина — только догадка: дизайнер пишет правила, а динамика и чувство вырастают в игре (MDA ✅; Шрайбер, урок 5 ✅).</text>
+<text x="48" y="1155" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Проверяет её версия →</text>
+</g>
+<text x="960" y="512" font-size="34" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">3</text>
+<text x="996" y="498" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">В игре: версия проверяет связь</text>
+<text x="996" y="518" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">одна версия — один вопрос; ответ — сразу после раундов</text>
+<text x="908" y="862" font-size="30" font-weight="400" fill="#767676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">→</text>
+<g><title>Договорено с автором 23.10: «стойка» из 7 рядов-селекторов между машиной и v1. Ещё не построена.</title>
+<rect x="960" y="542" width="792" height="44" fill="transparent"/>
+<text x="960" y="560" font-size="14" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">3.1</text>
+<text x="1004" y="560" font-size="16" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Стойка — 7 рядов выбора между машиной и v1</text>
+<text x="1752" y="560" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="end">план 23.10 · в коде нет</text>
+<text x="1004" y="584" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">feeling · main action · goal · obstacle · end · controls · question for v1 🎨</text>
+</g>
+<g><title>Шрайбер, урок 12: цель проверки — до проверки ✅. Pozzi &amp; Zimmerman, A Primer for Playtesting, правило C: один ключевой вопрос ✅. Наша форма «Does &lt;action&gt; give &lt;feeling&gt;…» — remeslo/voprosy-k-prototipu.md 🔶. Признак «freeze» — Лаццаро 2004 ✅.</title>
+<rect x="960" y="600" width="792" height="86" fill="transparent"/>
+<text x="960" y="618" font-size="14" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">3.2</text>
+<text x="1004" y="618" font-size="16" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Вопрос v1 — искра из пары «действие + чувство»</text>
+<text x="1004" y="642" font-size="15" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«Does sneaking past the guard give tension? I'll know it if I freeze, waiting to see how it ends.»</text>
+<text x="1004" y="666" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">есть ли чувство вообще. Вопрос — до игры: Шрайбер, урок 12 ✅. Форма «действие + чувство + признак» — наша 🔶,</text>
+<text x="1004" y="684" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">признаки — PLEX, Лаццаро, Шелл ✅. Сейчас окно спрашивает ещё и момент; по договору 23.10 момент — позже.</text>
+</g>
+<g><title>Experimental Gameplay Project: искра, а не сила; «тема не спасёт плохой дизайн» ✅. Какие партии считаются — по виду вопроса: искра — первые 1–3 🔶.</title>
+<rect x="960" y="700" width="792" height="44" fill="transparent"/>
+<text x="960" y="718" font-size="14" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">3.3</text>
+<text x="1004" y="718" font-size="16" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Раунды — первые 1–3</text>
+<text x="1004" y="742" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">оцениваешь искру, а не силу: есть ли чувство и от чего оно (EGP ✅; Шрайбер, уроки 11–12 ✅)</text>
+</g>
+<g><title>Лист версии: сначала ответ, по горячему (DECISIONS 21.10). Момент — когда именно сработало.</title>
+<rect x="960" y="758" width="792" height="50" fill="transparent"/>
+<text x="960" y="776" font-size="14" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">3.4</text>
+<text x="1004" y="776" font-size="16" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Ответ — yes · no · partly + момент</text>
+<text x="1004" y="800" font-size="15" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«yes — when he turns toward my shadow»</text>
+</g>
+<g><title>Ворота find the core: два-три «no» подряд — не новые числа, а ход Try another core beside this one (или Turn the failure into a rule). Несколько прототипов рядом, а не одна линия — Циммерман 2003 ✅. Число «2–3» — наше 🔶.</title>
+<rect x="1004" y="822" width="748" height="64" fill="transparent"/>
+<text x="1004" y="840" font-size="15" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">↳ «no» 2–3 раза подряд, ядро не приходит → «Try another core beside this one»</text>
+<text x="1024" y="860" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">новая игра из той же идеи с другим действием — «distract the guard with a thrown stone»; эта остаётся.</text>
+<text x="1024" y="878" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Ветвить, а не только тянуть линию — Циммерман 2003 ✅; число «2–3» — наше 🔶</text>
+</g>
+<g><title>Маска прячет одну вещь на раунд: раунд не изменился — вещь ничего не делает. Шаг ×2 ÷2 — Шрайбер, урок 16 (Rule of 2) ✅. «Что убивает чувство — то и ядро» — remeslo/ot-prototipa-k-igre.md, шаг 2 🔶.</title>
+<rect x="960" y="898" width="792" height="80" fill="transparent"/>
+<text x="960" y="916" font-size="14" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">3.5</text>
+<text x="1004" y="916" font-size="16" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Полоса проб (test strip): маска и ×2 ÷2</text>
+<text x="1004" y="940" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">mask the guard → чувство пропало → стражник в ядре   ·   mask the key → осталось → ключ не в ядре</text>
+<text x="1004" y="958" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">что убивает чувство — то и ядро 🔶: наш свод из правила Сида Мейера «удвой или урежь вдвое» ✅;</text>
+<text x="1004" y="976" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">маски — наш метод 🔶</text>
+</g>
+<g><title>DECISIONS 21.10 «Ядро — без ритуала»: прежнее правило «во второй версии» было нашим и снято 🔶. Строка над ходами лотка 5.</title>
+<rect x="960" y="992" width="792" height="62" fill="transparent"/>
+<text x="960" y="1010" font-size="14" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">3.6</text>
+<text x="1004" y="1010" font-size="16" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«✎ write down the core» — после «yes»</text>
+<text x="1004" y="1034" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">если момент возвращался из раунда в раунд и маски его не убили; без версии-подтверждения 🔶</text>
+<text x="1004" y="1052" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">стадия меняется: Find the core → Grow it into a game</text>
+</g>
+<g><title>Строка задания сборщику (zadaniya.js, server.py): ядро держать в каждой версии; если перемена его сломает — сказать почему. Ход Turn the failure into a rule дописывает правило под ядро.</title>
+<rect x="960" y="1068" width="792" height="86" fill="transparent"/>
+<text x="960" y="1086" font-size="14" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">3.7</text>
+<text x="1004" y="1086" font-size="16" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">v2, v3 … — ядро держат</text>
+<text x="1004" y="1110" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">сборщику каждый раз: «The core of this game — keep it in every version» + правила из версий, что его сломали 🎨</text>
+<text x="1004" y="1128" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">после первых раундов вопрос острее — момент + признак (план 23.10):</text>
+<text x="1004" y="1150" font-size="15" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«When he turns toward my shadow, do I freeze, waiting to see how it ends?»</text>
+</g>
+<rect x="48" y="1198" width="1704" height="1" fill="#111111"/>
+<text x="48" y="1252" font-size="34" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">4</text>
+<text x="84" y="1238" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">На чём стоит</text>
+<text x="84" y="1258" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">слева — что есть в источниках, справа — что достроили мы</text>
+<text x="48" y="1298" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">ЧТО</text>
+<text x="200" y="1298" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">КАНОН ✅</text>
+<text x="548" y="1298" font-size="12" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">НАШЕ 🔶 🎨</text>
+<rect x="48" y="1308" width="832" height="2" fill="#111111"/>
+<text x="48" y="1332" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Ядро — пара</text>
+<text x="200" y="1332" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Core — одно повторяемое действие, оно же</text>
+<text x="200" y="1350" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">главное удовольствие: Шрайбер, урок 3 ✅</text>
+<text x="548" y="1332" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">записывать пару словами автора после «yes» 🔶</text>
+<text x="548" y="1350" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">слово «core mechanic» — Сален и Циммерман:</text>
+<text x="548" y="1368" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">по памяти, проверить 🔶</text>
+<rect x="48" y="1384" width="832" height="1" fill="#b8b8b8"/>
+<text x="48" y="1400" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Сначала ядро</text>
+<text x="200" y="1400" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«нет волшебства рано — не будет и потом»; по одной</text>
+<text x="200" y="1418" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">вещи: Шрайбер, уроки 3, 4, 11 ✅ · find the fun ✅</text>
+<text x="548" y="1400" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">ядро вместо столпов — фильтр каждой версии 🎨</text>
+<rect x="48" y="1434" width="832" height="1" fill="#b8b8b8"/>
+<text x="48" y="1450" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Правило → чувство</text>
+<text x="200" y="1450" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">механика → динамика → чувство; 8 видов</text>
+<text x="200" y="1468" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">удовольствия: MDA, Hunicke, LeBlanc, Zubek 2004 ✅</text>
+<text x="548" y="1450" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">провод «is a form of»: наше прочтение 43</text>
+<text x="548" y="1468" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">страниц каталога, два прохода 🔶</text>
+<rect x="48" y="1484" width="832" height="1" fill="#b8b8b8"/>
+<text x="48" y="1500" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Связи кирпичей</text>
+<text x="200" y="1500" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«can cause» (Can Instantiate): каталог Бьорка</text>
+<text x="200" y="1518" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">и Холопайнена, 623 паттерна ✅</text>
+<text x="548" y="1500" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">призраки «may arise ×N» — наш подсчёт</text>
+<text x="548" y="1518" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">по этим связям 🔶</text>
+<rect x="48" y="1534" width="832" height="1" fill="#b8b8b8"/>
+<text x="48" y="1550" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Проверка</text>
+<text x="200" y="1550" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">вопрос до игры (урок 12); одна перемена за версию,</text>
+<text x="200" y="1568" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">шаг ×2 ÷2 (урок 16): Шрайбер ✅</text>
+<text x="548" y="1550" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">маски; «что убивает чувство — то и ядро» 🔶</text>
+<rect x="48" y="1584" width="832" height="1" fill="#b8b8b8"/>
+<text x="48" y="1600" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Признак чувства</text>
+<text x="200" y="1600" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">таблица «чувства и признаки»: PLEX, Лаццаро 2004,</text>
+<text x="200" y="1618" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Шелл ✅</text>
+<text x="548" y="1600" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">вопрос-искра из пары «действие + чувство» 🔶</text>
+<rect x="48" y="1634" width="832" height="1" fill="#b8b8b8"/>
+<text x="48" y="1650" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Ядро не приходит</text>
+<text x="200" y="1650" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">несколько прототипов рядом, а не одна линия:</text>
+<text x="200" y="1668" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Циммерман 2003 ✅</text>
+<text x="548" y="1650" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«2–3 no подряд → Try another core» 🔶</text>
+<rect x="48" y="1684" width="832" height="1" fill="#b8b8b8"/>
+<text x="960" y="1252" font-size="34" font-weight="700" fill="#e30613" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">5</text>
+<text x="996" y="1238" font-size="20" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Честная проблема: у «чувства» четыре словаря</text>
+<text x="996" y="1258" font-size="13" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">показываем, не чиним; у действия словарь один</text>
+<g><title>Крыша машины: 8 видов удовольствия MDA (Hunicke, LeBlanc, Zubek 2004) ✅. 📌 — к чему стремимся.</title>
+<rect x="960" y="1284" width="183" height="150" fill="transparent"/>
+<rect x="960" y="1284" width="183" height="2" fill="#111111"/>
+<text x="960" y="1304" font-size="11" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">A · КРЫША</text>
+<text x="960" y="1324" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">8 видов MDA ✅</text>
+<text x="960" y="1350" font-size="15" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«challenge»</text>
+<text x="960" y="1374" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">закрытый список,</text>
+<text x="960" y="1390" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">выбирают до игры</text>
+</g>
+<g><title>Ряд FEELINGS доски: 43 паттерна каталога, которые наш проход отнёс к чувствам (aesthetics) ✅ имена каталога.</title>
+<rect x="1163" y="1284" width="183" height="150" fill="transparent"/>
+<rect x="1163" y="1284" width="183" height="2" fill="#111111"/>
+<text x="1163" y="1304" font-size="11" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">B · ВЕРХНИЙ РЯД</text>
+<text x="1163" y="1324" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">43 паттерна каталога ✅</text>
+<text x="1163" y="1350" font-size="15" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«Tension»</text>
+<text x="1163" y="1374" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">кирпичи ряда FEELINGS</text>
+<text x="1163" y="1390" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">на доске</text>
+</g>
+<g><title>Окно вопроса и таблица «чувства и признаки»: 18 чувств — Шелл, PLEX, Лаццаро ✅; у 14 есть признаки, 4 в сером прототипе почти не видны.</title>
+<rect x="1366" y="1284" width="183" height="150" fill="transparent"/>
+<rect x="1366" y="1284" width="183" height="2" fill="#111111"/>
+<text x="1366" y="1304" font-size="11" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">C · ОКНО ВОПРОСА</text>
+<text x="1366" y="1324" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">18 чувств, у 14 — признаки ✅</text>
+<text x="1366" y="1350" font-size="15" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«tension»</text>
+<text x="1366" y="1374" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">таблица «feelings and</text>
+<text x="1366" y="1390" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">their signs»: Шелл,</text>
+<text x="1366" y="1406" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">PLEX, Лаццаро</text>
+</g>
+<g><title>Поле FEELING в ядре: свободный текст автора; форма подставляет его момент.</title>
+<rect x="1569" y="1284" width="183" height="150" fill="transparent"/>
+<rect x="1569" y="1284" width="183" height="2" fill="#111111"/>
+<text x="1569" y="1304" font-size="11" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" letter-spacing="1.4">D · ЯДРО</text>
+<text x="1569" y="1324" font-size="13" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">слова автора</text>
+<text x="1569" y="1350" font-size="15" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">«I hold my breath</text>
+<text x="1569" y="1369" font-size="15" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">when he turns»</text>
+<text x="1569" y="1392" font-size="12" font-weight="400" fill="#555555" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">свободный текст</text>
+</g>
+<line x1="1051.5" y1="1430" x2="1051.5" y2="1608" stroke="#767676" stroke-width="1"/>
+<circle cx="1051.5" cy="1430" r="3" fill="#111111"/>
+<line x1="1254.5" y1="1430" x2="1254.5" y2="1476" stroke="#767676" stroke-width="1"/>
+<circle cx="1254.5" cy="1430" r="3" fill="#111111"/>
+<line x1="1457.5" y1="1430" x2="1457.5" y2="1542" stroke="#767676" stroke-width="1"/>
+<circle cx="1457.5" cy="1430" r="3" fill="#111111"/>
+<line x1="1660.5" y1="1430" x2="1660.5" y2="1608" stroke="#767676" stroke-width="1"/>
+<circle cx="1660.5" cy="1430" r="3" fill="#111111"/>
+<g><title>B → A: каждый чувство-паттерн тянет провод к виду удовольствия, формой которого он является (vidy.json; 41 из 43 с видом) 🔶.</title>
+<rect x="1051.5" y="1436" width="203.0" height="48" fill="transparent"/>
+<line x1="1051.5" y1="1476" x2="1254.5" y2="1476" stroke="#111111" stroke-width="2"/>
+<text x="1059.5" y="1450" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"><tspan font-weight="700">есть:</tspan> «is a form of» —</text>
+<text x="1059.5" y="1465" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">наше прочтение 🔶</text>
+</g>
+<g><title>B → C: окно вопроса предлагает чувство по имени кирпича — 11 правил по словам (tension, trade-off, puzzle…). Догадка, в подсказке так и сказано 🔶.</title>
+<rect x="1254.5" y="1436" width="203.0" height="48" fill="transparent"/>
+<line x1="1254.5" y1="1476" x2="1457.5" y2="1476" stroke="#111111" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="1262.5" y="1450" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"><tspan font-weight="700">слабо:</tspan> догадка по имени</text>
+<text x="1262.5" y="1465" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">кирпича 🔶</text>
+</g>
+<g><title>C → D: чувство, выбранное в окне вопроса, уходит сборщику, но в форму ядра не попадает: поле FEELING заполняется моментом из ответа.</title>
+<rect x="1457.5" y="1436" width="203.0" height="48" fill="transparent"/>
+<line x1="1457.5" y1="1476" x2="1547.0" y2="1476" stroke="#111111" stroke-width="1.6"/>
+<line x1="1571.0" y1="1476" x2="1660.5" y2="1476" stroke="#111111" stroke-width="1.6"/>
+<text x="1559.0" y="1482" font-size="18" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">×</text>
+<text x="1465.5" y="1450" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"><tspan font-weight="700">нет:</tspan> форма ядра берёт</text>
+<text x="1465.5" y="1465" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">момент, а не это чувство</text>
+</g>
+<g><title>A → C: постоянное соответствие «вид крыши → чувство таблицы» (Korhonen 2009: PLEX покрывает все восемь видов MDA ✅). Слияния — наши 🔶.</title>
+<rect x="1051.5" y="1502" width="406.0" height="48" fill="transparent"/>
+<line x1="1051.5" y1="1542" x2="1457.5" y2="1542" stroke="#111111" stroke-width="2"/>
+<text x="1059.5" y="1516" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"><tspan font-weight="700">есть:</tspan> вид → чувство таблицы; PLEX покрывает все 8 ✅;</text>
+<text x="1059.5" y="1531" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">narrative слит с fantasy, submission = calm 🔶</text>
+</g>
+<g><title>D → A, B: ядро — свободный текст; ничто не связывает его с видом на крыше или с паттерном ряда FEELINGS.</title>
+<rect x="1051.5" y="1568" width="609.0" height="48" fill="transparent"/>
+<line x1="1051.5" y1="1608" x2="1344.0" y2="1608" stroke="#111111" stroke-width="1.6"/>
+<line x1="1368.0" y1="1608" x2="1660.5" y2="1608" stroke="#111111" stroke-width="1.6"/>
+<text x="1356.0" y="1614" font-size="18" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" text-anchor="middle">×</text>
+<text x="1059.5" y="1582" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif"><tspan font-weight="700">нет:</tspan> слова ядра не сверяются ни с крышей, ни с кирпичами —</text>
+<text x="1059.5" y="1597" font-size="12" font-weight="400" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">сборщик получает их как есть</text>
+</g>
+<g><title>Действие: текст ✋ из столбца procedures идёт в вопрос v1 и подставляется в форму ядра (поле ACTION).</title>
+<text x="960" y="1652" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">У действия словарь один: текст ✋ идёт и в вопрос v1, и в форму ядра.</text>
+<text x="960" y="1672" font-size="14" font-weight="700" fill="#111111" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">У чувства — четыре, и сшиты они частично.</text>
+</g>
+<rect x="48" y="1730" width="1704" height="1" fill="#111111"/>
+<text x="48" y="1756" font-size="12" font-weight="400" fill="#767676" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif">Собрано 23.10.2026 из учебника (remeslo/: словарь, рамки, курс Шрайбера, от прототипа к игре) и кода дизайнера.</text>
+</svg>

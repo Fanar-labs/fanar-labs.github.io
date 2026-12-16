@@ -1,0 +1,365 @@
+<!doctype html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>After the Machines</title>
+<style>html,body{margin:0;background:#161616}canvas{display:block}</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const W=700,H=500,RENT=100,END_M=84;
+const K={speed:6,ai:100,notice:4,rescue:45,cushion:100,jumps:2};
+const SW={fog:true,jump:true,props:true,notice:true,launch:true};
+const TR=[
+ {n:'Data labeling',pay:140,ai:.45,r:.012},
+ {n:'Call centre',pay:130,ai:.40,r:.011},
+ {n:'Webcam',pay:160,ai:.20,r:.008},
+ {n:'Phone scams',pay:170,ai:.10,r:.007},
+ {n:'Delivery',pay:120,ai:.30,r:.010},
+ {n:'Elder care',pay:110,ai:.05,r:.003}];
+const P0=[
+ ['Mara',34,2,130,.3,'Single mother. Streams at night after her daughter sleeps.',['Ring light with a cracked rim','A child\'s drawing taped beside the camera','Two phones: one for clients, one for school']],
+ ['Jonas',52,0,300,.2,'Ex-accountant. Tags images for a firm he never met.',['A diploma facing the wall','Three mugs of cold coffee','A tax binder, never closed']],
+ ['Lina',23,2,160,.6,'Studies nursing by day, streams at night.',['A textbook open under the lamp','A mask costume on a hanger','A tuition letter pinned to the wall']],
+ ['Teo',29,3,220,.4,'Reads scripts to strangers. Hates it, is good at it.',['A script with a name crossed out','A shelf of prepaid SIM cards','A photo of his mother, face down']],
+ ['Ines',45,1,150,.5,'Fifteen years on the phones. The voice on the line is now a machine.',['A headset, wire taped','A badge from a closed office','Rice and beans, week three']],
+ ['Omar',38,4,180,.2,'Rides a rented bike twelve hours a day.',['A bike lock with no bike','A cracked phone mount','Unpaid fines in a shoebox']],
+ ['Vera',61,5,90,.7,'Looks after people older than she is.',['A pill box labelled by day','A stack of other people\'s keys','A knee brace on the chair']],
+ ['Kai',19,3,100,.8,'Left school for faster money.',['A chair and three screens','Energy cans in rows','A school bag, still packed']],
+ ['Noor',27,0,120,.3,'Labels voices for models that will replace her.',['Headphones on the floor','A visa paper with a date circled','Tea, always cold']],
+ ['Pavel',47,4,100,.4,'Used to drive a truck. The truck drives itself now.',['An old trucker\'s cap','A route map, one line drawn over','Reading glasses, one lens missing']],
+ ['Rosa',55,1,200,.6,'Raised three kids on this job.',['Three school photos, three sizes','A kettle that whistles','A rent book, every page ticked']],
+ ['Ayo',31,5,70,.5,'Night shifts with the old. Sends money home.',['A phone card for home','Two uniforms, one patched','A bunk bed shared with a stranger']]];
+let S;
+function reset(){
+ S={m:0,mt:0,anim:0,started:false,ended:false,follow:-1,sel:null,jumping:false,jumpsUsed:0,
+  ai:TR.map(t=>t.ai),seen:TR.map(()=>false),flash:TR.map(()=>0),log:[],banner:null,hist:[],missed:[],
+  st:{watched:0,saved:0,lost:0,skipped:0,crises:0},t0:null,realStart:0,
+  P:P0.map((d,i)=>({id:i,name:d[0],age:d[1],tr:d[2],sav:d[3]*K.cushion/100,sup:d[4],bio:d[5],props:d[6],
+   sk:0.92+((i*7)%5)*0.04,st:'ok',left:0,trace:'',lostM:0,inc:0}))};
+ S.P.forEach(p=>p.inc=income(p));
+ window.IGRUSHKA.poslednyaya=null;
+}
+function income(p){return Math.max(5,TR[p.tr].pay*(1-S.ai[p.tr])*p.sk)}
+function status(p){
+ if(p.st==='gone')return 'gone'; if(p.st==='notice')return 'critical';
+ const net=p.inc-RENT; if(net>=0)return 'fine';
+ const rw=p.sav/-net; return rw<=4?'critical':rw<=12?'tight':'fine';
+}
+const SCOL={fine:'#7c7',tight:'#eb5',critical:'#e55',notice:'#e55',gone:'#444'};
+function nameFor(p,tr){return (SW.fog&&p.id!==S.follow)?'A '+TR[tr!==undefined?tr:p.tr].n.toLowerCase()+' worker':p.name}
+function addLog(s,c){S.log.push({s,c:c||'#aaa'});if(S.log.length>40)S.log.shift()}
+function banner(s,c){S.banner={s,c,life:3.2}}
+function evt(p,kind,oldTr){
+ const me=p.id===S.follow, nm=nameFor(p,oldTr);
+ if(kind==='notice'){
+  addLog(nm+' cannot pay rent.',me?'#e88':'#999');
+  if(me&&!S.jumping){S.st.crises++;banner(p.name+' cannot pay rent — '+(SW.notice?K.notice+' months left':'decided now'),'#e55')}
+ }else if(kind==='saved'){
+  addLog(nm+' found a way out.',me?'#8d8':'#999');
+  if(me){ if(S.jumping){S.st.skipped++;S.missed.push(p.name+' found a way out')}else{S.st.watched++;S.st.saved++;banner(p.name+' found a way out','#7c7')}}
+ }else if(kind==='lost'){
+  addLog(nm+' was evicted.',me?'#f77':'#c88');
+  if(me){ if(S.jumping){S.st.skipped++;S.missed.push(p.name+' was evicted')}else{S.st.watched++;S.st.lost++;banner(p.name+' was evicted','#e55')}}
+ }
+}
+function resolve(p){
+ const old=p.tr;
+ const r=Math.min(.95,Math.max(0,K.rescue/100*(0.5+p.sup)));
+ if(Math.random()<r){
+  let b=0,bv=-1;TR.forEach((t,i)=>{const v=t.pay*(1-S.ai[i]);if(v>bv){bv=v;b=i}});
+  p.trace=b===old?'Family covered the debt. Nothing else changed.':'Retrained: '+TR[old].n+' → '+TR[b].n+'. New tools on the shelf.';
+  evt(p,'saved',old);
+  p.tr=b;p.sav=70;p.st='ok';p.left=0;p.inc=income(p);
+ }else{
+  p.st='gone';p.lostM=S.m;p.trace='Boarded up in month '+S.m+'.';
+  evt(p,'lost',old);
+ }
+}
+function monthStep(){
+ S.m++;
+ TR.forEach((t,i)=>{S.ai[i]=Math.min(1,S.ai[i]+t.r*K.ai/100*(0.6+Math.random()*0.8))});
+ if(SW.launch&&Math.random()<0.06*K.ai/100){
+  const i=Math.floor(Math.random()*TR.length);S.ai[i]=Math.min(1,S.ai[i]+0.12);S.flash[i]=1;
+  addLog('A new model launches: '+TR[i].n+' pay drops.','#cb8');
+ }
+ for(const p of S.P){
+  if(p.st==='gone')continue;
+  p.inc=income(p);p.sav+=p.inc-RENT;
+  if(p.st==='notice'){p.left--;if(p.left<=0||!SW.notice)resolve(p)}
+  else if(p.sav<0){
+   if(SW.notice){p.st='notice';p.left=K.notice;evt(p,'notice')}
+   else{evt(p,'notice');resolve(p)}
+  }
+ }
+ if(S.m%12===0){
+  const alive=S.P.filter(p=>p.st!=='gone');
+  S.hist.push({ok:alive.filter(p=>p.inc>=RENT).length,short:alive.filter(p=>p.inc<RENT).length,gone:12-alive.length});
+ }
+ if(S.m>=END_M||S.P.every(p=>p.st==='gone'))endGame();
+}
+function endGame(){
+ if(S.ended)return;S.ended=true;
+ const alive=S.P.filter(p=>p.st!=='gone').length,y=Math.floor(S.m/12);
+ window.IGRUSHKA.poslednyaya={ishod:'ended',vremya:Math.round((performance.now()-S.realStart)/1000),
+  stroka:y+' years · '+S.st.crises+' crises of the one watched · '+S.st.watched+' seen to the end ('+S.st.lost+' lost, '+S.st.saved+' saved) · '+S.st.skipped+' skipped by jumps · '+alive+' of 12 still housed'};
+}
+function jumpsLeft(){return Math.max(0,K.jumps-S.jumpsUsed)}
+function canJump(){return SW.jump&&S.started&&!S.ended&&jumpsLeft()>0}
+function doJump(){
+ if(!canJump())return;
+ S.jumpsUsed++;S.jumping=true;S.missed=[];
+ for(let i=0;i<12&&!S.ended;i++)monthStep();
+ S.jumping=false;S.mt=0;
+ addLog('— jumped to year '+(Math.floor(S.m/12)+1)+' —','#8ac');
+ if(S.missed.length)banner('You looked away: '+S.missed[0],'#8ac');
+ else banner('Jumped ahead one year','#8ac');
+}
+// geometry
+const BX=i=>8+i*78,BY=44,BW=72,BH=80,HXs=i=>8+i*39,HY=330;
+function pos(p){
+ const hx=HXs(p.id)+17,hy=318;
+ if(p.st==='notice')return {x:hx,y:hy};
+ const wx=BX(p.tr)+14+(p.id%4)*14,wy=140+(p.id%3)*7;
+ const ph=(S.anim*0.1+p.id*0.37)%1;
+ const sm=u=>u*u*(3-2*u);
+ if(ph<.4)return {x:wx,y:wy};
+ if(ph<.5){const u=sm((ph-.4)/.1);return {x:wx+(hx-wx)*u,y:wy+(hy-wy)*u}}
+ if(ph<.9)return {x:hx,y:hy};
+ const u=sm((ph-.9)/.1);return {x:hx+(wx-hx)*u,y:hy+(wy-hy)*u};
+}
+const JB={x:8,y:446,w:150,h:34};
+function hit(x,y){
+ if(S.ended)return null;
+ if(canJump()&&x>=JB.x&&x<=JB.x+JB.w&&y>=JB.y&&y<=JB.y+JB.h)return {t:'jump'};
+ for(const p of S.P){if(p.st==='gone')continue;const q=pos(p);if(Math.hypot(q.x-x,q.y-y)<=10)return {t:'p',id:p.id}}
+ for(const p of S.P){const hx=HXs(p.id);if(x>=hx&&x<=hx+35&&y>=HY&&y<=HY+34)return {t:'p',id:p.id}}
+ for(let i=0;i<TR.length;i++){if(x>=BX(i)&&x<=BX(i)+BW&&y>=BY&&y<=BY+BH)return {t:'b',id:i}}
+ return null;
+}
+let mx=-1,my=-1;
+function xy(e){const r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+cv.addEventListener('mousemove',e=>{const q=xy(e);mx=q.x;my=q.y});
+cv.addEventListener('mouseleave',()=>{mx=-1;my=-1});
+cv.addEventListener('click',e=>{
+ const q=xy(e),h=hit(q.x,q.y);if(!h)return;
+ if(h.t==='jump')return doJump();
+ if(h.t==='p'){
+  const p=S.P[h.id];S.sel={t:'p',id:h.id};
+  if(p.st!=='gone'){S.follow=h.id;if(!S.started){S.started=true;S.realStart=performance.now()}}
+ }else if(h.t==='b'){S.sel={t:'b',id:h.id};S.seen[h.id]=true}
+});
+addEventListener('keydown',e=>{
+ if(e.key==='j'||e.key==='J')doJump();
+ if(e.key==='r'||e.key==='R')reset();
+});
+// drawing
+function wrap(s,x,y,w,lh){
+ const ws=s.split(' ');let l='';
+ for(const wd of ws){const t=l?l+' '+wd:wd;if(g.measureText(t).width>w&&l){g.fillText(l,x,y);y+=lh;l=wd}else l=t}
+ if(l){g.fillText(l,x,y);y+=lh}return y;
+}
+function bar(x,y,w,h,f,col){g.fillStyle='#2a2a2a';g.fillRect(x,y,w,h);g.fillStyle=col;g.fillRect(x,y,w*Math.max(0,Math.min(1,f)),h)}
+function draw(){
+ g.fillStyle='#1b1b1b';g.fillRect(0,0,W,H);
+ g.font='12px sans-serif';g.textBaseline='alphabetic';
+ g.fillStyle='#ccc';g.fillText('Click a dot to watch a person · click a building to read its trade · J = jump a year',8,18);
+ g.textAlign='right';g.fillStyle='#fff';g.fillText('Year '+(Math.floor(S.m/12)+1)+' · month '+(S.m%12+1),W-8,18);g.textAlign='left';
+ // street
+ g.fillStyle='#222';g.fillRect(0,130,474,196);
+ // buildings
+ for(let i=0;i<TR.length;i++){
+  const x=BX(i),y=BY;
+  g.fillStyle=S.flash[i]>0?'#5a4a30':'#383838';g.fillRect(x,y,BW,BH);
+  g.strokeStyle=(S.sel&&S.sel.t==='b'&&S.sel.id===i)?'#fff':'#555';g.strokeRect(x+.5,y+.5,BW,BH);
+  g.fillStyle='#ddd';g.font='10px sans-serif';g.fillText(TR[i].n,x+4,y+14);
+  const show=!SW.fog||S.seen[i];
+  if(show){bar(x+4,y+BH-16,BW-8,6,S.ai[i],'#c96');g.fillStyle='#aaa';g.fillText(Math.round(S.ai[i]*100)+'% machine',x+4,y+BH-20)}
+  else{g.fillStyle='#777';g.fillText('? click to look',x+4,y+BH-8)}
+  S.flash[i]=Math.max(0,S.flash[i]-0.01);
+ }
+ // homes
+ for(const p of S.P){
+  const x=HXs(p.id),s=status(p);
+  g.fillStyle=p.st==='gone'?'#262626':'#333';g.fillRect(x,HY,35,34);
+  g.strokeStyle=(S.sel&&S.sel.t==='p'&&S.sel.id===p.id)?'#fff':'#444';g.strokeRect(x+.5,HY+.5,35,34);
+  if(p.st==='gone'){g.strokeStyle='#777';g.beginPath();g.moveTo(x+4,HY+4);g.lineTo(x+31,HY+30);g.moveTo(x+31,HY+4);g.lineTo(x+4,HY+30);g.stroke()}
+  else{
+   const blink=p.st==='notice'&&Math.floor(S.anim*3)%2===0;
+   g.fillStyle=p.st==='notice'?(blink?'#e55':'#511'):'#dc8';
+   if(p.st!=='notice'&&(SW.fog?p.id===S.follow:true)&&s==='critical')g.fillStyle='#a74';
+   g.fillRect(x+12,HY+8,11,12);
+  }
+ }
+ // people
+ for(const p of S.P){
+  if(p.st==='gone')continue;
+  const q=pos(p),me=p.id===S.follow,s=status(p);
+  g.fillStyle=me?'#fff':'#999';g.beginPath();g.arc(q.x,q.y,5,0,7);g.fill();
+  if(me||!SW.fog){
+   g.strokeStyle=SCOL[s];g.lineWidth=2;
+   const pulse=p.st==='notice'?3*Math.abs(Math.sin(S.anim*5)):0;
+   g.beginPath();g.arc(q.x,q.y,8+pulse,0,7);g.stroke();g.lineWidth=1;
+  }
+  if(me){
+   g.font='11px sans-serif';g.fillStyle='#fff';
+   const rem=Math.ceil(p.left-S.mt);
+   const t=p.name+(p.st==='notice'&&SW.notice?' · '+rem+' mo':'');
+   g.fillText(t,Math.min(q.x-14,430),q.y-14);
+  }
+ }
+ // prompt
+ g.font='12px sans-serif';
+ if(!S.started){
+  g.fillStyle='rgba(0,0,0,.7)';g.fillRect(60,200,360,56);
+  g.fillStyle='#fff';g.textAlign='center';g.fillText('The city is paused. Click a person to start watching them.',240,224);
+  g.fillStyle='#aaa';g.fillText('Someone is always close to losing their home.',240,244);g.textAlign='left';
+ }
+ if(S.banner){
+  S.banner.life-=0.016;
+  if(S.banner.life<=0)S.banner=null;
+  else{
+   g.font='bold 14px sans-serif';const w=g.measureText(S.banner.s).width+30;
+   g.fillStyle='rgba(0,0,0,.8)';g.fillRect(240-w/2,190,w,34);
+   g.strokeStyle=S.banner.c;g.strokeRect(240-w/2+.5,190.5,w,34);
+   g.fillStyle=S.banner.c;g.textAlign='center';g.fillText(S.banner.s,240,212);g.textAlign='left';
+  }
+ }
+ // legend
+ g.font='10px sans-serif';g.fillStyle='#777';
+ g.fillText(SW.fog?'White dot = the one you watch. Other people are grey until you click them.':'Rings: green fine · yellow tight · red critical. White dot = the one you watch.',8,384);
+ g.fillText('Lit window = home. Crossed window = lost.',8,398);
+ // jump button
+ if(SW.jump){
+  const on=canJump();
+  g.fillStyle=on?'#4a5a6a':'#2a2a2a';g.fillRect(JB.x,JB.y,JB.w,JB.h);
+  g.strokeStyle=on?'#8ac':'#444';g.strokeRect(JB.x+.5,JB.y+.5,JB.w,JB.h);
+  g.font='12px sans-serif';g.fillStyle=on?'#fff':'#666';g.textAlign='center';
+  g.fillText(jumpsLeft()>0?'Jump 1 year ahead ('+jumpsLeft()+' left)':'No jumps left',JB.x+JB.w/2,JB.y+21);g.textAlign='left';
+  g.font='10px sans-serif';g.fillStyle='#777';
+  g.fillText(!S.started?'Start watching first.':'You will not see what happens.',JB.x,JB.y+49);
+ }
+ // year bars
+ g.font='10px sans-serif';g.fillStyle='#777';g.fillText('Each year: green making rent · amber short · dark lost',175,444);
+ for(let y=0;y<7;y++){
+  const x=175+y*40,h=h1=>h1*3.4;
+  g.fillStyle='#777';g.fillText('Y'+(y+1),x+10,497);
+  const e=S.hist[y];
+  g.fillStyle='#262626';g.fillRect(x,452,34,41);
+  if(e){
+   let yy=493;
+   [['ok','#6a6'],['short','#ca5'],['gone','#444']].forEach(([k,c])=>{const hh=e[k]*3.4;g.fillStyle=c;g.fillRect(x,yy-hh,34,hh);yy-=hh});
+  }
+ }
+ // panel
+ g.fillStyle='#242424';g.fillRect(480,32,214,370);g.strokeStyle='#444';g.strokeRect(480.5,32.5,213,370);
+ panel();
+ // log
+ g.fillStyle='#202020';g.fillRect(480,408,214,90);g.strokeStyle='#444';g.strokeRect(480.5,408.5,213,90);
+ g.font='10px sans-serif';
+ S.log.slice(-6).forEach((l,i)=>{g.fillStyle=l.c;g.fillText(l.s.slice(0,44),486,422+i*13)});
+ if(!S.log.length){g.fillStyle='#666';g.fillText('City news appears here.',486,422)}
+ // end
+ if(S.ended){
+  g.fillStyle='rgba(0,0,0,.85)';g.fillRect(0,0,W,H);
+  const alive=S.P.filter(p=>p.st!=='gone').length;
+  g.fillStyle='#fff';g.textAlign='center';g.font='bold 18px sans-serif';
+  g.fillText(S.P.every(p=>p.st==='gone')?'The city is empty.':'Year '+Math.floor(S.m/12)+' reached. '+alive+' of 12 still have a home.',W/2,200);
+  g.font='13px sans-serif';g.fillStyle='#ccc';
+  g.fillText(S.st.crises+' crises of the one you watched · '+S.st.watched+' seen to the end · '+S.st.lost+' lost · '+S.st.saved+' saved · '+S.st.skipped+' skipped by jumps',W/2,230);
+  g.fillText('Press R to play again.',W/2,262);g.textAlign='left';
+ }
+}
+function panel(){
+ g.font='11px sans-serif';
+ const s=S.sel;
+ if(!s){g.fillStyle='#aaa';wrap('Nobody selected. Click a dot to follow a person: you see their money, their room and how long they have. Click a building to see how far the machines have taken that trade, and who works there.',490,52,194,15);return}
+ if(s.t==='p'){
+  const p=S.P[s.id];let y=52;
+  g.fillStyle='#fff';g.font='bold 14px sans-serif';g.fillText(p.name+', '+p.age,490,y);
+  g.font='11px sans-serif';y+=16;g.fillStyle='#bbb';
+  g.fillText(p.st==='gone'?'Left the city in month '+p.lostM:TR[p.tr].n+(s.id===S.follow?' · you are watching':' · not watched'),490,y);
+  y+=16;g.fillStyle='#999';y=wrap(p.bio,490,y,194,14)+2;
+  if(p.st!=='gone'){
+   g.fillStyle='#ccc';g.fillText('Savings '+Math.round(p.sav)+' · pay '+Math.round(p.inc)+' · rent '+RENT,490,y);y+=8;
+   bar(490,y,194,8,p.sav/300,p.sav<0?'#e55':'#7a7');y+=22;
+   const net=p.inc-RENT;
+   if(p.st==='notice'){
+    const rem=p.left-S.mt;
+    g.fillStyle='#e55';g.font='bold 12px sans-serif';
+    g.fillText(SW.notice?'EVICTION NOTICE · '+Math.ceil(rem)+' months left':'Evicted or saved this month',490,y);g.font='11px sans-serif';
+    y+=8;bar(490,y,194,8,SW.notice?rem/K.notice:0,'#e55');y+=22;
+   }else{
+    g.fillStyle=net>=0?'#7c7':'#eb5';
+    g.fillText(net>=0?'Pay covers the rent.':'Money lasts about '+Math.ceil(p.sav/-net)+' months.',490,y);y+=20;
+   }
+  }
+  if(SW.props){
+   g.fillStyle='#888';g.fillText('In the room:',490,y);y+=14;g.fillStyle='#bbb';
+   p.props.forEach(t=>{y=wrap('· '+t,490,y,194,13)});
+   let tr=p.trace;
+   if(!tr&&p.st==='notice')tr='An unopened notice lies on the table.';
+   else if(!tr&&status(p)==='tight')tr='The fridge hums, almost empty.';
+   if(tr){y+=2;g.fillStyle='#cb8';wrap('· '+tr,490,y,194,13)}
+  }
+ }else{
+  const t=TR[s.id];let y=52;
+  g.fillStyle='#fff';g.font='bold 14px sans-serif';g.fillText(t.n,490,y);g.font='11px sans-serif';y+=18;
+  g.fillStyle='#ccc';g.fillText('Human pay: '+Math.round(t.pay*(1-S.ai[s.id]))+' of '+t.pay+' a month',490,y);y+=14;
+  g.fillText('Machines do '+Math.round(S.ai[s.id]*100)+'% of the work',490,y);y+=8;
+  bar(490,y,194,8,S.ai[s.id],'#c96');y+=20;
+  g.fillStyle='#cb8';g.fillText('Forecast: +'+Math.round(t.r*12*K.ai)+' points a year',490,y);y+=22;
+  g.fillStyle='#888';g.fillText('Workers (click a name\'s dot to follow):',490,y);y+=14;
+  S.P.filter(p=>p.tr===s.id&&p.st!=='gone').forEach(p=>{
+   const st=status(p);g.fillStyle=SCOL[st];g.fillRect(490,y-8,8,8);
+   g.fillStyle='#ccc';g.fillText(p.name+' — '+(p.st==='notice'?'NOTICE, '+Math.ceil(p.left-S.mt)+' mo':st),504,y);y+=14;
+  });
+  if(!S.P.some(p=>p.tr===s.id&&p.st!=='gone')){g.fillStyle='#777';g.fillText('Nobody works here now.',490,y)}
+ }
+}
+let last=performance.now();
+function loop(now){
+ const dt=Math.min(0.1,(now-last)/1000);last=now;
+ S.anim+=dt;
+ if(S.started&&!S.ended){
+  S.mt+=dt*K.speed/10;
+  while(S.mt>=1&&!S.ended){S.mt-=1;monthStep()}
+ }
+ if(hit(mx,my))cv.style.cursor='pointer';else cv.style.cursor='default';
+ draw();
+ requestAnimationFrame(loop);
+}
+window.IGRUSHKA={
+ ruchki:[
+  {id:'speed',nazv:'time speed — months per 10 seconds',min:2,max:30,shag:1,znach:6,tyazhelee:'up'},
+  {id:'ai',nazv:'machine speed — how fast AI takes the trades, %',min:25,max:300,shag:25,znach:100,tyazhelee:'up'},
+  {id:'notice',nazv:'eviction notice — months before the verdict',min:1,max:8,shag:1,znach:4,tyazhelee:'down'},
+  {id:'rescue',nazv:'chance of a way out at the verdict, %',min:0,max:90,shag:5,znach:45,tyazhelee:'down'},
+  {id:'cushion',nazv:'starting savings, % of normal',min:25,max:300,shag:25,znach:100,tyazhelee:'down'},
+  {id:'jumps',nazv:'time jumps allowed per game',min:0,max:5,shag:1,znach:2,tyazhelee:''}],
+ vyklyuchateli:[
+  {id:'fog',nazv:'fog — other people and trades stay hidden until clicked',kirpich:'God Views',vkl:true},
+  {id:'jump',nazv:'time jump — skip a year, once per jump',kirpich:'Game Time Manipulation',vkl:true},
+  {id:'props',nazv:'the room — props and traces of what happened',kirpich:'Environmental Storytelling',vkl:true},
+  {id:'notice',nazv:'eviction notice — the countdown before the verdict',kirpich:'',vkl:true},
+  {id:'launch',nazv:'model launches — sudden drops in a trade',kirpich:'',vkl:true}],
+ upravlenie:[
+  {mysh:'click',chto:'click a person to watch them, or a building to read its trade'},
+  {klavishi:['J'],chto:'jump one year ahead (limited)'},
+  {klavishi:['R'],chto:'play again'}],
+ cel:'Watch the city for 7 years. See who keeps a home.',
+ vvodnaya:'You watch a small city where machines took the jobs. People pay rent, or they do not.',
+ veshchi:['the person','the building','the eviction notice','the savings bar','the jump button','the year bars','the news log'],
+ ustanovit(id,v){
+  if(id==='cushion'&&S){const f=v/K.cushion;S.P.forEach(p=>{if(p.sav>0)p.sav*=f})}
+  K[id]=v;
+  if(id==='jumps'){}
+ },
+ pereklyuchit(id,v){
+  SW[id]=v;
+  if(id==='notice'&&!v)S.P.forEach(p=>{if(p.st==='notice')p.left=Math.min(p.left,1)});
+ },
+ sbros(){reset()},
+ poslednyaya:null
+};
+reset();
+requestAnimationFrame(loop);
+</script></body></html>

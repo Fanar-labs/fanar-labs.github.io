@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conveyor mock</title>
+<style>
+:root{--bg:#FBF9F4;--pan:#fff;--line:#E2DCCF;--ink:#1f1d1a;--soft:#6f6a60;--blue:#3f6fb5;--gold:#d9a420;--green:#2f6b3a;--grey:#8d877b;--goldbg:#fbf3dc}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,Helvetica,Arial,sans-serif}
+.gid{background:#fff8e6;border-bottom:1px solid #ecd9a6;padding:8px 16px;font-size:14px;color:#5b4a1a}
+.gid b{color:#3b2f0e}
+header{display:flex;align-items:center;gap:14px;padding:12px 16px 8px;flex-wrap:wrap}
+h1{font-size:20px;margin:0}
+.ver{font-size:12px;color:var(--soft);margin-top:-2px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-weight:600;font-size:14px;font-family:inherit;cursor:pointer}
+.tab.on{border-color:var(--blue);box-shadow:0 0 0 2px #dfe8f6}
+.tab .dot{width:11px;height:11px;border-radius:50%;border:1.5px solid #c9ced8;background:#fff}
+.dot.yes{background:var(--green);border-color:var(--green)}.dot.no{background:var(--grey);border-color:var(--grey)}
+.dot.partly{background:linear-gradient(90deg,var(--gold) 50%,#fff 50%);border-color:var(--gold)}
+.tab .star{color:var(--gold)}
+.tab.ghost{border-style:dashed;color:var(--soft);cursor:default}
+.bar{margin-left:auto;display:flex;gap:6px}
+.btn{border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;padding:7px 12px;font-weight:700;font-size:14px;font-family:inherit;cursor:pointer}
+.btn.main{background:var(--blue);color:#fff}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.link{color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px;background:none;border:0;font:inherit;padding:0}
+main{display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;padding:0 16px 24px}
+.game{position:relative;background:#0b1020;border-radius:10px;overflow:hidden;aspect-ratio:16/10;max-height:calc(100vh - 300px);min-height:380px}
+.game iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.over{position:absolute;inset:0;background:rgba(11,16,32,.86);color:#e6e9ef;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:16px}
+.over.on{display:flex}
+.drawer{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:10px}
+.drawer summary{padding:10px 14px;font-weight:600;cursor:pointer}
+.drawer .tries{color:var(--blue);font-weight:600}
+.knob{display:grid;grid-template-columns:1fr 60px 44px 44px;gap:8px;align-items:center;padding:6px 14px}
+.knob .v{text-align:right;font-variant-numeric:tabular-nums}
+.knob .v.ch{color:var(--blue);font-weight:700}
+.knob button{border:1.5px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;font-weight:700;font-size:13px;font-family:inherit;padding:3px 0;cursor:pointer}
+.sheet{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;align-self:start}
+.shead{display:flex;justify-content:space-between;align-items:baseline}
+.shead .t{font-weight:700;font-size:18px;font-family:inherit}
+.stage{font-size:13px;color:var(--soft)}
+.stage b{color:var(--ink)}
+.core{margin:10px 0 4px;border:1.5px dashed var(--gold);background:var(--goldbg);border-radius:10px;padding:8px 12px;font-size:14px;color:#6a4f0c}
+.core.on{border-style:solid}
+.core .rule{margin-top:4px}
+.blk{border-top:1px solid #efe9de;padding:12px 0 10px;position:relative}
+.blk.wait{opacity:.42}
+.blk .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;font-family:inherit;letter-spacing:.07em;color:var(--soft);text-transform:uppercase}
+.num{width:22px;height:22px;border-radius:50%;background:#e8edf5;color:var(--blue);display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;font-family:inherit}
+.blk.done .num{background:var(--green);color:#fff}
+.blk.now .num{background:var(--blue);color:#fff}
+.i{margin-left:auto;cursor:help;color:var(--soft);font-weight:400;text-transform:none;letter-spacing:0;font-size:13px;border:1px solid var(--line);border-radius:10px;padding:0 7px}
+.q{font-weight:600;font-size:16px;font-family:inherit;margin:8px 0 4px}
+.pills{display:flex;gap:8px;margin:8px 0}
+.pill{border:1.5px solid;border-radius:14px;padding:4px 14px;font-weight:700;font-size:14px;font-family:inherit;background:#fff;cursor:pointer}
+.pill.yes{border-color:var(--green);color:var(--green)}.pill.no{border-color:var(--grey);color:#5f5a50}.pill.partly{border-color:var(--gold);color:#9a720b}
+.pill.on.yes{background:var(--green);color:#fff}.pill.on.no{background:var(--grey);color:#fff}.pill.on.partly{background:var(--gold);color:#fff}
+.lab{font-weight:700;font-size:12px;font-family:inherit;letter-spacing:.06em;color:var(--soft);margin-top:6px}
+textarea,input[type=text]{width:100%;border:1px solid #cfc8ba;background:#fffdf8;border-radius:8px;padding:8px 10px;font-size:15px;font-family:inherit;resize:vertical}
+textarea{min-height:58px}
+.said{font-style:italic;color:#3b3526}
+.small{font-size:13px;color:var(--soft)}
+.move{font-weight:700;font-size:16px;font-family:inherit;margin:8px 0 2px}
+.because{font-size:14px;margin:6px 0}
+.because b{font-weight:700;font-size:12px;font-family:inherit;letter-spacing:.06em;color:var(--soft);margin-right:4px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.tip{position:fixed;max-width:340px;background:#1f2430;color:#eef1f6;font-size:13px;padding:9px 11px;border-radius:8px;z-index:20;display:none;line-height:1.4}
+.ovl{position:fixed;inset:0;background:rgba(20,20,20,.45);display:none;align-items:flex-start;justify-content:center;padding:40px 16px;z-index:30;overflow:auto}
+.ovl.on{display:flex}
+.ovl .box{background:#fff;border-radius:12px;max-width:860px;width:100%;padding:18px 20px}
+.mv{display:grid;grid-template-columns:28px 280px 1fr;gap:6px 12px;padding:6px 0;border-bottom:1px solid #f0ebe1;font-size:14px}
+.mv .g{grid-column:1/-1;font-weight:700;font-size:12px;font-family:inherit;letter-spacing:.07em;color:var(--soft);margin-top:10px}
+.thinking{color:var(--soft);font-style:italic}
+.how{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:8px 22px}
+.how .lab{margin:0 0 6px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px}
+.ctl span.it{display:inline-flex;align-items:center;gap:7px;font-size:14px}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 6px;border:1.5px solid #9aa3b5;border-bottom-width:3px;border-radius:5px;background:#f7f8fa;font-weight:700;font-size:12px;color:#2a2f3a}
+.goal{font-weight:600;font-size:15px}
+.prem{font-size:13px;color:var(--soft);margin-top:4px}
+@media (max-width:980px){main{grid-template-columns:1fr}}
+@media (max-width:980px){.how{grid-template-columns:1fr}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<div class="gid"><b>Макет конвейера</b> — потыкай. Слева настоящая v1 «Lamp Beside Him» — в неё можно играть. Справа <b>лист версии</b>:
+у каждой версии он один и тот же — три блока сверху вниз: <b>1 вопрос → 2 ответ → 3 что дальше</b>. Сборки здесь нет: «⚡ Build»
+только показывает, как появится следующая версия. Ничего не сохраняется.</div>
+<header>
+  <div><h1>Lamp Beside Him</h1><div class="ver">conveyor mock v0.2 · 20 Oct 2026</div></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="bar">
+    <button class="btn" id="restart" data-tip="Play the shown version again from the start.">↻ restart</button>
+    <button class="btn" id="share" data-tip="⤓ export — one page anyone can play (itch, a paid tester). In this mock it only shows what happens.">⤓ export</button>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="game"><iframe id="igra" src="/igrushki/a-boy-of-about-eight-leaves/v1/index.html" title="Lamp Beside Him v1"></iframe>
+      <div class="over" id="over"></div></div>
+    <div class="how" id="how" data-tip="How to play and what for — taken from the game itself (toy contract: controls and goal), so you never have to read it off the game screen. It sits under the game, never over it."></div>
+    <details class="drawer" id="drawer"><summary>knobs — try a number without a build <span class="tries" id="tries"></span></summary><div id="knobs"></div>
+      <div class="small" style="padding:4px 14px 10px">÷2 ×2 — Sid Meier's rule: change a number sharply, not by 5 %. A changed number goes into your answer.</div></details>
+  </section>
+  <aside class="sheet" id="sheet"></aside>
+</main>
+<div class="tip" id="tip"></div>
+<div class="ovl" id="ovl"><div class="box" id="ovlbox"></div></div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LABEL = { yes: "THE MOMENT IT WORKED", no: "WHAT YOU DID INSTEAD", partly: "WHEN IT WORKED — AND WHEN NOT" };
+const EXAMPLE = {
+  yes: "on the third roar I let the stool go cold and kept my light on him",
+  no: "light was enough for everything — stool, then the cup, the blanket, the same every night",
+  partly: "on the roar I held him once, but by the stove it didn't matter where my light was",
+};
+const STAGES = ["Find the core", "Grow it into a game", "Ready"];
+// одна версия = один лист: вопрос → ответ → что дальше
+const S = { versions: [], cur: 0, core: null, rules: [], stage: 0, building: false, knobs0: {}, knobsNow: {} };
+function newVersion(name, question, why, other) {
+  S.versions.push({ name, question, why, other: !!other, answer: null, said: "", tries: [], next: null, saved: false });
+  S.cur = S.versions.length - 1;
+}
+newVersion("v1", "Do I hesitate over which thing to warm?", "v1 was built from the idea; one version, one question");
+
+// ── палитра: ход выбирается по ответу и стадии (свод 20.10, источники — в подсказке)
+const MOVES = {
+  order: { name: "Break the order that always wins", src: "A dominant strategy: one way of playing always wins, so there is no choice. Case: SiSSYFiGHT 2000 (Zimmerman 2003)." },
+  why: { name: "Show why it happened", src: "Perceivable consequence: the player sees why it worked or failed (Church 1999)." },
+  again: { name: "Ask it again", src: "The core is written only when the same moment comes back in two versions (our textbook's rule)." },
+  lack: { name: "Add one thing for what's missing", src: "Name one lack, add one thing for it. Case: LEGO Junkbot — moving bricks one by one was dull, so stacks (Zimmerman 2003)." },
+  core: { name: "Write down the core", src: "The core = the action + the feeling. It is the filter for every later version (our conveyor; replaces pillars)." },
+  place: { name: "Put it in a new place", src: "The same core in a new situation — does the feeling hold? Nearest case: Junkbot's level editor (Zimmerman 2003)." },
+  rule: { name: "Turn the failure into a rule", src: "Iterate, ch. 9: in an early Interference playtest nobody looked at each other, so the next version had to make players look at each other." },
+  other: { name: "Let someone else play", src: "Someone who hasn't seen it plays; you watch and don't help (Zimmerman 2003; Schreiber, lessons 12–15)." },
+  learn: { name: "Make it easier to learn", src: "Junkbot: school children didn't get the stairs, so the first levels were redesigned to show the main idea (Zimmerman 2003)." },
+  ready: { name: "Ready", src: "The prototype answered: the core is fun and holds in someone else's hands. Looks, size and levels are made for real outside this tool." },
+};
+function propose(v) {
+  const said = v.said, a = v.answer, carry = v.tries.length ? v.tries.join(", ") : "";
+  const good = S.versions.filter(x => x.saved && !x.other && (x.answer === "yes" || x.answer === "partly"));
+  if (v.other) {
+    if (a === "yes") return { m: "ready", text: "The core held in someone else's hands. Play it with others — or make it for real outside this tool: looks, size and levels.", ask: null };
+    return { m: "learn", text: "Slow the start, so the first minute shows the main idea without words.", ask: v.base || v.question, build: true };
+  }
+  if (S.stage === 0) {
+    if (good.length >= 2) return { m: "core", gate: good.slice(-2) };
+    if (a === "no" && S.versions.length === 1) return { m: "order", text: "A roar drives him from the fire unless your light is on him.", ask: "When the rumble starts, do I hesitate between him and the thing?", carry, build: true };
+    if (a === "no") return { m: "lack", text: "One new thing for what your sentence says was missing.", ask: v.question, carry, build: true };
+    if (a === "partly") return { m: "why", text: "When he gets colder, it shows on him — you see the cost of looking away.", ask: "Do I notice when my light leaves him?", carry, build: true };
+    return { m: "again", text: "The same question in a longer night — does the moment come back?", ask: v.question, carry, build: true };
+  }
+  if (a === "no") return { m: "rule", text: "What broke becomes a rule that every later version keeps.", ask: v.question, carry, build: true, rule: "at each stop only one new thing" };
+  if (S.versions.filter(x => !x.other && x.saved).length - S.coreAt >= 1 && S.placed) return { m: "other", text: "Share this version. Someone who hasn't seen it plays while you watch without helping; write what they did.", ask: "Does someone who hasn't seen it get it without a word from me?", base: v.question, share: true };
+  return { m: "place", text: "A second stop: a barn. A goal, pressure and an end are there since v1 — a second place is missing.", ask: "At the second stop, does the rumble still make me choose him?", carry, build: true, placed: true };
+}
+
+// ── рисование
+function tabs() {
+  const t = $("#tabs");
+  t.innerHTML = S.versions.map((v, i) => `<button class="tab${i === S.cur ? " on" : ""}" data-i="${i}" data-tip="${esc(v.name)} — ${esc(v.question)}${v.answer ? " · answer: " + v.answer : " · not answered yet"}"><span class="dot ${v.answer || ""}"></span>${esc(v.name)}${S.core && S.core.at === i ? '<span class="star">★</span>' : ""}</button>`).join("")
+    + (S.building ? `<span class="tab ghost">${esc(S.building)} ⏳</span>` : "");
+  t.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { S.cur = +b.dataset.i; draw(); });
+}
+function coreLine() {
+  if (!S.core) return `<div class="core" data-tip="The core: what the player does and the feeling it gives. It is written when the same moment comes back in two versions; then every version is checked against it.">CORE · not written yet — it is written when the same moment comes back in two versions</div>`;
+  return `<div class="core on" data-tip="Every later version is checked against the core. Action comes from the game; the feeling is your words.">CORE · <b>Action:</b> ${esc(S.core.action)}<br><b>Feeling:</b> <span class="said">«${esc(S.core.feeling)}»</span>${S.rules.map(r => `<div class="rule">RULE · ${esc(r)}</div>`).join("")}</div>`;
+}
+function draw() {
+  tabs();
+  const v = S.versions[S.cur], last = S.cur === S.versions.length - 1;
+  const st = v.other ? 2 : S.stage;
+  const n1 = "done", n2 = v.saved ? "done" : "now", n3 = !v.saved ? "wait" : v.next && v.next.done ? "done" : "now";
+  let h = `<div class="shead"><span class="t">${esc(v.name)}${v.other ? "" : ""}</span><span class="stage" data-tip="Three stages, one after another: find the core → grow it into a game → ready. Inside a stage — as many versions as it takes.">stage: <b>${STAGES[st]}</b> · ${STAGES.map((s, i) => i === st ? "●" : "○").join(" ")}</span></div>` + coreLine();
+  // 1 вопрос
+  h += `<div class="blk ${n1}"><div class="h"><span class="num">1</span>Question — what this version checks<span class="i" data-tip="One version — one question, ≤ 14 words, one condition. The assistant drafts it; you can rewrite it.">?</span></div>
+    <div class="q" id="qtext">«${esc(v.question)}»</div><div class="small">${esc(v.why)}${last && !v.saved ? ' · <button class="link" id="qedit">✎ rewrite</button>' : ""}</div></div>`;
+  // 2 ответ
+  if (!v.saved && last) {
+    h += `<div class="blk now"><div class="h"><span class="num">2</span>Answer — after you played 1–3 times<span class="i" data-tip="Watch yourself, not the score: did you hesitate, freeze, want another go? «no» is a result, not a failure.">?</span></div>
+      <div class="pills">${["yes", "no", "partly"].map(a => `<button class="pill ${a}${v.answer === a ? " on" : ""}" data-a="${a}">${a}</button>`).join("")}</div>
+      ${v.answer ? `<div class="lab">${LABEL[v.answer]} — one sentence, any language</div><textarea id="said" placeholder="e.g. «${esc(EXAMPLE[v.answer])}»">${esc(v.said)}</textarea>` : `<div class="small">Pick an answer first — then one sentence.</div>`}
+      ${v.tries.length ? `<div class="small">your try is part of the answer: <b style="color:var(--blue)">${esc(v.tries.join(", "))}</b></div>` : ""}
+      <div class="row"><button class="btn main" id="save" ${v.answer ? "" : "disabled"}>Save the answer</button></div></div>`;
+  } else {
+    h += `<div class="blk ${v.saved ? "done" : "wait"}"><div class="h"><span class="num">2</span>Answer</div>${v.saved ? `<div class="q"><span class="dot ${v.answer}" style="display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px"></span>${v.answer}</div><div class="said">«${esc(v.said)}»</div>${v.tries.length ? `<div class="small">with a try: ${esc(v.tries.join(", "))}</div>` : ""}` : `<div class="small">not answered</div>`}</div>`;
+  }
+  // 3 что дальше
+  h += `<div class="blk ${n3}"><div class="h"><span class="num">3</span>Next — what changes${v.next && v.next.p && v.next.p.m === "core" ? "" : ""}<span class="i" data-tip="One proposal, chosen by what you wrote and by the stage — or your own change instead. Where proposals come from: the 16 moves (link below).">?</span></div>`;
+  if (!v.saved) h += `<div class="small">after your answer</div>`;
+  else if (!v.next) h += `<div class="thinking">thinking…</div>`;
+  else h += nextHtml(v);
+  h += `</div><div class="small" style="border-top:1px solid #efe9de;padding-top:10px"><button class="link" id="moves">Where proposals come from — 16 moves</button></div>`;
+  $("#sheet").innerHTML = h;
+  wire(v);
+  $("#over").classList.toggle("on", S.cur > 0 && !v.other && !v.played);
+  $("#over").innerHTML = S.cur > 0 ? `<div><b>${esc(v.name)}</b> is not really built in this mock.<br>In the tool the builder makes it in 30–90 s; it would answer «${esc(v.question)}».<br><br><button class="btn" id="playv1" style="background:#fff">play v1 as if it were ${esc(v.name)}</button></div>` : "";
+  const p1 = $("#playv1"); if (p1) p1.onclick = () => { v.played = true; $("#over").classList.remove("on"); };
+}
+function nextHtml(v) {
+  const p = v.next.p, M = MOVES[p.m], last = v === S.versions[S.versions.length - 1];
+  let h = `<div class="move" data-tip="${esc(M.src)}">${esc(M.name)}</div>`;
+  if (p.m === "core") {
+    const [a, b] = p.gate;
+    h += `<div class="because">The same moment came back? You judge:</div>
+      <div class="because"><b>${esc(a.name)} · ${a.answer}</b><span class="said">«${esc(a.said)}»</span></div>
+      <div class="because"><b>${esc(b.name)} · ${b.answer}</b><span class="said">«${esc(b.said)}»</span></div>`;
+    if (v.next.done) return h + `<div class="small">written down — see CORE at the top</div>`;
+    h += `<div class="lab">ACTION — from the game</div><input type="text" id="cAct" value="when the rumble starts, hold your light on him instead of the thing">
+      <div class="lab">FEELING — your words</div><input type="text" id="cFeel" value="${esc(b.said)}">
+      <div class="row"><button class="btn gold" id="cWrite">Write down the core</button><button class="link" id="cNot">not yet — another version</button></div>`;
+    return h;
+  }
+  h += `<div>${esc(v.next.own || p.text)}</div>`;
+  if (!v.next.own) h += `<div class="because"><b>because</b><span class="said">«${esc(v.said)}»</span> — your words</div>`;
+  if (p.carry) h += `<div class="because"><b>carries</b><span style="color:var(--blue)">${esc(p.carry)}</span> — your try</div>`;
+  if (p.ask) h += `<div class="because"><b>${p.share ? "then" : "next asks"}</b>«${esc(p.ask)}»</div>`;
+  if (v.next.done || !last) return h + `<div class="small">${p.m === "ready" ? "" : "done"}</div>`;
+  const nm = "v" + (S.versions.filter(x => !x.other).length + 1);
+  if (p.build) h += `<div class="row"><button class="btn gold" id="build">⚡ Build ${nm}</button><button class="link" id="own">✎ my own change instead</button></div>`;
+  if (p.share) h += `<div class="row"><button class="btn gold" id="shareGo">⤓ Share ${esc(v.name)}</button><button class="link" id="own">✎ my own change instead</button></div>`;
+  if (p.m === "ready") h += `<div class="row"><button class="link" id="again2">keep prototyping</button></div>`;
+  h += `<div id="ownBox"></div>`;
+  return h;
+}
+function wire(v) {
+  document.querySelectorAll(".pill").forEach(b => b.onclick = () => { const t = $("#said"); if (t) v.said = t.value; v.answer = b.dataset.a; draw(); const n = $("#said"); if (n) n.focus(); });
+  const qe = $("#qedit"); if (qe) qe.onclick = () => {
+    $("#qtext").innerHTML = `<input type="text" id="qin" value="${esc(v.question)}"> <div class="row"><button class="btn" id="qok">use this question</button></div>`;
+    $("#qok").onclick = () => { v.question = $("#qin").value.trim() || v.question; v.why = "your own question"; draw(); };
+  };
+  const sv = $("#save"); if (sv) sv.onclick = () => {
+    const t = $("#said"); v.said = (t && t.value.trim()) || EXAMPLE[v.answer] + " (example)"; v.saved = true; draw();
+    setTimeout(() => { v.next = { p: propose(v) }; draw(); }, 900);
+  };
+  const b = $("#build"); if (b) b.onclick = () => build(v);
+  const sg = $("#shareGo"); if (sg) sg.onclick = () => {
+    v.next.done = true; newVersion(v.name + "·b", v.next.p.ask, "the same " + v.name + ", played by someone who hasn't seen it — after ⤓ export", true); S.versions[S.cur].base = v.next.p.base; draw();
+  };
+  const ow = $("#own"); if (ow) ow.onclick = () => {
+    $("#ownBox").innerHTML = `<div class="lab">YOUR CHANGE — in your words, any language</div><textarea id="ownT" placeholder="e.g. «the cup should go cold faster»"></textarea><div class="row"><button class="btn" id="ownOk">use my change</button></div>`;
+    $("#ownOk").onclick = () => { const s = $("#ownT").value.trim(); if (!s) return; v.next.own = s; v.next.p = Object.assign({}, v.next.p, { m: "lack", build: true, share: false, ask: v.next.p.ask || v.question }); draw(); };
+  };
+  const cw = $("#cWrite"); if (cw) cw.onclick = () => {
+    S.core = { action: $("#cAct").value.trim(), feeling: $("#cFeel").value.trim(), at: S.cur }; S.stage = 1; S.coreAt = S.versions.filter(x => !x.other && x.saved).length;
+    v.next.done = true; v.next.p = propose(v); v.next.done = false; draw();
+  };
+  const cn = $("#cNot"); if (cn) cn.onclick = () => { v.next.p = { m: "again", text: "The same question once more, to be sure.", ask: v.question, build: true }; draw(); };
+  const a2 = $("#again2"); if (a2) a2.onclick = () => { S.stage = 1; v.next.p = { m: "place", text: "Another place or another piece of the game — your call in your words.", ask: v.question, build: true }; draw(); };
+  const mv = $("#moves"); if (mv) mv.onclick = movesList;
+}
+function build(v) {
+  const p = v.next.p, nm = "v" + (S.versions.filter(x => !x.other).length + 1);
+  v.next.done = true; if (p.rule) S.rules.push(p.rule); if (p.placed) S.placed = true;
+  S.building = nm; draw();
+  setTimeout(() => { S.building = false; newVersion(nm, p.ask || v.question, "from " + v.name + ": " + MOVES[p.m].name.toLowerCase() + (v.next.own ? " (your change)" : "") + (p.carry ? " · carries " + p.carry : "")); if (p.carry) keepKnobs(); else resetKnobs(); draw(); }, 1600);
+}
+// ── ручки настоящей игры (договор игрушки: window.IGRUSHKA.ruchki / ustanovit)
+function knobs() {
+  let I; try { I = $("#igra").contentWindow.IGRUSHKA; } catch (e) { }
+  if (!I || !I.ruchki) { $("#knobs").innerHTML = `<div class="small" style="padding:8px 14px">the game's knobs load with the game…</div>`; return setTimeout(knobs, 700); }
+  I.ruchki.forEach(r => { if (!(r.id in S.knobs0)) { S.knobs0[r.id] = r.znach; S.knobsNow[r.id] = r.znach; } });
+  $("#knobs").innerHTML = I.ruchki.map(r => `<div class="knob"><span>${esc(r.nazv)}</span><span class="v${S.knobsNow[r.id] !== S.knobs0[r.id] ? " ch" : ""}">${+(+S.knobsNow[r.id]).toFixed(2)}</span><button data-k="${r.id}" data-f="0.5">÷2</button><button data-k="${r.id}" data-f="2">×2</button></div>`).join("");
+  document.querySelectorAll("[data-k]").forEach(b => b.onclick = () => {
+    const r = I.ruchki.find(x => x.id === b.dataset.k); let nv = S.knobsNow[r.id] * +b.dataset.f;
+    nv = Math.max(r.min, Math.min(r.max, Math.round(nv / r.shag) * r.shag)); S.knobsNow[r.id] = nv; I.ustanovit(r.id, nv);
+    const v = S.versions[S.versions.length - 1], short = r.nazv.split(" — ")[0];
+    v.tries = v.tries.filter(x => !x.startsWith(short + " ")); if (nv !== S.knobs0[r.id]) v.tries.push(`${short} ${+(+S.knobs0[r.id]).toFixed(2)} → ${+nv.toFixed(2)}`);
+    $("#tries").textContent = v.tries.length ? "· " + v.tries.join(", ") : ""; knobs(); if (!v.saved) draw();
+  });
+}
+function keepKnobs() { for (const id in S.knobsNow) S.knobs0[id] = S.knobsNow[id]; $("#tries").textContent = ""; knobs(); }
+function resetKnobs() { let I; try { I = $("#igra").contentWindow.IGRUSHKA; } catch (e) { } if (I) for (const id in S.knobs0) { I.ustanovit(id, S.knobs0[id]); S.knobsNow[id] = S.knobs0[id]; } $("#tries").textContent = ""; knobs(); }
+$("#igra").addEventListener("load", knobs);
+$("#restart").onclick = () => { try { $("#igra").contentWindow.IGRUSHKA.sbros(); } catch (e) { $("#igra").src = $("#igra").src; } };
+$("#share").onclick = () => alert("In the tool: ⤓ export makes one page of this version that anyone can play — upload it to itch or send it to a tester. In this mock nothing is exported.");
+function movesList() {
+  const G = [["INSIDE THE VERSION — no build", [["Turn a number", "halve or double one knob and play again"], ["Switch a thing off", "turn one mechanic off: if the feeling drops, it came from there"]]],
+    ["NEXT VERSION — ⚡", [["Cut it for good", "remove what changed nothing when switched off"], ["Add one thing for what's missing", "name one lack — add one thing"], ["Break the order that always wins", "one way always wins — give it a price"], ["Show why it happened", "tie the result to a choice the player knew they made"], ["Make it easier to learn", "the first minute shows the core"], ["Add the next layer", "a goal · pressure · an end"], ["Put it in a new place", "the same core in a new situation"], ["Turn the failure into a rule", "what broke becomes a rule"], ["Keep what you did that wasn't planned", "an unplanned way of playing that felt good becomes part of the game"], ["Make a smaller version", "shorter, fewer things, one situation"], ["Borrow from another game", "how a game you know solved it"]]],
+    ["ANOTHER ROAD", [["Fix what the build got wrong", "the cause is in the code, not your design"], ["Let someone else play", "you watch and don't help"], ["Try another core beside this one", "a new game from the same idea with another main action"]]]];
+  let n = 0;
+  $("#ovlbox").innerHTML = `<div style="display:flex;justify-content:space-between"><b style="font-size:18px">16 moves — what the «Next» block chooses from</b><button class="btn" id="ovlx">close</button></div>
+    <div class="small">The proposal picks one move by what you wrote and by the stage. Sources: Zimmerman 2003, Iterate ch. 9, Church 1999, Schreiber 2009; some are our own (marked in the skeleton).</div>` +
+    G.map(([g, ms]) => `<div class="mv"><div class="g">${g}</div></div>` + ms.map(([a, b]) => `<div class="mv"><span>${++n}</span><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")).join("");
+  $("#ovl").classList.add("on"); $("#ovlx").onclick = () => $("#ovl").classList.remove("on");
+}
+$("#ovl").onclick = e => { if (e.target.id === "ovl") $("#ovl").classList.remove("on"); };
+// ── подсказки: наведение и касание
+const tip = $("#tip");
+document.addEventListener("mouseover", e => { const el = e.target.closest("[data-tip]"); if (!el) { tip.style.display = "none"; return; } tip.textContent = el.dataset.tip; tip.style.display = "block"; const r = el.getBoundingClientRect(); tip.style.left = Math.min(innerWidth - 360, Math.max(8, r.left)) + "px"; tip.style.top = (r.bottom + 8) + "px"; });
+document.addEventListener("touchstart", e => { const el = e.target.closest("[data-tip]"); if (el) { tip.textContent = el.dataset.tip; tip.style.display = "block"; const r = el.getBoundingClientRect(); tip.style.left = Math.max(8, r.left) + "px"; tip.style.top = (r.bottom + 8) + "px"; } else tip.style.display = "none"; }, { passive: true });
+
+// ── как играть и цель: из договора игрушки (в макете — данные v1 Lamp Beside Him, взятые из её экрана)
+const KAK = {
+  upravlenie: [{ mysh: "move", chto: "aim your light" }, { mysh: "hold", chto: "warm one thing — or the boy" }, { klavishi: ["R"], chto: "walk the night again" }],
+  cel: "Keep him warm until dawn.",
+  vvodnaya: "A boy of about eight walks through a winter night. You are the small light beside him: you can't carry him — only shine and warm.",
+};
+function mysh(vid) {   // пиктограмма мыши: move — стрелки, click / hold — левая кнопка
+  const lev = vid === "click" || vid === "hold" ? "#3f6fb5" : "none";
+  return `<svg width="${vid === "move" ? 38 : 20}" height="26" viewBox="0 0 ${vid === "move" ? 38 : 20} 26" aria-hidden="true">` +
+    `<rect x="${vid === "move" ? 9 : 1}" y="1" width="18" height="24" rx="9" fill="#f7f8fa" stroke="#6f7686" stroke-width="1.5"/>` +
+    `<path d="M${vid === "move" ? 10 : 2} 10 H${vid === "move" ? 18 : 10} V2 A8 8 0 0 0 ${vid === "move" ? 10 : 2} 10 Z" fill="${lev}"/>` +
+    `<path d="M${vid === "move" ? 18 : 10} 2 V10" stroke="#6f7686" stroke-width="1.2"/>` +
+    (vid === "move" ? `<path d="M2 13 h5 M2 13 l2.5 -2.5 M2 13 l2.5 2.5 M36 13 h-5 M36 13 l-2.5 -2.5 M36 13 l-2.5 2.5" stroke="#6f7686" stroke-width="1.5" fill="none"/>` : "") +
+    `</svg>${vid === "hold" ? '<b style="font-size:12px;color:#3f6fb5">hold</b>' : ""}`;
+}
+function kak() {
+  const u = KAK.upravlenie.map(x => `<span class="it">${x.klavishi ? x.klavishi.map(k => `<span class="key">${esc(k)}</span>`).join("") : mysh(x.mysh)}<span>${esc(x.chto)}</span></span>`).join("");
+  $("#how").innerHTML = `<div><div class="lab">CONTROLS</div><div class="ctl">${u}</div></div>` +
+    `<div><div class="lab">GOAL</div><div class="goal">${esc(KAK.cel)}</div><div class="prem">${esc(KAK.vvodnaya)}</div></div>`;
+}
+kak();
+draw();
+</script></body></html>

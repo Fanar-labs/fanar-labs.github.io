@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Copy the clap · A/B музыки</title>
+<style>
+:root{--paper:#fbf3e2;--ink:#2e3150;--muted:#6c6a7c;--line:#d9cdb5;--board:#2f3354;--board-ink:#fff8e9;--acc:#e0a23a;--clap:#ffd36b;--pat:#8fd3c7;--a:#6f7bd8;--b:#d8783a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:980px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--muted);margin:0 0 14px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fffaf0}
+.seg button{border:0;background:transparent;padding:8px 12px;font:inherit;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff8e9}
+.seg .ma[aria-pressed=true]{background:var(--a)}
+.seg .mb[aria-pressed=true]{background:var(--b)}
+.lbl{font-size:13px;color:var(--muted);margin-right:2px}
+.go{border:0;border-radius:10px;padding:10px 18px;font-weight:600;font-size:16px;line-height:1;font-family:inherit;cursor:pointer;color:#fff}
+.go.a{background:var(--a)}.go.b{background:var(--b)}
+.go.stop{background:#7c7a88}
+.go:disabled{opacity:.45;cursor:default}
+#stage{position:relative;background:var(--board);color:var(--board-ink);border-radius:16px;padding:22px 16px 26px;margin:14px 0;min-height:260px;text-align:center;overflow:hidden}
+#mixBadge{position:absolute;top:12px;right:14px;font-weight:700;font-size:13px;line-height:1;padding:6px 9px;border-radius:8px;background:#ffffff22}
+#mixBadge.a{background:var(--a)}#mixBadge.b{background:var(--b)}
+#say{font-weight:800;font-size:clamp(30px,6vw,54px);line-height:1.1;margin:6px 0 4px;min-height:1.1em}
+#call{font-size:clamp(15px,2.4vw,20px);opacity:.85;min-height:1.4em}
+#tiles{display:flex;justify-content:center;gap:clamp(4px,1.2vw,10px);margin:18px 0 6px;flex-wrap:nowrap}
+.tile{width:clamp(34px,9vw,84px);height:clamp(48px,11vw,96px);border-radius:12px;background:#ffffff14;border:2px solid #ffffff2a;display:flex;align-items:center;justify-content:center;gap:4px;font-size:clamp(18px,4vw,34px);transition:transform .06s}
+.tile.now{border-color:var(--acc);background:#ffffff2c;transform:translateY(-3px)}
+.tile.echo{background:#ffffff0a}
+.m-x{color:var(--clap)}.m-p{color:var(--pat)}.m-r{color:#ffffff55}
+#who{font-size:14px;opacity:.75}
+.note{font-size:14px;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 4px;background:#fffaf0}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#f3e8d1}
+td.a{color:#3d47a8;font-weight:600}td.b{color:#a24e17;font-weight:600}
+canvas{width:100%;height:120px;background:#fffaf0;border:1px solid var(--line);border-radius:8px;display:block;margin:4px 0}
+.legend{font-size:13px;color:var(--muted)}
+.legend span{display:inline-block;width:12px;height:10px;margin:0 4px -1px 10px;border-radius:2px}
+details{margin:10px 0}
+summary{cursor:pointer;font-weight:600}
+@media (max-width:560px){.go{padding:9px 12px;font-size:15px}}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+<h1>Copy the clap · A/B музыки</h1>
+<p class="sub">Одна и та же фраза, темп и рисунок. A — микс как в выпуске v1.70. B — тот же бас и мотив, плюс мягкая гармония, короткая реплика флейты на стыке и тишина музыки под каждым хлопком. Только для прослушивания, на сайт не идёт.</p>
+
+<div class="row">
+  <span class="lbl">Класс</span>
+  <div class="seg" id="gradeSeg"><button data-g="k2" aria-pressed="true">K–2 · 92</button><button data-g="35" aria-pressed="false">3–5 · 108</button></div>
+  <span class="lbl">Фраза</span>
+  <div class="seg" id="scoreSeg"><button data-s="0" aria-pressed="true">1</button><button data-s="5" aria-pressed="false">2</button><button data-s="9" aria-pressed="false">3</button></div>
+</div>
+<div class="row">
+  <button class="go a" id="playA">▶ A · как сейчас</button>
+  <button class="go b" id="playB">▶ B · полнее</button>
+  <button class="go stop" id="stop" disabled>■ Стоп</button>
+  <span class="lbl">Во время раунда</span>
+  <div class="seg" id="mixSeg"><button class="ma" data-m="A" aria-pressed="true">A</button><button class="mb" data-m="B" aria-pressed="false">B</button></div>
+  <span class="note">смена — со следующего такта</span>
+</div>
+
+<section id="stage" aria-live="polite">
+  <div id="mixBadge" class="a">A</div>
+  <div id="say">Press play</div>
+  <div id="call"></div>
+  <div id="tiles"></div>
+  <div id="who"></div>
+</section>
+
+<h2 style="font-size:18px;margin:18px 0 4px">Замер без ушей</h2>
+<p class="note" style="margin:0 0 6px">Обе версии того же раунда просчитываются в браузере заранее, отдельно музыка и хлопки Дэнди. Громкость — как на выходе страницы.</p>
+<table id="metrics"><thead><tr><th>Что меряем</th><th>A · как сейчас</th><th>B · полнее</th></tr></thead><tbody><tr><td colspan="3">Считаю…</td></tr></tbody></table>
+<div class="legend">Первые четыре фразы: <span style="background:#9aa2e6"></span>музыка A <span style="background:#e9a77a"></span>музыка B <span style="background:#2e3150"></span>хлопок Дэнди <span style="background:#2f9c8a"></span>колени Дэнди <span style="background:#ffd36b"></span>доля, где хлопает класс</div>
+<canvas id="envA" width="940" height="120" aria-label="Огибающая музыки A"></canvas>
+<canvas id="envB" width="940" height="120" aria-label="Огибающая музыки B"></canvas>
+<p class="note" id="liveNote"></p>
+
+<details>
+<summary>Что именно отличается в B</summary>
+<ul class="note">
+<li>Бас, пиццикато и щелчок — те же ноты и тот же рисунок, что в A (тот же файл <code>funclass-rhythm.js</code> выпуска v1.70).</li>
+<li>Под басом тянется мягкая гармония: Dm · Dm/C · G · A, по такту, без удара в начале аккорда.</li>
+<li>В конце эха, на последней свободной восьмой, флейта отвечает двумя короткими нотами и передаёт ход Дэнди. Если класс в это время хлопает — реплики нет.</li>
+<li>В момент каждого хлопка или коленей (у Дэнди и там, где хлопает класс) музыка на десятую долю секунды отступает: удара музыки поверх хлопка нет.</li>
+<li>Отсчёт 3–2–1 и финал «Hands still» — без музыки, как в выпуске.</li>
+</ul>
+</details>
+</main>
+
+<script src="muzyka-revizia/v1.70-zvuk/funclass-rhythm.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const BASE='muzyka-revizia/v1.70-zvuk/';
+const midi=n=>440*2**((n-69)/12);
+
+/* ── the round: copied from the v1.70 release (clapSquareScore + clapQuickPlan, 1 min, default pace) ── */
+function clapSquareScore(older,id){
+  const clone=c=>c.map(x=>x), at=(c,i,cell)=>c.map((x,j)=>i===j?cell:x);
+  const warmups=[['..','x.','..','x.'],['x.','x.','..','..'],['..','x.','x.','..']];
+  const root=clone(warmups[Math.floor(id/4)]), timbre=id%2===0?'x':'p';
+  const first=root, off=first.map(x=>x==='x.'?'p.':x);
+  const mix=id%2===0?['..','x.','..','p.']:['x.','p.','..','..'];
+  const subdiv=at(mix,1,timbre+timbre), echo2=at(mix,1,'.'+timbre);
+  const echo2b=[['x.','..','.p','..'],['..','.x','p.','x.'],['p.','.x','..','x.'],['x.','p.','.x','..']][id%4];
+  const echo3=id%2===0?['..','xp','.x','p.']:['p.','.x','px','..'];
+  const echo3b=id%4<2?['x.','.p','..','p.']:['..','p.','.x','x.'];
+  const make=(level,pairs)=>pairs.map(([cells,call])=>({cells,call,level}));
+  if(!older)return [
+    make(1,[[first,'Find the beat.'],[first,'Same rhythm.']]),
+    make(1,[[off,'Same rhythm, on your knees.'],[mix,'Clap and pat.']]),
+    make(2,[[mix,'Hear the pattern.'],[subdiv,'Two quick hits on one beat.']]),
+    make(3,[[echo2,'Wait a little before the hit.'],[echo2b,'Listen for the late hit.']]),
+    make(2,[[subdiv,'The double is back.'],[first,'Back to the first rhythm.']])
+  ];
+  const moved=at(mix,id%2===0?2:0,'xx');
+  return [
+    make(1,[[first,'Find the weak beats.'],[mix,'Clap and pat.']]),
+    make(2,[[subdiv,'Two quick hits on beat two.'],[moved,'Move the double.']]),
+    make(3,[[echo2,'Wait a little before the hit.'],[echo2b,'Move the late hit.']]),
+    make(3,[[echo3,'Listen for the two sounds.'],[echo3b,'A different late hit.']]),
+    make(4,[[[...subdiv,...moved],'Join the two patterns.']]),
+    make(4,[[[...echo3,...echo3b],'One last echo.']])
+  ];
+}
+function makePlan(grade,scoreId){
+  const older=grade==='35', bpm=older?108:92, beat=60/bpm, phases=[];
+  let q=0;
+  clapSquareScore(older,scoreId).forEach((block,bi)=>block.forEach(({cells,call})=>{
+    for(const kind of ['show','echo']){
+      phases.push({kind,cells,pat:cells.join(''),call:kind==='show'?call:'',block:bi,q0:q,beats:cells.length});
+      q+=cells.length;
+    }
+  }));
+  return {older,bpm,beat,phases,quarters:q,seed:scoreId};
+}
+
+/* ── sounds ── */
+const rawCache={};
+const fetchRaw=name=>rawCache[name]??=fetch(BASE+name+'.wav').then(r=>{if(!r.ok)throw Error(name);return r.arrayBuffer();});
+async function banks(ac){
+  const dec=async n=>ac.decodeAudioData((await fetchRaw(n)).slice(0));
+  const [bass,clap,pat,fl1,fl2]=await Promise.all(['bass-eb2','dandy-wing-clap','dandy-knee-pat','flute-eb5','flute-a5'].map(dec));
+  return {bass:{39:bass},hits:{x:clap,p:pat},flute:{75:fl1,81:fl2}};
+}
+function sampled(ac,out,t,d,n,vel,bank,attack=.03,release=.09){
+  const anchors=Object.keys(bank).map(Number);
+  const root=anchors.reduce((a,b)=>Math.abs(b-n)<Math.abs(a-n)?b:a);
+  const b=bank[root], src=ac.createBufferSource(), g=ac.createGain(), rate=2**((n-root)/12);
+  const span=Math.min(d,(b.duration-.01)/rate);
+  src.buffer=b;src.playbackRate.value=rate;
+  g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vel,t+attack);
+  g.gain.setValueAtTime(vel,t+Math.max(attack,span-release));g.gain.exponentialRampToValueAtTime(.0001,t+span);
+  src.connect(g).connect(out);src.start(t,.004);src.stop(t+span+.02);
+}
+/* B: soft chord under the bass. Same bar order as the release bass: Dm · Dm/C · G · A; last two bars back on D. */
+const CHORDS=[[62,65,69],[60,65,69],[62,67,71],[61,64,69]];
+function padChord(ac,out,t,d,notes){
+  for(const n of notes)for(const cents of [-6,6]){
+    const o=ac.createOscillator(), lp=ac.createBiquadFilter(), g=ac.createGain();
+    o.type='triangle';o.frequency.value=midi(n);o.detune.value=cents;
+    lp.type='lowpass';lp.frequency.value=1250;lp.Q.value=.4;
+    const peak=.022, rel=Math.min(.45,d*.3);
+    g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+.22);
+    g.gain.setValueAtTime(peak,t+d-rel*.4);g.gain.exponentialRampToValueAtTime(.0001,t+d+rel);
+    o.connect(lp).connect(g).connect(out);o.start(t);o.stop(t+d+rel+.05);
+  }
+}
+/* B: two short flute notes on the last free eighth of the echo, leading back to Dandy. */
+const REPLY={0:[79,77],1:[77,76],2:[76,74],3:[77,76]};
+function reply(ac,out,t,beat,nextBar,flute){
+  const [a,b]=REPLY[nextBar], s=beat/4;
+  sampled(ac,out,t,s*.95,a,.10,flute,.018,.05);
+  sampled(ac,out,t+s,s*1.25,b,.12,flute,.018,.07);
+}
+function duck(gain,t){
+  gain.setValueAtTime(1,t-.014);gain.linearRampToValueAtTime(.22,t-.002);
+  gain.setValueAtTime(.22,t+.045);gain.linearRampToValueAtTime(1,t+.16);
+}
+
+/* Every sound of one round, quarter by quarter, so live play and the offline measure share one path.
+   stems: {bed, hits} AudioNodes (both feed the same output when playing live). */
+function roundEngine(ac,plan,b,stems,t0,modeAt){
+  const beat=plan.beat, end=t0+plan.quarters*beat;
+  const duckBus=ac.createGain();duckBus.connect(stems.bed);
+  const phrase=FunClassRhythm.createPhrase(ac,duckBus,end,'clap-pocket-live',
+    {stepSeconds:beat/4,quarters:plan.quarters,echoFlavor:plan.seed,bass:b.bass});
+  const extra=ac.createGain();extra.connect(duckBus);
+  const flute=ac.createGain();flute.connect(stems.bed);
+  const phaseOf=q=>plan.phases.find(p=>q>=p.q0&&q<p.q0+p.beats);
+  return {end,duckBus,
+    quarter(q){ // schedule everything that starts inside quarter q
+      const t=t0+q*beat, mode=modeAt(q), ph=phaseOf(q), inPh=q-ph.q0;
+      phrase(q*4,t);
+      if(mode==='B'&&q%4===0){
+        const back=plan.quarters-q, chord=back<=8?CHORDS[0]:CHORDS[Math.floor(q/4)%4];
+        padChord(ac,extra,t,Math.min(4,back)*beat,chord);
+      }
+      for(const e of [0,1]){
+        const sym=ph.pat[inPh*2+e], te=t+e*beat/2;
+        if(sym==='.')continue;
+        if(mode==='B')duck(duckBus.gain,te);
+        if(ph.kind==='show')FunClassRhythm.playEchoHit(ac,stems.hits,te,end,sym,inPh*2+e,b.hits,{softClap:true}); // index = eighth in the phase, as in the release
+      }
+      // reply: last eighth of an echo, only when the class is silent there and Dandy comes next
+      if(mode==='B'&&ph.kind==='echo'&&inPh===ph.beats-1&&ph.pat.at(-1)==='.'&&q<plan.quarters-1)
+        reply(ac,flute,t+beat/2,beat,Math.floor((q+1)/4)%4,b.flute);
+    },
+    stop(){try{duckBus.gain.cancelScheduledValues(0);duckBus.disconnect();flute.disconnect();}catch{}}
+  };
+}
+
+/* ── live play ── */
+let grade='k2', scoreId=0, liveMix='A';
+let run=null;
+function setPressed(seg,attr,val){for(const b of $(seg).querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset[attr]===val));}
+const SYM={x:'<span class="m-x">●</span>',p:'<span class="m-p">▼</span>','.':'<span class="m-r">–</span>'};
+function drawTiles(cells,now,echo){
+  $('tiles').innerHTML=cells.map((c,i)=>{
+    const marks=c==='..'?SYM['.']:[...c].map(s=>s==='.'?'':SYM[s]).join('');
+    return `<div class="tile${i===now?' now':''}${echo?' echo':''}">${marks}</div>`;}).join('');
+}
+function showMix(m){$('mixBadge').textContent=m;$('mixBadge').className=m.toLowerCase();}
+async function start(mix){
+  stop();
+  liveMix=mix;setPressed('mixSeg','m',mix);showMix(mix);
+  const ac=new (window.AudioContext||window.webkitAudioContext)();
+  const master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);
+  const bed=ac.createGain(), hits=ac.createGain();bed.connect(master);hits.connect(master);
+  const an=ac.createAnalyser();an.fftSize=1024;bed.connect(an);
+  const b=await banks(ac);
+  const plan=makePlan(grade,scoreId), t0=ac.currentTime+3.15;
+  const modes=[]; // the mix chosen for each bar, fixed when that bar is scheduled
+  const modeAt=q=>modes[Math.floor(q/4)]??=liveMix;
+  const eng=roundEngine(ac,plan,b,{bed,hits},t0,modeAt);
+  run={ac,plan,eng,t0,next:0,timer:0,raf:0,stats:{A:{show:[0,0],echo:[0,0]},B:{show:[0,0],echo:[0,0]}},an,buf:new Float32Array(1024)};
+  const r=run;
+  r.timer=setInterval(()=>{
+    while(r.next<plan.quarters&&t0+r.next*plan.beat<ac.currentTime+.25){eng.quarter(r.next);r.next++;}
+    // live meter of the music bus only (not Dandy's claps)
+    const now=ac.currentTime-t0, q=Math.floor(now/plan.beat);
+    if(now>=0&&q<plan.quarters){
+      an.getFloatTimeDomainData(r.buf);let s=0;for(const v of r.buf)s+=v*v;
+      const ph=plan.phases.find(p=>q>=p.q0&&q<p.q0+p.beats), m=modes[Math.floor(q/4)]||liveMix, st=r.stats[m][ph.kind];
+      st[1]++;if(Math.sqrt(s/r.buf.length)>.004)st[0]++;
+    }
+  },20);
+  $('stop').disabled=false;
+  const frame=()=>{
+    if(run!==r)return;
+    const now=ac.currentTime-t0;
+    if(now<0){$('say').textContent=String(Math.min(3,Math.ceil(-now)));$('call').textContent='Dandy goes first.';$('tiles').innerHTML='';$('who').textContent=grade==='k2'?'K–2 · 92 bpm':'3–5 · 108 bpm';}
+    else if(now<plan.quarters*plan.beat){
+      const q=Math.floor(now/plan.beat), ph=plan.phases.find(p=>q>=p.q0&&q<p.q0+p.beats);
+      $('say').textContent=ph.kind==='show'?'Watch Dandy':'Your turn';
+      $('call').textContent=ph.kind==='show'?ph.call:'';
+      drawTiles(ph.cells,q-ph.q0,ph.kind==='echo');
+      showMix(modes[Math.floor(q/4)]||liveMix);
+    }else{
+      $('say').textContent='Hands still.';$('call').textContent='Back to your seat.';$('tiles').innerHTML='';
+      if(now>plan.quarters*plan.beat+3){finishLive(r);return;}
+    }
+    r.raf=requestAnimationFrame(frame);
+  };
+  frame();
+}
+function finishLive(r){
+  const pct=([a,n])=>n?Math.round(100*a/n)+'%':'—';
+  const parts=['A','B'].filter(m=>r.stats[m].show[1]+r.stats[m].echo[1]).map(m=>`${m}: музыка звучит ${pct(r.stats[m].show)} времени показа и ${pct(r.stats[m].echo)} времени эха`);
+  $('liveNote').textContent='Живой раунд, '+(grade==='k2'?'K–2':'3–5')+' (замер выхода музыки по ходу игры): '+parts.join(' · ');
+  stop();
+}
+function stop(){
+  if(!run)return;
+  const r=run;run=null;clearInterval(r.timer);cancelAnimationFrame(r.raf);r.eng.stop();
+  try{r.ac.close();}catch{}
+  $('stop').disabled=true;
+  if(!$('say').textContent.startsWith('Hands')){$('say').textContent='Press play';$('call').textContent='';$('tiles').innerHTML='';}
+}
+window.__abStats=()=>run&&JSON.parse(JSON.stringify(run.stats));
+
+$('playA').onclick=()=>start('A');
+$('playB').onclick=()=>start('B');
+$('stop').onclick=stop;
+$('mixSeg').onclick=e=>{const m=e.target.dataset.m;if(!m)return;liveMix=m;setPressed('mixSeg','m',m);if(!run)showMix(m);};
+$('gradeSeg').onclick=e=>{const g=e.target.dataset.g;if(!g)return;grade=g;setPressed('gradeSeg','g',g);stop();measure();};
+$('scoreSeg').onclick=e=>{const s=e.target.dataset.s;if(s===undefined)return;scoreId=Number(s);setPressed('scoreSeg','s',s);stop();measure();};
+
+/* ── offline measure: render bed A, bed B and Dandy's hits as separate stems ── */
+async function renderStem(plan,mix,which){
+  const sr=44100, dur=plan.quarters*plan.beat+1.2, ac=new OfflineAudioContext(1,Math.ceil(sr*dur),sr);
+  const master=ac.createGain();master.gain.value=.5;master.connect(ac.destination);
+  const bed=ac.createGain(), hits=ac.createGain();
+  (which==='bed'?bed:hits).connect(master);
+  const b=await banks(ac), t0=.2, eng=roundEngine(ac,plan,b,{bed,hits},t0,()=>mix);
+  for(let q=0;q<plan.quarters;q++)eng.quarter(q);
+  return {data:(await ac.startRendering()).getChannelData(0),sr,t0};
+}
+const rms=(d,a,b)=>{let s=0,n=0;for(let i=Math.max(0,a);i<Math.min(d.length,b);i++){s+=d[i]*d[i];n++;}return n?Math.sqrt(s/n):0;};
+const peak=(d,a,b)=>{let m=0;for(let i=Math.max(0,a);i<Math.min(d.length,b);i++)m=Math.max(m,Math.abs(d[i]));return m;};
+const db=v=>20*Math.log10(Math.max(v,1e-6));
+const median=a=>{const s=[...a].sort((x,y)=>x-y);return s.length?s[Math.floor(s.length/2)]:NaN;};
+let measureToken=0;
+async function measure(){
+  const token=++measureToken, plan=makePlan(grade,scoreId);
+  $('metrics').tBodies[0].innerHTML='<tr><td colspan="3">Считаю…</td></tr>';
+  const [bedA,bedB,hits]=await Promise.all([renderStem(plan,'A','bed'),renderStem(plan,'B','bed'),renderStem(plan,'A','hits')]);
+  if(token!==measureToken)return;
+  const {sr,t0}=hits, beat=plan.beat, win=Math.round(.046*sr);
+  const events=[];
+  for(const ph of plan.phases)for(let i=0;i<ph.pat.length;i++)if(ph.pat[i]!=='.')
+    events.push({t:t0+(ph.q0+i/2)*beat,sym:ph.pat[i],kind:ph.kind});
+  const res={};
+  for(const [name,bed] of [['A',bedA],['B',bedB]]){
+    const d=bed.data, r={};
+    for(const kind of ['show','echo']){
+      let on=0,all=0;
+      for(const ph of plan.phases.filter(p=>p.kind===kind)){
+        const a=Math.round((t0+ph.q0*beat)*sr), z=Math.round((t0+(ph.q0+ph.beats)*beat)*sr);
+        for(let i=a;i+win<=z;i+=win){all++;if(rms(d,i,i+win)>.004)on++;}
+      }
+      r['fill_'+kind]=on/all;
+    }
+    const clar={x:[],p:[]};
+    for(const e of events.filter(e=>e.kind==='show')){
+      const i=Math.round(e.t*sr), h=peak(hits.data,i,i+Math.round(.06*sr)), m=rms(d,i-Math.round(.01*sr),i+Math.round(.06*sr));
+      clar[e.sym].push(db(h)-db(m));
+    }
+    r.clar_x=median(clar.x);r.clar_p=median(clar.p);
+    // music level where the class claps (echo): peak in the 60 ms after each expected hit, relative to the music's average
+    const echoPk=events.filter(e=>e.kind==='echo').map(e=>{const i=Math.round(e.t*sr);return peak(d,i-Math.round(.01*sr),i+Math.round(.06*sr));});
+    r.echoHitPeak=db(median(echoPk));
+    // music attacks landing on a class hit: a jump of +6 dB from the 30 ms before to the 30 ms after
+    const hitOn=events.filter(e=>e.kind==='echo').filter(e=>{const i=Math.round(e.t*sr),k=Math.round(.03*sr);return db(rms(d,i,i+k))-db(rms(d,i-k,i))>6&&rms(d,i,i+k)>.004;});
+    r.attacks=hitOn.length;r.attackAt=hitOn.map(e=>{const p=plan.phases.find(p=>e.t>=t0+p.q0*beat-1e-6&&e.t<t0+(p.q0+p.beats)*beat);return {q0:p.q0,pat:p.pat,eighth:Math.round((e.t-t0-p.q0*beat)/(beat/2))};});
+    r.echoHits=events.filter(e=>e.kind==='echo').length;
+    r.rmsAll=db(rms(d,Math.round(t0*sr),Math.round((t0+plan.quarters*beat)*sr)));
+    res[name]=r;
+  }
+  { // how loud B is in the gaps where A is silent (that is the added harmony), against A's own average
+    const gaps=[];const a0=Math.round(t0*sr), z0=Math.round((t0+plan.quarters*beat)*sr);
+    for(let i=a0;i+win<=z0;i+=win)if(rms(bedA.data,i,i+win)<.002)gaps.push(rms(bedB.data,i,i+win));
+    res.B.gapLevel=db(median(gaps));res.A.gapLevel=-Infinity;res.gapShare=gaps.length/Math.floor((z0-a0)/win);
+  }
+  window.__abMeasure={grade,scoreId,res};
+  const f=v=>Math.round(v*100)+'%', g=v=>(v>0?'+':'')+v.toFixed(1)+' дБ';
+  const rows=[
+    ['Музыка звучит, доля времени показа',f(res.A.fill_show),f(res.B.fill_show)],
+    ['Музыка звучит, доля времени эха (класс хлопает)',f(res.A.fill_echo),f(res.B.fill_echo)],
+    ['Хлопок Дэнди над музыкой (медиана, больше — различимее)',g(res.A.clar_x),g(res.B.clar_x)],
+    ['Колени Дэнди над музыкой (медиана)',g(res.A.clar_p),g(res.B.clar_p)],
+    ['Удары музыки точно на хлопок класса',`${res.A.attacks} из ${res.A.echoHits}`,`${res.B.attacks} из ${res.B.echoHits}`],
+    ['Средняя громкость музыки за раунд',g(res.A.rmsAll),g(res.B.rmsAll)],
+    [`Музыка в паузах A (${f(res.gapShare)} раунда): что слышно между ударами баса`,'тишина',g(res.B.gapLevel)]
+  ];
+  $('metrics').tBodies[0].innerHTML=rows.map(([a,x,y])=>`<tr><td>${a}</td><td class="a">${x}</td><td class="b">${y}</td></tr>`).join('');
+  drawEnv($('envA'),bedA.data,hits.data,plan,t0,sr,'#9aa2e6');
+  drawEnv($('envB'),bedB.data,hits.data,plan,t0,sr,'#e9a77a');
+}
+function drawEnv(cv,d,h,plan,t0,sr,color){
+  const ctx=cv.getContext('2d'), W=cv.width, H=cv.height, beats=plan.phases.slice(0,8).reduce((s,p)=>s+p.beats,0);
+  const a=Math.round(t0*sr), z=Math.round((t0+beats*plan.beat)*sr), step=(z-a)/W;
+  ctx.clearRect(0,0,W,H);
+  plan.phases.slice(0,8).forEach(p=>{
+    const x=(p.q0/beats)*W, w=(p.beats/beats)*W;
+    ctx.fillStyle=p.kind==='show'?'#f4ead6':'#fff6e4';ctx.fillRect(x,0,w,H);
+    ctx.fillStyle='#8a8598';ctx.font='11px system-ui';ctx.fillText(p.kind==='show'?'Watch':'Your turn',x+3,12);
+    if(p.kind==='echo')for(let i=0;i<p.pat.length;i++)if(p.pat[i]!=='.'){ctx.fillStyle='#ffd36b';ctx.fillRect(x+(i/2/p.beats)*w-2,H-10,5,10);}
+  });
+  ctx.fillStyle=color;
+  for(let x=0;x<W;x++){const v=rms(d,Math.round(a+x*step),Math.round(a+(x+1)*step));const y=Math.min(H-14,v*900);ctx.fillRect(x,H-12-y,1,y);}
+  plan.phases.slice(0,8).filter(p=>p.kind==='show').forEach(p=>{
+    for(let i=0;i<p.pat.length;i++)if(p.pat[i]!=='.'){const x=((p.q0+i/2)/beats)*W;ctx.fillStyle=p.pat[i]==='x'?'#2e3150':'#2f9c8a';ctx.fillRect(x-1,14,3,H-28);}
+  });
+}
+measure();
+})();
+</script>
+</body>
+</html>

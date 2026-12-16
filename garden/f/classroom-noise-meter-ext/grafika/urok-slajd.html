@@ -1,0 +1,50 @@
+<!doctype html>
+<!-- urok-slajd.html — свой слайд урока для снимков стора (рисунок наш, без чужих шаблонов Slides). Снимает instrumenty/snyat-grafika.mjs. -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>The water cycle</title>
+<style>
+  html,body{margin:0;height:100%}
+  body{background:#f6f1e7;font-family:"Helvetica Neue",Arial,sans-serif;color:#26384a;overflow:hidden}
+  .s{position:absolute;inset:0}
+  h1{position:absolute;left:70px;top:46px;margin:0;font-size:64px;letter-spacing:-1px;color:#1f3a5a}
+  .task{position:absolute;left:70px;top:138px;font-size:27px;color:#3d5570}
+  .task b{display:inline-block;background:#e9dcc3;color:#7a4a12;border-radius:20px;padding:4px 16px;margin-right:10px;font-size:22px;vertical-align:3px}
+  svg{position:absolute;left:40px;top:210px}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><div class="s">
+  <h1>The water cycle</h1>
+  <div class="task"><b>Partner talk</b>Where does the rain go next? Tell your partner.</div>
+  <svg width="1040" height="560" viewBox="0 0 1040 560">
+    <!-- the sun -->
+    <circle cx="140" cy="110" r="54" fill="#f2b84b"/>
+    <g stroke="#f2b84b" stroke-width="8" stroke-linecap="round">
+      <line x1="140" y1="20" x2="140" y2="38"/><line x1="140" y1="182" x2="140" y2="200"/><line x1="50" y1="110" x2="68" y2="110"/><line x1="212" y1="110" x2="230" y2="110"/>
+      <line x1="76" y1="46" x2="89" y2="59"/><line x1="191" y1="161" x2="204" y2="174"/><line x1="204" y1="46" x2="191" y2="59"/><line x1="89" y1="161" x2="76" y2="174"/>
+    </g>
+    <!-- the mountain and the river -->
+    <path d="M560 470 L760 210 L840 300 L900 240 L1040 420 L1040 470 Z" fill="#9bb18a"/>
+    <path d="M760 210 L790 250 L770 262 L745 232 Z" fill="#fff"/>
+    <path d="M840 300 C 800 360, 720 380, 640 470" stroke="#6fa8d6" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <!-- the sea -->
+    <path d="M0 470 Q 40 455 80 470 T 160 470 T 240 470 T 320 470 T 400 470 T 480 470 T 560 470 T 640 470 L640 560 L0 560 Z" fill="#6fa8d6"/>
+    <rect x="640" y="470" width="400" height="90" fill="#7f9a6e"/>
+    <!-- evaporation -->
+    <g stroke="#d9822b" stroke-width="5" fill="none" stroke-dasharray="4 12" stroke-linecap="round">
+      <path d="M260 440 C 250 380, 290 330, 280 270"/><path d="M340 440 C 330 380, 370 330, 360 270"/>
+    </g>
+    <path d="M268 280 L280 258 L292 280" stroke="#d9822b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M348 280 L360 258 L372 280" stroke="#d9822b" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- the cloud and the rain -->
+    <g fill="#fff" stroke="#b9c6d3" stroke-width="3">
+      <path d="M500 150 a48 48 0 0 1 90 -22 a58 58 0 0 1 108 18 a40 40 0 0 1 8 78 h-200 a38 38 0 0 1 -6 -74 Z"/>
+    </g>
+    <g stroke="#6fa8d6" stroke-width="6" stroke-linecap="round">
+      <line x1="540" y1="250" x2="530" y2="280"/><line x1="590" y1="262" x2="580" y2="292"/><line x1="640" y1="250" x2="630" y2="280"/><line x1="690" y1="262" x2="680" y2="292"/>
+      <line x1="560" y1="310" x2="550" y2="340"/><line x1="660" y1="310" x2="650" y2="340"/>
+    </g>
+    <!-- labels -->
+    <g font-size="26" fill="#26384a" font-family="Helvetica Neue, Arial, sans-serif">
+      <text x="190" y="520">evaporation</text><text x="520" y="70">condensation</text><text x="460" y="390">rain</text>
+    </g>
+  </svg>
+</div></body></html>

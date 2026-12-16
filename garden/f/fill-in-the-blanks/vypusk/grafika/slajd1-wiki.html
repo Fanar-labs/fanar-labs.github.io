@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Кадр 1 витрины — Википедия → PDF (08.10)</title>
+<style>
+  /* slajd1-wiki (08.10, слово автора: «изменим первый баннер — источник пусть Википедия, и оформим PDF так же конкретно, как для Ника»).
+     Основа — принятый А3 (slajd1-veer.html?v=A3, не тронут): окно браузера с закрашенным абзацем → зелёная стрелка → лист + пиктограммы
+     семи видов (CARD_PIC сборки 1.0.2, Box выбран) + подпись «Turn any text into a gap-fill worksheet». Что сменилось:
+     · страница — настоящая en.wikipedia «Rubber duck» (снимок varianty/slajd1-wiki-2026-10-08/wiki_utka.mjs, 580 css ×2, первый абзац закрашен
+       подсветкой, как маркер продукта; служебное, что не влезает в окно — плеер звука, строка языков, — спрятано) в окне Chrome: вкладка, адрес, значок F;
+     · лист — в окне просмотра PDF Chrome с именем файла «Rubber duck.pdf» (как картинка Нику), вид Box, пропуски — причастия одной цели:
+       shaped (пример) · made · invented · believed.
+     Снять: BUDGET=8000 bash snyat.sh "slajd1-wiki.html" varianty/slajd1-wiki-2026-10-08/slajd1-wiki.png 1280 800 */
+  :root{ --b1:#2f6b8f; --b2:#1d4a63; --green:#76d662 }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1280px;height:800px;overflow:hidden;background:linear-gradient(135deg,var(--b1) 0%,var(--b2) 100%);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff;position:relative}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,rgba(255,255,255,.10),transparent 60%)}
+  .cap{position:absolute;left:72px;bottom:34px;width:600px;margin:0;z-index:1}
+  .cap h1{margin:0;font-size:50px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+  .cap.one{width:auto;bottom:44px}
+  .cap.one h1{font-size:66px;white-space:nowrap}
+  .cap h1 mark{background:linear-gradient(transparent 12%,rgba(118,214,98,.9) 12%,rgba(118,214,98,.9) 88%,transparent 88%);color:#10240a;padding:0 .12em;border-radius:6px}
+  /* окно Chrome: вкладка + панель адреса */
+  .win{position:absolute;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 26px 60px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.14)}
+  .tabs{height:36px;background:#dee1e6;position:relative}
+  .tab{position:absolute;left:8px;top:6px;width:300px;height:30px;border-radius:10px 10px 0 0;background:#fff;display:flex;align-items:center;gap:8px;padding:0 12px;
+    font-size:13px;color:#202124;white-space:nowrap;overflow:hidden}
+  .tab b{flex:none;width:16px;height:16px;border-radius:3px;background:#000;color:#fff;display:grid;place-items:center;font:700 11px/1 Georgia,serif}
+  .tbar{height:40px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 10px;border-bottom:1px solid #dadce0}
+  .nav{color:#5f6368;font-size:14px;letter-spacing:5px;white-space:nowrap}
+  .url{flex:1;min-width:0;height:28px;border-radius:14px;background:#f1f3f4;display:flex;align-items:center;padding:0 12px;font-size:13px;color:#202124;white-space:nowrap;overflow:hidden}
+  .url i{font-style:normal;color:#5f6368}
+  .tool{flex:none;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;background:#dfe3e7}
+  .tool img{width:18px;height:18px;display:block}
+  .crop{position:absolute;left:0;right:0;top:76px;bottom:0;overflow:hidden}
+  .crop img{position:absolute;left:0;top:0;transform-origin:0 0}
+  /* окно просмотра PDF Chrome */
+  .pv{position:absolute;border-radius:12px;overflow:hidden;background:#525659;box-shadow:0 26px 60px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.14)}
+  .pvt{height:36px;background:#dee1e6;position:relative}
+  .pvt .tab b{background:#d93025;font:700 8px/16px sans-serif}
+  .pvb{height:36px;background:#323639;color:#f1f3f4;display:flex;align-items:center;gap:12px;padding:0 14px;font-size:14px;white-space:nowrap}
+  .pvb .nm{flex:1;overflow:hidden;text-overflow:ellipsis}
+  .pvb .pill{background:#191b1c;border-radius:4px;padding:1px 8px}
+  .pg{position:absolute;background:#fff;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.4)}
+  .pg canvas{position:absolute;display:block}
+  /* пиктограммы видов — те же SVG, что в галерее продукта (CARD_PIC в panel.js сборки 1.0.2); Box выбран */
+  .pics{position:absolute;z-index:5;display:flex;flex-wrap:wrap;justify-content:center;padding:14px;border-radius:18px;background:#eef2e8;box-shadow:0 22px 48px rgba(8,24,36,.42),0 0 0 1px rgba(0,0,0,.06)}
+  .pics .t{flex:none;display:grid;place-items:center;border-radius:12px;background:linear-gradient(180deg,#fffdf7,#f1eadc);box-shadow:0 2px 0 #c9bca3,0 1px 0 #fff inset;color:#1d1c17}
+  .pics .t.on{background:linear-gradient(180deg,#eaf6e3,#d7ecca);box-shadow:0 0 0 2px #7fb86a,0 2px 0 #9cc489;color:#1f3419}
+  .pics .t svg{display:block}
+  .arr{position:absolute;left:0;top:0;width:1280px;height:800px;pointer-events:none;overflow:visible;z-index:6}
+  .err{position:absolute;left:470px;top:10px;background:#c0392b;color:#fff;padding:6px 10px;font:14px/1.3 sans-serif;border-radius:6px;z-index:9}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script src="../../dist/unpacked-1.0.2-dev/formy.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/core.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/ttf.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/pdfout.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  // темы кадра: ?t=duck (по умолчанию, принят 08.10) · ?t=gnom («давай гнома», 08.10; текст — разбор «смешные тексты», 1-е место)
+  // абзац — как на странице (без сносок); спрятанные слова — первое — пример (0); lv — вид: 2 Box · 4 Brackets; pic — какая пиктограмма выбрана
+  var TOPICS = {
+    duck: { title: 'Rubber duck', url: 'https://en.wikipedia.org/wiki/Rubber_duck', img: 'wiki-utka-580.png', lv: 2, pic: 'box',
+      text: 'A rubber duck, or rubber duckie, is a toy shaped like a duck that is usually yellow with a flat base. It may be made of rubber or rubber-like material such as vinyl plastic. Rubber ducks were invented in the late 19th century when it became possible to more easily shape rubber, and are believed to improve developmental skills in children during water play.',
+      hide: ['shaped', 'made', 'invented', 'believed'] },
+    gnom: { title: 'Travelling gnome', url: 'https://en.wikipedia.org/wiki/Travelling_gnome', img: 'wiki-gnom-580.png', lv: 4, pic: 'brackets', arrow: 'M646 566 C 686 562, 662 384, 690 332',   // строки до края окна — стрелка из просвета между окнами
+      text: 'The travelling gnome or roaming gnome is a garden gnome lawn ornament brought on a trip and photographed in front of famous landmarks. The practice is called gnoming. Some instances have become national and international news stories, where people have stolen a garden gnome from a garden, and then sent the owner photos of the gnome for a period of time as a practical joke, before returning it.',
+      hide: ['brought', 'photographed', 'called', 'become', 'stolen', 'sent'] },
+    // ?t=spagetti — вместо гнома (автор 08.10: «гном выглядит крипово»): розыгрыш BBC 1 апреля 1957; пропуски — предлоги (рамка слов)
+    spagetti: { title: 'Spaghetti-tree hoax', url: 'https://en.wikipedia.org/wiki/Spaghetti-tree_hoax', img: 'wiki-spagetti-580.png', lv: 2, pic: 'box',
+      arrow: 'M646 566 C 686 562, 662 384, 690 332',
+      text: 'The spaghetti-tree hoax was a three-minute hoax report broadcast on April Fools\' Day 1957 by the BBC current-affairs programme Panorama, purportedly showing a family in southern Switzerland harvesting spaghetti from a "spaghetti tree". At the time of the report\'s broadcast, spaghetti was relatively unknown in the United Kingdom, and a number of viewers contacted the BBC afterwards for advice on growing their own spaghetti trees. Decades later, CNN called this broadcast "the biggest hoax that any reputable news establishment ever pulled".',
+      hide: ['on', 'by', 'in', 'from', 'At', 'for'] }
+  }, TP = TOPICS[q.get('t')] || TOPICS.duck;
+  var TITLE = TP.title, URL_ = TP.url, TEXT = TP.text, HIDE = TP.hide;
+  var WIN = { x: 36, y: 36, w: 600, h: 600 }, PV = { x: 690, y: 36, w: 556, h: 560 }, PICS = { x: 724, y: 418, tw: 112, th: 74, gap: 12, cols: 4 };
+  var ARROW = 'M614 552 C 676 548, 646 372, 688 328';   // с белого поля справа от абзаца — текст не закрыт
+  function el(cls, css, html) { var d = document.createElement('div'); d.className = cls; if (css) d.style.cssText = css; if (html) d.innerHTML = html; document.body.appendChild(d); return d; }
+  function err(t) { el('err', '', t); }
+  window.__t = function () {}; window.__dur = 1;
+
+  // подпись — та же, что у А3
+  // подпись: по умолчанию — как у А3; ?cap=make — короче, одной строкой и крупнее (предложение автора 08.10: «сократить… make gap-fill worksheet»)
+  if (q.get('cap') === 'make') el('cap one', '', '<h1>Make <mark>gap‑fill</mark> worksheets</h1>');
+  else if (q.get('cap') === 'make1') el('cap one', '', '<h1>Make a <mark>gap‑fill</mark> worksheet</h1>');   // принято автором 08.10: «в единственном»
+  else el('cap', '', '<h1>Turn any text into a<br><mark>gap‑fill</mark> worksheet</h1>');
+
+  // 1. окно Chrome со страницей Википедии
+  var w = el('win', 'left:' + WIN.x + 'px;top:' + WIN.y + 'px;width:' + WIN.w + 'px;height:' + WIN.h + 'px',
+    '<div class="tabs"><div class="tab"><b>W</b><span>' + TITLE + ' - Wikipedia</span></div></div>' +
+    '<div class="tbar"><span class="nav">←→↻</span><div class="url">en.wikipedia.org<i>' + URL_.replace('https://en.wikipedia.org', '') + '</i></div><span class="tool"><img src="icon32.png"></span></div>' +
+    '<div class="crop"><img id="wp" src="varianty/slajd1-wiki-2026-10-08/' + TP.img + '"></div>');
+  var wp = w.querySelector('#wp'); wp.style.transform = 'scale(' + (WIN.w / 1160) + ')';   // 1160 px = 580 css ×2
+
+  // 2. лист — настоящий код (pdfout сборки 1.0.2), вид Box · mixed, крупная печать как у А3 (pt 18)
+  var at = 0, gaps = HIDE.map(function (x) { var m = new RegExp('\\b' + x + '\\b').exec(TEXT.slice(at)); if (!m) { err('нет слова: ' + x); return null; } var s = at + m.index; at = s + x.length; return [s, s + x.length]; }).filter(Boolean);
+  var model = [{ text: TEXT, gaps: gaps }];
+  var o = { level: TP.lv, clue: 'firstlen', extra: '', listen: false, title: TITLE, bank: 'mix', bankForms: false, hint: 'none', baseBr: false, bankBase: false, src: URL_, levels: null };
+  var r = FIB.rungOpts(o, TP.lv, false, 'firstlen', '');
+  ['bank', 'baseBr', 'hint', 'bankBase', 'extra', 'choice', 'root'].forEach(function (k) { o[k] = r[k]; });
+  o.key = 'text'; o.styleKey = 'std'; o.bankPos = 'top'; o.markMode = 'shapes'; o.source = '';
+  o.styleOver = { font: 'sans', pt: 18, lead: 24 / 12.5 };
+  o.head = { name: true, klass: false, date: true };
+  o.example = true;
+  var d = FIB.pdfLayout(model, o, true);
+  var pv = el('pv', 'left:' + PV.x + 'px;top:' + PV.y + 'px;width:' + PV.w + 'px;height:' + PV.h + 'px',
+    '<div class="pvt"><div class="tab" style="width:260px"><b>PDF</b><span>' + TITLE + '.pdf</span></div></div>' +
+    '<div class="pvb"><span>☰</span><span class="nm">' + TITLE + '.pdf</span><span class="pill">1</span><span>/ 1</span><span>⤓</span><span>⎙</span></div>');
+  var mx = 22, side = 12, top = 22, s = (PV.w - 2 * side) / (d.W - 2 * mx), R = 2, dpr = window.devicePixelRatio || 1;
+  var pg = document.createElement('div'); pg.className = 'pg';
+  pg.style.cssText = 'left:' + side + 'px;top:' + (72 + side) + 'px;width:' + (PV.w - 2 * side) + 'px;height:' + (PV.h - 72 - side + 4) + 'px';
+  var big = document.createElement('canvas'), cv = document.createElement('canvas'), cx;
+  big.width = Math.round(d.W * s * R); big.height = Math.round(d.H * s * R);
+  FIB.drawPdfPage(big.getContext('2d'), d, 0, s * R);
+  cv.width = Math.round(d.W * s * dpr); cv.height = Math.round(d.H * s * dpr);
+  cx = cv.getContext('2d'); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(big, 0, 0, cv.width, cv.height);
+  cv.style.width = Math.round(d.W * s) + 'px'; cv.style.height = Math.round(d.H * s) + 'px';
+  cv.style.left = Math.round(-mx * s) + 'px'; cv.style.top = Math.round(-top * s) + 'px';
+  pg.appendChild(cv); pv.appendChild(pg);
+
+  // 3. пиктограммы видов — из кода сборки (CARD_PIC в panel.js, как есть), порядок — как в галерее
+  var xp = new XMLHttpRequest(); xp.open('GET', '../../dist/unpacked-1.0.2-dev/panel.js', false); xp.send();
+  var mm = /var CARD_PIC = (\{[\s\S]*?\n  \});/.exec(xp.responseText), PIC = mm ? new Function('return ' + mm[1])() : null;
+  if (!PIC) err('нет CARD_PIC в panel.js');
+  else {
+    var ids = ['box', 'letters', 'open', 'choice', 'brackets', 'basebox', 'formation'];
+    el('pics', 'left:' + PICS.x + 'px;top:' + PICS.y + 'px;gap:' + PICS.gap + 'px;width:' + (PICS.cols * PICS.tw + (PICS.cols - 1) * PICS.gap + 28) + 'px',
+      ids.map(function (id) { return '<span class="t' + (id === TP.pic ? ' on' : '') + '" style="width:' + PICS.tw + 'px;height:' + PICS.th + 'px">' +
+        PIC[id].replace('<svg ', '<svg width="' + Math.round(PICS.tw * 0.8) + '" height="' + Math.round(PICS.th * 0.8) + '" ') + '</span>'; }).join(''));
+  }
+
+  // 4. стрелка — от закрашенного абзаца к листу (зелёная, с белой каймой — как у А3)
+  var A = q.get('ad') || TP.arrow || ARROW, col = '#5fbf4b';
+  document.body.insertAdjacentHTML('beforeend', '<svg class="arr" viewBox="0 0 1280 800"><defs><marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="' + col + '" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></marker></defs>' +
+    '<path d="' + A + '" fill="none" stroke="#fff" stroke-width="20" stroke-linecap="round"/><path d="' + A + '" fill="none" stroke="' + col + '" stroke-width="11" stroke-linecap="round" marker-end="url(#ah)"/></svg>');
+
+  if (wp.complete) window.__ready = true; else wp.onload = function () { window.__ready = true; };
+})();
+</script>
+</body>
+</html>

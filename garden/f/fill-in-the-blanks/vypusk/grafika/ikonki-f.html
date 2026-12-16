@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Знак F из строк — варианты</title>
+<!-- Слово автора 28.09 (ночь): «оставить концепцию, но сформировать букву F: верхняя длинная горизонталь белая, на второй строке зелёная
+     короткая, ниже 1–2 совсем короткие — и получится F; покрути идею, дай несколько макетов». Основа — иконка A (ikonka.html): синий
+     квадрат 96, белые строки, зелёный пропуск. ?one=<id>&s=<px> — один знак (для плитки и файлов иконок). -->
+<style>
+  body{margin:0;background:#f4f1ea;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d1c17}
+  .wrap{padding:28px 32px;width:1040px}
+  h1{font-size:21px;margin:0 0 20px}
+  .row{display:grid;grid-template-columns:210px 170px 170px 56px 80px 110px;gap:14px;align-items:center;padding:16px 0;border-top:1px solid #ddd6c8}
+  .row b{font-size:20px}.row p{margin:4px 0 0;color:#57534a;font-size:13px}
+  .bar{height:34px;border-radius:17px;display:flex;align-items:center;gap:10px;padding:0 14px}
+  .bar i{width:14px;height:14px;border-radius:50%;background:#c9c5bd;display:block}
+  .bar.dark{background:#35363a}.bar.dark i{background:#5f6166}.bar.light{background:#fff;box-shadow:0 0 0 1px #ddd}
+  .cap{font-size:11px;color:#8a8579;margin-top:4px}
+  .w{background:#fff;border-radius:10px;display:grid;place-items:center;width:80px;height:80px}
+  svg{display:block}
+  body.one{background:transparent}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<div class="wrap" id="w"></div>
+<script>
+/* Геометрия в сетке иконки A: квадрат 96 (x,y 16…112), строки от x=32. У каждого варианта — строки [y, ширина, высота, цвет],
+   строка может быть из двух кусков (белый обрубок + зелёный пропуск). Левые края строк стоят в одну вертикаль — это ножка F. */
+var W = '#fff', G = '#76d662', B = '#2f6b8f';
+/* Строка — [ширина, цвет] или [[белое слово, зелёный пропуск]]; высота строк h и зазор gap — у варианта. Группа строк ставится в центр
+   квадрата по своей рамке (самая длинная строка × высота всех строк); левые края строк — в одну вертикаль: это ножка F. */
+var V = {
+  F1: { name: 'Лестница', note: 'по слову автора: длинная белая, зелёная короче, две совсем короткие', h: 10, gap: 7, rows: [[60, W], [38, G], [14, W], [14, W]] },
+  F2: { name: 'Пропуск в строке', note: 'как у A: во второй строке белое слово и зелёный пропуск; ножка вся белая', h: 10, gap: 7, rows: [[60, W], [[14, 26]], [14, W], [14, W]] },
+  F3: { name: 'Три толстые', note: 'три строки потолще — F читается и на 16 px', h: 13, gap: 8, rows: [[60, W], [40, G], [18, W]] },
+  F4: { name: 'Плотная лестница', note: 'F1 со строками теснее — ножка почти сплошная', h: 11, gap: 4, rows: [[60, W], [38, G], [14, W], [14, W]] },
+  F5: { name: 'Ножка сплошная', note: 'буквальная F: белая ножка и верх, перекладина — зелёный пропуск отдельно от ножки', stem: true },
+  F7: { name: 'Ровная ножка', note: 'F4 с почти прямыми углами и зазором 3 — короткие строки не выглядят точками', h: 11, gap: 3, rx: 2.5, rows: [[60, W], [38, G], [14, W], [14, W]] },
+  F6: { name: 'Затухание', note: 'строки короче к низу, как конец абзаца: 60 · 42 · 24 · 12', h: 10, gap: 7, rows: [[60, W], [42, G], [24, W], [12, W]] },
+};
+var RX = 5;
+function r(x, y, w, h, c) { return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + Math.min(RX, h / 2) + '" fill="' + c + '"/>'; }
+function svg(id, s) {
+  var v = V[id]; RX = v.rx || 5; var out = '<svg width="' + s + '" height="' + s + '" viewBox="16 16 96 96">' + '<rect x="16" y="16" width="96" height="96" rx="22" fill="' + B + '"/>';
+  if (v.stem) { var x0 = 34, y0 = 33; out += r(x0, y0, 14, 62, W) + r(x0, y0, 60, 13, W) + r(x0 + 19, y0 + 23, 36, 13, G); return out + '</svg>'; }
+  var n = v.rows.length, H = n * v.h + (n - 1) * v.gap, y = 16 + (96 - H) / 2, x0 = 16 + (96 - 60) / 2;
+  v.rows.forEach(function (q) {
+    if (Array.isArray(q[0])) out += r(x0, y + 1, q[0][0], v.h - 2, W) + r(x0 + q[0][0] + 5, y - 2, q[0][1], v.h + 4, G);
+    else out += r(x0, y, q[0], v.h, q[1]);
+    y += v.h + v.gap;
+  });
+  return out + '</svg>';
+}
+var q = new URLSearchParams(location.search);
+if (q.get('one')) { document.body.className = 'one'; document.getElementById('w').outerHTML = svg(q.get('one'), +q.get('s') || 128); }
+else {
+  var h = '<h1>Знак F из строк — семь вариантов (16 px в тулбаре Chrome · 32 · 48 · 128)</h1>';
+  Object.keys(V).forEach(function (id) {
+    var v = V[id];
+    h += '<div class="row"><div><b>' + id + '</b> — ' + v.name + '<p>' + v.note + '</p></div>' +
+      '<div><div class="bar light"><i></i><i></i>' + svg(id, 16) + '<i></i></div><div class="cap">16 px, светлая тема</div></div>' +
+      '<div><div class="bar dark"><i></i><i></i>' + svg(id, 16) + '<i></i></div><div class="cap">16 px, тёмная тема</div></div>' +
+      '<div>' + svg(id, 32) + '</div><div class="w">' + svg(id, 48) + '</div><div>' + svg(id, 110) + '</div></div>';
+  });
+  document.getElementById('w').innerHTML = h;
+}
+</script></body></html>

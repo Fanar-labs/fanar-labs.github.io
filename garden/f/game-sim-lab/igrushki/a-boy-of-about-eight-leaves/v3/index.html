@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Lamp Beside Him</title>
+<style>html,body{margin:0;background:#05070d;overflow:hidden}canvas{display:block;width:700px;height:500px}</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv = document.getElementById('c'), cx = cv.getContext('2d');
+const W = 700, H = 500;
+const dk = document.createElement('canvas'); dk.width = W; dk.height = H;
+const dx = dk.getContext('2d');
+
+// ---- knobs (the stand turns these) ----
+const P = { cold: 1.6, cost: 12, regen: 3, roar: 18, night: 100, blanket: 6 };
+// ---- switches (the stand turns these) ----
+const SW = { stiff: true, draft: true, man: true, beast: true };
+
+// ---- world layout ----
+const FLOOR_Y = 160, DRAFT_X = 200;
+const STOVE = { x: 610, y: 320 };
+
+let G, mouse = { x: 350, y: 250, down: false, inside: false }, ripples = [], parts = [], flakes = [];
+for (let i = 0; i < 40; i++) flakes.push({ x: 540 + Math.random() * 40, y: 45 + Math.random() * 50, s: 8 + Math.random() * 14 });
+
+const TRACES = [
+  { id: 'scratch', x: 290, y: 85, r: 42, text: "Scratches on the wall at a child's height. One for every night." },
+  { id: 'drawing', x: 150, y: 80, r: 38, text: "A crayon house. A tall dark shape in the doorway, scribbled out." },
+  { id: 'window', x: 565, y: 75, r: 42, text: "Frost on the glass. Something stood outside, a long time ago." },
+  { id: 'door', x: 22, y: 310, r: 70, text: "The door hangs open. The cold comes in here. The floor remembers." }
+];
+
+function newGame() {
+  G = {
+    t: 0, heat: 80, res: 100, lock: false, burning: false, fuel: 0, wrap: 0, mitten: false,
+    over: null, overT: 0, beast: { next: 22, phase: 0, t: 0 }, lastBoyFocus: -9,
+    cap: { text: '', t: 0 }, seen: {}, used: { cup: 0, blanket: 0, fire: 0, mitten: 0 }, order: [], boyWarm: 0,
+    boy: { x: 330, y: 300, flinch: 0, steps: null, i: 0, st: 0, face: 1 },
+    items: [
+      { id: 'cup', name: 'cup', x: 400, y: 243, r: 20, need: 3, decay: 0.10, w: 0, state: 'cold' },
+      { id: 'blanket', name: 'blanket', x: 135, y: 290, r: 32, need: 2.5, decay: 0.12, w: 0, state: 'cold' },
+      { id: 'stool', name: 'stool', x: 350, y: 410, r: 24, need: 2, decay: 0.10, w: 0, state: 'cold' },
+      { id: 'stove', name: 'stove', x: STOVE.x, y: STOVE.y, r: 38, need: 1, decay: 0, w: 0, state: 'cold' },
+      { id: 'man', name: 'frozen man', x: 500, y: 440, r: 34, need: 4, decay: 0.08, w: 0, state: 'cold', thawed: false }
+    ],
+    focus: null, focusT: 0
+  };
+  ripples = []; parts = [];
+}
+newGame();
+
+const item = id => G.items.find(i => i.id === id);
+const live = it => !(it.id === 'man' && !SW.man);
+const inDraft = x => SW.draft && x < DRAFT_X;
+const ready = it => it.state === 'cold' && it.w >= 1 && it.id !== 'stove';
+
+// ---- targets ----
+function targetAt(x, y) {
+  const b = G.boy;
+  if (Math.hypot(x - b.x, y - (b.y - 14)) < 24) return { kind: 'boy' };
+  let best = null, bd = 1e9;
+  for (const it of G.items) {
+    if (!live(it)) continue;
+    if (it.id === 'stool' && it.state === 'done') continue;
+    const d = Math.hypot(x - it.x, y - it.y);
+    if (d < it.r && d < bd) { best = it; bd = d; }
+  }
+  return best ? { kind: 'item', it: best } : null;
+}
+function usable(tg) {
+  if (!tg) return false;
+  if (tg.kind === 'boy') return G.heat < 100;
+  const it = tg.it;
+  if (it.id === 'stove') return !G.burning;
+  return it.state === 'cold' && it.w < 1;
+}
+const soundBtn = { x: 560, y: 470, w: 130, h: 22 };
+const inSound = (x, y) => x > soundBtn.x && x < soundBtn.x + soundBtn.w && y > soundBtn.y && y < soundBtn.y + soundBtn.h;
+
+// ---- captions ----
+function say(t, d) { G.cap.text = t; G.cap.t = d || 3; }
+function itemText(it) {
+  const r = it.id;
+  if (r === 'cup') return it.state === 'done' ? 'Empty. Still warm in the hand.' : ready(it) ? 'Steam. He can drink it.' : it.w > 0.3 ? 'The ice is giving way.' : 'A cup. The tea is solid ice.';
+  if (r === 'blanket') {
+    if (it.state === 'done') return 'Around his shoulders.';
+    if (ready(it)) return 'Soft again. It wants to be worn.';
+    if (SW.stiff) return inDraft(it.x) && it.w > 0.05 ? 'It softens slowly. The draft is stiffening it again.' : 'Stiff as a board with frost. It will take a long time.';
+    return 'Stiff as a board with frost.';
+  }
+  if (r === 'stool') return it.state === 'done' ? '' : ready(it) ? 'Dry now. It would burn.' : 'A stool of damp wood. It will not burn yet.';
+  if (r === 'stove') return G.burning ? 'Fire. For a while the room remembers warmth.' : 'Cold iron. It swallows warmth and gives nothing back.';
+  if (r === 'man') return it.thawed ? (it.state === 'done' ? 'His smile is gone. He says nothing.' : 'His hand has opened. A small mitten.') : 'He sits and smiles. "Nothing happened."';
+  return '';
+}
+
+// ---- boy ----
+function decide() {
+  const b = G.boy;
+  let best = null, bd = 1e9;
+  for (const it of G.items) {
+    if (!live(it) || !ready(it)) continue;
+    let ok = false;
+    if (it.id === 'cup') ok = G.heat < 80;
+    if (it.id === 'blanket') ok = G.wrap <= 0 && G.heat < 90;
+    if (it.id === 'stool') ok = !G.burning;
+    if (it.id === 'man') ok = true;
+    if (!ok) continue;
+    const d = Math.hypot(it.x - b.x, it.y - b.y);
+    if (d < bd) { bd = d; best = it; }
+  }
+  if (!best) return;
+  best.state = 'claimed';
+  const at = (it, dx, dy) => ({ x: it.x + dx, y: it.y + dy });
+  if (best.id === 'cup') b.steps = [{ ...at(best, -26, 28), t: 1.2, fn() { G.heat = Math.min(100, G.heat + 35); best.state = 'done'; G.used.cup++; G.order.push('cup'); say('He drinks. His shoulders drop a little.'); } }];
+  if (best.id === 'blanket') b.steps = [{ ...at(best, 0, 30), t: 1, fn() { G.wrap = SW.stiff ? 25 : 35; best.state = 'done'; G.used.blanket++; G.order.push('blanket'); say('He pulls the blanket around himself.'); } }];
+  if (best.id === 'stool') b.steps = [
+    { ...at(best, 0, 28), t: 0.6, fn() { best.state = 'done'; } },
+    { x: STOVE.x - 42, y: STOVE.y + 22, t: 1, fn() { G.burning = true; G.fuel = 45; G.used.fire++; G.order.push('stove'); say('He breaks the stool into the stove. It catches.'); } }
+  ];
+  if (best.id === 'man') b.steps = [{ ...at(best, -34, 10), t: 1, fn() { G.mitten = true; best.state = 'done'; G.used.mitten++; G.order.push('mitten'); say('He takes the mitten. He does not look at the face.'); } }];
+  b.i = 0; b.st = 0;
+}
+function idleSpot() {
+  if (G.burning && G.heat < 95) return { x: STOVE.x - 48, y: STOVE.y + 26 };
+  if (SW.draft && G.boy.x < DRAFT_X + 40) return { x: 300, y: 300 };
+  return null;
+}
+function moveTo(b, p, dt) {
+  const dx = p.x - b.x, dy = p.y - b.y, d = Math.hypot(dx, dy);
+  if (d < 3) return true;
+  const s = Math.min(d, 55 * dt);
+  b.x += dx / d * s; b.y += dy / d * s; if (Math.abs(dx) > 1) b.face = dx > 0 ? 1 : -1;
+  b.y = Math.max(FLOOR_Y + 20, Math.min(470, b.y)); b.x = Math.max(36, Math.min(670, b.x));
+  return false;
+}
+
+// ---- sound ----
+let au = null, tone = null, toneG = null, soundOn = false;
+function soundToggle() {
+  soundOn = !soundOn;
+  if (soundOn) {
+    if (!au) {
+      au = new (window.AudioContext || window.webkitAudioContext)();
+      tone = au.createOscillator(); toneG = au.createGain(); toneG.gain.value = 0;
+      tone.type = 'sine'; tone.frequency.value = 260; tone.connect(toneG); toneG.connect(au.destination); tone.start();
+    }
+    au.resume(); blip(520);
+  } else if (au) { toneG.gain.value = 0; au.suspend(); }
+}
+function blip(f) {
+  if (!soundOn || !au) return;
+  const o = au.createOscillator(), g = au.createGain(), t = au.currentTime;
+  o.type = 'sine'; o.frequency.value = f; g.gain.setValueAtTime(0.06, t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.25);
+  o.connect(g); g.connect(au.destination); o.start(t); o.stop(t + 0.3);
+}
+function rumble(len, vol) {
+  if (!soundOn || !au) return;
+  const o = au.createOscillator(), g = au.createGain(), f = au.createBiquadFilter(), t = au.currentTime;
+  o.type = 'sawtooth'; o.frequency.setValueAtTime(48, t); o.frequency.linearRampToValueAtTime(34, t + len);
+  f.type = 'lowpass'; f.frequency.value = 160;
+  g.gain.setValueAtTime(0.001, t); g.gain.linearRampToValueAtTime(vol, t + len * 0.3); g.gain.linearRampToValueAtTime(0.001, t + len);
+  o.connect(f); f.connect(g); g.connect(au.destination); o.start(t); o.stop(t + len + 0.1);
+}
+function stopAudio() { if (au) { toneG.gain.value = 0; au.suspend(); } soundOn = false; }
+document.addEventListener('visibilitychange', () => { if (document.hidden) stopAudio(); });
+window.addEventListener('pagehide', stopAudio);
+
+// ---- update ----
+function update(dt) {
+  if (G.over) { G.overT += dt; return; }
+  G.t += dt;
+  const b = G.boy;
+  item('blanket').need = SW.stiff ? P.blanket : 2.5;
+
+  // light: one focus, costs warmth
+  const tg = mouse.inside && !inSound(mouse.x, mouse.y) ? targetAt(mouse.x, mouse.y) : null;
+  let spending = false;
+  G.focus = null;
+  if (mouse.down && tg && usable(tg) && !G.lock) {
+    spending = true; G.focus = tg;
+    G.res -= P.cost * (tg.kind === 'item' && tg.it.id === 'stove' ? 1.5 : 1) * dt;
+    if (tg.kind === 'boy') {
+      G.heat = Math.min(100, G.heat + 6 * dt); G.lastBoyFocus = G.t;
+      if (b.flinch > 0) b.flinch -= dt * 3;
+    } else if (tg.it.id !== 'stove') tg.it.w = Math.min(1, tg.it.w + dt / tg.it.need);
+    if (Math.random() < dt * 22) parts.push({ x: (tg.kind === 'boy' ? b.x : tg.it.x) + (Math.random() - .5) * 18, y: (tg.kind === 'boy' ? b.y - 14 : tg.it.y) , vy: -22 - Math.random() * 18, l: 1 });
+    if (G.res <= 0) { G.res = 0; G.lock = true; say('The light is spent. Wait for it to come back.', 3); }
+  }
+  if (!spending) { G.res = Math.min(100, G.res + P.regen * dt); if (G.lock && G.res >= 15) G.lock = false; }
+  G.focusT = spending ? G.focusT + dt : 0;
+
+  // things cool down when not lit (cold is heavy; faster in the draft; the stiff blanket freezes back fastest)
+  for (const it of G.items) {
+    if (!live(it) || it.id === 'stove' || it.state !== 'cold') continue;
+    const lit = G.focus && G.focus.kind === 'item' && G.focus.it === it;
+    const dm = inDraft(it.x) ? (it.id === 'blanket' && SW.stiff ? 6 : 2) : 1;
+    if (!lit && it.w > 0) it.w = Math.max(0, it.w - it.decay * dm * (it.w >= 1 ? 0.4 : 1) * dt);
+    if (it.id === 'man' && it.w >= 1 && !it.thawed) { it.thawed = true; say('His smile slips. His hand opens.', 4); }
+  }
+
+  // beast: sound and shadow
+  const be = G.beast;
+  if (!SW.beast) { be.phase = 0; be.next = Math.max(be.next, 6); }
+  else if (be.phase === 0) { be.next -= dt; if (be.next <= 0) { be.phase = 1; be.t = 2; rumble(2, 0.12); } }
+  else if (be.phase === 1) { be.t -= dt; if (be.t <= 0) { be.phase = 2; be.t = 2.5; rumble(2.5, 0.28);
+      if (G.t - G.lastBoyFocus < 0.6 && G.focus && G.focus.kind === 'boy') say('The light is on him. He stands his ground.', 3);
+      else { b.flinch = 3.5; b.steps = null; say('He crouches and covers his ears.', 3); } } }
+  else { be.t -= dt; if (be.t <= 0) { be.phase = 0; be.next = P.roar * (0.7 + 0.6 * Math.random()); } }
+
+  // boy's body
+  if (b.flinch > 0) b.flinch -= dt;
+  else if (b.steps) {
+    const s = b.steps[b.i];
+    if (moveTo(b, s, dt)) { b.st += dt; if (b.st >= s.t) { s.fn(); b.i++; b.st = 0; if (b.i >= b.steps.length) b.steps = null; } }
+  } else {
+    decide();
+    if (!b.steps) { const sp = idleSpot(); if (sp) moveTo(b, sp, dt); }
+  }
+
+  // cold
+  if (G.burning) { G.fuel -= dt; if (G.fuel <= 0) { G.burning = false; say('The fire dies down. The cold is back at the door.', 3); } }
+  if (G.wrap > 0) G.wrap -= dt;
+  let rate = P.cold * (inDraft(b.x) ? 2 : 1) * (G.wrap > 0 ? 0.5 : 1) * (G.mitten ? 0.8 : 1) * (b.flinch > 0 ? 1.5 : 1);
+  if (G.burning && Math.hypot(b.x - STOVE.x, b.y - STOVE.y) < 125) rate = -2;
+  G.heat = Math.min(100, G.heat - rate * dt);
+
+  // ends
+  if (G.heat <= 0) { G.heat = 0; finish('frozen'); }
+  else if (G.t >= P.night) finish('saved');
+
+  // hover captions
+  if (mouse.inside && !inSound(mouse.x, mouse.y)) {
+    let txt = null;
+    if (tg) txt = tg.kind === 'boy' ? (b.flinch > 0 ? 'He is shaking.' : 'He does not look up. He keeps walking his own way.') : itemText(tg.it);
+    if (tg && tg.kind === 'item' && tg.it.id === 'man') G.seen.man = 1;
+    for (const tr of TRACES) if (!tg && Math.hypot(mouse.x - tr.x, mouse.y - tr.y) < tr.r) { txt = tr.text; G.seen[tr.id] = 1; }
+    if (txt) { G.cap.text = txt; G.cap.t = Math.max(G.cap.t, 1.8); }
+  }
+  if (G.cap.t > 0) G.cap.t -= dt;
+  for (const p of parts) { p.y += p.vy * dt; p.l -= dt; }
+  parts = parts.filter(p => p.l > 0);
+  for (const r of ripples) r.t += dt;
+  ripples = ripples.filter(r => r.t < 0.5);
+  for (const f of flakes) { f.y += f.s * dt; if (f.y > 100) { f.y = 42; f.x = 535 + Math.random() * 60; } }
+  if (toneG) toneG.gain.value = soundOn && spending ? 0.035 : 0;
+  if (tone && spending) tone.frequency.value = 220 + (tg.kind === 'item' ? tg.it.w : 0.5) * 260;
+}
+function finish(how) {
+  G.over = how; G.overT = 0;
+  if (toneG) toneG.gain.value = 0;
+  const first = G.order[0] || 'nothing';
+  window.IGRUSHKA.poslednyaya = {
+    ishod: how, vremya: Math.round(G.t), teplo_malchika: Math.round(G.heat), svet_ostalos: Math.round(G.res),
+    chashka: G.used.cup, odeyalo: G.used.blanket, ogon: G.used.fire, varezhka: G.used.mitten,
+    poryadok: G.order.join(' > '), pervoe: first,
+    sledov_najdeno: Object.keys(G.seen).length,
+    stroka: (how === 'saved' ? 'saved at ' : 'frozen at ') + Math.round(G.t) + ' s · first: ' + first + ' · order: ' + (G.order.join(' > ') || 'none')
+  };
+}
+
+// ---- drawing ----
+const lerp = (a, b, t) => a + (b - a) * t;
+const mix = (c1, c2, t) => 'rgb(' + c1.map((v, i) => Math.round(lerp(v, c2[i], t))).join(',') + ')';
+
+function drawRoom() {
+  cx.fillStyle = '#1c2332'; cx.fillRect(0, 0, W, FLOOR_Y);
+  cx.fillStyle = '#242c3b'; cx.fillRect(0, FLOOR_Y, W, H - FLOOR_Y);
+  cx.fillStyle = '#10141d'; cx.fillRect(0, FLOOR_Y - 3, W, 4);
+  // door (open, frosted)
+  cx.fillStyle = '#0c1018'; cx.fillRect(0, 180, 26, 260);
+  cx.fillStyle = '#9fb8d6'; cx.globalAlpha = .5;
+  for (let i = 0; i < 6; i++) cx.fillRect(26, 200 + i * 38, 10 + (i % 3) * 8, 2);
+  cx.globalAlpha = 1;
+  // window
+  cx.fillStyle = '#3a4a66'; cx.fillRect(530, 42, 70, 60);
+  cx.fillStyle = '#e8f1ff';
+  for (const f of flakes) cx.fillRect(f.x, 42 + ((f.y - 42) % 58), 2, 2);
+  cx.strokeStyle = '#10141d'; cx.lineWidth = 3; cx.strokeRect(530, 42, 70, 60);
+  cx.beginPath(); cx.moveTo(565, 42); cx.lineTo(565, 102); cx.stroke();
+  // wall traces
+  cx.strokeStyle = '#8590a8'; cx.lineWidth = 2;
+  for (let g = 0; g < 4; g++) { for (let i = 0; i < 4; i++) { cx.beginPath(); cx.moveTo(250 + g * 22 + i * 3, 110 - 22); cx.lineTo(250 + g * 22 + i * 3, 110 - 4); cx.stroke(); } cx.beginPath(); cx.moveTo(248 + g * 22, 88); cx.lineTo(262 + g * 22, 100); cx.stroke(); }
+  cx.strokeStyle = '#a58a6a'; cx.strokeRect(130, 72, 22, 18); cx.beginPath(); cx.moveTo(126, 72); cx.lineTo(141, 58); cx.lineTo(156, 72); cx.stroke();
+  cx.strokeStyle = '#6a3d3d'; cx.strokeRect(160, 52, 12, 38);
+  cx.beginPath(); for (let i = 0; i < 6; i++) { cx.moveTo(158, 54 + i * 6); cx.lineTo(174, 60 + i * 6); } cx.stroke();
+  // table
+  cx.fillStyle = '#3a3026'; cx.fillRect(360, 252, 80, 10); cx.fillRect(366, 262, 6, 40); cx.fillRect(428, 262, 6, 40);
+}
+function drawItems() {
+  for (const it of G.items) {
+    if (!live(it)) continue;
+    const x = it.x, y = it.y, w = it.w;
+    if (it.id === 'cup') {
+      cx.fillStyle = it.state === 'done' ? '#b9a07a' : mix([150, 190, 225], [196, 150, 100], w);
+      cx.fillRect(x - 8, y - 12, 16, 14);
+      if (w > 0.6 && it.state !== 'done') { cx.strokeStyle = 'rgba(255,255,255,.5)'; cx.beginPath(); cx.moveTo(x - 3, y - 14); cx.quadraticCurveTo(x - 8, y - 22, x - 2, y - 28); cx.stroke(); }
+    } else if (it.id === 'blanket' && it.state !== 'done') {
+      cx.fillStyle = mix([95, 115, 140], [170, 70, 60], w); cx.fillRect(x - 28, y - 14, 56, 30);
+      cx.fillStyle = 'rgba(0,0,0,.15)'; for (let i = 0; i < 4; i++) cx.fillRect(x - 28 + i * 14, y - 14, 3, 30);
+      if (SW.stiff && w < 1) { // frost on top: thicker while stiff
+        cx.fillStyle = 'rgba(225,240,255,' + (0.7 * (1 - w)) + ')'; cx.fillRect(x - 28, y - 16, 56, 8);
+        for (let i = 0; i < 5; i++) cx.fillRect(x - 26 + i * 12, y - 20 - (i % 2) * 3, 6, 5);
+      }
+    } else if (it.id === 'stool' && it.state !== 'done') {
+      cx.fillStyle = mix([70, 60, 50], [150, 110, 70], w); cx.fillRect(x - 14, y - 12, 28, 8); cx.fillRect(x - 12, y - 4, 4, 18); cx.fillRect(x + 8, y - 4, 4, 18);
+    } else if (it.id === 'stove') {
+      cx.fillStyle = '#12151c'; cx.fillRect(x - 28, y - 34, 56, 68);
+      cx.fillStyle = G.burning ? '#ff9a3c' : '#1d222c'; cx.fillRect(x - 14, y - 6, 28, 22);
+      cx.fillStyle = '#12151c'; cx.fillRect(x - 6, y - 52, 12, 20);
+    } else if (it.id === 'man') {
+      const th = it.thawed ? 1 : 0;
+      cx.fillStyle = mix([120, 150, 175], [150, 140, 140], th); cx.fillRect(x - 16, y - 30, 32, 40);
+      cx.beginPath(); cx.arc(x, y - 42, 12, 0, 7); cx.fill();
+      cx.strokeStyle = '#0c1018'; cx.lineWidth = 2; cx.beginPath();
+      if (!th) cx.arc(x, y - 42, 6, 0.15 * Math.PI, 0.85 * Math.PI); else { cx.moveTo(x - 5, y - 38); cx.lineTo(x + 5, y - 38); }
+      cx.stroke();
+      cx.fillStyle = '#c9e2ff'; cx.fillRect(x - 18, y - 28, 4, 3); cx.fillRect(x + 12, y - 12, 5, 3);
+      if (it.thawed && it.state !== 'done') { cx.fillStyle = '#c04b3e'; cx.fillRect(x - 30, y + 2, 10, 8); }
+    }
+  }
+}
+function drawBoy() {
+  const b = G.boy, x = b.x, y = b.y, c = b.flinch > 0;
+  cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(x, y + 2, 11, 4, 0, 0, 7); cx.fill();
+  cx.fillStyle = G.wrap > 0 ? '#a24a40' : '#5a6a85';
+  cx.fillRect(x - 7, y - (c ? 16 : 24), 14, c ? 16 : 24);
+  cx.fillStyle = '#e0c4a4'; cx.beginPath(); cx.arc(x, y - (c ? 20 : 29), 7, 0, 7); cx.fill();
+  // his own kerosene lamp
+  cx.fillStyle = '#ffcf7a'; cx.fillRect(x + b.face * 11 - 2, y - 14, 4, 6);
+}
+function drawBeastShadow() {
+  const be = G.beast; if (be.phase === 0) return;
+  const k = be.phase === 1 ? (1 - be.t / 2) * 0.55 : 1;
+  cx.fillStyle = 'rgba(0,0,0,.82)';
+  cx.beginPath(); cx.moveTo(W, FLOOR_Y);
+  const n = 18, x0 = W - 380 * k;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, px = lerp(W, x0, t);
+    const hh = (Math.sin(t * 3.1) * 0.9 + 0.2) * 150 * k + Math.sin(G.t * 9 + i * 2.3) * 7 * k;
+    cx.lineTo(px, FLOOR_Y - Math.max(10, hh) - (i % 2) * 14 * k);
+  }
+  cx.lineTo(x0, FLOOR_Y); cx.closePath(); cx.fill();
+}
+function drawDark() {
+  dx.globalCompositeOperation = 'source-over';
+  const dawn = Math.max(0, (G.t - (P.night - 15)) / 15);
+  dx.fillStyle = 'rgba(3,5,12,' + (0.9 - dawn * 0.55) + ')'; dx.fillRect(0, 0, W, H);
+  dx.globalCompositeOperation = 'destination-out';
+  const hole = (x, y, r, a) => { const g = dx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(0,0,0,' + a + ')'); g.addColorStop(1, 'rgba(0,0,0,0)'); dx.fillStyle = g; dx.fillRect(x - r, y - r, r * 2, r * 2); };
+  hole(G.boy.x, G.boy.y - 14, 78, 0.9);
+  if (G.burning) hole(STOVE.x, STOVE.y, 140 * Math.min(1, G.fuel / 8 + 0.4), 0.9);
+  if (mouse.inside && !G.over) { const f = G.focus ? 1.15 + Math.sin(G.t * 12) * 0.05 : 1; hole(mouse.x, mouse.y, 105 * f, 1); }
+  dx.globalCompositeOperation = 'source-over';
+  cx.drawImage(dk, 0, 0);
+}
+function drawRings() {
+  for (const it of G.items) {
+    if (!live(it) || it.id === 'stove' || it.state !== 'cold' || it.w <= 0.01) continue;
+    const y = it.y - 20;
+    cx.lineWidth = 3; cx.strokeStyle = 'rgba(255,255,255,.18)'; cx.beginPath(); cx.arc(it.x, y - 14, 9, 0, 7); cx.stroke();
+    cx.strokeStyle = it.w >= 1 ? '#ffd27a' : '#ff9a50'; cx.beginPath(); cx.arc(it.x, y - 14, 9, -Math.PI / 2, -Math.PI / 2 + it.w * 6.283); cx.stroke();
+  }
+}
+function drawLight() {
+  if (!mouse.inside || G.over) return;
+  const held = mouse.down, f = G.focus;
+  const r = 9 + (held ? 4 + Math.sin(G.t * 14) * 1.5 : 0) + Math.sin(G.t * 3) * 0.8;
+  const g = cx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, r * 4);
+  g.addColorStop(0, held ? 'rgba(255,214,140,.9)' : 'rgba(255,230,180,.55)'); g.addColorStop(1, 'rgba(255,200,120,0)');
+  cx.fillStyle = g; cx.fillRect(mouse.x - r * 4, mouse.y - r * 4, r * 8, r * 8);
+  cx.fillStyle = '#fff1cf'; cx.beginPath(); cx.arc(mouse.x, mouse.y, r * 0.55, 0, 7); cx.fill();
+  if (f) {
+    const tx = f.kind === 'boy' ? G.boy.x : f.it.x, ty = f.kind === 'boy' ? G.boy.y - 14 : f.it.y;
+    cx.strokeStyle = 'rgba(255,190,110,' + (0.4 + 0.2 * Math.sin(G.t * 16)) + ')'; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(mouse.x, mouse.y); cx.lineTo(tx, ty); cx.stroke();
+  }
+  for (const rp of ripples) { cx.strokeStyle = 'rgba(255,220,160,' + (1 - rp.t / 0.5) + ')'; cx.lineWidth = 2; cx.beginPath(); cx.arc(rp.x, rp.y, 6 + rp.t * 70, 0, 7); cx.stroke(); }
+  cx.fillStyle = 'rgba(255,210,140,.8)';
+  for (const p of parts) { cx.globalAlpha = Math.max(0, p.l); cx.fillRect(p.x, p.y, 2, 2); } cx.globalAlpha = 1;
+}
+function drawDraftHint() {
+  if (SW.draft) {
+    const g = cx.createLinearGradient(0, 0, DRAFT_X, 0);
+    g.addColorStop(0, 'rgba(150,200,255,.18)'); g.addColorStop(1, 'rgba(150,200,255,0)');
+    cx.fillStyle = g; cx.fillRect(0, FLOOR_Y, DRAFT_X, H - FLOOR_Y);
+    cx.fillStyle = 'rgba(200,225,255,.35)';
+    for (let i = 0; i < 12; i++) { const yy = 190 + i * 22, xx = ((G.t * 40 + i * 37) % 170); cx.fillRect(xx, yy, 14, 1); }
+  }
+  // window moon glow so the beast's shadow can be seen
+  const mg = cx.createRadialGradient(565, 72, 0, 565, 72, 190);
+  mg.addColorStop(0, 'rgba(130,160,210,.30)'); mg.addColorStop(1, 'rgba(130,160,210,0)');
+  cx.fillStyle = mg; cx.fillRect(380, 0, 320, 200);
+}
+function drawLabels() {
+  cx.font = '12px Georgia,serif'; cx.textAlign = 'center';
+  for (const it of G.items) {
+    if (!live(it)) continue;
+    if (it.id === 'stool' && it.state === 'done') continue;
+    if (Math.hypot(mouse.x - it.x, mouse.y - it.y) < it.r + 30 && mouse.inside) {
+      cx.fillStyle = 'rgba(255,235,200,.85)'; cx.fillText(it.name, it.x, it.y - (it.id === 'man' ? 66 : 42));
+    }
+  }
+}
+function bar(x, y, w, v, col, label) {
+  cx.fillStyle = 'rgba(0,0,0,.55)'; cx.fillRect(x, y, w, 10);
+  cx.fillStyle = col; cx.fillRect(x, y, w * Math.max(0, Math.min(1, v / 100)), 10);
+  cx.strokeStyle = 'rgba(255,255,255,.3)'; cx.lineWidth = 1; cx.strokeRect(x + .5, y + .5, w, 10);
+  cx.fillStyle = '#c9d2e6'; cx.font = '11px sans-serif'; cx.textAlign = 'left'; cx.fillText(label, x, y - 3);
+}
+function drawHud() {
+  cx.textAlign = 'left'; cx.font = '13px sans-serif'; cx.fillStyle = '#e6ebf5';
+  cx.fillText('Move the mouse to aim your light. Hold the button to warm one thing (or the boy).', 12, 18);
+  cx.fillStyle = '#9aa7c2'; cx.font = '12px sans-serif';
+  cx.fillText('Your warmth is limited. The boy decides by himself. Keep him warm until dawn.', 12, 35);
+  bar(12, 452, 180, G.heat, G.heat < 25 ? '#6fa8ff' : '#e08a4a', 'BOY — warmth');
+  bar(212, 452, 180, G.res, G.lock ? '#777' : '#ffd27a', G.lock ? 'LIGHT — spent, recovering' : 'LIGHT — your warmth');
+  // night line
+  const p = Math.min(1, G.t / P.night);
+  cx.fillStyle = 'rgba(255,255,255,.15)'; cx.fillRect(420, 482, 130, 2);
+  cx.fillStyle = '#ffd27a'; cx.beginPath(); cx.arc(420 + 130 * p, 483, 4, 0, 7); cx.fill();
+  cx.fillStyle = '#9aa7c2'; cx.textAlign = 'right'; cx.fillText('night → dawn', 410, 487);
+  // sound button
+  cx.fillStyle = 'rgba(0,0,0,.5)'; cx.fillRect(soundBtn.x, soundBtn.y, soundBtn.w, soundBtn.h);
+  cx.strokeStyle = 'rgba(255,255,255,.3)'; cx.strokeRect(soundBtn.x + .5, soundBtn.y + .5, soundBtn.w, soundBtn.h);
+  cx.fillStyle = '#c9d2e6'; cx.textAlign = 'center'; cx.fillText('Sound: ' + (soundOn ? 'on' : 'off'), soundBtn.x + soundBtn.w / 2, soundBtn.y + 15);
+  // caption
+  if (G.cap.t > 0 && G.cap.text) {
+    cx.globalAlpha = Math.min(1, G.cap.t); cx.font = 'italic 15px Georgia,serif'; cx.textAlign = 'center';
+    cx.fillStyle = 'rgba(0,0,0,.55)'; const w = cx.measureText(G.cap.text).width + 24; cx.fillRect(W / 2 - w / 2, 408, w, 28);
+    cx.fillStyle = '#f2e8d4'; cx.fillText(G.cap.text, W / 2, 428); cx.globalAlpha = 1;
+  }
+}
+function drawOver() {
+  const a = Math.min(1, G.overT / 1.2);
+  cx.fillStyle = 'rgba(2,3,8,' + 0.8 * a + ')'; cx.fillRect(0, 0, W, H);
+  cx.globalAlpha = a; cx.textAlign = 'center'; cx.fillStyle = '#f2e8d4';
+  cx.font = '26px Georgia,serif';
+  if (G.over === 'saved') {
+    cx.fillText('Dawn. He is saved.', W / 2, 200);
+    cx.font = 'italic 20px Georgia,serif'; cx.fillStyle = '#c9b48e'; cx.fillText('Nobody is forgiven.', W / 2, 235);
+  } else {
+    cx.fillText('He stopped shivering. He smiles.', W / 2, 200);
+    cx.font = 'italic 20px Georgia,serif'; cx.fillStyle = '#9fb8d6'; cx.fillText('"Nothing happened."', W / 2, 235);
+  }
+  cx.font = '14px sans-serif'; cx.fillStyle = '#9aa7c2';
+  const L = window.IGRUSHKA.poslednyaya;
+  if (L) cx.fillText('Lasted ' + L.vremya + ' s. Traces found: ' + L.sledov_najdeno + ' of 5.', W / 2, 275);
+  if (G.overT > 0.6) cx.fillText('Click or press R to walk the night again.', W / 2, 305);
+  cx.globalAlpha = 1;
+}
+function draw() {
+  cx.save();
+  const be = G.beast, sh = be.phase === 2 ? 4 : be.phase === 1 ? 1.2 : 0;
+  if (sh && !G.over) cx.translate((Math.random() - .5) * sh, (Math.random() - .5) * sh);
+  drawRoom(); drawItems(); drawBoy(); drawDark(); drawDraftHint(); drawBeastShadow();
+  drawRings(); drawLabels(); drawLight();
+  cx.restore();
+  drawHud();
+  if (G.over) drawOver();
+}
+
+// ---- input ----
+function pos(e) { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height }; }
+cv.addEventListener('mousemove', e => { const p = pos(e); mouse.x = p.x; mouse.y = p.y; mouse.inside = true; });
+cv.addEventListener('mouseleave', () => { mouse.inside = false; mouse.down = false; });
+cv.addEventListener('mousedown', e => {
+  const p = pos(e); mouse.x = p.x; mouse.y = p.y; mouse.inside = true;
+  if (G.over) { if (G.overT > 0.6) newGame(); return; }
+  if (inSound(p.x, p.y)) { soundToggle(); return; }
+  mouse.down = true;
+  ripples.push({ x: p.x, y: p.y, t: 0 });
+  const tg = targetAt(p.x, p.y);
+  if (G.lock) say('The light is spent. Wait for it to come back.', 2);
+  else if (tg && !usable(tg)) { if (tg.kind === 'item') say(itemText(tg.it), 2.5); }
+  blip(tg && usable(tg) && !G.lock ? 640 : 420);
+});
+window.addEventListener('mouseup', () => { mouse.down = false; });
+window.addEventListener('keydown', e => { if ((e.key === 'r' || e.key === 'R') && G.over && G.overT > 0.6) newGame(); });
+
+function cursorNow() {
+  if (G.over) return G.overT > 0.6 ? 'pointer' : 'default';
+  if (!mouse.inside) return 'default';
+  if (inSound(mouse.x, mouse.y)) return 'pointer';
+  const tg = targetAt(mouse.x, mouse.y);
+  if (tg && usable(tg)) return G.lock ? 'not-allowed' : 'pointer';
+  return 'crosshair';
+}
+
+// ---- stand contract ----
+window.IGRUSHKA = {
+  ruchki: [
+    { id: 'cold', nazv: 'cold — how fast the boy loses warmth', min: 0.4, max: 4, shag: 0.1, znach: P.cold, tyazhelee: 'up' },
+    { id: 'cost', nazv: 'light cost — warmth spent per second held', min: 3, max: 30, shag: 1, znach: P.cost, tyazhelee: 'up' },
+    { id: 'regen', nazv: 'light recovery per second', min: 0, max: 8, shag: 0.5, znach: P.regen, tyazhelee: 'down' },
+    { id: 'roar', nazv: 'beast — seconds between roars', min: 6, max: 40, shag: 1, znach: P.roar, tyazhelee: 'down' },
+    { id: 'night', nazv: 'night length, seconds', min: 40, max: 200, shag: 5, znach: P.night, tyazhelee: 'up' },
+    { id: 'blanket', nazv: 'blanket — seconds of light to soften it', min: 1, max: 12, shag: 0.5, znach: P.blanket, tyazhelee: 'up' }
+  ],
+  vyklyuchateli: [
+    { id: 'stiff', nazv: 'the stiff blanket — slow to soften, freezes back in the draft (off = v1 blanket)', kirpich: 'Trade-Offs', vkl: true },
+    { id: 'draft', nazv: 'the draft by the door — double cold, things freeze back', kirpich: 'Environmental Effects', vkl: true },
+    { id: 'man', nazv: 'the frozen man and his mitten', kirpich: 'Environmental Storytelling', vkl: true },
+    { id: 'beast', nazv: 'the Beast — rumble, shadow, roar', kirpich: '', vkl: true }
+  ],
+  upravlenie: [
+    { mysh: 'move', chto: 'aim your light' },
+    { mysh: 'hold', chto: 'warm one thing, or the boy' },
+    { klavishi: ['R'], chto: 'walk the night again' }
+  ],
+  cel: 'Keep the boy warm until dawn.',
+  vvodnaya: 'You are a small light beside a boy in a cold room. You cannot move him.',
+  veshchi: ['the boy', 'the cup', 'the blanket', 'the stool', 'the stove', 'the frozen man', 'the draft', 'the Beast'],
+  ustanovit(id, v) { if (id in P) P[id] = +v; },
+  pereklyuchit(id, vkl) { if (id in SW) { SW[id] = !!vkl; if (id === 'beast' && !vkl && G) { G.beast.phase = 0; G.beast.next = 22; } } },
+  sbros() { newGame(); },
+  poslednyaya: null
+};
+
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  update(dt); draw(); cv.style.cursor = cursorNow();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>

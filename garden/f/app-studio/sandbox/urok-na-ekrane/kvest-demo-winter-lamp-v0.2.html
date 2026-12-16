@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Winter Lamp · from the signal to the map · demo v0.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..800&family=Lexend:wght@400..800&family=Playpen+Sans:wght@400..800&display=swap">
+<style>
+/* v0.1 (03.12) — a separate local demo of the first five minutes of «The Winter Lamp», grades 4–5, per the letter of Фонарь (Dot)
+   in garden-meta/AGENTY.md (03.12). Not the escape room v10.x: its editor, PDF and site page are not touched.
+   The room screen is dark like the class screen of the escape room; what the class reads is a paper card (rule 35); buttons stay buttons;
+   → PageDown forward, ← PageUp back (rule 37). Palette and fonts — from escape-room-v10.4 (ART.lamp, the Winter Lamp ending).
+   v0.2 (03.12) — built from v0.1 (v0.1 stays as it was), per the letter «Winter Lamp — от сигнала к карте»: after the library's
+   «short, short, long» the plate on the windowsill becomes a legend (signal → place), the library's light comes back by the mirror and
+   lights the keeper's map under the windowsill («Light the first lamp»): a river from north to south, a bridge, four lamps. Half B gets
+   card C («South of the bridge the lamps are buried in snow»); the class lights a lamp; the right one lights the first stretch of the
+   road home outside. No new zoom: the map is in the same room, under the window. The frost question of v0.1 is gone. */
+:root{color-scheme:light;
+  --ink:#16201c; --paper:#fffdf7; --marker:#d9692c; --marker-edge:#a9501d; --warm:#ffb97b; --gold:#f0c060;
+  --f-text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --f-kid:"Lexend","Inter",system-ui,sans-serif;
+  --f-hand:"Playpen Sans","Comic Sans MS","Bradley Hand",cursive;
+  --barh:clamp(112px,16vh,150px);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#06080a;color:#f6f4ec;font:16px/1.4 var(--f-text);-webkit-font-smoothing:antialiased;overflow:hidden;user-select:none;-webkit-user-select:none}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+
+/* ── the room: a 16:9 stage above the teacher's strip ── */
+.app{position:fixed;inset:0;display:flex;flex-direction:column}
+.stagewrap{flex:1;min-height:0;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 40%,#1a120c,#06080a 70%)}
+.stage{position:relative;width:min(100vw,calc((100vh - var(--barh)) * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden}
+.stage > svg,.stage > canvas{position:absolute;display:block}
+.stage > svg{inset:0;width:100%;height:100%}
+#front{pointer-events:none}
+#snow{left:11.25%;top:4.444%;width:77.5%;height:63.333%;pointer-events:none}
+.roomname{position:absolute;left:1.2%;top:1.6%;font:800 1.25cqw/1.15 var(--f-display);color:rgba(246,244,236,.62);pointer-events:none;letter-spacing:.01em}
+.roomname small{display:block;font:600 .9cqw/1.3 var(--f-text);color:rgba(246,244,236,.45)}
+
+/* buildings: a glint on hover, the number badge for «number 2!» */
+.bld{cursor:pointer}
+.bld .glint{opacity:0;transition:opacity .2s}
+.bld:hover .glint,.bld:focus-visible .glint{opacity:1}
+.bld:focus{outline:none}
+.app.answered .bld{cursor:default}
+.app.answered .bld .glint{opacity:0}
+.sigwin .shut,.sigwin .lit{opacity:0;transition:opacity .35s}
+.sigwin.showshut .shut{opacity:1}
+#libGlow,#libHalo{opacity:0}
+#mirrorRot{transition:transform .65s cubic-bezier(.4,0,.2,1)}
+#beam{opacity:0;transition:opacity .4s}
+#beam.on{opacity:1}
+#beam.dim{opacity:.45}
+#puff{opacity:0;transition:opacity .4s}
+#puff.on{opacity:1}
+#plate{opacity:0;transition:opacity 1.4s ease}
+#plate.on{opacity:1}
+#plateGlow{opacity:0;transition:opacity 1.4s}
+#plate.on #plateGlow{animation:pglow 2.4s 1.2s 2 alternate}
+@keyframes pglow{from{opacity:0}to{opacity:.85}}
+/* v0.2: the library's light comes back and lights the keeper's map; the map's lamps; the road home outside */
+#pulse{opacity:0}
+#beam2{opacity:0;transition:opacity .5s}
+#beam2.on{opacity:1}
+#beam2.dim{opacity:.5}
+#map{opacity:.07;transition:opacity 1.3s ease}
+#map.on{opacity:1}
+#mapNote{opacity:0;transition:opacity 1.4s ease}
+#mapNote.on{opacity:1}
+.app.maplit #front .lampb{pointer-events:auto;cursor:pointer}
+#front .lampb .ring{opacity:0;transition:opacity .2s}
+.app.maplit:not(.done) #front .lampb:hover .ring{opacity:1}
+.lampb .lglow,.lampb .snowcap,.lampb .under{opacity:0;transition:opacity .45s}
+.lampb.lit .lglow{opacity:1}
+.lampb.lit .lhead{fill:#fff1c4}
+.lampb.buried .snowcap{opacity:1}
+.lampb.buried .under{opacity:.8}
+#eastPool{opacity:0;transition:opacity .6s}
+#eastPool.on{opacity:1}
+#roadLit{opacity:0;transition:opacity 1.6s ease .3s}
+#roadLit.on{opacity:.95}
+#roadGlow,#postGlow{opacity:0;transition:opacity 1.2s}
+#roadGlow.on,#postGlow.on{opacity:1}
+.app.answered #b-lib{cursor:pointer}
+#marks{opacity:1}
+#marks .mk{opacity:0;transition:opacity .2s}
+#marks .mk.on{opacity:1}
+.lampflick{animation:lflick 3.2s infinite}
+@keyframes lflick{0%,100%{opacity:1}38%{opacity:.86}41%{opacity:.97}70%{opacity:.9}}
+.flame{transform-box:fill-box;transform-origin:center bottom;animation:flame .22s infinite alternate}
+@keyframes flame{to{transform:scaleY(.86) skewX(3deg)}}
+
+/* what the class reads on a miss — a paper card in the room (rule 35) */
+.why{position:absolute;width:40%;top:76.5%;background:var(--paper);color:var(--ink);border-radius:1cqw;padding:1.2cqw 1.5cqw 1.3cqw;
+  box-shadow:0 1.4cqw 3cqw -1cqw rgba(0,0,0,.85),inset 0 0 0 1px rgba(22,32,28,.1);opacity:0;transform:translateY(.8cqw);transition:opacity .35s,transform .35s;pointer-events:none}
+.why.on{opacity:1;transform:none}
+.why.left{left:9%}
+.why.right{right:9%}
+.why.low{left:1.2%;width:34.5%;top:74%}
+.why b{display:flex;align-items:center;gap:.45em;font:800 2.05cqw/1.12 var(--f-kid);color:#a83a1c}
+.why b i{font-style:normal;flex:none;width:1.25em;height:1.25em;border-radius:50%;background:#a83a1c;color:#fff;display:grid;place-items:center;font-size:.8em}
+.why p{margin:.45em 0 0;font:600 1.6cqw/1.3 var(--f-kid)}
+.why p.try{color:#55625c;font-size:1.35cqw}
+
+/* ── the teacher's strip ── */
+.bar{height:var(--barh);flex:none;display:flex;align-items:stretch;gap:clamp(8px,1vw,14px);padding:clamp(8px,1.1vh,12px) clamp(10px,1.2vw,18px);background:#0d1113;border-top:1px solid rgba(255,255,255,.08)}
+.nav{flex:none;width:clamp(52px,5vw,68px);border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#f6f4ec;font:800 clamp(26px,2.6vw,36px)/1 var(--f-text);display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18)}
+.nav:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.nav:disabled{opacity:.3;cursor:default}
+.say{flex:1;min-width:0;background:var(--paper);color:var(--ink);border-radius:12px;padding:clamp(6px,.9vh,10px) clamp(12px,1.3vw,20px);display:flex;flex-direction:column;justify-content:center;gap:4px;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(22,32,28,.1)}
+.steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.steps button{border:0;background:none;padding:2px 8px 2px 2px;border-radius:999px;display:inline-flex;align-items:center;gap:6px;font:700 clamp(11px,.95vw,14px)/1 var(--f-text);color:#7a857f;letter-spacing:.02em;text-transform:uppercase}
+.steps button span{width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:#e9ece6;color:#55625c;font-weight:800}
+.steps button.now{color:var(--ink)}
+.steps button.now span{background:var(--marker);color:#fff}
+.steps button.done span{background:#16201c;color:#ffd27a}
+.steps .sep{color:#c7cfc4}
+.line{font:600 clamp(15px,1.45vw,21px)/1.28 var(--f-kid);color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.line q{font:600 1em/1.28 var(--f-hand);color:#3a2b18;quotes:"“" "”"}
+.line .k{display:inline-block;font:800 .82em/1 var(--f-text);border:1.5px solid #c7cfc4;border-bottom-width:3px;border-radius:6px;padding:.12em .4em;margin:0 .1em;vertical-align:.08em;color:#55625c}
+.tools{flex:none;display:flex;flex-direction:column;gap:6px;justify-content:center}
+.tb{border:0;border-radius:10px;padding:0 clamp(10px,1vw,16px);min-height:clamp(34px,4.6vh,44px);display:inline-flex;align-items:center;gap:8px;font:700 clamp(13px,1.15vw,16px)/1.1 var(--f-text);white-space:nowrap;
+  background:rgba(255,255,255,.1);color:#f6f4ec;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.2)}
+.tb:hover{background:rgba(255,255,255,.18)}
+.tb.main{background:var(--marker);box-shadow:inset 0 -3px 0 var(--marker-edge);color:#fff}
+.tb.main:hover{background:#e3793c}
+.tb svg{width:1.15em;height:1.15em;flex:none}
+.tb[aria-pressed="true"]{background:#16201c;color:#ffd27a;box-shadow:inset 0 0 0 1.5px #ffd27a}
+
+/* ── cards for the two halves ── */
+.cardsov{position:fixed;inset:0;z-index:50;background:rgba(4,6,8,.93);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,24px);padding:clamp(12px,2vw,28px)}
+.cardsov h2{margin:0;font:800 clamp(22px,2.4vw,34px)/1.1 var(--f-display);color:#f6f4ec;text-align:center}
+.cardsov h2 small{display:block;font:600 clamp(13px,1.15vw,17px)/1.35 var(--f-text);color:rgba(246,244,236,.7);margin-top:6px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2vw,30px);width:min(1400px,100%)}
+.ccard{background:var(--paper);color:var(--ink);border-radius:14px;padding:clamp(16px,2.2vw,34px);display:flex;flex-direction:column;gap:clamp(10px,1.4vh,16px);
+  box-shadow:0 1px 0 rgba(22,32,28,.06),0 2px 6px rgba(22,32,28,.12),inset 0 0 0 1px rgba(22,32,28,.1)}
+.ccard .hd{display:flex;align-items:center;gap:.6em;font:800 clamp(14px,1.2vw,18px)/1 var(--f-text);letter-spacing:.08em;text-transform:uppercase;color:#b04e16}
+.ccard .hd i{font:800 clamp(28px,2.8vw,44px)/1 var(--f-display);font-style:normal;width:1.5em;height:1.5em;border-radius:50%;background:#16201c;color:#ffd27a;display:grid;place-items:center;letter-spacing:0}
+.ccard p{margin:0;font:600 clamp(20px,2.15vw,34px)/1.3 var(--f-kid)}
+.ccard p b{font-weight:800;color:#a83a1c}
+.ccard svg{width:100%;height:auto;max-height:24vh;display:block;border-radius:10px}
+.pair.one{grid-template-columns:minmax(0,680px);justify-content:center}
+.rounds{display:flex;gap:8px;justify-content:center}
+.rounds .tb{min-height:40px;font-size:clamp(13px,1.15vw,16px)}
+.ctools{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.ctools .tb{min-height:46px;font-size:clamp(14px,1.25vw,18px)}
+
+/* the printed page: cards A, B and C one under another, cut lines between */
+.printsheet{display:none}
+@media print{
+  @page{margin:12mm}
+  html,body{height:auto;overflow:visible;background:#fff}
+  body{color:#16201c}
+  .app,.cardsov{display:none!important}
+  .printsheet{display:flex!important;flex-direction:column}
+  .printsheet .ccard{box-shadow:none;border:2px solid #16201c;height:80mm;justify-content:center;break-inside:avoid;padding:5mm 7mm;gap:2.5mm}
+  .printsheet .ccard p{font-size:16pt}
+  .printsheet .ccard svg{max-height:30mm;width:auto;align-self:flex-start}
+  .printsheet .cut{border-top:2px dashed #888;margin:5mm 0;position:relative;height:0}
+  .printsheet .cut span{position:absolute;left:50%;top:-.7em;transform:translateX(-50%);background:#fff;padding:0 .6em;font:600 10pt var(--f-text);color:#666}
+}
+@media (prefers-reduced-motion:reduce){.flame,.lampflick{animation:none}}
+/* ?demo=… states for frames: no fades, the state is there at once */
+.nodelay *{transition:none!important}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="stagewrap">
+    <div class="stage" id="stage">
+      <!-- outside: the snowstorm at dusk, three buildings far away -->
+      <svg id="back" viewBox="0 0 1600 900" aria-label="Outside the window: the school, the library and the station in a snowstorm">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1130"/><stop offset=".45" stop-color="#27295a"/><stop offset=".78" stop-color="#5e4468"/><stop offset="1" stop-color="#a8676a"/></linearGradient>
+          <linearGradient id="field" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9c4dc"/><stop offset="1" stop-color="#7d8bab"/></linearGradient>
+          <linearGradient id="wallB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3150"/><stop offset="1" stop-color="#1b2038"/></linearGradient>
+          <radialGradient id="libG"><stop offset="0" stop-color="#fff6d0"/><stop offset=".45" stop-color="#ffd27a" stop-opacity=".75"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+          <radialGradient id="puffG"><stop offset="0" stop-color="#fffbe8" stop-opacity=".95"/><stop offset=".5" stop-color="#ffe6a8" stop-opacity=".5"/><stop offset="1" stop-color="#ffe6a8" stop-opacity="0"/></radialGradient>
+          <radialGradient id="haze" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#d98a6a" stop-opacity=".35"/><stop offset="1" stop-color="#d98a6a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="1600" height="900" fill="url(#sky)"/>
+        <rect y="300" width="1600" height="240" fill="url(#haze)"/>
+        <!-- far forest and hills -->
+        <path d="M0 498 Q120 470 240 488 T480 482 T720 478 T960 486 T1200 474 T1440 484 T1600 476 V560 H0Z" fill="#3a3f63" opacity=".8"/>
+        <g fill="#2c3152" opacity=".85"><path d="M560 492l14-40 14 40z"/><path d="M590 492l10-30 10 30z"/><path d="M968 486l12-36 12 36z"/><path d="M994 486l9-26 9 26z"/><path d="M200 490l11-30 11 30z"/><path d="M1420 482l12-34 12 34z"/></g>
+        <!-- the snow field -->
+        <path d="M0 520 Q300 500 640 516 T1300 512 T1600 518 V900 H0Z" fill="url(#field)"/>
+
+        <!-- 1 · THE SCHOOL — a high roof; its signal window has a shutter (shut) -->
+        <g class="bld" id="b-school" data-b="school" role="button" tabindex="0" aria-label="1 — the school">
+          <rect x="236" y="356" width="308" height="186" fill="url(#wallB)"/>
+          <path d="M222 360 L390 204 L558 360 Z" fill="#232a46"/>
+          <path d="M214 364 L390 196 L566 364 L552 368 L390 214 L228 368 Z" fill="#e9effb"/>
+          <rect x="470" y="236" width="26" height="70" fill="#1f2540"/><rect x="465" y="230" width="36" height="10" fill="#e9effb"/>
+          <g fill="#141a30"><rect x="262" y="392" width="34" height="42"/><rect x="316" y="392" width="34" height="42"/><rect x="430" y="392" width="34" height="42"/><rect x="484" y="392" width="34" height="42"/>
+            <rect x="262" y="462" width="34" height="42"/><rect x="484" y="462" width="34" height="42"/><rect x="368" y="448" width="44" height="94"/></g>
+          <rect x="356" y="430" width="68" height="12" fill="#e9effb"/>
+          <g class="sigwin" id="w-school">
+            <circle cx="390" cy="296" r="40" fill="#e9effb"/><circle cx="390" cy="296" r="33" fill="#10152a"/>
+            <g class="shut"><circle cx="390" cy="296" r="58" fill="url(#puffG)" opacity=".55"/><circle cx="390" cy="296" r="33" fill="#b07a44"/><path d="M390 263v66M362 279h56M358 296h64M362 313h56" stroke="#5b3a1e" stroke-width="4"/><circle cx="390" cy="296" r="33" fill="none" stroke="#5b3a1e" stroke-width="4"/><rect x="382" y="290" width="16" height="12" rx="2" fill="#2a1e14"/><path d="M386 290v-6a4 4 0 0 1 8 0v6" fill="none" stroke="#2a1e14" stroke-width="3"/></g>
+          </g>
+          <g class="glint" fill="none" stroke="#f0c060" stroke-width="5" stroke-dasharray="16 10"><rect x="208" y="180" width="364" height="374" rx="12"/></g>
+          <rect x="200" y="170" width="380" height="390" fill="transparent"/>
+        </g>
+
+        <!-- 2 · THE LIBRARY — a high roof and an open signal window -->
+        <g class="bld" id="b-lib" data-b="library" role="button" tabindex="0" aria-label="2 — the library">
+          <circle id="libHalo" cx="800" cy="282" r="190" fill="url(#libG)"/>
+          <rect x="664" y="350" width="272" height="182" fill="url(#wallB)"/>
+          <path d="M650 352 L800 210 L950 352 Z" fill="#232a46"/>
+          <path d="M640 356 L800 202 L960 356 L946 360 L800 220 L654 360 Z" fill="#e9effb"/>
+          <rect x="652" y="348" width="296" height="16" fill="#3a4266"/>
+          <g fill="#4a5378"><rect x="680" y="366" width="18" height="160"/><rect x="726" y="366" width="18" height="160"/><rect x="856" y="366" width="18" height="160"/><rect x="902" y="366" width="18" height="160"/></g>
+          <rect x="770" y="430" width="60" height="100" rx="30" fill="#141a30"/>
+          <rect x="648" y="528" width="304" height="12" fill="#e9effb"/><rect x="640" y="538" width="320" height="10" fill="#cfd8ea"/>
+          <g class="sigwin" id="w-lib">
+            <circle cx="800" cy="282" r="40" fill="#e9effb"/><circle cx="800" cy="282" r="33" fill="#10152a"/>
+            <circle id="libGlow" cx="800" cy="282" r="33" fill="#fff1c4"/>
+            <path d="M800 249v66M767 282h66" stroke="#2a3150" stroke-width="3.5"/>
+          </g>
+          <g class="glint" fill="none" stroke="#f0c060" stroke-width="5" stroke-dasharray="16 10"><rect x="628" y="186" width="344" height="370" rx="12"/></g>
+          <rect x="620" y="176" width="360" height="384" fill="transparent"/>
+        </g>
+
+        <!-- 3 · THE STATION — a low roof, an open signal window, a snow drift in front -->
+        <g class="bld" id="b-station" data-b="station" role="button" tabindex="0" aria-label="3 — the station">
+          <rect x="1064" y="438" width="320" height="104" fill="url(#wallB)"/>
+          <rect x="1052" y="426" width="344" height="16" fill="#e9effb"/><rect x="1056" y="438" width="336" height="8" fill="#3a4266"/>
+          <rect x="1200" y="396" width="48" height="34" fill="#232a46"/><rect x="1196" y="390" width="56" height="8" fill="#e9effb"/>
+          <circle cx="1224" cy="414" r="11" fill="#cfd8ea"/><path d="M1224 414v-7M1224 414l5 3" stroke="#232a46" stroke-width="2"/>
+          <g fill="#141a30"><rect x="1088" y="462" width="40" height="36"/><rect x="1150" y="462" width="40" height="36"/></g>
+          <path d="M1384 470h70" stroke="#232a46" stroke-width="6"/><path d="M1446 470v-40" stroke="#232a46" stroke-width="5"/><circle cx="1446" cy="426" r="7" fill="#232a46"/>
+          <g class="sigwin" id="w-station">
+            <circle cx="1310" cy="478" r="31" fill="#e9effb"/><circle cx="1310" cy="478" r="25" fill="#10152a"/>
+            <path d="M1310 453v50M1285 478h50" stroke="#2a3150" stroke-width="3"/>
+          </g>
+          <!-- the drift between the window and the station -->
+          <path d="M1010 560 Q1060 520 1110 500 Q1160 482 1210 494 Q1290 510 1360 522 Q1420 532 1470 560 Z" fill="#dfe6f4"/>
+          <path d="M1060 530 Q1130 492 1200 492" fill="none" stroke="#ffffff" stroke-width="5" opacity=".7"/>
+          <g id="puff"><circle cx="1140" cy="500" r="70" fill="url(#puffG)"/><g fill="#fffbe8"><circle cx="1118" cy="484" r="4"/><circle cx="1150" cy="472" r="3"/><circle cx="1168" cy="490" r="3.5"/><circle cx="1130" cy="466" r="2.5"/><circle cx="1104" cy="496" r="3"/></g></g>
+          <g class="glint" fill="none" stroke="#f0c060" stroke-width="5" stroke-dasharray="16 10"><rect x="1036" y="372" width="440" height="196" rx="12"/></g>
+          <rect x="1030" y="360" width="452" height="214" fill="transparent"/>
+        </g>
+
+        <!-- v0.2: the road home across the snow, dark; its first stretch and its first lamp light up at the end -->
+        <g id="road" pointer-events="none">
+          <filter id="roadBlur" x="-40%" y="-80%" width="180%" height="260%"><feGaussianBlur stdDeviation="12"/></filter>
+          <path d="M846 553 Q700 547 560 552 Q400 557 190 548" fill="none" stroke="#5d6a8c" stroke-width="10" stroke-linecap="round" opacity=".75"/>
+          <path d="M726 616 L954 616 L866 552 L826 552 Z" fill="#5d6a8c" opacity=".9"/>
+          <path d="M840 614 L846 556" stroke="#a9b5cf" stroke-width="3" stroke-dasharray="10 12" opacity=".6"/>
+          <ellipse id="roadGlow" cx="820" cy="585" rx="190" ry="52" fill="#ff9f3a" filter="url(#roadBlur)"/>
+          <g id="roadLit"><path d="M726 616 L954 616 L866 552 L826 552 Z" fill="#f5a63c"/><path d="M800 616 L880 616 L852 552 L838 552 Z" fill="#ffe7a8"/>
+            <path d="M846 553 Q760 549 640 550" fill="none" stroke="#f5a63c" stroke-width="10" stroke-linecap="round"/></g>
+          <circle id="postGlow" cx="954" cy="498" r="110" fill="url(#libG)"/>
+          <path d="M954 614V504" stroke="#1b2038" stroke-width="8"/><path d="M940 504h28l-5-15h-18z" fill="#1b2038"/>
+          <circle id="postHead" cx="954" cy="497" r="10" fill="#3a4266"/>
+        </g>
+
+        <!-- names and numbers, so the class can call «number 2!» -->
+        <g font-family="Lexend,Inter,sans-serif" font-weight="800" font-size="34" text-anchor="middle" pointer-events="none">
+          <g><rect x="282" y="76" width="216" height="54" rx="27" fill="rgba(6,9,12,.62)" stroke="rgba(240,192,96,.7)" stroke-width="2.5"/><circle cx="309" cy="103" r="19" fill="#d9692c"/><text x="309" y="112.5" font-size="26" fill="#fff">1</text><text x="338" y="115" text-anchor="start" fill="#f6f4ec">SCHOOL</text></g>
+          <g><rect x="684" y="76" width="232" height="54" rx="27" fill="rgba(6,9,12,.62)" stroke="rgba(240,192,96,.7)" stroke-width="2.5"/><circle cx="711" cy="103" r="19" fill="#d9692c"/><text x="711" y="112.5" font-size="26" fill="#fff">2</text><text x="740" y="115" text-anchor="start" fill="#f6f4ec">LIBRARY</text></g>
+          <g><rect x="1093" y="76" width="236" height="54" rx="27" fill="rgba(6,9,12,.62)" stroke="rgba(240,192,96,.7)" stroke-width="2.5"/><circle cx="1120" cy="103" r="19" fill="#d9692c"/><text x="1120" y="112.5" font-size="26" fill="#fff">3</text><text x="1149" y="115" text-anchor="start" fill="#f6f4ec">STATION</text></g>
+        </g>
+        <!-- the library's answer, written as it blinks -->
+        <g id="marks" fill="#ffd27a" pointer-events="none">
+          <circle class="mk" cx="752" cy="164" r="13"/><circle class="mk" cx="792" cy="164" r="13"/><rect class="mk" x="818" y="152" width="58" height="24" rx="12"/>
+        </g>
+      </svg>
+
+      <canvas id="snow" aria-hidden="true"></canvas>
+
+      <!-- inside: the wall, the window frame, the windowsill, the lamp, the mirror, the plate -->
+      <svg id="front" viewBox="0 0 1600 900" aria-hidden="true">
+        <defs>
+          <radialGradient id="wall" cx="30%" cy="70%" r="90%"><stop offset="0" stop-color="#5a4130"/><stop offset=".55" stop-color="#2e2117"/><stop offset="1" stop-color="#120c08"/></radialGradient>
+          <radialGradient id="lampG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd890" stop-opacity=".55"/><stop offset=".5" stop-color="#ffb347" stop-opacity=".18"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+          <radialGradient id="frostC" cx="0" cy="0" r="1"><stop offset="0" stop-color="#eef4ff" stop-opacity=".55"/><stop offset="1" stop-color="#eef4ff" stop-opacity="0"/></radialGradient>
+          <linearGradient id="beamG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff6d0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd27a" stop-opacity=".55"/></linearGradient>
+          <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e7c46a"/><stop offset="1" stop-color="#8f6d1e"/></linearGradient>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfe3f2"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#9fb9cc"/></linearGradient>
+          <filter id="blur6" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter>
+          <filter id="blur14" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
+          <radialGradient id="lampMapG"><stop offset="0" stop-color="#fff3c4"/><stop offset=".4" stop-color="#ffd27a" stop-opacity=".8"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- the wall around the window -->
+        <path fill-rule="evenodd" d="M0 0H1600V900H0Z M180 40V610H1420V40Z" fill="url(#wall)"/>
+        <g stroke="rgba(0,0,0,.22)" stroke-width="3"><path d="M60 0V900M1540 0V900"/></g>
+        <!-- frost in the corners of the glass -->
+        <g pointer-events="none"><ellipse cx="180" cy="40" rx="150" ry="100" fill="url(#frostC)" opacity=".7"/><ellipse cx="1420" cy="40" rx="150" ry="100" fill="url(#frostC)" opacity=".7"/>
+          <ellipse cx="180" cy="610" rx="150" ry="70" fill="#eef4ff" opacity=".18" filter="url(#blur14)"/><ellipse cx="1420" cy="610" rx="150" ry="70" fill="#eef4ff" opacity=".18" filter="url(#blur14)"/></g>
+        <!-- the frame and two mullions: one building in each pane -->
+        <rect x="169" y="29" width="1262" height="592" rx="6" fill="none" stroke="#5a3c26" stroke-width="22"/>
+        <rect x="169" y="29" width="1262" height="592" rx="6" fill="none" stroke="#7a5536" stroke-width="6"/>
+        <rect x="585" y="40" width="16" height="570" fill="#5a3c26"/><rect x="999" y="40" width="16" height="570" fill="#5a3c26"/>
+        <path d="M590 40V610M1004 40V610" stroke="#7a5536" stroke-width="3"/>
+
+        <!-- the beam from the mirror -->
+        <g id="beam" pointer-events="none">
+          <polygon id="beamWide" points="0,0 0,0 0,0 0,0" fill="#ffd890" opacity=".35" filter="url(#blur14)"/>
+          <polygon id="beamCore" points="0,0 0,0 0,0 0,0" fill="#fff3c4" opacity=".85"/>
+          <circle id="beamHit" cx="0" cy="0" r="26" fill="#fff6d0" opacity=".9" filter="url(#blur6)"/>
+        </g>
+        <!-- v0.2: the library's light comes back along the beam … -->
+        <circle id="pulse" cx="800" cy="282" r="22" fill="#fffbe8" filter="url(#blur6)" pointer-events="none"/>
+
+        <!-- the windowsill -->
+        <rect x="132" y="610" width="1336" height="40" fill="#8a603c"/><rect x="132" y="610" width="1336" height="7" fill="#a87a50"/>
+        <rect x="150" y="650" width="1300" height="24" fill="#5a3c26"/><rect x="150" y="674" width="1300" height="8" fill="rgba(0,0,0,.35)"/>
+        <g fill="none" stroke="rgba(0,0,0,.25)" stroke-width="4"><rect x="210" y="712" width="360" height="150" rx="6"/><rect x="620" y="712" width="360" height="150" rx="6"/><rect x="1030" y="712" width="360" height="150" rx="6"/></g>
+
+        <!-- v0.2: the keeper's map, pinned under the windowsill; dark until the library's light falls on it -->
+        <g id="map" aria-label="The keeper’s map">
+          <rect x="590" y="656" width="700" height="236" rx="8" fill="#ecdfbd" stroke="#6e5214" stroke-width="3"/>
+          <rect x="600" y="666" width="680" height="216" rx="5" fill="none" stroke="rgba(110,82,20,.35)" stroke-width="2"/>
+          <ellipse cx="940" cy="776" rx="330" ry="112" fill="#ffd890" opacity=".22" filter="url(#blur14)"/>
+          <circle cx="608" cy="672" r="6" fill="url(#brass)"/><circle cx="1272" cy="672" r="6" fill="url(#brass)"/>
+          <!-- north, south, west, east: a small compass in the corner, away from the lamps -->
+          <g font-family="Lexend,Inter,sans-serif" font-weight="800" font-size="24" fill="#3a2a0c" text-anchor="middle">
+            <path d="M660 800V852M632 826H688" stroke="#6e5a3a" stroke-width="3"/>
+            <path d="M660 790l-9 22h18z" fill="#a83a1c"/>
+            <circle cx="660" cy="826" r="5" fill="#6e5a3a"/>
+            <text x="660" y="782">N</text><text x="660" y="878">S</text><text x="614" y="834">W</text><text x="706" y="834">E</text>
+          </g>
+          <!-- the river from north to south, the bridge across it -->
+          <path d="M916 657 C930 700 906 740 918 780 C930 820 908 860 920 891 L966 891 C954 860 976 820 964 780 C952 740 974 700 960 657 Z" fill="#86a3c9"/>
+          <path d="M934 676c6 14-4 24 2 38M946 812c-6 14 4 26-2 40" fill="none" stroke="#dbe6f3" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="894" y="767" width="96" height="26" rx="4" fill="#9b6c40" stroke="#3a2a0c" stroke-width="2.5"/>
+          <path d="M898 772h88M898 788h88" stroke="#3a2a0c" stroke-width="2"/>
+          <g fill="#6e7f62" opacity=".7"><path d="M790 676l8-18 8 18z"/><path d="M808 866l7-16 7 16z"/><path d="M1078 866l8-18 8 18z"/><path d="M1094 676l7-16 7 16z"/></g>
+          <ellipse id="eastPool" cx="1080" cy="714" rx="70" ry="44" fill="url(#lampMapG)"/>
+          <g id="lamps"></g>
+          <!-- the keeper's note -->
+          <g id="mapNote" font-family="Playpen Sans,Comic Sans MS,cursive" font-weight="700" fill="#8a2f14" text-anchor="middle" transform="rotate(-4 1192 770)">
+            <text x="1192" y="748" font-size="31">Light the</text>
+            <text x="1192" y="788" font-size="31">first lamp</text>
+            <path d="M1126 802q66 8 132-2" fill="none" stroke="#8a2f14" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <text x="1192" y="868" font-family="Playpen Sans,Comic Sans MS,cursive" font-size="18" font-weight="600" fill="#6e5a3a" text-anchor="middle">the keeper’s map</text>
+        </g>
+        <!-- … and the mirror sends it down onto the map -->
+        <g id="beam2" pointer-events="none">
+          <polygon id="b2Wide" points="0,0 0,0 0,0 0,0" fill="#ffd890" opacity=".28" filter="url(#blur14)"/>
+          <polygon id="b2Core" points="0,0 0,0 0,0 0,0" fill="#fff3c4" opacity=".4"/>
+        </g>
+
+        <!-- the warm light of the lamp on the wall and sill -->
+        <ellipse class="lampflick" cx="420" cy="560" rx="420" ry="300" fill="url(#lampG)"/>
+
+        <!-- the lamp: the last one; its light goes to the mirror -->
+        <g id="lamp">
+          <ellipse cx="420" cy="612" rx="70" ry="9" fill="rgba(0,0,0,.45)"/>
+          <rect x="372" y="588" width="96" height="24" rx="5" fill="url(#brass)"/>
+          <rect x="384" y="470" width="72" height="120" rx="10" fill="#fff3c4" opacity=".92"/>
+          <path class="flame" d="M420 494c-20 26-17 50 0 50s20-24 0-50z" fill="#ffb020"/>
+          <path d="M420 512c-8 12-7 24 0 24s8-12 0-24z" fill="#fff6d0"/>
+          <g stroke="#3a2a1a" stroke-width="6" fill="none"><path d="M384 478v104M456 478v104"/></g>
+          <path d="M366 474h108l-14-26h-80z" fill="#2a1e14"/><path d="M398 448q22-34 44 0" fill="none" stroke="#2a1e14" stroke-width="6"/>
+          <!-- the lens on the side, toward the mirror -->
+          <rect x="456" y="532" width="22" height="34" rx="5" fill="#2a1e14"/><rect x="474" y="536" width="8" height="26" rx="3" fill="#fff6d0"/>
+          <!-- the light from the lamp to the mirror -->
+          <polygon points="482,538 640,552 640,568 482,562" fill="#fff3c4" opacity=".55"/>
+          <polygon points="482,532 640,546 640,574 482,568" fill="#ffd890" opacity=".25" filter="url(#blur6)"/>
+        </g>
+
+        <!-- the mirror on its stand: it turns -->
+        <g id="mirror">
+          <ellipse cx="650" cy="612" rx="40" ry="7" fill="rgba(0,0,0,.45)"/>
+          <rect x="618" y="598" width="64" height="14" rx="4" fill="url(#brass)"/>
+          <path d="M650 598V572" stroke="#8f6d1e" stroke-width="8"/>
+          <path d="M624 520 Q618 560 650 572 Q682 560 676 520" fill="none" stroke="#b8902e" stroke-width="7"/>
+          <g id="mirrorRot" style="transform-origin:650px 560px">
+            <rect x="642" y="508" width="16" height="104" rx="6" fill="url(#brass)"/>
+            <rect x="640" y="514" width="8" height="92" rx="3" fill="url(#glass)"/>
+          </g>
+          <circle cx="650" cy="560" r="6" fill="#5b4416"/>
+          <circle cx="644" cy="560" r="10" fill="#fff6d0" opacity=".8" filter="url(#blur6)"/>
+        </g>
+
+        <!-- the plate on the windowsill: a legend — three signals and the places they name (shows after the class has seen the answer) -->
+        <g id="plate">
+          <ellipse id="plateGlow" cx="1218" cy="556" rx="230" ry="70" fill="#ffd890" filter="url(#blur14)"/>
+          <ellipse cx="1218" cy="612" rx="200" ry="8" fill="rgba(0,0,0,.45)"/>
+          <rect x="1026" y="494" width="384" height="118" rx="12" fill="url(#brass)" stroke="#6e5214" stroke-width="3"/>
+          <rect x="1036" y="504" width="364" height="98" rx="8" fill="none" stroke="rgba(255,240,190,.55)" stroke-width="2"/>
+          <path d="M1155 510v86M1281 510v86" stroke="rgba(58,42,12,.45)" stroke-width="2"/>
+          <g fill="#3a2a0c">
+            <!-- short, long, long = east bank -->
+            <g transform="translate(1049 520)"><circle cx="8" cy="8" r="8"/><rect x="24" y="0" width="30" height="16" rx="8"/><rect x="62" y="0" width="30" height="16" rx="8"/></g>
+            <!-- long, short, long = the bridge -->
+            <g transform="translate(1172 520)"><rect x="0" y="0" width="30" height="16" rx="8"/><circle cx="46" cy="8" r="8"/><rect x="62" y="0" width="30" height="16" rx="8"/></g>
+            <!-- short, short, long = west bank: the library's -->
+            <g transform="translate(1302 520)"><circle cx="8" cy="8" r="8"/><circle cx="32" cy="8" r="8"/><rect x="48" y="0" width="30" height="16" rx="8"/></g>
+          </g>
+          <g font-family="Lexend,Inter,sans-serif" font-weight="800" font-size="21" fill="#2a1e08" text-anchor="middle" letter-spacing=".5">
+            <text x="1095" y="568">EAST</text><text x="1095" y="592">BANK</text>
+            <text x="1218" y="568">THE</text><text x="1218" y="592">BRIDGE</text>
+            <text x="1341" y="568">WEST</text><text x="1341" y="592">BANK</text>
+          </g>
+        </g>
+      </svg>
+
+      <div class="roomname">The Winter Lamp<small>from the signal to the map · demo</small></div>
+      <div class="why left" id="whySchool"><b><i>✕</i>The school’s window is shut</b><p>The beam hits a closed shutter. No one inside can see it.</p><p class="try">Turn the mirror to another building.</p></div>
+      <div class="why right" id="whyStation"><b><i>✕</i>The beam sank into the snow</b><p>The station’s roof is low. The beam can’t pass over the snow drift.</p><p class="try">Turn the mirror to another building.</p></div>
+      <div class="why low" id="whyBuried"><b><i>✕</i>This lamp is buried in snow</b><p>It burns under the snow. No light gets out.</p><p class="try">Choose another lamp on the map.</p></div>
+      <div class="why low" id="whyEast"><b><i>✕</i>Light on an empty bank</b><p>This lamp lights the east bank. The road home runs on the other side of the river.</p><p class="try">Choose another lamp on the map.</p></div>
+    </div>
+  </div>
+
+  <div class="bar" id="bar">
+    <button class="nav" id="prevB" type="button" title="Back · ← or PageUp" aria-label="Back">‹</button>
+    <div class="say">
+      <div class="steps" id="steps"></div>
+      <div class="line" id="line"></div>
+    </div>
+    <div class="tools">
+      <button class="tb main" id="cardsB" type="button" title="Cards A, B and C, big — to show or to print · key C"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="11" height="15" rx="2"/><path d="M10 4h9a2 2 0 0 1 2 2v12"/></svg>Cards for the two halves</button>
+      <button class="tb" id="soundB" type="button" aria-pressed="false" title="The library’s answer as beeps too"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path id="sndWave" d="M17 9l4 6M21 9l-4 6"/></svg><span id="soundL">Sound: off</span></button>
+    </div>
+    <button class="nav" id="nextB" type="button" title="Next · → or PageDown" aria-label="Next">›</button>
+  </div>
+</div>
+
+<!-- the two cards, big: to show on the board or print -->
+<div class="cardsov" id="cardsOv" hidden role="dialog" aria-label="Cards for the two halves">
+  <h2>Cards for the two halves<small id="cardsSub"></small></h2>
+  <div class="rounds">
+    <button class="tb" id="r1B" type="button" aria-pressed="true">Round 1 · the beam · cards A and B</button>
+    <button class="tb" id="r2B" type="button" aria-pressed="false">Round 2 · the map · card C</button>
+  </div>
+  <div class="pair" id="pair1"></div>
+  <div class="pair one" id="pair2" hidden></div>
+  <div class="ctools">
+    <button class="tb" id="closeCards" type="button">‹ Back to the room</button>
+    <button class="tb main" id="printB" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>Print · 1 page, A, B and C, cut in three</button>
+  </div>
+</div>
+<div class="printsheet" id="printSheet"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const app = $('app');
+
+/* ── the cards: A and B for the beam (as in v0.1), C for the map ── */
+const PIC_A = '<svg viewBox="0 0 420 150" aria-hidden="true"><rect width="420" height="150" fill="#27295a"/><path d="M0 120Q210 96 420 118V150H0Z" fill="#dfe6f4"/>' +
+  '<rect x="250" y="64" width="80" height="58" fill="#3a4266"/><path d="M240 66l50-44 50 44z" fill="#e9effb"/>' +
+  '<rect x="120" y="102" width="80" height="24" fill="#3a4266"/><rect x="114" y="96" width="92" height="8" fill="#e9effb"/><path d="M60 126q30-24 56-20q8 2 10 20z" fill="#dfe6f4"/>' +
+  '<path d="M20 112L290 48" stroke="#ffd27a" stroke-width="7" stroke-linecap="round"/><circle cx="290" cy="48" r="10" fill="#fff6d0"/>' +
+  '<path d="M20 118L92 114" stroke="#ffd27a" stroke-width="7" stroke-linecap="round" opacity=".55"/><circle cx="94" cy="114" r="11" fill="#fff6d0" opacity=".7"/>' +
+  '<text x="290" y="144" text-anchor="middle" font-family="Lexend,Inter,sans-serif" font-size="15" font-weight="800" fill="#16201c">high roof ✓</text>' +
+  '<text x="160" y="144" text-anchor="middle" font-family="Lexend,Inter,sans-serif" font-size="15" font-weight="800" fill="#a83a1c">low roof ✕</text></svg>';
+const PIC_B = '<svg viewBox="0 0 420 150" aria-hidden="true"><rect width="420" height="150" fill="#27295a"/>' +
+  '<circle cx="120" cy="66" r="44" fill="#e9effb"/><circle cx="120" cy="66" r="36" fill="#fff1c4"/><path d="M120 30v72M84 66h72" stroke="#2a3150" stroke-width="4"/>' +
+  '<circle cx="300" cy="66" r="44" fill="#e9effb"/><circle cx="300" cy="66" r="36" fill="#9a6a3c"/><path d="M300 30v72M268 52h64M266 66h68M268 80h64" stroke="#5b3a1e" stroke-width="4"/>' +
+  '<text x="120" y="138" text-anchor="middle" font-family="Lexend,Inter,sans-serif" font-size="16" font-weight="800" fill="#f6f4ec">open ✓</text>' +
+  '<text x="300" y="138" text-anchor="middle" font-family="Lexend,Inter,sans-serif" font-size="16" font-weight="800" fill="#ffb4a0">shut ✕</text></svg>';
+const PIC_C = id => '<svg viewBox="0 0 420 150" aria-hidden="true"><rect width="420" height="150" fill="#27295a"/><path d="M0 116Q210 102 420 114V150H0Z" fill="#dfe6f4"/>' +
+  '<defs><radialGradient id="' + id + '"><stop offset="0" stop-color="#ffe7a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><circle cx="110" cy="40" r="46" fill="url(#' + id + ')"/><path d="M110 118V62" stroke="#16201c" stroke-width="6"/><path d="M95 62h30l-5-16h-20z" fill="#16201c"/><circle cx="110" cy="40" r="10" fill="#fff1c4"/>' +
+  '<path d="M300 118V62" stroke="#16201c" stroke-width="6"/><path d="M285 62h30l-5-16h-20z" fill="#16201c"/>' +
+  '<path d="M254 120Q262 36 300 30Q338 36 346 120Z" fill="#f4f7fc" stroke="#b9c4dc" stroke-width="2"/><ellipse cx="300" cy="70" rx="20" ry="13" fill="#ffb347" opacity=".35"/>' +
+  '<text x="110" y="142" text-anchor="middle" font-family="Lexend,Inter,sans-serif" font-size="15" font-weight="800" fill="#16201c">light gets out ✓</text>' +
+  '<text x="300" y="142" text-anchor="middle" font-family="Lexend,Inter,sans-serif" font-size="15" font-weight="800" fill="#a83a1c">buried ✕</text></svg>';
+const CARD_A = '<div class="ccard"><div class="hd"><i>A</i>Card A · the snow</div><p>The beam passes over the snow only to a <b>high roof</b>.</p><p>The school and the library have high roofs.</p>' + PIC_A + '</div>';
+const CARD_B = '<div class="ccard"><div class="hd"><i>B</i>Card B · the windows</div><p>A signal can only go into an <b>open signal window</b>.</p><p>The library and the station have one open.</p>' + PIC_B + '</div>';
+const CARD_C = id => '<div class="ccard"><div class="hd"><i>C</i>Card C · the lamps</div><p><b>South of the bridge</b> the lamps are buried in snow.</p>' + PIC_C(id) + '</div>';
+$('pair1').innerHTML = CARD_A + CARD_B;
+$('pair2').innerHTML = CARD_C('cGlowS');
+const CUT = '<div class="cut"><span>✂ cut here</span></div>';
+$('printSheet').innerHTML = CARD_A + CUT + CARD_B + CUT + CARD_C('cGlowP');
+
+/* ── the teacher's steps: round 1 — the beam (as in v0.1), round 2 — the map. The strip never says what the signal means. ── */
+const KEYS4 = '<span class="k">1</span><span class="k">2</span><span class="k">3</span><span class="k">4</span>';
+const STEPS = [
+  {r: 1, t: 'Read aloud', line: 'Read aloud: <q>Until the town turns on its lights, no one can see the way home in this snowstorm. We have one lamp left. Let’s decide where to send the first beam.</q>'},
+  {r: 1, t: 'Cards', line: 'Half A of the class gets card A, half B gets card B. Pairs read their card and talk for a minute: which buildings fit?'},
+  {r: 1, t: 'Two lists', line: 'Half A says its buildings. Half B says its buildings. Which building is on both lists?'},
+  {r: 1, t: 'Aim the beam', line: 'Click the building the class chose — the mirror turns, the lamp shines there. Or press <span class="k">1</span><span class="k">2</span><span class="k">3</span>.'},
+  {r: 2, t: 'Watch', line: 'The library answers. Watch its window with the class: what is it saying? Then let the class look around the room. Signal again — click the library or press <span class="k">R</span>.'},
+  {r: 2, t: 'The plate', line: 'Half A reads the plate on the windowsill: what does the library’s signal mean? Which lamps on the map fit?'},
+  {r: 2, t: 'Card C', line: 'Half B gets card C. Pairs read it and talk for a minute: which lamps on the map fit?'},
+  {r: 2, t: 'Two lists', line: 'Half A says its lamps. Half B says its lamps. Which lamp is on both lists?'},
+  {r: 2, t: 'Light a lamp', line: 'Click the lamp the class chose on the map. Or press ' + KEYS4 + '.'}
+];
+const LAST1 = 3, FIRST2 = 4, LAST = STEPS.length - 1;
+const MISS_LINE = {
+  school: 'Missed: the school’s signal window is shut. Ask which card says so — then the class chooses again.',
+  station: 'Missed: the station’s roof is low, the beam sank into the snow. Ask which card says so — then the class chooses again.'
+};
+const LAMP_MISS_LINE = n => LAMPS[n].south
+  ? 'Missed: lamp ' + n + ' is south of the bridge, buried in snow. Ask which card says so — then the class chooses again.'
+  : 'Missed: lamp ' + n + ' is on the east bank, and the road home is on the other side. Ask what the plate says — then the class chooses again.';
+const DONE_LINE = 'The first stretch of the road home is lit. Ask each half: what did your clue add? What changed in the town? <b>The demo ends here.</b>';
+
+/* the map's four lamps: one north and one south of the bridge on each bank; numbered clockwise from the north-east */
+const LAMPS = {1: {x: 1028, y: 714, south: false}, 2: {x: 1028, y: 840, south: true}, 3: {x: 852, y: 840, south: true}, 4: {x: 852, y: 714, south: false}};
+const RIGHT_LAMP = 4;   /* west bank, north of the bridge */
+$('lamps').innerHTML = Object.keys(LAMPS).map(n => {
+  const L = LAMPS[n];
+  return '<g class="lampb" id="lamp' + n + '" data-n="' + n + '" aria-label="Lamp ' + n + '" transform="translate(' + L.x + ' ' + L.y + ')">' +
+    '<circle class="lglow" r="54" fill="url(#lampMapG)"/>' +
+    '<path d="M0 26V-2" stroke="#3a2a0c" stroke-width="5"/><path d="M-10 -2h20l-4-12h-12z" fill="#3a2a0c"/>' +
+    '<circle class="lhead" cx="0" cy="-19" r="8" fill="#7a6a4a" stroke="#3a2a0c" stroke-width="3"/>' +
+    '<path class="snowcap" d="M-38 30Q-32-30 0-36Q32-30 38 30Z" fill="#f4f7fc" stroke="#b9c4dc" stroke-width="2"/>' +
+    '<ellipse class="under" cx="0" cy="-6" rx="20" ry="14" fill="#ffb347" fill-opacity=".45"/>' +
+    '<circle cx="31" cy="-27" r="15" fill="#d9692c"/><text x="31" y="-20" font-family="Lexend,Inter,sans-serif" font-weight="800" font-size="20" fill="#fff" text-anchor="middle">' + n + '</text>' +
+    '<circle class="ring" r="44" fill="none" stroke="#a9501d" stroke-width="4" stroke-dasharray="10 7"/>' +
+    '<circle r="46" fill="transparent"/></g>';
+}).join('');
+
+const S = {step: 0, miss: null, answered: false, mapLit: false, lampMiss: null, done: false, busy: false, lampBusy: false, replaying: false, sound: false};
+const timers = [], ltimers = [];
+let gen = 0;   /* a reset stops running animations */
+const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+const llater = (fn, ms) => { const t = setTimeout(fn, ms); ltimers.push(t); return t; };
+const clearTimers = () => { while (timers.length) clearTimeout(timers.pop()); };
+
+function render() {
+  const round = S.answered ? 2 : 1;
+  let html = '', first = true;
+  STEPS.forEach((s, i) => {
+    if (s.r !== round) return;
+    html += (first ? '' : '<span class="sep">·</span>') +
+      '<button type="button" data-i="' + i + '" class="' + (i === S.step ? 'now' : (i < S.step ? 'done' : '')) + '"><span>' + (i + 1) + '</span>' + s.t + '</button>';
+    first = false;
+  });
+  $('steps').innerHTML = html;
+  $('line').innerHTML = S.done ? DONE_LINE : S.lampMiss ? LAMP_MISS_LINE(S.lampMiss) : S.miss ? MISS_LINE[S.miss] : STEPS[S.step].line;
+  $('prevB').disabled = S.step === 0 && !S.miss && !S.answered;
+  $('nextB').disabled = S.step >= LAST || (!S.answered && S.step >= LAST1);
+  app.classList.toggle('answered', S.answered);
+  app.classList.toggle('maplit', S.mapLit);
+  app.classList.toggle('done', S.done);
+}
+$('steps').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; goStep(+b.dataset.i); });
+
+function goStep(i) {
+  i = Math.max(0, Math.min(LAST, i));
+  if (!S.answered && i > LAST1) i = LAST1;                 /* round 2 opens only when the library answers */
+  if (S.answered && i <= LAST1) resetBeam();               /* back to round 1: the room goes back to the start of the beam */
+  else if (S.miss) resetBeam();
+  if (S.lampMiss || S.done) resetLamp();
+  if (S.answered && i > FIRST2 && !S.mapLit) finishAnswer();
+  S.step = i;
+  render();
+}
+function next() {
+  if (cardsOpen()) return;
+  if (S.step >= LAST || (!S.answered && S.step >= LAST1)) return;
+  goStep(S.step + 1);
+}
+function prev() {
+  if (cardsOpen()) { closeCards(); return; }
+  if (S.lampMiss || S.done) { resetLamp(); render(); return; }
+  if (S.miss) { resetBeam(); render(); return; }
+  if (S.answered && S.step === FIRST2) { resetBeam(); S.step = LAST1; render(); return; }
+  if (S.step > 0) goStep(S.step - 1);
+}
+$('nextB').onclick = next;
+$('prevB').onclick = prev;
+
+/* ── the mirror and the beam ── */
+const M = {x: 650, y: 560};
+const TARGET = {school: {x: 390, y: 296}, library: {x: 800, y: 282}, station: {x: 1140, y: 502}};
+function mirrorAngle(t) {
+  const dx = t.x - M.x, dy = t.y - M.y, L = Math.hypot(dx, dy);
+  const nx = dx / L - 1, ny = dy / L;            /* the light comes in along +x; the mirror's normal halves the turn */
+  return Math.atan2(ny, nx) * 180 / Math.PI;     /* the mirror rect's normal points along x at 0° */
+}
+const setMirror = deg => { $('mirrorRot').style.transform = 'rotate(' + deg.toFixed(1) + 'deg)'; };
+function quad(F, E, w0, w1) {
+  const dx = E.x - F.x, dy = E.y - F.y, L = Math.hypot(dx, dy) || 1, ux = -dy / L, uy = dx / L;
+  return [[F.x + ux * w0, F.y + uy * w0], [E.x + ux * w1, E.y + uy * w1], [E.x - ux * w1, E.y - uy * w1], [F.x - ux * w0, F.y - uy * w0]].map(q => q[0].toFixed(1) + ',' + q[1].toFixed(1)).join(' ');
+}
+function beamTo(p, k) {
+  const E = {x: M.x + (p.x - M.x) * k, y: M.y + (p.y - M.y) * k};
+  $('beamCore').setAttribute('points', quad(M, E, 5, 5 + 13 * k));
+  $('beamWide').setAttribute('points', quad(M, E, 14, 14 + 36 * k));
+  $('beamHit').setAttribute('cx', E.x.toFixed(1)); $('beamHit').setAttribute('cy', E.y.toFixed(1));
+  $('beamHit').setAttribute('opacity', k > .96 ? .55 : 0);
+}
+/* the light the mirror sends down onto the keeper's map */
+const CONE_F = {x: 650, y: 584}, CONE_T = {x: 930, y: 700};
+function coneTo(k) {
+  const E = {x: CONE_F.x + (CONE_T.x - CONE_F.x) * k, y: CONE_F.y + (CONE_T.y - CONE_F.y) * k};
+  $('b2Core').setAttribute('points', quad(CONE_F, E, 4, 4 + 130 * k));
+  $('b2Wide').setAttribute('points', quad(CONE_F, E, 10, 10 + 250 * k));
+}
+function animate(ms, step, done) {
+  const g0 = gen, t0 = performance.now();
+  const tick = now => {
+    if (g0 !== gen) return;
+    const k = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    step(e);
+    if (k < 1) requestAnimationFrame(tick); else done && done();
+  };
+  requestAnimationFrame(tick);
+}
+function growBeam(p, ms, done) {
+  const b = $('beam');
+  b.classList.remove('dim'); b.classList.add('on');
+  animate(ms, e => beamTo(p, e), done);
+}
+function resetBeam() {
+  clearTimers(); gen++; stopSound(); resetLamp();
+  S.miss = null; S.answered = false; S.mapLit = false; S.busy = false; S.replaying = false;
+  $('beam').classList.remove('on', 'dim'); $('puff').classList.remove('on');
+  $('w-school').classList.remove('showshut');
+  $('whySchool').classList.remove('on'); $('whyStation').classList.remove('on');
+  $('libGlow').style.opacity = 0; $('libHalo').style.opacity = 0;
+  document.querySelectorAll('#marks .mk').forEach(m => m.classList.remove('on'));
+  $('plate').classList.remove('on');
+  $('pulse').style.opacity = 0;
+  $('beam2').classList.remove('on', 'dim'); coneTo(0);
+  $('map').classList.remove('on'); $('mapNote').classList.remove('on');
+  setMirror(-24);
+}
+
+function aim(b, instant) {
+  if (cardsOpen()) return;
+  if (S.answered) { if (b === 'library') replay(); return; }   /* after the answer: the library's window repeats its signal */
+  if (S.busy) return;
+  clearTimers();
+  S.busy = true; S.step = LAST1;
+  /* a fresh try: what the last miss showed goes away, the mirror turns */
+  $('whySchool').classList.remove('on'); $('whyStation').classList.remove('on'); $('puff').classList.remove('on'); $('w-school').classList.remove('showshut');
+  $('beam').classList.remove('on');
+  S.miss = null; render();
+  const p = TARGET[b];
+  setMirror(mirrorAngle(p));
+  const land = () => {
+    if (b === 'school') {
+      $('w-school').classList.add('showshut');
+      later(() => { $('whySchool').classList.add('on'); $('beam').classList.add('dim'); S.miss = 'school'; S.busy = false; render(); }, instant ? 0 : 500);
+    } else if (b === 'station') {
+      $('puff').classList.add('on');
+      later(() => { $('whyStation').classList.add('on'); $('beam').classList.add('dim'); S.miss = 'station'; S.busy = false; render(); }, instant ? 0 : 500);
+    } else {
+      S.answered = true; S.busy = false; S.step = FIRST2; render();
+      answer(instant);
+    }
+  };
+  if (instant) { $('beam').classList.add('on'); beamTo(p, 1); land(); }
+  else later(() => growBeam(p, 650, land), 620);
+}
+document.querySelectorAll('.bld').forEach(g => {
+  g.addEventListener('click', () => aim(g.dataset.b));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); aim(g.dataset.b); } });
+});
+
+/* ── the library's answer: the window lights up, then short, short, long — twice; the drawing of the signal stays above the roof.
+      Then the plate shows, and the library's light comes back to the mirror, which sends it down onto the keeper's map. ── */
+const PATTERN = [260, 260, 900];
+const glow = v => { $('libGlow').style.opacity = v; $('libHalo').style.opacity = v; };
+function answer(instant) {
+  if (instant) { finishAnswer(); render(); return; }
+  const marks = document.querySelectorAll('#marks .mk');
+  let t = 0;
+  glow(.55);                                  /* the window lights up */
+  t += 900; later(() => glow(0), t);
+  t += 600;
+  for (let round = 0; round < 2; round++) {
+    PATTERN.forEach((d, i) => {
+      later(() => { glow(1); if (round === 0) marks[i].classList.add('on'); }, t);
+      later(() => glow(0), t + d);
+      t += d + 300;
+    });
+    if (S.sound) beeps(t - PATTERN.reduce((a, d) => a + d + 300, 0));
+    t += 900;
+  }
+  later(() => glow(.6), t);
+  later(() => $('plate').classList.add('on'), t + 300);
+  later(returnLight, t + 1100);
+}
+function returnLight() {
+  const P = $('pulse'), A = TARGET.library;
+  P.style.opacity = 1;
+  animate(800, e => { P.setAttribute('cx', (A.x + (M.x - A.x) * e).toFixed(1)); P.setAttribute('cy', (A.y + (M.y - A.y) * e).toFixed(1)); }, () => {
+    P.style.opacity = 0;
+    $('beam2').classList.add('on');
+    animate(900, coneTo, () => {
+      $('map').classList.add('on'); S.mapLit = true; render();
+      later(() => $('beam2').classList.add('dim'), 1400);
+      later(() => $('mapNote').classList.add('on'), 1100);
+    });
+  });
+}
+function finishAnswer() {
+  clearTimers(); gen++; S.replaying = false;
+  glow(.6);
+  document.querySelectorAll('#marks .mk').forEach(m => m.classList.add('on'));
+  $('beam').classList.add('on'); beamTo(TARGET.library, 1); setMirror(mirrorAngle(TARGET.library));
+  $('plate').classList.add('on');
+  $('pulse').style.opacity = 0;
+  $('beam2').classList.add('on', 'dim'); coneTo(1);
+  $('map').classList.add('on'); $('mapNote').classList.add('on');
+  S.mapLit = true;
+}
+/* the signal again, once: short, short, long */
+function replay() {
+  if (!S.mapLit || S.replaying) return;
+  S.replaying = true;
+  glow(0);
+  let t = 450;
+  PATTERN.forEach(d => { later(() => glow(1), t); later(() => glow(0), t + d); t += d + 300; });
+  if (S.sound) beeps(450);
+  later(() => { glow(.6); S.replaying = false; }, t + 200);
+}
+
+/* ── the map: the class lights one lamp ── */
+function resetLamp() {
+  while (ltimers.length) clearTimeout(ltimers.pop());
+  S.lampMiss = null; S.done = false; S.lampBusy = false;
+  document.querySelectorAll('.lampb').forEach(g => g.classList.remove('lit', 'buried'));
+  ['eastPool', 'whyBuried', 'whyEast', 'roadLit', 'roadGlow', 'postGlow'].forEach(id => $(id).classList.remove('on'));
+  $('postHead').setAttribute('fill', '#3a4266');
+}
+function lamp(n, instant) {
+  if (!S.mapLit || S.done || S.lampBusy || cardsOpen() || !LAMPS[n]) return;
+  resetLamp();
+  S.step = LAST; S.lampBusy = true; render();
+  const g = $('lamp' + n);
+  g.classList.add('lit');
+  const land = () => {
+    S.lampBusy = false;
+    if (n === RIGHT_LAMP) {
+      S.done = true;
+      ['roadLit', 'roadGlow', 'postGlow'].forEach(id => $(id).classList.add('on'));
+      $('postHead').setAttribute('fill', '#fff1c4');
+    } else if (LAMPS[n].south) {
+      g.classList.remove('lit'); g.classList.add('buried'); $('whyBuried').classList.add('on'); S.lampMiss = n;
+    } else {
+      $('eastPool').classList.add('on'); $('whyEast').classList.add('on'); S.lampMiss = n;
+    }
+    render();
+  };
+  if (instant) land(); else llater(land, 700);
+}
+$('lamps').addEventListener('click', e => { const g = e.target.closest('.lampb'); if (g) lamp(+g.dataset.n); });
+
+/* ── sound: beeps with the blinks; the AudioContext is closed right after ── */
+let AC = null;
+function stopSound() { if (AC) { try { AC.close(); } catch (e) {} AC = null; } }
+function beeps(startMs) {
+  later(() => {
+    if (!S.sound) return;
+    stopSound();
+    const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
+    const ctx = AC = new C();
+    let t = ctx.currentTime + .02;
+    PATTERN.forEach(d => {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = 660;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.18, t + .02); g.gain.setValueAtTime(.18, t + d / 1000 - .03); g.gain.linearRampToValueAtTime(0, t + d / 1000);
+      o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + d / 1000 + .02);
+      t += (d + 300) / 1000;
+    });
+    const total = PATTERN.reduce((a, d) => a + d + 300, 0) + 100;
+    setTimeout(() => { if (AC === ctx) stopSound(); }, total);
+  }, Math.max(0, startMs));
+}
+$('soundB').onclick = () => {
+  S.sound = !S.sound;
+  $('soundB').setAttribute('aria-pressed', S.sound);
+  $('soundL').textContent = 'Sound: ' + (S.sound ? 'on' : 'off');
+  $('sndWave').setAttribute('d', S.sound ? 'M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12' : 'M17 9l4 6M21 9l-4 6');
+  if (!S.sound) stopSound();
+};
+
+/* ── the cards view: round 1 (A, B) or round 2 (C) ── */
+const SUB = {
+  1: 'Half A of the class gets card A, half B gets card B. Each card is only half of the answer.',
+  2: 'Half B gets card C. Half A has the plate on the windowsill. Each is only half of the answer.'
+};
+function setRound(r) {
+  $('pair1').hidden = r !== 1; $('pair2').hidden = r !== 2;
+  $('r1B').setAttribute('aria-pressed', r === 1); $('r2B').setAttribute('aria-pressed', r === 2);
+  $('cardsSub').textContent = SUB[r];
+}
+const cardsOpen = () => !$('cardsOv').hidden;
+function openCards(r) { setRound(r || (S.answered ? 2 : 1)); $('cardsOv').hidden = false; $('closeCards').focus(); }
+function closeCards() { $('cardsOv').hidden = true; $('cardsB').focus(); }
+$('cardsB').onclick = () => openCards();
+$('closeCards').onclick = closeCards;
+$('r1B').onclick = () => setRound(1);
+$('r2B').onclick = () => setRound(2);
+$('printB').onclick = () => window.print();
+
+/* ── keys: → PageDown forward, ← PageUp back; 1 2 3 aim the beam, then 1 2 3 4 light a lamp; R the signal again; C cards; Esc closes ── */
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const k = e.key;
+  if (k === 'Escape') { if (cardsOpen()) { e.preventDefault(); closeCards(); } return; }
+  if (k === 'ArrowRight' || k === 'PageDown') { e.preventDefault(); next(); return; }
+  if (k === 'ArrowLeft' || k === 'PageUp') { e.preventDefault(); prev(); return; }
+  if (cardsOpen()) return;
+  if (k >= '1' && k <= '4') {
+    const n = +k;
+    if (S.answered) lamp(n);
+    else if (n <= 3) aim(['school', 'library', 'station'][n - 1]);
+  }
+  else if (k === 'r' || k === 'R') replay();
+  else if (k === 'c' || k === 'C') openCards();
+});
+
+/* ── the snowstorm ── */
+const cv = $('snow'), cx = cv.getContext('2d');
+let W = 0, H = 0, flakes = [];
+const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function size() {
+  const r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio || 1);
+  W = cv.width = Math.max(1, Math.round(r.width * d)); H = cv.height = Math.max(1, Math.round(r.height * d));
+  const n = reduce ? 90 : 320;
+  flakes = [...Array(n)].map(() => ({x: Math.random() * W, y: Math.random() * H, r: (Math.random() * 2.2 + .6) * d * (W / 1000), v: Math.random() * .6 + .45, s: Math.random() * 6.28}));
+}
+let wind = 0, last = performance.now();
+function frame(now) {
+  const dt = Math.min(50, now - last) / 16.7; last = now;
+  wind = 2.2 + Math.sin(now / 2300) * 1.6 + Math.sin(now / 700) * .5;
+  cx.clearRect(0, 0, W, H);
+  cx.fillStyle = 'rgba(240,246,255,.85)';
+  cx.beginPath();
+  for (const f of flakes) {
+    f.y += f.v * dt * (W / 900) * 2.2; f.x += (wind + Math.sin(f.s + now / 900)) * dt * (W / 1600) * f.v;
+    if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W - W * .2; }
+    if (f.x > W + 6) f.x = -6;
+    cx.moveTo(f.x + f.r, f.y); cx.arc(f.x, f.y, f.r, 0, 6.283);
+  }
+  cx.fill();
+  requestAnimationFrame(frame);
+}
+window.addEventListener('resize', size);
+window.addEventListener('load', () => { size(); frame(performance.now()); });
+size(); frame(performance.now());
+
+/* ── states for frames: ?demo=cards | cards2 | miss-school | miss-station | answer | map | miss-buried | miss-east | road ── */
+resetBeam(); render();
+const demo = new URLSearchParams(location.search).get('demo');
+if (demo) document.documentElement.classList.add('nodelay');
+if (demo === 'cards') openCards(1);
+else if (demo === 'miss-school') aim('school', true);
+else if (demo === 'miss-station') aim('station', true);
+else if (demo === 'answer') aim('library', true);
+else if (demo === 'cards-step') goStep(1);
+else if (demo && /^(map|cards2|miss-buried|miss-east|road)$/.test(demo)) {
+  aim('library', true); goStep(demo === 'map' ? FIRST2 + 1 : demo === 'cards2' ? FIRST2 + 2 : LAST);
+  if (demo === 'cards2') openCards(2);
+  else if (demo === 'miss-buried') lamp(3, true);
+  else if (demo === 'miss-east') lamp(1, true);
+  else if (demo === 'road') lamp(RIGHT_LAMP, true);
+}
+})();
+</script>
+</body>
+</html>

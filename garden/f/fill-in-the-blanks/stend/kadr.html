@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Кадр панели</title>
+<style>html,body{margin:0;height:100%;background:#fffdf8}</style>
+<script>
+/* Кадры для журнала дизайна (dizajn/ZHURNAL.md): одна и та же панель с одним и тем же текстом — в любой сохранённой версии.
+   ?v=<папка из variants/> или ?v=live (extension/) · &gaps=1 — лист с пропусками · &lv=3 — включить ×3 · &rung=N — ступень ·
+   &pv=1 — превью (старые версии — кнопка ⤢; с ленты листов — N-я миниатюра) · &side=1 — боковая панель · &tour=1 — показать обучение
+   (без него — как у того, кто его уже прошёл). Снимает headless Chrome: dizajn/kadr.sh. */
+window.chrome = undefined;
+try { if (!/[?&]tour=1/.test(location.search)) { localStorage.setItem('fibCoach2', '3'); localStorage.setItem('fibCoach', '2'); } else { localStorage.removeItem('fibCoach2'); localStorage.removeItem('fibCoach'); } } catch (e) { /* пусто */ }
+(function () {
+  var q = new URLSearchParams(location.search), v = q.get('v') || 'live';
+  var base = v === 'live' ? '../extension/' : '../variants/' + v + '/';
+  ['formy.js', 'core.js', 'fokusy.js', 'export.js', 'ttf.js', 'pdfout.js', 'qr.js', 'panel.js'].forEach(function (f) {
+    document.write('<script src="' + base + f + '" onerror="this.remove()"><\/script>');
+  });
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="fib-panel-host"></div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var T = ['My city has changed a lot since I was a child. When I was young, people bought food at the market.',
+    'Now there are modern buildings everywhere, and the old houses have disappeared.'];
+  var api = FIB.mountPanel(document.getElementById('fib-panel-host'), { paras: T, title: 'My City Has Changed', whole: false, side: q.get('side') === '1',
+    source: 'https://example.org/city', onClose: function () {} });
+  var sh = api.shadow || document.getElementById('fib-panel-host').shadowRoot;
+  // узкий кадр: у безголового Chrome окно не уже ~500 px, поэтому панель нужной ширины ставим по центру, а кадр обрезается по центру (kadr.sh)
+  if (q.get('pw')) {
+    var pw = +q.get('pw'), st = document.createElement('style');
+    st.textContent = '.wrap,.big{left:calc(50% - ' + pw / 2 + 'px)!important;right:auto!important;width:' + pw + 'px!important;max-width:none!important}';
+    sh.appendChild(st);
+  }
+  function click(sel) { var b = sh && sh.querySelector(sel); if (b) b.click(); }
+  setTimeout(function () {
+    if (q.get('gaps') === '1' && api.readModel) {
+      api.render([{ text: T[0], gaps: [[12, 19], [72, 78], [91, 97]] }, { text: T[1], gaps: [[21, 30], [67, 78]] }]);
+    }
+    if (q.get('lv') === '3') setTimeout(function () { click('.x3'); }, 20);
+    if (q.get('type')) click('.tk[data-t="' + q.get('type') + '"]');
+    if (q.get('gal') === '1') click('.excur');
+    if (q.get('card')) { click('.excur'); setTimeout(function () { click('.xcard[data-card="' + q.get('card') + '"]'); }, 30); }
+    if (q.get('rung')) click('.rung[data-l="' + q.get('rung') + '"]');
+    if (q.get('pv')) {
+      click('.pgv');
+      setTimeout(function () { click('.pgrow .pcard:nth-child(' + (+q.get('pv')) + ')'); }, 400);
+    }
+  }, 50);
+})();
+</script>
+</body>
+</html>

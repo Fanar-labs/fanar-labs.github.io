@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teacher's companion · artifacts · Fanarlabs</title>
+<meta name="description" content="Teacher's companion: interactive, diagrams from the project, newest first.">
+<link rel="canonical" href="https://fanarlabs.com/garden/companion/artifacts/">
+<style>
+:root{--paper:#F7F4EE;--ink:#14110E;--mute:#6B635A;--accent:#D93A00;--hair:#DBD4C7;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:is(a,button,input,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+img{max-width:100%;display:block}
+.topbar{background:var(--ink);color:var(--paper);display:flex;flex-wrap:wrap;gap:10px 22px;align-items:baseline;justify-content:space-between;padding:11px 28px}
+.topbar a{color:var(--paper);text-decoration:none}
+.topbar .me{font:700 14px/1 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em}
+.topbar .links{display:flex;align-items:center;gap:20px}
+.topbar .links a{display:inline-flex;align-items:center;line-height:0;border-bottom:2px solid transparent;padding-bottom:2px}
+.topbar .links svg{width:17px;height:17px;display:block}
+.topbar .links a:hover{color:var(--accent);border-color:var(--accent)}
+.topbar .links a.lang{font:600 12px/1 var(--mono);letter-spacing:.06em;padding-left:20px;border-left:1px solid rgba(247,244,238,.3)}
+.wrap{max-width:1680px;margin:0 auto;padding:28px clamp(16px,3vw,44px) 60px}
+.nazad{display:inline-block;font:600 11.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:8px 12px 7px;text-decoration:none}
+.nazad:hover{background:#3a332c}
+h1{font-size:clamp(30px,4.4vw,52px);font-weight:800;letter-spacing:-.035em;line-height:1;margin:22px 0 10px}
+.sut{max-width:46em;margin:0 0 12px;font-size:18px}
+.naruzhu{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.naruzhu a{border:1.5px solid var(--ink);padding:6px 11px;text-decoration:none;color:var(--ink);font-size:14px}
+.naruzhu a:hover{background:var(--ink);color:var(--paper)}
+.mute{color:var(--mute);font-size:14px;margin:0 0 14px;max-width:52em}
+.instr{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin:0 0 18px;position:sticky;top:0;background:var(--paper);padding:8px 0;z-index:5;border-bottom:1px solid var(--hair)}
+.chip{border:1.5px solid var(--ink);background:transparent;padding:5px 10px 4px;font:600 11.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.chip i{font-style:normal;opacity:.6;margin-left:5px}
+.poisk{margin-left:auto;border:1.5px solid var(--ink);background:#fff;padding:6px 10px;min-width:220px}
+.stol{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
+.stol.bez{grid-template-columns:minmax(0,1fr)}
+.stena{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.k{border:1.5px solid var(--ink);background:#fff;cursor:pointer;display:flex;flex-direction:column;text-align:left;padding:0;user-select:none}
+.k:hover{box-shadow:5px 5px 0 rgba(20,17,14,.18)}
+.k.vybr{outline:3px solid var(--accent);outline-offset:2px}
+.k .kd{aspect-ratio:16/10;background:#EDE8DE;overflow:hidden;border-bottom:1.5px solid var(--ink)}
+.k .kd img{width:100%;height:100%;object-fit:cover;object-position:top}
+.k .tx{padding:9px 11px 11px}
+.k .mt{font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.k .nz{font-weight:650;font-size:15px;line-height:1.25;margin-top:4px}
+.opis{position:sticky;top:64px;border:2px solid var(--ink);background:#fff;padding:16px 18px 18px;max-height:calc(100vh - 80px);overflow:auto}
+.opis .zakr{float:right;border:none;background:none;font-size:22px;line-height:1;cursor:pointer;padding:0 0 6px 10px}
+.opis .mt{font:600 11px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.opis h2{font-size:22px;line-height:1.15;letter-spacing:-.02em;margin:6px 0 12px}
+.opis .kd{border:1.5px solid var(--ink);margin:0 0 12px;background:#EDE8DE}
+.opis p{margin:0 0 12px}
+.otkr{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:650;padding:9px 14px}
+.otkr:hover{background:var(--ink)}
+.opis .prim{color:var(--mute);font-size:13.5px}
+.pusto{color:var(--mute);padding:30px 0}
+@media(max-width:960px){.stol{grid-template-columns:minmax(0,1fr)}.opis{position:static;max-height:none;order:-1}}
+@media(max-width:600px){.topbar{padding:11px 16px}.topbar .links{gap:14px}.topbar .links a.lang{padding-left:14px}
+ .stena{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.poisk{min-width:0;width:100%;margin-left:0}.k .nz{font-size:14px}}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<nav class="topbar">
+ <a class="me" href="https://fanarlabs.com/">Fanarlabs</a>
+ <span class="links">
+  <a href="mailto:hello@fanarlabs.com" aria-label="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.6 4.1 8 8.9l6.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
+  <a href="https://github.com/PanarinI" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
+  <a href="https://bsky.app/profile/igorpanarin.bsky.social" aria-label="Bluesky"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 7.1C7.1 5.4 4.7 2.2 2.7 1.4 1.5.9.5 1.4.5 2.9c0 1.4.8 4.7 1.3 5.5.9 1.4 2.4 1.3 3.9 1.1-1.5.2-2.8.8-1.1 2.6.4.4 1 1 1.5 1.5.8.8 1.5.9 1.9.9s1.1-.1 1.9-.9c.5-.5 1.1-1.1 1.5-1.5 1.7-1.8.4-2.4-1.1-2.6 1.5.2 3 .3 3.9-1.1.5-.8 1.3-4.1 1.3-5.5 0-1.5-1-2-2.2-1.5-2 .8-4.4 4-5.3 5.7Z"/></svg></a>
+  <a href="https://t.me/bot_and_kot" aria-label="Telegram channel, in Russian"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M15.2 2.2 1.1 7.6c-.7.3-.7.9 0 1.1l3.5 1.1L13 4.4c.4-.2.8-.1.5.2l-6.8 6.2-.3 3.6c.4 0 .6-.2.8-.4l1.7-1.7 3.6 2.6c.7.4 1.1.2 1.3-.6l2.3-10.9c.2-.9-.3-1.3-.9-1.2Z"/></svg></a>
+  <a class="lang" href="https://fanarlabs.com/ru/" hreflang="ru">Рус</a>
+ </span>
+</nav>
+<main class="wrap">
+<a class="nazad" href="../">← Map of this project</a>
+<h1 id="imya"></h1>
+<p class="sut" id="sut"></p>
+<div class="naruzhu" id="naruzhu"></div>
+<p class="mute" id="schet"></p>
+<div class="instr" id="instr"></div>
+<div class="stol bez" id="stol"><div class="stena" id="stena"></div><aside class="opis" id="opis" hidden aria-live="polite"></aside></div>
+</main>
+<script>
+const S={"dom": "companion", "imya": "Teacher's companion", "sut": "A program that remembers every class and plans lessons from the textbook with the teacher.", "naruzhu": [{"t": "Project page", "href": "https://fanarlabs.com/projects/companion.html"}], "vidy": {"igra": "Interactive", "proba": "Prototypes", "maket": "Mockups", "shema": "Diagrams", "kartinka": "Images", "kadr": "Images", "rolik": "Videos", "sajt": "Site pages", "razbor": "Write-ups"}, "art": [{"id": "kivo-prezentatsiya/slajd1-titul", "t": "Teacher companion: title slide", "opis": "Title slide. Teachers spend 7.4 hours a week on lesson prep (TALIS 2024). The phone app on a stand sees the textbook, remembers each class and builds slides and handouts.", "vid": "igra", "d": "2026-09-15", "n": 1, "kadr": "../kadry/b375bdd49d5a.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/slajd1-titul.html"}, {"id": "kivo-prezentatsiya/slajd3-ustroystvo", "t": "Teacher companion: how it works and the pilot", "opis": "Slide with three interfaces (phone, computer, Reachy Mini robot) on one program: class memory, a lesson method engine, material builder. Plan for a pilot with 10–15 teachers.", "vid": "igra", "d": "2026-09-15", "n": 1, "kadr": "../kadry/98ef1ae6ceb6.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/slajd3-ustroystvo.html"}, {"id": "kivo-prezentatsiya/glavny-slajd", "t": "Teacher companion: main slide", "opis": "One lesson-prep scene in five numbered steps. The teacher shows exercise 8 and asks by voice, the app recalls class 6B, offers two activities and builds slides and help cards.", "vid": "igra", "d": "2026-09-15", "n": 7, "kadr": "../kadry/b76d559bb649.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/glavny-slajd-v12.html"}, {"id": "kivo-prezentatsiya/razdatka-secret-signs", "t": "Secret signs: printable handout", "opis": "Handout for a pair game on a town map. One student places three no-entry signs, the other finds a route with three questions. Route cards and help cards included.", "vid": "igra", "d": "2026-09-15", "n": 2, "kadr": "../kadry/d4a0b5366771.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/razdatka-secret-signs-v2.html"}, {"id": "kivo-prezentatsiya/noutbuk-ekran", "t": "Teacher companion: lesson on the laptop", "opis": "Mock laptop screen with a lesson for class 6B. A 'Hide the treasure!' map game for pairs, a 10-minute run sheet in Russian, two notes from the last lesson.", "vid": "igra", "d": "2026-09-15", "n": 7, "kadr": "../kadry/707dfd2e16c6.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/noutbuk-ekran-v7.html"}, {"id": "kivo-prezentatsiya/prezentatsiya-final", "t": "Teacher companion: one-page presentation", "opis": "One-page version. The app remembers where a class stopped and helps plan the next lesson from the real textbook. Input, output and one example for class 6B.", "vid": "igra", "d": "2026-09-15", "n": 1, "kadr": "../kadry/7ecdae353dc9.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/prezentatsiya-final.html"}, {"id": "kivo-prezentatsiya/glavny-kadr", "t": "Teacher companion: key frame for exercise 8", "opis": "Presentation frame. A teacher asks the phone app how to run exercise 8 with class 6B. The app keeps the textbook map and phrases and gives pairs two route cards.", "vid": "igra", "d": "2026-09-15", "n": 3, "kadr": "../kadry/d1832e0a011f.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/glavny-kadr-v5b.html"}, {"id": "kivo-prezentatsiya/phone-companion-facing-page", "t": "Phone app facing the textbook", "opis": "Small mock of the phone screen: a face with two eyes and the line 'I see page 29. Let's make pairs speak.'", "vid": "igra", "d": "2026-09-15", "n": 3, "kadr": "../kadry/b3f11cc92503.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/phone-companion-facing-page-v2b.svg"}, {"id": "kivo-prezentatsiya/glavny-slajd-kompozitsiya", "t": "Teacher companion: key frame, layout draft", "opis": "Earlier layout of the same frame. The teacher's request, the app's answer, two pair cards for asking directions, and a note on what class 6B did last lesson.", "vid": "igra", "d": "2026-09-15", "n": 1, "kadr": "../kadry/8104971b1d62.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/glavny-slajd-kompozitsiya.html"}, {"id": "kivo-prezentatsiya/glavny-slajd-uprazhnenie-8", "t": "Teacher companion: exercise 8 as pair talk", "opis": "Draft scheme. The teacher points at exercise 8. The app keeps the map and the phrases and gives each pair a place to find and a route to explain.", "vid": "igra", "d": "2026-09-15", "n": 1, "kadr": "../kadry/433fd7854180.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/glavny-slajd-uprazhnenie-8.svg"}, {"id": "kivo-prezentatsiya/uprazhnenie-8-ekran", "t": "Exercise 8 on screen: pair route cards", "opis": "Screen draft for Spotlight 6, Module 3b, exercise 8: the textbook map with start and destination, and two pair cards. A finds the hospital, B finds the chemist's.", "vid": "igra", "d": "2026-09-15", "n": 1, "kadr": "../kadry/168376b1b105.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/uprazhnenie-8-ekran.svg"}, {"id": "kivo-prezentatsiya/glavny-slajd-skhema", "t": "Teacher companion: listening exercise scheme", "opis": "Draft scheme. The phone app sees the textbook page (Spotlight 6, Module 3b) and suggests turning the listening task into a route dialogue on the map.", "vid": "igra", "d": "2026-09-15", "n": 1, "kadr": "../kadry/3dae0c89934f.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/glavny-slajd-skhema.svg"}, {"id": "kivo-prezentatsiya/kivo-prezentatsiya", "t": "Teacher companion: presentation draft", "opis": "Draft of my presentation for an education innovation competition. What the program does, what it remembers about class 6B, and a plan up to a pilot with teachers.", "vid": "igra", "d": "2026-09-14", "n": 3, "kadr": "../kadry/ac134b742f76.jpg", "u": "../../f/living-ai/kivo-prezentatsiya/kivo-prezentatsiya-v3.html"}, {"id": "schemas/2026-08-10-dva-priznaka", "t": "Robot hearing: direction or voice", "opis": "Two ways for the robot to answer me and ignore the TV. Sound direction from its four microphones works now; recognising my voice is not started. What each can and cannot do.", "vid": "shema", "d": "2026-08-10", "n": 1, "kadr": "../kadry/50fdfdfbd02a.jpg", "u": "../../f/living-ai/schemas/2026-08-10-dva-priznaka.svg"}, {"id": "schemas/put-zvuka", "t": "Robot hearing: sound path", "opis": "From air to movement. The microphone takes 16,000 samples a second; each 32 ms chunk becomes one loudness value, compared with room noise to pick one of 21 head poses.", "vid": "shema", "d": "2026-08-05", "n": 1, "kadr": "../kadry/bda1b9db5560.jpg", "u": "../../f/living-ai/schemas/put-zvuka.svg"}, {"id": "schemas/kaskad-tseley", "t": "Robot motion: chain of targets", "opis": "How a gesture command becomes motor current on Reachy Mini. Script, trajectory at 100 Hz, inverse kinematics at 50 Hz, then a servo chip compares target and actual angle.", "vid": "shema", "d": "2026-07-19", "n": 1, "kadr": "../kadry/20d78645e2f5.jpg", "u": "../../f/living-ai/schemas/kaskad-tseley.svg"}, {"id": "schemas/put-signala", "t": "Robot control: signal path", "opis": "Path of one command from a key press to the motors and back: Python script, SDK, websocket to the daemon, trajectory, inverse kinematics, motors. Same in the simulator and on the robot.", "vid": "shema", "d": "2026-07-19", "n": 1, "kadr": "../kadry/a24a2078168b.jpg", "u": "../../f/living-ai/schemas/put-signala.svg"}, {"id": "schemas/reachy-anatomia", "t": "Reachy Mini anatomy", "opis": "Labelled drawing of the robot. 9 servo motors: 6 in the head, 1 in the body, 2 in the antennas. A camera, four microphones, a Raspberry Pi with Wi-Fi and battery.", "vid": "shema", "d": "2026-07-08", "n": 1, "kadr": "../kadry/03cabfe0c90d.jpg", "u": "../../f/living-ai/schemas/reachy-anatomia.svg"}, {"id": "schemas/companion-segments", "t": "Companion robot market by segment", "opis": "Market segments for companion robots placed by maturity and by money: elderly care, mental health, children and education, home, pets, hospitality.", "vid": "shema", "d": "2026-07-02", "n": 1, "kadr": "../kadry/f0f86c1583c3.jpg", "u": "../../f/living-ai/schemas/companion-segments.svg"}, {"id": "schemas/market-map", "t": "Robots for your own AI: price map", "opis": "Robots and kits by price, from under $150 to over $3,000. Each is marked by whether you can run your own AI on it: Reachy Mini, Petoi, EMO, Aibo, Unitree G1 and others.", "vid": "shema", "d": "2026-07-01", "n": 1, "kadr": "../kadry/f356a59cb43a.jpg", "u": "../../f/living-ai/schemas/market-map.svg"}, {"id": "schemas/possibility-space", "t": "Reachy Mini: possible roles", "opis": "Sketch of roles for a robot with eyes, ears, voice and movement but no hands. Being present, thinking aloud together, performer, eyes and ears for you, link between people and AI.", "vid": "shema", "d": "2026-07-01", "n": 1, "kadr": "../kadry/47ed369589be.jpg", "u": "../../f/living-ai/schemas/possibility-space.svg"}], "title": "Teacher's companion · artifacts · Fanarlabs"};
+const $=id=>document.getElementById(id);
+const h=(t,c,txt)=>{const x=document.createElement(t);if(c)x.className=c;if(txt!=null)x.textContent=txt;return x};
+const MES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const DATA=d=>{const [y,m,dd]=d.split('-');return `${+dd} ${MES[m-1]} ${y}`};
+const NORM=s=>s.toLowerCase().replace(/ё/g,'е');
+let vid='', q='', vybor=null;
+document.title=S.title;
+$('imya').textContent=S.imya;$('sut').textContent=S.sut;
+for(const u of S.naruzhu){const a=h('a','',u.t+' ↗');a.href=u.href;a.target='_blank';a.rel='noopener';$('naruzhu').append(a)}
+$('schet').textContent=`${S.art.length} things from this project, newest first. Click a card to see what it is, double-click to open it. Working notes and some drafts are not published.`;
+const VIDY={};for(const a of S.art)VIDY[a.vid]=(VIDY[a.vid]||0)+1;
+function instr(){
+ const p=$('instr');p.replaceChildren();
+ const knopka=(id,t,n)=>{const b=h('button','chip',t);if(n!=null)b.append(h('i','',n));b.setAttribute('aria-pressed',vid==id);b.onclick=()=>{vid=id;instr();stena()};p.append(b)};
+ knopka('','All',S.art.length);
+ for(const [id,n] of Object.entries(VIDY).sort((a,b)=>b[1]-a[1]))knopka(id,S.vidy[id]||id,n);
+ const i=h('input','poisk');i.type='search';i.placeholder='Search by name';i.value=q;i.setAttribute('aria-label','Search by name');
+ i.oninput=()=>{q=i.value;stena()};p.append(i);
+}
+function otkryt(a){if(a.u)window.open(a.u,'_blank','noopener')}
+function stena(){
+ const st=$('stena');st.replaceChildren();
+ const slova=NORM(q).split(/\s+/).filter(Boolean);
+ const vse=S.art.filter(a=>(!vid||a.vid==vid)&&slova.every(w=>NORM(a.t+' '+a.opis).includes(w)));
+ if(!vse.length){st.append(h('p','pusto','Nothing here.'));return}
+ for(const a of vse){
+  const k=h('div','k');k.tabIndex=0;k.setAttribute('role','button');k.dataset.id=a.id;if(a.id==vybor)k.classList.add('vybr');
+  const kd=h('div','kd');if(a.kadr){const im=h('img');im.src=a.kadr;im.alt='';im.loading='lazy';kd.append(im)}k.append(kd);
+  const tx=h('div','tx');tx.append(h('div','mt',(S.vidy[a.vid]||a.vid)+' · '+DATA(a.d)),h('div','nz',a.t));k.append(tx);
+  k.onclick=e=>{if(e.detail>1)return;vybrat(a.id)};
+  k.ondblclick=()=>otkryt(a);
+  k.onkeydown=e=>{if(e.key=='Enter')vybor==a.id?otkryt(a):vybrat(a.id)};
+  st.append(k);
+ }
+}
+function vybrat(id){
+ vybor=id;const a=S.art.find(x=>x.id==id);const p=$('opis');
+ for(const k of document.querySelectorAll('.k'))k.classList.toggle('vybr',k.dataset.id==id);
+ if(!a){p.hidden=true;$('stol').classList.add('bez');history.replaceState(null,'',location.pathname);return}
+ p.replaceChildren();p.hidden=false;$('stol').classList.remove('bez');
+ const z=h('button','zakr','×');z.setAttribute('aria-label','Close');z.onclick=()=>vybrat(null);p.append(z);
+ p.append(h('div','mt',(S.vidy[a.vid]||a.vid)+' · '+DATA(a.d)+(a.n>1?` · ${a.n} versions`:'')),h('h2','',a.t));
+ if(a.kadr){const kd=h('div','kd');const im=h('img');im.src=a.kadr;im.alt='';kd.append(im);if(a.u){kd.style.cursor='pointer';kd.onclick=()=>otkryt(a)}p.append(kd)}
+ if(a.opis)p.append(h('p','',a.opis));
+ if(a.u){const o=h('a','otkr','Open ↗');o.href=a.u;o.target='_blank';o.rel='noopener';p.append(o)}
+ else p.append(h('p','prim',a.vid=='rolik'?'The video file is too large for this site. The picture is a frame from it.':'Only the picture is published.'));
+ history.replaceState(null,'','#'+id);
+ if(getComputedStyle(p).position=='static')p.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&vybor)vybrat(null)});
+instr();stena();
+if(location.hash)vybrat(decodeURIComponent(location.hash.slice(1)));
+</script>
+</body></html>

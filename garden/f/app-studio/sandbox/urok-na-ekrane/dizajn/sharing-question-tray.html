@@ -1,0 +1,20 @@
+<meta charset="utf-8">
+<div class="viz-dotted-background"><section id="sharing-tray" lang="en">
+<style>
+#sharing-tray{max-width:640px;margin:auto;padding:20px;border-radius:16px;background:#193f37;color:#fff9e9;font:16px/1.45 system-ui}#sharing-tray h2{font:600 26px/1.25 Georgia,serif;color:#243a32;background:#fff6dd;padding:24px;border-radius:5px;min-height:65px}#sharing-tray button{padding:10px;margin:4px 4px 4px 0;border:1px solid #bccbc2;border-radius:8px;background:#fff8e7;color:#193f37;font:inherit;cursor:pointer}#sharing-tray button:disabled{opacity:.55}#sharing-tray small{display:block}
+</style>
+<strong>Morning Meeting · Sharing</strong><small>Grade 3 · Partners</small>
+<h2 aria-live="polite">Which animal would be the best classmate? Why?</h2>
+<button type="button" data-next>🎲 Another question</button><button type="button" data-use>Use for my class</button>
+<div data-past></div><p aria-live="polite" data-chosen></p>
+<script>
+(()=>{
+const root=document.getElementById('sharing-tray');
+const questions=['Which animal would be the best classmate? Why?','Would you rather live on a boat or in a treehouse?','What small thing makes your day better?'];
+let current=0, recent=[], chosen=null;
+function show(i){recent=[current,...recent.filter(n=>n!==current&&n!==i)];current=i;draw()}
+function draw(){root.querySelector('h2').textContent=questions[current];const past=root.querySelector('[data-past]');past.replaceChildren();if(recent.length){const label=document.createElement('small');label.textContent='Recently seen';past.append(label);for(const n of recent){const b=document.createElement('button');b.type='button';b.textContent=questions[n];b.onclick=()=>show(n);past.append(b)}}root.querySelector('[data-chosen]').textContent=chosen===null?'':'On the class screen: '+questions[chosen];root.querySelector('[data-use]').disabled=chosen===current}
+root.querySelector('[data-next]').onclick=()=>show((current+1)%questions.length);root.querySelector('[data-use]').onclick=()=>{chosen=current;draw()};draw()
+})();
+</script></section></div>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

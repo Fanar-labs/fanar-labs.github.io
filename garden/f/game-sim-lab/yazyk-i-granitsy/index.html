@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Язык и границы · v0</title>
+<style>
+  :root { --bg:#0e1013; --panel:#16191e; --line:#2a3038; --ink:#d7dbe0; --dim:#7c848e;
+          --a:#3aa596; --b:#e3a044; --on-a:#ffffff; --on-b:#1a1a1a; }
+  @media (prefers-color-scheme: light) {
+    :root { --bg:#faf9f5; --panel:#f1efe8; --line:#d6d3c8; --ink:#1f1e1b; --dim:#6b6a64;
+            --a:#2f8f83; --b:#d9912b; }
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:13px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1032px; margin:0 auto; padding:14px 16px; }
+  h1 { font-size:15px; font-weight:600; margin:0 0 10px; }
+  .top { display:flex; align-items:baseline; gap:18px; flex-wrap:wrap; margin-bottom:10px; }
+  .year { font-size:28px; font-weight:600; font-variant-numeric:tabular-nums; line-height:1; min-width:70px; }
+  .era { color:var(--dim); }
+  .bar { display:inline-flex; gap:2px; margin:0 8px 0 6px; }
+  .bar i { width:14px; height:8px; background:var(--line); border-radius:1px; }
+  .bar i.f { background:var(--ink); }
+  .ctl { display:flex; gap:16px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .seg { display:inline-flex; align-items:center; gap:4px; }
+  .seg span { color:var(--dim); margin-right:4px; }
+  button { background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:3px;
+           padding:4px 10px; font:inherit; font-size:12px; cursor:pointer; }
+  button.on { border-color:var(--ink); font-weight:600; }
+  canvas { display:block; width:100%; touch-action:none; }
+  .foot { display:flex; gap:16px; flex-wrap:wrap; color:var(--dim); margin:6px 0 10px; min-height:20px; }
+  .sw { display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:-1px; margin-right:5px; }
+  #here b { font-weight:600; }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Язык и границы · v0</h1>
+  <div class="top">
+    <div class="year" id="year">1500</div>
+    <div class="era">норма государства<span class="bar" id="bar"></span><span id="era"></span></div>
+  </div>
+  <div class="ctl">
+    <button id="run" class="on">мир идёт</button>
+    <div class="seg" id="speed"><span>лет за секунду</span><button data-v="5">5</button><button data-v="20" class="on">20</button><button data-v="60">60</button></div>
+    <div class="seg" id="gr"><span>граница</span><button data-v="1" class="on">есть</button><button data-v="0">нет</button></div>
+    <button id="reset">заново</button>
+  </div>
+  <canvas id="strip"></canvas>
+  <div class="foot">
+    <span><i class="sw" style="background:var(--a)"></i>как в польском</span>
+    <span><i class="sw" style="background:var(--b)"></i>как в чешском</span>
+    <span id="spread"></span>
+    <span id="here"></span>
+  </div>
+  <canvas id="hist"></canvas>
+</div>
+<script src="mir.js"></script>
+<script>
+(function () {
+  const { N, WORDS } = Mir;
+  const LX = 96;            // колонка подписей слева
+  const TOP = 26;           // место над полосой для подписи стран
+  const RH = 30, GAP = 4;   // строка слова
+  const HANDLE = 16;        // ручка границы под полосой
+  const HROW = 5, HMAX = 64; // строка летописи = 10 лет
+
+  const stripCv = document.getElementById('strip'), histCv = document.getElementById('hist');
+  const sctx = stripCv.getContext('2d'), hctx = histCv.getContext('2d');
+  let s, hist, running = true, speed = 20, acc = 0, hover = null, dragging = false, lastBorder = N / 2;
+
+  function reset() {
+    stopped = false;
+    s = Mir.create(1);
+    s.border = lastBorder = N / 2;
+    hist = [];
+    record();
+    setBtn('gr', '1');
+  }
+
+  function record() {
+    const m = new Float32Array(N);
+    for (let i = 0; i < N; i++) { let v = 0; for (let w = 0; w < WORDS.length; w++) v += s.x[w][i]; m[i] = v / WORDS.length; }
+    hist.push({ year: s.year, border: s.states ? s.border : null, m });
+    if (hist.length > 400) hist.shift();
+  }
+
+  // --- время идёт по таймеру, а не по кадрам рисования; на 2100 году мир один раз встаёт — дальше по кнопке
+  const STOP = 2100;
+  let stopped = false;
+  setInterval(() => {
+    if (!running) return;
+    acc += speed * 0.05;
+    let n = 0;
+    while (acc >= 1 && n < 12) {
+      Mir.step(s); acc -= 1; n++;
+      if (s.year % 10 === 0) record();
+      if (s.year === STOP && !stopped) { stopped = true; setRunning(false); acc = 0; return; }
+    }
+    if (n === 12) acc = 0;
+  }, 50);
+
+  // --- цвета из темы
+  let C = {};
+  function readColors() {
+    const cs = getComputedStyle(document.documentElement);
+    for (const k of ['bg', 'panel', 'line', 'ink', 'dim', 'a', 'b', 'on-a', 'on-b']) C[k] = cs.getPropertyValue('--' + k).trim();
+    C.ra = hex(C.a); C.rb = hex(C.b);
+  }
+  function hex(h) { h = h.replace('#', ''); return [0, 2, 4].map(k => parseInt(h.slice(k, k + 2), 16)); }
+  function mix(x) { // x = доля «как в польском»
+    const r = Math.round(C.rb[0] + (C.ra[0] - C.rb[0]) * x), g = Math.round(C.rb[1] + (C.ra[1] - C.rb[1]) * x), b = Math.round(C.rb[2] + (C.ra[2] - C.rb[2]) * x);
+    return `rgb(${r},${g},${b})`;
+  }
+  readColors();
+  matchMedia('(prefers-color-scheme: light)').addEventListener('change', readColors);
+
+  function fit(cv, ctx, h) {
+    const w = cv.clientWidth, dpr = window.devicePixelRatio || 1;
+    if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.height = h + 'px';
+    }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return w;
+  }
+  const cw = w => (w - LX - 12) / N;
+  const stripH = () => TOP + WORDS.length * RH + (WORDS.length - 1) * GAP + HANDLE + 6;
+
+  function drawStrip() {
+    const H = stripH(), W = fit(stripCv, sctx, H), c = cw(W);
+    sctx.clearRect(0, 0, W, H);
+    sctx.font = '12px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+    sctx.textBaseline = 'middle';
+
+    // подписи стран
+    sctx.fillStyle = C.dim; sctx.textAlign = 'center';
+    const bx = LX + s.border * c;
+    if (!s.states) sctx.fillText('государств нет', LX + N * c / 2, 12);
+    else if (s.border <= 0) sctx.fillText('вся полоса — норма как в чешском', LX + N * c / 2, 12);
+    else if (s.border >= N) sctx.fillText('вся полоса — норма как в польском', LX + N * c / 2, 12);
+    else {
+      if (s.border >= 7) sctx.fillText('норма как в польском', LX + s.border * c / 2, 12);
+      if (N - s.border >= 7) sctx.fillText('норма как в чешском', bx + (N - s.border) * c / 2, 12);
+    }
+
+    for (let w = 0; w < WORDS.length; w++) {
+      const y = TOP + w * (RH + GAP), x = s.x[w];
+      sctx.fillStyle = C.ink; sctx.textAlign = 'right';
+      sctx.fillText(WORDS[w].ru, LX - 10, y + RH / 2);
+      for (let i = 0; i < N; i++) {
+        sctx.fillStyle = mix(x[i]);
+        sctx.fillRect(LX + i * c, y, Math.max(1, c - 1), RH);
+      }
+      // само слово — посередине своей области
+      sctx.textAlign = 'center';
+      let i = 0;
+      while (i < N) {
+        const isA = x[i] >= 0.5; let j = i;
+        while (j < N && (x[j] >= 0.5) === isA) j++;
+        const word = isA ? WORDS[w].a : WORDS[w].b;
+        const span = (j - i) * c;
+        if (sctx.measureText(word).width + 10 <= span) {
+          sctx.fillStyle = isA ? C['on-a'] : C['on-b'];
+          sctx.fillText(word, LX + (i + j) / 2 * c, y + RH / 2 + 1);
+        }
+        i = j;
+      }
+    }
+
+    // граница и ручка
+    if (s.states && s.border > 0 && s.border < N) {
+      const yb = TOP + WORDS.length * RH + (WORDS.length - 1) * GAP;
+      sctx.strokeStyle = C.ink; sctx.lineWidth = 3;
+      sctx.beginPath(); sctx.moveTo(bx, TOP - 6); sctx.lineTo(bx, yb + 4); sctx.stroke();
+      sctx.fillStyle = C.ink;
+      roundRect(sctx, bx - 14, yb + 5, 28, HANDLE - 2, 4); sctx.fill();
+      sctx.fillStyle = C.bg; sctx.textAlign = 'center';
+      sctx.fillText('‹ ›', bx, yb + 5 + (HANDLE - 2) / 2 + 1);
+    } else if (s.states) { // граница у края — одна страна на всю полосу; ручка остаётся, чтобы вернуть
+      const yb = TOP + WORDS.length * RH + (WORDS.length - 1) * GAP;
+      const hx = Math.min(Math.max(bx, LX + 14), LX + N * c - 14);
+      sctx.fillStyle = C.ink;
+      roundRect(sctx, hx - 14, yb + 5, 28, HANDLE - 2, 4); sctx.fill();
+      sctx.fillStyle = C.bg; sctx.textAlign = 'center';
+      sctx.fillText('‹ ›', hx, yb + 5 + (HANDLE - 2) / 2 + 1);
+    }
+
+    // село под мышью
+    if (hover !== null) {
+      sctx.strokeStyle = C.ink; sctx.lineWidth = 1;
+      sctx.strokeRect(LX + hover * c + 0.5, TOP - 0.5, c - 2, WORDS.length * RH + (WORDS.length - 1) * GAP + 1);
+    }
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+  }
+
+  function drawHist() {
+    const HTOP = 8, rows = hist.slice(-HMAX), H = HTOP + HMAX * HROW + 8, W = fit(histCv, hctx, H), c = cw(W);
+    hctx.clearRect(0, 0, W, H);
+    hctx.font = '11px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif';
+    hctx.textBaseline = 'middle'; hctx.textAlign = 'right';
+    rows.forEach((row, k) => {
+      const y = HTOP + k * HROW;
+      for (let i = 0; i < N; i++) { hctx.fillStyle = mix(row.m[i]); hctx.fillRect(LX + i * c, y, c + 0.5, HROW); }
+      if (row.border !== null && row.border > 0 && row.border < N) {
+        hctx.fillStyle = C.ink; hctx.fillRect(LX + row.border * c - 1, y, 2, HROW);
+      }
+      if (row.year % 100 === 0) { hctx.fillStyle = C.dim; hctx.fillText(row.year, LX - 10, y + HROW / 2); }
+    });
+  }
+
+  function plural(n, one, few, many) {
+    const m10 = n % 10, m100 = n % 100;
+    if (m10 === 1 && m100 !== 11) return one;
+    if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return few;
+    return many;
+  }
+
+  const ERAS = [[1800, 'школ почти нет'], [1870, 'книги и газеты'], [1930, 'обязательная школа, армия'], [1960, 'радио'],
+                [2000, 'телевизор'], [2030, 'интернет'], [Infinity, 'дальше — как сейчас']];
+  function drawTop() {
+    document.getElementById('year').textContent = s.year;
+    const r = s.states ? Mir.roof(s.year) : 0, max = Mir.P.ROOF[Mir.P.ROOF.length - 1][1];
+    const f = s.states ? Math.max(1, Math.ceil(r / max * 5 - 0.05)) : 0;
+    document.getElementById('bar').innerHTML = [0, 1, 2, 3, 4].map(k => `<i class="${k < f ? 'f' : ''}"></i>`).join('');
+    document.getElementById('era').textContent = s.states ? ERAS.find(e => s.year < e[0])[1] : 'государств нет';
+    const sp = Math.round(Mir.spread(s));
+    document.getElementById('spread').textContent = `разброс линий: ${sp} ${plural(sp, 'село', 'села', 'сёл')}`;
+    const here = document.getElementById('here');
+    if (hover === null) { here.textContent = ''; return; }
+    const who = !s.states ? '' : (Mir.side(s, hover) === 0 ? ' · страна слева' : ' · страна справа');
+    here.innerHTML = `село ${hover + 1}${who}: ` + WORDS.map((w, k) => {
+      const v = s.x[k][hover], isA = v >= 0.5, p = Math.round((isA ? v : 1 - v) * 100);
+      return `<b style="color:var(--${isA ? 'a' : 'b'})">${isA ? w.a : w.b}</b> ${p}%`;
+    }).join(' · ');
+  }
+
+  function frame() { drawTop(); drawStrip(); drawHist(); requestAnimationFrame(frame); }
+
+  // --- граница мышкой
+  function villageAt(ev) {
+    const rect = stripCv.getBoundingClientRect(), c = cw(rect.width);
+    return { mx: ev.clientX - rect.left, my: ev.clientY - rect.top, c };
+  }
+  function nearBorder(mx, c) {
+    if (!s.states) return false;
+    const bx = LX + s.border * c, hx = Math.min(Math.max(bx, LX + 14), LX + N * c - 14);
+    return Math.abs(mx - bx) < 10 || Math.abs(mx - hx) < 16;
+  }
+  stripCv.addEventListener('pointerdown', ev => {
+    const { mx, c } = villageAt(ev);
+    if (nearBorder(mx, c)) { dragging = true; stripCv.setPointerCapture(ev.pointerId); }
+  });
+  stripCv.addEventListener('pointermove', ev => {
+    const { mx, my, c } = villageAt(ev);
+    if (dragging) {
+      s.border = lastBorder = Math.min(N, Math.max(0, Math.round((mx - LX) / c)));
+      hover = null; return;
+    }
+    stripCv.style.cursor = nearBorder(mx, c) ? 'ew-resize' : 'default';
+    const i = Math.floor((mx - LX) / c);
+    hover = (i >= 0 && i < N && my >= TOP && my <= TOP + WORDS.length * (RH + GAP)) ? i : null;
+  });
+  stripCv.addEventListener('pointerup', () => { dragging = false; });
+  stripCv.addEventListener('pointerleave', () => { if (!dragging) hover = null; });
+
+  // --- кнопки: подпись — состояние, не действие
+  function setBtn(id, v) { document.querySelectorAll(`#${id} button`).forEach(b => b.classList.toggle('on', b.dataset.v === v)); }
+  const runBtn = document.getElementById('run');
+  function setRunning(v) { running = v; runBtn.textContent = running ? 'мир идёт' : 'мир стоит'; runBtn.classList.toggle('on', running); }
+  runBtn.onclick = () => setRunning(!running);
+  document.querySelectorAll('#speed button').forEach(b => b.onclick = () => { speed = +b.dataset.v; setBtn('speed', b.dataset.v); });
+  document.querySelectorAll('#gr button').forEach(b => b.onclick = () => {
+    s.states = b.dataset.v === '1';
+    if (s.states) s.border = lastBorder;
+    setBtn('gr', b.dataset.v);
+  });
+  document.getElementById('reset').onclick = reset;
+
+  reset();
+  frame();
+})();
+</script>
+</body>
+</html>

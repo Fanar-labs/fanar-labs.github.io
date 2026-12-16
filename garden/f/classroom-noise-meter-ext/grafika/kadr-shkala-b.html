@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- kadr-shkala-b — тот же повод, второй ход: до и после рядом, у каждого своя большая шкала, черта одна на оба. 1280×800 -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><link rel="stylesheet" href="obshchee.css">
+<style>
+  body{width:1280px;height:800px;position:relative}
+  .cap{position:absolute;left:0;right:0;top:34px;text-align:center;font-size:56px}
+  .half{position:absolute;top:150px;width:580px;height:500px;border-radius:20px;overflow:hidden}
+  .l{left:45px;background:#e6f2e2}.r{left:655px;background:#fbdfc9}
+  .half img{position:absolute;left:100px;top:150px;width:520px;height:292px}
+  .bar{position:absolute;left:44px;top:36px;bottom:36px;width:64px;border-radius:99px;background:rgba(15,56,45,.26);overflow:hidden;box-shadow:0 0 0 5px #fff,0 4px 14px rgba(60,40,0,.25)}
+  .bar i{position:absolute;left:0;right:0;bottom:0}.l .bar i{height:40%;background:#37a147}.r .bar i{height:86%;background:#e8782c}
+  .line{position:absolute;left:0;right:0;top:206px;height:10px;background:repeating-linear-gradient(90deg,var(--ink) 0 18px,transparent 18px 32px)}
+  .knob{position:absolute;left:28px;top:200px;width:96px;height:22px;border-radius:8px;background:var(--ink);box-shadow:0 0 0 4px #fff}
+  .tag{position:absolute;top:60px;right:40px;font:800 50px/1 'Bricolage Grotesque',system-ui,sans-serif}.l .tag{color:var(--ok)}.r .tag{color:var(--d)}
+  .lab{position:absolute;top:682px;width:580px;text-align:center;font:700 38px/1 'Bricolage Grotesque',system-ui}.lab.l{color:var(--ok);background:none}.lab.r{color:var(--d);background:none}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+  <div class="cap">A quiet class <em>keeps the dragon asleep</em></div>
+  <div class="half l shot" style="overflow:hidden"><img src="syroe/6-drakon-tiho.png"><div class="line"></div><div class="bar"><i></i></div><div class="knob"></div><div class="tag">Quiet</div></div>
+  <div class="half r shot"><img src="syroe/6-drakon-shumno.png"><div class="line"></div><div class="bar"><i></i></div><div class="knob"></div><div class="tag">Too loud</div></div>
+  <div class="lab l">The dragon sleeps</div><div class="lab r">The dragon wakes up</div>
+</body></html>

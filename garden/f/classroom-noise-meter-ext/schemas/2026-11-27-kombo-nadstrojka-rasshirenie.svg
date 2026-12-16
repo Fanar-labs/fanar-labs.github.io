@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 660" font-family="Helvetica, Arial, sans-serif">
+<style>
+.bg{fill:#ffffff}.ink{fill:#111111}.mute{fill:#666666}.line{stroke:#111111;fill:none;stroke-width:1.5}.thin{stroke:#999999;fill:none;stroke-width:1}
+.acc{fill:#e4572e}.accs{stroke:#e4572e;fill:none;stroke-width:2}.paper{fill:#f4f4f2}.ok{fill:#3a9742}.slide{fill:#2b2b2b}
+@media (prefers-color-scheme:dark){.bg{fill:#151515}.ink{fill:#eeeeee}.mute{fill:#aaaaaa}.line{stroke:#eeeeee}.thin{stroke:#666666}.paper{fill:#222222}}
+</style>
+<rect class="bg" width="1040" height="660"/>
+<text class="ink" x="32" y="40" font-size="22" font-weight="700">Noise meter as a pair: add-on prepares the slide · extension brings the show alive</text>
+<text class="mute" x="32" y="62" font-size="13">Proposal 27.11.2026 🔶 · the same pair already works for a timer: Slides Timer Add-on (344K users) + Slides Timer Chrome extension ✅</text>
+
+<!-- column 1: editor + add-on -->
+<text class="acc" x="32" y="104" font-size="28" font-weight="700">1</text>
+<text class="ink" x="58" y="102" font-size="15" font-weight="700">In the Slides editor — the add-on</text>
+<text class="mute" x="58" y="120" font-size="11">from Google Workspace Marketplace</text>
+<rect class="paper" x="32" y="134" width="300" height="250"/><rect class="line" x="32" y="134" width="300" height="250"/>
+<rect x="44" y="150" width="170" height="96" class="slide"/><text x="56" y="178" font-size="13" fill="#fff" font-weight="700">Photosynthesis</text>
+<rect x="56" y="188" width="110" height="5" fill="#777"/><rect x="56" y="199" width="90" height="5" fill="#777"/>
+<rect x="118" y="216" width="92" height="24" fill="#f4f4f2"/><text x="123" y="232" font-size="9" fill="#111">🐱 Partner · 10 min</text>
+<!-- sidebar -->
+<rect x="222" y="146" width="102" height="226" fill="#ffffff" stroke="#999" stroke-width="1"/>
+<text fill="#111111" x="230" y="164" font-size="9" font-weight="700">Noise meter</text>
+<text fill="#666666" x="230" y="182" font-size="8">Work</text><text fill="#111111" x="230" y="194" font-size="9">Partner talk</text>
+<text fill="#666666" x="230" y="212" font-size="8">Minutes</text><text fill="#111111" x="230" y="224" font-size="9">10</text>
+<text fill="#666666" x="230" y="242" font-size="8">Picture</text><text fill="#111111" x="230" y="254" font-size="9">Kittens</text>
+<rect x="230" y="268" width="86" height="34" class="acc"/><text x="236" y="283" font-size="8.5" fill="#fff" font-weight="700">Insert noise</text><text x="236" y="295" font-size="8.5" fill="#fff" font-weight="700">meter slide</text>
+<text class="ink" x="44" y="268" font-size="11">The add-on writes into the file:</text>
+<text class="ink" x="44" y="284" font-size="11">a small card on the slide and a</text>
+<text class="ink" x="44" y="300" font-size="11">marker the extension can read,</text>
+<text class="ink" x="44" y="316" font-size="11" font-weight="700">«noise · partner · 10 · kittens»</text>
+<text class="mute" x="44" y="340" font-size="10">Like the timer: its add-on only puts</text>
+<text class="mute" x="44" y="354" font-size="10">«&lt;&lt;3:00&gt;&gt;» on a slide ✅</text>
+<text class="mute" x="44" y="372" font-size="10">No mic, no drawing over the show.</text>
+
+<!-- arrow -->
+<path d="M340 258 L372 258" class="accs"/><path d="M366 252 L374 258 L366 264" class="accs"/>
+
+<!-- column 2: show + extension -->
+<text class="acc" x="380" y="104" font-size="28" font-weight="700">2</text>
+<text class="ink" x="406" y="102" font-size="15" font-weight="700">In the show — the Chrome extension</text>
+<text class="mute" x="406" y="120" font-size="11">from Chrome Web Store (the one we built, v0.4)</text>
+<rect x="380" y="134" width="300" height="250" class="slide"/>
+<text x="398" y="172" font-size="16" fill="#fff" font-weight="700">Photosynthesis</text>
+<rect x="398" y="184" width="140" height="6" fill="#777"/><rect x="398" y="198" width="110" height="6" fill="#777"/>
+<rect x="654" y="150" width="10" height="216" fill="#444"/><rect x="654" y="300" width="10" height="66" class="ok"/>
+<line x1="648" y1="250" x2="670" y2="250" stroke="#ffffff" stroke-width="4"/>
+<rect x="500" y="270" width="140" height="96" fill="#f4f4f2"/>
+<text x="512" y="300" font-size="22">🐱🐱🐱</text><text x="512" y="326" font-size="10" fill="#111">Shh… the kittens sleep</text>
+<text x="512" y="344" font-size="10" fill="#e4572e">★ 3 of 14 stars</text>
+<text class="ink" x="380" y="408" font-size="11">The slide with the marker comes up →</text>
+<text class="ink" x="380" y="424" font-size="11">the extension starts the meter by itself:</text>
+<text class="ink" x="380" y="440" font-size="11">first time — 10-second ritual, then work.</text>
+<text class="ink" x="380" y="456" font-size="11">The next slides — it keeps listening</text>
+<text class="ink" x="380" y="472" font-size="11">until the minutes are up.</text>
+<text class="mute" x="380" y="494" font-size="10">The teacher does not press Start: the deck</text>
+<text class="mute" x="380" y="508" font-size="10">already knows where the group work is.</text>
+
+<!-- column 3: without extension + stores -->
+<text class="acc" x="728" y="104" font-size="28" font-weight="700">3</text>
+<text class="ink" x="754" y="102" font-size="15" font-weight="700">No extension yet</text>
+<rect class="paper" x="728" y="134" width="280" height="140"/><rect class="line" x="728" y="134" width="280" height="140"/>
+<rect x="744" y="148" width="170" height="96" class="slide"/>
+<rect x="760" y="180" width="140" height="44" fill="#f4f4f2"/>
+<text x="768" y="198" font-size="9" fill="#111" font-weight="700">Add Classroom Noise Meter</text>
+<text x="768" y="212" font-size="9" fill="#111">to Chrome to bring it alive</text>
+<text class="mute" x="744" y="262" font-size="10">The card on the slide leads to the store.</text>
+<text class="ink" x="728" y="306" font-size="13" font-weight="700">Two store cards, one product</text>
+<text class="ink" x="728" y="326" font-size="11">• Marketplace card — teachers find it inside</text>
+<text class="ink" x="740" y="340" font-size="11">Slides; trust link to funclass.games</text>
+<text class="ink" x="728" y="358" font-size="11">• CWS card — «classroom noise meter»</text>
+<text class="ink" x="740" y="372" font-size="11">from Google and the store</text>
+<text class="ink" x="728" y="390" font-size="11">• each card points to the other</text>
+
+<!-- bottom: who can what -->
+<line x1="32" y1="540" x2="1008" y2="540" class="thin"/>
+<text class="ink" x="32" y="566" font-size="13" font-weight="700">Who can do what</text>
+<text class="ink" x="32" y="588" font-size="11">Add-on ✅: reads and changes the file — inserts slides, shapes, text. Shows only its panel in the editor. Microphone from its panel — blocked 🔶.</text>
+<text class="ink" x="32" y="606" font-size="11">Extension ✅: microphone, draws over any page and over the full-screen show, works across tabs. Does not change the file.</text>
+<text class="mute" x="32" y="628" font-size="11">To check first ⬜: can the extension read the marker on the current slide in the real full-screen show (the timer pair proves it can 🔶).</text>
+</svg>

@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "Fill in the blanks — прототип",
+  "short_name": "Fill in the Blank",
+  "version": "1.0.6",
+  "description": "ESL fill in the blank generator: a worksheet generator for gap fill and cloze test sheets with an answer key, from any text or photo",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "sidePanel"
+  ],
+  "action": {
+    "default_title": "Fill in the Blank",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "externally_connectable": {
+    "matches": [
+      "https://panarini.github.io/fib-pages/*"
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "preview.html",
+        "preview.js",
+        "formy.js",
+        "core.js",
+        "export.js",
+        "ttf.js",
+        "pdfout.js",
+        "panel.js"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ],
+  "minimum_chrome_version": "116",
+  "optional_host_permissions": [
+    "https://www.newsinlevels.com/*",
+    "https://learningenglish.voanews.com/*",
+    "https://simple.wikipedia.org/*",
+    "https://en.wikipedia.org/*",
+    "https://en.wikibooks.org/*",
+    "https://en.wikinews.org/*",
+    "https://en.wikivoyage.org/*",
+    "https://globalvoices.org/*"
+  ]
+}

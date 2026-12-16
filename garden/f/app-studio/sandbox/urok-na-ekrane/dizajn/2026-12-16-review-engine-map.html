@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Review Games · карта движка</title>
+<style>
+:root{color-scheme:light;--paper:#f8f4e9;--ink:#25213b;--quiet:#554e64;--line:#c9c0d3;--mint:#dcf2e8;--violet:#ede3fa;--peach:#fbebd9;--white:#fffdf8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}main{width:min(1120px,100%);margin:auto;padding:clamp(21px,5vw,70px)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,65px);line-height:1.03;letter-spacing:-.055em;max-width:800px;margin:.18em 0 .24em}h2{font-size:clamp(23px,3vw,32px);line-height:1.14;letter-spacing:-.035em;margin:35px 0 13px}h3{font-size:18px;line-height:1.23;margin:4px 0 7px}.k{font-size:12px;font-weight:750;letter-spacing:.085em;text-transform:uppercase;color:var(--quiet)}.lede{max-width:735px;color:var(--quiet);font-size:18px}ul{padding-left:1.18em;margin:7px 0}li+li{margin-top:4px}
+.flow{display:grid;grid-template-columns:1fr auto 1.08fr auto 1fr;align-items:stretch;gap:9px;margin-top:25px}.node{padding:17px;border:1px solid var(--line);border-radius:15px;background:var(--white)}.mint{background:var(--mint)}.violet{background:var(--violet)}.peach{background:var(--peach)}.arr{align-self:center;font-weight:800;font-size:23px}.example{margin-top:14px;padding:14px 17px;background:var(--white);border:1px solid var(--line);border-left:4px solid #625186;border-radius:10px}.note{margin:8px 0;color:var(--quiet)}
+table{border-collapse:collapse;width:100%;background:var(--white);border:1px solid var(--line);font-size:14px}th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}th{background:var(--violet)}tbody tr:last-child td{border-bottom:0}.wrap{overflow-x:auto;border-radius:12px;outline-offset:3px}.wrap table{min-width:640px}.pill{font-size:12px;display:inline-block;border-radius:30px;padding:1px 7px;background:var(--mint);font-weight:700;white-space:nowrap}.pill.probe{background:var(--peach)}details{background:var(--white);border:1px solid var(--line);border-radius:12px;margin-top:9px;padding:11px 15px}summary{font-weight:700;cursor:pointer;min-height:28px}details p{margin:6px 0 4px}.bottom{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:15px;background:var(--mint)}a{color:#4f367d}
+@media(max-width:760px){.flow{grid-template-columns:1fr;gap:4px}.arr{justify-self:center;transform:rotate(90deg)}.node{padding:13px}.wrap{border:1px solid var(--line)}.wrap table{min-width:600px}}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><main>
+<header><p class="k">FunClass · Review Games · рабочая схема</p><h1>Один набор. Разные игры.</h1><p class="lede">Учитель приносит или выбирает материал. Движок хранит его один раз. Правила игры решают, что происходит после ответа, а формат показа решает, что увидит класс.</p></header>
+<div class="flow" aria-label="Вход, общий набор заданий, игра и выход">
+  <section class="node mint"><p class="k">01 · вход</p><h3>Откуда материал</h3><ul><li>Готовый набор или <i>My sets</i>.</li><li>Свои пары «задание → ответ».</li><li>Математические задания из генератора.</li><li>Черновик от ИИ, который проверяет учитель.</li></ul></section>
+  <span class="arr" aria-hidden="true">→</span>
+  <section class="node violet"><p class="k">02 · общий набор</p><h3>Что хранит движок</h3><ul><li>Тема → конкретный набор.</li><li>Задание: что увидит ученик.</li><li>Ключ: ответ или критерий, по которому его проверяют.</li></ul><p>Здесь нет очков, команд и фишек.</p></section>
+  <span class="arr" aria-hidden="true">→</span>
+  <section class="node peach"><p class="k">03 · игра и выдача</p><h3>Как провести и что получить</h3><ul><li>Игра: кто отвечает и что даёт верный ответ.</li><li>Выход: доска, слайды, карточки или ключ учителю.</li><li>Ход игры сохраняется отдельно от набора.</li></ul></section>
+</div>
+<p class="example"><strong>Один и тот же вопрос:</strong> «3/4 = ?/20» → 15. В Zap начисляются очки, а одна команда открывает карту, в Connect Four верный ответ может дать фишку, а в Quiz–Quiz–Trade вопрос и ключ расходятся по двум сторонам карточки. Само задание не меняется.</p>
+<h2>Форматы материала: где проходит граница</h2>
+<div class="wrap" tabindex="0" role="region" aria-label="Форматы заданий и поддержка"><table>
+<thead><tr><th scope="col">На входе</th><th scope="col">Сегодня</th><th scope="col">Что меняется, если развивать</th></tr></thead>
+<tbody>
+<tr><td><b>Короткий ответ</b><br>Факт, слово, число, пропуск</td><td>Два поля: задание и ключ. Свободный ответ проверяет учитель или партнёр.</td><td>Это первый и достаточный формат для всех пяти механик.</td></tr>
+<tr><td><b>Выбор ответа</b><br>Да/нет, один или несколько вариантов</td><td>Варианты можно написать в тексте задания. Выбор не проверяется сайтом.</td><td>Если отдельный блок вариантов нужен, хранить варианты и ключ. На карточках печатать варианты спереди.</td></tr>
+<tr><td><b>Объяснение</b><br>Решение, аргумент, пример</td><td>В ключе помещается краткий пример или критерий. Проверка вручную, без частичного балла.</td><td>Для проверки в парах нужен чёткий критерий; свободное обсуждение лучше не привязывать к очкам.</td></tr>
+<tr><td><b>Слова, заметки, текст, фото</b><br>Исходный материал</td><td>Заметка может помочь составить задания. Импорт фото в публичном Review Games пока недоступен.</td><td>Из текста или фото сначала получить и проверить задания. Картинка или звук к заданию могут быть подсказкой, но не новым форматом ответа.</td></tr>
+<tr><td><b>Сортировка, соответствия, рисунок</b></td><td>Текстовое задание с выполнением на бумаге или устно.</td><td>Своя разметка и способ проверки нужны только если переносим действие на экран.</td></tr>
+</tbody></table></div>
+<h2>Что выходит из одного набора</h2>
+<p class="note">У командных игр «одна команда / все команды» — настройка; ниже указан привычный сценарий. Выходы относятся к текущей странице, кроме строки опытной игры.</p>
+<div class="wrap" tabindex="0" role="region" aria-label="Игры, правила и выходные форматы"><table>
+<thead><tr><th scope="col">Игра</th><th scope="col">Кто отвечает → игровой ход</th><th scope="col">Что получает учитель</th></tr></thead>
+<tbody>
+<tr><td><b>Trashketball</b></td><td>Обычно команды по очереди → очко и право на бросок.</td><td>Доска, PowerPoint, ключ. Корзину и бумагу готовит учитель.</td></tr>
+<tr><td><b>Grudgeball</b></td><td>Обычно команды по очереди → снимают чужие X; бросок может усилить ход.</td><td>Доска, PowerPoint, ключ. Считаем X, а не очки за ответ.</td></tr>
+<tr><td><b>Zap</b></td><td>Обычно все → верные команды получают очки, одна открывает карту.</td><td>Доска с картами, PowerPoint, ключ.</td></tr>
+<tr><td><b>Stinky Feet</b> <span class="pill">сейчас</span></td><td>Обычно все → каждая верная команда открывает скрытый плюс или минус.</td><td>Доска со скрытыми значениями, PowerPoint, ключ. Контрольный вариант для сравнения.</td></tr>
+<tr><td><b>Connect Four</b> <span class="pill probe">проба</span></td><td>Обе команды отвечают → один ход фишкой. Цель — линия из четырёх, не сумма очков.</td><td>Цель пробы — работающая доска. Не обещаем игровой PowerPoint до отдельной проверки.</td></tr>
+<tr><td><b>Quiz–Quiz–Trade</b></td><td>Двое по очереди спрашивают и отвечают, проверяют по ключу, меняются карточками.</td><td>Карточки PDF + подсказки на доске. Если заданий меньше, чем учеников, часть карточек повторится.</td></tr>
+</tbody></table></div>
+<h2>Что проектируем сейчас</h2>
+<details open><summary>В редакторе — один набор, не конструктор из всех форматов</summary><p>Оставляем «Задание» + «Ответ». Не вынуждаем учителя выбирать тип задания для каждой строки. Смена игры не меняет вопросы; вариант с выбором ответа — отдельная осознанная редакция, не автоматическая конверсия.</p></details>
+<details><summary>У игры — свой ход и свои требования</summary><p>Одинаковые шаги: показать → дать ответить → открыть ключ/отметить верных → передать результат игре. Каждый режим сам решает, что делать дальше. Connect Four нужна фишка, Trashketball — результат броска, парам — бумажная карточка без счёта. Проведённый раунд и текущий материал не переписывают сохранённый набор.</p></details>
+<details><summary>Соседние инструменты не надо запихивать в тот же редактор</summary><p><b>Jeopardy</b> нужно распределение по категориям и цене клетки; <b>Bingo</b> нужен пул ответов для разных карточек и подсказки к нему. Они могут переиспользовать материал позже, но это отдельные преобразования с проверкой, а не ещё две оболочки списка.</p></details>
+<div class="bottom"><strong>Тест на простоту:</strong> взять один набор дробей, одинаковое время и режим «обе команды отвечают». Сравнить Stinky Feet и Connect Four по трём вещам: сколько заданий прошли, сколько действий сделал учитель и сколько команд действительно отвечали. До этого не объявляем замену удачной.</div>
+</main></body></html>

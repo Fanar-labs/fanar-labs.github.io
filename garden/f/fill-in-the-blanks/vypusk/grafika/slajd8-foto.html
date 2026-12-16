@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Кадр витрины «Photo» — страница учебника с телефона (04.10)</title>
+<style>
+  /* slajd8-foto (04.10, слово автора: «давай сделаем слайд (на англ и локализация на русский) по второй вкладке — распознание страницы
+     учебника — это полезная и удобная функция»). Страница — своя, похожая на снимок настоящего учебника (чужую не берём: авторское право
+     и аккаунт стора; автор: «давай»): foto/uchebnik.html → foto/fotik.py («снимок телефоном» на столе) → foto/ocr.py — НАСТОЯЩЕЕ
+     распознавание воркером (/ocr, claude-haiku-4-5: ru 7,8 с, en 5,7 с) → панель стенда повтором (&fotootvet; учитель стёр задания
+     и рамку слов, заголовок — заголовок текста, щёлкнул шесть слов) → лист и ключ кодом сборки 1.0.2 с теми же пропусками.
+     1 — телефон: видоискатель камеры, в нём тот самый снимок; 2 — панель «From your phone»; 3 — лист и ключ.
+     ?p=ru — «русский школьный» учебник (Brackets, прошедшее время) · ?p=en — «международный курс» (Box) · ?lang=ru|en — подписи.
+     По умолчанию страница — по языку подписей. Снять: BUDGET=8000 bash snyat.sh "slajd8-foto.html?lang=ru" <файл> 1280 800 */
+  :root{ --b1:#2f6b8f; --b2:#1d4a63; --green:#76d662; --ink:#1d1c17 }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1280px;height:800px;overflow:hidden;background:linear-gradient(135deg,var(--b1) 0%,var(--b2) 100%);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff;position:relative}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,rgba(255,255,255,.10),transparent 60%)}
+  .cap{position:absolute;left:46px;bottom:40px;margin:0;font-size:68px;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .lbl{position:absolute;display:flex;align-items:center;gap:12px;font-size:27px;line-height:1;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .lbl b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);color:#10240a;display:grid;place-items:center;font-size:23px;font-weight:800}
+  .card{position:absolute;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 22px 50px rgba(0,0,0,.36),0 0 0 1px rgba(255,255,255,.14)}
+  .card img{position:absolute;display:block}
+  .paper{position:absolute;background:#fff;overflow:hidden;border-radius:4px;box-shadow:0 22px 50px rgba(0,0,0,.36),0 0 0 1px rgba(0,0,0,.06)}
+  .paper canvas{display:block;position:absolute}
+  .paper.fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+  .chev{position:absolute;width:22px;height:34px;opacity:.75}
+  .err{position:absolute;left:10px;top:10px;background:#c0392b;color:#fff;padding:6px 10px;font:14px/1.3 sans-serif;border-radius:6px;z-index:9}
+  /* телефон: видоискатель камеры — снимок 3:4, сверху и снизу чёрные поля, спуск */
+  .phone{position:absolute;width:272px;height:568px;border-radius:46px;background:#16171a;padding:9px;
+    box-shadow:0 22px 50px rgba(0,0,0,.42),inset 0 0 0 1.5px #3a3c42}
+  .scr{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:#000}
+  .isl{position:absolute;left:50%;top:11px;width:80px;height:23px;margin-left:-40px;border-radius:12px;background:#000;z-index:2;box-shadow:0 0 0 1px #111}
+  .view{position:absolute;left:0;right:0;top:66px;height:339px;overflow:hidden}
+  .view img{width:100%;height:100%;object-fit:cover;display:block}
+  .focus{position:absolute;width:66px;height:66px;border:1.6px solid #ffd60a;border-radius:2px}
+  .ic{position:absolute;top:36px;opacity:.85}
+  .shut{position:absolute;left:50%;top:438px;width:66px;height:66px;margin-left:-33px;border-radius:50%;border:4px solid #fff}
+  .shut:after{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+  .thumb{position:absolute;left:28px;top:450px;width:42px;height:42px;border-radius:9px;overflow:hidden;border:1.5px solid rgba(255,255,255,.6)}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .flip{position:absolute;right:28px;top:450px;width:42px;height:42px;border-radius:50%;background:#2b2c30}
+  .flip svg{position:absolute;left:9px;top:9px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script src="../../dist/unpacked-1.0.2-dev/formy.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/core.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/ttf.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/pdfout.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), RU = q.get('lang') === 'ru', PG = q.get('p') || (RU ? 'ru' : 'en');
+  var X = {
+    // ответы воркера — foto/otvet-*.json (как пришли); абзацы текста — те, что оставил учитель (задания и рамку слов стёр)
+    ru: { shot: 'foto/snimok-ru-2.jpg', otvet: 'foto/otvet-ru.json', par: [10, 11], ttl: 9, panel: 'syroe/9-foto-ru-panel.png',
+      hide: ['visited', 'took', 'bought', 'stayed', 'baked', 'watched'], level: 4, focus: [96, 200], cut: 12 },
+    en: { shot: 'foto/snimok-en.jpg', otvet: 'foto/otvet-en.json', par: [4, 5], ttl: 2, panel: 'syroe/9-foto-en-panel.png',
+      hide: ['turns', 'arrive', 'smells', 'share', 'try', 'closes'], level: 2, focus: [84, 188], cut: 10 }
+  }, x = X[PG];
+  var L = RU ? { 1: 'Фото страницы', 2: 'Нажмите на слова', 3: 'Лист и ключ' } : { 1: 'Snap the page', 2: 'Click words to hide', 3: 'Sheet + answer key' };
+  var CAP = RU ? 'Лист из вашего учебника.' : 'Worksheets from your textbook.';
+  var g = { top: 28, cardTop: 84, cardBot: 652, c1: { x: 46, w: 334 }, c2: { x: 410, w: 392, crop: { x: 1072, y: 48, w: 352 } },
+    c3: { x: 832, w: 402 }, pt: 18, mx: 40 };
+  var H = g.cardBot - g.cardTop;
+
+  function el(cls, css, html, parent) {
+    var d = document.createElement('div'); d.className = cls; if (css) d.style.cssText = css; if (html) d.innerHTML = html;
+    (parent || document.body).appendChild(d); return d;
+  }
+  function err(t) { el('err', '', t); }
+  function label(n, xx, y) { el('lbl', 'left:' + xx + 'px;top:' + y + 'px', '<b>' + n + '</b>' + L[n]); }
+
+  var xo = new XMLHttpRequest(); xo.open('GET', x.otvet, false); xo.send(); var R = JSON.parse(xo.responseText);
+  var TITLE = R.paragraphs[x.ttl], P = x.par.map(function (i) { return R.paragraphs[i]; });
+
+  document.body.insertAdjacentHTML('beforeend', '<h1 class="cap">' + CAP + '</h1>');
+  [g.c1.x + g.c1.w, g.c2.x + g.c2.w].forEach(function (xx, i) {
+    var nx = i ? g.c3.x : g.c2.x, cx = Math.round((xx + nx) / 2);
+    el('chev', 'left:' + (cx - 11) + 'px;top:' + Math.round(g.cardTop + H / 2 - 17) + 'px',
+      '<svg viewBox="0 0 22 34" width="22" height="34"><path d="M5 4l12 13L5 30" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  });
+  label(1, g.c1.x, g.top); label(2, g.c2.x, g.top); label(3, g.c3.x, g.top);
+
+  // 1 — телефон: видоискатель камеры с тем самым снимком, что ушёл в распознавание
+  var ph = el('phone', 'left:' + Math.round(g.c1.x + (g.c1.w - 272) / 2) + 'px;top:' + g.cardTop + 'px');
+  // значки камеры сверху: вспышка (молния в круге) слева, Live (кольца) справа
+  var ICO = '<svg class="ic" style="left:20px" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5"><circle cx="12" cy="12" r="10.5"/>' +
+    '<path d="M13 5.5L8.5 13h3.2l-1 5.5 4.8-8h-3.3z" fill="#fff" stroke="none"/></svg>' +
+    '<svg class="ic" style="right:20px" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff"><circle cx="12" cy="12" r="10.5" stroke-width="1.3" stroke-dasharray="1.6 1.9"/>' +
+    '<circle cx="12" cy="12" r="6.5" stroke-width="1.5"/><circle cx="12" cy="12" r="2.6" fill="#fff" stroke="none"/></svg>';
+  ph.innerHTML = '<div class="scr"><div class="isl"></div>' + ICO +
+    '<div class="view"><img src="' + x.shot + '" alt=""></div>' +
+    '<div class="focus" style="left:' + x.focus[0] + 'px;top:' + (66 + x.focus[1]) + 'px"></div>' +
+    '<div class="thumb"><img src="' + x.shot + '" alt=""></div><div class="shut"></div>' +
+    '<div class="flip"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' +
+    '<path d="M4 9a8 8 0 0 1 14-3l2 2M20 15a8 8 0 0 1-14 3l-2-2"/><path d="M20 4v4h-4M4 20v-4h4"/></svg></div></div>';
+
+  // 2 — панель стенда (живой код extension/) с настоящим ответом распознавания повтором — syroe/9-foto-*-panel.png
+  var c = g.c2, k = c.w / c.crop.w, card = el('card', 'left:' + c.x + 'px;top:' + g.cardTop + 'px;width:' + c.w + 'px;height:' + H + 'px;background:#efe7d6');
+  card.innerHTML = '<img src="' + x.panel + '" style="width:' + Math.round(1440 * k) + 'px;left:' + Math.round(-c.crop.x * k) + 'px;top:' + Math.round(-c.crop.y * k) + 'px">';
+
+  // 3 — лист и ключ: те же абзацы и пропуски, что в панели
+  var at, model = P.map(function (t) {
+    at = 0;
+    return { text: t, gaps: [] };
+  }), wi = 0, pi = 0;
+  x.hide.forEach(function (w) {
+    for (; pi < model.length; pi++, at = 0) {
+      var m = new RegExp('\\b' + w + '\\b').exec(model[pi].text.slice(at));
+      if (m) { var s = at + m.index; model[pi].gaps.push([s, s + w.length]); at = s + w.length; wi++; return; }
+    }
+    err('not found: ' + w);
+  });
+  papers(model);
+
+  // вид — как в панели: ru — Brackets (уровень 4: начальная форма в скобках), en — Box (уровень 2: рамка слов вперемешку)
+  function papers(model) {
+    var o = { level: x.level, clue: '', extra: '', listen: false, title: TITLE, bank: x.level === 4 ? 'off' : 'mix', bankForms: false, hint: 'none',
+      baseBr: x.level === 4, bankBase: false, src: '', levels: null };
+    var r = FIB.rungOpts(o, x.level, false, '', '');
+    ['bank', 'baseBr', 'hint', 'bankBase', 'extra', 'choice', 'root'].forEach(function (kk) { o[kk] = r[kk]; });
+    o.key = 'text'; o.styleKey = 'std'; o.bankPos = 'top'; o.markMode = 'shapes'; o.source = '';
+    o.styleOver = { font: 'sans', pt: g.pt, lead: 24 / 12.5 };
+    o.head = { name: true, klass: false, date: true };
+    o.example = FIB.listGaps(model).length >= 2;
+    var d = FIB.pdfLayout(model, o, true), ki = -1;
+    d.pages.forEach(function (p, i) { if (p.label === 'key' && ki < 0) ki = i; });
+    var cc = g.c3, gap = 22, s = cc.w / (d.W - 2 * g.mx), top = 34;
+    var bb = bankBottom(d, 0), text = lines(d, 0).filter(function (y) { return y > bb; });
+    var cutS = text.length > x.cut ? (text[x.cut - 1] + text[x.cut]) / 2 + 4 : text[text.length - 1] + 20;
+    var hS = Math.min(Math.round((cutS - top) * s), Math.round(H * 0.62));
+    var hK = H - gap - hS;
+    var sp = page(d, 0, s, top, { x: cc.x, y: g.cardTop, w: cc.w, h: hS });
+    if (text.length > x.cut) sp.classList.add('fade');
+    if (ki >= 0) page(d, ki, s, top, { x: cc.x, y: g.cardTop + hS + gap, w: cc.w, h: hK }).classList.add('fade'); else err('no key page');
+  }
+  function lines(d, i) {
+    var ys = [], re = /([\d.-]+) ([\d.-]+) T[dm]/g, m, ops = d.pageOps(i).join('\n');
+    while ((m = re.exec(ops))) ys.push(d.H - +m[2]);
+    ys.sort(function (a, b) { return a - b; });
+    return ys.filter(function (y, j) { return !j || y - ys[j - 1] > 5; });
+  }
+  function bankBottom(d, i) {
+    var re = /([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+) re/g, m, b = 0, ops = d.pageOps(i).join('\n');
+    while ((m = re.exec(ops))) b = Math.max(b, d.H - +m[2]);
+    return b;
+  }
+  // холст 2× сжимаем сами, с усреднением (04.10: безголовый снимок сжимал «ближайшим соседом» и терял линию пропуска)
+  function page(d, i, s, top, P) {
+    var R2 = 2, box = el('paper', 'left:' + P.x + 'px;top:' + P.y + 'px;width:' + P.w + 'px;height:' + P.h + 'px'), cv = document.createElement('canvas');
+    var big = document.createElement('canvas'), dpr = window.devicePixelRatio || 1, cx;
+    big.width = Math.round(d.W * s * R2); big.height = Math.round(d.H * s * R2);
+    FIB.drawPdfPage(big.getContext('2d'), d, i, s * R2);
+    cv.width = Math.round(d.W * s * dpr); cv.height = Math.round(d.H * s * dpr);
+    cx = cv.getContext('2d'); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(big, 0, 0, cv.width, cv.height);
+    cv.style.width = Math.round(d.W * s) + 'px'; cv.style.height = Math.round(d.H * s) + 'px';
+    cv.style.left = Math.round(-g.mx * s) + 'px'; cv.style.top = Math.round(-top * s) + 'px';
+    box.appendChild(cv);
+    return box;
+  }
+})();
+</script>
+</body>
+</html>

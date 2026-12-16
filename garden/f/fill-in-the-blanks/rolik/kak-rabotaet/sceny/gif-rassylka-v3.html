@@ -1,0 +1,205 @@
+<!doctype html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>gif v3 — рассылка</title>
+<!-- Гифка v3 для рассылки Ника Пичи (06.10, замечания автора к v2: «мельтешит», «перегружено», мало времени на шаг; вид — рядом с листом;
+     лист один, без прокрутки). Четыре шага, в каждом одно движение и долгая пауза: 1 — страница Simple Wikipedia в Chrome, маркер (как в v2);
+     2 — три щелчка по словам, окно панели неподвижно; 3 — три вида карточками прямо над листом: щелчок First letter — лист под ними
+     меняется (листы — настоящие PDF из стенда, gif/pdf/list-1 и fl-list-1; пропуски подсвечены); 4 — щелчок PDF → тот же лист во вьюере
+     Chrome, неподвижно; карточка. Формат 4:5, 1080×1350 → 600×750 (gif/sobrat.sh gif-rassylka-v3). -->
+<style>
+  *{box-sizing:border-box} html,body{margin:0;background:#15171a}
+  #st{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;background:#f1efe9;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif}
+  .ph{position:absolute;left:0;top:0;width:1080px;height:1200px;overflow:hidden;opacity:0}
+  .crop{position:absolute;overflow:hidden}
+  .crop img{position:absolute;left:0;top:0;transform-origin:0 0}
+  .chrome{position:absolute;left:0;top:0;width:1080px;height:112px;background:#dee1e6}
+  .tab{position:absolute;left:14px;top:10px;height:44px;border-radius:14px 14px 0 0;background:#fff;display:flex;align-items:center;gap:12px;padding:0 18px;
+       font-size:21px;color:#202124;white-space:nowrap;overflow:hidden}
+  .tab b{flex:none;width:24px;height:24px;border-radius:5px;display:grid;place-items:center;font:700 16px/1 Georgia,serif;color:#fff}
+  .tbar{position:absolute;left:0;top:54px;width:1080px;height:58px;background:#fff;display:flex;align-items:center;gap:16px;padding:0 16px;border-bottom:1px solid #dadce0}
+  .nav{color:#5f6368;font-size:24px;letter-spacing:14px;white-space:nowrap}
+  .url{flex:1;height:40px;border-radius:20px;background:#f1f3f4;display:flex;align-items:center;padding:0 20px;font-size:21px;color:#202124;white-space:nowrap;overflow:hidden}
+  .url i{font-style:normal;color:#5f6368}
+  .ico{width:36px;height:36px;border-radius:8px;display:grid;place-items:center}
+  .ico img{width:28px;height:28px}
+  .hl{position:absolute;background:rgba(118,214,98,.5);border-radius:3px}
+  /* 3–4: карточки видов над листом */
+  .cards{position:absolute;left:24px;top:36px;width:1032px;height:196px;display:flex;gap:18px}
+  .card{flex:1;border-radius:20px;background:#fcfaf2;border:3px solid #d9d1bf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;position:relative}
+  .card.on{background:#e7eee0;border-color:#7cc46a}
+  .card .dot{position:absolute;left:18px;top:18px;width:16px;height:16px;border-radius:50%;background:#d9d1bf}
+  .card.on .dot{background:#4fb43c}
+  .card .gl{font-size:34px;color:#2a2a2a;height:50px;display:flex;align-items:center}
+  .card .gl .bx{border:2.5px solid #2a2a2a;border-radius:7px;padding:0 10px;font-size:28px;line-height:40px}
+  .card .nm{font-size:34px;font-weight:700;color:#1f2a24;letter-spacing:-.3px}
+  .sheet{position:absolute;left:24px;top:262px;width:1032px;height:750px;background:#fff;box-shadow:0 6px 26px rgba(0,0,0,.16);overflow:hidden}
+  .sheet img{position:absolute;left:0;top:0;transform-origin:0 0}
+  .sheet .fade{position:absolute;left:0;bottom:0;width:100%;height:70px;background:linear-gradient(to bottom,rgba(255,255,255,0),#fff)}
+  .ghl{position:absolute;background:rgba(118,214,98,.42);border-radius:6px}
+  #pdfb{position:absolute;right:24px;top:1050px;height:104px;display:flex;border-radius:16px;overflow:hidden;box-shadow:0 3px 10px rgba(0,0,0,.18)}
+  #pdfb .m{background:linear-gradient(#d98a69,#b8613f);color:#fff;font-weight:800;font-size:42px;display:flex;align-items:center;gap:16px;padding:0 36px}
+  #pdfb .m i{width:18px;height:18px;border-radius:50%;background:#76d662;display:block}
+  #pdfb .a{background:#9a5a3f;color:#fff;font-size:30px;width:72px;display:grid;place-items:center;border-left:2px solid rgba(255,255,255,.25)}
+  /* вьюер PDF Chrome */
+  .pdfbar{position:absolute;left:0;top:112px;width:1080px;height:64px;background:#323639;color:#f1f3f4;display:flex;align-items:center;padding:0 22px;gap:18px;font-size:22px}
+  .pdfbar .nm{flex:1;white-space:nowrap;overflow:hidden}
+  .pdfbar .mid{display:flex;gap:16px;align-items:center;color:#e8eaed}
+  .pdfbar .pill{background:#191b1c;border-radius:6px;padding:2px 12px}
+  .pdfbg{position:absolute;left:0;top:176px;width:1080px;height:1024px;background:#525659;overflow:hidden}
+  .pdfbg img{position:absolute;transform-origin:0 0;box-shadow:0 2px 12px rgba(0,0,0,.45)}
+  #cur{position:absolute;left:0;top:0;width:44px;height:55px;display:none;z-index:5}
+  #rip{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:5px solid #76d662;opacity:0;z-index:4}
+  #cap{position:absolute;left:0;top:1200px;width:1080px;height:150px;background:#2f6b8f;display:flex;align-items:center;gap:26px;padding:0 44px;color:#fff;z-index:6}
+  #num{flex:none;width:78px;height:78px;border-radius:50%;background:#76d662;color:#173b2e;font-weight:800;font-size:48px;display:grid;place-items:center}
+  #txt{font-size:50px;font-weight:700;letter-spacing:-.5px;white-space:nowrap}
+  #end{position:absolute;inset:0;background:#2f6b8f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;opacity:0;color:#fff;z-index:7}
+  #end .nm{font-size:68px;font-weight:800;letter-spacing:-1px}
+  #end .sb{font-size:44px;font-weight:500;color:#d3e5ef}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><div id="st">
+  <!-- 1. страница в Chrome -->
+  <div class="ph" id="P1">
+    <div class="crop" style="left:0;top:112px;width:1080px;height:1088px;background:#fff"><img id="wiki" src="wiki/f1-stranica.png"><div id="hls"></div><div id="mask1" style="position:absolute;background:#fff"></div><div id="fade1" style="position:absolute;top:0;height:1088px;background:linear-gradient(to right,rgba(255,255,255,0),#fff 85%)"></div></div>
+    <div class="chrome"><div class="tab" style="width:560px"><b style="background:#000">W</b>Formula One — Simple English Wikipedia</div>
+      <div class="tbar"><span class="nav">← → ↻</span><div class="url">simple.wikipedia.org<i>/wiki/Formula_One</i></div>
+        <span class="ico"><img src="../../../extension/icons/icon32.png"></span><span class="ico" style="font-size:26px;color:#5f6368">⧉</span>
+        <span class="ico"><span style="width:30px;height:30px;border-radius:50%;background:#8ab4f8;display:block"></span></span></div></div>
+  </div>
+  <!-- 2. панель: щелчки по словам, окно неподвижно -->
+  <div class="ph" id="P2" style="background:#efe7d6"><div class="crop" style="left:0;top:0;width:1080px;height:1200px"><img id="pimg" src="../gif/kadry/panel-g0.png"></div></div>
+  <!-- 3–4. вид над листом, кнопка PDF -->
+  <div class="ph" id="P3" style="background:#ede7d8">
+    <div class="cards">
+      <div class="card" id="cBox"><span class="dot"></span><span class="gl"><span class="bx">buy · go</span></span><span class="nm">Word box</span></div>
+      <div class="card" id="cFl"><span class="dot"></span><span class="gl" style="font-weight:700;letter-spacing:4px">b _ _ _</span><span class="nm">First letter</span></div>
+      <div class="card"><span class="dot"></span><span class="gl" style="font-size:30px">(go / went)</span><span class="nm">Choice</span></div>
+    </div>
+    <div class="sheet"><img id="i3" src="../gif/pdf/list-1.png"><div id="ghl"></div></div>
+    <div id="pdfb"><div class="m"><i></i>PDF</div><div class="a">▾</div></div>
+  </div>
+  <!-- 4. вьюер PDF: тот же лист, неподвижно -->
+  <div class="ph" id="P5">
+    <div class="chrome"><div class="tab" style="width:330px"><b style="background:#d93025;font:700 11px/24px sans-serif">PDF</b>Formula One.pdf</div>
+      <div class="tbar"><span class="nav">← → ↻</span><div class="url"><i>file:///…/Downloads/</i>Formula%20One.pdf</div></div></div>
+    <div class="pdfbar"><span>☰</span><span class="nm">Formula One.pdf</span><span class="mid"><span class="pill">1</span>/ 1 <span style="opacity:.5">|</span> − <span class="pill">125%</span> +</span><span>⤓</span><span>⎙</span><span>⋮</span></div>
+    <div class="pdfbg"><img id="i5" src="../gif/pdf/fl-list-1.png"></div>
+  </div>
+  <svg id="cur" viewBox="0 0 24 30"><path d="M3 2v22l6-6 4 9 4-2-4-9h8z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <div id="rip"></div>
+  <div id="cap"><div id="num">1</div><div id="txt"></div></div>
+  <div id="end">
+    <svg width="240" height="240" viewBox="16 16 96 96"><rect x="16" y="16" width="96" height="96" rx="22" fill="#fff" fill-opacity=".14"/>
+      <rect x="34" y="33" width="14" height="62" rx="4" fill="#fff"/><rect x="34" y="33" width="60" height="13" rx="5" fill="#fff"/>
+      <rect x="53" y="56" width="36" height="13" rx="5" fill="#76d662"/></svg>
+    <div class="nm">Fill in the Blank Generator</div><div class="sb">Free Chrome extension · no sign-up</div>
+  </div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ramp = function (t, a, b) { return clamp((t - a) / (b - a)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  var lerp = function (a, b, k) { return a + (b - a) * k; };
+  function place(img, x0, y0, s) { img.style.transform = 'translate(' + (-x0 * s) + 'px,' + (-y0 * s) + 'px) scale(' + s + ')'; }
+  function setSrc(img, s) { if (img.getAttribute('src') !== s) img.setAttribute('src', s); }
+  function curAt(t, pts) {
+    if (!pts.length || t < pts[0][0]) return null;
+    if (t >= pts[pts.length - 1][0]) return pts[pts.length - 1].slice(1);
+    for (var i = 1; i < pts.length; i++) if (t <= pts[i][0]) { var a = pts[i - 1], b = pts[i], k = ease(ramp(t, a[0], b[0])); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
+    return null;
+  }
+
+  // ——— мгновения, с: шаг ≈ 5 с, одно движение, потом пауза ———
+  var T = { p1: 0, mk1: [.5, 2.3], mk2: [2.5, 4.1], p2: 5.0, clk: [6.1, 7.4, 8.7], p3: 10.4, c3: 12.2, s4: 14.6, c4: 15.8, p5: 16.6,
+            end: 21.0, dur: 23.5 };
+  var PH = [['P1', T.p1, T.p2], ['P2', T.p2, T.p3], ['P3', T.p3, T.p5 + .3], ['P5', T.p5 + .3, T.end]];
+
+  // 1. страница (как в v2): вырез x 0…790 → ×1,367; строки маркера — [y, ширина], x 24, высота 24
+  var S1 = 1080 / 790, Y1 = 722;
+  var L = [[776, 656], [802, 681], [828, 687], [854, 673], [880, 703], [906, 242], [1006, 686], [1032, 670], [1058, 730], [1084, 713], [1110, 721], [1136, 242]];
+  L.forEach(function () { var d = document.createElement('div'); d.className = 'hl'; $('hls').appendChild(d); });
+  // 2. панель 2× (gif/kadry/panel-g0…g3): одно окно y 632… без проезда; слова — gif/kadry/slova.json ×2 (safety, resistant, expensive)
+  var S2 = 1080 / 800, X2 = 2086, Y2 = 632;   // y 632 — верх окна между строками (g1…g3)
+  var W2 = [[2418, 709], [2543, 819], [2352, 1403]];
+  // 3. лист — страница PDF 2480×3508 (box: list-1, first letter: fl-list-1) ×0,51, окно y 190…1660 (рез между строками у обоих, без затухания);
+  //    пропуски (1)…(3) — по пикселям страницы (вырезы ½ масштаба, 06.10): [x0, y0, x1, y1]
+  var S3 = .51, X3 = 1223.5 - 516 / S3, Y3 = 190;
+  var G = { box: [[1060, 952, 1364, 1022], [1364, 1476, 1664, 1546]],
+            fl:  [[1044, 748, 1432, 818], [1356, 1272, 1744, 1342], [284, 1572, 668, 1642]] };
+  var FLc = [540, 36 + 98], PDFc = [880, 1102];
+  // 4. вьюер: страница ×0,53, сверху от y 180, неподвижно
+  var S5 = .53, X5 = (233 + 2214) / 2 - 540 / .53, Y5 = 180;
+
+  window.__t = function (t) {
+    PH.forEach(function (p) { var o = Math.min(ramp(t, p[1] - .3, p[1] + .001), 1 - ramp(t, p[2] - .3, p[2])); if (p[1] === 0) o = 1 - ramp(t, p[2] - .3, p[2]); $(p[0]).style.opacity = o; });
+    $('end').style.opacity = ramp(t, T.end - .3, T.end);
+    var cur = null, rips = [];
+
+    // 1
+    place($('wiki'), 0, Y1, S1);
+    var m1 = $('mask1'); m1.style.left = (705 * S1) + 'px'; m1.style.top = '0px'; m1.style.width = (100 * S1) + 'px'; m1.style.height = ((790 - Y1) * S1) + 'px';
+    var f1 = $('fade1'); f1.style.left = (756 * S1) + 'px'; f1.style.width = (40 * S1) + 'px'; f1.style.background = '#fff';   // с x 756 — рамки фото справа (текст кончается на 755, проба пикселей)
+    var n1 = 6, per1 = (T.mk1[1] - T.mk1[0]) / n1, per2 = (T.mk2[1] - T.mk2[0]) / n1, tip = null;
+    L.forEach(function (l, i) {
+      var k = i < n1 ? ramp(t, T.mk1[0] + i * per1, T.mk1[0] + (i + 1) * per1) : ramp(t, T.mk2[0] + (i - n1) * per2, T.mk2[0] + (i - n1 + 1) * per2);
+      var d = $('hls').children[i]; d.style.left = (24 * S1) + 'px'; d.style.top = ((l[0] - Y1) * S1) + 'px'; d.style.height = (24 * S1) + 'px'; d.style.width = (l[1] * k * S1) + 'px';
+      if (k > 0 && k < 1) tip = [(24 + l[1] * k) * S1, 112 + (l[0] - Y1 + 18) * S1];
+    });
+    if (t < T.mk2[1] && tip) cur = tip;
+
+    // 2
+    var n = 0; T.clk.forEach(function (tc) { if (t >= tc) n++; });
+    setSrc($('pimg'), '../gif/kadry/panel-g' + n + '.png');
+    place($('pimg'), X2, Y2, S2);
+    var w2 = W2.map(function (w) { return [(w[0] - X2) * S2, (w[1] - Y2) * S2]; });
+    if (t >= T.p2 && t < T.p3 - .2) {
+      var pts = [[T.p2 + .1, 760, 1150]];
+      T.clk.forEach(function (tc, i) { pts.push([tc - .4, w2[i][0], w2[i][1]]); pts.push([tc, w2[i][0], w2[i][1]]); });
+      pts.push([T.clk[2] + .6, w2[2][0] + 60, w2[2][1] + 40]);
+      cur = curAt(t, pts);
+    }
+    T.clk.forEach(function (tc, i) { rips.push([tc, w2[i][0], w2[i][1]]); });
+
+    // 3: вид → лист
+    var fl = t >= T.c3;
+    $('cBox').className = fl ? 'card' : 'card on'; $('cFl').className = fl ? 'card on' : 'card';
+    setSrc($('i3'), fl ? '../gif/pdf/fl-list-1.png' : '../gif/pdf/list-1.png');
+    place($('i3'), X3, Y3, S3);
+    var gs = fl ? G.fl : G.box, gh = $('ghl');
+    while (gh.children.length < gs.length) gh.appendChild(document.createElement('div'));
+    Array.prototype.forEach.call(gh.children, function (d, i) {
+      var g = gs[i]; d.className = 'ghl'; d.style.display = g ? 'block' : 'none'; if (!g) return;
+      d.style.left = ((g[0] - X3) * S3) + 'px'; d.style.top = ((g[1] - Y3) * S3) + 'px'; d.style.width = ((g[2] - g[0]) * S3) + 'px'; d.style.height = ((g[3] - g[1]) * S3) + 'px';
+    });
+    if (t >= T.p3 + .3 && t < T.p5 + .1)
+      cur = curAt(t, [[T.p3 + .4, 640, 1140], [T.c3 - .4, FLc[0], FLc[1]], [T.c3, FLc[0], FLc[1]], [T.c3 + .7, FLc[0] + 50, FLc[1] + 70],
+                      [T.s4 + .3, FLc[0] + 50, FLc[1] + 70], [T.c4 - .4, PDFc[0], PDFc[1]], [T.c4, PDFc[0], PDFc[1]]]);
+    rips.push([T.c3, FLc[0], FLc[1]]); rips.push([T.c4, PDFc[0], PDFc[1]]);
+
+    // 4: вьюер
+    $('i5').style.left = (-X5 * S5) + 'px'; $('i5').style.top = (-Y5 * S5) + 'px'; $('i5').style.transform = 'scale(' + S5 + ')';
+
+    // курсор и кольцо щелчка
+    var c = $('cur'); if (cur) { c.style.display = 'block'; c.style.transform = 'translate(' + (cur[0] - 6) + 'px,' + (cur[1] - 4) + 'px)'; } else c.style.display = 'none';
+    var r = $('rip'), rk = 0, rp = null;
+    rips.forEach(function (q) { var k = ramp(t, q[0], q[0] + .5); if (k > 0 && k < 1) { rk = k; rp = q; } });
+    if (rp) { r.style.left = rp[1] + 'px'; r.style.top = rp[2] + 'px'; r.style.opacity = 1 - rk; r.style.transform = 'scale(' + (.4 + rk) + ')'; } else r.style.opacity = 0;
+
+    // подпись
+    var step = t < T.p2 - .15 ? 1 : t < T.p3 - .15 ? 2 : t < T.s4 ? 3 : 4;
+    var words = ['', 'Highlight any text on the web', 'Click the words to hide', 'Choose the exercise type', 'Download as PDF or Word'];
+    $('num').textContent = step; $('txt').textContent = words[step];
+    $('cap').style.opacity = 1 - ramp(t, T.end - .3, T.end);
+  };
+  window.__dur = T.dur;
+
+  var srcs = ['wiki/f1-stranica', '../gif/kadry/panel-g0', '../gif/kadry/panel-g1', '../gif/kadry/panel-g2', '../gif/kadry/panel-g3',
+    '../gif/pdf/list-1', '../gif/pdf/fl-list-1', '../../../extension/icons/icon32'];
+  Promise.all(srcs.map(function (s) { var i = new Image(); i.src = s + '.png'; return i.decode().catch(function () {}); })).then(function () { window.__t(0); window.__ready = true; });
+  var q = new URLSearchParams(location.search);
+  if (!q.get('cap')) { var t0 = performance.now(), still = q.get('t') != null;
+    (function loop() { if (window.__ready) window.__t(still ? +q.get('t') : ((performance.now() - t0) / 1000) % T.dur); if (!still) requestAnimationFrame(loop); })(); }
+})();
+</script>
+</body></html>

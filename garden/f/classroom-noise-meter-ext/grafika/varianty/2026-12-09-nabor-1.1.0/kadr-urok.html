@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- kadr-urok — «A noise meter on top of your lesson»: урок в окне браузера притушен, шумомер (карточка и шкала) — ярко (взгляд автора 2.12: что урок, а что шумомер). Сырой кадр syroe/1-urok-kotyata.png. 1280×800 -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><link rel="stylesheet" href="obshchee.css">
+<style>
+  body{width:1280px;height:800px;position:relative}
+  .cap{position:absolute;left:0;right:0;top:40px;text-align:center;font-size:54px}
+  .win{position:absolute;left:160px;top:142px;width:960px;border-radius:14px;overflow:hidden;background:#dfe3e6}
+  .top{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px;background:#dfe3e6}
+  .top i{width:12px;height:12px;border-radius:50%;background:#c4c9cd;display:block}
+  .tab{margin-left:18px;align-self:flex-end;height:30px;padding:0 18px;border-radius:10px 10px 0 0;background:#fff;color:#3b4650;font-size:14px;display:flex;align-items:center}
+  .pane{position:relative;width:960px;height:600px}
+  .pane img{position:absolute;left:0;top:0;width:960px;height:600px;display:block}
+  .pane .dim{filter:saturate(.25) brightness(1.02);opacity:.38}
+  .pane .bg{position:absolute;inset:0;background:#f4f1ea}
+  /* шумомер ярко: карточка и шкала с подписью черты (координаты окна 960×600 = исходник 2560×1600 × 0,375) */
+  .pane .card{clip-path:inset(426px 39px 18px 701px round 12px)}
+  .pane .bar{clip-path:inset(76px 8px 75px 926px round 10px)}
+  .pane .lab{clip-path:inset(281px 42px 302px 838px round 6px)}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+  <div class="cap">A noise meter <em>on top of your lesson</em></div>
+  <div class="win" style="box-shadow:0 0 0 1px rgba(0,0,0,.08),0 22px 44px rgba(74,52,20,.22)"><div class="top"><i></i><i></i><i></i><div class="tab">The water cycle</div></div><div class="pane"><div class="bg"></div><img class="dim" src="syroe/1-urok-kotyata.png"><img class="card" src="syroe/1-urok-kotyata.png"><img class="bar" src="syroe/1-urok-kotyata.png"><img class="lab" src="syroe/1-urok-kotyata.png"></div></div>
+</body></html>

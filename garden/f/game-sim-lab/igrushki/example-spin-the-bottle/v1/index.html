@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Spin the Bottle v1</title>
+<style>
+html,body{margin:0;background:#222;color:#ddd;font-family:sans-serif}
+canvas{display:block;margin:0 auto;background:#2b2b2b}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const CX=350,CY=285,R=150;
+const P={friction:1.2,noise:0.25,players:4,goal:7,bonus:2};
+let n,scores,turn,target,phase,angle,omega,power,charging,pdir,msg,timer,winner,turns,hits,t0;
+function reset(){
+  n=P.players;scores=Array(n).fill(0);turn=0;target=-1;phase='pick';angle=0;omega=0;
+  power=0;charging=false;pdir=1;winner=-1;turns=0;hits=0;t0=performance.now();
+  msg='Click a player (or press its number) to call your target.';
+}
+function seatAng(i){return i*2*Math.PI/n}
+function seatPos(i){const a=seatAng(i);return[CX+Math.sin(a)*R,CY-Math.cos(a)*R]}
+function pick(i){
+  if(phase!=='pick'&&phase!=='ready')return;
+  if(i===turn||i<0||i>=n)return;
+  target=i;phase='ready';msg='Hold SPACE to charge, release to spin. Stop the bar high for a long spin.';
+}
+function release(){
+  charging=false;
+  omega=4+power*14;phase='spin';
+  // total travel = omega/friction; add noise so exact aim is never certain
+  angle+=0;msg='Spinning...';
+  noiseAdd=(Math.random()*2-1)*P.noise*Math.PI;
+}
+let noiseAdd=0;
+function land(){
+  const a=((angle+noiseAdd)%(2*Math.PI)+2*Math.PI)%(2*Math.PI);
+  angle=a;
+  let best=0,bd=9;
+  for(let i=0;i<n;i++){let d=Math.abs(a-seatAng(i));d=Math.min(d,2*Math.PI-d);if(d<bd){bd=d;best=i}}
+  turns++;
+  let who=best;
+  if(who===turn){msg='The bottle points back at you. Nothing happens.';}
+  else if(who===target){scores[turn]+=P.bonus;hits++;msg='HIT! Player '+(turn+1)+' called it: +'+P.bonus+'.';}
+  else{scores[who]+=1;msg='Missed. Player '+(who+1)+' gets +1 and takes the turn.';}
+  for(let i=0;i<n;i++)if(scores[i]>=P.goal&&(winner<0||scores[i]>scores[winner]))winner=i;
+  if(winner>=0){phase='end';msg='Player '+(winner+1)+' wins in '+turns+' spins. Press R to play again.';return}
+  phase='result';timer=1.8;
+  if(who!==turn&&who!==target)turn=who;
+  else if(who===target)turn=who; // pointed player always takes the next turn
+}
+function step(dt){
+  if(charging){power+=pdir*dt*1.1;if(power>=1){power=1;pdir=-1}if(power<=0){power=0;pdir=1}}
+  if(phase==='spin'){
+    angle+=omega*dt;omega-=omega*P.friction*dt;
+    if(omega<0.15){land()}
+  }else if(phase==='result'){
+    timer-=dt;if(timer<=0){phase='pick';target=-1;msg='Player '+(turn+1)+': click a player to call your target.'}
+  }
+}
+function draw(){
+  g.clearRect(0,0,700,500);
+  g.fillStyle='#ddd';g.font='bold 15px sans-serif';g.textAlign='center';
+  g.fillText('Click a player to call a target · hold SPACE, release to spin · R restarts',350,22);
+  g.font='14px sans-serif';g.fillStyle='#aaa';
+  g.fillText('Hit your target: +'+P.bonus+'. Miss: who it points at gets +1 and plays next. First to '+P.goal+' wins.',350,42);
+  for(let i=0;i<n;i++){
+    const[x,y]=seatPos(i);
+    g.beginPath();g.arc(x,y,28,0,7);
+    g.fillStyle=i===turn?'#6a6a6a':'#444';g.fill();
+    g.lineWidth=i===target?4:1.5;g.strokeStyle=i===target?'#e8c040':'#888';g.stroke();
+    g.fillStyle='#fff';g.font='bold 16px sans-serif';g.fillText('P'+(i+1),x,y-2);
+    g.font='14px sans-serif';g.fillText(scores[i],x,y+16);
+    if(i===turn){g.fillStyle='#e8c040';g.font='11px sans-serif';g.fillText('TURN',x,y-36)}
+  }
+  g.save();g.translate(CX,CY);g.rotate(angle);
+  g.fillStyle='#9a9a9a';g.fillRect(-9,-60,18,100);
+  g.fillStyle='#ccc';g.fillRect(-4,-95,8,40);
+  g.beginPath();g.moveTo(-8,-95);g.lineTo(8,-95);g.lineTo(0,-110);g.fill();
+  g.restore();
+  // power bar
+  g.strokeStyle='#888';g.lineWidth=1;g.strokeRect(250,438,200,14);
+  g.fillStyle=charging?'#e8c040':'#666';g.fillRect(250,438,200*power,14);
+  g.fillStyle='#aaa';g.font='12px sans-serif';g.fillText('spin power',350,466);
+  g.fillStyle='#fff';g.font='15px sans-serif';g.fillText(msg,350,490);
+}
+let last=performance.now();
+function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;step(dt);draw();requestAnimationFrame(loop)}
+function poslednyaya(){
+  window.IGRUSHKA.poslednyaya={ishod:winner>=0?'player '+(winner+1)+' won':'unfinished',vremya:Math.round((performance.now()-t0)/1000),spins:turns,hits:hits,scores:scores.slice()};
+}
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*700/r.width,my=(e.clientY-r.top)*500/r.height;
+  for(let i=0;i<n;i++){const[x,y]=seatPos(i);if(Math.hypot(mx-x,my-y)<30)pick(i)}
+});
+addEventListener('keydown',e=>{
+  if(e.code==='Space'){e.preventDefault();if(phase==='ready'&&!charging&&!e.repeat){charging=true;power=0;pdir=1;msg='Charging... release to spin.'}}
+  else if(e.key==='r'||e.key==='R'){poslednyaya();reset()}
+  else if(e.key>='1'&&e.key<='9')pick(+e.key-1);
+});
+addEventListener('keyup',e=>{if(e.code==='Space'&&charging){release()}});
+const H=(id,nazv,min,max,shag,znach)=>({id,nazv,min,max,shag,znach});
+window.IGRUSHKA={
+  ruchki:[
+    H('friction','friction — how fast the bottle slows (higher = shorter spin)',0.4,3,0.05,P.friction),
+    H('noise','noise — random wobble at the stop (0 = pure skill)',0,1,0.05,P.noise),
+    H('players','players around the circle',3,8,1,P.players),
+    H('goal','points needed to win',3,15,1,P.goal),
+    H('bonus','points for hitting your target',1,5,1,P.bonus)
+  ],
+  ustanovit(id,v){P[id]=+v;if(id==='players'||id==='goal'){reset()}},
+  sbros(){poslednyaya();reset()},
+  poslednyaya:null
+};
+reset();requestAnimationFrame(loop);
+</script></body></html>

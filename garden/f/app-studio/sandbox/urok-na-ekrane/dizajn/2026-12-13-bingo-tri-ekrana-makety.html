@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Classroom Bingo: три пути к редактору слов — макеты</title>
+<style>
+:root{color-scheme:light;--bg:#eceadf;--paper:#fcfbf7;--ink:#1c2722;--ink2:#58665f;--line:#dcdccf;--page:#1f4a40;--or:#e0642a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1500px;margin:0 auto;padding:10px 18px 60px}
+.top{display:flex;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin:0 4px 8px}
+h1{font-size:22px;line-height:1.2;margin:0;letter-spacing:-.01em}
+nav{margin-left:auto;display:flex;gap:4px 16px;flex-wrap:wrap}
+nav a{color:var(--ink2);text-decoration:none;font-size:14px}nav a:hover{color:var(--ink);text-decoration:underline}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 16px 16px;margin:0 0 20px;scroll-margin-top:8px}
+h2{font-size:21px;line-height:1.2;margin:4px 0 4px;letter-spacing:-.01em}h3{font-size:16px;margin:16px 0 8px}
+.lead{margin:0 0 12px;color:var(--ink2);max-width:100ch}.lead b{color:var(--ink)}
+ul.plain{margin:6px 0 0;padding-left:20px}ul.plain li{margin:4px 0}
+.row3{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;gap:8px;align-items:start;margin-top:8px}
+.row3>i{font-style:normal;font-size:26px;color:var(--ink2);align-self:center;text-align:center}
+figure{margin:0;min-width:0}figure a{display:block;border-radius:10px;overflow:hidden;border:1px solid #c9ccc0}
+figure img{display:block;width:100%;height:auto}figcaption{font-size:14px;margin-top:5px}
+figure.one a{display:inline-block;border-radius:8px}figure.one img{width:auto;max-width:100%}
+.who{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#eef2ec;font-size:14.5px}
+.who b{white-space:nowrap}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.pm div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.pm div b{display:block;margin-bottom:2px}
+.pm ul{margin:0;padding-left:18px}.pm li{margin:3px 0}
+table.sv{border-collapse:collapse;width:100%;table-layout:fixed;margin:4px 0 0;font-size:14.5px}
+.sv col.c0{width:17%}
+.sv th,.sv td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+.sv thead th{color:var(--ink2);font-size:13px;font-weight:650;border-top:0;padding-bottom:4px}
+.sv td.n{font-variant-numeric:tabular-nums;font-size:17px}
+.sv td small{display:block;color:var(--ink2);font-size:12.5px;font-weight:500;line-height:1.3;margin-top:2px}
+.sv .best{font-weight:800;color:#1f6b3a}.sv .worse{font-weight:800;color:#a3430f}
+.cv{display:grid;grid-template-columns:110px minmax(0,1fr) minmax(0,1fr);gap:10px 16px;align-items:start}
+.cv>b{padding-top:6px}
+.cv .hd{color:var(--ink2);font-size:13px;font-weight:650}
+.cv figure img.big{width:100%}
+.cv figure .crop{margin-top:6px;border:1px solid #c9ccc0;border-radius:8px;overflow:hidden;display:inline-block;max-width:100%}
+.cv figure .crop img{display:block;width:575px;max-width:100%;height:auto}
+.rule{margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--or);background:#fff6ef;border-radius:0 10px 10px 0;font-size:14.5px}
+.links{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.links a{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:12px;background:#fff;padding:10px 12px}
+.links a:hover{border-color:var(--ink2)}.links b{display:block}.links span{color:var(--ink2);font-size:13.5px}
+.links code{font-size:12px;color:var(--ink2);word-break:break-all}
+.go{display:inline-block;background:var(--page);color:#fff!important;text-decoration:none;border-radius:10px;padding:10px 16px;font-weight:700}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#e7e6da;color:var(--ink2);margin-left:6px;vertical-align:2px}
+@media (max-width:1080px){.row3{grid-template-columns:1fr}.row3>i{display:none}.pm{grid-template-columns:1fr}.cv{grid-template-columns:1fr}.links{grid-template-columns:1fr 1fr}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><main>
+<div class="top"><h1>Classroom Bingo: три пути к редактору слов — макеты</h1>
+<nav><a href="#svod">Сводка</a><a href="#v1">Вариант 1</a><a href="#v2">Вариант 2</a><a href="#v3">Вариант 3</a><a href="#pravka">Правка на карточке</a><a href="#cvet">Цвет кнопки</a><a href="#stend">Стенд</a></nav></div>
+
+<section>
+<p class="lead" style="margin:0">Твой вопрос после v79: у страницы три экрана — обложка, редактор слов, окно карточек. Свой список приносит примерно половина учителей
+(готовые темы ≈ 41 тыс. поисков в месяц ✅, свои списки ≈ 25–35 тыс. 🔶), а дверь в редактор сейчас — маленький чип «✎ Your own» в конце строки Topic.
+Вторую кнопку на обложку ты не хочешь: «мы уже перегружаем». Ниже три макета, где <b>на обложке по-прежнему одна залитая кнопка</b>, и новой кнопки нет.
+Это макеты на стенде, а не версия: <code>classroom-bingo-v80-maket.html</code>, всё щёлкается. Кадры сняты настоящими щелчками, K–2, светлая доска, 1280 × 800.</p>
+</section>
+
+<section id="svod">
+<h2>Сводка: кто сколько щёлкает</h2>
+<p class="lead">Считаю щелчки мыши, набор текста не считаю. Каждую дорожку прошёл настоящими щелчками до кнопки «Download PDF» (планы
+<code>proverka/2026-12-13-bingo-makety-0…3.json</code>, ошибок 0).</p>
+<table class="sv"><colgroup><col class="c0"><col><col><col><col></colgroup>
+<thead><tr><th></th><th>Сейчас (v79)</th><th>1 · «Свой» — это тема</th><th>2 · Слова — дверь</th><th>3 · Редактор вторым для всех</th></tr></thead>
+<tbody>
+<tr><th>Кнопок и полей на обложке</th><td class="n">20</td><td class="n">20<small>после «✎ Your own» — 18: ‹ 🎲 › ≡ уходят, приходят поле и ✨</small></td><td class="n worse">29<small>+ 8 слов и «… 21 words ✎»; ещё 16 клеток карточки открывают редактор</small></td><td class="n">20</td></tr>
+<tr><th>Залитых главных кнопок на обложке</th><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td></tr>
+<tr><th>Свой список → редактор</th><td class="n">1<small>«✎ Your own»</small></td><td class="n">2<small>«✎ Your own» → «Write the words →», но тема или список уже вписаны на обложке</small></td><td class="n">1<small>как сейчас</small></td><td class="n">1<small>«Make the cards →» или «✎ Your own»</small></td></tr>
+<tr><th>Свой список вставлен → слова на карточках</th><td class="n">3<small>Your own → My word list → Put on the cards</small></td><td class="n best">2<small>Your own → вставить на обложке → «Use these 12 words →»</small></td><td class="n">3</td><td class="n">3</td></tr>
+<tr><th>Готовый набор как есть → PDF</th><td class="n">2<small>Make the cards → · Download PDF</small></td><td class="n">2</td><td class="n">2</td><td class="n worse">3<small>Make the cards → · Cards → · Download PDF</small></td></tr>
+<tr><th>Готовый набор, одно слово поправить → PDF</th><td class="n">5<small>Make the cards → · ✎ Edit · плитка · Print the cards → · Download PDF</small></td><td class="n">4<small>Make the cards → · слово на листе · Save · Download PDF</small></td><td class="n best">3<small>слово на карточке обложки · Print the cards → · Download PDF</small></td><td class="n">4<small>Make the cards → · плитка · Cards → · Download PDF</small></td></tr>
+</tbody></table>
+<p class="lead" style="margin-top:10px">Правка слова прямо на листе в окне карточек (раздел <a href="#pravka">ниже</a>) работает во всех трёх вариантах: окно одно и то же.</p>
+</section>
+
+<section id="v1">
+<h2>Вариант 1 · «✎ Your own» — это тема <span class="tag">?m=1</span></h2>
+<p class="lead">Чип «✎ Your own» остаётся в строке Topic, новой кнопки нет. Нажатие не уводит с обложки: обложка меняется на месте. Вместо названия набора —
+поле «Your topic, or paste your words» с ✨ внутри, на колоде пустые клетки и «your words here». Главная кнопка меняет слова и ведёт в редактор:
+«Write the words →», а если вставлен список — «Use these 12 words →». Нажмёшь любую другую тему — обложка становится прежней.</p>
+<div class="row3">
+<figure><a href="kadry/2026-12-13-bingo-makety/1-01-oblozhka.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/1-01-oblozhka.jpg" alt="Обложка как сейчас"></a><figcaption>1. Обложка как сейчас, чип «✎ Your own» в конце строки Topic</figcaption></figure><i>→</i>
+<figure><a href="kadry/2026-12-13-bingo-makety/1-05-svoe-spisok.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/1-05-svoe-spisok.jpg" alt="Свой список на обложке"></a><figcaption>2. Нажат «✎ Your own», в поле вставлены 12 слов; кнопка: «Use these 12 words →». С пустым полем — <a href="kadry/2026-12-13-bingo-makety/1-02-svoe-pusto.jpg" target="_blank">кадр</a>, с темой — <a href="kadry/2026-12-13-bingo-makety/1-03-svoe-tema.jpg" target="_blank">кадр</a></figcaption></figure><i>→</i>
+<figure><a href="kadry/2026-12-13-bingo-makety/1-06-redaktor-spisok.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/1-06-redaktor-spisok.jpg" alt="Редактор со списком"></a><figcaption>3. Редактор: 12 слов уже на карточках. С темой «space» редактор открывается с темой в поле ✨ (<a href="kadry/2026-12-13-bingo-makety/1-04-redaktor-tema.jpg" target="_blank">кадр</a>), ✨ в поле обложки сразу пишет слова (<a href="kadry/2026-12-13-bingo-makety/1-07-redaktor-ii.jpg" target="_blank">кадр</a>)</figcaption></figure>
+</div>
+<p class="who"><b>Кто идёт куда:</b> свой список → редактор за <b>2</b> щелчка, но список уже вписан; на карточках тоже после 2 (сейчас 3) ·
+готовый набор → PDF за <b>2</b> · готовый набор и одно слово → PDF за <b>4</b> (через правку на листе) · кнопок на обложке <b>20</b>, после «✎ Your own» — <b>18</b>.</p>
+<div class="pm"><div><b>Плюс</b><ul><li>Новой кнопки нет; одна кнопка, и её слово говорит, куда она ведёт (правило 15).</li><li>Свой список вставляется прямо на обложке: на карточках за 2 щелчка.</li><li>Пустые клетки колоды показывают, что эту карточку заполняет учитель.</li></ul></div>
+<div><b>Минус</b><ul><li>Дверь та же: маленький чип в конце строки Topic. Кто его не заметит, свой путь не найдёт.</li><li>Обложка на время теряет название набора: набора ещё нет.</li></ul></div></div>
+</section>
+
+<section id="v2">
+<h2>Вариант 2 · Слова — это дверь <span class="tag">?m=2</span></h2>
+<p class="lead">Под названием набора — тихая строка его слов: первые 8 и «… 21 words ✎». Нажал слово или ✎ — открывается редактор, плитка этого слова
+обведена, её окошко открыто. На карточке обложки при наведении на клетку появляется ✎, нажатие на слово открывает редактор на нём. Нажатие на рамку карточки,
+как и сейчас, показывает её крупно. Главная кнопка — «Make the cards →». В окне карточек вместо «Words · 21 words and pictures ✎ Edit» — «21 words ✎ Edit»
+(эта поправка стоит во всех трёх вариантах).</p>
+<div class="row3">
+<figure><a href="kadry/2026-12-13-bingo-makety/2-01-oblozhka.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/2-01-oblozhka.jpg" alt="Обложка со строкой слов"></a><figcaption>1. Обложка: под названием строка слов «bus · car · bike … 21 words ✎»</figcaption></figure><i>→</i>
+<figure><a href="kadry/2026-12-13-bingo-makety/2-02-navedenie.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/2-02-navedenie.jpg" alt="Наведение на клетку"></a><figcaption>2. Курсор на клетке «bike»: рамка и ✎</figcaption></figure><i>→</i>
+<figure><a href="kadry/2026-12-13-bingo-makety/2-03-redaktor-na-slove.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/2-03-redaktor-na-slove.jpg" alt="Редактор на слове"></a><figcaption>3. Редактор: «bike» обведена, окошко слова открыто. Из строки слов — так же (<a href="kadry/2026-12-13-bingo-makety/2-04-redaktor-chip.jpg" target="_blank">кадр «train»</a>)</figcaption></figure>
+</div>
+<p class="who"><b>Кто идёт куда:</b> свой список → редактор за <b>1</b> («✎ Your own», как сейчас) · готовый набор → PDF за <b>2</b> ·
+готовый набор и одно слово → PDF за <b>3</b>: слово на карточке, «Print the cards →», «Download PDF» · кнопок на обложке <b>29</b> (+9), и 16 клеток.</p>
+<div class="pm"><div><b>Плюс</b><ul><li>Слова набора видны до всякого щелчка: учитель сразу видит, что внутри.</li><li>Жест, которого тебе хотелось: нажать на слово и поправить его.</li><li>Самая короткая дорожка «готовый набор, одно слово»: 3 щелчка.</li></ul></div>
+<div><b>Минус</b><ul><li>На обложке на 9 нажимаемых мест больше. Они тихие, но это та перегрузка, которой ты опасаешься.</li><li>Учителю со своим списком не помогает: его дверь — тот же чип.</li><li>Строка забирает высоту: колонка обложки чуть мельчает.</li></ul></div></div>
+</section>
+
+<section id="v3">
+<h2>Вариант 3 · Редактор вторым для всех <span class="tag">?m=3</span></h2>
+<p class="lead">Обложка как сейчас. «Make the cards →» открывает сначала редактор: слова на виду, у редактора своя кнопка «Cards →» в окно карточек.
+Из редактора убран повтор окна карточек: выбор режима, размер, «− 24 cards +», «Print the cards →» и блок «③ Game». Справа остались карточка для примера и «Cards →».
+«← Back to the set» из окна карточек возвращает в редактор.</p>
+<div class="row3">
+<figure><a href="kadry/2026-12-13-bingo-makety/3-01-oblozhka.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/3-01-oblozhka.jpg" alt="Обложка как сейчас"></a><figcaption>1. Обложка — та же, что в v79</figcaption></figure><i>→</i>
+<figure><a href="kadry/2026-12-13-bingo-makety/3-02-redaktor.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/3-02-redaktor.jpg" alt="Редактор только слов"></a><figcaption>2. «Make the cards →» → редактор: только слова, справа карточка и «Cards →»</figcaption></figure><i>→</i>
+<figure><a href="kadry/2026-12-13-bingo-makety/3-03-okno.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/3-03-okno.jpg" alt="Окно карточек"></a><figcaption>3. «Cards →» → окно карточек: «21 words ✎ Edit»</figcaption></figure>
+</div>
+<p class="who"><b>Кто идёт куда:</b> свой список → редактор за <b>1</b> · готовый набор → PDF за <b>3</b> (на один щелчок больше, чем сейчас) ·
+готовый набор и одно слово → PDF за <b>4</b> · кнопок на обложке <b>20</b>.</p>
+<div class="pm"><div><b>Плюс</b><ul><li>Обложка не меняется совсем.</li><li>Половина со своими словами и все, кто хочет проверить слова, попадают в редактор, никого не ищут.</li><li>Редактор становится проще: одно дело — слова.</li></ul></div>
+<div><b>Минус</b><ul><li>Кто берёт готовый набор как есть, щёлкает на один раз больше.</li><li>Play из редактора ушёл: он в окне карточек (No printer и после скачивания).</li></ul></div></div>
+</section>
+
+<section id="pravka">
+<h2>Правка прямо на карточке <span class="tag">во всех трёх вариантах</span></h2>
+<p class="lead">Твоё желание из прохода: в окне карточек нажать на саму карточку и поправить слово там же. Наведение на клетку — ✎. Нажатие на слово открывает
+окошко прямо на клетке: слово (и картинка) в поле, «on 15 of 24 cards», «Save», «✕ Remove from the set» и тихая ссылка «All 21 words ✎» в редактор.
+Правка меняет слово в наборе, поэтому меняются все карточки, где оно есть. После Save лист перерисовывается, новое слово на нём вспыхивает рамкой.
+Нажатие на карточку мимо клеток работает как раньше: лист открывается крупно.</p>
+<div class="row3">
+<figure><a href="kadry/2026-12-13-bingo-makety/p-01-do.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/p-01-do.jpg" alt="До"></a><figcaption>1. До: One page, курсор на «bike» — рамка и ✎</figcaption></figure><i>→</i>
+<figure><a href="kadry/2026-12-13-bingo-makety/p-02-okno.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/p-02-okno.jpg" alt="Окошко"></a><figcaption>2. Нажатие: окошко на клетке, слово выделено — можно сразу печатать</figcaption></figure><i>→</i>
+<figure><a href="kadry/2026-12-13-bingo-makety/p-03-posle.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/p-03-posle.jpg" alt="После"></a><figcaption>3. После Save: «kite» на месте «bike» на всех 15 карточках, на листе вспыхнула рамка</figcaption></figure>
+</div>
+<div class="row3">
+<figure><a href="kadry/2026-12-13-bingo-makety/p-04-vse-listy.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/p-04-vse-listy.jpg" alt="All pages"></a><figcaption>4. В All pages тоже: нажатие на слово листа открывает окошко, мимо слов — лист крупно</figcaption></figure><i></i>
+<figure><a href="kadry/2026-12-13-bingo-makety/p-05-ubrano.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/p-05-ubrano.jpg" alt="Убрано"></a><figcaption>5. «✕ Remove from the set»: 20 слов, 14 листов; карточки раскладываются заново (как при «Remove» в редакторе)</figcaption></figure><i></i>
+<figure><a href="kadry/2026-12-13-bingo-makety/p-07-6-12.jpg" target="_blank"><img src="kadry/2026-12-13-bingo-makety/p-07-6-12.jpg" alt="6–12"></a><figcaption>6. Набор с подсказками (6–12, Fraction bingo): в окошке и ответ, и подсказка «Clue». Ссылка «All … words ✎» открывает редактор на этом слове (<a href="kadry/2026-12-13-bingo-makety/p-06-vse-slova.jpg" target="_blank">кадр со словом «car»</a>)</figcaption></figure>
+</div>
+<h3>Строка слов в окне карточек, 1 : 1</h3>
+<div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-end">
+<figure class="one"><a href="kadry/2026-12-13-bingo-makety/0-05-words-row.png" target="_blank"><img src="kadry/2026-12-13-bingo-makety/0-05-words-row.png" width="360" height="48" alt="Сейчас"></a><figcaption>Сейчас: «Words · 30 words and pictures ✎ Edit»</figcaption></figure>
+<figure class="one"><a href="kadry/2026-12-13-bingo-makety/2-05-21-words.png" target="_blank"><img src="kadry/2026-12-13-bingo-makety/2-05-21-words.png" width="360" height="48" alt="Макет"></a><figcaption>Макет: «21 words ✎ Edit»</figcaption></figure>
+</div>
+<p class="who">Заметно на кадре 3: после первой правки готовый набор становится твоим списком — значок в заголовке карточки меняется на ☆, внизу «My word list».
+Так же делает и v79 при любой правке в редакторе; в макете это не менял.</p>
+</section>
+
+<section id="cvet">
+<h2>Цвет главной кнопки <span class="tag">?cta=orange / dark</span></h2>
+<p class="lead">Твоя мысль: на K–2 и 3–5 обложка пёстрая (буквы BINGO разноцветные, карточки цветные), и оранжевая кнопка теряется. Предложение — тёмно-зелёная,
+как залитые выбранные чипы, на светлой доске, и белая на тёмной. Слева оранжевая, как сейчас, справа тёмная. Под каждой обложкой — участок кнопки 1 : 1.
+Обложки сняты в «Сейчас» (?m=0), чтобы смотреть только на цвет. Оранжевая ✨ (контур) не меняется.</p>
+<div class="cv">
+<span></span><span class="hd">Оранжевая (сейчас)</span><span class="hd">Тёмная</span>
+<b>K–2</b>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-k2-svet-orange.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-k2-svet-orange.jpg" alt=""></a><span class="crop"><img src="kadry/2026-12-13-bingo-makety/c-k2-svet-orange-knopka.png" width="575" height="102" alt=""></span></figure>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-k2-svet-dark.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-k2-svet-dark.jpg" alt=""></a><span class="crop"><img src="kadry/2026-12-13-bingo-makety/c-k2-svet-dark-knopka.png" width="575" height="102" alt=""></span></figure>
+<b>3–5</b>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-35-svet-orange.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-35-svet-orange.jpg" alt=""></a><span class="crop"><img src="kadry/2026-12-13-bingo-makety/c-35-svet-orange-knopka.png" width="575" height="99" alt=""></span></figure>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-35-svet-dark.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-35-svet-dark.jpg" alt=""></a><span class="crop"><img src="kadry/2026-12-13-bingo-makety/c-35-svet-dark-knopka.png" width="575" height="99" alt=""></span></figure>
+<b>6–12</b>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-612-svet-orange.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-612-svet-orange.jpg" alt=""></a><span class="crop"><img src="kadry/2026-12-13-bingo-makety/c-612-svet-orange-knopka.png" width="575" height="99" alt=""></span></figure>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-612-svet-dark.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-612-svet-dark.jpg" alt=""></a><span class="crop"><img src="kadry/2026-12-13-bingo-makety/c-612-svet-dark-knopka.png" width="575" height="99" alt=""></span></figure>
+<b>K–2, тёмная доска</b>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-k2-temn-orange.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-k2-temn-orange.jpg" alt=""></a><span class="crop"><img src="kadry/2026-12-13-bingo-makety/c-k2-temn-orange-knopka.png" width="575" height="102" alt=""></span></figure>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-k2-temn-dark.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-k2-temn-dark.jpg" alt=""></a><span class="crop"><img src="kadry/2026-12-13-bingo-makety/c-k2-temn-dark-knopka.png" width="575" height="102" alt=""></span></figure>
+<b>Два других экрана, тёмная</b>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-okno-dark.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-okno-dark.jpg" alt=""></a><figcaption>Окно карточек: «Download PDF» тёмная</figcaption></figure>
+<figure><a href="kadry/2026-12-13-bingo-makety/c-mejker-dark.jpg" target="_blank"><img class="big" src="kadry/2026-12-13-bingo-makety/c-mejker-dark.jpg" alt=""></a><figcaption>Редактор: «Print the cards →» тёмная</figcaption></figure>
+</div>
+<p class="rule"><b>Это смена мастер-дизайна, не одной страницы.</b> Правило 30 в <code>OBSHCHIE-PRAVILA.md</code> (твоё слово, 02.12): «Залитая оранжевая кнопка
+на экране одна — главное действие»; оранжевый значит ✨ или главное действие. Тёмная кнопка меняет это правило на всех страницах сайта, поэтому только по твоему слову;
+в макете она переключается адресом. Что видно на кадрах: тёмная кнопка того же цвета, что выбранные чипы K–2 и Pictures. Она крупнее и с тенью,
+но цвет «выбрано» и цвет «главное действие» становятся одним.</p>
+</section>
+
+<section id="stend">
+<h2>Стенд</h2>
+<p class="lead">Сервер 8791. В правом нижнем углу стенда переключатель «Variant Now · 1 · 2 · 3 · Button orange / dark»: он перезагружает страницу с новым адресом,
+набор и настройки остаются. ✨ на стенде настоящий, как в v79: нажмёшь ✨ — уйдёт запрос.</p>
+<div class="links">
+<a href="../classroom-bingo-v80-maket.html?m=0&amp;cta=orange" target="_blank"><b>Сейчас</b><span>v79 как есть, для сравнения</span><br><code>…/classroom-bingo-v80-maket.html?m=0</code></a>
+<a href="../classroom-bingo-v80-maket.html?m=1&amp;cta=orange" target="_blank"><b>Вариант 1</b><span>«✎ Your own» — это тема</span><br><code>…?m=1</code></a>
+<a href="../classroom-bingo-v80-maket.html?m=2&amp;cta=orange" target="_blank"><b>Вариант 2</b><span>Слова — это дверь</span><br><code>…?m=2</code></a>
+<a href="../classroom-bingo-v80-maket.html?m=3&amp;cta=orange" target="_blank"><b>Вариант 3</b><span>Редактор вторым для всех</span><br><code>…?m=3</code></a>
+<a href="../classroom-bingo-v80-maket.html?m=0&amp;cta=dark" target="_blank"><b>Тёмная кнопка</b><span>на обложке как сейчас</span><br><code>…?m=0&amp;cta=dark</code></a>
+<a href="../classroom-bingo-v80-maket.html?m=1&amp;cta=dark" target="_blank"><b>1 + тёмная</b><span></span><br><code>…?m=1&amp;cta=dark</code></a>
+<a href="../classroom-bingo-v80-maket.html?m=2&amp;cta=dark" target="_blank"><b>2 + тёмная</b><span></span><br><code>…?m=2&amp;cta=dark</code></a>
+<a href="../classroom-bingo-v80-maket.html?m=3&amp;cta=dark" target="_blank"><b>3 + тёмная</b><span></span><br><code>…?m=3&amp;cta=dark</code></a>
+</div>
+<h3>Чего макет не делает</h3>
+<ul class="plain">
+<li>Это не версия: README, реестр и журнал не тронуты, v79 не изменён. Сборка: <code>python3 sborka/sobrat_bingo_v80_maket.py</code> (слой <code>sborka/bingo_v80_maket_sloj.js</code>).</li>
+<li>Окошко правки на листе работает в режиме Words printed. В Students write на листах пустые сетки, слов нет, окошка нет.</li>
+<li>✎ при наведении только для мыши; на планшете нажатие на слово работает, подсказки ✎ нет.</li>
+<li>Не проверял телефон и 1024 / 1440 — только 1280 × 800 в Chrome; Safari — один кадр этой страницы и один кадр стенда.</li>
+</ul>
+</section>
+</main></body></html>

@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" font-family="-apple-system, 'Segoe UI', Helvetica, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#8a8a99"/>
+    </marker>
+    <marker id="aRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#EA4C3A"/>
+    </marker>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="180%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.10"/>
+    </filter>
+    <path id="thumb" d="M7 10v12M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/>
+  </defs>
+
+  <rect x="0" y="0" width="920" height="380" fill="#ffffff"/>
+
+  <text x="34" y="40" fill="#1a1a1a" font-size="19" font-weight="600">ExportGPT — the rating ask, and where “Not now” goes</text>
+  <text x="34" y="62" fill="#8a8a99" font-size="12.5">When it appears does not change. Only the way out stops being a guess.</text>
+
+  <text x="365" y="122" fill="#6e6e80" font-size="11.5" text-anchor="middle">the Export button itself is taken over — nothing exports until you deal with it</text>
+
+  <!-- ── СОСТОЯНИЕ: Export ──────────────────────────────────────── -->
+  <rect x="30" y="150" width="120" height="40" rx="11" fill="#fff" stroke="#e3e3e8" filter="url(#sh)"/>
+  <text x="90" y="175" fill="#1a1a1a" font-size="13" font-weight="600" text-anchor="middle">Export</text>
+
+  <!-- ── СОСТОЯНИЕ: лицо «Rate us» ──────────────────────────────── -->
+  <path d="M158 170 H 292" stroke="#8a8a99" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="225" y="160" fill="#6e6e80" font-size="11" text-anchor="middle">2nd successful export</text>
+  <text x="225" y="187" fill="#a0a0ad" font-size="10.5" text-anchor="middle">and not rated yet</text>
+
+  <rect x="300" y="150" width="130" height="40" rx="11" fill="#fff" stroke="#e3e3e8" filter="url(#sh)"/>
+  <g transform="translate(329 161) scale(0.62)" fill="none" stroke="#EA4C3A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <use href="#thumb"/>
+  </g>
+  <text x="382" y="175" fill="#1a1a1a" font-size="13" font-weight="600" text-anchor="middle">Rate us</text>
+
+  <!-- ── СОСТОЯНИЕ: дропдаун ────────────────────────────────────── -->
+  <path d="M365 194 V 219" stroke="#8a8a99" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="376" y="212" fill="#6e6e80" font-size="11">click</text>
+
+  <rect x="300" y="225" width="130" height="70" rx="12" fill="#fff" stroke="#e3e3e8" filter="url(#sh)"/>
+  <g fill="#d6d6d6" font-size="20" text-anchor="middle">
+    <text x="365" y="257">★ ★ ★ ★ ★</text>
+  </g>
+  <text x="365" y="281" fill="#a0a0ad" font-size="11" text-anchor="middle">Not now</text>
+  <path d="M436 277 H 452" stroke="#EA4C3A" stroke-width="1.2"/>
+  <text x="458" y="281" fill="#EA4C3A" font-size="11" font-weight="600">new in 1.1.5</text>
+
+  <!-- ── ИСХОД: оценка поставлена ───────────────────────────────── -->
+  <path d="M434 243 C 490 232, 520 210, 558 190" stroke="#8a8a99" stroke-width="1.4" fill="none" marker-end="url(#a)"/>
+  <text x="494" y="250" fill="#6e6e80" font-size="11">a star tapped</text>
+
+  <rect x="568" y="124" width="322" height="108" rx="12" fill="#fbfbfc" stroke="#e3e3e8"/>
+  <text x="590" y="150" fill="#1a1a1a" font-size="13" font-weight="600">rated — never asked again</text>
+  <g font-size="12">
+    <text x="590" y="176" fill="#EA4C3A">★★★★</text><text x="642" y="176" fill="#4a4a57">→ store reviews</text>
+    <text x="590" y="199" fill="#c9c9d1">★★</text><text x="642" y="199" fill="#4a4a57">→ our own form, not the store</text>
+  </g>
+  <text x="590" y="221" fill="#a0a0ad" font-size="10.5">flag set on the tap — a left review is not something we can see</text>
+
+  <!-- ── ИСХОД: сброс → возврат ─────────────────────────────────── -->
+  <path d="M296 268 C 226 268, 150 244, 98 196" stroke="#8a8a99" stroke-width="1.4" fill="none" stroke-dasharray="5 4" marker-end="url(#a)"/>
+  <text x="34" y="326" fill="#4a4a57" font-size="11.5">“Not now” · click outside · Esc</text>
+  <text x="34" y="344" fill="#8a8a99" font-size="11.5">→ Export is back, and the ask returns after the next export</text>
+  <text x="34" y="364" fill="#a0a0ad" font-size="10.5">all three do the same thing; only the first one is visible</text>
+</svg>

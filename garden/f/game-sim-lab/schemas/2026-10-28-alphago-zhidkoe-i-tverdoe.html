@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AlphaGo: жидкое и твёрдое</title>
+<!-- схема для автора, 28.10: как в AlphaGo сочетаются нейросеть (жидкое) и правила с перебором (твёрдое); ликбез — remeslo/likbez/06-alphago-zhidkoe-i-tverdoe.md -->
+<style>
+:root{--ink:#111;--g:#555;--g2:#8a8a8a;--hair:#e2e2e2;--red:#e30613}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:13px/1.38 'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+.cap{font-size:10px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+header{margin:0 24px;padding:10px 0 8px;border-bottom:4px solid var(--ink);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+h1{font-size:24px;line-height:1.08;margin:4px 0 4px;font-weight:700;letter-spacing:-.4px}
+.for{font-size:13px;color:var(--g);max-width:900px}
+.right{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px;color:var(--g);font-size:12px}
+.seg{display:flex}
+button{font:inherit;font-size:12.5px;background:#fff;color:var(--ink);border:1px solid var(--ink);padding:4px 10px;cursor:pointer;border-radius:0}
+.seg button+button{border-left:none}
+button:hover{background:#f2f2f2}
+button.on{background:var(--ink);color:#fff}
+main{flex:1;min-height:0;margin:6px 24px 0}
+main svg{width:100%;height:100%;display:block}
+footer{margin:0 24px 10px;border-top:1px solid var(--ink);padding-top:5px;font-size:12px;color:var(--g)}
+footer b{color:var(--ink)}
+text{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif}
+.t{font-size:14px;font-weight:700;fill:#111}
+.sm{font-size:11.5px;fill:#555}
+.n{fill:#e30613;font-weight:700}
+.solid{fill:#fff;stroke:#111;stroke-width:1.6}
+.liquid{fill:#ececec;stroke:none}
+.arr{stroke:#111;stroke-width:1.5;fill:none}
+[data-k]{cursor:help}
+[data-k]:hover .solid{stroke:#e30613}
+[data-k]:hover .liquid{fill:#e4e4e4}
+.y2016,.y2017{transition:opacity .2s}
+.hidden{display:none}
+#tip{position:fixed;z-index:9;max-width:400px;background:#fff;border:1px solid var(--ink);padding:7px 9px 8px;font-size:12px;line-height:1.4;pointer-events:none;display:none}
+#tip .s{color:var(--g);font-size:11px;margin-top:5px;border-top:1px solid var(--hair);padding-top:4px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div>
+    <div class="cap">Worlds · ум существа · 28.10</div>
+    <h1>AlphaGo: жидкое и твёрдое в одной петле</h1>
+    <div class="for">Твёрдое — правила и перебор: точно, но слепо. Жидкое — нейросеть: чутьё из опыта, быстро, но с ошибками. Поиск выбирает ход лучше сырой сети, сеть учится повторять поиск и угадывать победителя, которого считают правила, — и оба растут. Наведи на часть — что это и откуда.</div>
+  </div>
+  <div class="right">
+    <span>▭ твёрдое — правила и алгоритм · <span style="display:inline-block;width:18px;height:10px;background:#ececec;border-radius:6px;vertical-align:-1px"></span> жидкое — сеть</span>
+    <div class="seg" data-k="seg"><button id="b16" class="on">AlphaGo, 2016</button><button id="b17">AlphaGo Zero, 2017</button></div>
+  </div>
+</header>
+<main>
+<svg id="s" viewBox="0 0 1392 630" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Петля AlphaGo: сеть, поиск по дереву, партия, правила, учёба">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="#111" stroke-width="1.5"/></marker></defs>
+
+  <!-- 1 сеть — жидкое -->
+  <g data-k="set">
+    <path class="liquid" d="M520 82 C520 40 600 26 696 28 C796 26 876 40 876 82 C876 124 800 140 696 138 C594 140 520 124 520 82 Z"/>
+    <text class="t" x="696" y="52" text-anchor="middle">1 · сеть — чутьё</text>
+    <g data-k="policy">
+      <rect x="560" y="62" width="120" height="66" fill="transparent"/>
+      <circle cx="586" cy="96" r="9" fill="#111" opacity=".55"/><circle cx="610" cy="86" r="6" fill="#111" opacity=".4"/><circle cx="598" cy="112" r="4" fill="#111" opacity=".3"/><circle cx="624" cy="106" r="3" fill="#111" opacity=".25"/>
+      <text x="640" y="92" class="sm">куда</text><text x="640" y="106" class="sm">ходить</text>
+    </g>
+    <g data-k="value">
+      <rect x="712" y="62" width="130" height="66" fill="transparent"/>
+      <rect x="722" y="70" width="12" height="50" fill="#fff" stroke="#111"/><rect x="722" y="88" width="12" height="32" fill="#111"/>
+      <text x="744" y="92" class="sm">кто</text><text x="744" y="106" class="sm">выигрывает</text>
+    </g>
+  </g>
+
+  <!-- внешний вход 2016: партии людей -->
+  <g class="y2016" data-k="lyudi">
+    <rect x="150" y="40" width="250" height="78" fill="transparent"/>
+    <path d="M168 54 h44 v52 h-44 z M212 54 h44 v52 h-44 z" class="solid"/>
+    <text x="270" y="70" class="sm"><tspan class="n">30 млн</tspan> ходов людей</text>
+    <text x="270" y="86" class="sm">угадывает ход</text>
+    <text x="270" y="102" class="sm">человека в <tspan class="n">57%</tspan></text>
+    <path class="arr" d="M386 82 L512 82" marker-end="url(#ah)"/>
+  </g>
+  <g class="y2017 hidden" data-k="zero">
+    <rect x="150" y="40" width="360" height="78" fill="transparent"/>
+    <text x="172" y="76" font-size="30" font-weight="700" fill="#e30613">0</text>
+    <text x="200" y="70" class="sm">партий людей —</text>
+    <text x="200" y="86" class="sm">только правила</text>
+    <text x="200" y="102" class="sm">и игра с собой</text>
+  </g>
+
+  <!-- 2 поиск — твёрдое -->
+  <g data-k="poisk">
+    <rect class="solid" x="960" y="196" width="300" height="270"/>
+    <text class="t" x="976" y="222">2 · поиск по дереву</text>
+    <text class="sm" x="976" y="238">перебор ходов вперёд</text>
+    <g stroke="#111" fill="none">
+      <path d="M1000 340 L1080 280" stroke-width="1.2"/><path d="M1000 340 L1080 340" stroke-width="3.4"/><path d="M1000 340 L1080 400" stroke-width="1.2"/>
+      <path d="M1080 280 L1160 262 M1080 280 L1160 298" stroke-width="1"/>
+      <path d="M1080 340 L1160 322" stroke-width="2.6"/><path d="M1080 340 L1160 358" stroke-width="1.2"/>
+      <path d="M1080 400 L1160 384 M1080 400 L1160 418" stroke-width="1"/>
+    </g>
+    <g fill="#fff" stroke="#111" stroke-width="1.4">
+      <circle cx="1000" cy="340" r="7"/><circle cx="1080" cy="280" r="5"/><circle cx="1080" cy="340" r="6"/><circle cx="1080" cy="400" r="5"/>
+      <circle cx="1160" cy="262" r="4"/><circle cx="1160" cy="298" r="4"/><circle cx="1160" cy="322" r="4"/><circle cx="1160" cy="358" r="4"/><circle cx="1160" cy="384" r="4"/><circle cx="1160" cy="418" r="4"/>
+    </g>
+    <g fill="#ececec">
+      <rect x="1176" y="256" width="40" height="10"/><rect x="1176" y="292" width="22" height="10"/><rect x="1176" y="316" width="52" height="10"/><rect x="1176" y="352" width="30" height="10"/><rect x="1176" y="378" width="16" height="10"/><rect x="1176" y="412" width="26" height="10"/>
+    </g>
+    <text class="sm" x="976" y="452">толще ветка — чаще её смотрели</text>
+  </g>
+  <g data-k="sovet">
+    <path class="arr" d="M876 92 C960 100 1060 140 1100 192" marker-end="url(#ah)"/>
+    <path d="M876 92 C960 100 1060 140 1100 192" stroke="transparent" stroke-width="16" fill="none"/>
+    <text class="sm" x="1046" y="112">ширина: смотреть советованные ходы</text>
+    <text class="sm" x="1068" y="128">глубина: оценка вместо доигрывания</text>
+  </g>
+
+  <!-- доска — партия с самим собой -->
+  <g data-k="doska">
+    <rect x="546" y="180" width="300" height="300" fill="#fff" stroke="#111" stroke-width="2"/>
+    <g id="grid" stroke="#111" stroke-width=".7"></g>
+    <g id="stones"></g>
+    <text class="t" x="546" y="172">3 · партия с самим собой</text>
+  </g>
+  <g data-k="hod">
+    <path class="arr" d="M960 330 L852 330" marker-end="url(#ah)"/>
+    <path d="M960 330 L852 330" stroke="transparent" stroke-width="16"/>
+    <text class="sm" x="906" y="318" text-anchor="middle">ход</text>
+  </g>
+  <g data-k="vybor">
+    <circle id="pick" r="10" fill="none" stroke="#e30613" stroke-width="2.2"/>
+    <circle id="top" r="11" fill="#111" opacity=".22"/>
+  </g>
+
+  <!-- 4 правила — твёрдое -->
+  <g data-k="pravila">
+    <rect class="solid" x="546" y="530" width="300" height="70"/>
+    <text class="t" x="562" y="556">4 · правила го — судья</text>
+    <text class="sm" x="562" y="574">в конце партии счёт решает,</text>
+    <text class="sm" x="562" y="589">кто выиграл на самом деле</text>
+  </g>
+  <g data-k="dograna"><path class="arr" d="M696 484 L696 526" marker-end="url(#ah)"/><text class="sm" x="706" y="510">партия доиграна</text></g>
+
+  <!-- 5 учёба -->
+  <g data-k="ucheba">
+    <rect class="solid" x="120" y="262" width="320" height="120"/>
+    <text class="t" x="136" y="288">5 · учёба</text>
+    <text class="sm" x="136" y="306">сеть подкручивают, чтобы она</text>
+    <text class="sm" x="136" y="321">— повторяла выбор поиска (куда ходить)</text>
+    <text class="sm" x="136" y="336">— угадывала победителя, которого</text>
+    <text class="sm" x="136" y="351">посчитали правила (кто выигрывает)</text>
+  </g>
+  <g data-k="zapis"><path class="arr" d="M542 330 L444 330" marker-end="url(#ah)"/><text class="sm" x="493" y="318" text-anchor="middle">позиции и</text><text class="sm" x="493" y="348" text-anchor="middle">выбор поиска</text></g>
+  <g data-k="pobeditel"><path class="arr" d="M546 566 C420 566 300 520 282 388" marker-end="url(#ah)"/><text class="sm" x="330" y="560">кто выиграл</text></g>
+  <g data-k="nazad"><path class="arr" d="M280 258 C280 170 400 90 514 86" marker-end="url(#ah)" stroke-dasharray="none"/><text class="sm" x="276" y="196" text-anchor="end">сеть стала лучше →</text><text class="sm" x="276" y="211" text-anchor="end">поиск сильнее → партии лучше</text></g>
+
+  <!-- итог -->
+  <g class="y2016" data-k="itog16">
+    <rect x="960" y="500" width="300" height="100" fill="transparent"/>
+    <text x="960" y="530" font-size="26" font-weight="700" fill="#e30613">99,8%</text>
+    <text x="1062" y="528" class="sm">побед над другими программами</text>
+    <text x="960" y="572" font-size="26" font-weight="700" fill="#e30613">5:0</text>
+    <text x="1012" y="570" class="sm">чемпиону Европы по го</text>
+  </g>
+  <g class="y2017 hidden" data-k="itog17">
+    <rect x="960" y="500" width="300" height="100" fill="transparent"/>
+    <text x="960" y="546" font-size="34" font-weight="700" fill="#e30613">100:0</text>
+    <text x="1062" y="534" class="sm">против прежнего AlphaGo,</text>
+    <text x="1062" y="550" class="sm">без единой партии людей</text>
+  </g>
+</svg>
+</main>
+<footer data-k="nashi"><b>Для наших существ:</b> твёрдое — тело, правила мира и судья; жидкое — чутьё, которое растят их же ощущения (у музыкантов — таблица ожиданий, маленькая «ценность» без нейросети). Кто выиграл, решают правила, сеть только советует — наш закон 4: ИИ не судья при жизни.</footer>
+<div id="tip"></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const grid = document.getElementById('grid'), stones = document.getElementById('stones');
+const P = i => 546 + i * 300 / 18;
+const Y = i => 180 + i * 300 / 18;
+for (let i = 0; i < 19; i++) grid.insertAdjacentHTML('beforeend', `<line x1="${P(0)}" y1="${Y(i)}" x2="${P(18)}" y2="${Y(i)}"/><line x1="${P(i)}" y1="${Y(0)}" x2="${P(i)}" y2="${Y(18)}"/>`);
+[[3,3],[3,9],[3,15],[9,3],[9,9],[9,15],[15,3],[15,9],[15,15]].forEach(([c,r]) => grid.insertAdjacentHTML('beforeend', `<circle cx="${P(c)}" cy="${Y(r)}" r="2.2" fill="#111" stroke="none"/>`));
+const B = [[3,15],[15,3],[15,15],[5,16],[9,3],[16,13],[2,12]], W = [[3,3],[16,9],[13,16],[14,2],[3,9],[16,16]];
+B.forEach(([c,r]) => stones.insertAdjacentHTML('beforeend', `<circle cx="${P(c)}" cy="${Y(r)}" r="7.4" fill="#111"/>`));
+W.forEach(([c,r]) => stones.insertAdjacentHTML('beforeend', `<circle cx="${P(c)}" cy="${Y(r)}" r="7.4" fill="#fff" stroke="#111" stroke-width="1.3"/>`));
+// совет сети (самый крупный) и выбор поиска (красное кольцо) — для примера
+document.getElementById('top').setAttribute('cx', P(9)); document.getElementById('top').setAttribute('cy', Y(15));
+document.getElementById('pick').setAttribute('cx', P(13)); document.getElementById('pick').setAttribute('cy', Y(13));
+[[9,15,11,.22],[13,13,8,.18],[6,9,6,.14],[10,9,5,.12]].slice(1).forEach(([c,r,rad,o]) => stones.insertAdjacentHTML('beforeend', `<circle cx="${P(c)}" cy="${Y(r)}" r="${rad}" fill="#111" opacity="${o}"/>`));
+
+const S16 = 'Silver и др., «Mastering the game of Go with deep neural networks and tree search», Nature 529, 2016 ✅ (аннотация)';
+const S17 = 'Silver и др., «Mastering the game of Go without human knowledge», Nature 550, 2017 ✅ (аннотация)';
+const T = {
+  seg: ['Две версии одной петли. AlphaGo (2016) начинал с партий людей, потом играл с собой. AlphaGo Zero (2017) — только правила и игра с собой.', S16 + ' · ' + S17],
+  set: ['Сеть — жидкое: чутьё, выученное из опыта. Два ответа: какие ходы стоит смотреть (policy, политика) и кто выиграет из этой позиции (value, ценность). В 2016 это две сети, в Zero — одна сеть с двумя ответами.', S16 + ' · ' + S17],
+  policy: ['Политика: у каждого пустого пункта — сколько стоит туда смотреть. Крупнее круг — сильнее совет. Отвечает сразу, без расчёта — поэтому может ошибаться.', S16],
+  value: ['Ценность: одним числом — насколько хороша позиция для того, чей ход; по сути, кто выиграет. Тоже без расчёта, на глаз.', S16],
+  lyudi: ['AlphaGo 2016 сначала учился у людей: политика выучила 30 млн ходов из партий сильных игроков и угадывала ход человека в 57% случаев (прежний рекорд — 44%). Потом — игра с собой.', 'числа — по пересказу DeepMind и обзоров 🔶; учёба на партиях людей и игра с собой — ' + S16],
+  zero: ['AlphaGo Zero: ни одной партии людей — только правила го и игра с собой. Сеть с нуля, всё остальное делает петля.', S17],
+  poisk: ['Поиск по дереву (Monte Carlo tree search) — твёрдое: алгоритм перебирает ходы вперёд. Без сети он тонет: в го слишком много ходов. Сеть сужает ширину (смотреть только советованные ходы) и глубину (оценить позицию, а не доигрывать до конца). Поиск выбирает ход лучше сырого совета сети.', S16 + '; «поиск улучшает выбор сети» — ' + S17 + '; про ширину и глубину — пересказ 🔶'],
+  sovet: ['Сеть советует поиску: куда смотреть (ширина перебора) и чья позиция лучше (глубина — оценка вместо доигрывания).', 'пересказ устройства 🔶 по ' + S16],
+  doska: ['Партия с самим собой: обе стороны играет та же система. Каждая позиция и выбор поиска записываются, в конце правила считают победителя. Позиция на доске — для примера.', S17],
+  hod: ['Ход, который выбрал поиск, а не сырая сеть.', S17],
+  vybor: ['Для примера: серый круг — ход, который сеть советовала сильнее всего; красное кольцо — ход, который выбрал поиск, посчитав вперёд. Где они расходятся, сети есть чему учиться.', 'иллюстрация 🔶'],
+  pravila: ['Правила го — твёрдое и единственный судья: в конце партии счёт решает, кто выиграл. Сеть победителя только угадывает. Без этой правды учиться было бы не у чего.', S17],
+  dograna: ['Партия доиграна до конца по правилам.', S17],
+  ucheba: ['Учёба — алгоритм, который подкручивает числа сети: повторять выбор поиска и угадывать победителя, которого посчитали правила. Лучше сеть → сильнее поиск → лучше партии → точнее учёба.', S17 + ': «trained to predict AlphaGo\'s own move selections and also the winner»'],
+  zapis: ['Учёба берёт из партии позиции и то, что выбрал в них поиск.', S17],
+  pobeditel: ['И победителя, которого посчитали правила.', S17],
+  nazad: ['Новая сеть идёт в следующие партии — круг замыкается. Так AlphaGo Zero вырос с нуля.', S17],
+  itog16: ['AlphaGo 2016: 99,8% побед над другими программами для го; чемпиона Европы обыграл 5:0.', S16],
+  itog17: ['AlphaGo Zero: 100:0 против прежнего AlphaGo, который побеждал чемпионов, — без единой партии людей.', S17],
+  nashi: ['Наш закон 4 живых миров: «ИИ — автор при рождении, не судья при жизни»; исход считает мир. У музыкантов таблица ожиданий — маленькая «ценность»: её растят их же ощущения, без нейросети. Чего у нас нет — поиска: никто не «представляет» следующие такты.', 'remeslo/zhivye-miry.md · igrushki/muzykanty/NOTES.md · ликбез 06']
+};
+function mode(z){
+  document.querySelectorAll('.y2016').forEach(e => e.classList.toggle('hidden', z));
+  document.querySelectorAll('.y2017').forEach(e => e.classList.toggle('hidden', !z));
+  document.getElementById('b16').classList.toggle('on', !z); document.getElementById('b17').classList.toggle('on', z);
+}
+document.getElementById('b16').onclick = () => mode(false);
+document.getElementById('b17').onclick = () => mode(true);
+const tip = document.getElementById('tip');
+function place(e){
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 16;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+document.addEventListener('mousemove', e => {
+  const el = e.target.closest && e.target.closest('[data-k]');
+  const d = el && T[el.getAttribute('data-k')];
+  if (!d) { tip.style.display = 'none'; return; }
+  tip.innerHTML = '<div>' + d[0] + '</div><div class="s">' + d[1] + '</div>';
+  tip.style.display = 'block'; place(e);
+});
+document.addEventListener('mouseleave', () => { tip.style.display = 'none'; });
+</script>
+</body>
+</html>

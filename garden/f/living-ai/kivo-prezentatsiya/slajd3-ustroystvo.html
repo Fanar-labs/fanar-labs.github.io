@@ -1,0 +1,53 @@
+<!doctype html><html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Слайд 3 — Как устроено и что проверим</title>
+<style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3ec;font-family:Arial,Helvetica,sans-serif;color:#1f2933}
+.slide{width:1280px;height:720px;position:relative;overflow:hidden;background:#f7f3ec}
+.abs{position:absolute}
+.h{left:48px;top:30px;font-size:30px;font-weight:700}
+.h span{color:#2f6f5e}
+.col{font-size:13px;font-weight:700;letter-spacing:1.5px;color:#2f6f5e;text-transform:uppercase}
+.box{position:absolute;background:#fff;border:1.5px solid #d6cfc2;border-radius:14px;padding:12px 14px;box-shadow:0 3px 10px rgba(30,40,50,.06)}
+.box h4{margin:0 0 5px;font-size:17px;color:#1f2933}
+.box p{margin:0;font-size:14.5px;line-height:1.38;color:#3a4650}
+.if{top:120px;width:170px;height:112px;text-align:center}
+.if h4{font-size:16px}
+.core{left:48px;top:276px;width:600px;height:238px;background:#e4f0eb;border:2px solid #2f6f5e;border-radius:18px}
+.core .t{position:absolute;left:18px;top:12px;font-size:15px;font-weight:700;color:#1f4f43;letter-spacing:.5px}
+.cb{top:44px;width:276px;height:84px}
+.base{left:48px;top:542px;width:600px;height:96px;background:#fff6d1;border-color:#d9a900}
+.base h4{color:#5c4400}
+.road .step{position:absolute;left:700px;width:532px;padding:12px 16px 12px 58px}
+.step .num{position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;background:#1f4f43;color:#fff;font-size:15px;font-weight:700;line-height:32px;text-align:center}
+.step.done .num{background:#2f6f5e}
+.why{left:700px;top:486px;width:532px;height:92px;padding:12px 16px;background:#fff;border:1.5px dashed #9aa3ab}
+.foot{left:48px;top:668px;font-size:14px;color:#6b7580}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<div class="slide">
+  <div class="abs h">Как устроено <span>и что проверим в пилоте</span></div>
+
+  <div class="abs col" style="left:48px;top:94px">Интерфейсы — подключаются к одной программе</div>
+  <div class="box if" style="left:48px"><h4>Телефон-компаньон</h4><p>голос, камера, глаза на экране</p></div>
+  <div class="box if" style="left:263px"><h4>Компьютер</h4><p>слайды, инструкция, раздатка — правит учитель</p></div>
+  <div class="box if" style="left:478px"><h4>Робот Reachy Mini</h4><p>сильная версия присутствия</p></div>
+  <svg class="abs" style="left:48px;top:232px;width:600px;height:44px" viewBox="0 0 600 50"><g stroke="#2f6f5e" stroke-width="2.5" fill="none" stroke-dasharray="6 5"><path d="M85 4 V44"/><path d="M300 4 V44"/><path d="M515 4 V44"/></g><g fill="#2f6f5e"><path d="M79 38 L85 48 L91 38 Z"/><path d="M294 38 L300 48 L306 38 Z"/><path d="M509 38 L515 48 L521 38 Z"/></g></svg>
+
+  <div class="abs core"><div class="t">ЯДРО — ПРОГРАММА УЧЕБНОГО ПРОЦЕССА</div>
+    <div class="box cb" style="left:16px"><h4>Память класса</h4><p>журнал уроков, что успели, кому что трудно</p></div>
+    <div class="box cb" style="left:308px"><h4>Методический движок</h4><p>как провести задание и почему — выбор за учителем</p></div>
+    <div class="box cb" style="left:16px;top:140px"><h4>Сборка материалов</h4><p>слайды для класса, инструкция, раздатка на уровни</p></div>
+    <div class="box cb" style="left:308px;top:140px"><h4>LLM (нейросеть)</h4><p>понимает страницу и речь, пишет по правилам ядра</p></div>
+  </div>
+  <svg class="abs" style="left:338px;top:514px;width:20px;height:28px" viewBox="0 0 20 28"><path d="M10 28 V6" stroke="#d9a900" stroke-width="2.5" stroke-dasharray="5 4" fill="none"/><path d="M4 11 L10 1 L16 11 Z" fill="#d9a900"/></svg><div class="box base"><h4>Живая методическая база предмета</h4><p>подходы, этапы урока и типы заданий с источниками; открытые файлы, растёт из практики. Новый предмет — новая база, без переделки программы.</p></div>
+
+  <div class="abs col" style="left:700px;top:94px">Путь проекта</div>
+  <div class="road">
+    <div class="box step done" style="top:120px"><span class="num">✓</span><h4>Уже есть</h4><p>технология памяти между разговорами (на ней работает робот Reachy Mini), первая версия методического движка, разбор аналогов и исследований</p></div>
+    <div class="box step" style="top:236px"><span class="num">1</span><h4>3 месяца — первая версия для английского</h4><p>ядро, методическая база английского, компаньон в телефоне и рабочее место на компьютере</p></div>
+    <div class="box step" style="top:342px"><span class="num">2</span><h4>2 месяца — пилот с 10–15 учителями</h4><p>три группы по 3–5 учителей: обычное приложение без персонажа, телефон с глазами на подставке, робот. Сравниваем качественно: сколько дней учитель работает с системой, сколько уроков готовит с компаньоном и сколько времени уходит на подготовку</p></div>
+  </div>
+  <div class="abs why"><b style="font-size:15px">Почему присутствие.</b> <span style="font-size:14px;line-height:1.4;color:#3a4650">Цифровые инструменты бросают: через 30 дней остаётся 3,3 % (Baumel et al., 2019). Физически присутствующий робот убеждает и удерживает сильнее экрана (Bainbridge et al., 2011; Kidd, Breazeal, 2008). Для учителей это никто не проверял — проверим в пилоте.</span></div>
+</div>
+</body></html>

@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Боба · студия озвучки · Кино-студия</title>
+<style>
+:root{color-scheme:light;--bg:#f4f2e9;--paper:#fffdf7;--ink:#1a2f2a;--dim:#455b53;--line:#d4dbd2;--green:#164e43;--purple:#79215e;--orange:#ab421c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,sans-serif}main{max-width:860px;margin:auto;padding:26px 20px 48px}h1,h2,p{margin:0}header{display:flex;gap:22px;justify-content:space-between;align-items:flex-start;margin-bottom:20px}h1{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-.045em}.tag{font-weight:750;color:var(--purple);font-size:13px;letter-spacing:.04em}header p,.sub{color:var(--dim);margin-top:6px}.card,.director{border:1px solid var(--line);background:var(--paper);border-radius:17px;padding:clamp(15px,3.4vw,27px)}.director{background:#eaf2eb;margin-bottom:14px}.director p{margin-top:5px}.bar,.row,.takes{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.bar{justify-content:space-between}.counter{font-weight:750;color:var(--green)}select,input,button{font:inherit}button,select{border:1px solid #829890;border-radius:10px;padding:7px 12px;min-height:40px;color:var(--ink);background:#fff}button{cursor:pointer;font-weight:650}button:disabled{opacity:.50;cursor:not-allowed}button:focus-visible,select:focus-visible,audio:focus-visible{outline:3px solid var(--purple);outline-offset:3px}.takes button[aria-pressed=true],.cues button[aria-current=true]{background:var(--green);border-color:var(--green);color:#fff}.cues{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}.cues button{min-width:43px}.line{font-size:clamp(32px,6vw,63px);line-height:1.06;letter-spacing:-.04em;margin:21px 0 10px;overflow-wrap:anywhere}.direction{font-size:clamp(16px,2.8vw,20px);max-width:57ch;min-height:3em;color:var(--dim)}.scene,.row{margin-top:12px}.scene{font-size:14px;color:var(--dim)}#record{background:var(--orange);color:white;border-color:var(--orange)}#record[data-on=true]{background:#722344;border-color:#722344}#save{background:var(--green);color:white;border-color:var(--green)}.notice{margin-top:9px;min-height:1.5em;color:var(--dim)}audio{display:block;width:min(100%,390px);margin:12px 0 0}audio[hidden]{display:none}.end{margin-top:16px;justify-content:space-between;align-items:flex-start}details{margin:10px 0 0;color:var(--dim)}summary{cursor:pointer;font-weight:650}.privacy{font-size:14px;color:var(--dim);margin-top:12px}.mic{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:var(--dim)}.mic select{max-width:100%;font-size:14px}.signal{color:var(--purple);font-size:13px;font-weight:750}[hidden]{display:none!important}@media(max-width:520px){header{display:block}.mic{margin-top:12px}.line{margin-top:16px}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><main>
+<header><div><div class="tag">КИНО-СТУДИЯ / CROSS THE MIDDLE</div><h1>Боба · студия озвучки</h1><p>Семь английских реплик. По одной за раз.</p></div>
+<label class="mic">Микрофон <select id="mic"><option value="">Системный</option></select></label></header>
+<section class="director"><strong>Говори своим голосом. Играй Бобу.</strong>
+<p>Не поднимай голос нарочно и не изображай ребёнка. Боба с совершенно серьёзным видом объявляет локти событием дня. Смешно от того, как ему важно, а не от смешного тембра.</p>
+<p><b>Как записать два дубля:</b> выбери <b>Дубль А</b>, запиши реплику и нажми «Стоп». Потом выбери <b>Дубль Б</b> и запиши ту же реплику ещё раз. Это две отдельные записи: вторая не заменяет первую.</p>
+<p class="row"><button type="button" id="tryElbows">Начать с Elbows!</button><span class="sub">Два дубля одной фразы, чтобы найти голос.</span></p></section>
+<section class="card" aria-label="Запись реплик">
+<div class="bar"><span class="counter" id="counter"></span><div class="takes" role="group" aria-label="Дубль"><button id="a" type="button" aria-pressed="true">Дубль А</button><button id="b" type="button" aria-pressed="false">Дубль Б</button></div></div>
+<nav id="cues" class="cues" aria-label="Реплики"></nav>
+<h2 class="line" id="line" lang="en"></h2>
+<p class="direction" id="direction"></p><p class="scene" id="scene"></p>
+<div class="row"><button id="record" type="button">● Записать</button><span id="signal" class="signal" aria-live="off"></span><button id="prev" type="button">← Назад</button><button id="next" type="button">Дальше →</button></div>
+<audio id="player" controls hidden preload="metadata"></audio>
+<p id="status" class="notice" role="status">После начала записи оставь полсекунды тишины. Сыграй фразу и ещё чуть-чуть подожди перед «Стоп».</p>
+<details><summary>Если записал в другой программе</summary><p><label>Добавить аудиофайл к этому дублю: <input type="file" id="import" accept="audio/*,.wav,.m4a,.mp3,.webm,.aiff"></label></p></details>
+</section>
+<div class="row end"><div><strong id="progress">0 из 7 реплик</strong><p class="sub">Сохрани ZIP и приложи его в наш чат.</p></div><button id="save" disabled type="button">Сохранить дубли ZIP</button></div>
+<p class="privacy">Записи остаются в этом браузере. Страница не отправляет звук в интернет. У браузера может быть временное хранилище, поэтому в конце обязательно сохрани архив.</p>
+</main>
+<script>
+'use strict';
+const lines=[
+ ['stand','Up on your feet!','Приглашаешь встать. С лёгкой улыбкой и подъёмом на feet. Не командный окрик.','Начало: Боб поднимается со стула.'],
+ ['hand','Hand… other knee!','Скажи hand, дай полсекунды взглянуть на руку, затем выдели OTHER, будто показываешь маленький фокус.','Первое движение в медленном показе.'],
+ ['switch','Other side!','Коротко и пружинисто, словно перебросил мяч. Нужен чёткий конец слова side.','Боб меняет сторону.'],
+ ['elbows','Elbows!','Вот здесь можно сыграть смешного Бобу: радостное открытие, слегка неожиданно, но не страшно.','Переход с ладони на локоть.'],
+ ['freeze','Touch, touch… FREEZE!','Два одинаково коротких touch с паузой между ними. После второго подержи ожидание и резко, но без крика отрежь freeze.','Два касания и стоп на обеих ногах.'],
+ ['hands-round','Hands to knees!','Собери в один короткий толчок. Чётко, с азартом, без длинного хвоста на knees.','Бит уже идёт: короткая команда на входе в раунд.'],
+ ['end','And… breathe.','Вполовину мягче всего остального. На breathe словно выдыхаешь сам; не ускоряй.','Конец: класс садится и возвращается к заданию.']
+];
+const acting={
+ stand:['Просто пригласи класс встать. Чётко и дружелюбно, без командного окрика.','Будто ты едва дождался, когда класс встанет и всё начнётся. Чуть оживи feet, не повышая голос.'],
+ hand:['Покажи первый жест как учитель. Оставь паузу после Hand, потом спокойно уточни: other knee.','Поймай себя на том, что это другое колено. Чуть удивись на OTHER, но не спеши.'],
+ switch:['Коротко предупреди класс, что меняется сторона.','Сыграй так, будто перебросил им мяч: быстрое Other и чёткое side.'],
+ elbows:['Ты просто помогаешь классу сменить движение. Скажи Elbows! своим обычным голосом, чётко и без лишнего нажима.','Ты сам только что придумал эту смену и ужасно ей рад. Elbows! Не громче, а внезапнее.'],
+ freeze:['Два ровных touch. После второго короткая пауза. Freeze должно быть понятно с первого раза.','Два лёгких touch, будто подкрадываешься, потом внезапное FREEZE. Останови фразу так же резко, как Боба останавливает ноги. Не кричи.'],
+ 'hands-round':['Дай одну ясную команду на входе в раунд. Не растягивай knees.','Будто сам с радостью возвращаешься в знакомый ритм. Один короткий толчок, без дикторского нажима.'],
+ end:['Скажи заметно тише, чем в игре. Сделай короткую паузу после And.','Скажи And… breathe так, будто сам первый выдохнул после игры. Тут Боба сбавляет темп вместе с классом.']
+};
+const $=id=>document.getElementById(id), status=t=>$('status').textContent=t, key=(i,t)=>lines[i][0]+'-'+t;
+const saved=new Map();let i=0,take='a',rec=null,stream=null,timer=null,started=0,working=false,db=null,playerURL='',audioContext=null,analyser=null,meter=0,saveBusy=false,micTicket=0;
+function openDB(){return new Promise((resolve,reject)=>{if(!window.indexedDB){reject(Error('no storage'));return}const r=indexedDB.open('funclass-bob-voice-studio-v1',1);r.onupgradeneeded=()=>r.result.createObjectStore('takes',{keyPath:'id'});r.onerror=()=>reject(r.error);r.onsuccess=()=>resolve(r.result)})}
+function txn(mode,run){return new Promise((resolve,reject)=>{const tx=db.transaction('takes',mode),r=run(tx.objectStore('takes'));tx.oncomplete=()=>resolve(r.result);tx.onabort=tx.onerror=()=>reject(tx.error||Error('storage'))})}
+const ready=(x,t)=>saved.has(key(x,t));
+function meterStop(){if(meter)cancelAnimationFrame(meter);meter=0;analyser=null;if(audioContext){audioContext.close().catch(()=>{});audioContext=null}}
+function render(){
+ const n=lines.filter((_,x)=>ready(x,'a')||ready(x,'b')).length;
+ $('counter').textContent='Реплика '+(i+1)+' из '+lines.length;
+ $('line').textContent=lines[i][1];$('direction').textContent=(take==='a'?'Дубль А. ':'Дубль Б. ')+acting[lines[i][0]][take==='a'?0:1];$('scene').textContent='В игре: '+lines[i][3];
+ $('a').setAttribute('aria-pressed',String(take==='a'));$('b').setAttribute('aria-pressed',String(take==='b'));
+ $('prev').disabled=!!rec||working||i===0;$('next').disabled=!!rec||working||i===lines.length-1;
+ ['a','b','mic','import','tryElbows'].forEach(k=>$(k).disabled=!!rec||working);
+ $('cues').replaceChildren(...lines.map((l,x)=>{const b=document.createElement('button');b.type='button';b.textContent=(x+1)+(ready(x,'a')||ready(x,'b')?' ✓':'');b.title=l[1];b.setAttribute('aria-label','Реплика '+(x+1)+': '+l[1]);b.setAttribute('aria-current',String(i===x));b.disabled=!!rec||working;b.onclick=()=>move(x,take);return b}));
+ const current=saved.get(key(i,take)), player=$('player');
+ player.pause();if(playerURL)URL.revokeObjectURL(playerURL);playerURL='';
+ if(current){playerURL=URL.createObjectURL(current.file);player.src=playerURL}else{player.removeAttribute('src');player.load()}
+ player.hidden=!!rec||working||!current;
+ $('record').textContent=rec?'■ Стоп':working?'Подожди…':current?'● Перезаписать':'● Записать';
+ $('record').dataset.on=String(!!rec);$('record').disabled=working;
+ $('progress').textContent=n+' из '+lines.length+' реплик · '+saved.size+' дубл'+(saved.size===1?'ь':saved.size>=2&&saved.size<=4?'я':'ей');
+ $('save').disabled=!!rec||working||saveBusy||!saved.size;
+}
+function move(x,t){if(rec||working)return;i=x;take=t;status(ready(i,take)?'Этот дубль сохранён. Можно послушать или записать заново.':'Нажми «Записать». Сначала короткая пауза, потом реплика.');render()}
+$('tryElbows').onclick=()=>{move(lines.findIndex(x=>x[0]==='elbows'),'a');$('line').scrollIntoView({block:'center'});$('record').focus({preventScroll:true})};
+$('a').onclick=()=>move(i,'a');$('b').onclick=()=>move(i,'b');$('prev').onclick=()=>move(i-1,take);$('next').onclick=()=>move(i+1,take);
+async function devices(){try{const ticket=++micTicket,k=$('mic'),value=k.value,all=await navigator.mediaDevices.enumerateDevices();if(ticket!==micTicket)return;const opts=[new Option('Системный','')];all.filter(x=>x.kind==='audioinput'&&x.deviceId&&x.deviceId!=='default').forEach((x,j)=>opts.push(new Option(x.label||'Вход '+(j+1),x.deviceId)));k.replaceChildren(...opts);if(opts.some(o=>o.value===value))k.value=value}catch{}}
+function stopTracks(){stream?.getTracks().forEach(t=>t.stop());stream=null;meterStop();clearTimeout(timer);timer=null;$('signal').textContent=''}
+async function storeClip(id, blob, origin='mic'){
+ if(!blob.size)throw Error('empty');
+ const ext=blob.type.includes('webm')?'webm':blob.type.includes('ogg')?'ogg':blob.type.includes('wav')?'wav':blob.type.includes('mpeg')?'mp3':blob.type.includes('aiff')?'aiff':'m4a';
+ const entry={id,file:blob,ext,origin};
+ let persistent=false;
+ if(db){try{await txn('readwrite',s=>s.put(entry));persistent=true}catch{}}
+ saved.set(id,entry);
+ return persistent;
+}
+function watchSignal(){
+ const loop=()=>{
+   if(!rec)return;
+   let peak=0;
+   if(analyser){const z=new Float32Array(analyser.fftSize);analyser.getFloatTimeDomainData(z);for(const v of z)peak=Math.max(peak,Math.abs(v))}
+   const secs=((performance.now()-started)/1000).toFixed(1);
+   $('signal').textContent='● '+secs+' с'+(peak>=.995?' · слишком громко':peak>.02?' · есть сигнал':'');
+   meter=requestAnimationFrame(loop);
+ };loop()
+}
+async function begin(){
+ if(rec||working)return;const id=key(i,take);
+ if(!isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status('Здесь браузер не даёт записать с микрофона. Открой ссылку в Chrome на Маке или добавь файл ниже.');return}
+ working=true;render();status('Ожидаю разрешение на микрофон…');
+ try{
+  const d=$('mic').value;
+  stream=await navigator.mediaDevices.getUserMedia({audio:{...(d?{deviceId:{exact:d}}:{}),echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});
+  const type=['audio/webm;codecs=opus','audio/mp4','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));
+  const r=rec=new MediaRecorder(stream,type?{mimeType:type}:{}), parts=[];
+  let bad=false;
+  r.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
+  r.onerror=()=>{bad=true;rec=null;working=false;stopTracks();status('Запись прервалась. Старый дубль не заменён.');render()};
+  r.onstop=async()=>{
+    if(bad)return;
+    rec=null;stopTracks();
+    working=true;render();
+    try{const persisted=await storeClip(id,new Blob(parts,{type:r.mimeType||parts[0]?.type||'audio/webm'}));
+    status(persisted?'Дубль сохранён на этом Маке. Послушай его или переходи дальше.':'Дубль готов. Сохрани ZIP, прежде чем закрывать страницу.')}
+    catch{status('Не получилось сохранить звук. Старый дубль не заменён. Попробуй ещё раз.')}
+    finally{working=false;render()}
+  };
+  try{const C=window.AudioContext||window.webkitAudioContext;audioContext=new C();audioContext.resume().catch(()=>{});const source=audioContext.createMediaStreamSource(stream);analyser=audioContext.createAnalyser();analyser.fftSize=512;source.connect(analyser)}catch{}
+  r.start();started=performance.now();working=false;render();
+  status('Запись идёт. Подожди полсекунды, сыграй реплику, затем нажми «Стоп».');watchSignal();
+  timer=setTimeout(()=>{if(rec?.state==='recording')rec.stop()},12000);
+  devices();
+ }catch(e){rec=null;working=false;stopTracks();status(e.name==='NotAllowedError'?'Нет доступа к микрофону. Разреши его для этой страницы и нажми «Записать» снова.':e.name==='NotFoundError'?'Микрофон не найден. Проверь подключение или выбери системный вход.':'Не удалось записать. Попробуй системный микрофон или добавь готовый аудиофайл ниже.');render()}
+}
+$('record').onclick=()=>{if(rec?.state==='recording'){rec.stop();$('record').disabled=true;return}begin()};
+$('import').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ e.target.value='';const target=key(i,take);
+ const tail=f.name.split('.').pop()?.toLowerCase();
+ const guessed={wav:'audio/wav',aif:'audio/aiff',aiff:'audio/aiff',mp3:'audio/mpeg',m4a:'audio/mp4',mp4:'audio/mp4',webm:'audio/webm',ogg:'audio/ogg'};
+ if(!f.type.startsWith('audio/')&&!guessed[tail]){status('Выбери аудиофайл WAV, M4A, MP3, WebM, Ogg или AIFF.');return;}
+ working=true;render();
+ try{await storeClip(target,new Blob([f],{type:guessed[tail]||f.type}),'import');status('Файл добавлен к этому дублю.')}
+ catch{status('Не получилось добавить этот файл. Старый дубль сохранён.')}
+ finally{working=false;render()}
+};
+const utf8=new TextEncoder(),crcTable=Uint32Array.from({length:256},(_,n)=>{let c=n;for(let i=0;i<8;i++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;return c>>>0});
+function crc32(bytes){let c=0xffffffff;for(const byte of bytes)c=crcTable[(c^byte)&255]^(c>>>8);return(c^0xffffffff)>>>0}
+function h(size){const b=new Uint8Array(size),v=new DataView(b.buffer);return {b,u16:(i,x)=>v.setUint16(i,x,true),u32:(i,x)=>v.setUint32(i,x,true)}}
+function makeZip(entries){
+ const local=[],central=[];let offset=0,cs=0;
+ for(const [name,data] of entries){const n=utf8.encode(name),crc=crc32(data),a=h(30),z=h(46);
+ a.u32(0,0x04034b50);a.u16(4,20);a.u16(6,2048);a.u16(12,33);a.u32(14,crc);a.u32(18,data.length);a.u32(22,data.length);a.u16(26,n.length);local.push(a.b,n,data);
+ z.u32(0,0x02014b50);z.u16(4,20);z.u16(6,20);z.u16(8,2048);z.u16(14,33);z.u32(16,crc);z.u32(20,data.length);z.u32(24,data.length);z.u16(28,n.length);z.u32(42,offset);central.push(z.b,n);
+ offset+=30+n.length+data.length;cs+=46+n.length;
+ }
+ const end=h(22);end.u32(0,0x06054b50);end.u16(8,entries.length);end.u16(10,entries.length);end.u32(12,cs);end.u32(16,offset);
+ return new Blob([...local,...central,end.b],{type:'application/zip'});
+}
+async function archive(){
+ const out=[],manifest=[];
+ for(let j=0;j<lines.length;j++)for(const t of ['a','b']){
+  const item=saved.get(key(j,t));if(!item)continue;
+  const name=item.id+'.'+item.ext;
+  out.push([name,new Uint8Array(await item.file.arrayBuffer())]);manifest.push({file:name,line:lines[j][1],take:t});
+ }
+ out.push(['takes.json',utf8.encode(JSON.stringify({project:'Bob — Cross the middle',takes:manifest},null,2))]);
+ return makeZip(out);
+}
+$('save').onclick=async()=>{
+ if(saveBusy||rec||!saved.size)return;saveBusy=true;render();
+ const name='bob-cross-takes.zip';
+ try{
+  let handle=null;
+  if(typeof window.showSaveFilePicker==='function'){
+   try{handle=await showSaveFilePicker({suggestedName:name,types:[{description:'ZIP с дублями',accept:{'application/zip':['.zip']}}]})}
+   catch(e){if(e.name==='AbortError'){status('Сохранение отменено. Дубли остались на странице.');return}if(!['SecurityError','NotAllowedError'].includes(e.name))throw e}
+  }
+  const zip=await archive();
+  if(handle){const f=await handle.createWritable();await f.write(zip);await f.close();}
+  else{const u=URL.createObjectURL(zip),a=document.createElement('a');a.href=u;a.download=name;a.hidden=true;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+  status('Архив готов: bob-cross-takes.zip. Приложи его в чат.');
+ }catch{status('Не удалось сохранить архив. Дубли остались на странице; попробуй ещё раз.')}
+ finally{saveBusy=false;render()}
+};
+window.addEventListener('pagehide',stopTracks);
+if(navigator.mediaDevices){navigator.mediaDevices.addEventListener?.('devicechange',devices);devices()}
+render();
+openDB().then(async d=>{db=d;const entries=await txn('readonly',s=>s.getAll());for(const e of entries){if(!saved.has(e.id))saved.set(e.id,e)}render()}).catch(()=>{status('Хранилище браузера недоступно. Не закрывай вкладку до сохранения ZIP.')});
+</script>
+</body></html>

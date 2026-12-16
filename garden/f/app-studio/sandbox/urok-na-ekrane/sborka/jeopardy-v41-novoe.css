@@ -1,0 +1,145 @@
+/* ══ Jeopardy v4.0 (29.11.2026) — the page follows the master design of the day: home v7.16–v7.18 and get to know you bingo v5.0.
+   The wall is the screen on the left (cover · board · file), the questions are the column on the right, the name and the dice bottom left.
+   Table «что есть → куда» — dizajn/2026-11-29-jeopardy-chto-est-kuda.md, author: «Да, собирай». The game engine is v3.12 word for word. ══ */
+.wall:not([data-view="board"]) .gamev{display:none}
+.gamev{flex:1;min-width:0;min-height:0;container-type:size;display:grid;place-items:center}
+#frame{position:relative;width:min(100cqw,calc(100cqh * 16 / 9));aspect-ratio:16/9;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1.5px color-mix(in srgb,var(--c) 22%,transparent)}
+#frame .board{position:absolute;inset:0}
+.board.pv #pTitle{cursor:text}
+.board.pv #pTitle:hover{text-decoration:underline dashed;text-underline-offset:.18em;text-decoration-thickness:1px}
+
+/* the drop lists of the head (v7.17): one column under the button, an icon on the left, the title and a line under it */
+.wpanel.drop{width:min(380px,calc(100% - 20px));grid-template-columns:minmax(0,1fr)}
+.wpanel.drop .wopt{display:grid;grid-template-columns:46px minmax(0,1fr);grid-template-rows:auto auto;column-gap:4px;align-items:center;min-height:60px;padding:8px 12px 8px 6px}
+.wpanel.drop .wopt .ic{grid-row:1 / span 2;font-size:28px;line-height:1;text-align:center;width:36px;justify-self:center}
+.wpanel.drop .wopt > span:not(.ic):not(.now){font:700 14px/1.2 var(--f-text)}
+.wpanel.drop .wopt small{grid-column:2}
+/* the panels of settings — the size of the board, the teams: rows of selectors on paper */
+.wpanel.setp{--c:#16201c;--bg:#fffdf7;--fz:13.5px;--ch:32px;width:min(400px,calc(100% - 20px));display:flex;flex-direction:column;gap:10px;padding:12px 14px}
+.setp .prw{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.setp .prl{font:700 12.5px/1.2 var(--f-text);color:var(--muted);min-width:82px}
+.setp .names{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}
+.setp .names input{font:600 13.5px/1.2 var(--f-text);padding:7px 9px;border-radius:8px;border:1.5px solid var(--edge);background:#fff;color:var(--ink);min-width:0}
+.setp .names input:focus{outline:none;border-color:var(--board)}
+.setp .pnote{margin:0;font:500 12.5px/1.4 var(--f-text);color:var(--muted)}
+.setp .swb{min-height:32px}
+
+/* the foot of the board: New game and its question sit beside the line «Next» */
+.bact .sure{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end;font:600 max(12px,calc(var(--u)*2.1))/1.2 var(--f-text)}
+.bact .sure .sbtn{min-height:var(--ch)}
+.nrow{display:flex;align-items:center;gap:12px;justify-content:flex-end;flex-wrap:wrap}
+.nrow .lnk{border:0;background:none;padding:0;color:var(--c);opacity:.75;font:600 max(12px,calc(var(--u)*2.1))/1.2 var(--f-text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.nrow .lnk:hover{opacity:1}
+.wall[data-view="cover"] #teamBtn,.wall[data-view="cover"] #dlBtn,.wall[data-view="cover"] #howBtn2{display:none}
+.wall[data-view="file"] #teamBtn{display:none}
+/* the name of the game gets smaller rather than cut: the foot of the board carries four buttons */
+@media (min-width:901px){.bid{container-type:inline-size}.gnm{font-size:min(max(20px,calc(var(--u)*4.6)),calc((100cqi - 62px) / 10))}}
+.sbtn[disabled]{opacity:.5;cursor:not-allowed}
+.go[disabled]:not(.busy){cursor:not-allowed}
+
+/* ── the column: the questions as a sheet of lines (the look of list-blok.js), grouped by category; the final round last ── */
+.colhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin:0 2px 8px}
+.colhead b{font:800 17px/1.15 var(--f-display);letter-spacing:-.01em;white-space:nowrap}
+.colhead small{font:600 12.5px/1.2 var(--f-text);color:var(--muted);white-space:nowrap}
+.colhead .saved{margin-left:auto;font:500 11.5px/1.2 var(--f-text);color:var(--muted);transition:color .3s;white-space:nowrap}
+.colhead .saved.just{color:var(--ok)}
+#aiHost{margin:0 0 6px}
+#aiHost .fcai-in input{font-size:14px}
+.ttl{display:flex;align-items:center;gap:8px;margin:10px 2px 2px;font:700 12px/1.2 var(--f-text);color:var(--muted)}
+.ttl input{flex:1;min-width:0;border:0;border-bottom:1px solid color-mix(in srgb,#16201c 22%,transparent);background:transparent;padding:5px 0 4px;font:800 15px/1.2 var(--f-display);color:var(--ink)}
+.ttl input:focus{outline:none;border-bottom-color:var(--marker)}
+.qlist{list-style:none;margin:0;padding:0}
+.qcat{margin-top:12px}
+.qcat .chd{position:sticky;top:-14px;z-index:2;background:#fffdf7;display:flex;align-items:center;gap:6px;padding:8px 2px 4px;margin:0}
+.qcat .cin{flex:1;min-width:0;border:0;border-bottom:1.5px dashed transparent;background:transparent;padding:3px 0;font:800 12.5px/1.2 var(--f-text);letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.qcat .cin:hover{border-bottom-color:var(--edge)}
+.qcat .cin:focus{outline:none;border-bottom-color:var(--marker)}
+.qcat .cin::placeholder{color:var(--muted);font-weight:600;opacity:.8}
+.qcat.hot .cin,.qcat .cin.hot{color:var(--marker-text)}
+.qcat .fst{font:800 12.5px/1.2 var(--f-text);letter-spacing:.04em;text-transform:uppercase;color:var(--marker-text);white-space:nowrap}
+.kbtn{flex:none;border:0;background:none;color:#1f4a40;font:650 12.5px/1 var(--f-text);padding:5px 6px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.kbtn:hover,.kbtn[aria-expanded="true"]{background:#e9efe9}
+.kchips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 6px}
+.kchips button{border:1.5px solid #d6dccf;background:#fff;color:#16201c;border-radius:999px;padding:5px 10px;font:600 12.5px/1.1 var(--f-text);cursor:pointer}
+.kchips button:hover{border-color:#1f4a40}
+.kchips button[aria-pressed="true"]{background:#1f4a40;border-color:#1f4a40;color:#fff}
+.kchips button i{font-style:normal;color:#c99a1a;margin-right:3px}
+.kchips button[aria-pressed="true"] i{color:#f3d27a}
+.qr{display:grid;grid-template-columns:30px 16px minmax(0,1fr) auto;align-items:center;gap:2px 4px;padding:2px 2px 2px 0;border-radius:5px}
+.qr .qvv{font:700 11.5px/1 var(--f-text);color:var(--muted);text-align:right;padding-right:4px;font-variant-numeric:tabular-nums}
+.qr .mk{font-size:11.5px;color:var(--marker);text-align:center}
+.qr .tx{display:flex;flex-direction:column;min-width:0;border-bottom:1px solid color-mix(in srgb,#16201c 22%,transparent)}
+.qr .lq{width:100%;min-width:0;border:0;background:transparent;padding:5px 0 1px;font:600 14.5px/1.3 var(--f-text);color:var(--ink);resize:none;overflow:hidden;display:block;height:auto}
+.qr .la{width:100%;min-width:0;border:0;background:transparent;padding:1px 0 4px;font:500 13px/1.3 var(--f-text);color:var(--muted)}
+.qr .lq:focus,.qr .la:focus{outline:none}
+.qr .lq::placeholder,.qr .la::placeholder{color:var(--muted);opacity:.7;font-weight:500}
+.qr:focus-within .tx{border-bottom-color:var(--marker)}
+.qr.hot,.qr.on{background:color-mix(in srgb,var(--marker) 11%,transparent)}
+.qr.played .lq{color:var(--muted)}
+.qr.long .tx{border-bottom-color:var(--bad)}
+.qr .bt{display:flex;gap:0;align-self:start;padding-top:2px}
+.qr .bt button{width:26px;height:26px;border:0;background:none;border-radius:5px;cursor:pointer;display:grid;place-items:center;font-size:13.5px;color:var(--ink);padding:0}
+.qr .bt button:hover{background:color-mix(in srgb,#16201c 8%,transparent)}
+.qr .bt button:focus-visible{outline:2px solid var(--marker);outline-offset:1px}
+.qr .bt .pin{opacity:.25}
+.qr .bt .pin[aria-pressed="true"]{opacity:1}
+.qr .bt .die svg{width:17px;height:17px}
+.qr .bt .die.ai{color:var(--marker)}
+.qr .bt .die.roll svg{animation:roll .45s ease}
+.qr .bt .die:disabled{opacity:.4;cursor:progress}
+.qr .bt .gap{width:26px;height:26px;display:inline-block}
+.qr.flash{animation:whyflash 1.2s ease}
+.qcat.fin{margin-top:16px;padding-top:2px;border-top:1.5px dashed var(--edge)}
+.qcat.fin .cin{text-transform:none;letter-spacing:0;font-weight:600;font-size:13px}
+.paster{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px;padding:10px;border-radius:10px;background:var(--soft)}
+.paster .lbl{font:600 12.5px/1.4 var(--f-text);color:var(--muted)}
+.paster .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.paster .linkb{border:0;background:none;padding:4px 2px;font:600 13px/1.2 var(--f-text);color:#55625c;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.colstat{flex-direction:column;align-items:stretch;gap:6px}
+.colstat .crow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.colstat .crow > span{display:flex;gap:12px}
+.colstat .why{font:600 12.5px/1.3 var(--f-text);color:var(--muted)}
+.colstat .why.ok{color:var(--ok)}
+.colstat .why.flash{animation:whyflash 1.2s ease}
+.colstat .tip{margin:0;font:500 12.5px/1.4 var(--f-text);color:var(--ink)}
+.colstat .tip button{color:var(--ink);font-weight:700;text-decoration:underline;text-underline-offset:3px;margin-left:4px}
+.colstat .tip button:empty{display:none}
+/* the file in the column */
+.colbox .seg button{min-height:30px}
+.keys{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px;color:var(--muted)}
+.keys kbd{font:600 12px/1 var(--f-text);border:1px solid var(--edge);border-bottom-width:2px;border-radius:6px;padding:3px 6px;color:var(--ink);background:var(--panel)}
+.note{font-size:13.5px;color:var(--muted)}
+.how h3{display:flex;align-items:center;gap:8px}
+@media (max-width:900px){
+  .gamev{container-type:inline-size}
+  #frame{width:100%}
+  .wpanel.setp{position:static;width:auto;margin:10px 12px 0}
+  .nrow{justify-content:flex-start}
+  .bact .sure{justify-content:flex-start}
+}
+@media (prefers-reduced-motion: reduce){.qr .bt .die.roll svg,.qr.flash{animation:none}}
+
+/* ══ v4.1 — the dice visibly turns, and a square's back opens on the spot ══ */
+#dice.roll svg,.cc-die.roll svg{animation:roll .5s ease}
+.cc{position:fixed;z-index:240;background:#f7f5ee;color:#16201c;border:1px solid #16201c1f;border-radius:14px;box-shadow:0 20px 60px #0000003d;padding:12px 12px 10px;display:flex;flex-direction:column;gap:8px;animation:ccin .16s ease-out;font:400 14px/1.3 var(--f-text)}
+@keyframes ccin{from{transform:translateY(-5px) scale(.99)}to{transform:none}}
+.cc-head{display:flex;align-items:center;gap:9px;min-width:0}
+.cc-val{font-weight:800;font-size:18px;color:#c9542a;flex:none}
+.cc-cat{font-weight:600;color:#5c6660;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0}
+.cc-x{margin-left:auto;border:0;background:none;font-size:22px;line-height:1;cursor:pointer;color:#5c6660;padding:0 4px;border-radius:6px;flex:none}
+.cc-x:hover{background:#16201c12}
+.cc-l{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:#6b756f;font-weight:700;letter-spacing:.02em}
+.cc-q,.cc-a{width:100%;box-sizing:border-box;border:1px solid #16201c26;border-radius:8px;padding:7px 8px;font:600 14px/1.35 var(--f-text);color:#16201c;background:#fff;resize:none}
+.cc-q{min-height:58px;overflow:auto}
+.cc-a{font-weight:500}
+.cc-q:focus,.cc-a:focus{outline:2px solid #c9542a55;border-color:#c9542a}
+.cc-act{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.cc-act button{border:1px solid #16201c26;background:#fff;border-radius:999px;padding:6px 11px;font:600 13px/1 var(--f-text);color:#16201c;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.cc-act button:hover{background:#16201c0c}
+.cc-act button:disabled{opacity:.55;cursor:progress}
+.cc-act .cc-done{margin-left:auto;background:#c9542a;border-color:#c9542a;color:#fff}
+.cc-act .cc-done:hover{background:#b34a24}
+.cc-act .cc-ai{color:#c9542a}
+.cc-act .cc-die svg{width:16px;height:16px}
+.cc-hint{font-size:11.5px;line-height:1.35;color:#6b756f;margin:0}
+@media (max-width:520px){.cc{left:8px!important;right:8px;width:auto!important}}

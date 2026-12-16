@@ -1,0 +1,24 @@
+/* v7.25 (02.12): the head of the sheet — ☆ Save · My sets · ‹ Other games; the small panel under it */
+.bsheet .s25{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.bsheet .s25 .sdone{padding:5px 10px;font-size:12.5px}
+.bsheet .s25sv.done{background:color-mix(in srgb,var(--ink,#16201c) 10%,transparent)}
+.bsheet .s25sv[disabled]{opacity:.4;cursor:default}
+.bsheet .s25bk{border-color:transparent!important;text-decoration:underline;text-underline-offset:3px}
+.bsheet .s25bk:hover{background:none!important;color:var(--ink,#16201c)!important;text-decoration-thickness:2px}
+.bsheet .s25p{border:1.5px solid color-mix(in srgb,var(--ink,#16201c) 25%,transparent);border-radius:8px;padding:8px;display:flex;flex-direction:column;gap:5px;
+  max-height:46%;overflow:auto;flex:none;background:#fffdf7}
+.bsheet .s25p[hidden]{display:none}
+.bsheet .s25h{display:flex;align-items:center;justify-content:space-between;font:700 13px/1.2 var(--f-text,Inter,sans-serif)}
+.bsheet .s25n{margin:2px 0;font:600 12.5px/1.35 var(--f-text,Inter,sans-serif);color:var(--muted,#55625c)}
+.bsheet .s25r{display:flex;gap:6px;align-items:stretch}
+.bsheet .s25i{flex:1;min-width:0;font:600 14px/1.2 var(--f-text,Inter,sans-serif);padding:6px 8px;border-radius:6px;border:1.5px solid color-mix(in srgb,var(--ink,#16201c) 35%,transparent);background:#fff;color:inherit}
+.bsheet .s25ok{flex:none;border:0;border-radius:999px;padding:6px 14px;font:700 13px/1 var(--f-text,Inter,sans-serif);cursor:pointer;background:var(--ink,#16201c);color:#fffdf7}
+.bsheet .s25x{flex:none;border:0;background:none;font-size:17px;line-height:1;cursor:pointer;color:var(--muted,#55625c);padding:2px 6px;border-radius:5px}
+.bsheet .s25o{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;border:0;border-radius:6px;padding:6px 8px;
+  background:color-mix(in srgb,var(--ink,#16201c) 5%,transparent);color:inherit;cursor:pointer;font:600 13.5px/1.25 var(--f-text,Inter,sans-serif)}
+.bsheet .s25o:hover,.bsheet .s25o:focus-visible{background:color-mix(in srgb,var(--ink,#16201c) 12%,transparent)}
+.bsheet .s25o b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bsheet .s25o small{font-size:11.5px;color:var(--muted,#55625c)}
+.bsheet .s25d{flex:none;min-width:34px;border:0;border-radius:6px;background:none;cursor:pointer;color:var(--muted,#55625c);font:600 15px/1 var(--f-text,Inter,sans-serif)}
+.bsheet .s25d.sure{color:var(--bad,#b4402c);font-size:12px;padding:0 8px}
+.bsheet .s25p :focus-visible,.bsheet .s25 :focus-visible{outline:2px solid var(--marker,#d9692c);outline-offset:2px}

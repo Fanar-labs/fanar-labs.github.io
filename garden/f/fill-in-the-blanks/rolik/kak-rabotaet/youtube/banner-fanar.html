@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>banner fanar</title>
+<!-- Шапка канала учительской линии (05.10, по поправке автора: «тема — инструменты для учителей, а не только FIB»). 2560×1440; всё важное —
+     в безопасной зоне 1546×423 по центру; снаружи — фон: тетрадные линейки и луч маяка. Знак — znak-fanar.html. ?safe=1 — рамка зоны. -->
+<style>
+html,body{margin:0;width:2560px;height:1440px;overflow:hidden}
+body{position:relative;background:#2f6b8f;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+.lines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 70px,rgba(255,255,255,.07) 70px 72px)}
+.beam{position:absolute;left:0;top:0;width:2560px;height:1440px}
+.safe{position:absolute;left:507px;top:508px;width:1546px;height:424px;display:flex;align-items:center;justify-content:center;gap:70px}
+.safe.show{outline:4px dashed #ff4d4d}
+.mark{flex:none;width:330px;height:330px}
+.txt{display:flex;flex-direction:column;gap:22px}
+h1{margin:0;color:#fff;font-size:120px;font-weight:700;letter-spacing:-2px;line-height:1}
+.sub{color:#d3e5ef;font-size:58px;font-weight:500;line-height:1.1}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><div class="lines"></div>
+<svg class="beam" viewBox="0 0 2560 1440"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#76d662" stop-opacity=".16"/>
+<stop offset="1" stop-color="#76d662" stop-opacity="0"/></linearGradient></defs>
+<polygon points="865,644 2560,360 2560,930" fill="url(#g)"/></svg>
+<div class="safe" id="s">
+  <svg class="mark" viewBox="22 14 84 96" id="m"></svg>
+  <div class="txt"><h1>Fanar Labs</h1><div class="sub">Tools for teachers of English</div></div>
+</div>
+<script>
+function tower(y) { return [54 - 0.1 * (y - 50), 74 + 0.1 * (y - 50)]; }
+function seg(y1, y2) { var a = tower(y1), b = tower(y2); return '<polygon points="' + a[0] + ',' + y1 + ' ' + a[1] + ',' + y1 + ' ' + b[1] + ',' + y2 + ' ' + b[0] + ',' + y2 + '" fill="#fff"/>'; }
+function band(y1, y2) { var a = tower(y1), b = tower(y2); return a[0] + ',' + y1 + ' ' + a[1] + ',' + y1 + ' ' + b[1] + ',' + y2 + ' ' + b[0] + ',' + y2; }
+document.getElementById('m').innerHTML =
+  '<polygon points="51,34 77,34 64,21" fill="#fff"/><rect x="55" y="34" width="18" height="12" rx="1.5" fill="#76d662"/>' +
+  '<rect x="49" y="46" width="30" height="4.5" rx="2" fill="#fff"/>' + seg(50, 62) + seg(69, 81) + seg(88, 100) + '' +
+  '<rect x="41" y="100" width="46" height="5" rx="2.5" fill="#fff"/>';
+if (new URLSearchParams(location.search).get('safe') === '1') document.getElementById('s').classList.add('show');
+</script></body></html>

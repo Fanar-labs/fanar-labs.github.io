@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Who dances first? · a threshold experiment</title>
+<!-- Проба мастерской Fanar Labs, 16.12.2026. Пороговая модель Грановеттера (1978) в форме экспериментов сайта
+     (рамка — ../2026-12-16-ramka-eksperimentov.md, вид «модель + ловушка»). Правило и вечеринки взяты из игрушки
+     game-sim-lab/igrushki/who-dances-first (v3, 28.10); сама игрушка не тронута.
+     Два ответа идут в общий модуль social-board/social-board.js: (1) какая вечеринка заполнит танцпол — две версии экрана,
+     со средним и без него; (2) кого подтолкнуть на вечеринке B. В счёт идут только первые попытки, хранятся в этом браузере,
+     ничего не отправляется. Слово автора 16.12: заглушек статистики нет. -->
+<style>
+:root{--paper:#F7F4EE;--ink:#14110E;--mute:#6B635A;--accent:#D93A00;--hair:#DBD4C7;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--floor:#EFE8DA}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bench{font:12.5px/1.35 system-ui,sans-serif;background:#FFF6C8;border-bottom:2px dashed #B08A00;color:#3D3214;padding:7px 16px}
+.bench a{color:#3D3214}
+main{width:min(760px,100% - 28px);margin:0 auto;padding:clamp(22px,5vw,48px) 0 60px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);display:inline-block;padding:7px 10px 6px}
+h1{font-size:clamp(34px,7vw,56px);line-height:1;letter-spacing:-.04em;margin:14px 0 8px;font-weight:800}
+.zadacha{font-size:clamp(17px,3.2vw,20px);font-weight:650;margin:0 0 16px;max-width:620px}
+h2{font:600 11px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin:34px 0 12px;padding-top:12px;border-top:2px solid var(--ink)}
+p{margin:0 0 .8em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ── залы ── */
+.zal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.party{border:2px solid var(--ink);background:#fff;padding:10px 12px 12px;box-shadow:6px 6px 0 var(--ink)}
+.party h3{margin:0 0 8px;font-size:17px;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.party h3 span{font:600 12px/1 var(--mono);color:var(--mute);white-space:nowrap}
+.pol{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:10px;background:var(--floor);border-radius:10px}
+.gost{aspect-ratio:1;border-radius:50%;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font:700 clamp(15px,3.4vw,19px)/1 var(--mono);padding:0;min-width:0}
+span.gost{cursor:default}
+.gost.tancuet{background:var(--accent);border-color:var(--accent);color:#fff;animation:pryg .45s ease-in-out infinite alternate}
+@keyframes pryg{to{transform:translateY(-4px)}}
+button.gost:hover:not(:disabled){background:#FFE3D6}
+button.gost:disabled{cursor:default}
+button.gost:disabled:not(.tancuet){opacity:.45}
+button.gost[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.sred{font:600 12px/1.4 var(--mono);color:var(--mute);margin:8px 0 0}
+.schet-zala{font:600 12px/1.4 var(--mono);margin:8px 0 0;min-height:1.4em}
+
+.vopros{font-size:18px;font-weight:750;margin:18px 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:2px solid var(--ink);background:var(--paper);padding:8px 14px;font-size:15px;font-weight:650;line-height:1.25}
+.seg button:hover:not(:disabled){background:#fff}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:disabled:not([aria-pressed=true]){opacity:.5;cursor:default}
+.takt{font:600 12px/1.5 var(--mono);color:var(--mute);margin:12px 0 0;min-height:1.5em}
+.ishod{margin:12px 0 0;font-size:15.5px;padding:10px 12px;background:#fff;border:2px dashed var(--ink)}
+.ishod b{font-weight:750}
+
+/* ── правило ── */
+.pravila{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:6px}
+.pravila li{counter-increment:p;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:baseline}
+.pravila li::before{content:counter(p);font:700 12px/22px var(--mono);text-align:center;border:2px solid var(--ink);border-radius:50%;width:24px;height:24px}
+.cep{display:grid;gap:10px;margin:14px 0 6px}
+.cep div{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:700 14px/1 var(--mono)}
+.cep b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;min-width:74px;color:var(--mute)}
+.cep i{font-style:normal;border:2px solid var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;background:#fff}
+.cep i.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cep s{text-decoration:none;color:var(--mute)}
+.cep .dyra{border:2px dashed var(--accent);color:var(--accent);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.cep small{font:600 12px/1.3 var(--mono);color:var(--accent);margin-left:4px}
+.ist{font-size:14px;color:var(--mute)}
+.ist a,.dalshe a{color:var(--ink)}
+.dalshe{margin:0;padding-left:18px}
+.chestno{color:var(--mute);font-size:13.5px;margin-top:10px}
+.zanovo{border:2px solid var(--ink);background:var(--accent);color:#fff;font-weight:750;padding:9px 16px;box-shadow:3px 3px 0 var(--ink);margin-top:14px}
+.zanovo:hover{background:var(--ink)}
+.board{--sb-line:var(--ink);--sb-radius:0;--sb-bg:#fff;--sb-accent:var(--accent);--sb-mute:var(--mute);--sb-mono:var(--mono);--sb-track:#ece6da}
+.board .sb{border-width:2px;margin-top:12px}
+@media(max-width:560px){.zal{grid-template-columns:1fr}.pol{gap:6px;padding:8px}}
+@media(prefers-reduced-motion:reduce){.gost.tancuet{animation:none}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="bench" lang="ru">Проба мастерской 16.12 · v1, заменена: <a href="2026-12-16-kto-pervym.html">v2 — шесть историй</a> · модель Грановеттера в форме эксперимента · не выложено · первые ответы хранятся только в этом браузере · <a href="/game-sim-lab/igrushki/who-dances-first/v3/index.html">исходная игрушка, v3</a></div>
+<main>
+<span class="kicker">Workshop · Fanar Labs</span>
+<h1>Who dances first?</h1>
+<p class="zadacha">Two parties, ten guests at each. The number on a guest is how many people must already be dancing before that guest gets up.</p>
+
+<section class="zal" id="zal" aria-label="Two parties">
+ <div class="party"><h3>Party A <span class="schet-zala" id="schetA"></span></h3><div class="pol" id="polA"></div><p class="sred" id="sredA" hidden>Average number: 4.5</p></div>
+ <div class="party"><h3>Party B <span class="schet-zala" id="schetB"></span></h3><div class="pol" id="polB"></div><p class="sred" id="sredB" hidden>Average number: 2.2</p></div>
+</section>
+
+<p class="vopros" id="vopros1">Which party fills the dance floor?</p>
+<div class="seg" id="vybor1" role="group" aria-labelledby="vopros1">
+ <button type="button" data-k="a" aria-pressed="false">Party A</button>
+ <button type="button" data-k="b" aria-pressed="false">Party B</button>
+ <button type="button" data-k="both" aria-pressed="false">Both</button>
+ <button type="button" data-k="neither" aria-pressed="false">Neither</button>
+</div>
+<p class="takt" id="takt1" aria-live="polite"></p>
+<p class="ishod" id="ishod1" hidden></p>
+<div class="board" id="board1"></div>
+
+<div id="posle" hidden>
+ <h2>One nudge</h2>
+ <p>Party B again. You can lower one guest’s number by 1. Which guest do you nudge?</p>
+ <div class="party" style="max-width:380px"><h3>Party B <span class="schet-zala" id="schetN"></span></h3><div class="pol" id="polN" role="group" aria-label="Party B guests, pick one to nudge"></div></div>
+ <p class="takt" id="takt2" aria-live="polite"></p>
+ <p class="ishod" id="ishod2" hidden></p>
+ <div class="board" id="board2"></div>
+
+ <div id="pravilo" hidden>
+  <h2>How the rule works</h2>
+  <ol class="pravila">
+   <li>Each guest has a number: how many people must already be dancing before they get up.</li>
+   <li>On every beat, all guests whose number is reached get up together.</li>
+   <li>The floor stops filling on the first beat when nobody new gets up.</li>
+  </ol>
+  <div class="cep" aria-label="The guests of each party in order of their numbers">
+   <div><b>Party A</b><i class="on">0</i><s>›</s><i class="on">1</i><s>›</s><i class="on">2</i><s>›</s><i class="on">3</i><s>›</s><i class="on">4</i><s>›</s><i class="on">5</i><s>›</s><i class="on">6</i><s>›</s><i class="on">7</i><s>›</s><i class="on">8</i><s>›</s><i class="on">9</i></div>
+   <div><b>Party B</b><i class="on">0</i><s>›</s><span class="dyra">1</span><small>nobody</small><i>2</i><i>2</i><i>2</i><i>2</i><i>2</i><i>3</i><i>3</i><i>3</i><i>3</i></div>
+  </div>
+  <p>In party A each number has a guest, so every beat brings the next one up. In party B nobody needs exactly 1. The guest with 0 dances alone, and the five guests who need 2 wait for a second dancer who never comes.</p>
+  <p>On average, party B needs fewer dancers: 2.2 against 4.5. It still does not fill.</p>
+
+  <h2>Where this comes from</h2>
+  <p class="ist">Mark Granovetter, <a href="https://doi.org/10.1086/226707">“Threshold Models of Collective Behavior”</a>, American Journal of Sociology, 1978. His example is a crowd of 100 people deciding whether to riot, with numbers from 0 to 99. Change the person with 1 into a 2, and only one person riots.</p>
+  <p class="ist">I first built this rule as a small game for game makers, in October 2026. <a href="/game-sim-lab/igrushki/who-dances-first/v3/index.html">Who Dances First</a> has three more evenings and a hundred random parties.</p>
+
+  <h2>Try next</h2>
+  <ul class="dalshe">
+   <li><a href="2026-12-15-byudzhet-vnimaniya.html">Attention budget</a>: two edits to one airport screen, and how people chose after each.</li>
+  </ul>
+  <p class="chestno">Your first answer and your first nudge count. They are kept in this browser only. Nothing is sent.</p>
+  <button type="button" class="zanovo" id="zanovo">Start over</button>
+ </div>
+</div>
+</main>
+
+<script src="social-board/social-board.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+/* вечеринки как в игрушке: A — лестница 0…9, B — та же смелость в среднем выше, но единицы нет. Порядок гостей в зале перемешан. */
+const A=[3,7,0,5,9,1,6,2,8,4], B=[2,3,2,0,3,2,3,2,2,3];
+const OTVET={a:'Party A',b:'Party B',both:'Both',neither:'Neither'};
+const TAKT_MS=matchMedia('(prefers-reduced-motion: reduce)').matches?350:650;
+
+/* первый вопрос — две версии экрана: только числа или числа со средним */
+const board1=SocialBoard.create({exp:'who-dances-first-1',lang:'en',variants:['plain','avg'],
+ choices:{a:'Party A',b:'Party B',both:'Both',neither:'Neither'},
+ labels:{plain:'numbers only',avg:'numbers and the average'}});
+/* второй — кого подтолкнуть на вечеринке B */
+const board2=SocialBoard.create({exp:'who-dances-first-nudge',lang:'en',variants:['b'],
+ choices:{two:'Nudged a guest who needs 2',three:'Nudged a guest who needs 3'}});
+
+let versiya=board1.variant,t0=null,t2=null,otvecheno=false,podtolknuto=false,taimer=null;
+
+/* правило Грановеттера, такт за тактом: на каждом такте встают все, чьё число уже набрано */
+function takty(need){
+ const on=need.map(()=>false),out=[];let n=0;
+ for(;;){const vstali=[];need.forEach((x,i)=>{if(!on[i]&&x<=n)vstali.push(i)});if(!vstali.length)break;vstali.forEach(i=>on[i]=true);n+=vstali.length;out.push(vstali)}
+ return out;
+}
+function zal(el,need,knopki){
+ el.innerHTML=need.map((x,i)=>knopki
+  ?`<button type="button" class="gost" data-i="${i}" aria-pressed="false" ${x===0?'disabled aria-label="needs 0, cannot go lower"':`aria-label="needs ${x}"`}>${x}</button>`
+  :`<span class="gost" role="img" aria-label="needs ${x}">${x}</span>`).join('');
+}
+function vstat(el,idx){idx.forEach(i=>el.children[i].classList.add('tancuet'))}
+/* показать вечеринки такт за тактом; done — когда все остановились */
+function igrat(zaly,podpis,done){
+ const plan=zaly.map(z=>({...z,t:takty(z.need),n:0}));let k=0;
+ clearInterval(taimer);
+ taimer=setInterval(()=>{
+  let ktoto=false;
+  plan.forEach(z=>{if(k<z.t.length){vstat(z.el,z.t[k]);z.n+=z.t[k].length;ktoto=true}z.schet.textContent=`${z.n} of ${z.need.length} dancing`});
+  k++;
+  if(ktoto)podpis.textContent=`Beat ${k}: `+plan.map(z=>`${z.imya} ${z.n}`).join(' · ');
+  else{clearInterval(taimer);podpis.textContent=`Beat ${k}: nobody new gets up. ${plan.length>1?'The floors stop':'The floor stops'} here.`;done(plan)}
+ },TAKT_MS);
+}
+
+function nachat(){
+ clearInterval(taimer);otvecheno=false;podtolknuto=false;
+ zal($('polA'),A,false);zal($('polB'),B,false);zal($('polN'),B,true);
+ ['schetA','schetB','schetN','takt1','takt2'].forEach(id=>$(id).textContent='');
+ $('sredA').hidden=$('sredB').hidden=versiya!=='avg';
+ document.querySelectorAll('#vybor1 button').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')});
+ ['ishod1','ishod2','posle','pravilo'].forEach(id=>$(id).hidden=true);
+ $('board1').replaceChildren();$('board2').replaceChildren();
+ podklyuchitNudge();
+}
+
+document.querySelectorAll('#vybor1 button').forEach(b=>b.onclick=()=>{
+ if(otvecheno)return;otvecheno=true;
+ if(t0===null)t0=0; /* ответ раньше, чем залы показались наполовину: время от загрузки */
+ const k=b.dataset.k,sek=(performance.now()-t0)/1000;
+ document.querySelectorAll('#vybor1 button').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x===b)});
+ igrat([{el:$('polA'),need:A,schet:$('schetA'),imya:'A'},{el:$('polB'),need:B,schet:$('schetB'),imya:'B'}],$('takt1'),()=>{
+  $('ishod1').innerHTML=`<b>Party A fills the floor: 10 of 10.</b> Party B stops at 1 of 10: the guest who needs 0 dances alone. Your answer: ${OTVET[k]}.`;
+  $('ishod1').hidden=false;
+  board1.answer($('board1'),{variant:versiya,choice:k,seconds:sek,you:OTVET[k]});
+  $('posle').hidden=false;t2=performance.now();
+ });
+});
+
+function podklyuchitNudge(){
+ $('polN').querySelectorAll('button.gost').forEach(g=>g.onclick=()=>{
+  if(podtolknuto)return;podtolknuto=true;
+  const i=+g.dataset.i,bylo=B[i],sek=(performance.now()-t2)/1000,need=B.slice();need[i]=bylo-1;
+  $('polN').querySelectorAll('button.gost').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x===g)});
+  g.textContent=need[i];g.setAttribute('aria-label',`needed ${bylo}, now needs ${need[i]}`);
+  igrat([{el:$('polN'),need,schet:$('schetN'),imya:'B'}],$('takt2'),plan=>{
+   const vse=plan[0].n===need.length;
+   $('ishod2').innerHTML=vse
+    ?`<b>The floor fills: 10 of 10.</b> Your guest now needs 1 and gets up on beat 2. Then the four other guests who need 2, then the four who need 3.`
+    :`<b>Still 1 of 10.</b> Your guest now needs 2. Party B still has nobody who needs exactly 1.`;
+   $('ishod2').hidden=false;
+   board2.answer($('board2'),{variant:'b',choice:bylo===2?'two':'three',seconds:sek,you:`A guest who needed ${bylo} now needs ${need[i]}`});
+   $('pravilo').hidden=false;
+  });
+ });
+}
+
+$('zanovo').onclick=()=>{versiya=board1.counted?board1.pick():board1.variant;t0=performance.now();nachat();$('zal').scrollIntoView({behavior:'smooth',block:'start'})};
+nachat();
+/* время первого ответа идёт с момента, когда залы видны */
+new IntersectionObserver((z,o)=>{if(z[0].isIntersecting&&t0===null){t0=performance.now();o.disconnect()}},{threshold:.5}).observe($('zal'));
+</script>
+</body></html>

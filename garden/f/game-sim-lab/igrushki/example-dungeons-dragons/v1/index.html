@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Dungeon Master toy</title>
+<style>
+html,body{margin:0;background:#1c1c1c;overflow:hidden}
+canvas{display:block;width:700px;height:500px}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const W=12,H=8,C=40,OX=10,OY=60;
+const START={x:0,y:3},EXIT={x:11,y:3};
+const COST={wall:1,trap:2,monster:3,treasure:1};
+const KEYS=['wall','trap','monster','treasure'];
+const COL={wall:'#777',trap:'#c9a227',monster:'#b04040',treasure:'#4aa3a3'};
+const P={budget:10,regen:0.3,monHp:6,monDmg:2,trapDmg:3,heroDmg:1,stepMs:450};
+let S;
+
+function reset(){
+  S={state:'build',pts:P.budget,tool:'monster',items:[],party:{x:START.x,y:START.y,hp:[10,10,10]},
+     loot:0,acc:0,time:0,msg:'Build your dungeon, then press SPACE to send the party.',warn:0,hover:null};
+}
+const at=(x,y)=>S.items.find(i=>i.x===x&&i.y===y);
+function pathExists(blockX,blockY){
+  const q=[[START.x,START.y]],seen={[START.x+','+START.y]:1};
+  while(q.length){const [x,y]=q.shift();
+    if(x===EXIT.x&&y===EXIT.y)return true;
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=x+dx,ny=y+dy,k=nx+','+ny;
+      if(nx<0||ny<0||nx>=W||ny>=H||seen[k])continue;
+      const it=at(nx,ny);
+      if((it&&it.t==='wall')||(nx===blockX&&ny===blockY))continue;
+      seen[k]=1;q.push([nx,ny]);}}
+  return false;
+}
+function bfs(fx,fy,tx,ty){
+  const q=[[fx,fy]],prev={[fx+','+fy]:null};
+  while(q.length){const [x,y]=q.shift();
+    if(x===tx&&y===ty){let k=x+','+y,path=[];
+      while(prev[k]){path.unshift(k);k=prev[k];}
+      return path.length?path[0].split(',').map(Number):null;}
+    for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+      const nx=x+dx,ny=y+dy,k=nx+','+ny;
+      if(nx<0||ny<0||nx>=W||ny>=H||k in prev)continue;
+      const it=at(nx,ny);
+      if(it&&it.t==='wall')continue;
+      prev[k]=x+','+y;q.push([nx,ny]);}}
+  return null;
+}
+function say(m){S.msg=m;}
+function place(x,y){
+  if(S.state==='end')return;
+  if((x===START.x&&y===START.y)||(x===EXIT.x&&y===EXIT.y)||(x===S.party.x&&y===S.party.y))return;
+  const it=at(x,y);
+  if(it){S.items.splice(S.items.indexOf(it),1);S.pts+=COST[it.t];return;}
+  const t=S.tool,c=COST[t];
+  if(S.pts<c){say('Not enough points for a '+t+' ('+c+').');return;}
+  if(t==='wall'&&!pathExists(x,y)){say('A wall there would close the dungeon. Keep a way open.');return;}
+  S.items.push({x,y,t,hp:P.monHp});S.pts-=c;
+}
+function alive(){return S.party.hp.map((h,i)=>h>0?i:-1).filter(i=>i>=0);}
+function hurt(d){const a=alive();if(!a.length)return;const i=a[Math.floor(Math.random()*a.length)];S.party.hp[i]=Math.max(0,S.party.hp[i]-d);}
+function finish(kind){
+  S.state='end';
+  const total=S.party.hp.reduce((a,b)=>a+b,0),frac=total/30;
+  let ishod,text;
+  if(kind==='dead'){ishod='massacre';text='MASSACRE. The party died. Too cruel — nobody wants to play that. ';}
+  else if(kind==='timeout'){ishod='timeout';text='The party gave up and went home. ';}
+  else if(frac>0.7){ishod='too_easy';text='TOO EASY. The party walked through. Add danger. ';}
+  else if(frac<0.2){ishod='too_brutal';text='TOO BRUTAL. They barely crawled out. Ease off a little. ';}
+  else{ishod='good_session';text='GOOD SESSION! A real fight, and they made it out. ';}
+  say(text+'Press R to build again.');
+  IGRUSHKA.poslednyaya={ishod,vremya:Math.round(S.time*10)/10,partyHpLeft:total,loot:S.loot,piecesPlaced:S.items.length};
+}
+function tick(){
+  const p=S.party;
+  const adj=S.items.filter(i=>i.t==='monster'&&Math.abs(i.x-p.x)+Math.abs(i.y-p.y)===1);
+  if(adj.length){
+    const m=adj[0];m.hp-=P.heroDmg*alive().length;
+    adj.forEach(()=>hurt(P.monDmg));
+    say('Fight! The party hits a monster, the monsters hit back.');
+    if(m.hp<=0){S.items.splice(S.items.indexOf(m),1);say('A monster is down.');}
+    if(!alive().length)finish('dead');
+    return;
+  }
+  let tgt=EXIT;
+  let best=99;
+  for(const i of S.items)if(i.t==='treasure'){const d=Math.abs(i.x-p.x)+Math.abs(i.y-p.y);if(d<=5&&d<best&&bfs(p.x,p.y,i.x,i.y)){best=d;tgt=i;}}
+  const nx=bfs(p.x,p.y,tgt.x,tgt.y);
+  if(!nx)return;
+  p.x=nx[0];p.y=nx[1];
+  const it=at(p.x,p.y);
+  if(it&&it.t==='trap'){S.items.splice(S.items.indexOf(it),1);hurt(P.trapDmg);say('A trap! Someone is hurt.');}
+  else if(it&&it.t==='treasure'){S.items.splice(S.items.indexOf(it),1);S.loot++;say('The party grabs treasure — they left the shortest road for it.');}
+  if(!alive().length){finish('dead');return;}
+  if(p.x===EXIT.x&&p.y===EXIT.y)finish('exit');
+}
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.1,(now-last)/1000);last=now;
+  if(S.state==='run'){
+    S.time+=dt;S.acc+=dt*1000;S.pts+=P.regen*dt;
+    while(S.acc>=P.stepMs&&S.state==='run'){S.acc-=P.stepMs;tick();}
+    if(S.time>90&&S.state==='run')finish('timeout');
+  }
+  draw();requestAnimationFrame(loop);
+}
+function txt(s,x,y,col,sz,al){g.fillStyle=col||'#ddd';g.font=(sz||13)+'px sans-serif';g.textAlign=al||'left';g.fillText(s,x,y);}
+function draw(){
+  g.fillStyle='#1c1c1c';g.fillRect(0,0,700,500);
+  txt('You are the Dungeon Master. Click a cell to place the selected piece (click again to remove). SPACE = send party, R = restart.',10,20,'#fff',12);
+  txt('Goal: the party must reach the exit hurt but alive. Too easy or a massacre both fail.',10,40,'#aaa',12);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    g.fillStyle='#2b2b2b';g.fillRect(OX+x*C,OY+y*C,C-1,C-1);}
+  g.fillStyle='#2f5a2f';g.fillRect(OX+START.x*C,OY+START.y*C,C-1,C-1);txt('IN',OX+START.x*C+20,OY+START.y*C+25,'#cfc',12,'center');
+  g.fillStyle='#5a4a2f';g.fillRect(OX+EXIT.x*C,OY+EXIT.y*C,C-1,C-1);txt('EXIT',OX+EXIT.x*C+20,OY+EXIT.y*C+25,'#fdc',11,'center');
+  for(const i of S.items){
+    const x=OX+i.x*C,y=OY+i.y*C;g.fillStyle=COL[i.t];
+    if(i.t==='wall')g.fillRect(x,y,C-1,C-1);
+    else if(i.t==='trap'){g.beginPath();g.moveTo(x+20,y+6);g.lineTo(x+34,y+32);g.lineTo(x+6,y+32);g.fill();}
+    else if(i.t==='monster'){g.fillRect(x+6,y+6,C-13,C-13);txt(Math.max(0,i.hp),x+20,y+25,'#fff',12,'center');}
+    else{g.beginPath();g.arc(x+20,y+20,9,0,7);g.fill();}
+  }
+  if(S.hover&&S.state!=='end'){g.strokeStyle='#fff';g.strokeRect(OX+S.hover.x*C,OY+S.hover.y*C,C-1,C-1);}
+  const p=S.party;
+  g.fillStyle='#e8e8e8';g.beginPath();g.arc(OX+p.x*C+20,OY+p.y*C+20,13,0,7);g.fill();
+  txt(alive().length,OX+p.x*C+20,OY+p.y*C+25,'#222',14,'center');
+  // panel
+  txt('Points: '+Math.floor(S.pts*10)/10,510+10,OY+14,'#fff',15);
+  KEYS.forEach((k,i)=>{const y=OY+30+i*44;
+    g.fillStyle=S.tool===k?'#444':'#2b2b2b';g.fillRect(520,y,170,38);
+    g.fillStyle=COL[k];g.fillRect(528,y+11,16,16);
+    txt((i+1)+'  '+k+'  ('+COST[k]+')',552,y+24,'#ddd',13);});
+  const desc={wall:'blocks the way',trap:'hurts one hero once',monster:'blocks and fights',treasure:'lures heroes off the road'};
+  txt(S.tool+': '+desc[S.tool],520,OY+222,'#aaa',11);
+  txt('Heroes HP:',520,OY+250,'#fff',13);
+  p.hp.forEach((h,i)=>{g.fillStyle='#333';g.fillRect(520,OY+258+i*18,120,12);g.fillStyle=h>0?'#6a6':'#533';g.fillRect(520,OY+258+i*18,12*h,12);});
+  txt('Loot taken: '+S.loot,520,OY+326,'#ddd',12);
+  txt(S.state==='run'?'Points trickle in while they walk.':'',520,OY+344,'#888',11);
+  txt(S.msg,10,OY+H*C+28,S.state==='end'?'#ffd36b':'#ddd',14);
+  txt('Rules: heroes walk to the exit, detour to treasure within 5 cells, and stop to fight monsters next to them.',10,OY+H*C+54,'#888',11);
+  txt('Walls cannot seal the exit. Heroes: 3 x 10 HP.',10,OY+H*C+72,'#888',11);
+}
+function cell(e){const r=cv.getBoundingClientRect();const x=Math.floor(((e.clientX-r.left)*700/r.width-OX)/C),y=Math.floor(((e.clientY-r.top)*500/r.height-OY)/C);
+  return(x>=0&&y>=0&&x<W&&y<H)?{x,y}:null;}
+cv.addEventListener('mousemove',e=>{S.hover=cell(e);});
+cv.addEventListener('click',e=>{
+  const r=cv.getBoundingClientRect(),mx=(e.clientX-r.left)*700/r.width,my=(e.clientY-r.top)*500/r.height;
+  if(mx>=520&&mx<=690){KEYS.forEach((k,i)=>{const y=OY+30+i*44;if(my>=y&&my<=y+38)S.tool=k;});return;}
+  const c=cell(e);if(c)place(c.x,c.y);});
+addEventListener('keydown',e=>{
+  if(e.key>='1'&&e.key<='4')S.tool=KEYS[+e.key-1];
+  else if(e.key===' '){e.preventDefault();
+    if(S.state==='build'){S.state='run';say('The party sets out...');}
+    else if(S.state==='end')reset();}
+  else if(e.key==='r'||e.key==='R')reset();});
+window.IGRUSHKA={
+  ruchki:[
+    {id:'budget',nazv:'start points to build with',min:4,max:24,shag:1,znach:P.budget},
+    {id:'regen',nazv:'points gained per second during the walk',min:0,max:1,shag:0.05,znach:P.regen},
+    {id:'monHp',nazv:'monster health',min:2,max:14,shag:1,znach:P.monHp},
+    {id:'monDmg',nazv:'monster damage per round',min:1,max:5,shag:1,znach:P.monDmg},
+    {id:'trapDmg',nazv:'trap damage',min:1,max:8,shag:1,znach:P.trapDmg},
+    {id:'stepMs',nazv:'ms per party step (lower = faster)',min:150,max:1000,shag:50,znach:P.stepMs}],
+  ustanovit(id,v){P[id]=v;if(id==='budget'&&S.state==='build'&&!S.items.length)S.pts=v;},
+  sbros(){reset();},
+  poslednyaya:null};
+reset();requestAnimationFrame(loop);
+</script></body></html>

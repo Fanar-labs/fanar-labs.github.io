@@ -1,0 +1,29 @@
+/* ══ v4.11 — one panel per category on the right; the board carries no tools, a column lights up under the pointer ══ */
+.board .ch .cht{display:none}
+.board .ch.edh,.board .tile{cursor:pointer}
+.board .colhot:not(.colon){box-shadow:inset 0 0 0 max(1.5px,calc(var(--u)*.35)) color-mix(in srgb,var(--c) 45%,transparent)}
+.board .tile.colon{box-shadow:inset 0 0 0 max(2px,calc(var(--u)*.5)) var(--m)}
+.board .ch.colon::after{background:var(--m);opacity:1}
+/* the panel beside the board: the board steps aside for it */
+.wall.catopen .stage{padding-right:calc(min(380px,34%) + var(--u)*5)}
+.cellpop.catpan{position:absolute;z-index:60;right:calc(var(--u)*3);width:min(380px,34%);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;padding:10px 10px 6px}
+.cellpop.catpan .cph{flex:none;align-items:center;margin:0 2px 6px}
+.cellpop.catpan .cpb{display:inline-grid;place-items:center;min-width:34px;height:30px;font-size:15px;padding:0 9px}
+.cellpop.catpan .cpb svg{width:17px;height:17px}
+.cellpop.catpan .cpb:disabled{opacity:.45;cursor:progress}
+.cellpop.catpan .cpb.busy{animation:spkp 1s ease-in-out infinite}
+.cellpop.catpan .qcat{flex:1;min-height:0;overflow:auto;margin:0;padding:0 2px 4px}
+.cellpop.catpan .chd{position:sticky;top:0;z-index:1;background:#fffdf7;padding:2px 2px 8px}
+.cellpop.catpan .cin{font:800 18px/1.25 var(--f-text);width:100%}
+.cellpop.catpan .qr{grid-template-columns:34px 14px minmax(0,1fr) auto;padding:4px 2px 4px 0;margin-bottom:2px}
+.cellpop.catpan .qr .qvv{display:block;font-size:12px}
+.cellpop.catpan .qr.cur{background:color-mix(in srgb,var(--marker) 16%,transparent)}
+.cellpop.catpan .qr .lq{font-size:15px}
+.cellpop.catpan .qr .bt .gap{display:none}
+.cellpop.catpan .qr .bt .spk{order:0}.cellpop.catpan .qr .bt .die{order:1}.cellpop.catpan .qr .bt .pin{order:2}.cellpop.catpan .qr .bt .clr{order:3}
+@media (prefers-reduced-motion:reduce){.cellpop.catpan .cpb.busy{animation:none}}
+/* a phone: the panel comes up from the bottom, the board stays as it is */
+@media (max-width:900px){
+  .wall.catopen .stage{padding-right:12px}
+  .cellpop.catpan{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;max-height:72vh;border-radius:14px 14px 0 0;padding:10px 10px calc(8px + env(safe-area-inset-bottom))}
+}

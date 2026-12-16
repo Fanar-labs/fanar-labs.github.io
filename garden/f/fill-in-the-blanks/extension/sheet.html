@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Fill in the gaps</title>
+<style>
+body{margin:0;background:#eceae4;font:16px/1.9 Helvetica,Arial,sans-serif;color:#111}
+.bar{position:sticky;top:0;display:flex;gap:10px;justify-content:center;padding:12px;background:#1d1c17}
+.bar button{font:600 14px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;padding:9px 16px;border-radius:8px;border:0;cursor:pointer}
+.bar .pri{background:#2f6b8f;color:#fff}.bar .sec{background:#fff;color:#1d1c17}
+.sheets{display:flex;flex-direction:column;align-items:center;gap:22px;padding:22px 12px 60px}
+.sheet{box-sizing:border-box;width:min(794px,100%);min-height:1000px;background:#fff;padding:56px 64px;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.nm{display:flex;justify-content:space-between;font-size:14px;margin-bottom:26px}
+h2{font-size:22px;margin:0 0 6px}.ins{font-style:italic;margin:0 0 16px}
+.bank{border:1.5px solid #333;border-radius:4px;padding:8px 14px;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
+p{margin:0 0 14px;text-align:left}
+.blank{display:inline-block;border-bottom:1px solid #111;height:1.2em;vertical-align:-2px;margin:0 2px}
+.num{font-size:12px;vertical-align:1px;margin-right:2px}.bf{font-style:italic;color:#333}.bf.ch{font-style:normal}.bf.rt{font-style:normal;font-weight:700;letter-spacing:.3px}.fl{font-weight:400;letter-spacing:1px}
+.key ol{columns:2;column-gap:40px;padding-left:22px;margin:10px 0 0}.key li{margin-bottom:2px}
+.blank.exf{text-align:center;font-family:"Comic Sans MS","Segoe Print","Chalkboard SE",cursive;color:#333;height:auto;line-height:1.25;vertical-align:0}
+.bank .exw{text-decoration:line-through;color:#666}.qn{margin:-2px 0 10px;font-weight:700}
+.ft{display:flex;justify-content:space-between;align-items:center;margin-top:30px;padding-top:6px;border-top:1px solid #bbb;font-size:12px;line-height:1.4;color:#555}.ft .mk{font-size:17px}
+.ans{text-decoration:underline;color:#1e6b2e}.key .kl{columns:2;column-gap:40px;padding-left:22px;margin:10px 0 0}.lg{font-size:14px;color:#333}
+@media print{.bar{display:none}body{background:#fff}.sheets{padding:0;gap:0}.sheet{box-shadow:none;page-break-after:always;width:auto;min-height:0;padding:0}}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="bar">
+  <button class="pri" id="print">Print / Save as PDF</button>
+  <button class="sec" id="close">Close</button>
+</div>
+<div class="sheets" id="sheets"></div>
+<script src="sheet.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+/* v7.17 (29.11, author's pass over v7.16).
+   (1) The settings stand on the line of the funclass.games mark (author: «там, где у меня в левом верхнем углу фан-класс шапка… на этом
+   уровне были вот эти наши настройки»). The strip above the board is gone: the mark moves into the head of the board, left; the settings —
+   right. On the projector and on narrow screens the strip stays as it was. */
+.v7 .acard.wall>.rail.gone{display:none}
+.v7 .acard.wall:has(>.rail.gone) .pick .frame{border-radius:5px}
+.v7 .board .top>.railmark{display:inline-flex;align-items:center;flex:none;gap:7px;font-size:15px;color:inherit;text-decoration:none;margin-right:auto}
+.v7 .board .top>.railmark small{font-size:15px;color:inherit;opacity:.62}
+.v7 .board .top>.railmark .tile{width:20px;height:20px;border-radius:5px}
+.v7 .board .top>.railmark .tile svg{width:13px;height:13px}
+.v7 .board .top>.railmark:hover span:last-child{text-decoration:underline;text-underline-offset:3px}
+.v7 .board.namedown .hset{flex:0 1 auto;min-width:0;margin-left:auto}
+/* (2) Time and What for open as a list down from their button, not across the board (author: «вертикальной настройкой… выпадающий
+   список вниз. Не маленький… крупные пиктограммки, и текст, и подпись, все, что сейчас есть»). */
+.v7 #bPanel.drop{left:var(--dl,17px);right:auto;bottom:auto;width:min(380px,calc(100% - 35px));max-height:calc(100% - var(--dt,67px) - 14px);overflow-y:auto}
+.v7 #bPanel.drop .frow{grid-template-columns:minmax(0,1fr)!important;gap:8px}
+.v7 #bPanel.drop .frow .rh{display:none}
+.v7 #bPanel.drop .pc{grid-template-columns:46px minmax(0,1fr);min-height:60px}
+.v7 #bPanel.drop .pc>svg{width:36px;height:36px}
+/* (4) The oak spans the visible width, not 100vw: 100vw counts the scrollbar too, and the page could be shifted 7 px sideways. */
+.v7 .acard.wall::before{left:calc(50% - var(--pw,100vw) / 2);right:calc(50% - var(--pw,100vw) / 2)}

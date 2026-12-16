@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Стенд · страница листа (Print)</title>
+<script>
+/* Стенд страницы листа (29.09, к 1.0.1): настоящие extension/sheet.html и sheet.js без расширения. Память сессии подставная — в ней лист,
+   как его кладёт background.js по Print. Проверка: окно печати открывается само, когда лист встал; кнопка «Print / Save as PDF» — тоже.
+   ?noprint=1 — окна печати нет, каждый вызов пишется в __log (проверка кодом и щелчками без диалога) · ?gone=1 — листа в памяти нет
+   (вкладку перезагрузили): окна печати быть не должно. */
+(function () {
+  var Q = location.search, KEY = 'sheet-stend', store = {};
+  window.__log = [];
+  if (!/[?&]gone=1/.test(Q)) store[KEY] = { title: 'My City Has Changed', html: '<div class="sheet"><div class="nm"><span>Name: ____________</span><span>Date: ________</span></div>' +
+    '<h2>My City Has Changed</h2><p class="ins">Fill in the gaps with the words from the box.</p><div class="bank"><span>changed</span><span>bought</span></div>' +
+    '<p>My city has <span class="blank" style="width:90px"></span> a lot since I was a child. People <span class="blank" style="width:90px"></span> food at the market.</p></div>' };
+  window.chrome = { storage: { session: {
+    get: function (k, cb) { var o = {}; k.forEach(function (x) { if (x in store) o[x] = store[x]; }); setTimeout(function () { cb(o); }, 30); },
+    remove: function (k) { k.forEach(function (x) { delete store[x]; }); window.__log.push('removed ' + k.join(',')); } } } };
+  if (/[?&]noprint=1/.test(Q)) window.print = function () { window.__log.push('print ' + Math.round(performance.now()) + ' ms, sheets ' + document.querySelectorAll('#sheets .sheet').length); };
+  if (!/[?&]k=/.test(Q)) history.replaceState(null, '', location.pathname + (Q ? Q + '&' : '?') + 'k=' + KEY);
+  // сама страница — из extension/: её разметка, стиль и sheet.js (путь к нему — от стенда); document.open не меняет window — подставы живут
+  fetch('../extension/sheet.html?t=' + Date.now()).then(function (r) { return r.text(); }).then(function (t) {
+    document.open();
+    document.write(t.replace('<script src="sheet.js"><\/script>', '<script src="../extension/sheet.js?t=' + Date.now() + '"><\/script>'));
+    document.close();
+  });
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body></body>
+</html>

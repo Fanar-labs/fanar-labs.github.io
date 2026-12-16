@@ -1,0 +1,9 @@
+/* ══ v4.20 (02.12): the file button and the sign as Morning Meeting 2.22 — «вот эта вот белая кнопка PowerPoint 5 Slides и стрелочка вниз…
+     именно в таком формате я хочу и ее размер, и содержимое… и то, что она не конкурирует»; «черный лаконичный вариант» (dizajn/2026-12-02-knopka-fajla.md) ══ */
+.bbtns #dlBtn.pp{background:#fff;color:#16201c;border:1.5px solid rgba(22,32,28,.16);box-shadow:none;border-radius:99px;
+  padding:8px 13px;min-height:0;font:700 13px/1 var(--f-text);gap:0}
+.bbtns #dlBtn.pp:hover{border-color:#16201c;background:#fff}
+.bbtns #dlBtn.pp:focus-visible{outline:3px solid var(--marker);outline-offset:2px}
+.sign{font:800 15px/1 'Lexend',var(--f-text);letter-spacing:0;color:#16201c;gap:0}
+.sign small{font:600 1em/1 'Lexend',var(--f-text);opacity:.55}
+.sign .tile{display:none}

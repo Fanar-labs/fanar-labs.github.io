@@ -1,0 +1,5 @@
+/* ── v7.23 (02.12): Start over asks on the button itself, not in a browser window over the full screen ── */
+.board.live .tb.sure{background:var(--d);color:var(--bg);border-color:var(--d)}
+/* the sheet's own picture of a line (v7.14) is also a «.play»: while the game is on it stood empty over the game and took its clicks
+   (the A–D corner the teacher clicks as the right answer) — the rule that hides it was weaker than the one that shows the game */
+.board.live.hasplay .play.face{display:none}

@@ -1,0 +1,43 @@
+<!doctype html>
+<!-- znak-shkala — проба значка из нового первого кадра стора (слово автора 11.12: «вот же у нас и фавикон… вертикальный бар, сверху оранжевая, снизу зелёная,
+     посередине чёрточка»). ?v=<вариант>&s=<размер> — один значок; без параметров — лист. Прежние варианты — znak.html. Сетка — 16 единиц, чтобы в 16 и 32 px край ложился в пиксель. -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><style>
+  html,body{margin:0;background:transparent;font:15px/1.4 -apple-system,Helvetica,Arial,sans-serif;color:#16201c}
+  body.list{background:#f4f6f1;padding:26px;width:848px}
+  .row{display:flex;align-items:center;gap:22px;margin:0 0 30px}.name{width:170px;font-weight:700;font-size:17px}.name small{display:block;font-weight:400;font-size:14px;color:#55625c}
+  .bar{display:flex;align-items:center;gap:12px;height:36px;padding:0 12px;border-radius:9px;width:120px;box-sizing:border-box;justify-content:flex-end}
+  .bar .url{flex:1;height:22px;border-radius:11px;opacity:.3;background:currentColor}
+  .lup{image-rendering:pixelated;width:96px;height:96px;border-radius:10px}
+  svg{display:block}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><script>
+const O='#ee7420',G='#2f9e43',I='#16322a',T='#c9bea6';
+function bar(o){ // o: x,w — столбик; y0,y1 — верх и низ; ly,lh — черта; lx,lw; r — скругление; rim — белая кайма; top — пустой верх
+  const id='k'+Math.random().toString(36).slice(2);
+  return `<clipPath id="${id}"><rect x="${o.x}" y="${o.y0}" width="${o.w}" height="${o.y1-o.y0}" rx="${o.r}"/></clipPath>
+  ${o.rim?`<rect x="${o.x-o.rim}" y="${o.y0-o.rim}" width="${o.w+2*o.rim}" height="${o.y1-o.y0+2*o.rim}" rx="${o.r+o.rim}" fill="#fff"/>`:''}
+  <g clip-path="url(#${id})"><rect x="0" y="0" width="16" height="${o.ly}" fill="${O}"/>${o.top?`<rect x="0" y="0" width="16" height="${o.y0+o.top}" fill="${T}"/>`:''}<rect x="0" y="${o.ly}" width="16" height="16" fill="${G}"/></g>
+  ${o.lrim?`<rect x="${o.lx-o.lrim}" y="${o.ly-o.lh/2-o.lrim}" width="${o.lw+2*o.lrim}" height="${o.lh+2*o.lrim}" rx="${o.lr+o.lrim}" fill="#fff"/>`:''}
+  <rect x="${o.lx}" y="${o.ly-o.lh/2}" width="${o.lw}" height="${o.lh}" rx="${o.lr}" fill="${I}"/>`;
+}
+let n=0;const tile=inner=>{const id='t'+(n++);return `<clipPath id="${id}"><rect width="16" height="16" rx="3.6"/></clipPath><g clip-path="url(#${id})">${inner}</g>`;};
+const Y='<rect width="16" height="16" fill="#ffc845"/>', PM='<rect width="16" height="8" fill="#fbcfae"/><rect y="8" width="16" height="8" fill="#cdeacf"/>';
+const st=(x,w,y0,y1,rim,r)=>bar({x,w,y0,y1,r,ly:8,lh:0,lx:0,lw:0,lr:0,rim});
+const line=(x,w,h,rim)=>(rim?`<rect x="${x-rim}" y="${8-h/2-rim}" width="${w+2*rim}" height="${h+2*rim}" fill="#fff"/>`:'')+`<rect x="${x}" y="${8-h/2}" width="${w}" height="${h}" fill="${I}"/>`;
+const V={
+  a:{name:'1 · Жёлтый',note:'цвет кадра и плитки',f:s=>tile(Y+(s<=32?st(5,6,1,15,0,3)+line(0,16,2,0):st(5.2,5.6,1.5,14.5,.45,2.8)+line(0,16,1.5,0)))},
+  b:{name:'2 · Мини-кадр',note:'сверху громко, снизу тихо',f:s=>tile(PM+(s<=32?st(5,6,1,15,0,3)+line(0,16,2,0):st(5.2,5.6,1.5,14.5,.5,2.8)+line(0,16,1.4,.3)))},
+  c:{name:'C',note:'вся плитка — шкала',f:s=>tile(`<rect width="16" height="8" fill="${O}"/><rect y="8" width="16" height="8" fill="${G}"/>`+(s<=32?line(0,16,2,1):line(0,16,1.9,.6)))},
+  d:{name:'D',note:'столбик и стрелка-засечка',f:s=>s<=32?st(2,7,0,16,0,3)+`<rect x="2" y="7" width="7" height="2" fill="#fff"/><path d="M10 8 L15.5 4.5 V11.5 Z" fill="${I}" stroke="#fff" stroke-width=".8"/>`:st(2.4,6,.7,15.3,.45,3)+`<rect x="2.4" y="7.4" width="6" height="1.2" fill="#fff"/><path d="M9.7 8 L14.4 5 V11 Z" fill="${I}" stroke="#fff" stroke-width=".7" stroke-linejoin="round"/>`},
+  e:{name:'E',note:'узкая черта',f:s=>tile(Y+(s<=32?st(4,8,1,15,0,3)+line(4,8,2,0)+line(3,10,2,0):st(4.6,6.8,1.5,14.5,.45,3.2)+line(4.0,8,1.5,.35)))},
+};
+const svg=(k,s)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 16 16">${V[k].f(s)}</svg>`;
+const q=new URLSearchParams(location.search);
+if(q.get('v')) document.body.innerHTML=q.get('store')?`<div style="position:absolute;left:16px;top:16px">${svg(q.get('v'),96)}</div>`:svg(q.get('v'),+q.get('s'));
+else{document.body.className='list';
+  const bars=[['#ffffff','#5f6368'],['#35363a','#e8eaed'],['#2e3d2f','#dfe8dc']];
+  const row=(name,note,ic)=>`<div class="row"><div class="name">${name}<small>${note}</small></div>`+bars.map(([b,f])=>`<div class="bar" style="background:${b};color:${f}"><div class="url"></div>${ic(32).replace(/width="32" height="32"/,'width="16" height="16"')}</div>`).join('')+`<div style="width:24px"></div>`+ic(48)+ic(128)+`</div>`;
+  const cur=s=>`<img src="../sborka/icons/${s===32?32:s}.png" width="${s}" height="${s}">`;
+  document.body.innerHTML=row('Сейчас','в сторе',cur)+(q.get('k')||'a,b').split(',').map(k=>row(V[k].name,V[k].note,s=>svg(k,s))).join('');
+}
+</script></body></html>

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бинго: сколько делать страниц</title>
+<style>
+:root{color-scheme:light;--bg:#eceadf;--paper:#fcfbf7;--ink:#1c2722;--ink2:#58665f;--line:#dcdccf;--wire:#35564b;--yes:#2f8f5b;--new:#d9692c;--later:#7f8a83;--no:#c2392f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{width:1440px;margin:0 auto;padding:20px 20px 24px}
+h1{font-size:29px;line-height:1.15;margin:0 6px 3px;letter-spacing:-.015em}
+.lead{font-size:20px;margin:0 6px 14px;color:var(--ink2)}.lead b{color:var(--ink)}
+section{background:var(--paper);border:1px solid var(--line);border-radius:16px;margin:0 0 14px}
+.map{position:relative;height:930px}
+.map>svg{position:absolute;inset:0;width:100%;height:100%}
+.a{position:absolute}
+.hd{font-size:12.5px;font-weight:700;letter-spacing:.07em;color:var(--ink2);white-space:nowrap}
+.n{font-size:20px;font-weight:700;line-height:1.2}.q{font-size:15px;color:var(--ink2);margin-top:3px}
+.v{font-size:23px;font-weight:800;line-height:1.15;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.v small{display:block;font-size:14.5px;font-weight:400;color:var(--ink2)}
+.pg{display:flex;gap:15px;align-items:center;background:#fff;border:3px solid var(--c);border-radius:14px;padding:9px;height:120px;width:440px}
+.pg.d{border-style:dashed}
+.th{flex:none;width:158px;height:98px;border-radius:8px;overflow:hidden;position:relative;background:#eee;border:1px solid #e1e1d6}
+.th img{position:absolute;transform-origin:0 0}
+.pg b{display:block;font-size:19px;line-height:1.2}.pg span{display:block;font-size:15.5px;color:var(--ink2);margin:3px 0 8px}
+.pg i{display:inline-block;font-style:normal;font-size:14.5px;font-weight:800;line-height:1;color:#fff;background:var(--c);border-radius:13px;padding:6px 12px}
+.one{background:#1f4a3f;color:#fff;border-radius:16px;padding:16px 16px 14px;display:flex;flex-direction:column;justify-content:center}
+.one b{font-size:22px;line-height:1.2}.one p{margin:10px 0 0;font-size:16.5px;line-height:1.35}
+.one .sh{position:relative;width:100%;height:136px;border-radius:9px;overflow:hidden;margin-top:12px}.one .sh img{position:absolute;transform-origin:0 0}
+.no{font-size:17px;white-space:nowrap}.no b{display:inline-block;width:160px}.no u{text-decoration:none;display:inline-block;width:232px;color:var(--ink2);font-size:15px}.no s{text-decoration:none;display:inline-block;width:64px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums;margin-right:28px}
+.cl{padding:14px 24px 16px}
+.cl h2{font-size:21px;margin:0 0 10px}
+.fl{display:grid;grid-template-columns:34px 300px 34px 372px 34px 1fr;align-items:center;font-size:17px;margin-top:8px}
+.fl em{font-style:normal;font-size:20px;color:var(--ink2);text-align:center}
+.fl b{width:26px;height:26px;border-radius:13px;display:grid;place-items:center;color:#fff;font-size:15px}
+.src{font-size:13.5px;color:var(--ink2);margin:0 8px}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><main>
+<h1>Бинго: сколько делать страниц</h1>
+<p class="lead">Сейчас — <b>две, обе уже есть</b>. Следующей советую <b>пустые карточки</b>. Рождество — к сентябрю 2027, генератор — когда сайт окрепнет.</p>
+<section class="map" id="map"></section>
+<section class="cl"><h2>Закрыть недоделанные страницы? Нет</h2>
+ <div class="fl"><b style="background:var(--no)">✕</b><span>Поставить 404</span><em>→</em><span>Google убирает страницу из поиска</span><em>→</em><span>Открыли снова — когда вернёт, Google не обещает</span></div>
+ <div class="fl"><b style="background:var(--yes)">✓</b><span>Оставить открытыми</span><em>→</em><span>Доделать на том же адресе</span><em>→</em><span>Google сам перечитает</span></div>
+</section>
+<p class="src">Поиски в месяц, США: Google Ads, замеры 29.11 и 10.12. Сложность — насколько трудно попасть на первую страницу Google, от 0 до 100: Semrush, ноябрь; у Рождества — пересчёт из DataForSEO. У пустых карточек: узкие запросы 19–29, bingo template 63, blank bingo card не мерили.</p>
+</main>
+<script>
+const map = document.getElementById('map'), NS = 'http://www.w3.org/2000/svg', K = 'kadry/2026-12-11-bingo-skolko-stranic/';
+const fmt = n => String(n).replace(/\B(?=(\d{3})+$)/g, ' '), W = v => 3 + v / 4000;
+const sv = document.createElementNS(NS, 'svg'); sv.setAttribute('viewBox', '0 0 1400 930'); map.append(sv);
+const S = (t, a, txt) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; sv.append(e); return e; };
+const H = (x, y, w, cls, html, extra) => { const e = document.createElement('div'); e.className = 'a ' + cls; e.style.cssText = `left:${x}px;top:${y}px;${w ? `width:${w}px;` : ''}${extra || ''}`; e.innerHTML = html; map.append(e); return e; };
+const C = {yes: 'var(--yes)', new: 'var(--new)', later: 'var(--later)'};
+// y, who, what they type, searches, December, difficulty, colour of the valve, page, first screen, when, status, picture, crop [x, y, w]
+const R = [
+ [112, 'Бинго к уроку', 'classroom bingo · math bingo', 44070, 0, '22', 'var(--yes)', 'Classroom Bingo', 'Готовая игра по теме', 'есть', 'yes', 'urok-v72.jpg', [178, 128, 960]],
+ [250, 'Рождество', 'christmas bingo', 24810, 225970, '≈30', 'var(--new)', 'Christmas Bingo', 'Рождественская игра', 'к сентябрю 2027', 'new', 'xmas.jpg', [148, 98, 1010]],
+ [388, 'Карточки со своими словами', 'bingo card generator · bingo maker', 70170, 0, '77', 'var(--no)', 'Bingo Card Generator', 'Поле для своих слов', 'когда сайт окрепнет', 'later', 'list.jpg', [404, 100, 950]],
+ [542, 'Пустые карточки', 'blank bingo card · bingo template', 18620, 35000, '19–63', 'var(--new)', 'Blank Bingo Cards', 'Пустая сетка и печать', 'советую следующей', 'new', 'blank-v72.jpg', [302, 86, 494]],
+ [680, 'Знакомство класса', 'get to know you bingo · human bingo', 7480, 0, '17', 'var(--yes)', 'Get to Know You Bingo', 'Вопросы о ребятах', 'есть', 'yes', 'gtky.jpg', [170, 92, 820]]];
+H(26, 20, 0, 'hd', 'ЧТО ИЩУТ В GOOGLE'); H(330, 20, 106, 'hd', 'В МЕСЯЦ', 'text-align:right'); H(462, 20, 130, 'hd', 'СЛОЖНОСТЬ', 'text-align:center'); H(604, 20, 0, 'hd', 'СТРАНИЦА И ЧТО НА НЕЙ СРАЗУ'); H(1118, 20, 0, 'hd', 'ДАЛЬШЕ');
+for (const [y, n, q, v, d, kd, vc, page, first, when, st, pic, crop] of R) {
+  const w = W(v), shut = st === 'later';
+  H(26, y - 24, 320, '', `<div class="n">${n}</div><div class="q">${q}</div>`);
+  H(316, y - (d ? 24 : 14), 120, 'v', fmt(v) + (d ? `<small>в декабре ${fmt(d)}</small>` : ''), d ? 'left:286px;width:150px' : '');
+  S('path', {d: `M450 ${y}H${shut ? 527 : 600}`, stroke: 'var(--wire)', 'stroke-width': w, fill: 'none'});
+  if (shut) S('path', {d: `M527 ${y - w / 2 + 1}H600M527 ${y + w / 2 - 1}H600`, stroke: 'var(--later)', 'stroke-width': 2, 'stroke-dasharray': '6 5', fill: 'none'});
+  S('circle', {cx: 527, cy: y, r: 27, fill: vc, stroke: 'var(--paper)', 'stroke-width': 4});
+  S('text', {x: 527, y: y + (kd.length > 3 ? 5 : 7), 'text-anchor': 'middle', style: `font-size:${kd.length > 3 ? 15 : kd.length > 2 ? 18 : 20}px;font-weight:800;fill:#fff`}, kd);
+  const k = 158 / crop[2];
+  H(600, y - 60, 440, 'pg' + (st === 'later' ? ' d' : ''), `<div class="th"><img src="${K + pic}" width="1440" style="left:${-crop[0] * k}px;top:${-crop[1] * k}px;transform:scale(${k})" alt=""></div><div><b>${page}</b><span>${first}</span><i>${when}</i></div>`, `--c:${C[st]};`);
+  if (y < 500) S('path', {d: `M1040 ${y}H1116`, stroke: st === 'yes' ? 'var(--wire)' : C[st], 'stroke-width': st === 'yes' ? w : 4, fill: 'none', ...(st === 'yes' ? {} : {'stroke-dasharray': '9 7'})});
+}
+H(462, 138, 130, '', '<div style="font-size:13.5px;line-height:1.2;color:var(--ink2);text-align:center;margin-top:8px">нам по силам<br>до 30</div>');
+H(1116, 52, 268, 'one', `<b>Один конструктор</b><div class="sh"><img src="${K}maker-v72.jpg" width="1440" style="left:-16px;top:-20px;transform:scale(.187)" alt=""></div><p>У всех трёх он один: слова, размер, печать. Разное только начало.</p>`, 'height:396px;');
+S('path', {d: 'M24 466H1376', stroke: '#e4e3d8', 'stroke-width': 1.5, fill: 'none'});
+H(1062, 507, 320, '', '<div style="font-size:16.5px;color:var(--ink2);line-height:1.35">Конструктор не нужен:<br>сразу окно печати. Кнопка на него<br>уже стоит в Classroom Bingo v72.</div>');
+H(1062, 656, 320, '', '<div style="font-size:16.5px;color:var(--ink2);line-height:1.35">Стоит отдельно:<br>там свой конструктор.</div>');
+S('path', {d: 'M24 754H1376', stroke: '#e4e3d8', 'stroke-width': 1.5, fill: 'none'});
+H(26, 766, 0, 'hd', 'СВОЯ СТРАНИЦА НЕ НУЖНА');
+[['Один предмет', 'math bingo · sight word bingo', '37 430', 'Экран тот же, меняются слова. Живёт внутри Classroom Bingo, входит в 44 070.'], ['Готовые листы', 'printable bingo cards', '11 480', 'Ищут готовые карточки: числа 1–75, детские картинки.'], ['Один класс', 'kindergarten bingo', '140', 'Почти не ищут.'], ['Ведущий', 'bingo caller', '14 300', 'Ищут взрослые, не учителя.']]
+ .forEach(([n, q, v, why], i) => H(26, 792 + i * 30, 0, 'no', `<b>${n}</b><u>${q}</u><s>${v}</s>${why}`));
+</script></body></html>

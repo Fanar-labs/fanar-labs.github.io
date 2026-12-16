@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Кадры витрины для России — тема урока и тексты (04.10)</title>
+<style>
+  /* slajd7-ru (04.10, слово автора: «собери мне баннеры, локализованные под Россию — есть пока только слайд под грамматику — сделай 2–3
+     в соответствии с теми запросами, что у нас рекламируются в Директе»). Темы — группы кампании (reklama/direkt-2026-09-30/README.md):
+     ?s=tema — «Лист на любую тему урока»: группы «worksheets на тему урока», темы Wordwall (clothes, food…), «нейросеть для учителей»;
+       1 — форма Generate (стенд, «Clothes and accessories», A1 · 9–11, Story, тема «packing for a school trip») — syroe/7-tema-forma.png;
+       2 — панель с НАСТОЯЩИМ ответом воркера (04.10, claude-haiku-4-5, 6,3 с; syroe-gen/otvet-clothes.json, запрос — zapros-clothes.json),
+           повтором в стенде (&genotvet) — syroe/7-tema-list.png; 3 — лист Box и ключ кодом сборки 1.0.2.
+     ?s=teksty — «Тексты на английском на любую тему»: группа «тексты на английском» (≈25 тыс. в месяц); тема по-русски («вулканы» → Volcano,
+       find v2): 1 — панель: поиск и список полки (настоящий ответ воркера повтором, stend/_out/find2-vulkany*.json) — syroe/8-teksty-spisok.png;
+       2 — лист Box и ключ из абзаца Simple English Wikipedia «Volcano» (CC BY-SA — подпись под листом). Страницу Википедии не показываем:
+       на витрине — свои демо-страницы, чужих логотипов не берём (правило 01.10).
+     ?lang=ru — подписи по-русски (по умолчанию), ?lang=en — по-английски. Снять: BUDGET=8000 bash snyat.sh "slajd7-ru.html?s=tema" <файл> 1280 800
+     Ниже — шапка slajd6-gen как была.
+     Кадр листинга CWS (1280×800, 01.10): обещание описания «Worksheets for any grammar point» показано делом — слово автора 01.10
+     «убедил, давай сделаем этот слайд» (разрыв: реклама и крупные EXTRA-ключи ведут за листом на тему, а слайды его не показывали).
+     Вёрстка — как у принятого кадра 2 (slajd2.html): три шага, настоящий продукт крупно, внизу одна большая строка.
+     1 — форма Generate: кадр стенда vkladki.html (живой код extension/) с теми же параметрами, что ушли воркеру — syroe/6-gen-forma.png;
+     2 — панель с текстом от ИИ: НАСТОЯЩИЙ ответ воркера (syroe-gen/otvet-5.json, 01.10, claude-haiku-4-5, 4,1 с), повтором в стенде
+         (&genotvet) — панель отработала свой путь Generate, только сеть подменена записью — syroe/6-gen-list.png;
+     3 — лист и ключ: FIB.pdfLayout + FIB.drawPdfPage кода 1.0.0 (версия в сторе), вид Brackets (уровень 4), те же пропуски, что в панели.
+     Над стрелкой 1 → 2 — «≈ 5 s»: замер 27.09 (120 текстов: медиана 3,8–5,2 с) и пять прогонов 01.10 (3,0–5,2 с).
+     ?lang=ru — подписи по-русски (локализованный кадр: в русской карточке встаёт первым). Снять:
+     BUDGET=8000 bash snyat.sh "slajd6-gen.html?v=A" varianty/slajd6/slajd6-A1.png 1280 800 */
+  :root{ --b1:#2f6b8f; --b2:#1d4a63; --green:#76d662; --ink:#1d1c17 }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1280px;height:800px;overflow:hidden;background:linear-gradient(135deg,var(--b1) 0%,var(--b2) 100%);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff;position:relative}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,rgba(255,255,255,.10),transparent 60%)}
+  .cap{position:absolute;left:46px;bottom:40px;margin:0;font-size:68px;line-height:1;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+  .lbl{position:absolute;display:flex;align-items:center;gap:12px;font-size:27px;line-height:1;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .lbl b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);color:#10240a;display:grid;place-items:center;font-size:23px;font-weight:800}
+  .card{position:absolute;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 22px 50px rgba(0,0,0,.36),0 0 0 1px rgba(255,255,255,.14)}
+  .card img{position:absolute;display:block}
+  .paper{position:absolute;background:#fff;overflow:hidden;border-radius:4px;box-shadow:0 22px 50px rgba(0,0,0,.36),0 0 0 1px rgba(0,0,0,.06)}
+  .paper canvas{display:block;position:absolute}
+  .paper.fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(rgba(255,255,255,0),#fff)}
+  .fmt{position:absolute;display:flex;gap:8px;align-items:center}
+  .fmt span{padding:7px 13px;border-radius:15px;background:rgba(255,255,255,.16);font-size:18px;line-height:1;font-weight:700;color:#fff}
+  .chev{position:absolute;width:22px;height:34px;opacity:.75}
+  .sec{position:absolute;padding:5px 9px;border-radius:12px;background:rgba(255,255,255,.18);font-size:15px;line-height:1;font-weight:700;color:#fff;white-space:nowrap}
+  .att{position:absolute;font-size:14px;line-height:1.2;color:rgba(255,255,255,.72);font-weight:600}
+  .err{position:absolute;left:10px;top:10px;background:#c0392b;color:#fff;padding:6px 10px;font:14px/1.3 sans-serif;border-radius:6px;z-index:9}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script src="../../dist/unpacked-1.0.2-dev/formy.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/core.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/ttf.js"></script>
+<script src="../../dist/unpacked-1.0.2-dev/pdfout.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), S = q.get('s') === 'teksty' ? 'teksty' : 'tema', RU = q.get('lang') !== 'en';
+  var X = {
+    // настоящий ответ воркера 04.10 (syroe-gen/otvet-clothes.json); пропуски — targets, как их поставила панель (пример «0» — jacket)
+    tema: { title: "Emma's School Trip", src: '',
+      P: ['Emma was excited. Her school trip to the mountains was tomorrow. She put a warm jacket in her bag. She also packed a hat and a pair of gloves. Emma found her backpack under the bed. She put in her new trainers and her favourite socks. Her mum gave her a scarf for the cold weather.'],
+      HIDE: [['jacket', 'hat', 'gloves', 'trainers', 'socks', 'scarf']],
+      cap: RU ? 'Лист на любую тему урока.' : 'Worksheets on any lesson topic.',
+      L: RU ? { 1: 'Тема урока', 2: 'Нейросеть пишет текст', 3: 'Лист и ключ' } : { 1: 'Pick the topic', 2: 'AI writes the text', 3: 'Sheet + answer key' },
+      g: { top: 28, cardTop: 84, cardBot: 652,
+        c1: { x: 46, w: 334, src: 'syroe/7-tema-forma.png', crop: { x: 1062, y: 52, w: 371 } },
+        c2: { x: 410, w: 392, src: 'syroe/7-tema-list.png', crop: { x: 1072, y: 48, w: 352 } },
+        c3: { x: 832, w: 402 }, pt: 18, cut: 10, mx: 40, chev: 1 } },   // «≈ 5 с» не ставим: подпись шага 2 длиннее, плашка упиралась в «3»
+    // абзац Simple English Wikipedia «Volcano» (CC BY-SA 4.0), учитель прячет слова о вулкане
+    teksty: { title: 'Volcano', src: 'Simple English Wikipedia · CC BY-SA',
+      P: ['Most volcanoes have a volcanic crater at the top. When a volcano is active, materials come out of it. The materials include lava, steam, gaseous sulfur compounds, ash and broken rock pieces. When there is enough pressure, the volcano erupts. Some volcanic eruptions blow off the top of the volcano. Sometimes, the magma comes out quickly or slowly depending on the eruption.'],
+      HIDE: [['crater', 'active', 'lava', 'ash', 'pressure', 'erupts', 'magma']],
+      cap: RU ? 'Тексты на английском на любую тему.' : 'English texts on any topic.',
+      L: RU ? { 1: 'Тема — можно по-русски', 3: 'Лист и ключ' } : { 1: 'Type a topic — any language', 3: 'Sheet + answer key' },
+      g: { top: 28, cardTop: 84, cardBot: 652,
+        c1: { x: 46, w: 430, src: 'syroe/8-teksty-spisok.png', crop: { x: 1062, y: 436, w: 356 } },
+        c3: { x: 536, w: 698 }, pt: 21, cut: 13, mx: 40, chev: 1, side: 1, capPx: 60 } }   // лист и ключ рядом, во всю высоту
+  }, x = X[S], g = x.g, TITLE = x.title, P = x.P, HIDE = x.HIDE, CAP = x.cap, L = x.L;
+  var H = g.cardBot - g.cardTop;
+
+  function el(cls, css, html, parent) {
+    var d = document.createElement('div'); d.className = cls; if (css) d.style.cssText = css; if (html) d.innerHTML = html;
+    (parent || document.body).appendChild(d); return d;
+  }
+  function err(t) { el('err', '', t); }
+  function label(n, x, y, shown) { el('lbl', 'left:' + x + 'px;top:' + y + 'px', '<b>' + (shown || n) + '</b>' + L[n]); }
+  function shot(c) {                                                  // кусок кадра стенда во всю карточку
+    var k = c.w / c.crop.w, card = el('card', 'left:' + c.x + 'px;top:' + g.cardTop + 'px;width:' + c.w + 'px;height:' + H + 'px;background:#efe7d6');
+    card.innerHTML = '<img src="' + c.src + '" style="width:' + Math.round(1440 * k) + 'px;left:' + Math.round(-c.crop.x * k) + 'px;top:' + Math.round(-c.crop.y * k) + 'px">';
+  }
+
+  document.body.insertAdjacentHTML('beforeend', '<h1 class="cap"' + (g.capPx ? ' style="font-size:' + g.capPx + 'px"' : '') + '>' + CAP + '</h1>');
+  if (g.chev) (g.c2 ? [g.c1.x + g.c1.w, g.c2.x + g.c2.w] : [g.c1.x + g.c1.w]).forEach(function (x, i) {
+    var nx = g.c2 && !i ? g.c2.x : g.c3.x, cx = Math.round((x + nx) / 2);
+    el('chev', 'left:' + (cx - 11) + 'px;top:' + Math.round(g.cardTop + H / 2 - 17) + 'px',
+      '<svg viewBox="0 0 22 34" width="22" height="34"><path d="M5 4l12 13L5 30" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+  });
+
+  label(1, g.c1.x, g.top, 1); shot(g.c1);
+  if (g.c2) { label(2, g.c2.x, g.top, 2); shot(g.c2); }
+  if (g.sec) { var l2 = document.querySelectorAll('.lbl')[1]; l2.insertAdjacentHTML('beforeend', '<span class="sec" style="position:static;margin-left:4px">' + (RU ? '≈ 5 с' : '≈ 5 s') + '</span>'); }
+  label(3, g.c3.x, g.top, g.c2 ? 3 : 2);
+  if (x.src) el('att', 'left:' + g.c3.x + 'px;top:' + (g.cardBot + 8) + 'px', (RU ? 'Текст: ' : 'Text: ') + x.src);
+
+  var at, model = P.map(function (t, pi) {
+    at = 0;
+    return { text: t, gaps: HIDE[pi].map(function (w) {
+      var m = new RegExp('\\b' + w + '\\b').exec(t.slice(at));
+      if (!m) { err('not found: ' + w); return null; }
+      var s = at + m.index; at = s + w.length; return [s, s + w.length];
+    }).filter(Boolean) };
+  });
+  papers(model);
+
+  // вид Box = уровень 2 (рамка слов вперемешку) — как в панели обоих кадров
+  function papers(model) {
+    var o = { level: 2, clue: '', extra: '', listen: false, title: TITLE, bank: 'mix', bankForms: false, hint: 'none',
+      baseBr: false, bankBase: false, src: '', levels: null };
+    var r = FIB.rungOpts(o, 2, false, '', '');
+    ['bank', 'baseBr', 'hint', 'bankBase', 'extra', 'choice', 'root'].forEach(function (k) { o[k] = r[k]; });
+    o.key = 'text'; o.styleKey = 'std'; o.bankPos = 'top'; o.markMode = 'shapes'; o.source = '';
+    o.styleOver = { font: 'sans', pt: g.pt, lead: 24 / 12.5 };
+    o.head = { name: true, klass: false, date: true };
+    o.example = FIB.listGaps(model).length >= 2;
+    var d = FIB.pdfLayout(model, o, true), ki = -1;
+    d.pages.forEach(function (p, i) { if (p.label === 'key' && ki < 0) ki = i; });
+    var c = g.c3, gap = 22, cw = g.side ? (c.w - gap) / 2 : c.w, s = cw / (d.W - 2 * g.mx), top = 34;
+    var bb = bankBottom(d, 0), text = lines(d, 0).filter(function (y) { return y > bb; });
+    var cutS = text.length > g.cut ? (text[g.cut - 1] + text[g.cut]) / 2 + 4 : text[text.length - 1] + 20;
+    var y1 = g.cardTop;
+    if (g.side) {                                                   // лист и ключ рядом, каждый во всю высоту карточки
+      var sp2 = page(d, 0, s, top, { x: c.x, y: y1, w: cw, h: H });
+      if (text.length > g.cut) sp2.classList.add('fade');
+      if (ki >= 0) page(d, ki, s, top, { x: c.x + cw + gap, y: y1, w: cw, h: H }).classList.add('fade'); else err('no key page');
+      return;
+    }
+    var hS = Math.min(Math.round((cutS - top) * s), Math.round(H * 0.62));
+    var hK = H - gap - hS;
+    var sp = page(d, 0, s, top, { x: c.x, y: y1, w: c.w, h: hS });
+    if (text.length > g.cut) sp.classList.add('fade');
+    if (ki >= 0) page(d, ki, s, top, { x: c.x, y: y1 + hS + gap, w: c.w, h: hK }).classList.add('fade'); else err('no key page');
+    if (g.fmt) el('fmt', 'right:' + (1280 - c.x - c.w) + 'px;bottom:52px', '<span>PDF</span><span>Word</span><span>Google Docs</span>');
+  }
+  function lines(d, i) {
+    var ys = [], re = /([\d.-]+) ([\d.-]+) T[dm]/g, m, ops = d.pageOps(i).join('\n');
+    while ((m = re.exec(ops))) ys.push(d.H - +m[2]);
+    ys.sort(function (a, b) { return a - b; });
+    return ys.filter(function (y, j) { return !j || y - ys[j - 1] > 5; });
+  }
+  function bankBottom(d, i) {
+    var re = /([\d.-]+) ([\d.-]+) ([\d.-]+) ([\d.-]+) re/g, m, b = 0, ops = d.pageOps(i).join('\n');
+    while ((m = re.exec(ops))) b = Math.max(b, d.H - +m[2]);
+    return b;
+  }
+  function page(d, i, s, top, P) {
+    var R = 2, box = el('paper', 'left:' + P.x + 'px;top:' + P.y + 'px;width:' + P.w + 'px;height:' + P.h + 'px'), cv = document.createElement('canvas');
+    var big = document.createElement('canvas'), dpr = window.devicePixelRatio || 1, cx;
+    big.width = Math.round(d.W * s * R); big.height = Math.round(d.H * s * R);
+    FIB.drawPdfPage(big.getContext('2d'), d, i, s * R);
+    // сжимаем 2× холст сами, с усреднением: безголовый снимок сжимал его «ближайшим соседом», и линия пропуска толщиной в одну точку
+    // пропадала (лист tema, 04.10: у «(5)» не было линии, хотя в PDF она есть)
+    cv.width = Math.round(d.W * s * dpr); cv.height = Math.round(d.H * s * dpr);
+    cx = cv.getContext('2d'); cx.imageSmoothingEnabled = true; cx.imageSmoothingQuality = 'high'; cx.drawImage(big, 0, 0, cv.width, cv.height);
+    cv.style.width = Math.round(d.W * s) + 'px'; cv.style.height = Math.round(d.H * s) + 'px';
+    cv.style.left = Math.round(-g.mx * s) + 'px'; cv.style.top = Math.round(-top * s) + 'px';
+    box.appendChild(cv);
+    return box;
+  }
+})();
+</script>
+</body>
+</html>

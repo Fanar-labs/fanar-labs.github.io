@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- plitka — малая плитка стора 440×280 (канон 3.1: контрастный фон, картинка по центру, мало слов).
+     Слово автора 2.12: «увеличим котиков, чтобы там было 2 котика. Один спящий, другой не спящий».
+     Оба сырых кадра одной геометрии (syroe/5-{tiho,shumno}-kotyata.png, 1740×750): левая половина — из тихого (спит),
+     правая — из шумного (проснулся), шов по x 860 между котятами. Прежняя плитка — varianty/2026-12-02-plitka-pervaya/.
+     1.2.0 (9.12, сцены Тбилиси): вырез сцены x 21…298, y 50…160 из syroe/5-{tiho,shumno}-pic.png; под низом тихий кадр (оба спят), поверх —
+     шумный, обрезанный по хвост рыжего (x 62 % сцены): рыжий проснулся и трёт глаз, белый спит. Набор 1.1.0 — varianty/2026-12-09-nabor-1.1.0/ -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><link rel="stylesheet" href="obshchee.css">
+<style>
+  body{width:440px;height:280px;position:relative}
+  /* вырез сцены 277×110 единиц в 372×148: 1,343 px на единицу */
+  .pl{position:absolute;left:34px;top:26px;width:372px;height:148px;border-radius:12px;overflow:hidden;background:#f3ead9}
+  .pl img{position:absolute;width:430px;height:242px;left:-28px;top:-67px}
+  .pl .awake{clip-path:inset(0 163px 0 0)}   /* правый край — 62 % сцены: 430 − 0,62·430 = 163 */
+  .cap{position:absolute;left:0;right:0;top:204px;text-align:center;font-size:35px}
+  /* 2.12 автор: «слишком серовато… более контрастное». ?v=sun|board|marker — варианты фона; без параметра — sun */
+  body.sun{background:#ffc845}
+  body.sun .shot{box-shadow:0 0 0 9px #1f4a40,0 14px 30px rgba(80,50,0,.28)}
+  body.sun .cap{color:#16322a} body.sun .cap em{color:#b8420a}
+  body.board{background:radial-gradient(120% 90% at 50% 0%,#2a5a4e 0%,#1f4a40 60%,#173a32 100%)}
+  body.board .shot{box-shadow:0 0 0 9px #ffc845,0 14px 30px rgba(0,0,0,.35)}
+  body.board .cap{color:#ffffff} body.board .cap em{color:#ffc845}
+  body.marker{background:#e8772e}
+  body.marker .shot{box-shadow:0 0 0 9px #ffffff,0 14px 30px rgba(90,30,0,.3)}
+  body.marker .cap{color:#ffffff} body.marker .cap em{color:#16322a}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<script>document.body.className=new URLSearchParams(location.search).get('v')||'sun'</script>
+  <div class="pl shot"><img src="syroe/5-tiho-pic.png"><img class="awake" src="syroe/5-shumno-pic.png"></div>
+  <div class="cap">Classroom <em>Noise Meter</em></div>
+</body></html>

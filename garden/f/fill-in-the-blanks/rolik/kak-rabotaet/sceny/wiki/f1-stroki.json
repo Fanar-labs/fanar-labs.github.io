@@ -1,0 +1,274 @@
+{
+ "H": 2433,
+ "W": 1040,
+ "lines": [
+  [
+   {
+    "x": 24,
+    "y": 775.875,
+    "w": 656.265625,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 801.875,
+    "w": 681.234375,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 827.875,
+    "w": 687.09375,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 853.875,
+    "w": 46.25,
+    "h": 18
+   },
+   {
+    "x": 70.25,
+    "y": 853.875,
+    "w": 50.6875,
+    "h": 18
+   },
+   {
+    "x": 70.25,
+    "y": 853.875,
+    "w": 50.6875,
+    "h": 18
+   },
+   {
+    "x": 120.9375,
+    "y": 853.875,
+    "w": 305.9375,
+    "h": 18
+   },
+   {
+    "x": 426.875,
+    "y": 853.875,
+    "w": 26.703125,
+    "h": 18
+   },
+   {
+    "x": 426.875,
+    "y": 853.875,
+    "w": 26.703125,
+    "h": 18
+   },
+   {
+    "x": 453.578125,
+    "y": 853.875,
+    "w": 4.453125,
+    "h": 18
+   },
+   {
+    "x": 453.578125,
+    "y": 853.875,
+    "w": 4.453125,
+    "h": 18
+   },
+   {
+    "x": 458.03125,
+    "y": 853.875,
+    "w": 67.765625,
+    "h": 18
+   },
+   {
+    "x": 458.03125,
+    "y": 853.875,
+    "w": 67.765625,
+    "h": 18
+   },
+   {
+    "x": 525.796875,
+    "y": 853.875,
+    "w": 4.453125,
+    "h": 18
+   },
+   {
+    "x": 525.796875,
+    "y": 853.875,
+    "w": 4.453125,
+    "h": 18
+   },
+   {
+    "x": 530.25,
+    "y": 853.875,
+    "w": 21.5,
+    "h": 18
+   },
+   {
+    "x": 530.25,
+    "y": 853.875,
+    "w": 21.5,
+    "h": 18
+   },
+   {
+    "x": 551.75,
+    "y": 853.875,
+    "w": 144.96875,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 879.875,
+    "w": 258.5,
+    "h": 18
+   },
+   {
+    "x": 282.5,
+    "y": 879.875,
+    "w": 61.34375,
+    "h": 18
+   },
+   {
+    "x": 282.5,
+    "y": 879.875,
+    "w": 61.34375,
+    "h": 18
+   },
+   {
+    "x": 343.84375,
+    "y": 879.875,
+    "w": 383.03125,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 905.875,
+    "w": 241.890625,
+    "h": 18
+   }
+  ],
+  [
+   {
+    "x": 24,
+    "y": 1005.953125,
+    "w": 88.046875,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 1005.953125,
+    "w": 88.046875,
+    "h": 18
+   },
+   {
+    "x": 112.046875,
+    "y": 1005.953125,
+    "w": 597.640625,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 1031.953125,
+    "w": 670.015625,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 1057.953125,
+    "w": 729.875,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 1083.953125,
+    "w": 296.125,
+    "h": 18
+   },
+   {
+    "x": 320.125,
+    "y": 1083.953125,
+    "w": 39.125,
+    "h": 18
+   },
+   {
+    "x": 320.125,
+    "y": 1083.953125,
+    "w": 39.125,
+    "h": 18
+   },
+   {
+    "x": 359.25,
+    "y": 1083.953125,
+    "w": 4.453125,
+    "h": 18
+   },
+   {
+    "x": 363.703125,
+    "y": 1083.953125,
+    "w": 30.234375,
+    "h": 18
+   },
+   {
+    "x": 363.703125,
+    "y": 1083.953125,
+    "w": 30.234375,
+    "h": 18
+   },
+   {
+    "x": 393.9375,
+    "y": 1083.953125,
+    "w": 343.296875,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 1109.953125,
+    "w": 721.25,
+    "h": 18
+   },
+   {
+    "x": 24,
+    "y": 1135.953125,
+    "w": 241.890625,
+    "h": 18
+   }
+  ]
+ ],
+ "heads": [
+  {
+   "t": "Contents",
+   "y": 151.1875
+  },
+  {
+   "t": "Safety[change | change source]",
+   "y": 713.796875
+  },
+  {
+   "t": "Safety",
+   "y": 728.796875
+  },
+  {
+   "t": "Cars[change | change source]",
+   "y": 943.875
+  },
+  {
+   "t": "Cars",
+   "y": 958.875
+  },
+  {
+   "t": "Related pages[change | change ",
+   "y": 1293.953125
+  },
+  {
+   "t": "Related pages",
+   "y": 1308.953125
+  },
+  {
+   "t": "References[change | change sou",
+   "y": 1437.21875
+  },
+  {
+   "t": "References",
+   "y": 1452.21875
+  }
+ ],
+ "texts": [
+  "Drivers are paid large salaries to risk their lives every time they drive an F1 car. Like all types of motor racing, the dangers with Formula One are great. Because of this, there are many safety measures. Drivers wear 4 layers of flameproof overalls. They are made of a fire resistant material called Nomex. A drivers helmet must be able to resist an 800 °C (1,470 °F) flame for at least 45 seconds. They must also resist high G-forces. The helmets are very strong as well, even being able to withstand a truck driving over it.",
+  "Carbon fiber is the ideal material for the body of Formula One cars, because it is light and strong. Because of this, the cars are very expensive to build and repair. The design of cars differs from team to team. Each team has two entries into the championship. This means that each team must build and maintain two cars . F1 currently uses Pirelli tires (5 compounds of slick tires and 2 compounds of non-slick tires for wet weather) Differing weather conditions need different tires. Wet weather driving is considered a skill in Formula One."
+ ]
+}

@@ -1,0 +1,56 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Brain Breaks · Balance test</title><style>body{margin:0;background:#d7fbe5;display:grid;place-items:center;min-height:100dvh}svg{width:min(100vw,95dvh);height:auto}</style><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 724" role="img" aria-labelledby="title">
+<title id="title">Brain Breaks — равновесие на одной ноге</title>
+<rect width="720" height="724" fill="#d7fbe5"/>
+<g id="athlete" fill="#101014">
+<g id="legs">
+<path id="support-leg" d="M344 390Q338 430 336 473L335 637 319 637 319 472 326 387Z"/>
+<path id="raised-leg" d="M327 388L441 299Q454 288 459 302L477 395 461 399 443 319 342 408Z"/>
+</g>
+<path id="torso" d="M317 271L333 270 344 397 328 404Z"/>
+<g id="arms">
+<path id="arm-left" d="M326 273L220 259 116 271 94 234 83 240 96 264 65 241 58 251 91 277 48 272 47 284 93 289 68 313 78 322 117 288 222 275 327 289Z"/>
+<path id="arm-right" d="M321 276L453 246 604 263 620 211 632 214 620 248 650 201 661 207 635 248 678 229 684 240 642 261 659 279 650 287 626 269 606 278 454 260 331 292Z"/></g>
+<g id="head">
+<path id="hair" d="M267 146L244 156 256 131 237 139 254 113 248 72 275 99 293 50 296 84Q325 39 363 24L344 55Q379 18 428 17L398 42Q432 30 466 38L426 59Q449 54 476 77L435 74 457 91 431 95 447 121Z"/>
+<path id="face" fill="#d7fbe5" stroke="#101014" stroke-width="8" d="M283 110Q326 64 403 83Q448 95 462 150Q481 211 447 248Q413 287 350 284Q298 282 273 244Q245 200 263 153Z"/>
+<g id="band" fill="#81216d"><path d="M263 109L203 70 127 71 144 98 127 119 201 105 256 123Z"/><path d="M261 118L211 118 145 145 124 172 193 183 206 164 262 132Z"/><path d="M252 119Q327 50 426 64Q444 74 451 96Q351 88 262 151Z"/></g>
+<g id="expression" stroke="#101014" stroke-linejoin="round"><path d="M320 182L373 176M392 161Q417 128 440 157" fill="none" stroke-width="7" stroke-linecap="round"/>
+<path fill="#fffdf4" stroke-width="5" d="M324 207L380 199Q380 236 353 231Q336 228 324 207ZM396 198L447 190Q452 225 425 220Q410 219 396 198Z"/>
+<path stroke="none" d="M364 217Q370 205 378 211Q380 224 367 227ZM434 208Q438 197 446 199Q448 211 438 216Z"/>
+<path fill="#fffdf4" stroke-width="4.5" d="M372 248Q399 255 415 242Q405 274 382 257Z"/></g></g>
+<g id="shoes" fill="#ff881b" stroke="#101014" stroke-width="7" stroke-linejoin="round"><path id="support-shoe" d="M316 632L332 635 343 625 351 641 388 648Q402 651 408 668L408 681Q389 690 360 687L312 684Q304 683 306 673L308 641Z"/><path id="raised-shoe" d="M454 396L468 397 478 383 487 397 516 387Q529 383 536 400L539 414 450 457Q442 457 444 443L443 410Z"/></g></g></svg>
+<script>
+const el=id=>document.getElementById(id);
+const smooth=x=>x*x*(3-2*x);
+const left=el('support-leg'),right=el('raised-leg');
+function limb(leg,shoe,side,lift,hipX){
+  const footX=360+side*32+side*107*lift,footY=635-239*lift;
+  const dx=footX-hipX,dy=footY-398,d=Math.hypot(dx,dy);
+  const upper=151,lower=98,along=(upper*upper-lower*lower+d*d)/(2*d);
+  const bend=Math.sqrt(Math.max(0,upper*upper-along*along));
+  const kneeX=hipX+(dx*along+side*dy*bend)/d,kneeY=398+(dy*along-side*dx*bend)/d;
+  leg.setAttribute('d',`M${hipX} 398 Q${(hipX+kneeX)/2+1} ${(398+kneeY)/2} ${kneeX} ${kneeY} L${footX} ${footY}`);
+  // Both shoes use the same outline, and keep their identity through the switch.
+  shoe.setAttribute('transform',`translate(${footX} ${footY}) scale(${side} 1) rotate(${23*(1-lift)}) translate(-467 -396)`);
+}
+const leftShoe=el('support-shoe'),rightShoe=el('raised-shoe');
+leftShoe.setAttribute('d',rightShoe.getAttribute('d'));
+for(const leg of [left,right]){leg.setAttribute('fill','none');leg.setAttribute('stroke','#101014');leg.setAttribute('stroke-width','16');leg.setAttribute('stroke-linecap','round');leg.setAttribute('stroke-linejoin','round')}
+function pose(t){
+  const side=t<12?1:-1,u=t%12;
+  const lift=u<1?0:u<2?smooth(u-1):u<10?1:u<11?1-smooth(u-10):0;
+  const shift=u<.4?0:u<1?smooth((u-.4)/.6):u<11?1:smooth(12-u);
+  const x=360-side*25*shift;
+  limb(left,leftShoe,-1,side<0?lift:0,x);limb(right,rightShoe,1,side>0?lift:0,x);
+  for(const id of ['torso','arm-left','arm-right','head']){
+    let transform='translate('+(x-335)+' 0)';
+    if(id.startsWith('arm'))transform+=' rotate('+((id==='arm-left'?-44:44)*(1-lift))+' 326 278)';
+    if(id==='head')transform+=' rotate('+(-5*(1-lift))+' 326 278)';
+    el(id).setAttribute('transform',transform);
+  }
+  el('expression').setAttribute('transform','translate('+(-8*lift*(side<0?1:0))+' 0)');
+}
+const start=performance.now();function frame(now){pose((now-start)/1000%24);requestAnimationFrame(frame)}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)pose(3);else requestAnimationFrame(frame);
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

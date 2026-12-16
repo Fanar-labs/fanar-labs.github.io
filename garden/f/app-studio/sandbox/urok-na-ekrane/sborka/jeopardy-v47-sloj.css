@@ -1,0 +1,46 @@
+/* ══ v4.7 — the column says where the questions come from; the board writes them ══ */
+.srcs{display:flex;flex-direction:column;gap:6px;margin:0 0 4px}
+.src{border-radius:10px;background:color-mix(in srgb,#16201c 4%,#fffdf7);box-shadow:inset 0 0 0 1px color-mix(in srgb,#16201c 12%,transparent)}
+.src.open{background:#fffdf7;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#16201c 28%,transparent)}
+.src.now{box-shadow:inset 0 0 0 2px var(--marker)}
+.srch{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:9px 10px;text-align:left;cursor:pointer;color:#16201c;font:inherit;border-radius:10px}
+.srch:focus-visible{outline:2px solid var(--marker);outline-offset:1px}
+.srch .sic{flex:none;width:24px;text-align:center;font-size:18px;line-height:1}
+.srch .snm{flex:1;min-width:0;display:flex;flex-direction:column;font:800 14.5px/1.2 var(--f-display)}
+.srch .snm small{margin-top:2px;font:500 12px/1.3 var(--f-text);color:var(--muted)}
+.srch .son{display:none;flex:none;font:700 11px/1 var(--f-text);font-style:normal;color:var(--marker-text);white-space:nowrap}
+.src.now .son{display:inline}
+.srcb{display:none;padding:0 10px 10px}
+.src.open .srcb{display:block}
+.srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
+.srow .prl{font:700 12px/1.2 var(--f-text);color:var(--muted);min-width:0}
+.srcs #aiHost{margin:0}
+.rlist{display:flex;flex-direction:column;gap:2px;margin-top:8px}
+.rlist button{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border:0;background:none;text-align:left;padding:6px 8px;border-radius:8px;font:600 13.5px/1.25 var(--f-text);color:#16201c;cursor:pointer}
+.rlist button:hover{background:color-mix(in srgb,#16201c 7%,transparent)}
+.rlist button[aria-pressed="true"]{background:color-mix(in srgb,var(--marker) 16%,transparent);font-weight:800}
+.rlist button small{flex:none;font:500 12px/1.2 var(--f-text);color:var(--muted)}
+.sbt{border:1.5px solid color-mix(in srgb,#16201c 25%,transparent);background:#fffdf7;border-radius:999px;padding:5px 12px;font:700 13px/1.2 var(--f-text);color:#16201c;cursor:pointer}
+.sbt:hover,.sbt[aria-pressed="true"]{border-color:#1f4a40}
+.snote{margin:2px 0 0;font:500 12.5px/1.45 var(--f-text);color:var(--muted)}
+.colstat .crow .qc{display:none}   /* the count is in the line beside it; the source is marked in the list */
+/* the board: a name and a square open their field on a click */
+.board.pv .ch.edh{cursor:pointer;border-radius:calc(var(--u)*1)}
+.board.pv .ch.edh:hover,.board.pv .ch.sel{text-decoration:underline dashed;text-underline-offset:calc(var(--u)*.9);text-decoration-thickness:max(1px,calc(var(--u)*.25))}
+.board .fined{flex:none;border:0;background:none;color:inherit;font:600 calc(var(--u)*3)/1 var(--f-text);padding:calc(var(--u)*.9) calc(var(--u)*1.6);border-radius:999px;box-shadow:inset 0 0 0 max(1px,calc(var(--u)*.22)) currentColor;opacity:.8;cursor:pointer;white-space:nowrap}
+.board .fined:hover{opacity:1}
+.cellpop{position:fixed;z-index:80;--c:#16201c;--bg:#fffdf7;background:#fffdf7;color:#16201c;border-radius:12px;padding:9px 10px 8px;box-shadow:0 14px 34px rgba(0,0,0,.3),0 0 0 1px rgba(0,0,0,.08);font:16px/1.4 var(--f-text)}
+.cellpop .cph{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 2px 4px;font:800 12px/1.2 var(--f-text);letter-spacing:.04em;text-transform:uppercase;color:var(--marker-text)}
+.cellpop .cph small{font:500 11px/1.2 var(--f-text);letter-spacing:0;text-transform:none;color:var(--muted);white-space:nowrap}
+.cellpop .qr{grid-template-columns:16px minmax(0,1fr) auto}
+.cellpop .qr .qvv{display:none}
+.cellpop .qr .lq{font-size:16px}
+.cellpop .qr .la{font-size:14px}
+.cellpop .chd{position:static;padding:2px 2px 6px}
+.cellpop .cin{font-size:15px}
+.cellpop .kchips{margin:2px 0 2px}
+.cellpop .qcat.fin{margin:0;padding:0;border:0}
+.cellpop .qr .bt .spk{font-size:14px}
+.cellpop .qr .bt .spk.busy{opacity:.45;cursor:progress;animation:spkp 1s ease-in-out infinite}
+@keyframes spkp{50%{transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.cellpop .qr .bt .spk.busy{animation:none}}

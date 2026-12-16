@@ -1,0 +1,9 @@
+/* v7.19 (29.11, author «Да, собирай»; the move of Morning Meeting 1.33 — author: «хочется, чтобы виджет занимал почти весь экран, кроме, может
+   быть, H1 ниже»): on a screen wider than 900 px the board grows with the height of the window, down to where the H1 of the page still shows
+   at the bottom of the first screen; it is never taller than 4:3 and never lower than 420 px. The wall is never wider than a 2:1 board allows.
+   --u (min(1cqh,.5625cqw)) keeps what is drawn on the board in the proportions of the projector; on the projector the board is 16:9, as before.
+   --below = what stands under the board on the first screen: the oak under it, the menu of the site and the H1 (measured 29.11 at 1512×900). */
+@media (min-width:901px){
+  .tool.first.v7{--below:242px;max-width:min(1760px,calc((100svh - var(--below)) * 2 + var(--feedw) + 30px))}
+  .tool.first.v7 .pick .frame{aspect-ratio:auto;height:max(420px,min(calc(100svh - var(--below)),calc(var(--fw,1100px) * .75)))}
+}

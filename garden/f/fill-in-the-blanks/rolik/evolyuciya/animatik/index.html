@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Аниматик · Эволюция дизайна</title>
+<style>
+  :root{--paper:#ECE6DA;--ink:#24221E;--red:#D3241B;--ai:#2E6B9E;--hl:rgba(118,214,86,.42)}
+  html,body{margin:0;background:#d9d3c6;color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+  h1{font-size:22px;margin:0 0 4px}
+  .lead{color:#5b564d;margin:0 0 18px}
+  .row{margin:0 0 30px}
+  .meta{display:flex;gap:10px;align-items:baseline;margin:0 0 6px;font-size:14px}
+  .meta b{font-size:15px}
+  .meta span{color:#6b665c}
+  .box{width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+  .box .stage{position:absolute;left:0;top:0;transform-origin:0 0}
+  .note{margin:8px 0 0;font-size:14px;color:#3d3a34}
+  .note q{font-style:italic}
+  .note small{display:block;color:#7a756b}
+  .gap{margin:-14px 0 30px;padding:10px 14px;border:1px dashed #9a9284;border-radius:6px;color:#5b564d;font-size:14px}
+  button{font:600 14px/1 -apple-system,sans-serif;padding:10px 16px;border-radius:8px;border:0;background:var(--ink);color:#fff;cursor:pointer}
+  /* сцена 1920×1080 */
+  .stage{width:1920px;height:1080px;background:var(--paper);overflow:hidden}
+  .shot{position:absolute;box-shadow:0 6px 28px rgba(40,30,10,.22),0 0 0 1px rgba(0,0,0,.08);border-radius:4px;overflow:hidden}
+  .shot canvas{display:block}
+  .day{position:absolute;left:64px;top:36px;font:700 32px/1 Menlo,'SF Mono',monospace;letter-spacing:.04em;color:var(--ink)}
+  .day i{font-style:normal;font-weight:400;color:#6b665c}
+  .ver{position:absolute;left:64px;top:80px;font:400 22px/1 Menlo,'SF Mono',monospace;color:var(--ai)}
+  .cap{position:absolute;left:0;right:0;text-align:center;font:600 46px/1.25 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink)}
+  .cap small{display:block;font-weight:400;font-size:30px;color:#5b564d;margin-top:6px}
+  .brand{position:absolute;left:64px;top:40px;font:600 30px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink)}
+  .brand i{font-style:normal;font-weight:400;color:#6b665c}
+  svg.ink{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
+  .hand{font-family:'Bradley Hand',cursive;font-weight:700;fill:var(--red)}
+  .mono{font-family:Menlo,'SF Mono',monospace}
+  /* проигрыватель */
+  #play{position:fixed;inset:0;background:#000;display:none;z-index:9}
+  #play .box{position:absolute;inset:0;margin:auto;width:min(100vw,177.78vh);height:auto;border-radius:0;box-shadow:none}
+  #play .t{position:absolute;right:14px;bottom:10px;color:#aaa;font:13px/1 Menlo,monospace}
+  body.solo{background:var(--paper)}
+  body.solo .wrap{display:none}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wrap">
+  <h1>Аниматик · «Эволюция дизайна»</h1>
+  <p class="lead">Шесть ключевых тактов, 13 неподвижных кадров. На каждом настоящий снимок из журнала дизайна или со стенда. Красная ручка —
+    решение человека (его слова из журнала, коротко по-английски), пунктир и моноширинные подписи — ответ ИИ-агента. Между тактами будут
+    монтажные вставки, здесь они только обозначены. Под каждым кадром: секунды, дословная реплика автора и откуда взят снимок.</p>
+  <p><button id="go">▶ Проиграть по таймингу</button></p>
+  <div id="list"></div>
+</div>
+<div id="play"><div class="box"></div><div class="t"></div></div>
+
+<script>
+const K = '../../../dizajn/kadry/', S = '../syroe/';
+// день N = дата − 21 сентября (22.09 — день 1)
+const FR = [
+{ id:'01', beat:'Такт 1 · контекст', t:'0–3 с', dur:3,
+  img:S+'now-panel.png', W:1440, H:900, crop:[0,0,1440,900], box:[240,96,1440,880],
+  masks:[[10,855,335,36,420,873]],
+  brand:true, cap:['Highlight any text → get a fill-in-the-blank worksheet'], capY:996,
+  draw:(I)=>[I.hl([[180,148,678,28],[180,176,62,28],[180,221,657,28],[180,250,446,28],[180,295,654,28],[180,323,140,28]])],
+  what:'Нынешняя версия (1.0.3). Маркер проводит по абзацу на странице — в панели текст уже с пропусками. В ролике это движение, здесь — его след.',
+  src:'Снимок стенда <code>vkladki.html</code>, живой код 15.10 (<code>syroe/now-panel.png</code>). Зелёная подсветка нарисована поверх — в ролике будет настоящий жест с <code>stend/marker-test.html</code>.' },
+
+{ gap:'3–5 с · перемотка назад: кадры журнала бегут в обратную сторону до первой панели, штамп DAY 1.' },
+
+{ id:'02', beat:'Такт 2 · день 1, первый виток', t:'5–8 с', dur:3,
+  img:K+'2026-09-22-pereklyuchatel.png', W:440, H:860, crop:[0,0,440,860], box:[470,84,560,960],
+  day:'DAY 1', date:'SEP 22', legend:true,
+  draw:(I)=>[
+    I.ring(270,82,66,22),
+    I.note(1110,250,'not obvious',64,-3), I.arrow(1100,232,I.P(344,78),60),
+    I.bracket(432,104,432,226), I.note(1110,470,'can’t edit\nthe text here',58,-2), I.arrow(1100,470,I.P(446,165),30)],
+  what:'Первая панель: две вкладки TEXT | SHEET, список «что прятать», кнопка Create sheet. Человек правит.',
+  src:'<q>переключатель Text/Sheet мне не нравится — не очевидно</q> · <q>в режиме text нельзя отредактировать текст</q> — автор, 22.09 (<code>dizajn/ZHURNAL.md</code>). Кадр <code>2026-09-22-pereklyuchatel.png</code>.' },
+
+{ id:'03', beat:'Такт 2 · ответ', t:'8–9 с', dur:1.5,
+  img:K+'2026-09-23-dva-zadaniya.png', W:440, H:860, crop:[0,0,440,860], box:[470,84,560,960],
+  day:'DAY 2', date:'SEP 23', legend:true,
+  draw:(I)=>[I.ai(16,134,344,322,'one window = the sheet',[1060,330])],
+  what:'Ответ ИИ-агента: окно одно, и оно же лист — правится прямо в нём.',
+  src:'Кадр <code>2026-09-23-dva-zadaniya.png</code>. Запись журнала 22.09: «Стало: окно одно, и оно же лист».' },
+
+{ gap:'9–19 с · монтаж роста с ускорением: дни 2–5, кадры всё плотнее (лестница помощи, входы Marker · Photo · Generate, пульты, ×3), номер сборки бежит, красные галочки мелькают, музыка нарастает.' },
+
+{ id:'04', beat:'Такт 3 · перелом, удар 1', t:'19–20,5 с', dur:1.5,
+  img:K+'2026-09-26-stend-razvodki.png', W:1280, H:900, crop:[16,16,400,515], box:[300,84,800,950],
+  day:'DAY 5', date:'SEP 26',
+  draw:(I)=>[I.ring(223,181,186,56),
+    I.note(1180,300,'convoluted\nlogic',72,-4), I.arrow(1170,320,I.P(414,160),-30)],
+  what:'Пик сложности: «четыре вопроса», шкала помощи, ×3. Человек зачёркивает логику.',
+  src:'<q>what students write — какая заумная логика; учителю нужно наглядно понять, как менять типы гэп-филла</q> — автор, 26.09. Кадр <code>2026-09-26-stend-razvodki.png</code> (левая колонка; русская подпись стенда отрезана).' },
+
+{ id:'05', beat:'Такт 3 · перелом, удар 2', t:'20,5–22 с', dur:1.5,
+  img:K+'2026-09-26-galereya.png', W:1280, H:820, crop:[16,16,400,455], box:[300,84,860,950],
+  day:'DAY 5', date:'SEP 26',
+  draw:(I)=>[I.ring(101,86,54,13), I.ring(112,184,66,13),
+    I.note(1230,380,'I’m just\na teacher.',96,-4)],
+  what:'Следующая попытка: виды, разложенные на «найти слово / изменить слово». Самая весомая реплика ролика — крупно, на замедлении.',
+  src:'<q>find the word / change the word — ох как не нравится… классификация не по сложности — это когнитивный перегруз, я просто учитель</q> — автор, 26.09. Кадр <code>2026-09-26-galereya.png</code> (левая колонка).' },
+
+{ id:'06', beat:'Такт 3 · ответ', t:'22–23 с', dur:1.5,
+  img:K+'2026-09-26-panel-galereya-otkryta.png', W:400, H:900, crop:[0,0,400,900], box:[600,84,500,950],
+  day:'DAY 5', date:'SEP 26', ver:'build 0.6.0',
+  draw:(I)=>[I.ai(36,506,344,90,'exercises by picture',[1110,560])],
+  what:'Ответ: осей нет — карточки с картинкой пропуска, как упражнения в учебнике, и сколько слов каждой подходит.',
+  src:'Кадр <code>2026-09-26-panel-galereya-otkryta.png</code>, сборка 0.6.0. Автор о ней: <q>нравится! всё устроено легко и понятно</q>.' },
+
+{ id:'07', beat:'Такт 4 · окна', t:'23–25 с', dur:2,
+  img:K+'2026-09-26-vkladki-bylo.png', W:1440, H:900, crop:[0,0,1045,900], box:[56,150,1000,850],
+  masks:[[8,852,272,42,300,873]],
+  day:'DAY 5', date:'SEP 26',
+  draw:(I)=>[I.ring(874,382,158,298),
+    I.tab(702,6,170,34,'exercise'), I.tab(884,6,140,34,'page'),
+    I.note(1120,150,'two tabs here?',60,-3), I.arrow(1110,160,I.P(1026,24),30),
+    I.note(1120,420,'2/3 of the screen —\nfor minor settings?',60,-3), I.arrow(1110,440,I.P(1040,420),-20)],
+  what:'Большое окно показывает лист и второстепенные настройки вида. Человек предлагает две вкладки и сам их рисует.',
+  src:'<q>экран превью и настроек — это две трети экрана, это выглядит как основной экран, но в нём оказываются второстепенные настройки вида листа… может сделать тут 2 вкладки на большом превью?</q> — автор, 26.09. Кадр <code>2026-09-26-vkladki-bylo.png</code>, плашка стенда закрыта.' },
+
+{ id:'08', beat:'Такт 4 · ответ', t:'25–26 с', dur:1.5,
+  img:K+'2026-09-26-vkladki-stalo-odin-list.png', W:1440, H:900, crop:[0,0,1045,900], box:[56,150,1000,850],
+  masks:[[8,852,276,42,300,873]],
+  day:'DAY 5', date:'SEP 26', ver:'build 0.7.0',
+  draw:(I)=>[I.ai(776,46,258,40,'tabs: Exercise · Page',[1110,170])],
+  what:'Ответ: в окне листа вкладки Exercise · Page, упражнение настраивается рядом с крупным листом.',
+  src:'Кадр <code>2026-09-26-vkladki-stalo-odin-list.png</code>; в расширении — сборка 0.7.0 (журнал 26.09).' },
+
+{ id:'09', beat:'Такт 5 · откуда варианты', t:'26–27 с', dur:1.5,
+  img:K+'2026-09-26-vkladki-stalo-odin-list.png', W:1440, H:900, crop:[778,46,258,420], box:[260,96,700,930],
+  day:'DAY 6', date:'SEP 27',
+  draw:(I)=>[I.ring(845,321,66,48),
+    I.note(1060,360,'choose a, b or c —\nwhere will the\noptions come from?',60,-3), I.arrow(1080,520,[520,812],-330)],
+  what:'Наезд на карточку «Choose a, b or c» с пометкой PLAN. Человек спрашивает про механику.',
+  src:'<q>как нам сделать вариант задания choose? откуда будут браться варианты?</q> — автор, 27.09. Тот же кадр, крупно.' },
+
+{ id:'10', beat:'Такт 5 · рентген', t:'27–29 с', dur:2.5,
+  img:S+'now-choice-dots.png', W:1440, H:900, crop:[120,232,400,196], box:[64,236,1100,560],
+  day:'NOW', date:'OCT 15', ver:'build 1.0.3 · x-ray',
+  draw:(I)=>[...I.xray()],
+  what:'Рентген: у каждого пропуска видно, кто дал варианты. Словарь в браузере закрыл 6 из 8, два слова с двумя прочтениями (market, buildings — существительное или глагол) ушли к ИИ — пока он думает, у них пусто.',
+  src:'Снимок стенда <code>vkladki.html?card=choice&amp;aiwait=600000</code> — живой <code>core.js</code>, ИИ стенда поставлен на паузу (<code>syroe/now-choice-dots.png</code>). ✅ 6 из 8 — счёт по этому листу; ✅ 38 160 слов — словарь 2of12id (<code>rolik/uzly.md</code>).' },
+
+{ id:'11', beat:'Такт 6 · живой человек', t:'29–31 с', dur:2,
+  img:K+'2026-09-26-pustoj-najti-tekst.png', W:1440, H:900, crop:[0,0,1440,900], box:[56,150,1224,765],
+  masks:[[8,852,340,42,420,873]],
+  day:'DAY 6', date:'SEP 27',
+  draw:(I)=>[I.ring(1248,314,185,50),
+    I.note(1310,640,'he typed here —\ndidn’t get the marker',52,-3), I.arrow(1322,595,I.P(1438,326),25),
+    I.tri(1086,92,1086,202,930,147), I.note(330,610,'one big arrow:\nwhere to look',60,-3), I.arrow(800,575,I.P(930,160),-30)],
+  what:'Пустой экран маркера. Тестовый человек не понял, что текст надо выделить на странице, и стал печатать в поле поиска. Человек рисует большой треугольник к странице.',
+  src:'<q>человек не понял, что текст надо выделять маркером</q> · <q>мой тестовый пользователь сразу начал вводить что-то туда</q> · <q>вместо стрелки — одна большая стрелка в форме треугольника… показать чётко, куда смотреть</q> — автор, 27.09. Кадр <code>2026-09-26-pustoj-najti-tekst.png</code>.' },
+
+{ id:'12', beat:'Такт 6 · ответ и выпуск', t:'31–33 с', dur:2,
+  img:K+'2026-09-27-marker-treugolnik.png', W:1200, H:600, crop:[0,0,1200,600], box:[160,150,1600,800],
+  masks:[[8,554,340,40,420,573]],
+  day:'DAY 6', date:'SEP 27', ver:'build 0.10.12',
+  draw:(I)=>[I.ai(858,198,302,180,'one big arrow',[1290,880]), I.stamp(250,760,'DAY 9 · SEP 30','LIVE IN THE CHROME WEB STORE')],
+  what:'Ответ: зелёный треугольник указывает на страницу, поиск свёрнут в строку. Через три дня — штамп выпуска.',
+  src:'Кадр <code>2026-09-27-marker-treugolnik.png</code>, сборка 0.10.12. 1.0.0 опубликован в Chrome Web Store 30.09 (<code>CLAUDE.md</code>).' },
+
+{ gap:'33–34 с · вспышки до сегодняшнего дня: поиск статьи (1.0.2), фото страницы, одна панель на окно (1.0.3).' },
+
+{ id:'13', beat:'Финал', t:'34–38 с', dur:4,
+  img:S+'now-ex.png', W:1440, H:900, crop:[0,0,1440,900], box:[312,120,1296,810],
+  masks:[[8,852,340,42,420,873]],
+  day:'DAY 24', date:'OCT 15', ver:'build 1.0.3',
+  cap:['24 days · 68 builds', 'An AI agent built every version. A human made the key decisions.'], capY:952,
+  draw:(I)=>[],
+  what:'Тот же жест, что в начале, на нынешней версии — круг замыкается. Две строки фактов.',
+  src:'Снимок стенда, живой код 15.10 (<code>syroe/now-ex.png</code>). 🧮 24 дня — 22.09…15.10 включительно; 68 — строк сборок в <code>dist/README.md</code> (с 0.5.0 от 25.09; ранние сборки там не записаны) — сверить, что это число и показываем.' },
+];
+
+/* ---------- рукописные штрихи ---------- */
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function smooth(pts){let d=`M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;for(let i=1;i<pts.length-1;i++){const m=[(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2];d+=` Q${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)} ${m[0].toFixed(1)},${m[1].toFixed(1)}`}const l=pts[pts.length-1];return d+` L${l[0].toFixed(1)},${l[1].toFixed(1)}`}
+function wob(a,b,r,amp=2.2){const n=Math.max(4,Math.round(Math.hypot(b[0]-a[0],b[1]-a[1])/40)),dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,p=[];for(let i=0;i<=n;i++){const t=i/n,o=(i===0||i===n)?0:(r()-.5)*2*amp;p.push([a[0]+dx*t+nx*o,a[1]+dy*t+ny*o])}return p}
+const pen=(d,w=6)=>`<path d="${d}" fill="none" stroke="var(--red)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity=".93"/>`;
+
+function tools(f, L, r){
+  const P=(x,y)=>[L.ox+(x-f.crop[0])*L.s, L.oy+(y-f.crop[1])*L.s];
+  const I={P,
+    strike:(x1,y1,x2,y2)=>pen(smooth(wob(P(x1,y1),P(x2,y2),r)),7),
+    ring:(cx,cy,rx,ry)=>{const c=P(cx,cy),RX=rx*L.s+8,RY=ry*L.s+8,a0=-2.4+r()*.4,p=[];for(let i=0;i<=40;i++){const t=a0+i/40*(2*Math.PI+.55),k=1+.035*Math.sin(3*t+r())+i*.0012;p.push([c[0]+RX*k*Math.cos(t),c[1]+RY*k*Math.sin(t)])}return pen(smooth(p),6)},
+    bracket:(x1,y1,x2,y2)=>{const a=P(x1,y1),b=P(x2,y2),w=16;return pen(smooth([[a[0]-4,a[1]],[a[0]+w,a[1]+6],[a[0]+w,(a[1]+b[1])/2-12],[a[0]+w+12,(a[1]+b[1])/2],[a[0]+w,(a[1]+b[1])/2+12],[b[0]+w,b[1]-6],[b[0]-4,b[1]]]),6)},
+    arrow:(x1,y1,to,bend=0)=>{const a=[x1,y1],b=to,mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,dx=b[0]-a[0],dy=b[1]-a[1],L2=Math.hypot(dx,dy)||1,c=[mx-dy/L2*bend,my+dx/L2*bend];
+      const pts=[];for(let i=0;i<=16;i++){const t=i/16;pts.push([(1-t)*(1-t)*a[0]+2*(1-t)*t*c[0]+t*t*b[0]+(i&&i<16?(r()-.5)*2:0),(1-t)*(1-t)*a[1]+2*(1-t)*t*c[1]+t*t*b[1]+(i&&i<16?(r()-.5)*2:0)])}
+      const ang=Math.atan2(b[1]-c[1],b[0]-c[0]),h=26;
+      return pen(smooth(pts),5)+pen(`M${b[0]-h*Math.cos(ang-.45)},${b[1]-h*Math.sin(ang-.45)} L${b[0]},${b[1]} L${b[0]-h*Math.cos(ang+.45)},${b[1]-h*Math.sin(ang+.45)}`,5)},
+    note:(x,y,text,size=60,rot=-3)=>{const ls=text.split('\n');return `<text class="hand" x="${x}" y="${y}" font-size="${size}" transform="rotate(${rot} ${x} ${y})">`+ls.map((l,i)=>`<tspan x="${x}" dy="${i?size*1.08:0}">${l}</tspan>`).join('')+`</text>`},
+    tab:(x,y,w,h,label)=>{const a=P(x,y),W=w*L.s,H=h*L.s,p=[[a[0],a[1]+H],[a[0]+2,a[1]+6],[a[0]+10,a[1]],[a[0]+W-10,a[1]+1],[a[0]+W-1,a[1]+7],[a[0]+W,a[1]+H]];
+      return pen(smooth(p),5)+`<text class="hand" x="${a[0]+W/2}" y="${a[1]+H*.76}" font-size="${H*.7}" text-anchor="middle">${label}</text>`},
+    tri:(x1,y1,x2,y2,x3,y3)=>pen(smooth([...wob(P(x1,y1),P(x3,y3),r,3),...wob(P(x3,y3),P(x2,y2),r,3).slice(1),...wob(P(x2,y2),P(x1,y1),r,3).slice(1)]),7),
+    hl:(rs)=>rs.map(([x,y,w,h])=>{const a=P(x,y);return `<rect x="${a[0]}" y="${a[1]}" width="${w*L.s}" height="${h*L.s}" rx="3" fill="var(--hl)" style="mix-blend-mode:multiply"/>`}).join(''),
+    ai:(x,y,w,h,label,at)=>{const a=P(x,y),W=w*L.s,H=h*L.s,lx=at?at[0]:a[0]-6,ly=at?at[1]:a[1]+H+14,lw=label.length*14.5+28;
+      let lead='';if(at){const ax=lx,ay=ly+20,cx=Math.max(a[0]-6,Math.min(ax,a[0]+W+6)),cy=Math.max(a[1]-6,Math.min(ay,a[1]+H+6));lead=`<path d="M${cx},${cy} L${ax},${ay}" stroke="var(--ai)" stroke-width="3" stroke-dasharray="6 6"/>`}
+      return `<rect x="${a[0]-6}" y="${a[1]-6}" width="${W+12}" height="${H+12}" rx="8" fill="none" stroke="var(--ai)" stroke-width="4" stroke-dasharray="14 10"/>`+lead+
+      `<g class="mono"><rect x="${lx}" y="${ly}" width="${lw}" height="40" rx="6" fill="var(--ai)"/><text x="${lx+14}" y="${ly+27}" font-size="24" fill="#fff">${label}</text></g>`},
+    stamp:(x,y,l1,l2)=>`<g transform="rotate(-7 ${x} ${y})" opacity=".9"><rect x="${x}" y="${y}" width="620" height="150" rx="10" fill="rgba(236,230,218,.55)" stroke="#23663a" stroke-width="7"/><rect x="${x+12}" y="${y+12}" width="596" height="126" rx="6" fill="none" stroke="#23663a" stroke-width="2.5"/>`+
+      `<text class="mono" x="${x+310}" y="${y+68}" font-size="44" font-weight="700" fill="#23663a" text-anchor="middle">${l1}</text><text class="mono" x="${x+310}" y="${y+114}" font-size="26" fill="#23663a" text-anchor="middle">${l2}</text></g>`,
+    xray:()=>{
+      // пропуски листа now-choice-dots: ✓ — варианты из словаря, AI — ждёт модель (координаты в пикселях снимка)
+      const ok=[[225,279],[287,297],[175,357],[175,376],[290,400],[325,418]], ai=[[176,316],[275,339]];
+      const out=[];
+      ok.forEach(([x,y])=>{const p=P(x,y-6);out.push(`<circle cx="${p[0]}" cy="${p[1]}" r="16" fill="#3f9b37"/><path d="M${p[0]-8},${p[1]} l6,6 l11,-12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`)});
+      ai.forEach(([x,y])=>{const p=P(x,y-6);out.push(`<rect x="${p[0]-30}" y="${p[1]-18}" width="60" height="36" rx="8" fill="#E07B1F"/><text class="mono" x="${p[0]}" y="${p[1]+8}" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">AI</text>`)});
+      const X=1240, card=(y,h,c,t1,t2,t3)=>`<g class="mono"><rect x="${X}" y="${y}" width="620" height="${h}" rx="12" fill="#fff" stroke="${c}" stroke-width="4"/><text x="${X+28}" y="${y+48}" font-size="24" fill="#6b665c">${t1}</text><text x="${X+28}" y="${y+98}" font-size="34" font-weight="700" fill="${c}">${t2}</text><text x="${X+28}" y="${y+146}" font-size="24" fill="#24221E">${t3}</text></g>`;
+      out.push(card(250,180,'#3f9b37','IN THE BROWSER · FREE','dictionary: 38,160 words','options for 6 of 8 gaps'));
+      out.push(card(480,180,'#E07B1F','ONLINE · PAID PER CALL','AI model','2 of 8: market, buildings'));
+      out.push(`<text class="mono" x="${X+28}" y="${720}" font-size="22" fill="#6b665c">words with two readings</text><text class="mono" x="${X+28}" y="${752}" font-size="22" fill="#6b665c">(noun or verb) go to the AI</text>`);
+      out.push(`<text class="mono" x="64" y="${190}" font-size="30" fill="#24221E">where the options come from</text>`);
+      return out;}
+  };
+  return I;
+}
+
+/* ---------- сборка кадра ---------- */
+function layout(f){const [,,cw,ch]=f.crop,[bx,by,bw,bh]=f.box,s=Math.min(bw/cw,bh/ch);return{s,ox:bx+(bw-cw*s)/2,oy:by+(bh-ch*s)/2,w:cw*s,h:ch*s}}
+const imgCache={};
+function loadImg(src){return imgCache[src]||(imgCache[src]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src}))}
+async function build(f){
+  const st=document.createElement('div');st.className='stage';
+  const L=layout(f), img=await loadImg(f.img);
+  const shot=document.createElement('div');shot.className='shot';Object.assign(shot.style,{left:L.ox+'px',top:L.oy+'px',width:L.w+'px',height:L.h+'px'});
+  const cv=document.createElement('canvas');cv.width=Math.round(L.w);cv.height=Math.round(L.h);cv.style.width=L.w+'px';cv.style.height=L.h+'px';
+  const g=cv.getContext('2d');g.imageSmoothingQuality='high';
+  // плашки стенда закрываем цветом фона рядом (сэмпл с исходника)
+  const src=document.createElement('canvas');src.width=f.W;src.height=f.H;const sg=src.getContext('2d');sg.drawImage(img,0,0);
+  (f.masks||[]).forEach(([x,y,w,h,sx,sy])=>{const d=sg.getImageData(sx,sy,1,1).data;sg.fillStyle=`rgb(${d[0]},${d[1]},${d[2]})`;sg.fillRect(x,y,w,h)});
+  const [cx,cy,cw,ch]=f.crop;g.drawImage(src,cx,cy,cw,ch,0,0,cv.width,cv.height);
+  shot.appendChild(cv);st.appendChild(shot);
+  if(f.brand){const b=document.createElement('div');b.className='brand';b.innerHTML='Fill in the Blank <i>· a Chrome extension for English teachers</i>';st.appendChild(b)}
+  if(f.day){const d=document.createElement('div');d.className='day';d.innerHTML=`${f.day} <i>· ${f.date}</i>`;st.appendChild(d)}
+  if(f.ver){const v=document.createElement('div');v.className='ver';v.textContent=f.ver;st.appendChild(v)}
+  if(f.cap){const c=document.createElement('div');c.className='cap';c.style.top=f.capY+'px';c.innerHTML=f.cap[0]+(f.cap[1]?`<small>${f.cap[1]}</small>`:'');st.appendChild(c)}
+  const r=rng(parseInt(f.id,10)*7919), I=tools(f,L,r);
+  let svg=(f.draw?f.draw(I):[]).join('');
+  if(f.legend){svg+=`<g transform="translate(1180 930)"><rect x="0" y="-22" width="48" height="34" rx="6" fill="none" stroke="var(--ai)" stroke-width="3" stroke-dasharray="9 6"/><text class="mono" x="66" y="4" font-size="24" fill="var(--ai)">AI agent builds a version</text>`+
+    pen('M0,62 q12,-14 24,0 t24,0',5)+`<text class="hand" x="66" y="72" font-size="34">the human decides</text></g>`}
+  st.insertAdjacentHTML('beforeend',`<svg class="ink" viewBox="0 0 1920 1080">${svg}</svg>`);
+  return st;
+}
+function fit(box,st){const k=box.clientWidth/1920;st.style.transform=`scale(${k})`}
+
+/* ---------- страница ---------- */
+const q=new URLSearchParams(location.search);
+(async()=>{
+  if(q.get('f')){ // один кадр 1920×1080 — для съёмки PNG
+    document.body.className='solo';const f=FR.find(x=>x.id===q.get('f'));const st=await build(f);document.body.appendChild(st);document.body.dataset.ready=1;return;}
+  const list=document.getElementById('list');
+  for(const f of FR){
+    if(f.gap){const d=document.createElement('div');d.className='gap';d.textContent='⋯ монтаж: '+f.gap;list.appendChild(d);continue}
+    const row=document.createElement('div');row.className='row';
+    row.innerHTML=`<div class="meta"><b>${f.id} · ${f.beat}</b><span>${f.t}</span></div><div class="box"></div><p class="note">${f.what}<small>${f.src}</small></p>`;
+    list.appendChild(row);const box=row.querySelector('.box'),st=await build(f);box.appendChild(st);fit(box,st);
+    addEventListener('resize',()=>fit(box,st));
+  }
+  document.getElementById('go').onclick=play;
+})();
+async function play(){
+  const P=document.getElementById('play'),box=P.querySelector('.box'),T=P.querySelector('.t');P.style.display='block';box.style.aspectRatio='16/9';
+  const fr=FR.filter(f=>!f.gap);let t0=0;
+  for(const f of fr){box.innerHTML='';const st=await build(f);box.appendChild(st);fit(box,st);T.textContent=`${f.id} · ${f.t}`;await new Promise(r=>setTimeout(r,f.dur*1000))}
+  P.style.display='none';
+}
+document.getElementById('play').onclick=()=>{document.getElementById('play').style.display='none'};
+</script>
+</body>
+</html>

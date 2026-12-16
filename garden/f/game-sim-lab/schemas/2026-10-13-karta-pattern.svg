@@ -1,0 +1,230 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1010" width="1400" height="1010" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A6FA5"/></marker><marker id="arg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a8273"/></marker></defs>
+<rect width="1400" height="1010" fill="#FBF9F4"/>
+<text x="30" y="42" font-size="24" fill="#222" font-weight="700" text-anchor="start" >Карта pattern — скелет вкладки (на бумаге, до сборки)</text>
+<text x="30" y="68" font-size="14.5" fill="#555" font-weight="400" text-anchor="start" >«Ага, понял» → «ну-ка а это» → «как интересно» → в игру → прототип. «Связи» и «Каталог» сливаются в одну вкладку «Карта». Данные — настоящие.</text>
+<rect x="30" y="84" width="1340" height="640" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1.5"/>
+<rect x="30" y="84" width="1340" height="44" rx="12" fill="#F3EFE6"/>
+<text x="48" y="112" font-size="14" fill="#222" font-weight="700" text-anchor="start" >Гейм-дизайнер</text>
+<rect x="176" y="95" width="132" height="24" rx="7" fill="#fff" stroke="#4A6FA5"/>
+<text x="188" y="112" font-size="12" fill="#222" font-weight="600" text-anchor="start" >Плотина  v2  ×</text>
+<rect x="314" y="95" width="104" height="24" rx="7" fill="#ebe5d8" stroke="#CFC8BA"/>
+<text x="326" y="112" font-size="12" fill="#6f6a60" font-weight="400" text-anchor="start" >Фитиль  v1  ×</text>
+<rect x="424" y="95" width="26" height="24" rx="6" fill="#fff" stroke="#CFC8BA"/>
+<text x="432" y="112" font-size="14" fill="#555" font-weight="400" text-anchor="start" >+</text>
+<text x="480" y="112" font-size="12.5" fill="#777" font-weight="400" text-anchor="start" >Игра</text>
+<text x="530" y="112" font-size="12.5" fill="#222" font-weight="700" text-anchor="start" >Карта</text>
+<rect x="528" y="118" width="38" height="2" fill="#4A6FA5"/>
+<text x="590" y="112" font-size="12.5" fill="#777" font-weight="400" text-anchor="start" >Версии</text>
+<text x="1352" y="112" font-size="11" fill="#999" font-weight="400" text-anchor="end" >← вкладки игр: закрыть ×, вернуть через +</text>
+<rect x="42" y="140" width="262" height="572" rx="9" fill="#F7F4EE" stroke="#E2DCCF"/>
+<text x="56" y="164" font-size="11" fill="#888" font-weight="700" text-anchor="start" letter-spacing="1">ОГЛАВЛЕНИЕ · 623</text>
+<rect x="56" y="174" width="234" height="26" rx="6" fill="#fff" stroke="#CFC8BA"/>
+<text x="66" y="191" font-size="11" fill="#aaa" font-weight="400" text-anchor="start" >искать — по-английски или по-русски</text>
+<circle cx="62" cy="218" r="4.5" fill="#7A5BA6"/>
+<text x="72" y="222" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Чувства и переживание</text>
+<text x="290" y="222" font-size="11" fill="#999" font-weight="400" text-anchor="end" >65</text>
+<text x="84" y="236" font-size="10" fill="#999" font-weight="400" text-anchor="start" >что чувствует игрок</text>
+<circle cx="62" cy="250" r="4.5" fill="#4d6b3c"/>
+<text x="72" y="254" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Цели и исход</text>
+<text x="290" y="254" font-size="11" fill="#999" font-weight="400" text-anchor="end" >72</text>
+<text x="84" y="268" font-size="10" fill="#999" font-weight="400" text-anchor="start" >чего игрок добивается и чем кончается</text>
+<circle cx="62" cy="282" r="4.5" fill="#4d6b3c"/>
+<text x="72" y="286" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Динамика</text>
+<text x="290" y="286" font-size="11" fill="#999" font-weight="400" text-anchor="end" >80</text>
+<text x="84" y="300" font-size="10" fill="#999" font-weight="400" text-anchor="start" >что происходит, когда в это играют</text>
+<circle cx="62" cy="314" r="4.5" fill="#4A6FA5"/>
+<text x="72" y="318" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▾ Механика и правила</text>
+<text x="290" y="318" font-size="11" fill="#999" font-weight="400" text-anchor="end" >147</text>
+<rect x="78" y="324" width="212" height="18" rx="4" fill="#E7EEF8"/>
+<text x="86" y="336" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Lives</text>
+<text x="125.0" y="336" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >жизни</text>
+<text x="86" y="355" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Health</text>
+<text x="131.6" y="355" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >здоровье</text>
+<text x="86" y="374" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Resources</text>
+<text x="151.4" y="374" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >ресурсы</text>
+<text x="86" y="393" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Pick-Ups</text>
+<text x="144.8" y="393" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >подбираемые предметы</text>
+<text x="86" y="412" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Traps</text>
+<text x="125.0" y="412" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >ловушки</text>
+<text x="86" y="431" font-size="10.5" fill="#999" font-weight="400" text-anchor="start" >… ещё 142</text>
+<circle cx="62" cy="451" r="4.5" fill="#4A6FA5"/>
+<text x="72" y="455" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Мир и его обитатели</text>
+<text x="290" y="455" font-size="11" fill="#999" font-weight="400" text-anchor="end" >95</text>
+<text x="84" y="469" font-size="10" fill="#999" font-weight="400" text-anchor="start" >предметы, места, существа</text>
+<circle cx="62" cy="483" r="4.5" fill="#4A6FA5"/>
+<text x="72" y="487" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ История</text>
+<text x="290" y="487" font-size="11" fill="#999" font-weight="400" text-anchor="end" >26</text>
+<text x="84" y="501" font-size="10" fill="#999" font-weight="400" text-anchor="start" >повествование и вымышленный мир</text>
+<circle cx="62" cy="515" r="4.5" fill="#4A6FA5"/>
+<text x="72" y="519" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Информация и интерфейс</text>
+<text x="290" y="519" font-size="11" fill="#999" font-weight="400" text-anchor="end" >32</text>
+<text x="84" y="533" font-size="10" fill="#999" font-weight="400" text-anchor="start" >что игрок знает и как ему это показано</text>
+<circle cx="62" cy="547" r="4.5" fill="#4d6b3c"/>
+<text x="72" y="551" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Игроки и жизнь вокруг игры</text>
+<text x="290" y="551" font-size="11" fill="#999" font-weight="400" text-anchor="end" >29</text>
+<text x="84" y="565" font-size="10" fill="#999" font-weight="400" text-anchor="start" >люди, сообщество, игра в реальном мире</text>
+<circle cx="62" cy="579" r="4.5" fill="#4d6b3c"/>
+<text x="72" y="583" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Без раздела</text>
+<text x="290" y="583" font-size="11" fill="#999" font-weight="400" text-anchor="end" >77</text>
+<text x="84" y="597" font-size="10" fill="#999" font-weight="400" text-anchor="start" >авторы не отнесли никуда</text>
+<text x="56" y="692" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >щелчок по строке — pattern в центр карты</text>
+<rect x="316" y="140" width="718" height="572" rx="9" fill="#FCFBF8" stroke="#E2DCCF"/>
+<text x="330" y="162" font-size="11.5" fill="#888" font-weight="400" text-anchor="start" >путь:</text>
+<text x="366" y="162" font-size="11.5" fill="#4A6FA5" font-weight="600" text-anchor="start" >Tension</text>
+<text x="418" y="162" font-size="11.5" fill="#888" font-weight="400" text-anchor="start" >→</text>
+<text x="436" y="162" font-size="11.5" fill="#222" font-weight="700" text-anchor="start" >Lives</text>
+<text x="1020" y="162" font-size="11.5" fill="#4A6FA5" font-weight="400" text-anchor="end" >← назад   🎲 случайный</text>
+<text x="330" y="192" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".5">ЧТО МЕНЯЕТ · Can Modulate · 6</text>
+<rect x="330" y="200" width="110" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="341" cy="212" r="4" fill="#4A6FA5"/>
+<text x="351" y="215" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Characters</text>
+<text x="351" y="228" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Персонажи</text>
+<rect x="446" y="200" width="110" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="457" cy="212" r="4" fill="#4A6FA5"/>
+<text x="467" y="215" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Combat</text>
+<text x="467" y="228" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Бой</text>
+<rect x="562" y="200" width="110" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="573" cy="212" r="4" fill="#4A6FA5"/>
+<text x="583" y="215" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Avatars</text>
+<text x="583" y="228" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Аватары</text>
+<text x="684" y="192" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".5">ЕГО МЕНЯЮТ · Can Be Modulated By · 17</text>
+<rect x="684" y="200" width="110" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="695" cy="212" r="4" fill="#4A6FA5"/>
+<text x="705" y="215" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Scores</text>
+<text x="705" y="228" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Очки</text>
+<rect x="800" y="200" width="110" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="811" cy="212" r="4" fill="#4A6FA5"/>
+<text x="821" y="215" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Environment…</text>
+<text x="821" y="228" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Эффекты местно…</text>
+<rect x="916" y="200" width="110" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="927" cy="212" r="4" fill="#4A6FA5"/>
+<text x="937" y="215" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Game State …</text>
+<text x="937" y="228" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Индикаторы сос…</text>
+<text x="1020" y="248" font-size="10.5" fill="#999" font-weight="400" text-anchor="end" >+14</text>
+<rect x="528" y="300" width="300" height="196" rx="12" fill="#fff" stroke="#C98A1E" stroke-width="2.5"/>
+<text x="544" y="332" font-size="22" fill="#222" font-weight="700" text-anchor="start" >Lives</text>
+<text x="618" y="332" font-size="14" fill="#777" font-weight="400" text-anchor="start" >жизни</text>
+<rect x="544" y="344" width="196" height="20" rx="10" fill="#E7EEF8"/>
+<circle cx="556" cy="354" r="4" fill="#4A6FA5"/>
+<text x="566" y="358" font-size="10.5" fill="#2d4f7f" font-weight="600" text-anchor="start" >механика · mechanics — кладёшь сам</text>
+<text x="544" y="386" font-size="12" fill="#333" font-weight="400" text-anchor="start" >Число попыток у игрока до завершения партии.</text>
+<text x="544" y="408" font-size="11.5" fill="#555" font-weight="400" text-anchor="start" >как в: Battlefield · Super Mario · Asteroids</text>
+<text x="544" y="432" font-size="11" fill="#8a5d10" font-weight="400" text-anchor="start" >кирпич: в каталоге его ничто не вызывает,</text>
+<text x="544" y="447" font-size="11" fill="#8a5d10" font-weight="400" text-anchor="start" >а сам он может вызвать 10 других</text>
+<rect x="544" y="460" width="110" height="26" rx="6" fill="#C98A1E"/>
+<text x="558" y="477" font-size="12" fill="#fff" font-weight="600" text-anchor="start" >✓ уже в игре</text>
+<text x="668" y="477" font-size="11" fill="#4A6FA5" font-weight="400" text-anchor="start" >подробнее на вики ↗</text>
+<text x="330" y="290" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".5">ИЗ ЧЕГО ВОЗНИКАЕТ</text>
+<text x="330" y="304" font-size="10" fill="#999" font-weight="400" text-anchor="start" >Can Be Instantiated By · 0</text>
+<rect x="330" y="318" width="176" height="120" rx="8" fill="none" stroke="#CFC8BA" stroke-dasharray="4 4"/>
+<text x="418" y="350" font-size="11.5" fill="#999" font-weight="400" text-anchor="middle" >ничего —</text>
+<text x="418" y="368" font-size="11.5" fill="#999" font-weight="400" text-anchor="middle" >такие pattern</text>
+<text x="418" y="386" font-size="11.5" fill="#999" font-weight="400" text-anchor="middle" >кладут в игру сами</text>
+<text x="418" y="404" font-size="11.5" fill="#999" font-weight="400" text-anchor="middle" >(в каталоге их 95)</text>
+<text x="852" y="290" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" letter-spacing=".5">ЧТО МОЖЕТ ВЫЗВАТЬ</text>
+<text x="852" y="304" font-size="10" fill="#999" font-weight="400" text-anchor="start" >Can Instantiate · 10</text>
+<rect x="852" y="314" width="168" height="34" rx="7" fill="#fff" stroke="#C98A1E" stroke-width="2"/>
+<circle cx="863" cy="326" r="4" fill="#7A5BA6"/>
+<text x="873" y="329" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Tension</text>
+<text x="873" y="342" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Напряжение</text>
+<path d="M828 398.0 C 842 398.0, 834 331, 850 331" stroke="#4A6FA5" stroke-width="1.3" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<rect x="852" y="354" width="168" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="863" cy="366" r="4" fill="#4A6FA5"/>
+<text x="873" y="369" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Resources</text>
+<text x="873" y="382" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Ресурсы</text>
+<path d="M828 398.0 C 842 398.0, 834 371, 850 371" stroke="#4A6FA5" stroke-width="1.3" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<rect x="852" y="394" width="168" height="34" rx="7" fill="#fff" stroke="#C98A1E" stroke-width="2"/>
+<circle cx="863" cy="406" r="4" fill="#4d6b3c"/>
+<text x="873" y="409" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Survive</text>
+<text x="873" y="422" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Выжить</text>
+<path d="M828 398.0 C 842 398.0, 834 411, 850 411" stroke="#4A6FA5" stroke-width="1.3" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<rect x="852" y="434" width="168" height="34" rx="7" fill="#fff" stroke="#C98A1E" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="863" cy="446" r="4" fill="#4d6b3c"/>
+<text x="873" y="449" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Extra Chances</text>
+<text x="873" y="462" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Дополнительные попытки</text>
+<path d="M828 398.0 C 842 398.0, 834 451, 850 451" stroke="#4A6FA5" stroke-width="1.3" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<rect x="852" y="474" width="168" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="863" cy="486" r="4" fill="#4A6FA5"/>
+<text x="873" y="489" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Spawning</text>
+<text x="873" y="502" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Появление в мире</text>
+<path d="M828 398.0 C 842 398.0, 834 491, 850 491" stroke="#4A6FA5" stroke-width="1.3" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<rect x="852" y="514" width="168" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="863" cy="526" r="4" fill="#4d6b3c"/>
+<text x="873" y="529" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Player Elimination</text>
+<text x="873" y="542" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Выбывание игрока</text>
+<path d="M828 398.0 C 842 398.0, 834 531, 850 531" stroke="#4A6FA5" stroke-width="1.3" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<rect x="852" y="554" width="168" height="34" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1"/>
+<circle cx="863" cy="566" r="4" fill="#4d6b3c"/>
+<text x="873" y="569" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Continuous Goals</text>
+<text x="873" y="582" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Непрерывные цели</text>
+<path d="M828 398.0 C 842 398.0, 834 571, 850 571" stroke="#4A6FA5" stroke-width="1.3" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<text x="852" y="608" font-size="10.5" fill="#999" font-weight="400" text-anchor="start" >+3 ещё</text>
+<text x="330" y="632" font-size="10.5" fill="#C0392B" font-weight="700" text-anchor="start" letter-spacing=".5">ПЛОХО УЖИВАЕТСЯ · Potentially Conflicting With · 3</text>
+<rect x="330" y="642" width="178" height="34" rx="7" fill="#FFF7F5" stroke="#C0392B" stroke-width="1"/>
+<circle cx="341" cy="654" r="4" fill="#7A5BA6"/>
+<text x="351" y="657" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Thematic Consistency</text>
+<text x="351" y="670" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Единство темы</text>
+<rect x="516" y="642" width="178" height="34" rx="7" fill="#FFF7F5" stroke="#C0392B" stroke-width="1"/>
+<circle cx="527" cy="654" r="4" fill="#7A5BA6"/>
+<text x="537" y="657" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Diegetic Consistency</text>
+<text x="537" y="670" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Без интерфейса поверх мира</text>
+<rect x="702" y="642" width="178" height="34" rx="7" fill="#FFF7F5" stroke="#C0392B" stroke-width="1"/>
+<circle cx="713" cy="654" r="4" fill="#4d6b3c"/>
+<text x="723" y="657" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Permadeath</text>
+<text x="723" y="670" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Смерть навсегда</text>
+<rect x="1046" y="140" width="312" height="572" rx="9" fill="#F7F4EE" stroke="#E2DCCF"/>
+<text x="1060" y="164" font-size="11" fill="#888" font-weight="700" text-anchor="start" letter-spacing="1">В ИГРЕ «ПЛОТИНА»</text>
+<rect x="1060" y="176" width="284" height="34" rx="7" fill="#fff" stroke="#C98A1E" stroke-width="2"/>
+<circle cx="1071" cy="188" r="4" fill="#7A5BA6"/>
+<text x="1081" y="191" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Tension</text>
+<text x="1081" y="204" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Напряжение</text>
+<rect x="1060" y="216" width="284" height="34" rx="7" fill="#fff" stroke="#C98A1E" stroke-width="2"/>
+<circle cx="1071" cy="228" r="4" fill="#4d6b3c"/>
+<text x="1081" y="231" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Survive</text>
+<text x="1081" y="244" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Выжить</text>
+<rect x="1060" y="256" width="284" height="34" rx="7" fill="#fff" stroke="#C98A1E" stroke-width="2"/>
+<circle cx="1071" cy="268" r="4" fill="#4A6FA5"/>
+<text x="1081" y="271" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Lives</text>
+<text x="1081" y="284" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Жизни</text>
+<rect x="1060" y="296" width="284" height="34" rx="7" fill="#fff" stroke="#C98A1E" stroke-width="2"/>
+<circle cx="1071" cy="308" r="4" fill="#4A6FA5"/>
+<text x="1081" y="311" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Steadily Decreasing Resources</text>
+<text x="1081" y="324" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Убывающие ресурсы</text>
+<rect x="1060" y="336" width="284" height="34" rx="7" fill="#fff" stroke="#C98A1E" stroke-width="2"/>
+<circle cx="1071" cy="348" r="4" fill="#7A5BA6"/>
+<text x="1081" y="351" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Time Pressure</text>
+<text x="1081" y="364" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Давление времени</text>
+<rect x="1060" y="376" width="284" height="34" rx="7" fill="#fff" stroke="#C98A1E" stroke-width="2" stroke-dasharray="4 3"/>
+<circle cx="1071" cy="388" r="4" fill="#4d6b3c"/>
+<text x="1081" y="391" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Extra Chances</text>
+<text x="1081" y="404" font-size="10" fill="#777" font-weight="400" text-anchor="start" >Дополнительные попытки</text>
+<text x="1340" y="398" font-size="10" fill="#C98A1E" font-weight="400" text-anchor="end" >с карты</text>
+<rect x="1060" y="428" width="284" height="48" rx="8" fill="#C98A1E"/>
+<text x="1202" y="449" font-size="14" fill="#fff" font-weight="700" text-anchor="middle" >→ к прототипу: ⚡ v3</text>
+<text x="1202" y="466" font-size="11" fill="#fff8ea" font-weight="400" text-anchor="middle" >изменено с v2: + Extra Chances</text>
+<text x="1060" y="504" font-size="11" fill="#888" font-weight="700" text-anchor="start" letter-spacing="1">КАК ЧИТАТЬ</text>
+<circle cx="1066" cy="520" r="4.5" fill="#4A6FA5"/>
+<text x="1078" y="524" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >механика · mechanics</text>
+<text x="1210.0" y="524" font-size="11" fill="#777" font-weight="400" text-anchor="start" >— кладёшь руками</text>
+<circle cx="1066" cy="539" r="4.5" fill="#4d6b3c"/>
+<text x="1078" y="543" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >динамика · dynamics</text>
+<text x="1203.7" y="543" font-size="11" fill="#777" font-weight="400" text-anchor="start" >— что происходит в игре</text>
+<circle cx="1066" cy="558" r="4.5" fill="#7A5BA6"/>
+<text x="1078" y="562" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >чувство · aesthetics</text>
+<text x="1210.0" y="562" font-size="11" fill="#777" font-weight="400" text-anchor="start" >— что испытывает игрок</text>
+<rect x="1060" y="580" width="18" height="12" rx="3" fill="#fff" stroke="#C98A1E" stroke-width="2"/>
+<text x="1086" y="590" font-size="11" fill="#777" font-weight="400" text-anchor="start" >уже в твоей игре</text>
+<text x="1060" y="603" font-size="11" fill="#777" font-weight="400" text-anchor="start" >слева → центр → справа: что вызывает его</text>
+<text x="1060" y="618" font-size="11" fill="#777" font-weight="400" text-anchor="start" >и что вызывает он (стрелки причин)</text>
+<text x="30" y="760" font-size="15" fill="#222" font-weight="700" text-anchor="start" >Сценарий — твои слова по шагам</text>
+<text x="30" y="786" font-size="13" fill="#333" font-weight="400" text-anchor="start" >1. «Ага, понял»: в центре один pattern — что это одной строкой, где ты его видел (Super Mario, Asteroids), какой он: кирпич, звено или «возникает».</text>
+<text x="30" y="808" font-size="13" fill="#333" font-weight="400" text-anchor="start" >2. «Ну-ка а это»: щелчок по любому соседу — он переезжает в центр, путь пишется сверху (Tension → Lives → Extra Chances), «← назад» возвращает.</text>
+<text x="30" y="830" font-size="13" fill="#333" font-weight="400" text-anchor="start" >3. «Как интересно»: видно, что рождает что (стрелки), что меняет что и что ссорится (красное). Золотая рамка — это уже в твоей игре.</text>
+<text x="30" y="852" font-size="13" fill="#333" font-weight="400" text-anchor="start" >4. «Попробуем вот это»: «+ в игру» — pattern встаёт справа пунктиром «с карты»; кнопка внизу сама пишет, что изменилось с прошлой версии.</text>
+<text x="30" y="874" font-size="13" fill="#333" font-weight="400" text-anchor="start" >5. «Давай сделаем прототип»: «→ к прототипу» переводит на вкладку «Игра», где ⚡ уже ждёт с разницей.</text>
+<text x="30" y="896" font-size="13" fill="#333" font-weight="400" text-anchor="start" >6. Оглавление слева — все 623 по семьям (цвет = механика / динамика / чувство) и поиск. Нет pattern в игре — карта начинает с 12 самых известных.</text>
+<text x="30" y="930" font-size="12.5" fill="#8a5d10" font-weight="400" text-anchor="start" >Явление, которое видно только на карте: 95 pattern — «кирпичи» (их ничто не вызывает, их кладут), а чувства вроде Tension возникают из десятков других</text>
+<text x="30" y="948" font-size="12.5" fill="#8a5d10" font-weight="400" text-anchor="start" >(Tension вызывают 111 pattern). Это MDA вживую: дизайнер кладёт механику — игрок испытывает чувство.</text>
+<text x="30" y="984" font-size="11" fill="#999" font-weight="400" text-anchor="start" >Источник связей — каталог Бьорка и Холопайнена (gdp.cse.chalmers.se), названия связей — их; «известность» игр — сколько pattern каталога на них ссылаются.</text>
+</svg>

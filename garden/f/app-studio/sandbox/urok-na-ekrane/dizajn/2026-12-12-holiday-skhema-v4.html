@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Holiday Bingo — схема v4</title>
+<style>
+  :root{--ink:#16201c;--mut:#5d6b65;--line:#c9d1cc;--soft:#eef2ef;--board:#1f4a40;--or:#e06a2c;--bg:#f6f5f0}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,-apple-system,Arial,sans-serif}
+  .wrap{max-width:1240px;margin:0 auto;padding:26px 24px 60px}
+  h1{font:800 28px/1.15 Arial,sans-serif;margin:0 0 6px}
+  .sub{color:var(--mut);margin:0 0 22px}
+  h2{font:800 19px/1.2 Arial,sans-serif;margin:30px 0 10px}
+  .row{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+  .frame{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:16px 18px 18px;position:relative}
+  .steps{display:flex;gap:14px;font:600 13px/1 Arial;color:var(--mut);margin:0 0 14px}
+  .steps b{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#9aa59f;color:#fff;font-size:11px;margin-right:5px}
+  .steps .on{color:var(--ink)} .steps .on b{background:var(--board)}
+  .two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:18px}
+  .fan{position:relative;height:250px;margin:6px 10px 10px}
+  .card{position:absolute;inset:10px 30px 10px 30px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;padding:8px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+  .card.b1{transform:rotate(-5deg) translate(-12px,6px);background:#f7f7f7}
+  .card.b2{transform:rotate(4deg) translate(12px,2px);background:#f7f7f7}
+  .card.fr{outline:6px dotted #d9483b;outline-offset:-3px}
+  .ct{font:800 14px/1 Arial;margin:4px 6px 6px}
+  .ct i{font-style:normal;font-weight:600;color:var(--or);font-size:12px;margin-left:6px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 6px}
+  .grid span{height:36px;border:1px solid #888;border-radius:5px;display:grid;place-items:center;font-size:16px}
+  .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 0;font:600 12.5px/1 Arial}
+  .ctl .k{color:var(--mut);font-weight:700;margin-right:2px;min-width:44px}
+  .pill{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;background:#fff;font:600 12.5px/1 Arial;white-space:nowrap}
+  .pill.on{background:var(--board);border-color:var(--board);color:#fff}
+  .k2{font:700 11px/1 Arial;letter-spacing:.06em;color:var(--mut);margin:10px 0 5px}
+  .seg{display:flex;flex-wrap:wrap;gap:5px}
+  .set{display:flex;align-items:center;gap:8px;margin:12px 0 2px}
+  .set h3{margin:0;font:800 26px/1.05 Arial}
+  .set h3 small{display:block;font:800 18px/1.1 Arial;color:var(--or)}
+  .dice{display:flex;gap:4px;margin-left:auto}
+  .dice span{border:1.5px solid var(--line);border-radius:8px;padding:6px 8px;background:#fffaf0;font:700 13px/1 Arial}
+  .cnt{font:600 13px/1.3 Arial;color:var(--board);margin:6px 0 0}
+  .stud{display:inline-flex;border:1.5px solid var(--line);border-radius:8px;overflow:hidden;font:700 15px/1 Arial}
+  .stud span{padding:8px 12px}.stud span+span{border-left:1.5px solid var(--line)}
+  .go{display:block;text-align:center;background:var(--or);color:#fff;border-radius:999px;padding:12px;font:800 17px/1 Arial;margin:14px 0 6px}
+  .quiet{text-align:center;color:var(--board);font:600 13px/1 Arial}
+  .pages{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#e8ebe7;border-radius:10px;padding:10px}
+  .pg{aspect-ratio:.77;background:#fff;border-radius:2px;box-shadow:0 1px 3px rgba(0,0,0,.15);display:grid;place-items:center;font:600 10.5px/1.2 Arial;color:var(--mut);text-align:center;padding:4px}
+  .lr{display:grid;grid-template-columns:92px 1fr;gap:6px 8px;align-items:center;margin:0 0 9px;font:600 12.5px/1.2 Arial}
+  .lr .k{color:var(--mut);font-weight:700}
+  .ck{font:600 12.5px/1.6 Arial}
+  .n{position:absolute;width:22px;height:22px;border-radius:50%;background:var(--or);color:#fff;font:800 12px/22px Arial;text-align:center;box-shadow:0 0 0 2px #fff}
+  .notes{margin:0;padding:0;list-style:none;counter-reset:n}
+  .notes li{position:relative;padding:0 0 10px 32px;font-size:14px}
+  .notes li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--or);color:#fff;font:800 12px/22px Arial;text-align:center}
+  .notes b{font-weight:700}
+  .src{color:var(--mut);font-size:12.5px}
+  table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--soft);font-weight:700}
+  .tier{font-size:12px;color:var(--mut)}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><div class="wrap">
+<h1>Holiday Bingo — схема v4 (до кода)</h1>
+<p class="sub">По обложке Classroom Bingo v75 и вашему проходу по v3 (<code>dizajn/2026-12-12-holiday-v3-prohod-avtora.md</code>). Рамка одна, страниц две: набор → файл.
+✅ — число замера (Google США, декабрь 2025), 🔶 — наш вывод, ⬜ — не мерили и не сделано.</p>
+
+<h2>Страница 1 рамки — набор</h2>
+<div class="row">
+  <div class="frame">
+    <div class="steps"><span class="on"><b>1</b>Pick a set</span><span>→ <b>2</b>Make the cards</span><span>→ <b>3</b>Call the pictures</span></div>
+    <span class="n" style="left:-11px;top:12px">1</span>
+    <div class="two">
+      <div>
+        <div class="fan">
+          <div class="card b1"></div><div class="card b2"></div>
+          <div class="card fr"><div class="ct">Christmas bingo<i>✎</i></div>
+            <div class="grid"><span>🎄</span><span>⭐</span><span>⛄</span><span>🥁</span><span>🏠</span><span>❄️</span><span>🧦</span><span>☕</span><span>🎁</span><span>🔔</span><span>🐧</span><span>🕯️</span><span>🍪</span><span>⛸️</span><span>🚂</span><span>🧣</span></div></div>
+        </div>
+        <span class="n" style="left:-11px;top:318px">5</span>
+        <div class="ctl"><span class="k">Size</span><span class="pill">3 × 3</span><span class="pill on">4 × 4</span><span class="pill">5 × 5</span></div>
+        <div class="ctl"><span class="k">Frame</span><span class="pill">Plain</span><span class="pill on">Lights</span><span class="pill">Candy cane</span><span class="pill">Snow</span></div>
+        <span class="n" style="left:-11px;top:349px">6</span>
+      </div>
+      <div style="position:relative">
+        <span class="n" style="left:-28px;top:6px">2</span>
+        <div class="k2">AGE</div><div class="seg"><span class="pill on">K–2</span><span class="pill">3–5</span><span class="pill">6–12</span></div>
+        <div class="k2">HOLIDAY</div><div class="seg"><span class="pill on">🎄 Christmas</span><span class="pill">⛄ Winter</span><span class="pill">🕛 New Year</span></div>
+        <span class="n" style="left:-28px;top:122px">3</span>
+        <div class="set"><h3>Christmas<small>pictures</small></h3><div class="dice"><span>‹</span><span>🎲</span><span>›</span><span>≡ 5 sets ▾</span></div></div>
+        <div class="cnt">36 pictures, 16 on each card ✎</div>
+        <span class="n" style="left:-28px;top:218px">4</span>
+        <div class="k2">STUDENTS</div><div class="stud"><span>−</span><span>30</span><span>+</span></div>
+        <div class="go">Make 30 cards →</div>
+        <span class="n" style="left:-28px;top:300px">7</span>
+        <div class="quiet">▶ Play on the board</div>
+      </div>
+    </div>
+  </div>
+  <ol class="notes">
+    <li><b>Шаги называют то же, что кнопки.</b> Шаг 2 «Make the cards» = оранжевая «Make 30 cards →». Слова «Print» на кнопке, которая не печатает, больше нет. <span class="src">Ваше: «как может быть в кнопке print быть download?»</span></li>
+    <li><b>Возраст и праздник — как Grade и Topic у Classroom.</b> Возраст решает, какие наборы под кубиком: K–2 — картинки с подписью, 3–5 — слова, 6–12 — слова и числа 1–75. <span class="src">Ваше: «ни возраста». Preschool + kindergarten — 1 310 ✅; наборы по возрасту для 3–5 и 6–12 ещё не написаны ⬜.</span></li>
+    <li><b>Набор называется, кубик листает.</b> Большое название набора, ‹ 🎲 › и «≡ 5 sets»: Pictures · Words · Numbers 1–75 · Blank cards и последним «✎ Your own» — как у Classroom v75. Ряд «On the cards» уходит. <span class="src">Ваше: «где кубик-то?»; обложку Classroom вы одобрили в проходе v74.</span></li>
+    <li><b>Сколько и что — одной строкой.</b> «36 pictures, 16 on each card ✎». ✎ открывает список набора: убрать картинку или заменить слово. Это вместо «Change the set». <span class="src">Ваше: «Сколько слов? Чего?», «Что такое change the set?»</span></li>
+    <li><b>Размер — под веером</b>, как в v2. «FREE» — в подписи 5 × 5, без отдельной галочки. <span class="src">Отдельного спроса на FREE нет ⬜ — галочку убираю.</span></li>
+    <li><b>Рамка — здесь, у карточек, для любого набора.</b> Plain · Lights · Candy cane · Snow; веер сразу показывает выбранную. Заголовок карточки меняется ✎ прямо на карточке. <span class="src">Ваше: «смена рамки, смена оформления была здесь, а не внутри print». Рамки движка есть только у пустых карточек — для картинок и слов их надо дописать 🔶.</span></li>
+    <li><b>Ученики и доска — как в v2.</b> Число учеников на первом экране: «for 20», «for 50», «large groups» — 3 720 ✅.</li>
+  </ol>
+</div>
+
+<h2>Страница 2 рамки — файл</h2>
+<div class="row">
+  <div class="frame">
+    <div class="steps"><span><b>1</b>Pick a set</span><span class="on">→ <b>2</b>Make the cards</span><span>→ <b>3</b>Call the pictures</span></div>
+    <span class="n" style="left:-11px;top:12px">8</span>
+    <div style="display:flex;align-items:center;gap:12px;margin:0 0 10px"><span class="pill">← Back to the set</span><b>Christmas pictures · 30 cards · 18 pages</b></div>
+    <div class="two">
+      <div class="pages"><div class="pg">1 · cards 1–2</div><div class="pg">2 · cards 3–4</div><div class="pg">…</div><div class="pg">15 · cards 29–30</div><div class="pg">16 · call cards</div><div class="pg">17 · call cards</div><div class="pg">18 · caller list</div></div>
+      <div style="position:relative">
+        <span class="n" style="left:-28px;top:0">9</span>
+        <div class="lr"><span class="k">Cards per page</span><span class="seg"><span class="pill">1</span><span class="pill on">2</span><span class="pill">4</span><span class="pill">6</span></span></div>
+        <div class="lr"><span class="k">Paper</span><span class="seg"><span class="pill on">US Letter</span><span class="pill">A4</span></span></div>
+        <div class="lr"><span class="k">Colors</span><span class="seg"><span class="pill on">Color</span><span class="pill">Black and white</span></span></div>
+        <div class="lr"><span class="k">In the file</span><span class="ck">☑ Call cards to cut out<br>☑ Caller list<br>☑ Name line on the cards</span></div>
+        <span class="n" style="left:-28px;top:196px">10</span>
+        <div class="go">⬇ Download PDF · 18 pages</div>
+      </div>
+    </div>
+  </div>
+  <ol class="notes" start="8" style="counter-reset:n 7">
+    <li><b>Вторая страница той же рамки</b> — ваша мысль из v2, остаётся. Шаг 2 горит; «← Back» и Escape возвращают.</li>
+    <li><b>Здесь только бумага:</b> сколько на лист, размер листа, цвет или ч/б, что ещё положить в файл. Всё, что меняет вид карточки, — на странице 1.</li>
+    <li><b>Download — единственная оранжевая кнопка</b> этой страницы и называет файл: «Download PDF · 18 pages».</li>
+  </ol>
+</div>
+
+<h2>Что меняется против v3</h2>
+<table>
+  <tr><th>В v3</th><th>В схеме v4</th><th>Почему</th></tr>
+  <tr><td>Ряд «On the cards»: Pictures · Words · Numbers · Your own · Blank</td><td>Наборы под кубиком: название набора, ‹ 🎲 ›, «≡ 5 sets»; «✎ Your own» последним в списке</td><td>«где кубик?», «Pictures, words, number. Сколько слов? Чего?»</td></tr>
+  <tr><td>Возраста нет</td><td>AGE: K–2 · 3–5 · 6–12 над праздником</td><td>«ни возраста»; как Grade у Classroom</td></tr>
+  <tr><td>«Change the set» внизу панели</td><td>«36 pictures, 16 on each card ✎» под названием набора</td><td>«Что такое change the set?»</td></tr>
+  <tr><td>Look и Frame — на странице печати</td><td>Frame под веером, для любого набора; Look следует за возрастом</td><td>«смена оформления была здесь, а не внутри print»</td></tr>
+  <tr><td>Title — поле на странице печати</td><td>✎ на заголовке карточки в веере</td><td>заголовок — часть вида карточки</td></tr>
+  <tr><td>Галочка «FREE in the middle»</td><td>Нет; FREE — в подписи 5 × 5</td><td>спроса нет ⬜; меньше галочек</td></tr>
+  <tr><td>«Print 30 cards» → страница с «Download»</td><td>«Make 30 cards →» → страница с «Download PDF · 18 pages»</td><td>«как может быть в кнопке print быть download?»</td></tr>
+</table>
+<p class="tier">Не решено: какие наборы у 3–5 и 6–12 (слова писать заново ⬜); рамки для карточек с картинками и словами (у движка есть только у пустых) 🔶.</p>
+</div></body></html>

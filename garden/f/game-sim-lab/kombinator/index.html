@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Скелет игры</title>
+<style>
+  :root {
+    color-scheme: light;
+    --bg:#FBF9F4; --panel:#F7F4EE; --line:#E2DCCF; --line2:#CFC8BA; --ink:#222; --dim:#6f6a60; --faint:#9a948a;
+    --acc:#4A6FA5; --acc-bg:#F1F5FA; --ok:#4d6b3c; --red:#C0392B; --gold:#C98A1E; --vio:#7A5BA6;
+  }
+  * { box-sizing:border-box; }
+  html, body { height:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         display:grid; grid-template-rows:auto 1fr; overflow:hidden; }
+  button { font:inherit; cursor:pointer; border:1px solid var(--line2); background:#fff; color:var(--ink); border-radius:6px; padding:4px 10px; }
+  button:hover { border-color:#a99f8c; }
+  button.main { background:var(--acc); border-color:var(--acc); color:#fff; }
+  input, select, textarea { font:inherit; color:var(--ink); }
+  a { color:var(--acc); }
+
+  header { display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:9px 14px; background:#F3EFE6; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0 8px 0 0; }
+  header .lbl { font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--dim); }
+  #tema { max-width:360px; padding:5px 8px; border:1px solid var(--gold); border-radius:16px; background:#fff; }
+  #temaSvoya { width:170px; padding:5px 8px; border:1px solid var(--line2); border-radius:6px; }
+  header .sp { flex:1; }
+
+  main { display:grid; grid-template-columns:minmax(420px,1fr) 440px; min-height:0; }
+  #levo { display:grid; grid-template-rows:1fr auto; min-height:0; border-right:1px solid var(--line); }
+  #shagi { overflow:auto; padding:12px 16px 20px; }
+  .vvod { color:var(--dim); margin:0 0 10px; }
+
+  .shag { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:10px; cursor:pointer; }
+  .shag.akt { border-color:var(--acc); box-shadow:0 0 0 2px #dfe8f4; }
+  .shag .h { display:flex; align-items:baseline; gap:8px; }
+  .shag .num { display:inline-flex; width:22px; height:22px; border-radius:11px; background:var(--acc-bg); color:var(--acc);
+               font-weight:700; align-items:center; justify-content:center; font-size:12px; flex:none; }
+  .shag.gotov .num { background:var(--ok); color:#fff; }
+  .shag .t { font-weight:700; font-size:14px; }
+  .shag .en { color:var(--faint); font-size:12px; }
+  .shag .q { margin:4px 0 2px 30px; }
+  .shag .pr { margin:0 0 6px 30px; color:var(--faint); font-size:12px; }
+  .shag .telo { margin-left:30px; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0; }
+  .chip { border-radius:13px; padding:2px 10px; font-size:12px; background:#fff; color:var(--dim); border-color:#c3d2e6; }
+  .chip.on { background:var(--acc); border-color:var(--acc); color:#fff; }
+  .pats { display:flex; flex-wrap:wrap; gap:5px; margin:6px 0; }
+  .pat { display:inline-flex; align-items:center; gap:4px; border:1px solid var(--ok); border-radius:6px; padding:1px 4px 1px 8px; background:#F4F7EF; font-size:12px; cursor:pointer; }
+  .pat.konf { border-color:var(--red); background:#FFF7F5; }
+  .pat .x { border:0; background:none; padding:0 4px; color:var(--faint); }
+  .pusto { color:var(--faint); font-size:12px; }
+  .shag textarea { width:100%; min-height:40px; resize:vertical; border:1px solid var(--line2); border-radius:6px; padding:6px 8px; margin-top:4px; }
+  .shag .formula { font-size:12px; color:#8a5d10; margin:6px 0 0; }
+
+  #proverka { border-top:1px solid var(--line); background:#fff; padding:8px 16px; max-height:26vh; overflow:auto; }
+  #proverka .w { color:var(--red); }
+  #proverka .row { padding:2px 0; }
+  #proverka .knopki { display:flex; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .lnk { cursor:pointer; text-decoration:underline dotted; }
+
+  #pravo { overflow:auto; padding:14px 16px 24px; background:var(--panel); }
+  #pravo h2 { font-size:18px; margin:2px 0 2px; }
+  .cap { font-size:11px; font-weight:700; letter-spacing:.08em; color:var(--faint); text-transform:uppercase; margin:12px 0 6px; }
+  .meta { font-size:12px; color:var(--faint); }
+  .poyasn { background:#fff; border:1px solid var(--line); border-radius:8px; padding:8px 10px; margin:8px 0; }
+  .note { font-size:12px; color:#8a5d10; background:#FFFDF7; border:1px solid #f0dfb8; border-radius:6px; padding:6px 8px; margin:8px 0; }
+  #poiskShag { width:100%; padding:6px 9px; border:1px solid var(--line2); border-radius:6px; background:#fff; margin:4px 0 8px; }
+  .kand { display:grid; grid-template-columns:1fr auto; gap:2px 8px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .kand .nm { cursor:pointer; }
+  .kand .nm:hover b { text-decoration:underline; }
+  .kand .ru { color:var(--dim); }
+  .kand .gl { grid-column:1; font-size:12px; color:var(--dim); }
+  .kand .ig { grid-column:1; font-size:11px; color:var(--faint); }
+  .plus { border:1px solid var(--acc); color:var(--acc); background:#fff; padding:0 8px; font-weight:700; align-self:start; }
+  .plus.on { border-color:var(--ok); color:var(--ok); }
+  .nazad { border:0; background:none; color:var(--acc); padding:0; margin-bottom:6px; }
+  .igry { display:flex; flex-wrap:wrap; gap:3px 12px; }
+  .igry .vid { color:var(--faint); font-size:11px; }
+  #ego { display:block; margin:6px 0; }
+  #ego .uz { cursor:pointer; }
+  details { margin:6px 0; }
+  details summary { cursor:pointer; color:var(--acc); font-size:12px; font-weight:600; }
+  details.k summary { color:var(--red); }
+  .spis { display:flex; flex-wrap:wrap; gap:3px 10px; margin:4px 0 0; }
+  .spis .nm { cursor:pointer; }
+  .spis .nm:hover { text-decoration:underline; }
+  .spis .on { color:var(--ok); font-weight:600; }
+  .spis .bad { color:var(--red); }
+
+  .okno { position:fixed; inset:0; z-index:20; background:rgba(30,25,15,.35); display:none; align-items:center; justify-content:center; }
+  .okno.on { display:flex; }
+  .okno .box { background:#fff; border-radius:10px; padding:16px; width:min(760px,94vw); max-height:92vh; overflow:auto; }
+  #itogTxt { width:100%; height:56vh; font:12px/1.5 ui-monospace,Menlo,monospace; border:1px solid var(--line2); border-radius:6px; padding:10px; }
+  .okno .knopki { display:flex; gap:8px; margin-top:10px; flex-wrap:wrap; }
+  .moi .rec { display:flex; gap:8px; align-items:baseline; padding:4px 0; border-bottom:1px solid var(--line); }
+  .moi .rec .nm { flex:1; cursor:pointer; color:var(--acc); }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <h1>Скелет игры</h1>
+  <span class="lbl">THEME</span>
+  <select id="tema" title="Тема jam — затравка, необязательно"></select>
+  <input id="temaSvoya" placeholder="своя тема" hidden>
+  <button id="temaSluch" title="Случайная тема Ludum Dare">↻</button>
+  <span class="sp"></span>
+  <button id="primer" title="Заполнить шаги разбором Papers, Please — посмотреть, как выглядит готовый скелет">Пример: Papers, Please</button>
+  <button id="moiBtn">Мои скелеты</button>
+  <button id="ochist">Очистить</button>
+</header>
+<main>
+  <section id="levo">
+    <div id="shagi"></div>
+    <div id="proverka"></div>
+  </section>
+  <aside id="pravo"></aside>
+</main>
+
+<div class="okno" id="okItog"><div class="box">
+  <textarea id="itogTxt" readonly></textarea>
+  <div class="knopki"><button id="kopir" class="main">Скопировать</button><button id="sohr">Сохранить в «Мои скелеты»</button>
+    <span style="flex:1"></span><button data-zakr>Закрыть</button></div>
+</div></div>
+<div class="okno" id="okSvyazi"><div class="box">
+  <div class="cap" style="margin-top:0">связи между выбранными pattern</div>
+  <div id="svyaziTelo"></div>
+  <div class="knopki"><span style="flex:1"></span><button data-zakr>Закрыть</button></div>
+</div></div>
+<div class="okno" id="okMoi"><div class="box moi">
+  <div class="cap" style="margin-top:0">мои скелеты</div>
+  <div id="moiTelo"></div>
+  <div class="knopki"><span style="flex:1"></span><button data-zakr>Закрыть</button></div>
+</div></div>
+
+<script src="dannye.js"></script>
+<script>
+"use strict";
+const D = window.DANNYE, P = D.p;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ru1 = s => s.charAt(0).toLowerCase() + s.slice(1);
+const IDX = Object.fromEntries(P.map((p, i) => [p.en, i]));
+const T = (p, ...t) => t.some(x => p.tipy.includes(x + " Patterns"));
+
+// ── девять шагов: формальные элементы Фуллертон + «ради чего» из MDA ────────
+// пример — разбор Papers, Please Клодом 🔶; подборка pattern к шагу — по разделам каталога, наша 🔶
+const SHAGI = [
+  { t: "Ради чего", en: "aesthetics · MDA", q: "Что игрок должен почувствовать?",
+    pr: "напряжение и моральный выбор", kanon: "mda", multi: true,
+    poyasn: "MDA называет восемь видов удовольствия от игры. Выберите одно-два главных — это и есть опора игры (design pillar): всё, что ей не служит, лишнее.",
+    pul: p => T(p, "Subjective", "Aesthetic") },
+  { t: "Кто игрок", en: "players · Фуллертон", q: "Кем игрок является в игре — и против кого или вместе с кем он играет?",
+    pr: "пограничный инспектор; один против игры", kanon: "igroki", multi: false,
+    poyasn: "У Фуллертон первый элемент игры — игроки: сколько их, какая у них роль и как они связаны между собой (семь вариантов).",
+    pul: p => T(p, "Character", "Player") },
+  { t: "Чего добивается", en: "objective · Фуллертон", q: "Чего игрок хочет добиться?",
+    pr: "продержаться и прокормить семью", kanon: "obj", multi: false,
+    poyasn: "Цель задаёт, ради чего игрок действует. У Фуллертон девять типов целей; конкретнее — goal-pattern каталога: Survive, Rescue, Stealth и другие.",
+    pul: p => T(p, "Goal", "Winning") },
+  { t: "Что делает руками", en: "procedures · core mechanic", q: "Что игрок делает раз за разом?",
+    pr: "сверяет документы, допрашивает, ставит штамп «пропустить» или «отказать»", kanon: null,
+    poyasn: "Процедуры — действия, которые разрешены игроку. Главное повторяющееся действие называют core mechanic — «основное игровое действие, которое игрок повторяет снова и снова» (Сален и Циммерман, «Rules of Play»). Из него и собирается серая игрушка, в которую можно сыграть.",
+    formula: "Формула core mechanic: игрок ___ (действие), чтобы ___; мешает ___; ошибка стоит ___.",
+    pul: p => T(p, "Action") },
+  { t: "Правила", en: "rules · Фуллертон", q: "Какие законы у мира: что можно, что нельзя, что из чего следует?",
+    pr: "каждый день новые требования к документам; за ошибку — штраф", kanon: null,
+    poyasn: "Правила определяют, что в игре возможно и что за что бывает.",
+    pul: p => T(p, "Rule", "Mechanical") },
+  { t: "Что есть и что тратится", en: "resources · Фуллертон", q: "Что у игрока есть ценного — и что убывает?",
+    pr: "деньги за каждого обработанного; время смены; еда, тепло и лекарства для семьи", kanon: null,
+    poyasn: "Ресурсы ценны, потому что их мало. Из нехватки рождаются решения.",
+    pul: p => T(p, "Resource") || /Resource|^Lives$|^Health$|Ammunition|Inventor|^Scores$|Energy/.test(p.en) },
+  { t: "Что мешает", en: "conflict · Фуллертон", q: "Что не даёт дойти до цели напрямую?",
+    pr: "нехватка времени, меняющиеся правила; дилеммы — пропустить отчаявшегося без нужной бумаги или нет", kanon: "conf", multi: true,
+    poyasn: "Конфликт — правила не дают дойти до цели напрямую. Три вида: препятствия, соперники, дилеммы. Без конфликта нет игры — на этом падали три сборки Фотона.",
+    pul: p => T(p, "Dynamic") || /Enemies|Obstacles|Traps|Time Pressure|Time Limits|Trade-Offs|Social Dilemmas|Penalt/.test(p.en) },
+  { t: "Где и в каких пределах", en: "boundaries · Фуллертон", q: "Где идёт игра и где её границы — в пространстве и во времени?",
+    pr: "одна будка, один рабочий день за раз", kanon: null,
+    poyasn: "Границы отделяют игру от остального мира: место, время, что внутри и что снаружи.",
+    pul: p => T(p, "Level Design", "Game Element") },
+  { t: "Чем кончается", en: "outcome · Фуллертон", q: "Как игра кончается: что значит выиграть, проиграть, чем всё может обернуться?",
+    pr: "около двадцати концовок — от решений игрока и от того, выжила ли семья", kanon: null,
+    poyasn: "Исход — чем кончается партия. Неопределённость исхода держит интерес до конца.",
+    pul: p => T(p, "Gameplay Arc", "Winning") || /Game Over|Endgame|Death Consequences|Permadeath|Unwinnable|Winner determined/.test(p.en) },
+];
+const KANON = { mda: [D.mda, "MDA (Ханике, Леблан, Зубек, 2004)"], igroki: [D.igroki, "Трейси Фуллертон, «Game Design Workshop»"],
+                obj: [D.obj, "Трейси Фуллертон, «Game Design Workshop»"], conf: [D.conf, "Трейси Фуллертон, «Game Design Workshop»"] };
+
+const PRIMER = { nazv: "Пример: Papers, Please (разбор Клода 🔶)", shagi: [
+  { k: [3, 2], p: ["Tension"], x: "напряжение и моральный выбор: каждое решение кому-то стоит" },
+  { k: [0], p: ["Player Characters"], x: "пограничный инспектор в Арстоцке, 1982 год" },
+  { k: [], p: ["Survive"], x: "продержаться и прокормить семью" },
+  { k: [], p: [], x: "Игрок сверяет документы и ставит штамп «пропустить» или «отказать», чтобы заработать на семью; мешают время и новые правила; ошибка стоит штрафа." },
+  { k: [], p: ["Penalties"], x: "каждый день новые требования к документам; за ошибку — штраф" },
+  { k: [], p: ["Resource Management"], x: "деньги за каждого обработанного; время смены; еда, тепло и лекарства для семьи" },
+  { k: [0, 2], p: ["Time Pressure", "Trade-Offs", "Social Dilemmas"], x: "нехватка времени, меняющиеся правила; дилеммы — пропустить отчаявшегося без нужной бумаги?" },
+  { k: [], p: [], x: "одна будка, один рабочий день за раз" },
+  { k: [], p: [], x: "около двадцати концовок — от решений игрока и от того, выжила ли семья" },
+] };
+
+// ── состояние ──────────────────────────────────────────────────────────────
+const NOVYJ = () => ({ tema: "", temaSvoya: "", shagi: SHAGI.map(() => ({ k: [], p: [], x: "" })), akt: 0, sel: null, ist: [] });
+let S = NOVYJ();
+const K_TEK = "skelet.tekushchee", K_MOI = "skelet.moi";
+function hranit(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+function dostat(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
+const sohranit = () => hranit(K_TEK, S);
+
+const vybrano = () => [...new Set(S.shagi.flatMap(s => s.p))];
+const vSkelete = i => S.shagi.some(s => s.p.includes(i));
+const konflikty = i => vybrano().filter(j => j !== i && (P[i].conf.includes(j) || P[j].conf.includes(i)));
+const gotov = s => s.x.trim() || s.k.length || s.p.length;
+
+// ── шапка ──────────────────────────────────────────────────────────────────
+function shapka() {
+  let h = '<option value="">— без темы —</option><option value="svoya">своя тема…</option>';
+  const gr = {};
+  D.temy.forEach((t, i) => (gr[t.gruppa] = gr[t.gruppa] || []).push([t, i]));
+  for (const g in gr) h += `<optgroup label="${esc(g)}">` + gr[g].map(([t, i]) =>
+    `<option value="ld${i}">${esc(t.en)} — ${esc(t.ru)} (LD ${t.ld}, ${t.god})</option>`).join("") + "</optgroup>";
+  $("#tema").innerHTML = h;
+}
+function temaTekst() {
+  if (S.tema === "svoya") return S.temaSvoya.trim();
+  if (S.tema.startsWith("ld")) { const t = D.temy[+S.tema.slice(2)]; return `${t.en} (Ludum Dare ${t.ld}, ${t.god}) — ${t.ru}`; }
+  return "";
+}
+
+// ── левая колонка: шаги ────────────────────────────────────────────────────
+function shagi() {
+  let h = `<p class="vvod">Ответьте на девять вопросов — из ответов сложится скелет игры. Щёлкните шаг: справа появится, что он значит,
+    варианты канона и подходящие pattern из каталога с примерами игр.</p>`;
+  SHAGI.forEach((d, k) => {
+    const s = S.shagi[k];
+    const chips = d.kanon ? `<div class="chips">` + KANON[d.kanon][0].map(([en, ru], j) =>
+      `<button class="chip${s.k.includes(j) ? " on" : ""}" data-kanon="${k}:${j}" title="${esc(en)} — ${esc(ru)}">${esc(en)}</button>`).join("") + "</div>" : "";
+    const pats = s.p.length ? `<div class="pats">` + s.p.map(i =>
+      `<span class="pat${konflikty(i).length ? " konf" : ""}" data-p="${i}" title="${esc(P[i].ru)}">${esc(P[i].en)}<button class="x" data-del="${k}:${i}" title="убрать">×</button></span>`).join("") + "</div>"
+      : `<div class="pusto">pattern — справа, кнопкой «+»</div>`;
+    h += `<div class="shag${S.akt === k ? " akt" : ""}${gotov(s) ? " gotov" : ""}" data-shag="${k}">
+      <div class="h"><span class="num">${k + 1}</span><span class="t">${esc(d.t)}</span><span class="en">${esc(d.en)}</span></div>
+      <div class="q">${esc(d.q)}</div>
+      <div class="pr">Пример, Papers, Please: ${esc(d.pr)}</div>
+      <div class="telo">${chips}${pats}
+        ${d.formula ? `<div class="formula">${esc(d.formula)}</div>` : ""}
+        <textarea data-x="${k}" placeholder="Как у нас — своими словами">${esc(s.x)}</textarea>
+      </div></div>`;
+  });
+  $("#shagi").innerHTML = h;
+}
+
+// ── низ левой колонки: проверка ────────────────────────────────────────────
+function svyazi(nabor) {
+  const out = [], seen = new Set();
+  for (const a of nabor) for (const b of nabor) {
+    if (a === b) continue;
+    if (P[a].inst.includes(b)) out.push({ a, b, t: "inst" });
+    if (P[a].conf.includes(b) || P[b].conf.includes(a)) {
+      const key = Math.min(a, b) + "-" + Math.max(a, b);
+      if (!seen.has(key)) { seen.add(key); out.push({ a, b, t: "conf" }); }
+    }
+  }
+  return out;
+}
+function proverka() {
+  const v = vybrano(), sv = svyazi(v), n = S.shagi.filter(gotov).length;
+  const L = [`<div class="row">Заполнено шагов: <b>${n} из 9</b> · pattern в скелете: <b>${v.length}</b> · связей между ними: <b>${sv.filter(x => x.t === "inst").length}</b></div>`];
+  for (const { a, b, t } of sv) if (t === "conf")
+    L.push(`<div class="row w">⚠ <span class="lnk" data-p="${a}">${esc(P[a].en)}</span> ✕ <span class="lnk" data-p="${b}">${esc(P[b].en)}</span> — по каталогу плохо уживаются (Potentially Conflicting With).</div>`);
+  L.push(`<div class="knopki"><button id="svyaziBtn">Связи между pattern</button><button id="itogBtn" class="main">Скелет игры — итог</button></div>`);
+  $("#proverka").innerHTML = L.join("");
+}
+
+// ── правая колонка ─────────────────────────────────────────────────────────
+function pravo() { if (S.sel != null) kartochka(S.sel); else podskazki(S.akt); }
+
+function podskazki(k) {
+  const d = SHAGI[k], s = S.shagi[k], q = (S.poisk || "").trim().toLowerCase();
+  let h = `<div class="cap">шаг ${k + 1} · ${esc(d.en)}</div><h2>${esc(d.t)}</h2><div class="poyasn">${esc(d.poyasn)}</div>`;
+  if (d.kanon) {
+    const [spis, ist] = KANON[d.kanon];
+    h += `<div class="cap">варианты канона — ${esc(ist)}</div>` + spis.map(([en, ru, op], j) =>
+      `<div class="row" style="padding:2px 0"><b>${esc(en)}</b> — ${esc(ru)}: <span class="meta">${esc(op)}</span></div>`).join("");
+    if (d.kanon === "mda") h += `<div class="meta" style="margin-top:4px">Игры из статьи MDA: ${Object.entries(D.mdaPrimery).map(([g, a]) => `${esc(g)} — ${a.join(", ")}`).join("; ")}.</div>`;
+  }
+  const pul = P.map((p, i) => i).filter(i => d.pul(P[i]))
+    .filter(i => !q || (P[i].en + " " + P[i].ru + " " + P[i].gl).toLowerCase().includes(q))
+    .sort((a, b) => (vSkelete(b) - vSkelete(a)) || ((P[b].ig.length > 0) - (P[a].ig.length > 0)) ||
+                    ((P[b].inst.length + P[b].by.length) - (P[a].inst.length + P[a].by.length)));
+  h += `<div class="cap">pattern для этого шага · ${pul.length}</div>
+    <input id="poiskShag" placeholder="искать среди них — по-английски или по-русски" value="${esc(S.poisk || "")}">
+    <div class="meta">Подборка — по разделам каталога (наша). Щелчок по имени — карточка pattern со связями; «+» — в шаг ${k + 1}.</div>`;
+  h += pul.slice(0, S.vse ? 999 : 30).map(i => {
+    const p = P[i], on = s.p.includes(i);
+    const ig = p.ig.slice(0, 3).map(g => D.igry[g].t).join(", ");
+    return `<div class="kand"><span class="nm" data-p="${i}"><b>${esc(p.en)}</b> <span class="ru">${esc(ru1(p.ru))}</span></span>
+      <button class="plus${on ? " on" : ""}" data-add="${k}:${i}" title="${on ? "уже в шаге" : "в шаг " + (k + 1)}">${on ? "✓" : "+"}</button>
+      <span class="gl">${esc(p.gl)}${p.stub ? " 🔶" : ""}</span>${ig ? `<span class="ig">игры: ${esc(ig)}${p.ig.length > 3 ? " и ещё " + (p.ig.length - 3) : ""}</span>` : ""}</div>`;
+  }).join("");
+  if (pul.length > 30 && !S.vse) h += `<p><button id="vseBtn">Показать все ${pul.length}</button></p>`;
+  $("#pravo").innerHTML = h;
+}
+
+function egoSvg(i) {   // карта соседей: слева — что может его вызвать, справа — что может вызвать он
+  const prio = (a, b) => (vSkelete(b) - vSkelete(a)) || ((P[b].ig.length > 0) - (P[a].ig.length > 0)) ||
+                         ((P[b].inst.length + P[b].by.length) - (P[a].inst.length + P[a].by.length));
+  const L = [...P[i].by].sort(prio), R = [...P[i].inst].sort(prio), N = 6;
+  const l = L.slice(0, N), r = R.slice(0, N);
+  const rows = Math.max(l.length, r.length, 1), W = 400, nw = 122, nh = 36, gap = 44, top = 34;
+  const H = top + rows * gap + 30, cy = top + (rows * gap - gap) / 2 + nh / 2, cx = (W - nw) / 2;
+  const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+  const uzel = (j, x, y, center) => {
+    const cl = center ? "#222" : vSkelete(j) ? "#4d6b3c" : konflikty(j).length && !vSkelete(j) ? "#C0392B" : "#9fb3d1";
+    return `<g class="uz" data-p="${j}"><rect x="${x}" y="${y}" width="${nw}" height="${nh}" rx="7" fill="#fff" stroke="${cl}" stroke-width="${center ? 2 : 1.2}"/>
+      <text x="${x + 7}" y="${y + 15}" font-size="11" font-weight="700" fill="#222">${esc(cut(P[j].en, 17))}</text>
+      <text x="${x + 7}" y="${y + 29}" font-size="10.5" fill="#6f6a60">${esc(cut(ru1(P[j].ru), 19))}</text><title>${esc(P[j].en)} — ${esc(P[j].gl)}</title></g>`;
+  };
+  let h = `<svg id="ego" width="100%" viewBox="0 0 ${W} ${H}">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A6FA5"/></marker></defs>
+    <text x="0" y="14" font-size="11" fill="#6f6a60">что может его вызвать · ${L.length}</text>
+    <text x="${W}" y="14" font-size="11" fill="#6f6a60" text-anchor="end">что может вызвать он · ${R.length}</text>`;
+  l.forEach((j, k) => { const y = top + k * gap;
+    h += `<path d="M${nw} ${y + nh / 2} C ${nw + 14} ${y + nh / 2}, ${cx - 14} ${cy}, ${cx} ${cy}" stroke="#4A6FA5" stroke-width="1.3" fill="none" marker-end="url(#ar)"/>` + uzel(j, 0, y); });
+  r.forEach((j, k) => { const y = top + k * gap;
+    h += `<path d="M${cx + nw} ${cy} C ${cx + nw + 14} ${cy}, ${W - nw - 14} ${y + nh / 2}, ${W - nw} ${y + nh / 2}" stroke="#4A6FA5" stroke-width="1.3" fill="none" marker-end="url(#ar)"/>` + uzel(j, W - nw, y); });
+  h += uzel(i, cx, cy - nh / 2, true);
+  if (!l.length) h += `<text x="0" y="${top + 22}" font-size="11" fill="#9a948a">ничего — это «кирпич»</text>`;
+  if (!r.length) h += `<text x="${W}" y="${top + 22}" font-size="11" fill="#9a948a" text-anchor="end">ничего</text>`;
+  if (L.length > N) h += `<text x="0" y="${H - 8}" font-size="11" fill="#9a948a">и ещё ${L.length - N} — список ниже</text>`;
+  if (R.length > N) h += `<text x="${W}" y="${H - 8}" font-size="11" fill="#9a948a" text-anchor="end">и ещё ${R.length - N} — список ниже</text>`;
+  return h + "</svg>";
+}
+
+function spis(zag, ids, klass, open) {
+  return `<details class="${klass || ""}"${open ? " open" : ""}><summary>${zag} — ${ids.length}</summary><div class="spis">` + (ids.length ? ids.map(j => {
+    const on = vSkelete(j), bad = !on && konflikty(j).length;
+    return `<span class="nm${on ? " on" : bad ? " bad" : ""}" data-p="${j}" title="${esc(P[j].ru)}">${esc(P[j].en)}${on ? " ✓" : ""}</span>`;
+  }).join("") : '<span class="meta">—</span>') + "</div></details>";
+}
+
+function kartochka(i) {
+  const p = P[i], k = S.akt, v = S.shagi[k].p.includes(i);
+  const kf = konflikty(i);
+  $("#pravo").innerHTML = `<button class="nazad" id="nazad">← ${S.ist.length ? "назад" : "к шагу " + (k + 1) + " · " + esc(SHAGI[k].t)}</button>
+    <div class="cap">pattern · ${esc(p.sem)}</div>
+    <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.en)} ↗</a></h2>
+    <div style="color:var(--dim)">${esc(p.ru)}</div><div style="margin:6px 0">${esc(p.gl)}</div>
+    ${p.stub ? '<div class="note">Страница в каталоге пустая — пояснение написано по названию.</div>' : ""}
+    ${p.dorab ? '<div class="note">Авторы отметили страницу «Needs work»: известно, что описание нужно доработать.</div>' : ""}
+    ${kf.length ? `<div class="note" style="color:var(--red);border-color:#E8C2BB;background:#FFF7F5">Плохо уживается с тем, что уже в скелете: ${kf.map(j => esc(P[j].en)).join(", ")}.</div>` : ""}
+    <p><button class="${v ? "" : "main"}" data-${v ? "del" : "add"}="${k}:${i}">${v ? "Убрать из шага " + (k + 1) : "+ В шаг " + (k + 1) + " · " + esc(SHAGI[k].t)}</button></p>
+    <div class="cap">examples — игры из каталога · ${p.ig.length}</div>
+    ${p.ig.length ? `<div class="igry">` + p.ig.map(g => `<span><a href="${esc(D.igry[g].url)}" target="_blank" rel="noopener">${esc(D.igry[g].t)}</a>${D.igry[g].vid ? ` <span class="vid">${esc(D.igry[g].vid)}</span>` : ""}</span>`).join("") + "</div>" : '<div class="meta">в каталоге примеров нет</div>'}
+    <div class="cap">карта соседей</div>
+    <div class="meta">Стрелка — «может вызвать»: где в игре есть левый pattern, там легко возникает этот; а он сам ведёт к правым.
+      Не родство, а причина → следствие. Щёлкните любой — перейдёте к нему. Зелёные — уже в скелете.</div>
+    ${egoSvg(i)}
+    <div class="meta">Почему авторы связали pattern — в разделе Consequences на странице оригинала ↗ (так объяснены 79% связей).</div>
+    ${spis("Can Be Instantiated By — что может его вызвать", p.by)}
+    ${spis("Can Instantiate — что может вызвать он", p.inst)}
+    ${spis("Can Modulate — что он меняет, не создавая", p.mod)}
+    ${spis("Can Be Modulated By — что меняет его", p.modby)}
+    ${spis("Potentially Conflicting With — с чем плохо уживается", p.conf, "k", p.conf.length > 0)}`;
+}
+
+// ── окна: связи, итог, мои скелеты ─────────────────────────────────────────
+function oknoSvyazi() {
+  const v = vybrano();
+  if (v.length < 2) { $("#svyaziTelo").innerHTML = '<p class="meta">Добавьте в скелет хотя бы два pattern — здесь будет видно, как они связаны.</p>'; }
+  else {
+    const W = 760, H = Math.max(440, 200 + v.length * 26), rx = W / 2 - 90, ry = H / 2 - 40, cx = W / 2, cy = H / 2, bw = 128, bh = 34;
+    const pos = v.map((_, k) => [cx + rx * Math.cos(2 * Math.PI * k / v.length - Math.PI / 2), cy + ry * Math.sin(2 * Math.PI * k / v.length - Math.PI / 2)]);
+    const kray = (x, y, tx, ty) => { const dx = tx - x, dy = ty - y, k = Math.min(Math.abs((bw / 2 + 4) / (dx || 1e-9)), Math.abs((bh / 2 + 4) / (dy || 1e-9))); return [x + dx * k, y + dy * k]; };
+    let h = `<svg width="100%" viewBox="0 0 ${W} ${H}"><defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A6FA5"/></marker></defs>`;
+    for (const { a, b, t } of svyazi(v)) {
+      const [x1, y1] = pos[v.indexOf(a)], [x2, y2] = pos[v.indexOf(b)];
+      const [X1, Y1] = kray(x1, y1, x2, y2), [X2, Y2] = kray(x2, y2, x1, y1);
+      h += t === "inst" ? `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="#4A6FA5" stroke-width="1.5" marker-end="url(#ar2)"/>`
+                        : `<line x1="${X1}" y1="${Y1}" x2="${X2}" y2="${Y2}" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6 4"/>`;
+    }
+    v.forEach((j, k) => { const [x, y] = pos[k];
+      h += `<g class="uz" data-p="${j}" style="cursor:pointer"><rect x="${x - bw / 2}" y="${y - bh / 2}" width="${bw}" height="${bh}" rx="7" fill="#fff" stroke="${konflikty(j).length ? "#C0392B" : "#4d6b3c"}"/>
+        <text x="${x}" y="${y - 2}" font-size="11.5" font-weight="700" text-anchor="middle">${esc(P[j].en.length > 19 ? P[j].en.slice(0, 18) + "…" : P[j].en)}</text>
+        <text x="${x}" y="${y + 11}" font-size="10.5" fill="#6f6a60" text-anchor="middle">${esc(ru1(P[j].ru).slice(0, 22))}</text></g>`; });
+    h += "</svg>";
+    const sv = svyazi(v);
+    h += `<p class="meta"><span style="color:#4A6FA5">→ Can Instantiate — может вызвать</span> · <span style="color:#C0392B">✕ Potentially Conflicting With — плохо уживаются</span>.
+      Связей «может вызвать»: ${sv.filter(x => x.t === "inst").length}, конфликтов: ${sv.filter(x => x.t === "conf").length}. Если pattern стоят отдельно — каталог не знает, как они влияют друг на друга.</p>`;
+    $("#svyaziTelo").innerHTML = h;
+  }
+  $("#okSvyazi").classList.add("on");
+}
+function itogTekst() {
+  const t = temaTekst(), d = new Date().toISOString().slice(0, 10);
+  const L = [`# Скелет игры — ${t ? t.split(" (")[0] : "без темы"} · ${d}`, "", `Theme: ${t || "—"}`, ""];
+  SHAGI.forEach((sd, k) => {
+    const s = S.shagi[k];
+    const kan = sd.kanon && s.k.length ? " [" + s.k.map(j => KANON[sd.kanon][0][j][0]).join(", ") + "]" : "";
+    L.push(`${k + 1}. ${sd.t} (${sd.en})${kan}: ${s.x.trim() || "—"}`);
+    if (s.p.length) L.push(`   pattern: ${s.p.map(i => `${P[i].en} — ${ru1(P[i].ru)}`).join("; ")}`);
+  });
+  const v = vybrano(), sv = svyazi(v);
+  if (sv.length) {
+    L.push("", "Связи между pattern (каталог Бьорка и Холопайнена):");
+    for (const { a, b, t } of sv) L.push(t === "inst" ? `- ${P[a].en} → ${P[b].en} (Can Instantiate — может вызвать)` : `- ⚠ ${P[a].en} ✕ ${P[b].en} (Potentially Conflicting With — плохо уживаются)`);
+  }
+  L.push("", "Core mechanic — шаг 4. Серая игрушка (toy / prototype), в которую можно сыграть, собирается по нему: попросить Клода.");
+  return L.join("\n");
+}
+function oknoMoi() {
+  const M = dostat(K_MOI, []);
+  $("#moiTelo").innerHTML = M.length ? M.map((m, k) => `<div class="rec"><span class="nm" data-moi="${k}">${esc(m.nazv)}</span>
+    <button data-moidel="${k}" title="удалить">×</button></div>`).join("") : '<p class="meta">Пока пусто: «Скелет игры — итог» → «Сохранить».</p>';
+  $("#okMoi").classList.add("on");
+}
+
+// ── всё сразу и события ────────────────────────────────────────────────────
+function vsyo() {
+  $("#tema").value = S.tema; $("#temaSvoya").hidden = S.tema !== "svoya"; $("#temaSvoya").value = S.temaSvoya;
+  shagi(); proverka(); pravo(); sohranit();
+}
+function vybrat(i) { if (S.sel != null && S.sel !== i) S.ist.push(S.sel); S.sel = i; pravo(); sohranit(); }
+function zagruzit(st) { S = Object.assign(NOVYJ(), st); S.sel = null; S.ist = []; vsyo(); }
+
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-add],[data-del],[data-p],[data-kanon],[data-shag],[data-moi],[data-moidel],[data-zakr],#nazad,#vseBtn,#svyaziBtn,#itogBtn");
+  if (!el) return;
+  const ds = el.dataset;
+  if (ds.zakr != null) { el.closest(".okno").classList.remove("on"); return; }
+  if (el.id === "nazad") { S.sel = S.ist.length ? S.ist.pop() : null; pravo(); sohranit(); return; }
+  if (el.id === "vseBtn") { S.vse = true; pravo(); return; }
+  if (el.id === "svyaziBtn") { oknoSvyazi(); return; }
+  if (el.id === "itogBtn") { $("#itogTxt").value = itogTekst(); $("#okItog").classList.add("on"); return; }
+  if (ds.add != null) { e.stopPropagation(); const [k, i] = ds.add.split(":").map(Number);
+    if (!S.shagi[k].p.includes(i)) S.shagi[k].p.push(i); shagi(); proverka(); pravo(); sohranit(); return; }
+  if (ds.del != null) { e.stopPropagation(); const [k, i] = ds.del.split(":").map(Number);
+    S.shagi[k].p = S.shagi[k].p.filter(j => j !== i); shagi(); proverka(); pravo(); sohranit(); return; }
+  if (ds.p != null) { e.stopPropagation(); if (el.closest(".okno")) el.closest(".okno").classList.remove("on"); vybrat(+ds.p); return; }
+  if (ds.kanon != null) { e.stopPropagation(); const [k, j] = ds.kanon.split(":").map(Number), s = S.shagi[k];
+    s.k = SHAGI[k].multi ? (s.k.includes(j) ? s.k.filter(x => x !== j) : s.k.concat(j)) : (s.k[0] === j ? [] : [j]);
+    if (S.akt !== k) { S.akt = k; S.sel = null; S.ist = []; S.poisk = ""; S.vse = false; }
+    shagi(); proverka(); pravo(); sohranit(); return; }
+  if (ds.moi != null) { const m = dostat(K_MOI, [])[+ds.moi]; if (m) { $("#okMoi").classList.remove("on"); zagruzit(m.sost); } return; }
+  if (ds.moidel != null) { const M = dostat(K_MOI, []), m = M[+ds.moidel];
+    if (m && confirm(`Удалить «${m.nazv}»?`)) { M.splice(+ds.moidel, 1); hranit(K_MOI, M); oknoMoi(); } return; }
+  if (ds.shag != null && !e.target.closest("textarea")) { const k = +ds.shag;
+    if (S.akt !== k || S.sel != null) { S.akt = k; S.sel = null; S.ist = []; S.poisk = ""; S.vse = false; shagi(); pravo(); sohranit(); } return; }
+});
+document.addEventListener("focusin", e => {   // фокус в поле шага делает шаг текущим
+  const ta = e.target.closest("textarea[data-x]"); if (!ta) return;
+  const k = +ta.dataset.x;
+  if (S.akt !== k || S.sel != null) { S.akt = k; S.sel = null; S.ist = []; S.poisk = ""; S.vse = false;
+    document.querySelectorAll(".shag").forEach(el => el.classList.toggle("akt", +el.dataset.shag === k)); pravo(); sohranit(); }
+});
+document.addEventListener("input", e => {
+  if (e.target.matches("textarea[data-x]")) { const k = +e.target.dataset.x; S.shagi[k].x = e.target.value;
+    e.target.closest(".shag").classList.toggle("gotov", !!gotov(S.shagi[k])); proverka(); sohranit(); }
+  if (e.target.id === "poiskShag") { S.poisk = e.target.value; const pos = e.target.selectionStart; podskazki(S.akt);
+    const inp = $("#poiskShag"); inp.focus(); inp.setSelectionRange(pos, pos); }
+});
+$("#tema").addEventListener("change", e => { S.tema = e.target.value; vsyo(); });
+$("#temaSvoya").addEventListener("input", e => { S.temaSvoya = e.target.value; sohranit(); });
+$("#temaSluch").addEventListener("click", () => { S.tema = "ld" + Math.floor(Math.random() * D.temy.length); vsyo(); });
+$("#ochist").addEventListener("click", () => { if (confirm("Очистить все шаги и тему?")) zagruzit({}); });
+$("#primer").addEventListener("click", () => {
+  if (S.shagi.some(gotov) && !confirm("Заменить текущие ответы примером Papers, Please? Свои сначала можно сохранить: «Скелет игры — итог» → «Сохранить».")) return;
+  zagruzit({ tema: "", shagi: PRIMER.shagi.map(s => ({ k: s.k, p: s.p.map(n => IDX[n]).filter(i => i != null), x: s.x })), akt: 0 });
+});
+$("#moiBtn").addEventListener("click", oknoMoi);
+document.querySelectorAll(".okno").forEach(o => o.addEventListener("click", e => { if (e.target === o) o.classList.remove("on"); }));
+document.addEventListener("keydown", e => { if (e.key === "Escape") document.querySelectorAll(".okno.on").forEach(o => o.classList.remove("on")); });
+$("#kopir").addEventListener("click", async () => {
+  const t = $("#itogTxt").value;
+  try { await navigator.clipboard.writeText(t); } catch (e) { $("#itogTxt").select(); document.execCommand("copy"); }
+  $("#kopir").textContent = "Скопировано"; setTimeout(() => $("#kopir").textContent = "Скопировать", 1500);
+});
+$("#sohr").addEventListener("click", () => {
+  const M = dostat(K_MOI, []), t = temaTekst();
+  const pervyj = S.shagi.map(s => s.x.trim()).find(Boolean) || "";
+  const nazv = (t ? t.split(" (")[0] : pervyj.slice(0, 40) || "без темы") + " · " + new Date().toISOString().slice(0, 10);
+  M.unshift({ nazv, sost: JSON.parse(JSON.stringify(S)) }); hranit(K_MOI, M);
+  $("#sohr").textContent = "Сохранено"; setTimeout(() => $("#sohr").textContent = "Сохранить в «Мои скелеты»", 1500);
+});
+
+shapka();
+zagruzit(dostat(K_TEK, {}));
+</script>
+</body>
+</html>

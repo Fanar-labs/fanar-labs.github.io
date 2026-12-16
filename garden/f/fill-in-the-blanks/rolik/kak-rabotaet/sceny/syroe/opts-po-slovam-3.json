@@ -1,0 +1,44 @@
+{
+ "competition": {
+  "d": [
+   "contest",
+   "competitor"
+  ],
+  "r": "COMPETE"
+ },
+ "unpredictable": {
+  "d": [
+   "predictable",
+   "predicted"
+  ],
+  "r": "PREDICT"
+ },
+ "decision": {
+  "d": [
+   "decide",
+   "deciding"
+  ],
+  "r": "DECIDE"
+ },
+ "dangerous": {
+  "d": [
+   "dangerously",
+   "danger"
+  ],
+  "r": "DANGER"
+ },
+ "performance": {
+  "d": [
+   "performed",
+   "performer"
+  ],
+  "r": "PERFORM"
+ },
+ "excitement": {
+  "d": [
+   "excited",
+   "excitable"
+  ],
+  "r": "EXCITE"
+ }
+}

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Малыш-дымок</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f1ea;--card:#fbfaf6;--c:#1d3328;--d:#c75e00;--soft:#e7e1d4;--mute:#6b7a71;--line:#d9d2c3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17201b;--card:#1f2a24;--c:#e8ece9;--d:#ffb97b;--soft:#2c3a32;--mute:#9fb0a6;--line:#34443b}}
+:root[data-theme="dark"]{--bg:#17201b;--card:#1f2a24;--c:#e8ece9;--d:#ffb97b;--soft:#2c3a32;--mute:#9fb0a6;--line:#34443b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--c);font:15px/1.5 Inter,system-ui,sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 16px 80px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Inter,sans-serif;line-height:1.15;margin:0}
+h1{font-size:34px}h2{font-size:24px;margin:44px 0 10px}h3{font-size:19px}
+p{margin:6px 0;max-width:780px}.mute{color:var(--mute)}
+a{color:var(--d)}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);
+  display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;padding:10px 16px;justify-content:center}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.seg button{font:600 13px Inter,sans-serif;color:var(--c);background:none;border:0;padding:7px 13px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--c);color:var(--bg)}
+.lab{font-size:12px;color:var(--mute);margin-right:6px;text-transform:uppercase;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.scn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 8px 6px;cursor:pointer;margin:0}
+.scn svg{display:block;width:100%;height:auto}
+.scn figcaption{font-size:12.5px;font-weight:600;text-align:center;margin-top:2px}
+.scn figcaption small{display:block;font-weight:400;color:var(--mute)}
+.concept{background:color-mix(in srgb,var(--card) 55%,var(--bg));border:1px solid var(--line);border-radius:16px;padding:18px 16px;margin:18px 0}
+.concept .head{display:flex;gap:14px;align-items:baseline;flex-wrap:wrap;margin-bottom:8px}
+.concept .tag{font:700 13px Inter;background:var(--c);color:var(--bg);border-radius:6px;padding:2px 8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px;font-size:14px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+.cols b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin-bottom:2px}
+.cols ul{margin:0;padding-left:18px}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 1.3fr;gap:12px;align-items:start}
+@media (max-width:860px){.now{grid-template-columns:1fr 1fr}}
+.note{background:var(--card);border-left:3px solid var(--d);border-radius:8px;padding:10px 12px;font-size:14px}
+.rules{counter-reset:r;list-style:none;padding:0;margin:8px 0;display:grid;gap:8px;max-width:880px}
+.rules li{counter-increment:r;padding-left:34px;position:relative}
+.rules li::before{content:counter(r);position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:var(--d);color:#fff;font:700 13px/24px Inter;text-align:center}
+.feed{display:flex;gap:12px;flex-wrap:wrap}
+.cover{width:220px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px}
+.cover b{display:block;font-size:13.5px;margin-top:4px}
+details{margin-top:10px}summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;font-size:12.5px;width:100%;margin-top:8px}
+th,td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{position:sticky;top:52px;background:var(--bg)}
+.tw{overflow-x:auto}
+.refs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 20px;font-size:14px;max-width:1000px}
+@media (max-width:860px){.refs{grid-template-columns:1fr}}
+.pick{font-weight:700;color:var(--d)}
+@media (max-width:600px){.bar{position:static}th{top:0}}
+/* «как есть»: точная копия схемы jump() главной v7.18 */
+.asis .jump{transform-box:fill-box;animation:j .9s ease-in-out infinite}
+@keyframes j{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.asis .arms{transform-box:fill-box;transform-origin:50% 0;animation:a .9s ease-in-out infinite}
+@keyframes a{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-1)}}
+@media (prefers-reduced-motion:reduce){.asis .jump,.asis .arms{animation:none}}
+:root{--k1:#2f6fd0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--k1:#8bb4ff}}
+:root[data-theme="dark"]{--k1:#8bb4ff}
+.list{max-width:820px;padding-left:20px}.list li{margin:4px 0}
+.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0;font-size:14px}
+.ages>div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.ag{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}.alab{align-self:center}
+.alab b{display:block;font:700 18px "Bricolage Grotesque",Inter,sans-serif}
+@media (max-width:700px){.ages{grid-template-columns:1fr}.ag{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.alab{grid-column:1/-1;margin-top:6px}.scn figcaption{font-size:10.5px}}
+.scn{overflow:hidden;padding:0}.scn svg{border-radius:12px 12px 0 0}.scn figcaption{padding:4px 0 6px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="pencil" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter>
+  <pattern id="h0" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v5" stroke="var(--c)" stroke-width="1.3"/></pattern>
+  <pattern id="h1" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><path d="M0 0v5" stroke="var(--d)" stroke-width="1.5"/></pattern>
+  <pattern id="h2" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0v6" stroke="var(--c)" stroke-width="1.3"/></pattern>
+  <pattern id="h3" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 3h6" stroke="var(--d)" stroke-width="1.5"/></pattern>
+</svg>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <radialGradient id="beam" cx="50%" cy="42%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset=".65" stop-color="#f3e8d2"/><stop offset="1" stop-color="#dccdb0"/></radialGradient>
+  <filter id="soft" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".8"/></filter>
+  <filter id="pen" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+</svg>
+<main>
+<h1>Малыш-дымок</h1>
+<p class="mute">29.11.2026 · выбран из <a href="2026-11-29-teni-varianty.html">четырёх теней</a>. Тень с детскими пропорциями, на макушке вьётся дымок из луча проектора. Каждая картинка — три такта: до → движение → после. Щелчок — ещё раз.</p>
+<div class="ages" id="ages"></div>
+<div id="species"></div>
+<h2>Что здесь живёт</h2>
+<ul class="list">
+  <li><b>Дымок</b> показывает настроение раньше глаз: у K–2 торчком, у 3–5 вьётся и дёргается, когда малыш косится на соседа, у 6–12 поник набок.</li>
+  <li><b>От тени</b> остались приёмы: лежит на полу и встаёт, руки отрастают, когда нужны, тянется вверх от гордости.</li>
+  <li><b>Возраст — характер</b> того же малыша, не другая фигура.</li>
+</ul>
+</main>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+let AGE='k2',MODE='two';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ── «как есть»: точная копия схемы jump() главной v7.18 ── */
+const ASIS='<g class="jump"><circle cx="100" cy="40" r="10" fill="currentColor"/><path d="M100 50v34M100 84l-14 26M100 84l14 26" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/><g class="arms"><path d="M100 58l-22-14M100 58l22-14" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>'+
+ '<path d="M60 126h80" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/><rect x="40" y="136" width="120" height="6" rx="3" fill="none" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/><rect x="40" y="136" width="70" height="6" rx="3" fill="var(--d)"/>';
+
+/* ── поза: суставы в своей системе координат (ноги на y=148, центр x=80) ── */
+const P=o=>Object.assign({},STAND,o);
+const STAND={nk:[80,46],hp:[80,92],le:[71,68],lh:[68,90],re:[89,68],rh:[92,90],lk:[76,120],lf:[75,148],rk:[84,120],rf:[85,148]};
+const LIPS=P({re:[93,62],rh:[83,39]});
+const WALK=P({lk:[73,121],lf:[66,148],rk:[87,121],rf:[94,148],le:[70,68],lh:[63,87],re:[90,68],rh:[97,87]});
+const RUN_A={hp:[78,94],nk:[86,48],re:[97,66],rh:[106,54],le:[73,66],lh:[65,80],rk:[98,108],rf:[94,132],lk:[74,122],lf:[57,136]};
+const RUN_B={hp:[78,96],nk:[86,50],le:[97,68],lh:[106,56],re:[73,68],rh:[65,82],lk:[98,110],lf:[94,134],rk:[74,124],rf:[57,138]};
+const H_HEAD={hp:[80,92],nk:[81,46],re:[97,40],rh:[86,21],le:[94,42],lh:[83,23],rk:[83,120],rf:[86,148],lk:[79,120],lf:[80,148]};
+const H_SH=Object.assign({},H_HEAD,{re:[99,62],rh:[87,49],le:[96,64],lh:[84,51]});
+const H_KN={hp:[78,93],nk:[97,60],re:[102,90],rh:[93,117],le:[99,92],lh:[90,119],rk:[88,121],rf:[86,148],lk:[85,121],lf:[82,148]};
+const H_TOE={hp:[76,92],nk:[104,100],re:[106,124],rh:[97,145],le:[103,125],lh:[94,146],rk:[80,121],rf:[85,148],lk:[77,121],lf:[81,148]};
+const SIT={hp:[72,110],nk:[74,64],re:[83,88],rh:[97,106],le:[80,90],lh:[94,108],rk:[98,111],rf:[98,146],lk:[95,113],lf:[95,146]};
+const SIT_IN=Object.assign({},SIT,{nk:[74,58],re:[84,84],le:[81,86]});
+const lerp=(a,b,k)=>a+(b-a)*k, mix=(A,B,k)=>{const o={};for(const j in A)o[j]=[lerp(A[j][0],B[j][0],k),lerp(A[j][1],B[j][1],k)];return o};
+const ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const back=k=>{const c=1.9;return 1+(c+1)*Math.pow(k-1,3)+c*Math.pow(k-1,2)};
+function keyed(keys,u){for(let i=0;i<keys.length-1;i++){const [a,A]=keys[i],[b,B]=keys[i+1];if(u>=a&&u<=b)return mix(A,B,b>a?ease((u-a)/(b-a)):1)}return keys[keys.length-1][1]}
+
+/* ── сцены: state(u) → фигуры и реквизит; poster — поза-плакат ── */
+const SLOTS=[28,76,124,172],H=[.86,.7,.96,.78],FROM=[0,3,1,2],TO=[2,0,3,1];
+const SC={
+ race:{n:'Slow-motion race',s:'бег на месте очень медленно',dur:2.8,end:1,side:1,
+  st:u=>({f:[{p:keyed([[0,RUN_A],[.5,RUN_B],[1,RUN_A]],u)}]}),poster:()=>({f:[{p:RUN_A}],trail:1})},
+ hskt:{n:'Head, shoulders, knees…',s:'голова, плечи, колени, носки',dur:2.6,end:1,side:1,
+  st:u=>{const k=[[0,H_HEAD],[.1,H_HEAD],[.25,H_SH],[.35,H_SH],[.5,H_KN],[.6,H_KN],[.75,H_TOE],[.85,H_TOE],[1,H_HEAD]];
+   const hit=[.25,.5,.75].some(a=>u>=a&&u<a+.07)||u<.05;return {f:[{p:keyed(k,u),hit}]}},poster:()=>({f:[{p:H_HEAD,hit:1}]})},
+ line:{n:'Silent line-up',s:'молча строятся по росту',dur:3.4,end:.8,team:1,
+  st:u=>{const m=u<.55?ease(u/.55):u<.8?1:1-ease((u-.8)/.2),moving=(u>.03&&u<.55)||u>.8;
+   return {f:H.map((h,i)=>{const x=lerp(SLOTS[FROM[i]],SLOTS[TO[i]],m),w=moving?(Math.sin(u*Math.PI*14+i)>0?WALK:STAND):STAND;
+    return {p:i===0?Object.assign({},w,{re:LIPS.re,rh:LIPS.rh}):w,x,s:h,k:i}}),line:u>=.55&&u<=.8?Math.min(1,(u-.55)/.12):0}},
+  poster:()=>({f:H.map((h,i)=>({p:i===0?LIPS:STAND,x:SLOTS[TO[i]],s:h,k:i})),line:1})},
+ box:{n:'Box breathing',s:'вдох · задержка · выдох · задержка',dur:4.4,end:1,calm:1,side:1,
+  st:u=>{const b=u<.25?ease(u/.25):u<.5?1:u<.75?1-ease((u-.5)/.25):0;return {f:[{p:mix(SIT,SIT_IN,b),shut:u>.15&&u<.9}],chair:1,sq:u}},
+  poster:()=>({f:[{p:SIT,shut:1}],chair:1,sq:1})}
+};
+
+/* ── «одежда»: четыре стиля одного скелета ── */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],len=v=>Math.hypot(v[0],v[1])||1,unit=v=>{const l=len(v);return [v[0]/l,v[1]/l]};
+const f1=n=>n.toFixed(1);
+let boil=0;
+const nz=(s)=>{const x=Math.sin((boil+1)*12.9898+s*78.233)*43758.5453;return x-Math.floor(x)-.5};
+function seg(a,b,w,col,extra,wob,seed){
+  if(!wob)return '<path d="M'+f1(a[0])+' '+f1(a[1])+'L'+f1(b[0])+' '+f1(b[1])+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"'+(extra||'')+'/>';
+  const d=sub(b,a),l=len(d),nx=-d[1]/l,ny=d[0]/l,o=nz(seed)*3.2;
+  return '<path d="M'+f1(a[0]+nz(seed+1)*1.2)+' '+f1(a[1]+nz(seed+2)*1.2)+'Q'+f1((a[0]+b[0])/2+nx*o)+' '+f1((a[1]+b[1])/2+ny*o)+' '+f1(b[0]+nz(seed+3)*1.2)+' '+f1(b[1]+nz(seed+4)*1.2)+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"'+(extra||'')+'/>'}
+function headAt(p,r,gap){const u=unit(sub(p.nk,p.hp));return [p.nk[0]+u[0]*(r+gap),p.nk[1]+u[1]*(r+gap)]}
+const shoulder=p=>{const u=unit(sub(p.hp,p.nk));return [p.nk[0]+u[0]*5,p.nk[1]+u[1]*5]};
+function face(h,r,side,o){ /* o: {eyes:'big'|'dot'|null, smile, shut, blink, ink, bg} */
+  if(!o.eyes)return '';const dx=side?r*.32:0,ex=r*.34,ey=h[1]-r*.05,x0=h[0]+dx;let s='';
+  if(o.shut||o.blink){s+='<path d="M'+f1(x0-ex-2.4)+' '+f1(ey+.6)+'q2.4 2 4.8 0M'+f1(x0+ex-2.4)+' '+f1(ey+.6)+'q2.4 2 4.8 0" stroke="'+o.ink+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>'}
+  else if(o.eyes==='big')s+='<circle cx="'+f1(x0-ex)+'" cy="'+f1(ey)+'" r="3.4" fill="'+o.bg+'"/><circle cx="'+f1(x0+ex)+'" cy="'+f1(ey)+'" r="3.4" fill="'+o.bg+'"/><circle cx="'+f1(x0-ex+.8)+'" cy="'+f1(ey+.4)+'" r="1.7" fill="'+o.ink+'"/><circle cx="'+f1(x0+ex+.8)+'" cy="'+f1(ey+.4)+'" r="1.7" fill="'+o.ink+'"/>';
+  else s+='<circle cx="'+f1(x0-ex)+'" cy="'+f1(ey)+'" r="'+(o.eyeR||1.7)+'" fill="'+o.ink+'"/><circle cx="'+f1(x0+ex)+'" cy="'+f1(ey)+'" r="'+(o.eyeR||1.7)+'" fill="'+o.ink+'"/>';
+  if(o.smile)s+='<path d="M'+f1(x0-r*.3)+' '+f1(h[1]+r*.32)+'q'+f1(r*.3)+' '+f1(r*.28)+' '+f1(r*.6)+' 0" stroke="'+o.ink+'" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
+  return s}
+
+/* ── Малыш-дымок: характер по возрастам, тот же движок, что у Тени ── */
+let TT=0;
+const add=(a,v,k)=>[a[0]+v[0]*k,a[1]+v[1]*k];
+const deg=v=>Math.atan2(v[1],v[0])*180/Math.PI;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+const ell=(c,rx,ry,a,fill,extra)=>'<ellipse cx="'+f1(c[0])+'" cy="'+f1(c[1])+'" rx="'+f1(rx)+'" ry="'+f1(ry)+'" transform="rotate('+f1(a)+' '+f1(c[0])+' '+f1(c[1])+')" fill="'+fill+'"'+(extra||'')+'/>';
+const pth=(d,st,w,extra)=>'<path d="'+d+'" stroke="'+st+'" stroke-width="'+w+'" fill="none" stroke-linecap="round" stroke-linejoin="round"'+(extra||'')+'/>';
+const SH='#24262c',HOLE='#fbf3e2',F=150;
+
+const SIT_SLUMP=Object.assign({},SIT,{nk:[79,69]});
+const SLUMP=P({nk:[84,50]});
+const JOY=P({le:[68,44],lh:[58,30],re:[92,44],rh:[102,30]});
+const PROUD=P({nk:[80,45],le:[66,64],lh:[74,84],re:[94,64],rh:[86,84]});
+const SIT_JOY=Object.assign({},SIT,{re:[84,52],rh:[90,38],le:[78,52],lh:[80,38]});
+const SIT_PROUD=Object.assign({},SIT,{nk:[71,62]});
+const ACT={k2:{pre:.9,amp:1.12,spd:.85},35:{pre:1.1,amp:1.06,spd:.95},612:{pre:2.2,amp:.78,spd:1.12}};
+const rise=k=>1-back(cl(k,0,1)); /* 1 → 0 с перелётом: вскакивает */
+
+function act(card,e){const a=card.age,A=ACT[a],sc=SC[card.s],box=card.s==='box',dur=sc.dur*A.spd,n=sc.calm?1:2,run=n*dur;
+  const base=box?SIT:STAND,idle=a==='612'?(box?SIT_SLUMP:SLUMP):base;
+  const mv=u=>{const q=sc.st(u);return {p:mix(base,q.f[0].p,A.amp),sq:q.sq,shut:q.f[0].shut}};
+  const o={p:idle,y:0,eye:'norm',brow:'flat',look:0,moving:0,chair:box,sq:box?0:undefined,lie:1,sy:1,arm:.22};
+  const SY={k2:1.02,35:1.08,612:.93}[a];
+  if(e<A.pre){const t=e;o.moving=1;
+    if(a==='k2'){o.lie=cl(rise(t/.38),-.14,1);o.arm=ease(cl((t-.12)/.3,0,1))*.78+.22;o.eye=t<.08?'shut':'wide';o.brow='up';
+      o.sy=1+Math.sin(cl(t/.5,0,1)*Math.PI)*.08;if(t>.45)o.y=-Math.sin(cl((t-.45)/.35,0,1)*Math.PI)*(box?4:10)}
+    else if(a==='35'){const k=cl(t/.5,0,1);o.lie=1-ease(k);o.sy=t<.5?lerp(.92,1.2,ease(k)):lerp(1.2,SY,ease(cl((t-.5)/.4,0,1)));
+      o.arm=.22+.78*ease(cl((t-.3)/.4,0,1));o.look=t>.45&&t<.95?1:0;o.brow='det'}
+    else{o.eye=t<.3?'shut':(t>1.75&&t<1.95?'shut':'half');o.brow='skep';o.look=t>.35&&t<.7?-1:0;
+      o.lie=t<.65?1:1-ease(cl((t-.65)/1,0,1));o.sy=SY;if(t>1.7)o.y=Math.sin(cl((t-1.7)/.45,0,1)*Math.PI)*2.6}
+    return o}
+  const m=e-A.pre;o.lie=0;o.sy=SY;o.arm=a==='612'?.22+.63*ease(cl(m/.45,0,1)):1;
+  if(m<run){const q=mv((m/dur)%1),k=Math.min(1,m/.3);o.p=k<1?mix(idle,q.p,ease(k)):q.p;o.moving=1;o.sq=q.sq;
+    if(a==='k2'){o.eye=q.shut?'happy':'wide';o.brow='up'}
+    else if(a==='35'){o.eye=q.shut?'shut':'norm';o.brow='det';o.look=box?0:1}
+    else{o.eye=q.shut?'shut':'half';o.brow='skep'}
+    return o}
+  const h=m-run,k=Math.min(1,h/.45),last=mv(sc.end>=1?.9999:sc.end).p,END={k2:box?SIT_JOY:JOY,35:box?SIT_PROUD:PROUD,612:idle}[a];
+  o.p=k<1?mix(last,END,back(k)):END;o.moving=k<1?1:0;o.sq=box?1:undefined;
+  if(a==='k2'){o.eye='happy';o.brow='up';o.sy=1.05;const hh=Math.max(0,h-.3);o.y=-Math.abs(Math.sin(hh*Math.PI*2.4))*9*Math.exp(-hh*2.2)*(box?.4:1);if(h<1.6)o.moving=1}
+  else if(a==='35'){o.eye=h>1.4&&h<1.58?'blink':'smug';o.brow='up';o.sy=lerp(SY,1.13,ease(cl(h/.6,0,1)));o.look=h>1.8?1:0;if(h<.6)o.moving=1}
+  else{o.eye=h>1.1&&h<1.28?'blink':'half';o.brow='skep';o.look=h>.5?-1:0;o.arm=.85-.63*ease(cl((h-.3)/.6,0,1));
+    o.lie=.5*ease(cl((h-1.4)/1,0,1));if(h<2.4)o.moving=1}
+  o.fin=h>(a==='612'?2.9:2.6);return o}
+
+/* тело тени в своих координатах: конечности толще у тела и тоньше к концу, руки растут по o.arm и кончаются остриём */
+function tseg(a,b,wa,wb,op){const d=unit(sub(b,a)),n=[-d[1],d[0]],q=[add(a,n,wa/2),add(b,n,wb/2),add(b,n,-wb/2),add(a,n,-wa/2)];
+  const ex=op?' fill-opacity="'+op+'"':'';
+  return '<path d="M'+q.map(z=>f1(z[0])+' '+f1(z[1])).join('L')+'Z" fill="'+SH+'"'+ex+'/><circle cx="'+f1(a[0])+'" cy="'+f1(a[1])+'" r="'+f1(wa/2)+'" fill="'+SH+'"'+ex+'/><circle cx="'+f1(b[0])+'" cy="'+f1(b[1])+'" r="'+f1(wb/2)+'" fill="'+SH+'"'+ex+'/>'}
+/* ── Малыш-дымок: детские пропорции, большая голова, на макушке дымок из луча — он живёт сам ── */
+function shorten(p,kl){const q=Object.assign({},p);
+  const leg=(k,f)=>{const k2=add(p.hp,sub(p[k],p.hp),kl);q[k]=k2;return add(k2,sub(p[f],p[k]),kl)};
+  q.lf=leg('lk','lf');q.rf=leg('rk','rf');const dy=148-Math.max(q.lf[1],q.rf[1]);for(const j in q)q[j]=[q[j][0],q[j][1]+dy];return q}
+/* дымок: у малыша торчком, у соревнующегося вьётся и дёргается, у скептика поник набок */
+function wisp(o,R,S,ph){const b=-R*.9,sw=Math.sin(TT*(o.age==='35'&&o.look?7:3)+ph),w=5*S/1.15,w2=3*S/1.15;let m,c1,tip,s2;
+  const mood=o.lie>.5||o.age==='612'?'droop':(o.age==='k2'&&(o.moving||o.eye==='happy'))?'up':'curl';
+  if(mood==='up'){c1=[-5+sw*2.5,b-10];m=[1,b-15];tip=[-1+sw*4,b-28];s2=[[3,b],[9+sw*2,b-8],[5+sw*3,b-17]]}
+  else if(mood==='droop'){c1=[4,b-9];m=[9+sw*.6,b-10];tip=[15+sw,b-3];s2=[[3,b],[8,b-5],[12,b-2]]}
+  else{c1=[-6+sw*2,b-9];m=[1,b-12];tip=[-3+sw*2.5,b-21];s2=[[3,b],[8+sw*1.5,b-7],[4+sw*2,b-14]]}
+  const P2=q=>f1(q[0]*S/1.15)+' '+f1(q[1]*(q===c1||q===m||q===tip?S/1.15:S/1.15));
+  return '<path d="M'+f1(-1)+' '+f1(b)+'Q'+P2(c1)+' '+P2(m)+'T'+P2(tip)+'" stroke="'+SH+'" stroke-width="'+f1(w)+'" fill="none" stroke-linecap="round" opacity=".85"/>'+
+   '<path d="M'+P2(s2[0])+'Q'+P2(s2[1])+' '+P2(s2[2])+'" stroke="'+SH+'" stroke-width="'+f1(w2)+'" fill="none" stroke-linecap="round" opacity=".6"/>'}
+function eyes(c,er,o,side){const sep=er*1.75,dx=(side?er*1.1:0)+o.look*er*1.1;let s='';
+  for(const i of [0,1]){const x=c[0]+dx+(i?sep:-sep)*(side?.82:1),y=c[1],sg=i?1:-1;let sh=o.eye;
+    if(o.brow==='skep'&&(sh==='half'||sh==='norm'))sh=i?'norm':'half';
+    const Y=y-(o.brow==='skep'&&i&&sh==='norm'?er*.45:0)-(o.brow==='up'?er*.15:0),E=(rx,ry,a)=>ell([x,Y],rx,ry,a||0,HOLE);
+    if(sh==='wide')s+=E(er*1.2,er*1.3);
+    else if(sh==='norm'){s+=E(er*.95,er*1.18);if(o.brow==='det')s+='<path d="M'+f1(x-sg*er*1.4)+' '+f1(Y-er*1.6)+'L'+f1(x+sg*er*1.5)+' '+f1(Y-er*1.6)+'L'+f1(x+sg*er*1.5)+' '+f1(Y-er*.05)+'Z" fill="'+SH+'"/>'}
+    else if(sh==='half')s+=E(er*1.05,er*.34,sg*-6);
+    else if(sh==='smug')s+='<path d="M'+f1(x-er)+' '+f1(Y-er*.1)+'q'+f1(er)+' '+f1(er*1.5)+' '+f1(er*2)+' 0z" fill="'+HOLE+'"/>';
+    else if(sh==='happy')s+='<path d="M'+f1(x-er)+' '+f1(Y+er*.5)+'q'+f1(er)+' '+f1(-er*1.8)+' '+f1(er*2)+' 0" stroke="'+HOLE+'" stroke-width="'+f1(er*.62)+'" fill="none" stroke-linecap="round"/>';
+    else s+=E(er*1.05,er*.16)}
+  return s}
+/* один малыш в кадре: ox,oy — место, S — масштаб, hop — прыжок; lie — лежит на полу */
+function shadow(o,ox,oy,S0,v,side,hop){const S=S0*v.S,ty=o.sy*lerp(1,.07,o.lie)*(1+Math.sin(TT*2.2+v.ph)*.008),c=.55*o.lie,li=cl(o.lie,0,1);
+  const p=shorten(o.p,.6),u=unit(sub(p.nk,p.hp)),n=[-u[1],u[0]],sh=shoulder(o.p),L0=len(sub(p.nk,p.hp)),lw=7,FAR=.55;
+  const gx=ox+80-80*S,gy=oy+hop*S+148-148*S,tf=q=>[gx+q[0]*S,gy+q[1]*S],LIE=q=>[q[0]+c*(q[1]-F),F+(q[1]-F)*ty];
+  const arm=(e,h,sg,op)=>{const k=o.arm,r=add(add(p.hp,u,40),n,sg*9),e2=add(r,sub(o.p[e],sh),.8*lerp(.35,1,k)),h0=add(e2,sub(o.p[h],o.p[e]),.8*lerp(.1,1,k)),h2=[h0[0],Math.min(h0[1],146)];
+    return tseg(r,e2,lw*.95,lw*.8,op)+tseg(e2,h2,lw*.8,lw*.85,op)};
+  let b=arm('le','lh',-1,FAR)+tseg(p.hp,p.lk,lw*1.1,lw*.9,FAR)+tseg(p.lk,p.lf,lw*.9,lw*.85,FAR)+ell([p.lf[0]+2,p.lf[1]],lw*.85,lw*.4,0,SH,' fill-opacity=".55"');
+  b+=tseg(p.hp,p.rk,lw*1.1,lw*.9)+tseg(p.rk,p.rf,lw*.9,lw*.85)+ell([p.rf[0]+2,p.rf[1]],lw*.85,lw*.4,0,SH);
+  b+=ell(add(p.hp,u,L0*.45),12,L0*.5+5,deg(u)-90,SH)+arm('re','rh',1);
+  const body='<g transform="matrix(1 0 '+c.toFixed(3)+' '+ty.toFixed(3)+' '+f1(-c*F)+' '+f1(F*(1-ty))+')"><g transform="translate('+f1(gx)+' '+f1(gy)+') scale('+S.toFixed(3)+')">'+b+'</g></g>';
+  const R=16*S,vy=lerp(1,.6,li),hc=LIE(tf(add(p.nk,u,13)));hc[1]=Math.min(hc[1],F-R*vy*.9);
+  const tilt=(deg(u)+90)*(1-li)+(o.eye==='happy'?-8:o.brow==='skep'&&!o.moving?7:0)-li*20;
+  const G=x=>'<g transform="translate('+f1(hc[0])+' '+f1(hc[1])+') rotate('+f1(tilt)+') scale(1 '+vy.toFixed(3)+')">'+x+'</g>';
+  const head=G(ell([0,0],R,R*.97,0,SH)+wisp(o,R,S,v.ph));
+  let chair='';if(o.chair){const hp=[gx+p.hp[0]*S,oy+148-148*S+p.hp[1]*S],y=hp[1]+8*S,x0=hp[0]-15*S,x1=hp[0]+19*S;
+    chair='<g filter="url(#soft)">'+pth('M'+f1(x0)+' '+f1(y)+'H'+f1(x1)+'M'+f1(x0+3)+' '+f1(y)+'V'+F+'M'+f1(x1-3)+' '+f1(y)+'V'+F+'M'+f1(x0+3)+' '+f1(y)+'V'+f1(y-40*S),SH,3.8,' stroke-opacity=".75"')+'</g>'}
+  return {pen:body+head,main:body+head,eyes:G(eyes([0,R*.06],R*.22,o,side)),chair}}
+
+const V1={S:1.15,ph:0},V2={S:1,ph:2};
+const AGES=[['k2','K–2','восторг','вскакивает с пола одним рывком, дымок торчком, в конце прыгает'],['35','3–5','соревнуется','встаёт и вытягивается выше, чем нужно, косится на соседа, дымок дёргается; в конце стоит гордо'],['612','6–12','скептик','лежит, приоткрыв глаз; встаёт нехотя, дымок поник, руки — в последний момент; в конце ложится обратно']];
+const SCNS=[['race','Slow-motion race'],['hskt','Head, shoulders, knees…'],['box','Box breathing']];
+
+const cards=[];
+function render(card,now){const side=card.s==='race',e=reduce?99:Math.max(0,(now-card.t0)/1000);let s='<rect x="36" y="-14" width="128" height="170" fill="url(#beam)"/><rect x="36" y="'+F+'" width="128" height="6" fill="'+SH+'" fill-opacity=".07"/>';
+  const list=[];
+  if(card.team){const a1=act(card,e),a2=act(card,Math.max(0,e-.7));a2.sy*=.92;list.push([a1,-8,2,.78,V1],[a2,34,2,.78,V2])}
+  else{const st=act(card,e);list.push([st,(card.s==='box'?10:20),2,1,V1])}
+  const st=list[0][0];
+  if(st.sq!==undefined){const Ls=24,x0=134,y0=-6,uu=st.sq,per=(x)=>{const q=(((x%1)+1)%1)*4,i=Math.min(3,Math.floor(q)),f=q-i,PP=[[x0,y0+Ls],[x0,y0],[x0+Ls,y0],[x0+Ls,y0+Ls]],aa=PP[i],bb=PP[(i+1)%4];return [lerp(aa[0],bb[0],f),lerp(aa[1],bb[1],f)]};
+    s+='<rect x="'+x0+'" y="'+y0+'" width="'+Ls+'" height="'+Ls+'" rx="3" fill="none" stroke="var(--c)" stroke-opacity=".22" stroke-width="2"/>';
+    if(uu>=1)s+='<rect x="'+x0+'" y="'+y0+'" width="'+Ls+'" height="'+Ls+'" rx="3" fill="none" stroke="var(--d)" stroke-width="2.6"/>';
+    else if(uu>0){let d='M'+x0+' '+(y0+Ls);for(let k=0;k<=40;k++){const q=per(uu*k/40);d+='L'+f1(q[0])+' '+f1(q[1])}s+=pth(d,'var(--d)',2.6)}}
+  let pen='',main='',ey='',ch='';list.forEach(([o,ox,oy,S,v])=>{const r=shadow(Object.assign({},o,{age:card.age}),ox,oy,S,v,side,o.y||0);pen+=r.pen;main+=r.main;ey+=r.eyes;ch+=r.chair});
+  s+=ch+'<g transform="translate(2.5 1.5)" opacity=".2" filter="url(#pen)">'+pen+'</g><g filter="url(#soft)">'+main+ey+'</g>';
+  card.svg.innerHTML=s;return list.every(l=>l[0].fin)}
+function mk(age,sk,label,team){const fig=document.createElement('figure');fig.className='scn';fig.title='Щелчок — ещё раз';
+  fig.innerHTML='<svg viewBox="36 -14 128 170" role="img" aria-label="'+label+'"></svg><figcaption>'+label+'</figcaption>';
+  const card={fig,svg:fig.querySelector('svg'),age,s:sk,team,t0:null,done:false};fig.onclick=()=>{card.t0=performance.now();card.done=false};cards.push(card);return fig}
+function frame(now){boil=Math.floor(now/125);TT=now/1000;
+  for(const card of cards){try{if(card.t0===null||card.vis===false||card.done)continue;if(render(card,now))card.done=true}catch(err){console.error(err)}}
+  requestAnimationFrame(frame)}
+$('ages').innerHTML=AGES.map(([k,a,t,d])=>'<div><b>'+a+' · '+t+'</b><br><span class="mute">'+d+'</span></div>').join('');
+{const box=document.createElement('section');box.className='concept';box.innerHTML='<div class="ag"></div>';const g=box.querySelector('.ag');
+  AGES.forEach(([ak,a,t])=>{const lab=document.createElement('div');lab.className='alab';lab.innerHTML='<b>'+a+'</b><span class="mute">'+t+'</span>';g.append(lab);SCNS.forEach(([sk,sn])=>g.append(mk(ak,sk,sn)))});
+  const lab=document.createElement('div');lab.className='alab';lab.innerHTML='<b>Команда</b><span class="mute">вторая тень входит в луч</span>';g.append(lab);
+  AGES.forEach(([ak,a])=>g.append(mk(ak,'hskt',a+' · вдвоём',1)));
+  $('species').append(box)}
+const io=new IntersectionObserver(es=>es.forEach(en=>{const card=cards.find(c=>c.fig===en.target);if(!card)return;card.vis=en.isIntersecting;
+  if(en.isIntersecting&&card.t0===null)card.t0=performance.now()}),{threshold:.35});
+cards.forEach(c=>io.observe(c.fig));
+requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

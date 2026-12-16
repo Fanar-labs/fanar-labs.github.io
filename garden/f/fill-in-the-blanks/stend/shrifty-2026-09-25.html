@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Школьные шрифты — образцы</title>
+<!-- Образцы школьных шрифтов для стиля Large (25.09). Шрифты берутся с Google Fonts только для показа; в расширение — один выбранный
+     автором, после его «да» на скачивание. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika&family=ABeeZee&family=Playpen+Sans:wght@400&family=Edu+AU+VIC+WA+NT+Hand&display=swap">
+<style>
+body{margin:0;background:#dfe4d8;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d1c17}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+.card{background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.15);padding:14px 20px 16px}
+.nm{font:700 11px/1 -apple-system,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#5b7152;display:flex;justify-content:space-between}
+.nm i{font-style:normal;font-weight:600;color:#8a8579;letter-spacing:.3px;text-transform:none}
+.s{font-size:19px;line-height:2.1}
+.s h3{margin:6px 0 0;font-size:22px}
+.s .ins{font-size:15px;margin:0 0 6px}
+.bank{border:1.5px solid #333;padding:0 10px;display:inline-flex;gap:16px;font-size:18px}
+.gap{display:inline-block;width:92px;border-bottom:1.5px solid #222}
+.no{font-size:12px;color:#666}
+.big{font-size:40px;line-height:1.2;letter-spacing:1px;margin-top:4px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="grid">
+<script>
+var F = [
+  ['Helvetica, Arial, sans-serif', 'Helvetica — сейчас', 'для сравнения: a и g «печатные», двухэтажные'],
+  ['Andika', 'Andika', 'SIL · для тех, кто учится читать · латиница + кириллица · OFL'],
+  ['ABeeZee', 'ABeeZee', 'шрифт для детей, которые учатся читать и писать · OFL'],
+  ['Playpen Sans', 'Playpen Sans', 'как рука учителя · для младшей школы · OFL'],
+  ['Edu AU VIC WA NT Hand', 'Edu AU (VIC WA NT)', 'школьный почерк Австралии, по стандарту штатов · OFL']
+];
+F.forEach(function (f) {
+  document.write('<div class="card" style="font-family:' + f[0] + '"><div class="nm"><span>' + f[1] + '</span><i>' + f[2] + '</i></div>' +
+    '<div class="s"><h3>My City Has Changed</h3><p class="ins">Fill in the gaps with the words from the box.</p>' +
+    '<span class="bank"><span>bought</span><span>garage</span><span>always</span></span><br>' +
+    'My dog <span class="no">(1)</span> <span class="gap"></span> a big bag of apples again.</div>' +
+    '<div class="big">a g q y 1 l I · Мама</div></div>');
+});
+</script>
+</div>
+</body>
+</html>

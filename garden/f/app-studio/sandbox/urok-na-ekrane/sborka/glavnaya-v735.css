@@ -1,0 +1,11 @@
+/* v7.35 (02.12, the author on Review Games v4.33: «Идеально… это нужно внедрить везде… Передай это в мастер дизайн»; the hub's letter):
+   a cell with what the class reads is a sheet of paper — the two choices of Would you rather, the word card of Hot seat, Charades and
+   Pictionary, the corners of Four corners (A–D answers too) and the list of Scattergories. The same on the light and the dark board.
+   The buttons stay buttons. Sample: sborka/review4/v434/sloj.css, «paper cards» */
+.board .play .wyr div,.board .play .wordc,.board .play .corners i,.board .play .letter ol{background:#fffdf7;color:#16201c;border:0;
+  box-shadow:0 1px 0 rgba(22,32,28,.06),0 2px 6px rgba(22,32,28,.12),inset 0 0 0 1px rgba(22,32,28,.1)}
+.board .play .wyr div small,.board .play .wordc span{color:inherit}
+.board .play .letter ol{border-radius:calc(var(--u)*2.4);padding:calc(var(--u)*2.4) calc(var(--u)*3) calc(var(--u)*2.4) calc(var(--u)*7)}
+/* the corner the board picked or the right answer: the paper stays, a dark frame marks it */
+.board .play .corners i.hit{background:#fff;color:#16201c;box-shadow:0 6px 14px rgba(22,32,28,.18),inset 0 0 0 max(4px,calc(var(--u)*1.1)) #16201c}
+.board .play .corners i[title]:hover{background:#fff;box-shadow:0 2px 0 rgba(22,32,28,.06),0 6px 14px rgba(22,32,28,.18),inset 0 0 0 1px rgba(22,32,28,.18)}

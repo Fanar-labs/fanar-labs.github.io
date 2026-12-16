@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кукольный дом — референсы</title>
+<style>
+  :root { --bg: #14100c; --card: #1f1913; --ink: #eadfcd; --dim: #a8987f; --line: #3a2f24; --acc: #e0b05a; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 24px; margin: 0 0 4px; } .sub { color: var(--dim); margin: 0 0 22px; }
+  .now { display: grid; grid-template-columns: 1fr 1.2fr; gap: 16px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 26px; }
+  .now img { width: 100%; border-radius: 6px; display: block; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .opt { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  .opt .pics { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: #000; }
+  .opt .pics img { width: 100%; height: 150px; object-fit: cover; display: block; }
+  .opt .pics img.wide { grid-column: span 2; height: 190px; }
+  .opt .body { padding: 12px 14px 14px; }
+  .opt h2 { font-size: 17px; margin: 0 0 6px; } .opt h2 b { color: var(--acc); margin-right: 6px; }
+  .opt p { margin: 0 0 8px; } .opt .how { color: var(--dim); font-size: 13px; }
+  .links { font-size: 13px; } .links a { color: #d8b77a; }
+  .noimg { height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 12px; color: var(--dim); background: #221b14; font-size: 13px; }
+  .credit { color: #7d6f5c; font-size: 11px; margin-top: 6px; }
+  footer { color: var(--dim); font-size: 13px; margin-top: 26px; border-top: 1px solid var(--line); padding-top: 12px; }
+  @media (max-width: 640px) { .now { grid-template-columns: 1fr; } }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<main>
+  <h1>Кукольный дом — к реализму</h1>
+  <p class="sub">Слово автора 29.10: «сцена и музыканты должны чувствоваться живыми — я вижу это ближе к реализму». Ниже четыре вкуса; картинки — из открытых собраний, остальное — ссылками.</p>
+
+  <section class="now">
+    <img src="2026-10-29-v30-kadr.jpg" alt="Кадр v30">
+    <div><b>Как сейчас (v30).</b> Куклы нарисованы кодом из кругов, трапеций и линий — без объёма и без пропорций с натуры, поэтому кривые. Одежда — лоскутные туники деревянных кукол в цвет дорожек, не одежда Буэнос-Айреса 1917-го. Свет — плоские пятна.</div>
+  </section>
+
+  <div class="opts">
+    <article class="opt">
+      <div class="pics">
+        <img class="wide" style="object-fit: contain; background: #cfc6b8" src="https://commons.wikimedia.org/wiki/Special:FilePath/Gliederpuppe.jpg?width=700" alt="Peg wooden doll, Val Gardena, 1850">
+        <div class="noimg">Пиноккио Гильермо дель Торо (2022): резное дерево, следы инструмента, живой свет — по ссылке ниже</div>
+        <div class="noimg">Шарниры видны, лицо расписано — и всё же кукла живёт</div>
+      </div>
+      <div class="body">
+        <h2><b>А</b>Живые деревянные куклы, как в кино</h2>
+        <p>Настоящее дерево: точёные части, лак, потёртая краска, видные шарниры. Настоящий свет ламп с мягкими тенями. Одеты как музыканты места — костюмы 1917-го, а цвет дорожки — галстук или платок.</p>
+        <p class="how">Как: настоящий 3D в странице (three.js) — части выточены как тела вращения, текстуры дерева и ткани, свет ламп с тенями.</p>
+        <div class="links"><a href="https://commons.wikimedia.org/wiki/File:Gliederpuppe.jpg">кукла из Валь-Гардены, 1850</a> · <a href="https://www.netflix.com/tudum/articles/pinocchio-stop-motion-behind-the-scenes">Пиноккио: как делали кукол</a> · <a href="https://beforesandafters.com/2022/12/12/inside-the-mechanical-and-3d-printed-puppet-head-process-used-for-guillermo-del-toros-pinocchio/">головы кукол</a></div>
+        <div class="credit">Фото куклы: Wikimedia Commons.</div>
+      </div>
+    </article>
+
+    <article class="opt">
+      <div class="pics">
+        <img class="wide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Thorne-room-miniatures-1760-new-hampshire-dining-room-table.jpg?width=700" alt="Thorne miniature room">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/12-1257-miniatures-chandelier-chicago-museum-art.jpg?width=400" alt="Thorne room chandelier">
+        <div class="noimg">Комната 1:12, которую не отличить от настоящей</div>
+      </div>
+      <div class="body">
+        <h2><b>Б</b>Миниатюра, как настоящая</h2>
+        <p>Главное — комната: кафе в масштабе 1:12, где всё настоящее — мрамор, бронза, дерево, стекло, пыль в луче. Куклы — тонкой работы, с лепными лицами и настоящими волосами, в костюмах эпохи.</p>
+        <p class="how">Как: тот же 3D, но больше вложено в комнату и свет; лёгкая глубина резкости, как у макросъёмки.</p>
+        <div class="links"><a href="https://en.wikipedia.org/wiki/Thorne_miniature_rooms">комнаты Торн, Чикаго</a> · <a href="https://80.lv/articles/sculpting-and-texturing-a-stylized-wooden-room/">как делают 3D-диораму</a></div>
+        <div class="credit">Фото комнат Торн: Wikimedia Commons.</div>
+      </div>
+    </article>
+
+    <article class="opt">
+      <div class="pics">
+        <img class="wide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Vincent_Willem_van_Gogh_076.jpg?width=700" alt="Van Gogh, The Night Café, 1888">
+        <div class="noimg">Свет ламп — главный герой</div>
+        <div class="noimg">Цвет и воздух ночи вместо фотографичности</div>
+      </div>
+      <div class="body">
+        <h2><b>В</b>Живопись ночного кафе</h2>
+        <p>Реализм света и воздуха, а не фотографии: тёплые лампы, тяжёлый воздух, мазок. Фигуры ближе к людям, чем к куклам.</p>
+        <p class="how">Как: 3D-сцена с живописной обработкой — мазок, зерно, цвет; или нарисованный художником задник и анимированные по нотам части.</p>
+        <div class="links"><a href="https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh_076.jpg">Ван Гог, «Ночное кафе», 1888</a></div>
+        <div class="credit">Картина: Wikimedia Commons, общественное достояние.</div>
+      </div>
+    </article>
+
+    <article class="opt">
+      <div class="pics">
+        <img class="wide" src="https://commons.wikimedia.org/wiki/Special:FilePath/Orquesta_tipica_julio_de_caro.jpg?width=700" alt="Orquesta típica Julio de Caro">
+        <div class="noimg">Костюмы, позы, как держат бандонеон на колене</div>
+        <div class="noimg">Люди эпохи, а не куклы</div>
+      </div>
+      <div class="body">
+        <h2><b>Г</b>Люди, а не куклы</h2>
+        <p>Как ожившая фотография оркестра: люди в костюмах эпохи, настоящие позы, бандонеон на колене. Это уход от кукол: «живая игрушка» уступает «живым людям».</p>
+        <p class="how">Как: 3D-люди — дорого и легко скатиться в «зловещую долину»; честнее — живопись (В) или куклы (А, Б).</p>
+        <div class="links"><a href="https://en.wikipedia.org/wiki/Orquesta_t%C3%ADpica">orquesta típica</a> · <a href="https://commons.wikimedia.org/wiki/File:Orquesta_tipica_julio_de_caro.jpg">оркестр Хулио де Каро</a></div>
+        <div class="credit">Фото оркестра: Wikimedia Commons.</div>
+      </div>
+    </article>
+  </div>
+
+  <footer>Одежда в любом вкусе — по хронотопу: в Буэнос-Айресе 1917-го тёмные костюмы, белые рубашки, жилеты, галстуки; в Вене 1828-го — фраки и шейные платки; в Новом Орлеане 1915-го — костюмы бэнда и фуражки. Цвет дорожки — деталью (галстук, платок), чтобы зритель узнавал каждого.</footer>
+</main>
+</body>
+</html>

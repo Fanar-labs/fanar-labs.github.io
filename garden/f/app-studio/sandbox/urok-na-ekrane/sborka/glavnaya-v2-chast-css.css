@@ -1,0 +1,79 @@
+/* ── the home page, mock v2 (25.11.2026). The author on v1: «хочется… режим, чтобы можно было сразу все настроить… в одном окне»,
+   «больше про выбор»; he picked the pocket chart with a small wheel on the shelf (dizajn/2026-11-25-glavnaya-vybor-dva-obrazca.svg, «давай
+   попробуем»). The choice is the classroom pocket chart on the wall: a row is a question, a card is an answer, the chosen card stands up;
+   no card chosen in a row — any. Next to it, the board in its oak frame shows the game. ── */
+.lede{max-width:80ch}
+.cap h2{font-size:20px}
+.cap .pill.main{min-width:230px}
+.pick{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:20px;align-items:stretch}
+.pick .acard{display:flex;flex-direction:column}
+.pick .frame{flex:1;aspect-ratio:auto;min-height:300px}
+@media (max-width:900px){.pick{grid-template-columns:1fr}.pick .frame{flex:none;aspect-ratio:16/10}}
+@media (max-width:560px){.pick .frame{aspect-ratio:4/5}.pick .board:not(.live){--u:min(1cqh,1cqw)}}
+/* the pocket chart: blue cloth, clear pockets, cards in them */
+.chart{border-radius:14px;padding:12px 16px 14px;color:#eaf1f8;background-color:#3c6c9c;
+  background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 1px,transparent 1px 3px);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 0 0 1px rgba(20,40,70,.4),0 22px 40px -26px rgba(20,40,70,.6);display:flex;flex-direction:column;gap:4px;position:relative}
+.chart::before,.chart::after{content:"";position:absolute;top:7px;width:9px;height:9px;border-radius:50%;background:#d9ba8c;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.chart::before{left:12px}.chart::after{right:12px}
+.crow{display:flex;flex-direction:column;gap:3px}
+.crow .rh{display:flex;justify-content:space-between;align-items:baseline;font:700 11px/1.2 var(--f-text);letter-spacing:.07em;text-transform:uppercase;padding:6px 2px 0}
+.crow .rh small{font:500 11.5px/1.2 var(--f-text);letter-spacing:0;text-transform:none;opacity:.8}
+.pockets{position:relative;display:grid;gap:7px;padding:4px 0 8px}
+.pockets::after{content:"";position:absolute;left:-8px;right:-8px;bottom:0;height:17px;background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.22));
+  border-top:1px solid rgba(255,255,255,.7);box-shadow:0 1px 0 rgba(0,0,0,.18);pointer-events:none;z-index:2}
+.pc{position:relative;border:0;border-radius:4px;background:#fffdf7;color:#16201c;min-height:50px;padding:6px 4px 15px;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;font:700 14px/1.1 var(--f-text);box-shadow:0 1px 0 rgba(0,0,0,.18);transform:translateY(5px);
+  transition:transform .18s ease,box-shadow .18s ease;z-index:1}
+.pc small{font:500 11px/1.1 var(--f-text);color:#55625c}
+.pc svg{width:30px;height:26px;flex:none}
+.pc svg *{fill:none;stroke:#16201c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pc svg .a{stroke:#d9692c}
+.pc:hover{transform:translateY(1px)}
+.pc[aria-pressed="true"]{transform:translateY(-6px);box-shadow:0 0 0 2.6px #d9692c,0 8px 14px -8px rgba(0,0,0,.5)}
+.pc:focus-visible{outline:3px solid #ffb97b;outline-offset:2px}
+.chart .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;font-size:13px}
+.chart .foot b{font:700 14px/1.2 var(--f-text);color:#fff}
+.chart .clear{border:0;background:none;color:#eaf1f8;text-decoration:underline;text-underline-offset:3px;font:600 13px/1 var(--f-text);padding:4px 0}
+.chart .clear:disabled{opacity:0;pointer-events:none}
+/* the shelf: ‹ n of N ›, the little wheel, all games */
+.plate .pager{display:inline-flex;align-items:center;gap:6px}
+.plate .pager .pill{padding:6px 12px}
+.plate .count{font:600 14px/1 var(--f-text);color:#2c2418;min-width:64px;text-align:center;font-variant-numeric:tabular-nums}
+.plate .tip a{color:var(--marker-text);font-weight:600}
+.spin svg{width:22px;height:22px;transition:transform 2.4s cubic-bezier(.17,.67,.21,1)}
+.spin svg .s1{fill:#fbe3d2}.spin svg .s2{fill:#e3efe9}
+.spin svg .o{fill:none;stroke:currentColor;stroke-width:1.6}
+/* the big wheel: it spins on the board among the games that fit, then the board shows the one it stopped on */
+.board .wheel{position:absolute;inset:0;display:none;place-items:center;background:var(--bg);z-index:5}
+.board .wheel.on{display:grid}
+.board .wheel svg{position:absolute;top:6%;height:88%;left:50%;transform:translateX(-50%);width:auto;aspect-ratio:212/220;overflow:visible}
+.board .wheel .rot{transform-origin:100px 100px;transition:transform 2.6s cubic-bezier(.12,.7,.18,1)}
+.board .wheel .seg1{fill:color-mix(in srgb,var(--d) 22%,var(--bg))}.board .wheel .seg2{fill:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.board .wheel .ln{stroke:var(--c);stroke-width:.8;fill:none}
+.board .wheel text{fill:var(--c);font:700 8.6px var(--f-text)}
+.board .wheel .hub{fill:var(--mk)}
+.board .wheel .ptr{fill:var(--c)}
+/* All games: every game on one sheet; a click shows it on the board */
+.sheet{position:fixed;inset:0;z-index:60;background:var(--scrim);display:none;align-items:flex-start;justify-content:center;padding:6vh 16px;overflow:auto}
+.sheet.on{display:flex}
+.sheet-in{background:var(--panel);border-radius:16px;max-width:760px;width:100%;padding:18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);display:flex;flex-direction:column;gap:12px}
+.sheet-in header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.sheet-in ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet-in li button{width:100%;text-align:left;border:0;background:var(--soft);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.sheet-in li button:hover{box-shadow:inset 0 0 0 2px var(--marker)}
+.sheet-in li b{font:700 15px/1.2 var(--f-display)}
+.sheet-in li span{font-size:13px;color:var(--muted)}
+.sheet-in li em{font-style:normal;font-size:12px;color:var(--marker-text);font-weight:600}
+.sheet-in h3{margin:6px 0 0}
+@media (max-width:560px){.sheet-in ul{grid-template-columns:1fr}}
+/* word games on the projector: the word card, eyes closed, my words */
+.play .wordc{flex:1;border:max(2px,calc(var(--u)*.45)) solid var(--d);border-radius:calc(var(--u)*2.4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.6);text-align:center;padding:calc(var(--u)*2)}
+.play .wordc b{font:800 calc(var(--u)*10)/1.05 var(--f-display)}
+.play .wordc span{font-size:calc(var(--u)*3.4);opacity:.8}
+.play .wordc.eyes b{color:var(--d)}
+.play .mine{flex:1;display:flex;flex-direction:column;gap:calc(var(--u)*1.4)}
+.play .mine textarea{flex:1;font:500 calc(var(--u)*3)/1.35 var(--f-text);border-radius:calc(var(--u)*1.6);border:2px solid color-mix(in srgb,var(--c) 40%,transparent);background:transparent;color:var(--c);padding:calc(var(--u)*1.6);resize:none}
+.play .mine span{font-size:calc(var(--u)*2.8);opacity:.8}
+.play .two{flex:1;display:grid;grid-template-rows:1.3fr 1fr;gap:calc(var(--u)*2)}
+.play .two .teams b{font-size:calc(var(--u)*11)}

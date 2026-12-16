@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" width="960" height="470"
+     role="img" aria-label="Суть Стенда: две коллекции приходят из архивов несравнимыми — у карточек только название, год и права. Куратор смотрит каждый лист и даёт всем одни и те же пять полей. Только после этого коллекции можно положить друг против друга.">
+ <defs>
+  <marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+   <path d="M0,0 L10,5 L0,10 z" fill="#1b1d1f"/></marker>
+  <marker id="sr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+   <path d="M0,0 L10,5 L0,10 z" fill="#9c3b2e"/></marker>
+ </defs>
+ <rect x="0" y="0" width="960" height="470" fill="#e6e3da"/>
+
+ <text x="24" y="34" font-family="'Saira Condensed',Impact,sans-serif" font-size="26" font-weight="700"
+       fill="#1b1d1f" letter-spacing="0.5">СТЕНД — ЧТО ЭТО ЗА МАШИНА</text>
+ <text x="24" y="56" font-family="'IBM Plex Sans',sans-serif" font-size="13" fill="#68675f">
+   Две коллекции из архивов несравнимы. Сравнимыми их делает не сбор, а глаз.</text>
+
+ <!-- ЛЕВО: сырые карточки -->
+ <text x="24" y="96" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="1.6" fill="#4d5540">ИЗ АРХИВА</text>
+ <g fill="none" stroke="#b4ad9d" stroke-width="1.3">
+  <rect x="24" y="110" width="176" height="70"/><rect x="24" y="190" width="176" height="70"/>
+ </g>
+ <g font-family="'Saira Condensed',sans-serif" font-size="15" font-weight="700" fill="#1b1d1f">
+  <text x="36" y="130">США · 1917</text><text x="36" y="210">США · 1968</text>
+ </g>
+ <g font-family="'IBM Plex Sans',sans-serif" font-size="11" fill="#68675f">
+  <text x="36" y="148">название · год · права</text><text x="36" y="163">источник · доверие</text>
+  <text x="36" y="228">название · год · права</text><text x="36" y="243">источник · доверие</text>
+ </g>
+ <text x="24" y="284" font-family="'IBM Plex Sans',sans-serif" font-size="12" fill="#9c3b2e">
+   общего поля нет — сравнивать нечем</text>
+
+ <!-- СТРЕЛКИ В КУРАТОРА -->
+ <g stroke="#1b1d1f" stroke-width="1.4" fill="none" marker-end="url(#s)">
+  <line x1="204" y1="145" x2="256" y2="172"/><line x1="204" y1="225" x2="256" y2="198"/>
+ </g>
+
+ <!-- КУРАТОР -->
+ <rect x="262" y="128" width="150" height="114" fill="none" stroke="#1b1d1f" stroke-width="1.6"/>
+ <text x="337" y="152" text-anchor="middle" font-family="'Saira Condensed',sans-serif" font-size="17"
+       font-weight="700" fill="#1b1d1f">КУРАТОР</text>
+ <ellipse cx="337" cy="180" rx="26" ry="15" fill="none" stroke="#1b1d1f" stroke-width="1.3"/>
+ <circle cx="337" cy="180" r="6" fill="#1b1d1f"/>
+ <text x="337" y="212" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="11.5" fill="#68675f">смотрит сам лист,</text>
+ <text x="337" y="227" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="11.5" fill="#68675f">а не заголовок</text>
+
+ <line x1="416" y1="185" x2="470" y2="185" stroke="#9c3b2e" stroke-width="1.8" marker-end="url(#sr)"/>
+
+ <!-- ПЯТЬ ОСЕЙ -->
+ <text x="478" y="96" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="1.6" fill="#9c3b2e">ОБЩИЕ ПОЛЯ</text>
+ <g font-family="'IBM Plex Sans',sans-serif" font-size="12.5" fill="#1b1d1f">
+  <rect x="478" y="108" width="196" height="24" fill="none" stroke="#9c3b2e" stroke-width="1.2"/>
+  <text x="488" y="124">кому говорят</text>
+  <rect x="478" y="136" width="196" height="24" fill="none" stroke="#9c3b2e" stroke-width="1.2"/>
+  <text x="488" y="152">чего хотят</text>
+  <rect x="478" y="164" width="196" height="24" fill="none" stroke="#9c3b2e" stroke-width="1.2"/>
+  <text x="488" y="180">чем берут</text>
+  <rect x="478" y="192" width="196" height="24" fill="none" stroke="#9c3b2e" stroke-width="1.2"/>
+  <text x="488" y="208">враг</text>
+  <rect x="478" y="220" width="196" height="24" fill="none" stroke="#9c3b2e" stroke-width="1.2"/>
+  <text x="488" y="236">как смотрит</text>
+ </g>
+ <text x="478" y="266" font-family="'IBM Plex Sans',sans-serif" font-size="11.5" fill="#68675f">
+   + заказчик · + обоснование каждой оси</text>
+
+ <line x1="680" y1="185" x2="726" y2="185" stroke="#9c3b2e" stroke-width="1.8" marker-end="url(#sr)"/>
+
+ <!-- ПРАВО: стенд -->
+ <text x="734" y="96" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="1.6" fill="#4d5540">НА СТЕНДЕ</text>
+ <rect x="734" y="110" width="90" height="134" fill="none" stroke="#1b1d1f" stroke-width="1.3"/>
+ <rect x="846" y="110" width="90" height="134" fill="none" stroke="#9c3b2e" stroke-width="1.6"/>
+ <text x="779" y="128" text-anchor="middle" font-family="'Saira Condensed',sans-serif" font-size="14"
+       font-weight="700" fill="#1b1d1f">1917</text>
+ <text x="891" y="128" text-anchor="middle" font-family="'Saira Condensed',sans-serif" font-size="14"
+       font-weight="700" fill="#9c3b2e">1968</text>
+ <g fill="none" stroke="#b4ad9d" stroke-width="1.1">
+  <rect x="746" y="140" width="30" height="38"/><rect x="782" y="140" width="30" height="38"/>
+  <rect x="746" y="186" width="30" height="38"/><rect x="782" y="186" width="30" height="38"/>
+ </g>
+ <g fill="#9c3b2e" opacity="0.75">
+  <rect x="858" y="140" width="30" height="38"/><rect x="894" y="140" width="30" height="38"/>
+  <rect x="858" y="186" width="30" height="38"/>
+ </g>
+ <text x="901" y="212" font-family="'IBM Plex Mono',monospace" font-size="10" fill="#9c3b2e">пусто</text>
+ <line x1="828" y1="177" x2="842" y2="177" stroke="#1b1d1f" stroke-width="1.4"/>
+ <line x1="828" y1="177" x2="842" y2="177" stroke="#1b1d1f" stroke-width="1.4" marker-end="url(#s)"/>
+ <text x="835" y="266" text-anchor="middle" font-family="'IBM Plex Sans',sans-serif" font-size="12" fill="#4d5540">
+   одна ось — и видно</text>
+
+ <line x1="24" y1="316" x2="936" y2="316" stroke="#b4ad9d" stroke-width="1"/>
+
+ <!-- ЗАКОНЫ -->
+ <text x="24" y="344" font-family="'IBM Plex Mono',monospace" font-size="11" letter-spacing="1.6" fill="#4d5540">ЗАКОНЫ ПРИБОРА</text>
+ <g font-family="'IBM Plex Sans',sans-serif" font-size="13" fill="#1b1d1f">
+  <text x="24" y="370">1 · Всякий счёт есть счёт видимого — график меряет оцифровку, а не историю.</text>
+  <text x="24" y="392">2 · Пустота — тоже показание: пустую клетку показывать пустой.</text>
+  <text x="24" y="414">3 · Машина приносит карточки, оси дописывает глаз: заголовок врёт, лист — нет.</text>
+  <text x="24" y="436">4 · Доверять полю Source, а не подписи загрузившего.</text>
+  <text x="24" y="458">5 · Ось без обоснования — мнение, а не данные.</text>
+ </g>
+ <text x="936" y="458" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-size="10.5" fill="#68675f">
+   схема сути · посажено 2026-09-09</text>
+</svg>

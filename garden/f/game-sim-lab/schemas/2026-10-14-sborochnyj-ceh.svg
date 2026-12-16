@@ -1,0 +1,215 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1170" width="1400" height="1170" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A6FA5"/></marker><marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7A5BA6"/></marker></defs>
+<rect width="1400" height="1170" fill="#FBF9F4"/>
+<text x="30" y="40" font-size="24" fill="#222" font-weight="700" text-anchor="start" >Сборочный цех: Constructor и Stand (скелет, до сборки)</text>
+<text x="30" y="66" font-size="13.5" fill="#555" font-weight="400" text-anchor="start" >Слово автора 14.10: «должен быть основной экран, где происходит вся сборка; рандом меняет сборку; аутпут сборки виден на этом экране». Связи pattern — настоящие, из каталога.</text>
+<rect x="30" y="84" width="1340" height="690" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1.5" />
+<rect x="30" y="84" width="1340" height="44" rx="12" fill="#F3EFE6"/>
+<text x="48" y="104" font-size="14" fill="#222" font-weight="700" text-anchor="start" >Game Designer</text>
+<text x="48" y="119" font-size="10" fill="#999" font-weight="400" text-anchor="start" >v1.0</text>
+<rect x="160" y="95" width="150" height="24" rx="7" fill="#fff" stroke="#4A6FA5" stroke-width="1" />
+<text x="172" y="112" font-size="12" fill="#222" font-weight="600" text-anchor="start" >Random — Evolution ×</text>
+<rect x="316" y="95" width="26" height="24" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="324" y="112" font-size="14" fill="#555" font-weight="400" text-anchor="start" >+</text>
+<text x="380" y="112" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Constructor</text>
+<rect x="378" y="117" width="76" height="2" fill="#4A6FA5"/>
+<text x="476" y="112" font-size="13" fill="#888" font-weight="400" text-anchor="start" >Stand</text>
+<text x="1352" y="112" font-size="11" fill="#999" font-weight="400" text-anchor="end" >две вкладки; Map и Versions уходят: дерево — слева, версии — на стенде</text>
+<rect x="42" y="140" width="300" height="622" rx="9" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="54" y="162" font-size="11" fill="#888" font-weight="700" text-anchor="start" letter-spacing="1">WHERE CARDS COME FROM</text>
+<rect x="52" y="172" width="64" height="22" rx="6" fill="#4A6FA5" stroke="#4A6FA5" stroke-width="1" />
+<text x="84.0" y="187" font-size="10.5" fill="#fff" font-weight="600" text-anchor="middle" >tree</text>
+<rect x="122" y="172" width="104" height="22" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="174.0" y="187" font-size="10.5" fill="#555" font-weight="400" text-anchor="middle" >catalog games</text>
+<rect x="52" y="202" width="280" height="24" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="62" y="218" font-size="11" fill="#aaa" font-weight="400" text-anchor="start" >search 623 patterns</text>
+<text x="56" y="252" font-size="13" fill="#7A5BA6" font-weight="700" text-anchor="start" >challenge</text>
+<text x="126" y="252" font-size="10.5" fill="#999" font-weight="400" text-anchor="start" >← goal feeling (root)</text>
+<path d="M62 265 V278 H69" stroke="#bbb" fill="none"/>
+<circle cx="75" cy="278" r="4" fill="#7A5BA6"/>
+<text x="84" y="282" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Challenging Gameplay</text>
+<text x="326" y="282" font-size="12.5" fill="#4A6FA5" font-weight="700" text-anchor="end" >+</text>
+<path d="M62 287 V300 H69" stroke="#bbb" fill="none"/>
+<circle cx="75" cy="300" r="4" fill="#7A5BA6"/>
+<text x="84" y="304" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >▾ Tension</text>
+<text x="326" y="304" font-size="12.5" fill="#C98A1E" font-weight="700" text-anchor="end" >✓</text>
+<path d="M78 309 V322 H85" stroke="#bbb" fill="none"/>
+<circle cx="91" cy="322" r="4" fill="#4A6FA5"/>
+<text x="100" y="326" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Lives</text>
+<text x="326" y="326" font-size="12.5" fill="#C98A1E" font-weight="700" text-anchor="end" >✓</text>
+<path d="M78 331 V344 H85" stroke="#bbb" fill="none"/>
+<circle cx="91" cy="344" r="4" fill="#4d6b3c"/>
+<text x="100" y="348" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Time Limits</text>
+<text x="326" y="348" font-size="12.5" fill="#C98A1E" font-weight="700" text-anchor="end" >✓</text>
+<path d="M78 353 V366 H85" stroke="#bbb" fill="none"/>
+<circle cx="91" cy="366" r="4" fill="#4A6FA5"/>
+<text x="100" y="370" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Combat</text>
+<text x="326" y="370" font-size="12.5" fill="#C98A1E" font-weight="700" text-anchor="end" >✓</text>
+<path d="M78 375 V388 H85" stroke="#bbb" fill="none"/>
+<circle cx="91" cy="388" r="4" fill="#7A5BA6"/>
+<text x="100" y="392" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Time Pressure</text>
+<text x="326" y="392" font-size="12.5" fill="#4A6FA5" font-weight="700" text-anchor="end" >+</text>
+<path d="M78 397 V410 H85" stroke="#bbb" fill="none"/>
+<text x="88" y="414" font-size="10.5" fill="#999" font-weight="400" text-anchor="start" >… 107 more can cause Tension</text>
+<path d="M62 419 V432 H69" stroke="#bbb" fill="none"/>
+<circle cx="75" cy="432" r="4" fill="#7A5BA6"/>
+<text x="84" y="436" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Gameplay Mastery</text>
+<text x="326" y="436" font-size="12.5" fill="#4A6FA5" font-weight="700" text-anchor="end" >+</text>
+<text x="56" y="458" font-size="10.5" fill="#7A5BA6" font-weight="400" text-anchor="start" >first level — our table «feeling → patterns» 🔶;</text>
+<text x="56" y="472" font-size="10.5" fill="#4A6FA5" font-weight="400" text-anchor="start" >below — the catalog&#x27;s «can be caused by» ✅</text>
+<text x="56" y="496" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >Щёлкнул карточку в рецепте — дерево встаёт</text>
+<text x="56" y="510" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >на неё: «что может её вызвать», 3–5 ветвей,</text>
+<text x="56" y="524" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >остальное — «… ещё». «+» кладёт карточку на</text>
+<text x="56" y="538" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >её полку. Это заменяет прогулку по карте и</text>
+<text x="56" y="552" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >её кубик.</text>
+<text x="56" y="572" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >Вкладка «catalog games» — игры каталога как</text>
+<text x="56" y="586" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >готовые рецепты (Papers, Please и др.):</text>
+<text x="56" y="600" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >«make an example».</text>
+<circle cx="328" cy="154" r="9" fill="#C0392B"/>
+<text x="328" y="158" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" >4</text>
+<circle cx="306" cy="154" r="9" fill="#C0392B"/>
+<text x="306" y="158" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" >5</text>
+<rect x="356" y="140" width="650" height="622" rx="9" fill="#FCFBF8" stroke="#E2DCCF" stroke-width="1" />
+<text x="372" y="166" font-size="13" fill="#222" font-weight="700" text-anchor="start" >RECIPE</text>
+<rect x="820" y="150" width="100" height="28" rx="7" fill="#C98A1E" stroke="#C98A1E" stroke-width="1" />
+<text x="870" y="169" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" >🎲 Reroll</text>
+<rect x="926" y="150" width="64" height="28" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="958" y="169" font-size="12" fill="#555" font-weight="400" text-anchor="middle" >↶ undo</text>
+<text x="810" y="169" font-size="10.5" fill="#999" font-weight="400" text-anchor="end" >unlocked cards → new ones that lead to the goal</text>
+<circle cx="820" cy="150" r="9" fill="#C0392B"/>
+<text x="820" y="154" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" >1</text>
+<text x="372" y="202" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" >THEME · a prompt, not a rule</text>
+<rect x="372" y="210" width="220" height="50" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="372" y="210" width="5" height="50" rx="2" fill="#8a8273"/>
+<text x="386" y="230" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Keep it alive (LD 46)</text>
+<text x="582" y="230" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="386" y="246" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Keep it going while it fades</text>
+<text x="612" y="202" font-size="10.5" fill="#7A5BA6" font-weight="700" text-anchor="start" >GOAL · what the player should feel (MDA)</text>
+<rect x="612" y="210" width="210" height="50" rx="8" fill="#F4EFFA" stroke="#7A5BA6" stroke-width="1.5" />
+<text x="626" y="232" font-size="14" fill="#7A5BA6" font-weight="700" text-anchor="start" >challenge</text>
+<text x="626" y="249" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >game as obstacle course</text>
+<rect x="832" y="210" width="60" height="50" rx="8" fill="#fff" stroke="#7A5BA6" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="862" y="240" font-size="11" fill="#7A5BA6" font-weight="400" text-anchor="middle" >+ feel</text>
+<circle cx="822" cy="210" r="9" fill="#C0392B"/>
+<text x="822" y="214" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" >2</text>
+<rect x="364" y="274" width="634" height="92" rx="6" fill="#7A5BA6" opacity=".05"/>
+<text x="372" y="290" font-size="10.5" fill="#7A5BA6" font-weight="700" text-anchor="start" letter-spacing=".3">EXPERIENCE · patterns of what is felt</text>
+<rect x="576" y="298" width="190" height="58" rx="8" fill="#FFF8E6" stroke="#CFC8BA" stroke-width="1" />
+<rect x="576" y="298" width="5" height="58" rx="2" fill="#7A5BA6"/>
+<text x="590" y="318" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Tension</text>
+<text x="756" y="318" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔒 🎲 ✕</text>
+<text x="590" y="334" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Worry about the outcome</text>
+<text x="590" y="347" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >when you cannot fully</text>
+<rect x="920" y="277" width="70" height="18" rx="9" fill="#fff" stroke="#7A5BA6" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="955" y="290" font-size="10.5" fill="#7A5BA6" font-weight="400" text-anchor="middle" >+ card</text>
+<rect x="364" y="374" width="634" height="92" rx="6" fill="#4d6b3c" opacity=".05"/>
+<text x="372" y="390" font-size="10.5" fill="#4d6b3c" font-weight="700" text-anchor="start" letter-spacing=".3">DYNAMICS · what happens in play</text>
+<rect x="372" y="398" width="190" height="58" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="372" y="398" width="5" height="58" rx="2" fill="#4d6b3c"/>
+<text x="386" y="418" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Time Limits</text>
+<text x="552" y="418" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="386" y="434" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Time allowed for an</text>
+<text x="386" y="447" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >action, a goal, a game</text>
+<rect x="920" y="377" width="70" height="18" rx="9" fill="#fff" stroke="#4d6b3c" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="955" y="390" font-size="10.5" fill="#4d6b3c" font-weight="400" text-anchor="middle" >+ card</text>
+<rect x="364" y="474" width="634" height="92" rx="6" fill="#4A6FA5" opacity=".05"/>
+<text x="372" y="490" font-size="10.5" fill="#4A6FA5" font-weight="700" text-anchor="start" letter-spacing=".3">MECHANICS · what you put in by hand</text>
+<rect x="576" y="498" width="190" height="58" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="576" y="498" width="5" height="58" rx="2" fill="#4A6FA5"/>
+<text x="590" y="518" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Lives</text>
+<text x="756" y="518" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="590" y="534" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >The number of attempts a</text>
+<text x="590" y="547" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >player has before the game</text>
+<rect x="780" y="498" width="190" height="58" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="780" y="498" width="5" height="58" rx="2" fill="#4A6FA5"/>
+<text x="794" y="518" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Combat</text>
+<text x="960" y="518" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="794" y="534" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Actions aimed at killing</text>
+<text x="794" y="547" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >or defeating opponents.</text>
+<rect x="920" y="477" width="70" height="18" rx="9" fill="#fff" stroke="#4A6FA5" stroke-width="1" stroke-dasharray="3 2"/>
+<text x="955" y="490" font-size="10.5" fill="#4A6FA5" font-weight="400" text-anchor="middle" >+ card</text>
+<path d="M671 298 C 671 278, 717 274, 717 262" stroke="#7A5BA6" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#arv)"/>
+<path d="M467 398 C 467 377.0, 631 377.0, 631 356" stroke="#4A6FA5" stroke-width="1.5" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<path d="M671 498 C 671 427.0, 671 427.0, 671 356" stroke="#4A6FA5" stroke-width="1.5" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<path d="M875 498 C 875 427.0, 711 427.0, 711 356" stroke="#4A6FA5" stroke-width="1.5" fill="none" marker-end="url(#ar)" opacity=".75"/>
+<text x="372" y="584" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >arrows (3) — the catalog&#x27;s «can cause» ✅ · purple dashes — leads to the goal (our table 🔶) · red dashes — conflict</text>
+<text x="372" y="614" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" >CORE MECHANIC · the one action the player repeats</text>
+<rect x="372" y="622" width="618" height="40" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="384" y="647" font-size="11.5" fill="#999" font-weight="400" text-anchor="start" >empty — the worker will suggest one at ⚡ (or write it here)</text>
+<text x="372" y="688" font-size="11.5" fill="#4A6FA5" font-weight="400" text-anchor="start" >▸ 9 steps (Fullerton) — by hand, optional; cards never fall into steps by themselves</text>
+<circle cx="982" cy="680" r="9" fill="#C0392B"/>
+<text x="982" y="684" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" >3</text>
+<rect x="1020" y="140" width="338" height="622" rx="9" fill="#F2F5FA" stroke="#C9D3E3" stroke-width="1" />
+<text x="1032" y="162" font-size="11" fill="#4A6FA5" font-weight="700" text-anchor="start" letter-spacing="1">OUTPUT · what the worker gets</text>
+<circle cx="1344" cy="154" r="9" fill="#C0392B"/>
+<text x="1344" y="158" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" >6</text>
+<rect x="1030" y="174" width="318" height="300" rx="8" fill="#fff" stroke="#C9D3E3" stroke-width="1" />
+<text x="1040" y="196" font-size="11" fill="#333" font-weight="400" text-anchor="start" font-family="Menlo, monospace">Theme: «Keep it alive» (LD 46) —</text>
+<text x="1040" y="213" font-size="11" fill="#333" font-weight="400" text-anchor="start" font-family="Menlo, monospace">  a prompt, not a rule</text>
+<text x="1040" y="230" font-size="11" fill="#7A5BA6" font-weight="400" text-anchor="start" font-family="Menlo, monospace">Goal feeling: challenge</text>
+<text x="1040" y="247" font-size="11" fill="#333" font-weight="400" text-anchor="start" font-family="Menlo, monospace">Patterns and links (catalog):</text>
+<text x="1040" y="264" font-size="11" fill="#7A5BA6" font-weight="400" text-anchor="start" font-family="Menlo, monospace">- Tension [aes]</text>
+<text x="1040" y="281" font-size="11" fill="#888" font-weight="400" text-anchor="start" font-family="Menlo, monospace">    Worry about the outcome when you cannot …</text>
+<text x="1040" y="298" font-size="11" fill="#4d6b3c" font-weight="400" text-anchor="start" font-family="Menlo, monospace">- Time Limits [dyn] → Tension</text>
+<text x="1040" y="315" font-size="11" fill="#888" font-weight="400" text-anchor="start" font-family="Menlo, monospace">    Time allowed for an action, a goal, a ga…</text>
+<text x="1040" y="332" font-size="11" fill="#4A6FA5" font-weight="400" text-anchor="start" font-family="Menlo, monospace">- Lives [mech] → Tension</text>
+<text x="1040" y="349" font-size="11" fill="#888" font-weight="400" text-anchor="start" font-family="Menlo, monospace">    The number of attempts a player has befo…</text>
+<text x="1040" y="366" font-size="11" fill="#4A6FA5" font-weight="400" text-anchor="start" font-family="Menlo, monospace">- Combat [mech] → Tension</text>
+<text x="1040" y="383" font-size="11" fill="#888" font-weight="400" text-anchor="start" font-family="Menlo, monospace">    Actions aimed at killing or defeating op…</text>
+<text x="1040" y="400" font-size="11" fill="#333" font-weight="400" text-anchor="start" font-family="Menlo, monospace">Core mechanic: — (suggest one)</text>
+<text x="1040" y="417" font-size="11" fill="#333" font-weight="400" text-anchor="start" font-family="Menlo, monospace">This version tests: (below)</text>
+<text x="1032" y="496" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" >THIS VERSION TESTS · one question</text>
+<rect x="1030" y="504" width="318" height="46" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="1040" y="524" font-size="11" fill="#999" font-weight="400" text-anchor="start" >e.g. «does losing a life under the</text>
+<text x="1040" y="540" font-size="11" fill="#999" font-weight="400" text-anchor="start" >clock feel tense or just unfair?»</text>
+<circle cx="1344" cy="496" r="9" fill="#C0392B"/>
+<text x="1344" y="500" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" >7</text>
+<rect x="1030" y="568" width="318" height="44" rx="8" fill="#C98A1E" stroke="#8a5d10" stroke-width="1.5" />
+<text x="1189.0" y="596" font-size="15" fill="#fff" font-weight="700" text-anchor="middle" >⚡ Generate v1</text>
+<text x="1034" y="636" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Это ровно тот текст рецепта, что уйдёт</text>
+<text x="1034" y="650" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >работнику, — ничего скрытого. После ⚡ экран сам</text>
+<text x="1034" y="664" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >переходит на Stand.</text>
+<text x="1034" y="684" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Кнопка ⚡ — только здесь. В чате на стенде можно</text>
+<text x="1034" y="698" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >попросить «собери» — работник соберёт из этого</text>
+<text x="1034" y="712" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >же рецепта.</text>
+<circle cx="1344" cy="568" r="9" fill="#C0392B"/>
+<text x="1344" y="572" font-size="11" fill="#fff" font-weight="700" text-anchor="middle" >8</text>
+<text x="30" y="808" font-size="15" fill="#222" font-weight="700" text-anchor="start" >Stand — играешь, тестируешь, говоришь с ассистентом; назад — «Constructor» или «✎ recipe»</text>
+<rect x="30" y="822" width="860" height="300" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1.5" />
+<rect x="30" y="822" width="860" height="36" rx="12" fill="#151b2b"/>
+<text x="44" y="845" font-size="12" fill="#dfe3ea" font-weight="400" text-anchor="start" >v1 ▾   ↻ restart   ● Start test   ⛶ full screen</text>
+<rect x="390" y="830" width="84" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="432" y="844" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >challenge</text>
+<rect x="480" y="830" width="84" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="522" y="844" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >Tension</text>
+<rect x="570" y="830" width="84" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="612" y="844" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >Time Limits</text>
+<rect x="660" y="830" width="84" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="702" y="844" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >Lives</text>
+<rect x="750" y="830" width="84" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="792" y="844" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >✎ recipe</text>
+<rect x="30" y="858" width="560" height="264" fill="#0b1020"/>
+<text x="310.0" y="987" font-size="15" fill="#5b6478" font-weight="400" text-anchor="middle" >prototype — large, fitted to the window</text>
+<text x="310.0" y="1009" font-size="12" fill="#5b6478" font-weight="400" text-anchor="middle" >knobs under it, folded</text>
+<rect x="600" y="866" width="280" height="246" rx="9" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="610" y="888" font-size="11" fill="#888" font-weight="700" text-anchor="start" >CHAT · this game&#x27;s design assistant</text>
+<text x="610" y="914" font-size="11" fill="#555" font-weight="400" text-anchor="start" >impressions, questions, «build…»,</text>
+<text x="610" y="931" font-size="11" fill="#555" font-weight="400" text-anchor="start" >test reports; ideas come as</text>
+<text x="610" y="948" font-size="11" fill="#555" font-weight="400" text-anchor="start" >[[Pattern]] + — «+» puts the card</text>
+<text x="610" y="965" font-size="11" fill="#555" font-weight="400" text-anchor="start" >on its shelf in the recipe</text>
+<text x="920" y="826" font-size="15" fill="#222" font-weight="700" text-anchor="start" >Как это живёт</text>
+<text x="920" y="852" font-size="12" fill="#333" font-weight="400" text-anchor="start" >1. Открыл игру → Constructor. Наверху цель — чувство.</text>
+<text x="920" y="871" font-size="12" fill="#333" font-weight="400" text-anchor="start" >2. 🎲 — перебор незакреплённого к этой цели; 🔒 держит; ↶ назад.</text>
+<text x="920" y="890" font-size="12" fill="#333" font-weight="400" text-anchor="start" >3. Добавить — из дерева слева: от цели вниз, от карточки вниз.</text>
+<text x="920" y="909" font-size="12" fill="#333" font-weight="400" text-anchor="start" >4. Справа — выход: рецепт тем текстом, что получит работник,</text>
+<text x="920" y="928" font-size="12" fill="#333" font-weight="400" text-anchor="start" >   и один вопрос, который проверяет версия.</text>
+<text x="920" y="947" font-size="12" fill="#333" font-weight="400" text-anchor="start" >5. ⚡ → Stand: играешь, тест, чат. Снова в цех — «✎ recipe».</text>
+<text x="920" y="982" font-size="13" fill="#C0392B" font-weight="700" text-anchor="start" >Какие дыры закрывает (номера на схеме)</text>
+<text x="920" y="1004" font-size="11.5" fill="#555" font-weight="400" text-anchor="start" >1 кубик перебирает к цели — чувство больше не случайно</text>
+<text x="920" y="1022" font-size="11.5" fill="#555" font-weight="400" text-anchor="start" >2 чувство — цель, pattern переживания — её формы; таблица их связывает</text>
+<text x="920" y="1040" font-size="11.5" fill="#555" font-weight="400" text-anchor="start" >3 нет скрытой раскладки по 9 шагам</text>
+<text x="920" y="1058" font-size="11.5" fill="#555" font-weight="400" text-anchor="start" >4 рецепт правится в одном месте; 5 один кубик, не два</text>
+<text x="920" y="1076" font-size="11.5" fill="#555" font-weight="400" text-anchor="start" >6 работник получает и связи, не только имена</text>
+<text x="920" y="1094" font-size="11.5" fill="#555" font-weight="400" text-anchor="start" >7 один вопрос на версию; 8 ⚡ одна, чат собирает из того же</text>
+<text x="30" y="1154" font-size="11" fill="#999" font-weight="400" text-anchor="start" >Рецепт — выход цеха; прототип — выход работника. Таблица «8 чувств → pattern» — наша (🔶), связи между pattern — каталог Бьорка и Холопайнена (✅).</text>
+</svg>

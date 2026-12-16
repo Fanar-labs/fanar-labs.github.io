@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Monster Under the Bed v3</title>
+<style>html,body{margin:0;background:#111;color:#ddd;font-family:sans-serif}canvas{display:block;margin:0 auto}</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const P={speed:110,watch:1,sense:1,stir:1,work:1};
+const SW={shadows:true,moon:true,fake:true,loss:true,world:true,light:true};
+const ROOMS=[
+ {name:'the bedroom',home:'under the bed',start:{x:110,y:160},head:{x:70,y:100},cone:[-0.2,1.5],
+  warn:0.7,fake:0.3,stirK:1,
+  zones:[{x:20,y:60,w:180,h:130},{x:560,y:50,w:130,h:100},{x:540,y:270,w:150,h:110}],
+  moon:{x:240,y:100,w:190,h:130},
+  items:[
+   {x:300,y:140,t:'tidy',n:'socks',need:1.2},
+   {x:610,y:100,t:'tidy',n:'book',need:1.2},
+   {x:110,y:330,t:'tidy',n:'blocks',need:1.5},
+   {x:380,y:200,t:'mend',n:'robot',need:3},
+   {x:330,y:410,t:'mend',n:'teddy',need:3},
+   {x:610,y:320,t:'mend',n:'toy car',need:3},
+   {x:470,y:440,t:'tidy',n:'crayons',need:1.5}]},
+ {name:'the kitchen at dawn',home:'behind the stove',start:{x:90,y:130},head:{x:610,y:130},cone:[1.64,3.34],
+  warn:0.5,fake:0.2,stirK:0.7,
+  zones:[{x:20,y:60,w:150,h:120},{x:250,y:230,w:150,h:90}],
+  moon:{x:380,y:290,w:240,h:170},
+  items:[
+   {x:170,y:200,t:'tidy',n:'cups',need:1.2},
+   {x:330,y:280,t:'tidy',n:'bowl',need:1.2},
+   {x:500,y:210,t:'tidy',n:'beans',need:1.5},
+   {x:110,y:400,t:'mend',n:'doll',need:3},
+   {x:470,y:390,t:'mend',n:'drum',need:3},
+   {x:640,y:300,t:'mend',n:'wooden horse',need:3}]}];
+let S,room=0;
+const R=()=>ROOMS[room];
+function reset(r){
+ if(r!==undefined)room=r;
+ S={m:{...R().start},items:R().items.map(i=>({...i,p:0,done:false})),sus:0,strikes:0,
+  child:'sleep',ct:rand(4,6),fakeStir:false,over:null,time:0,msg:'',msgT:0,state:'still',cur:null,lastDone:null,fx:0};
+ say('You creep out in '+R().name+'.');
+}
+function rand(a,b){return a+Math.random()*(b-a)}
+const keys={};
+addEventListener('keydown',e=>{keys[e.code]=true;if(e.code=='KeyR')reset();
+ if(e.code=='KeyN'&&S.over=='next')reset(1);
+ if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault()});
+addEventListener('keyup',e=>{keys[e.code]=false});
+const inR=(p,r)=>p.x>=r.x&&p.x<=r.x+r.w&&p.y>=r.y&&p.y<=r.y+r.h;
+const hidden=()=>SW.shadows&&R().zones.some(z=>inR(S.m,z));
+const inMoon=()=>SW.moon&&inR(S.m,R().moon);
+function say(t){S.msg=t;S.msgT=2.8}
+function doneCount(){return S.items.filter(i=>i.done).length}
+function warnTime(){return R().warn}
+function fakeP(){return SW.fake?R().fake:0}
+function stirK(){return (room==1&&!SW.light)?1:R().stirK}
+function update(dt){
+ if(S.over)return;
+ S.time+=dt;S.msgT-=dt;
+ const HEAD=R().head;
+ let dx=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+ let dy=(keys.KeyS||keys.ArrowDown?1:0)-(keys.KeyW||keys.ArrowUp?1:0);
+ let near=null,nd=34;
+ for(const i of S.items){if(i.done)continue;const d=Math.hypot(i.x-S.m.x,i.y-S.m.y);if(d<nd){nd=d;near=i}}
+ const wantWork=keys.Space&&near&&!(dx||dy);
+ if(dx||dy){const l=Math.hypot(dx,dy);S.m.x=Math.max(14,Math.min(686,S.m.x+dx/l*P.speed*dt));S.m.y=Math.max(54,Math.min(486,S.m.y+dy/l*P.speed*dt))}
+ S.state=(dx||dy)?'move':wantWork?'work':'still';
+ if(S.cur&&S.cur!==near)S.cur=null;
+ if(wantWork){near.p+=dt/P.work;S.cur=near;
+  if(near.p>=near.need){near.done=true;S.lastDone=near;S.cur=null;say((near.t=='mend'?'Mended the ':'Tidied the ')+near.n)}}
+ S.ct-=dt;
+ if(S.child=='sleep'&&S.ct<=0){S.child='warn';S.ct=(room==1&&!SW.light)?0.7:warnTime();S.fakeStir=Math.random()<fakeP()}
+ else if(S.child=='warn'&&S.ct<=0){
+  if(S.fakeStir){S.child='sleep';S.ct=nextStir()}
+  else{S.child='watch';S.ct=rand(2,3.5)*P.watch}}
+ else if(S.child=='watch'&&S.ct<=0){S.child='sleep';S.ct=nextStir()}
+ if(S.child=='watch'){
+  const d=Math.hypot(S.m.x-HEAD.x,S.m.y-HEAD.y);
+  const dist=Math.max(0.25,Math.min(1,1.25-d/520));
+  let act=S.state=='move'?1:S.state=='work'?0.55:0.12;
+  let light=inMoon()?1.6:1;
+  if(hidden()){act=S.state=='still'?0:act*0.15}
+  S.sus+=1.5*P.sense*dist*act*light*dt;
+ } else S.sus-=0.5*dt;
+ S.sus=Math.max(0,S.sus);
+ if(S.sus>=1)caught();
+ if(doneCount()==S.items.length)finish(room==0?'next':'win');
+}
+function nextStir(){
+ const k=Math.max(0.35,1-0.1*doneCount());
+ return rand(3,6)*k*stirK()*P.stir;
+}
+function caught(){
+ S.strikes++;S.sus=0;S.child='sleep';S.ct=3;S.cur=null;
+ if(SW.loss&&S.lastDone&&S.lastDone.done){S.lastDone.done=false;S.lastDone.p=0;say('Spotted! The child swept the '+S.lastDone.n+' off the floor — a mess again.');S.lastDone=null}
+ else say('Spotted! You dive back '+(room==0?'under the bed':'behind the stove')+'.');
+ for(const i of S.items)if(!i.done)i.p=0;
+ S.m={...R().start};S.fx=0.5;
+ if(S.strikes>=3)finish('lose');
+}
+function finish(r){
+ S.over=r;
+ window.IGRUSHKA.poslednyaya={ishod:r,komnata:R().name,vremya:Math.round(S.time),sdelano:doneCount(),vsego:S.items.length,popalsya:S.strikes};
+}
+function eye(x,y,open,look){
+ if(open<0.05){g.fillStyle='#222';g.fillRect(x-5,y-1,10,2);return}
+ g.fillStyle='#f4f0e6';g.beginPath();g.ellipse(x,y,6,2+5*open,0,0,7);g.fill();
+ if(look){g.fillStyle='#111';g.beginPath();g.arc(x,y,2.5,0,7);g.fill()}
+}
+function draw(){
+ const HEAD=R().head,MOON=R().moon;
+ g.clearRect(0,0,700,500);
+ g.fillStyle=room?'#3a3633':'#2a2d3a';g.fillRect(0,0,700,500);
+ g.fillStyle=room?'#4a443c':'#343848';g.fillRect(0,44,700,456);
+ if(SW.moon){g.fillStyle=room?'rgba(255,200,140,0.2)':'rgba(190,200,255,0.18)';g.fillRect(MOON.x,MOON.y,MOON.w,MOON.h)}
+ if(SW.shadows)for(const z of R().zones){g.fillStyle='rgba(0,0,10,0.55)';g.fillRect(z.x,z.y,z.w,z.h)}
+ if(room==0){
+  g.fillStyle='#5a4a4a';g.fillRect(20,60,180,130);g.fillStyle='#8a7a9a';g.fillRect(20,60,180,95);
+  g.fillStyle='#4a3f3f';g.fillRect(560,50,130,20);g.fillRect(540,270,150,18);
+ } else {
+  g.fillStyle='#6a6a70';g.fillRect(20,60,150,26); // stove
+  g.fillStyle='#6a5238';g.fillRect(240,222,170,14); // table top
+  g.fillRect(246,236,8,70);g.fillRect(396,236,8,70);
+  g.fillStyle='#5a4a3a';g.fillRect(585,150,50,12); // child's chair
+ }
+ const wob=S.child=='warn'?Math.sin(S.time*40)*2:0, hx=HEAD.x+wob, hy=HEAD.y;
+ g.fillStyle='#e8c8a8';g.beginPath();g.arc(hx,hy,20,0,7);g.fill();
+ if(S.child=='watch'){
+  g.fillStyle='rgba(255,230,120,0.12)';g.beginPath();g.moveTo(HEAD.x,HEAD.y);g.arc(HEAD.x,HEAD.y,600,R().cone[0],R().cone[1]);g.closePath();g.fill();
+  eye(hx-8,hy-2,1,true);eye(hx+8,hy-2,1,true)}
+ else if(S.child=='warn'){eye(hx-8,hy-2,0.3,false);eye(hx+8,hy-2,0.3,false)}
+ else{eye(hx-8,hy-2,0,false);eye(hx+8,hy-2,0,false)}
+ if(!SW.world){g.fillStyle='#ddd';g.font='bold 16px sans-serif';
+  g.fillText(S.child=='warn'?'?':S.child=='watch'?'!':'z',HEAD.x+24,HEAD.y-18)}
+ for(const i of S.items){
+  g.fillStyle=i.done?'#6fbf73':(i.t=='mend'?'#d9805a':'#c9b458');
+  g.fillRect(i.x-9,i.y-9,18,18);
+  if(i===S.lastDone&&i.done&&SW.loss){g.strokeStyle='#ffe066';g.setLineDash([3,3]);g.strokeRect(i.x-13,i.y-13,26,26);g.setLineDash([])}
+  g.fillStyle='#cfd';g.font='10px sans-serif';g.fillText(i.n,i.x-14,i.y+22);
+  if(!i.done&&i.p>0){g.fillStyle='#000';g.fillRect(i.x-14,i.y-17,28,4);g.fillStyle='#fff';g.fillRect(i.x-14,i.y-17,28*i.p/i.need,4)}
+ }
+ const m=S.m,h=hidden(),s=Math.min(1,S.sus);
+ g.fillStyle=h?'#14101c':'#241a30';g.beginPath();g.arc(m.x,m.y,13,0,7);g.fill();
+ const sh=s>0.3?Math.sin(S.time*50)*s*1.5:0;
+ g.fillStyle='#ffe066';const ew=4+(SW.world?s*3:0),eh=5+(SW.world?s*4:0);
+ g.fillRect(m.x-7-(ew-4)/2+sh,m.y-4-(eh-5)/2,ew,eh);g.fillRect(m.x+3-(ew-4)/2+sh,m.y-4-(eh-5)/2,ew,eh);
+ if(SW.world){if(s>0){g.strokeStyle='rgba(255,'+Math.round(220-170*s)+',80,'+(0.2+0.6*s)+')';g.lineWidth=2+3*s;g.beginPath();g.arc(m.x,m.y,16+4*s,0,7);g.stroke();g.lineWidth=1}}
+ else if(S.sus>0){g.fillStyle='#000';g.fillRect(m.x-16,m.y-24,32,5);g.fillStyle=S.sus>0.7?'#e55':'#eb5';g.fillRect(m.x-16,m.y-24,32*s,5)}
+ if(S.fx>0){g.fillStyle='rgba(255,60,60,'+S.fx+')';g.fillRect(0,0,700,500);S.fx-=0.02}
+ const n=S.items.length,d=doneCount();
+ g.fillStyle=SW.world?'#2e3140':'#181a22';g.fillRect(0,0,700,44);
+ g.fillStyle=SW.world?'#9aa':'#eee';g.font='12px sans-serif';
+ g.fillText('WASD / arrows: creep   ·   hold SPACE next to a toy: tidy / mend   ·   freeze when the child stirs   ·   R: restart',10,15);
+ if(SW.world){
+  g.fillStyle='#5a4a3a';g.fillRect(10,38,n*26+8,4);
+  for(let k=0;k<n;k++){const it=S.items[k];g.fillStyle=it.done?(it.t=='mend'?'#d9805a':'#c9b458'):'#3a3d4c';g.fillRect(14+k*26,24,18,14)}
+  g.fillStyle='#161a2e';g.fillRect(600,20,90,22);
+  for(let k=0;k<3;k++){g.fillStyle=k<3-S.strikes?'#fff7c0':'#2a2e48';g.beginPath();g.arc(620+k*27,31,5,0,7);g.fill()}
+ } else {
+  g.fillStyle='#eee';g.font='bold 14px sans-serif';
+  g.fillText('Put right: '+d+' / '+n,10,36);g.fillStyle='#000';g.fillRect(130,26,160,10);g.fillStyle='#6fbf73';g.fillRect(130,26,160*d/n,10);
+  g.fillStyle='#eee';g.fillText('Close calls: '+S.strikes+' / 3',320,36);
+  g.fillStyle='#aaa';g.font='12px sans-serif';
+  g.fillText(S.child=='sleep'?'child: asleep':S.child=='warn'?'child: stirring…':'child: LOOKING',470,36);
+  g.fillText(Math.round(S.time)+'s',650,36);
+ }
+ if(S.msgT>0){g.fillStyle='#fff';g.font='14px sans-serif';g.fillText(S.msg,170,480)}
+ if(S.over){g.fillStyle='rgba(0,0,0,0.75)';g.fillRect(0,0,700,500);g.fillStyle='#fff';g.font='bold 24px sans-serif';
+  g.fillText(S.over=='next'?'The bedroom is tidy. Grey light comes under the door.':S.over=='win'?'Dawn. The kitchen is tidy and the toys are whole.':'The child woke up. The night is over.',50,230);
+  g.font='16px sans-serif';g.fillText(S.over=='next'?'Press N: creep into the kitchen   ·   R: the bedroom again':'Press R to try again',S.over=='next'?170:270,270)}
+}
+let last=performance.now();
+function loop(t){const dt=Math.min(0.05,(t-last)/1000);last=t;update(dt);draw();requestAnimationFrame(loop)}
+window.IGRUSHKA={
+ ruchki:[
+  {id:'room',nazv:'room (1 bedroom, 2 kitchen at dawn)',min:1,max:2,shag:1,znach:1},
+  {id:'speed',nazv:'creep speed',min:50,max:200,shag:5,znach:110},
+  {id:'sense',nazv:'how easily the child notices',min:0.3,max:2.5,shag:0.1,znach:1},
+  {id:'watch',nazv:'how long the child keeps looking (x)',min:0.4,max:2.5,shag:0.1,znach:1},
+  {id:'stir',nazv:'time between stirs (x)',min:0.4,max:2.5,shag:0.1,znach:1},
+  {id:'work',nazv:'effort per toy (x)',min:0.4,max:2.5,shag:0.1,znach:1}],
+ vyklyuchateli:[
+  {id:'loss',nazv:'Loss — being spotted re-messes your last finished toy',kirpich:'Tension',vkl:true},
+  {id:'shadows',nazv:'Shadows — dark corners hide you',kirpich:'Hiding Places',vkl:true},
+  {id:'light',nazv:'Light sleeper — the kitchen child stirs sooner and wakes faster',kirpich:'',vkl:true},
+  {id:'moon',nazv:'Light patch — you are easier to see in it',kirpich:'',vkl:true},
+  {id:'world',nazv:'Room-only signs — no bars, words or ?/! (off: old interface)',kirpich:'Diegetic Consistency',vkl:true}],
+ upravlenie:[
+  {klavishi:['W','A','S','D'],chto:'creep (arrows work too)'},
+  {klavishi:['Space'],chto:'hold next to a toy: tidy or mend it'},
+  {klavishi:['N'],chto:'after the bedroom: go to the kitchen'},
+  {klavishi:['R'],chto:'start this room again'}],
+ cel:'Put every toy right in the bedroom, then in the kitchen, without the child spotting you three times.',
+ vvodnaya:'You are the monster under the bed; the child sleeps lightly and wakes with open eyes.',
+ ustanovit(id,v){if(id=='room'){const r=Math.round(v)-1;if(r!==room)reset(r)}else P[id]=v},
+ pereklyuchit(id,v){SW[id]=!!v},
+ sbros(){reset()},
+ poslednyaya:null};
+reset(0);requestAnimationFrame(loop);
+</script></body></html>

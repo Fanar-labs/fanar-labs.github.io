@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <rect width="1200" height="700" fill="#FFFFFF"/>
+  <style>
+    .ink { fill:#202832; font-family:Arial,sans-serif; }
+    .muted { fill:#66707C; font-family:Arial,sans-serif; }
+    .green { fill:#286B5A; font-family:Arial,sans-serif; }
+    .orange { fill:#B96526; font-family:Arial,sans-serif; }
+    .small { font-size:15px; }
+    .body { font-size:21px; }
+  </style>
+
+  <rect width="1200" height="56" fill="#F1ECE4"/>
+  <text x="28" y="36" class="ink small">Урок английского · 6В · Spotlight 6 · Module 3b · Exercise 8</text>
+  <text x="1118" y="36" class="green small" text-anchor="end">подготовка</text>
+
+  <text x="40" y="102" class="ink" font-size="30" font-weight="700">Get there</text>
+  <text x="40" y="132" class="muted body">Ask for and give directions using the map.</text>
+
+  <!-- map panel -->
+  <rect x="40" y="166" width="650" height="440" rx="12" fill="#EDF4F0" stroke="#9EC2B4" stroke-width="2"/>
+  <text x="66" y="202" class="green small" font-weight="700">КАРТА ИЗ УЧЕБНИКА</text>
+  <text x="66" y="228" class="muted small">Сначала ученики смотрят на маршрут, затем объясняют его сами.</text>
+  <!-- simplified town map -->
+  <path d="M105 520 L105 310 L270 310 L270 250 L570 250" fill="none" stroke="#B9C7C1" stroke-width="24"/>
+  <path d="M105 520 L105 310 L270 310 L270 250 L570 250" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+  <path d="M270 310 L475 510" fill="none" stroke="#B9C7C1" stroke-width="24"/>
+  <path d="M270 310 L475 510" fill="none" stroke="#FFFFFF" stroke-width="15"/>
+  <path d="M105 520 L105 310 L270 310 L270 250 L570 250" fill="none" stroke="#D9822B" stroke-width="6" stroke-dasharray="12 8"/>
+  <circle cx="105" cy="520" r="11" fill="#286B5A"/>
+  <circle cx="570" cy="250" r="11" fill="#B96526"/>
+  <text x="76" y="552" class="ink small">START</text>
+  <text x="520" y="222" class="ink small">DESTINATION</text>
+  <rect x="76" y="344" width="98" height="50" rx="7" fill="#FFFFFF" stroke="#B8A98F"/>
+  <text x="125" y="374" class="muted small" text-anchor="middle">Driving</text>
+  <text x="125" y="390" class="muted small" text-anchor="middle">School</text>
+  <rect x="500" y="290" width="114" height="50" rx="7" fill="#FFFFFF" stroke="#B8A98F"/>
+  <text x="557" y="320" class="muted small" text-anchor="middle">Hospital /</text>
+  <text x="557" y="336" class="muted small" text-anchor="middle">Park</text>
+  <text x="100" y="590" class="muted small">Маршрут выбирается из карточки пары.</text>
+
+  <!-- activity cards -->
+  <rect x="730" y="166" width="430" height="128" rx="12" fill="#FFF3E3" stroke="#E6CBAA" stroke-width="2"/>
+  <text x="754" y="198" class="orange small" font-weight="700">КАРТОЧКА ПАРЫ A</text>
+  <text x="754" y="232" class="ink body">You are late. Find the hospital.</text>
+  <text x="754" y="264" class="muted small">Student A asks · Student B gives directions</text>
+
+  <rect x="730" y="316" width="430" height="128" rx="12" fill="#E4F0EB" stroke="#BBD8CC" stroke-width="2"/>
+  <text x="754" y="348" class="green small" font-weight="700">КАРТОЧКА ПАРЫ B</text>
+  <text x="754" y="382" class="ink body">You need medicine. Find the chemist’s.</text>
+  <text x="754" y="414" class="muted small">Then swap roles and choose another route.</text>
+
+  <rect x="730" y="466" width="430" height="140" rx="12" fill="#F7F3EC" stroke="#D9D1C5" stroke-width="2"/>
+  <text x="754" y="498" class="green small" font-weight="700">ОПОРЫ ДЛЯ ТЕХ, КОМУ НУЖНЫ</text>
+  <text x="754" y="532" class="ink body">Excuse me, how can I get to ...?</text>
+  <text x="754" y="562" class="ink body">Go straight on. Turn left / right.</text>
+  <text x="754" y="592" class="ink body">It’s on your left / right.</text>
+
+  <text x="40" y="658" class="muted small">Схема экрана: реальные названия мест, реальная карта, выбор маршрута и смена ролей. Тексты карточек уточняются по странице учебника.</text>
+</svg>

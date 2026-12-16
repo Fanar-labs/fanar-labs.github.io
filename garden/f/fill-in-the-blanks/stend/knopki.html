@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Стенд: аналоговые кнопки</title>
+<style>
+  html,body{margin:0;height:100%;background:#e9e4d8;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d1c17}
+  .scr{display:grid;grid-template-columns:330px 400px 400px;gap:22px;justify-content:center;align-items:start;padding:18px}
+  h3{margin:0 0 8px;font:700 11px/1 -apple-system,sans-serif;letter-spacing:1.3px;text-transform:uppercase;color:#7d8a72}
+  .demo{margin-bottom:16px}
+  .demo .cap{font-size:12.5px;color:#5a564c;margin-top:5px}
+  .demo .cap b{color:#1d1c17}
+  .col iframe{width:400px;height:820px;border:1px solid #cfc9bb;border-radius:6px;background:#fffdf8;display:block}
+  .sw{display:flex;gap:6px;margin:0 0 8px}.sw a{padding:4px 9px;border-radius:6px;background:#fff;border:1px solid #cfc9bb;color:#1d1c17;text-decoration:none;font-size:12.5px}
+  .sw a.on{background:#1d1c17;color:#fff;border-color:#1d1c17}
+</style>
+<script src="knopki-kit.js"></script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="scr">
+  <div class="col">
+    <h3>Главная кнопка</h3>
+    <div class="demo" data-kit="0"></div>
+    <div class="demo" data-kit="A"></div>
+    <div class="demo" data-kit="B"></div>
+    <h3 style="margin-top:14px">Пусто — прятать ещё нечего</h3>
+    <div class="demo" data-kit="A" data-empty="1"></div>
+  </div>
+  <div class="col"><h3>Сейчас</h3><iframe src="knopki-panel.html?kit=0&lv=1" title="Сейчас"></iframe></div>
+  <div class="col"><div class="sw"><a class="ka" href="?k=A">A · терракота</a><a class="kb" href="?k=B">B · синий знака</a></div>
+    <iframe class="an" title="Аналоговый набор"></iframe></div>
+</div>
+<script>
+(function () {
+  var k = new URLSearchParams(location.search).get('k') === 'B' ? 'B' : 'A';
+  document.querySelector(k === 'A' ? '.ka' : '.kb').classList.add('on');
+  document.querySelector('iframe.an').src = 'knopki-panel.html?kit=' + k + '&lv=1';
+  // главная кнопка в подвале панели — те же правила, что в панели (сейчас) и набор поверх них
+  var BASE = '.wrap{background:repeating-linear-gradient(0deg,rgba(90,70,40,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(90,70,40,.045) 0 1px,transparent 1px 3px),#f1ebdf;' +
+    'border:1px solid #d6cdb9;border-radius:8px;overflow:hidden;font:14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#1d1c17}' +
+    '.pf{padding:12px 16px;border-top:1px solid #dcd7ca;display:flex;align-items:center;gap:10px}.count{font-size:14px;color:#5a564c;flex:1}.count b{color:#1d1c17}' +
+    'button.act{font:inherit;border-radius:8px;cursor:pointer;padding:9px 16px;font-weight:600;background:#2f6b8f;color:#fff;border:0}' +
+    '.split{display:flex}.split .go{border-radius:8px 0 0 8px}.split .more{border-radius:0 8px 8px 0;border-left:1px solid rgba(255,255,255,.4);padding:9px 12px}';
+  var CAP = { '0': '<b>Сейчас</b> — плоская синяя', A: '<b>A · терракота</b> — акцент палитры, как стрелка крутилок', B: '<b>B · синий знака</b> — цвет логотипа F' };
+  [].forEach.call(document.querySelectorAll('.demo'), function (d) {
+    var kit = d.dataset.kit, empty = d.dataset.empty === '1', host = document.createElement('div'), sh = host.attachShadow({ mode: 'open' });
+    sh.innerHTML = '<style>' + BASE + (kit !== '0' ? FIB_KIT.common + FIB_KIT[kit] : '') + '</style>' +
+      '<div class="wrap' + (empty ? ' s0' : '') + '"><div class="pf"><div class="count">' + (empty ? 'Hide words to make gaps' : '<b>8</b> gaps · 3 sheets') + '</div>' +
+      '<div class="split"><button class="act go">PDF</button><button class="act more">▾</button></div></div></div>';
+    d.appendChild(host);
+    if (!empty) { var c = document.createElement('div'); c.className = 'cap'; c.innerHTML = CAP[kit]; d.appendChild(c); }
+  });
+})();
+</script>
+</body>
+</html>

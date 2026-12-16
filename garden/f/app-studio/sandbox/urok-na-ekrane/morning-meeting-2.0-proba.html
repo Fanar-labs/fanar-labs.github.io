@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Morning Meeting 2.0 — proba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Morning Meeting 2.0 — проба замысла «центр — источник» (dizajn/2026-11-30-krug-2-scenarii.md).
+   Обзор: четыре плитки-слайда; клик — часть разворачивается в центре; Start — проектор. Колонки справа нет. */
+:root{--paper:#f7f2e8;--ink:#16201c;--soft:#5b4a33;--line:rgba(22,32,28,.16);--oak:#c9a877;--board:#fffaf0;--acc:#d9692c;--acc2:#b4531d;--ok:#2f6a3a;
+  --ff:'Lexend',system-ui,sans-serif;--ft:'Inter',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 var(--ft)}
+.wall{background:linear-gradient(180deg,#d7b98a,#c9a877);padding:18px max(16px,env(safe-area-inset-left)) 22px}
+.frame{max-width:1280px;margin:0 auto;background:var(--board);border-radius:10px;box-shadow:0 2px 0 rgba(70,45,15,.25),0 14px 40px rgba(70,45,15,.18);
+  min-height:min(78svh,760px);display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 22px;border-bottom:1px solid var(--line)}
+.mark{font:800 15px/1 var(--ff)}.mark small{font-weight:600;opacity:.55}
+.set{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto;align-items:center}
+.seg{display:flex;gap:3px;background:rgba(22,32,28,.06);border-radius:99px;padding:3px}
+.seg button{border:0;background:none;border-radius:99px;padding:6px 11px;font:700 12.5px/1 var(--ft);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.lbl{font:600 12px/1 var(--ft);opacity:.6;margin-right:2px}
+.stage{flex:1;display:flex;flex-direction:column;padding:22px 26px 20px;gap:16px;min-height:0}
+h2{margin:0;font:800 clamp(22px,2.6vw,32px)/1.1 var(--ff)}
+.sub{margin:4px 0 0;color:var(--soft);font-size:14px}
+/* overview */
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;flex:1;min-height:0}
+.tile{position:relative;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:14px 14px 12px;text-align:left;cursor:pointer;font:inherit;color:inherit;
+  display:flex;flex-direction:column;gap:8px;transition:transform .12s,box-shadow .12s,border-color .12s;min-height:250px}
+.tile:hover{transform:translateY(-3px);border-color:var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.1)}
+.tile .hd{display:flex;align-items:center;gap:8px;font:800 13px/1 var(--ft);letter-spacing:.06em;text-transform:uppercase}
+.tile .n{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(22,32,28,.1);font:800 12px/1 var(--ft);letter-spacing:0}
+.tile .min{margin-left:auto;font:600 12px/1 var(--ft);opacity:.6;letter-spacing:0;text-transform:none}
+.tile .mini{border-radius:10px;background:#2d2418;color:#fff7ea;padding:14px;display:flex;flex-direction:column;gap:10px;flex:1;min-height:150px;justify-content:center}
+.tile .pic{height:56px;display:grid;place-items:center;color:#f5b37f}
+.tile .pic svg{height:100%;width:auto}
+.tile .say{font:700 17px/1.25 var(--ff);text-align:center}
+.tile .what{font-size:13px;color:var(--soft)}
+.tile .st{margin-top:auto;font:700 12px/1 var(--ft);color:var(--soft);display:flex;align-items:center;gap:6px}
+.tile .st.chose{color:var(--ok)}
+.tile .open{position:absolute;right:12px;bottom:10px;font:700 12px/1 var(--ft);opacity:0;transition:opacity .12s}
+.tile:hover .open{opacity:.8}
+.tile.off{opacity:.38}
+.tile.off .st{color:var(--soft)}
+.foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.go{border:0;border-radius:99px;background:var(--acc);color:#fff;font:800 17px/1 var(--ff);padding:15px 26px;cursor:pointer;box-shadow:0 3px 0 var(--acc2)}
+.go:hover{background:var(--acc2)}
+.quiet{border:0;background:none;color:var(--ink);font:600 14px/1 var(--ft);text-decoration:underline;text-underline-offset:3px;cursor:pointer;opacity:.75}
+.ready{font:700 13px/1 var(--ft);color:var(--ok)}
+/* part */
+.part{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;flex:1;min-height:0}
+.back{align-self:flex-start;border:0;background:none;font:700 14px/1 var(--ft);cursor:pointer;color:var(--ink);opacity:.7;padding:4px 0}
+.slide{border-radius:14px;background:#2d2418;color:#fff7ea;padding:26px 28px;display:flex;flex-direction:column;gap:12px;min-height:280px;position:relative}
+.slide .k{font:800 12px/1 var(--ft);letter-spacing:.1em;text-transform:uppercase;color:#f5b37f}
+.slide .big{font:800 clamp(24px,2.7vw,38px)/1.12 var(--ff)}
+.slide .sm{font:500 17px/1.35 var(--ff);opacity:.85}
+.slide .chips{display:flex;flex-wrap:wrap;gap:6px 14px;font:700 16px/1.2 var(--ff)}
+.slide .tag{position:absolute;right:14px;top:12px;font:600 11px/1 var(--ft);opacity:.55}
+.slide .paper{background:#fffaf0;color:#2d2418;border-radius:8px;padding:14px 16px;font:500 19px/1.5 var(--ff);white-space:pre-line}
+.paper mark{background:none;color:inherit;text-decoration:underline wavy var(--acc);text-underline-offset:4px}
+.paper mark small{font-size:.6em;vertical-align:super;color:var(--acc2);margin-left:2px}
+.run{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.run li{display:grid;grid-template-columns:24px 1fr 1fr;gap:10px;align-items:start;font-size:13.5px;padding:8px 10px;border-radius:9px;background:#fff;border:1px solid var(--line)}
+.run li b{width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 11px/1 var(--ft)}
+.hd2{display:grid;grid-template-columns:24px 1fr 1fr;gap:10px;font:800 11px/1 var(--ft);letter-spacing:.07em;text-transform:uppercase;opacity:.55;padding:0 10px}
+.pick h3{margin:0;font:800 22px/1.1 var(--ff)}
+.pick .how{margin:6px 0 12px;font-size:13px;color:var(--soft)}
+.opts{display:flex;flex-direction:column;gap:8px;max-height:46svh;overflow-y:auto;padding:2px}
+.opt{border:1.5px solid var(--line);border-radius:11px;background:#fff;text-align:left;cursor:pointer;font:inherit;color:inherit;padding:10px 12px;display:flex;flex-direction:column;gap:3px}
+.opt:hover{border-color:var(--ink)}
+.opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.opt b{font:700 15px/1.2 var(--ff)}
+.opt small{font-size:12.5px;color:var(--soft)}
+.opt .tg{font:700 11.5px/1 var(--ft);color:var(--soft);display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}
+.row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:8px 13px;font:700 13px/1 var(--ft);cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--ink)}
+.btn.ai{color:var(--acc2);border-color:rgba(217,105,44,.55);background:#fff6ee}
+.use{margin-top:14px}
+/* projector */
+.proj{position:fixed;inset:0;background:#2d2418;color:#fff7ea;display:flex;flex-direction:column;padding:3vh 4vw;z-index:20}
+.proj[hidden]{display:none}
+.proj .ph{display:flex;align-items:center;gap:14px;font:700 16px/1 var(--ft)}
+.proj .ph .tm{margin-left:auto;font:800 34px/1 var(--ff);font-variant-numeric:tabular-nums}
+.proj .dots{display:flex;gap:6px}.proj .dots i{width:34px;height:6px;border-radius:3px;background:rgba(255,247,234,.25)}.proj .dots i.on{background:#f5b37f}
+.proj .body{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:1100px}
+.proj .body .big{font:800 clamp(34px,5.4vw,76px)/1.08 var(--ff)}
+.proj .body .sm{font:500 clamp(18px,2.2vw,30px)/1.3 var(--ff);opacity:.85}
+.proj .body .chips{display:flex;flex-wrap:wrap;gap:8px 24px;font:700 clamp(20px,2.4vw,32px)/1.2 var(--ff)}
+.proj .body .paper{background:#fffaf0;color:#2d2418;border-radius:12px;padding:22px 26px;font:500 clamp(22px,2.6vw,36px)/1.5 var(--ff);white-space:pre-line}
+.proj .pf{display:flex;gap:12px;justify-content:flex-end}
+.proj .pf button{border:0;border-radius:99px;padding:14px 22px;font:800 17px/1 var(--ff);cursor:pointer;background:rgba(255,247,234,.14);color:#fff7ea}
+.proj .pf button.nx{background:#f5b37f;color:#2d2418}
+.note{max-width:1280px;margin:14px auto 0;font-size:13px;color:#4a3a24}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.part{grid-template-columns:1fr}.tile{min-height:200px}.set{margin-left:0}}
+@media (max-width:520px){.tiles{grid-template-columns:1fr}.run li,.hd2{grid-template-columns:24px 1fr}.run li span:last-child{grid-column:2}}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="wall">
+  <div class="frame">
+    <div class="top">
+      <span class="mark">funclass<small>.games</small> · Morning Meeting</span>
+      <div class="set">
+        <span><span class="lbl">Class</span></span><div class="seg" id="sGrade"></div>
+        <span><span class="lbl">Time</span></span><div class="seg" id="sMin"></div>
+      </div>
+    </div>
+    <div class="stage" id="stage"></div>
+  </div>
+  <p class="note">Проба 2.0 · замысел «центр — источник» · <code>dizajn/2026-11-30-krug-2-scenarii.md</code> · не страница сайта</p>
+</div>
+<div class="proj" id="proj" hidden></div>
+<script>
+const $ = id => document.getElementById(id);
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+const PARTS = ['Greeting', 'Sharing', 'Activity', 'Message'];
+const SPLIT = {10: [2, 4, 4, 0], 15: [2, 5, 5, 3], 20: [3, 7, 7, 3], 30: [5, 10, 10, 5]};
+const WHAT = ['How the class says good morning', 'One question — a few students answer', 'A short game for everyone, you too', 'A note the class reads together'];
+const HOWCH = ['Early in the year — a simple one. Sleepy class — a lively one. No time to prepare — nothing to bring.',
+  'One every child can answer in a sentence.', 'Sleepy class — a lively one. Restless class — a calm one.', 'K–2: find a word. 3–5: find the mistakes or vote.'];
+const ICON = [
+  '<svg viewBox="0 0 120 80"><ellipse cx="60" cy="40" rx="48" ry="28" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="5 5"/>' + [0,1,2,3,4,5,6,7].map(i => { const a = Math.PI / 2 + i * Math.PI / 4; return '<circle cx="' + (60 + 48 * Math.cos(a)).toFixed(1) + '" cy="' + (40 + 28 * Math.sin(a)).toFixed(1) + '" r="7" fill="currentColor"/>'; }).join('') + '</svg>',
+  '<svg viewBox="0 0 120 80"><path d="M20 12h80a8 8 0 0 1 8 8v32a8 8 0 0 1-8 8H50l-18 14v-14H20a8 8 0 0 1-8-8V20a8 8 0 0 1 8-8z" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="44" cy="36" r="4" fill="currentColor"/><circle cx="60" cy="36" r="4" fill="currentColor"/><circle cx="76" cy="36" r="4" fill="currentColor"/></svg>',
+  '<svg viewBox="0 0 120 80"><path d="M60 8l9 20 22 2-17 15 5 22-19-11-19 11 5-22-17-15 22-2z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>',
+  '<svg viewBox="0 0 120 80"><rect x="18" y="14" width="84" height="54" rx="6" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 18l40 28 40-28" fill="none" stroke="currentColor" stroke-width="3"/></svg>'];
+/* real content from morning-meeting-v1.html (greetings G, activities A, questions Q, run steps) */
+const DEF_RUN = [['Show it with one child first', 'Watch'], ['Say: “Now greet the next child to the right”', 'Each greets the next one by name, as on the board'], ['Wait until it comes back to you', 'The last child greets you']];
+const G = [
+  {n: 'Name relay', g: 'k2 35 68', e: 'calm', say: '“Good morning, ___!”', how: 'Greet the person on your right by name. Pass it around the circle until it comes back.'},
+  {n: 'Handshake menu', g: 'k2 35 68', e: 'any', say: 'Greet your neighbor by name — you pick how!', how: 'Go around the circle. Each person picks a greeting from the menu.', chips: ['Handshake', 'Wave', 'Elbow bump', 'Air high five'],
+    run: [['Show 4 ways: handshake, high five, elbow, wave', 'Watch, pick one'], ['Greet the child on your right by name, their way', 'That child greets you back by name'], ['Say: “Now greet the next child to the right”', 'Each greets the next child by name — a wave if they don’t want to touch']]},
+  {n: 'Mood wave', g: 'k2 35', e: 'any', say: 'Wave with a face that shows how you feel', how: 'The class waves back with the same face. Then it is the next person’s turn.'},
+  {n: 'Ball toss greeting', g: '35 68', e: 'lively', say: 'Say a name, toss the ball: “Good morning, ___!”', how: 'Everyone gets the ball once. No ball? Toss a pretend one.', need: 'a soft ball'},
+  {n: 'Pinky hello', g: 'k2', e: 'calm', say: 'Hook pinkies and say good morning', how: 'Greet both neighbors by name: the one on your left and the one on your right.'},
+  {n: 'Hello around the world', g: 'k2 35 68', e: 'any', say: '¡Hola, ___!', how: 'Hello in Spanish. Greet two classmates by name with today’s word.'}];
+const Q = {k2: ['What is your favorite animal, and why?', 'What makes you laugh?', 'What is your favorite color? What things are that color?', 'What is your favorite thing to do outside?'],
+  '35': ['What do you want to learn about?', 'What is your favorite food?', 'What small thing makes your day better?', 'If you could have any pet, what would it be?'],
+  '68': ['What song is stuck in your head this week?', 'What is one thing you are good at that nobody here knows?', 'What would you do with a free day?', 'Best snack for studying?']};
+const SHARE_RUN = [['Read the question aloud', 'Think quietly for ten seconds'], ['Call the first sharer — the board times the turn', 'That child answers; the rest listen'], ['After each: take one or two hands, then the next sharer', 'Listeners ask one question or give one kind comment']];
+const A = [
+  {n: 'Silent line-up', g: 'k2 35 68', e: 'lively', say: 'Line up by birthday month — no talking!', steps: ['Line up by birthday month.', 'No words: use fingers, nods and pointing.', 'Check it: say yours out loud down the line.']},
+  {n: 'Four corners', g: 'k2 35 68', e: 'lively', say: 'Best breakfast?', chips: ['Pancakes', 'Cereal', 'Eggs', 'Fruit'], steps: ['Each corner of the room is one answer.', 'Walk to the corner with your answer.', 'Talk with your corner: why did you pick it?']},
+  {n: 'This or that', g: 'k2 35 68', e: 'lively', say: 'Beach or mountains?', steps: ['Walk to the side of the room you pick.', 'Tell someone on your side why.']},
+  {n: 'Common thread', g: '35 68', e: 'calm', say: 'Find something your group has in common', steps: ['Make groups of four.', 'In 2 minutes, find one thing you ALL share — not clothes!', 'Each group tells the class its common thread.']}];
+const M = [
+  {n: 'Find a word', g: 'k2', icon: '◎', text: 'Good morning, friends!\nToday is Monday.\nWe can play. We can read.\nFind the word “can”.', run: [['Read the letter aloud, pointing to each word', 'Read along'], ['Ask: “Who can find the word can?”', 'Children come up and point'], ['Count them together', 'Say the number']]},
+  {n: 'Fill the blank', g: 'k2 35', icon: '___', text: 'Good morning, class!\nToday we start a new book.\nMy favorite part of school is ______.', run: [['Read the letter aloud', 'Read along'], ['Ask two or three children to fill the blank', 'Answer out loud'], ['Write one answer in', 'Read the full letter together']]},
+  {n: 'Find 2 mistakes', g: '35 68', icon: '✗', text: 'Good morning, mathematicians!\nWe will [practis|practice] fractions in [grups|groups].\nFind the 2 mistakes!', run: [['Read the letter aloud, pointing to each word', 'Read along'], ['Ask: “Who sees a mistake?”', 'Children come to the board and point'], ['Press Next — the board shows the fixes', 'Check: practis → practice, grups → groups']]},
+  {n: 'Class vote', g: 'k2 35 68', icon: '✋', text: 'Good morning, class!\nToday we vote:\nwhich book do we read next?\nFrog and Toad · Pete the Cat', run: [['Read the letter aloud', 'Read along'], ['Ask for hands for each book', 'Raise a hand once'], ['Count and say the winner', 'Cheer quietly']]}];
+const S = {who: '35', min: 20, pick: [0, 0, 0, 0], chose: [false, false, false, false], open: -1, roll: [0, 0, 0, 0]};
+const listFor = p => (p === 0 ? G : p === 2 ? A : p === 3 ? M : (Q[S.who] || []).map(t => ({n: t, say: t}))).filter(x => !x.g || x.g.split(' ').includes(S.who));
+const cur = p => { const L = listFor(p); return L[S.pick[p] % L.length]; };
+const on = p => SPLIT[S.min][p] > 0;
+function marked(t, teacher) { return t.replace(/\[([^|\]]*)\|([^\]]*)\]/g, (_, a, b) => teacher ? '<mark>' + a + '<small>' + b + '</small></mark>' : a); }
+function slideNode(p, big) {   /* what the class sees */
+  const x = cur(p), s = el('div', 'slide'); s.append(el('div', 'k', PARTS[p] + (p === 1 ? ' · Question of the day' : ' · ' + x.n)));
+  if (p === 3) { const pp = el('div', 'paper'); pp.innerHTML = marked(x.text.replace(/[<>&]/g, ''), !big); s.append(pp); return s; }
+  s.append(el('div', 'big', x.say));
+  if (x.chips) { const c = el('div', 'chips'); x.chips.forEach(t => c.append(el('span', '', t))); s.append(c); }
+  if (p === 0) s.append(el('div', 'sm', x.how));
+  if (p === 1) s.append(el('div', 'sm', 'Three share. Listeners: one question or one kind comment.'));
+  if (p === 2 && x.steps) s.append(el('div', 'sm', x.steps[0]));
+  return s;
+}
+function runOf(p) { const x = cur(p); return p === 0 ? (x.run || DEF_RUN) : p === 1 ? SHARE_RUN : p === 2 ? x.steps.map((t, i) => [i === 0 ? 'Say: “' + t + '”' : 'Say: “' + t + '”', t.replace(/^Say: /, '')]) : x.run; }
+function tags(x) { if (!x.e) return null; const t = el('span', 'tg'); t.append(el('span', '', x.e === 'lively' ? '⚡ Lively' : x.e === 'calm' ? '🌙 Calm' : '◦ Any mood'), el('span', '', x.need ? '📦 ' + x.need : '✓ Nothing to bring')); return t; }
+function segs() {
+  const g = $('sGrade'); g.textContent = ''; [['k2', 'K–2'], ['35', '3–5'], ['68', '6–8']].forEach(([k, l]) => { const b = el('button', '', l); b.setAttribute('aria-pressed', String(k === S.who)); b.onclick = () => { S.who = k; S.pick = [0, 0, 0, 0]; S.chose = [false, false, false, false]; render(); }; g.append(b); });
+  const m = $('sMin'); m.textContent = ''; [10, 15, 20, 30].forEach(v => { const b = el('button', '', v + ' min'); b.setAttribute('aria-pressed', String(v === S.min)); b.onclick = () => { S.min = v; render(); }; m.append(b); });
+}
+function overview() {
+  const st = $('stage'); st.textContent = '';
+  const h = el('div'); h.append(el('h2', '', 'Tomorrow’s morning meeting'), el('p', 'sub', 'Four parts in this order. Each is ready for your class — click one to change it or to see how to run it.'));
+  const t = el('div', 'tiles');
+  PARTS.forEach((nm, p) => {
+    const x = cur(p), b = el('button', 'tile' + (on(p) ? '' : ' off')); b.type = 'button';
+    const hd = el('div', 'hd'); hd.append(el('span', 'n', String(p + 1)), document.createTextNode(nm), el('span', 'min', on(p) ? SPLIT[S.min][p] + ' min' : 'skipped today'));
+    const pic = el('div', 'pic'); pic.innerHTML = ICON[p];
+    const mini = el('div', 'mini'); mini.append(pic, el('div', 'say', p === 3 ? x.n : x.say)); b.append(hd, mini, el('div', 'what', WHAT[p]));
+    b.append(el('div', 'st' + (S.chose[p] ? ' chose' : ''), !on(p) ? 'No time for it in ' + S.min + ' min' : S.chose[p] ? '✓ You chose it' : 'Suggested · ' + (p === 1 ? 'Question' : x.n)), el('span', 'open', 'Open →'));
+    b.onclick = () => { S.open = p; render(); }; t.append(b);
+  });
+  const f = el('div', 'foot'), go = el('button', 'go', '▶ Start the meeting'); go.onclick = startProj;
+  const n = S.chose.filter((c, i) => c && on(i)).length, tot = PARTS.filter((_, i) => on(i)).length;
+  const how = el('button', 'quiet', 'How a morning meeting works');
+  how.onclick = () => alert0('Every morning the class sits in a circle for 15–20 minutes: greet everyone by name, a few share, a short game together, read the note on the board.');
+  f.append(go, el('span', 'ready', n ? n + ' of ' + tot + ' chosen by you' : 'Ready as it is — or open a part'), how);
+  st.append(h, t, f);
+}
+function alert0(t) { const st = $('stage'), p = st.querySelector('.sub'); if (p) p.textContent = t; }
+function partView(p) {
+  const st = $('stage'); st.textContent = ''; const L = listFor(p), x = cur(p);
+  const bk = el('button', 'back', '← The whole meeting'); bk.onclick = () => { S.open = -1; render(); };
+  const w = el('div', 'part'), left = el('div'), right = el('div', 'pick');
+  left.append(slideNode(p, false));
+  const ol = el('ol', 'run'), hh = el('div', 'hd2'); hh.append(el('span'), el('span', '', 'You'), el('span', '', 'The class'));
+  runOf(p).forEach(([y, c], i) => { const li = el('li'); li.append(el('b', '', String(i + 1)), el('span', '', y), el('span', '', c)); ol.append(li); });
+  const rh = el('div'); rh.style.marginTop = '14px'; rh.append(el('div', 'hd2-t'), hh, ol); rh.firstChild.textContent = ''; left.append(el('h3', '', ''), rh);
+  left.querySelector('h3').outerHTML = '';
+  const lab = el('div', 'k'); lab.style.cssText = 'margin-top:16px;font:800 13px/1 var(--ft);letter-spacing:.06em;text-transform:uppercase'; lab.textContent = 'How to run it · ' + (on(p) ? SPLIT[S.min][p] : 0) + ' min'; left.insertBefore(lab, rh);
+  right.append(el('h3', '', ['Pick a greeting', 'Pick a question', 'Pick an activity', 'Pick the letter'][p]), el('p', 'how', HOWCH[p]));
+  const os = el('div', 'opts');
+  L.forEach((o, i) => { const b = el('button', 'opt'); b.type = 'button'; b.setAttribute('aria-pressed', String(i === S.pick[p] % L.length));
+    b.append(el('b', '', (p === 3 ? o.icon + '  ' : '') + o.n)); if (p !== 1) b.append(el('small', '', p === 3 ? o.text.split('\n').slice(1, 3).join(' ').replace(/\[([^|\]]*)\|[^\]]*\]/g, '$1') : o.say));
+    const tg = tags(o); if (tg) b.append(tg); b.onclick = () => { S.pick[p] = i; S.chose[p] = true; render(); }; os.append(b); });
+  const r = el('div', 'row'), d = el('button', 'btn', '🎲 Another'); d.onclick = () => { S.pick[p] = (S.pick[p] + 1) % L.length; S.chose[p] = true; render(); };
+  const ai = el('button', 'btn ai', '✨ Write a new one'); ai.title = 'Written for you on any topic — check it before class'; ai.onclick = () => { ai.textContent = '✨ (in the real page: a topic, then written for you)'; };
+  r.append(d, ai);
+  const use = el('button', 'go use', p < 3 ? '✓ Use this · next: ' + PARTS[p + 1] : '✓ Use this · back to the meeting');
+  use.onclick = () => { S.chose[p] = true; S.open = p < 3 ? p + 1 : -1; render(); };
+  right.append(os, r, use);
+  w.append(left, right); st.append(bk, w);
+}
+let pi = 0, left = 0, tmr = 0;
+function startProj() { pi = PARTS.findIndex((_, i) => on(i)); showProj(); }
+function showProj() {
+  const P = $('proj'); P.hidden = false; P.textContent = ''; clearInterval(tmr); left = SPLIT[S.min][pi] * 60;
+  const ph = el('div', 'ph'), dots = el('div', 'dots'); PARTS.forEach((_, i) => { if (on(i)) dots.append(el('i', i === pi ? 'on' : '')); });
+  const tm = el('span', 'tm'); ph.append(el('span', '', PARTS[pi]), dots, tm);
+  const s = slideNode(pi, true), body = el('div', 'body'); [...s.childNodes].forEach(c => { if (!c.classList.contains('k')) body.append(c); });
+  const pf = el('div', 'pf'), bk = el('button', '', '✕ Close'), nx = el('button', 'nx', nextIdx() < 0 ? 'Have a great day!' : 'Next: ' + PARTS[nextIdx()] + ' ›');
+  bk.onclick = closeProj; nx.onclick = () => { const n = nextIdx(); if (n < 0) closeProj(); else { pi = n; showProj(); } }; pf.append(bk, nx);
+  P.append(ph, body, pf);
+  const tick = () => { tm.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); if (left > 0) left--; }; tick(); tmr = setInterval(tick, 1000);
+}
+function nextIdx() { for (let i = pi + 1; i < 4; i++) if (on(i)) return i; return -1; }
+function closeProj() { clearInterval(tmr); $('proj').hidden = true; }
+document.addEventListener('keydown', e => { if ($('proj').hidden) return; if (e.key === 'Escape') closeProj(); if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); const n = nextIdx(); if (n >= 0) { pi = n; showProj(); } } });
+function render() { segs(); if (S.open < 0) overview(); else partView(S.open); }
+render();
+</script>
+</body>
+</html>

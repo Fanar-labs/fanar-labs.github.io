@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Как устроен стенд — схемами</title>
+<style>
+  :root { --bg:#0e1013; --panel:#16191e; --line:#2b313a; --ink:#dfe3e8; --dim:#8b939c;
+          --green:#5aa86a; --red:#d4574a; --blue:#4d8fd0; --gold:#e0b155; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .page { max-width:860px; margin:0 auto; padding:34px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 6px; font-weight:650; }
+  .sub { color:var(--dim); margin:0 0 34px; }
+  section { margin:0 0 40px; padding:0 0 34px; border-bottom:1px solid #1c2026; }
+  section:last-child { border:0; }
+  h2 { font-size:18px; margin:0 0 4px; font-weight:650; }
+  .lead { color:var(--dim); margin:0 0 16px; font-size:14px; }
+  figure { margin:0; background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:16px; overflow-x:auto; }
+  svg { display:block; max-width:100%; height:auto; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:14px; }
+  th { text-align:left; color:var(--dim); font-weight:600; font-size:12px; letter-spacing:.05em;
+       text-transform:uppercase; padding:7px 10px; border-bottom:1px solid var(--line); }
+  td { padding:8px 10px; border-bottom:1px solid #1c2026; vertical-align:top; }
+  td.k { color:var(--ink); font-weight:600; white-space:nowrap; }
+  .note { color:var(--dim); font-size:13px; margin-top:10px; }
+  text { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="page">
+
+<h1>Как устроен стенд</h1>
+<p class="sub">Каждая деталь — своей схемой. Читается без подготовки.</p>
+
+<!-- 1 -->
+<section>
+<h2>1. Один такт</h2>
+<p class="lead">Мир и существа ходят по очереди. Такт — один такой обмен, их бывает сотни тысяч.</p>
+<figure>
+<svg viewBox="0 0 800 250" role="img">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+      <path d="M0,0 L7,3.2 L0,6.4 z" fill="#8b939c"/>
+    </marker>
+  </defs>
+  <rect x="18" y="55" width="150" height="86" rx="6" fill="#1b2027" stroke="#3b444f"/>
+  <text x="93" y="88" fill="#dfe3e8" font-size="14" font-weight="600" text-anchor="middle">мир растит еду</text>
+  <text x="93" y="110" fill="#8b939c" font-size="12" text-anchor="middle">в каждой клетке</text>
+  <text x="93" y="126" fill="#8b939c" font-size="12" text-anchor="middle">её становится больше</text>
+
+  <path d="M175,98 L212,98" stroke="#8b939c" marker-end="url(#a)"/>
+
+  <rect x="218" y="40" width="160" height="116" rx="6" fill="#1b2027" stroke="#3b444f"/>
+  <text x="298" y="70" fill="#dfe3e8" font-size="14" font-weight="600" text-anchor="middle">каждый смотрит</text>
+  <text x="298" y="92" fill="#8b939c" font-size="12" text-anchor="middle">только вокруг себя,</text>
+  <text x="298" y="108" fill="#8b939c" font-size="12" text-anchor="middle">на шесть клеток —</text>
+  <text x="298" y="124" fill="#8b939c" font-size="12" text-anchor="middle">всего мира не видит</text>
+
+  <path d="M385,98 L422,98" stroke="#8b939c" marker-end="url(#a)"/>
+
+  <rect x="428" y="40" width="160" height="116" rx="6" fill="#1b2027" stroke="#3b444f"/>
+  <text x="508" y="70" fill="#dfe3e8" font-size="14" font-weight="600" text-anchor="middle">каждый решает</text>
+  <text x="508" y="92" fill="#8b939c" font-size="12" text-anchor="middle">сам, своей головой,</text>
+  <text x="508" y="108" fill="#8b939c" font-size="12" text-anchor="middle">одно из пяти дел</text>
+
+  <path d="M595,98 L632,98" stroke="#8b939c" marker-end="url(#a)"/>
+
+  <rect x="638" y="55" width="146" height="86" rx="6" fill="#1b2027" stroke="#3b444f"/>
+  <text x="711" y="88" fill="#dfe3e8" font-size="14" font-weight="600" text-anchor="middle">мир считает,</text>
+  <text x="711" y="110" fill="#dfe3e8" font-size="14" font-weight="600" text-anchor="middle">что вышло</text>
+  <text x="711" y="128" fill="#8b939c" font-size="12" text-anchor="middle">кто наелся, кто умер</text>
+
+  <path d="M711,150 L711,196 L93,196 L93,150" stroke="#8b939c" fill="none" marker-end="url(#a)"/>
+  <text x="400" y="216" fill="#8b939c" font-size="12" text-anchor="middle">и снова с начала</text>
+</svg>
+</figure>
+<p class="note">Главное: мир никогда не говорит существу, что делать. Он только считает, что получилось.</p>
+</section>
+
+<!-- 2 -->
+<section>
+<h2>2. Что существо знает о мире</h2>
+<p class="lead">Девять чисел. Больше ему не доступно ничего — ни карты, ни чужих мыслей.</p>
+<figure>
+<svg viewBox="0 0 800 330" role="img">
+  <circle cx="400" cy="165" r="88" fill="none" stroke="#2f3742" stroke-dasharray="4 5"/>
+  <text x="400" y="268" fill="#8b939c" font-size="12" text-anchor="middle">дальше этого круга — темнота</text>
+  <circle cx="400" cy="165" r="13" fill="#8d949c"/>
+  <text x="400" y="170" fill="#0e1013" font-size="11" font-weight="700" text-anchor="middle">я</text>
+
+  <g font-size="13" fill="#dfe3e8">
+    <text x="215" y="46" text-anchor="end">насколько мне плохо</text>
+    <text x="215" y="88" text-anchor="end">сколько еды прямо подо мной</text>
+    <text x="215" y="130" text-anchor="end">где лучшая еда рядом</text>
+    <text x="215" y="172" text-anchor="end">далеко ли до неё</text>
+    <text x="585" y="46">есть ли кто-то рядом</text>
+    <text x="585" y="88">он сильнее или слабее меня</text>
+    <text x="585" y="130">он моего рода или чужого</text>
+    <text x="585" y="172">он раньше отнимал у меня или давал</text>
+  </g>
+  <g stroke="#3b444f" fill="none">
+    <path d="M225,42 C320,42 350,120 388,155"/>
+    <path d="M225,84 C320,84 355,130 388,158"/>
+    <path d="M225,126 C320,126 358,140 387,161"/>
+    <path d="M225,168 C310,168 350,166 386,165"/>
+    <path d="M575,42 C480,42 450,120 412,155"/>
+    <path d="M575,84 C480,84 445,130 412,158"/>
+    <path d="M575,126 C480,126 442,140 413,161"/>
+    <path d="M575,168 C490,168 450,166 414,165"/>
+  </g>
+  <text x="400" y="306" fill="#8b939c" font-size="12" text-anchor="middle">девятое число — постоянная единица, она нужна самой сети</text>
+</svg>
+</figure>
+<p class="note">Обрати внимание на последнее: существо помнит конкретных других. Не «людей вообще», а вот этого.</p>
+</section>
+
+<!-- 3 -->
+<section>
+<h2>3. Голова</h2>
+<p class="lead">176 чисел. Они превращают то, что видно, в то, что делается.</p>
+<figure>
+<svg viewBox="0 0 800 330" role="img">
+  <text x="95" y="26" fill="#8b939c" font-size="12" text-anchor="middle">12 входов</text>
+  <text x="95" y="44" fill="#5f6771" font-size="11" text-anchor="middle">9 видно + 3 своя память</text>
+  <text x="400" y="26" fill="#8b939c" font-size="12" text-anchor="middle">8 узлов посередине</text>
+  <text x="705" y="26" fill="#8b939c" font-size="12" text-anchor="middle">8 выходов</text>
+  <text x="705" y="44" fill="#5f6771" font-size="11" text-anchor="middle">5 дел + 3 новая память</text>
+
+  <g id="lines" stroke="#2b323b" stroke-width=".6" opacity=".8">
+    <path d="M110,70 L385,90 M110,70 L385,130 M110,70 L385,170 M110,70 L385,210 M110,70 L385,250"/>
+    <path d="M110,110 L385,90 M110,110 L385,130 M110,110 L385,170 M110,110 L385,210 M110,110 L385,250"/>
+    <path d="M110,150 L385,90 M110,150 L385,130 M110,150 L385,170 M110,150 L385,210 M110,150 L385,250"/>
+    <path d="M110,190 L385,90 M110,190 L385,130 M110,190 L385,170 M110,190 L385,210 M110,190 L385,250"/>
+    <path d="M110,230 L385,90 M110,230 L385,130 M110,230 L385,170 M110,230 L385,210 M110,230 L385,250"/>
+    <path d="M110,270 L385,130 M110,270 L385,170 M110,270 L385,210 M110,270 L385,250"/>
+    <path d="M415,90 L690,80 M415,90 L690,120 M415,90 L690,160 M415,90 L690,200 M415,90 L690,240"/>
+    <path d="M415,130 L690,80 M415,130 L690,120 M415,130 L690,160 M415,130 L690,200 M415,130 L690,240"/>
+    <path d="M415,170 L690,80 M415,170 L690,120 M415,170 L690,160 M415,170 L690,200 M415,170 L690,240"/>
+    <path d="M415,210 L690,80 M415,210 L690,120 M415,210 L690,160 M415,210 L690,200 M415,210 L690,240"/>
+    <path d="M415,250 L690,80 M415,250 L690,120 M415,250 L690,160 M415,250 L690,200 M415,250 L690,240"/>
+  </g>
+  <g fill="#6f7883">
+    <circle cx="100" cy="70" r="7"/><circle cx="100" cy="110" r="7"/><circle cx="100" cy="150" r="7"/>
+    <circle cx="100" cy="190" r="7"/><circle cx="100" cy="230" r="7"/>
+    <circle cx="100" cy="270" r="7" fill="#4d8fd0"/>
+  </g>
+  <g fill="#8b939c">
+    <circle cx="400" cy="90" r="9"/><circle cx="400" cy="130" r="9"/><circle cx="400" cy="170" r="9"/>
+    <circle cx="400" cy="210" r="9"/><circle cx="400" cy="250" r="9"/>
+  </g>
+  <g fill="#6f7883">
+    <circle cx="700" cy="80" r="7"/><circle cx="700" cy="120" r="7"/><circle cx="700" cy="160" r="7"/>
+    <circle cx="700" cy="200" r="7"/>
+    <circle cx="700" cy="240" r="7" fill="#4d8fd0"/>
+  </g>
+  <text x="746" y="84" fill="#8b939c" font-size="11">дела</text>
+  <text x="746" y="244" fill="#4d8fd0" font-size="11">память</text>
+  <text x="60" y="274" fill="#4d8fd0" font-size="11" text-anchor="end">память</text>
+
+  <rect x="240" y="286" width="320" height="32" rx="5" fill="#1b2027" stroke="#3b444f"/>
+  <text x="400" y="307" fill="#dfe3e8" font-size="13" text-anchor="middle">делается то дело, чьё число вышло больше всех</text>
+</svg>
+</figure>
+<p class="note">Каждая линия — одно число. Их 176. При рождении все взяты наугад.</p>
+</section>
+
+<!-- 4 -->
+<section>
+<h2>4. Пять дел</h2>
+<p class="lead">Всё, что вообще можно сделать в этом мире.</p>
+<table>
+<thead><tr><th>дело</th><th>что тратит</th><th>что даёт</th></tr></thead>
+<tbody>
+<tr><td class="k">идти к еде</td><td>чуть больше сил, чем стоять</td><td>приближает к клетке, где еды больше</td></tr>
+<tr><td class="k">есть</td><td>ничего</td><td>сытость из клетки под собой</td></tr>
+<tr><td class="k">отнять</td><td>немного сил на попытку</td><td>часть сытости соседа, если одолел</td></tr>
+<tr><td class="k">отдать</td><td>часть своей сытости</td><td>ничего — соседу становится лучше</td></tr>
+<tr><td class="k">замереть</td><td>меньше обычного</td><td>переждать</td></tr>
+</tbody>
+</table>
+<p class="note">Нигде не сказано, когда что выбирать. Это и есть весь фокус.</p>
+</section>
+
+<!-- 5 -->
+<section>
+<h2>5. Две памяти</h2>
+<p class="lead">Одна умирает вместе с существом, другая живёт дальше.</p>
+<figure>
+<svg viewBox="0 0 800 230" role="img">
+  <rect x="30" y="30" width="340" height="170" rx="7" fill="#1b2027" stroke="#3b444f"/>
+  <text x="200" y="58" fill="#dfe3e8" font-size="14" font-weight="600" text-anchor="middle">пока живёт</text>
+  <text x="200" y="88" fill="#8b939c" font-size="13" text-anchor="middle">три числа настроения,</text>
+  <text x="200" y="108" fill="#8b939c" font-size="13" text-anchor="middle">которые оно пишет себе само</text>
+  <text x="200" y="136" fill="#8b939c" font-size="13" text-anchor="middle">список до восьми знакомых:</text>
+  <text x="200" y="156" fill="#d4574a" font-size="13" text-anchor="middle">этот у меня отнимал</text>
+  <text x="200" y="176" fill="#4d8fd0" font-size="13" text-anchor="middle">этот мне давал</text>
+
+  <rect x="430" y="30" width="340" height="170" rx="7" fill="#1b2027" stroke="#3b444f"/>
+  <text x="600" y="58" fill="#dfe3e8" font-size="14" font-weight="600" text-anchor="middle">переходит детям</text>
+  <text x="600" y="88" fill="#8b939c" font-size="13" text-anchor="middle">те самые 176 чисел головы</text>
+  <text x="600" y="112" fill="#8b939c" font-size="13" text-anchor="middle">ребёнок получает их копию,</text>
+  <text x="600" y="132" fill="#8b939c" font-size="13" text-anchor="middle">слегка перевранную</text>
+  <text x="600" y="166" fill="#5f6771" font-size="12" text-anchor="middle">знакомств не наследует —</text>
+  <text x="600" y="184" fill="#5f6771" font-size="12" text-anchor="middle">лица родителя ему незнакомы</text>
+
+  <text x="200" y="222" fill="#d4574a" font-size="12" text-anchor="middle">стирается смертью</text>
+  <text x="600" y="222" fill="#5aa86a" font-size="12" text-anchor="middle">остаётся в мире</text>
+</svg>
+</figure>
+<p class="note">Внутри жизни голова не меняется совсем. Существо не учится на своём опыте — только помнит и держит настроение.</p>
+</section>
+
+<!-- 6 -->
+<section>
+<h2>6. Откуда берётся поведение, если его никто не писал</h2>
+<p class="lead">Круг, который крутится сам. Это не обучение — учителя нет.</p>
+<figure>
+<svg viewBox="0 0 800 300" role="img">
+  <defs><marker id="b" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+    <path d="M0,0 L7,3.2 L0,6.4 z" fill="#8b939c"/></marker></defs>
+
+  <rect x="40" y="40" width="180" height="74" rx="6" fill="#1b2027" stroke="#3b444f"/>
+  <text x="130" y="70" fill="#dfe3e8" font-size="13" font-weight="600" text-anchor="middle">176 чисел наугад</text>
+  <text x="130" y="92" fill="#8b939c" font-size="12" text-anchor="middle">поведение бессмысленное</text>
+
+  <path d="M228,77 L292,77" stroke="#8b939c" marker-end="url(#b)"/>
+
+  <rect x="300" y="40" width="200" height="74" rx="6" fill="#1b2027" stroke="#3b444f"/>
+  <text x="400" y="70" fill="#dfe3e8" font-size="13" font-weight="600" text-anchor="middle">почти все умирают</text>
+  <text x="400" y="92" fill="#8b939c" font-size="12" text-anchor="middle">кому-то случайно повезло</text>
+
+  <path d="M508,77 L572,77" stroke="#8b939c" marker-end="url(#b)"/>
+
+  <rect x="580" y="40" width="180" height="74" rx="6" fill="#1b2027" stroke="#3b444f"/>
+  <text x="670" y="70" fill="#dfe3e8" font-size="13" font-weight="600" text-anchor="middle">везучий делится</text>
+  <text x="670" y="92" fill="#8b939c" font-size="12" text-anchor="middle">пополам, и даёт ребёнка</text>
+
+  <path d="M670,122 L670,168 L130,168 L130,124" stroke="#8b939c" fill="none" marker-end="url(#b)"/>
+  <text x="400" y="188" fill="#8b939c" font-size="12" text-anchor="middle">у ребёнка те же числа, но чуть-чуть другие</text>
+
+  <rect x="150" y="212" width="500" height="62" rx="6" fill="#191d23" stroke="#39424c"/>
+  <text x="400" y="238" fill="#e0b155" font-size="13" font-weight="600" text-anchor="middle">через сотни поколений остаются те повадки,</text>
+  <text x="400" y="258" fill="#e0b155" font-size="13" font-weight="600" text-anchor="middle">которые дожили до детей</text>
+</svg>
+</figure>
+<table>
+<thead><tr><th></th><th>кто подсказывает</th><th>кто ставит цель</th></tr></thead>
+<tbody>
+<tr><td class="k">обычная нейросеть учится</td><td>ошибка: «этот вес левее на столько-то»</td><td>человек</td></tr>
+<tr><td class="k">наши существа</td><td>никто, числа меняются вслепую</td><td>никто</td></tr>
+</tbody>
+</table>
+<p class="note">Мы сказали им только, что смертельно. Что хорошо — не сказали.</p>
+</section>
+
+<!-- 7 -->
+<section>
+<h2>7. Ручки, которые у нас есть</h2>
+<p class="lead">Влезать в голову существу нельзя. Крутить можно только мир.</p>
+<table>
+<thead><tr><th>ручка</th><th>что меняет</th><th>что вышло на деле</th></tr></thead>
+<tbody>
+<tr><td class="k">изобилие</td><td>как быстро растёт еда</td><td>сильно меняет население, на нравы влияет слабо</td></tr>
+<tr><td class="k">подвижность</td><td>длина шага за такт</td><td>самая сильная ручка: 5% мирных против 88%</td></tr>
+<tr><td class="k">длина прогона</td><td>сколько поколений успеет смениться</td><td>на 60 поколениях мир мирный, на 400 — хищный</td></tr>
+<tr><td class="k">зерно случайности</td><td>с чего всё началось</td><td>иногда решает больше, чем все правила вместе</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- 8 -->
+<section>
+<h2>8. Как мы считаем, кто мирный</h2>
+<p class="lead">Дважды ошиблись здесь, поэтому схема воронки.</p>
+<figure>
+<svg viewBox="0 0 800 260" role="img">
+  <defs><marker id="v" markerWidth="9" markerHeight="9" refX="7" refY="3.2" orient="auto">
+    <path d="M0,0 L7,3.2 L0,6.4 z" fill="#8b939c"/></marker></defs>
+  <rect x="120" y="24" width="560" height="44" rx="5" fill="#1b2027" stroke="#3b444f"/>
+  <text x="400" y="52" fill="#dfe3e8" font-size="13" text-anchor="middle">все умершие — среди них «не отнял» показывал 11%</text>
+
+  <path d="M400,72 L400,92" stroke="#8b939c" marker-end="url(#v)"/>
+  <text x="694" y="88" fill="#d4574a" font-size="12" text-anchor="end">вычли младенцев</text>
+
+  <rect x="200" y="96" width="400" height="44" rx="5" fill="#1b2027" stroke="#3b444f"/>
+  <text x="400" y="124" fill="#dfe3e8" font-size="13" text-anchor="middle">прожившие дольше 300 тактов</text>
+
+  <path d="M400,144 L400,164" stroke="#8b939c" marker-end="url(#v)"/>
+  <text x="694" y="160" fill="#d4574a" font-size="12" text-anchor="end">вычли одиноких</text>
+
+  <rect x="260" y="168" width="280" height="44" rx="5" fill="#191d23" stroke="#e0b155"/>
+  <text x="400" y="196" fill="#e0b155" font-size="13" font-weight="600" text-anchor="middle">и встречавшие других не меньше 50 раз</text>
+
+  <text x="400" y="238" fill="#8b939c" font-size="13" text-anchor="middle">только у этих «не отнял» значит «не стал», а не «не пришлось»</text>
+</svg>
+</figure>
+</section>
+
+</div>
+</body>
+</html>

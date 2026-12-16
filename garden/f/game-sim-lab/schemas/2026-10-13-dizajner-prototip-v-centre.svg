@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C98A1E"/></marker></defs>
+  <rect width="1400" height="900" fill="#FBF9F4"/>
+  <text x="30" y="42" font-size="24" font-weight="700" fill="#222">Прототип в центре — скелет вкладки «Игра» (на бумаге, до сборки)</text>
+  <text x="30" y="68" font-size="14.5" fill="#555">Потыкал → «Сгенерировать» → сыграл → сказал впечатление → снова. Каждая версия помнит, из чего сделана; журнал пишется сам.</text>
+
+  <rect x="30" y="84" width="1340" height="590" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1.5"/>
+  <rect x="30" y="84" width="1340" height="44" rx="12" fill="#F3EFE6"/>
+  <text x="48" y="112" font-size="14" font-weight="700" fill="#222">Гейм-дизайнер</text>
+  <rect x="180" y="96" width="210" height="22" rx="5" fill="#fff" stroke="#CFC8BA"/><text x="190" y="112" font-size="12" fill="#333">Плотина · v3</text>
+  <text x="420" y="112" font-size="12.5" fill="#222" font-weight="700">Игра</text><text x="470" y="112" font-size="12.5" fill="#777">Связи</text><text x="520" y="112" font-size="12.5" fill="#777">Каталог</text><text x="582" y="112" font-size="12.5" fill="#777">Версии</text>
+
+  <!-- ЛЕВО: комбинация -->
+  <rect x="42" y="140" width="290" height="522" rx="9" fill="#F7F4EE" stroke="#E2DCCF"/>
+  <text x="56" y="164" font-size="11" font-weight="700" fill="#888" letter-spacing="1">КОМБИНАЦИЯ — ТЫКАЙТЕ</text>
+  <text x="56" y="190" font-size="12" font-weight="700" fill="#555">тема</text>
+  <rect x="56" y="198" width="226" height="26" rx="13" fill="#fff" stroke="#C98A1E"/><text x="68" y="216" font-size="12" fill="#222">Delay the inevitable</text>
+  <rect x="288" y="198" width="30" height="26" rx="13" fill="#fff" stroke="#CFC8BA"/><text x="296" y="216" font-size="13" fill="#555">↻</text>
+  <text x="56" y="248" font-size="12" font-weight="700" fill="#555">что почувствовать · MDA</text>
+  <g font-size="11.5">
+    <rect x="56" y="256" width="66" height="22" rx="11" fill="#7A5BA6"/><text x="64" y="271" fill="#fff">challenge</text>
+    <rect x="128" y="256" width="62" height="22" rx="11" fill="#fff" stroke="#D5C8E3"/><text x="136" y="271" fill="#777">narrative</text>
+    <rect x="196" y="256" width="70" height="22" rx="11" fill="#fff" stroke="#D5C8E3"/><text x="204" y="271" fill="#777">discovery</text>
+    <text x="272" y="271" fill="#999">…</text>
+  </g>
+  <text x="56" y="304" font-size="12" font-weight="700" fill="#555">приёмы · pattern</text>
+  <g font-size="11.5">
+    <rect x="56" y="312" width="70" height="22" rx="6" fill="#F4F7EF" stroke="#4d6b3c"/><text x="64" y="327" fill="#222">Tension ×</text>
+    <rect x="132" y="312" width="60" height="22" rx="6" fill="#F4F7EF" stroke="#4d6b3c"/><text x="140" y="327" fill="#222">Survive ×</text>
+    <rect x="198" y="312" width="58" height="22" rx="6" fill="#F4F7EF" stroke="#C98A1E" stroke-width="2"/><text x="206" y="327" fill="#222">Lives ×</text>
+    <rect x="262" y="312" width="24" height="22" rx="6" fill="#fff" stroke="#4A6FA5" stroke-dasharray="3 2"/><text x="270" y="327" fill="#4A6FA5">+</text>
+  </g>
+  <text x="56" y="352" font-size="11" fill="#C98A1E">Lives — добавлен после v3</text>
+  <text x="56" y="380" font-size="12" font-weight="700" fill="#555">главное действие · core mechanic</text>
+  <rect x="56" y="388" width="262" height="58" rx="6" fill="#fff" stroke="#CFC8BA"/>
+  <text x="66" y="406" font-size="11.5" fill="#333">латаю трещины в плотине,</text><text x="66" y="421" font-size="11.5" fill="#333">пока вода не прорвалась</text>
+  <text x="66" y="438" font-size="10.5" fill="#999">можно пусто — Клод предложит и впишет</text>
+  <text x="56" y="474" font-size="12" fill="#4A6FA5">▸ подробный замысел — 9 шагов</text>
+  <text x="56" y="496" font-size="11" fill="#888">(для глубокой работы; для «потыкать»</text><text x="56" y="511" font-size="11" fill="#888">хватает того, что выше)</text>
+  <text x="56" y="560" font-size="11.5" fill="#555">Подсказки при наведении — как сейчас.</text>
+  <text x="56" y="578" font-size="11.5" fill="#555">Вкладка «Каталог» — все 623, «+» сюда.</text>
+
+  <!-- ЦЕНТР: прототип -->
+  <rect x="344" y="140" width="690" height="522" rx="9" fill="#0b1020"/>
+  <rect x="344" y="140" width="690" height="34" rx="9" fill="#151b2b"/>
+  <text x="358" y="162" font-size="12" fill="#dfe3ea">v3 ▾</text>
+  <text x="396" y="162" font-size="11.5" fill="#8f9ab0">из чего: Delay the inevitable · challenge · Tension · Survive · «латаю трещины…»</text>
+  <text x="689" y="330" font-size="16" fill="#5b6478" text-anchor="middle">экран прототипа — играете здесь</text>
+  <text x="689" y="352" font-size="12" fill="#5b6478" text-anchor="middle">(версия всегда видна целиком, остальное — вокруг неё)</text>
+  <rect x="356" y="560" width="666" height="30" rx="6" fill="#151b2b"/>
+  <text x="368" y="580" font-size="12" fill="#9fb3d1">ручки ▾  частота трещин · запас заплат · рост · течь</text>
+  <rect x="356" y="600" width="666" height="50" rx="8" fill="#C98A1E"/>
+  <text x="689" y="623" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">⚡ Сгенерировать прототип v4</text>
+  <text x="689" y="641" font-size="12" fill="#fff8ea" text-anchor="middle">изменено с v3: + Lives · учтено впечатление «скучно в начале»</text>
+
+  <!-- ПРАВО: журнал -->
+  <rect x="1046" y="140" width="312" height="522" rx="9" fill="#F7F4EE" stroke="#E2DCCF"/>
+  <text x="1060" y="164" font-size="11" font-weight="700" fill="#888" letter-spacing="1">ЖУРНАЛ ПРОТОТИПА — ПИШЕТСЯ САМ</text>
+  <g font-size="11.5">
+    <rect x="1058" y="176" width="288" height="56" rx="7" fill="#fff" stroke="#C98A1E"/>
+    <text x="1068" y="193" fill="#8a5d10" font-weight="700">v1 · собран · 37 с</text>
+    <text x="1068" y="209" fill="#333">тема Delay the inevitable · Tension</text>
+    <text x="1068" y="224" fill="#666">Клод: плотина, трещины, заплаты тают</text>
+    <rect x="1104" y="240" width="242" height="38" rx="7" fill="#e7eef8"/>
+    <text x="1114" y="256" fill="#555">вы · впечатление от v1</text><text x="1114" y="271" fill="#222">латать приятно, в начале скучно</text>
+    <rect x="1058" y="286" width="288" height="56" rx="7" fill="#fff" stroke="#C98A1E"/>
+    <text x="1068" y="303" fill="#8a5d10" font-weight="700">v2 · собран · 30 с</text>
+    <text x="1068" y="319" fill="#333">изменено: учтено «скучно в начале»</text>
+    <text x="1068" y="334" fill="#666">Клод: трещины с первых секунд</text>
+    <rect x="1058" y="350" width="288" height="40" rx="7" fill="#fff" stroke="#E2DCCF"/>
+    <text x="1068" y="366" fill="#8a5d10" font-weight="700">v3 · собран · тема → Delay…</text><text x="1068" y="381" fill="#666">…</text>
+    <rect x="1104" y="398" width="242" height="38" rx="7" fill="#e7eef8"/>
+    <text x="1114" y="414" fill="#555">вы · вопрос</text><text x="1114" y="429" fill="#222">почему напряжение слабое?</text>
+    <rect x="1058" y="444" width="288" height="40" rx="7" fill="#fff" stroke="#E2DCCF"/>
+    <text x="1068" y="460" fill="#555">Клод: мало потерь — Lives даст…</text><text x="1068" y="475" fill="#999">ответ без новой версии</text>
+  </g>
+  <rect x="1058" y="560" width="288" height="56" rx="7" fill="#fff" stroke="#CFC8BA"/>
+  <text x="1068" y="580" font-size="11.5" fill="#999">впечатление от v3 — или вопрос</text>
+  <text x="1068" y="598" font-size="10.5" fill="#bbb">уйдёт в журнал; учтётся в следующей генерации</text>
+  <rect x="1058" y="624" width="120" height="26" rx="6" fill="#4A6FA5"/><text x="1070" y="641" font-size="12" fill="#fff">Записать</text>
+
+  <path d="M330 320 C 345 330, 352 600, 352 610" stroke="#C98A1E" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+  <path d="M1056 600 C 1040 610, 1036 618, 1024 622" stroke="#C98A1E" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+
+  <!-- сценарий -->
+  <text x="30" y="708" font-size="15" font-weight="700" fill="#222">Сценарий — ваши слова по шагам</text>
+  <g font-size="13" fill="#333">
+    <text x="30" y="734">1. «Ткнуть раз-два»: тема, чувство, пара pattern слева. Главное действие можно не писать — Клод предложит и впишет его в замысел.</text>
+    <text x="30" y="756">2. «⚡ Сгенерировать» — через ~30 с в центре v1. В журнале сама появляется запись: из чего собрано и что Клод получил.</text>
+    <text x="30" y="778">3. Играете, крутите ручки. Впечатление — в поле справа: уходит в журнал и привязано к версии.</text>
+    <text x="30" y="800">4. Меняете тему или добавляете pattern — кнопка сама пишет «изменено с v1: …». Снова «Сгенерировать» → v2 учитывает и изменения, и впечатление.</text>
+    <text x="30" y="822">5. Вопрос («почему напряжение слабое?») — тоже в поле справа; Клод отвечает в журнале без новой версии.</text>
+    <text x="30" y="844">6. Каждая версия хранит свою комбинацию (vN/zamysel.json) — видно, из чего она сделана; к любой можно вернуться.</text>
+  </g>
+  <text x="30" y="880" font-size="12" fill="#888">Роль чата — журнал прототипа: что собрано и из чего, ваши впечатления, вопросы. Отдельного «чата ради чата» нет.</text>
+</svg>

@@ -1,0 +1,21 @@
+/* v7.46 — the facts as small live schemes: a lesson bar, a class of dots, two circles of a survey */
+.hon45-facts .w46{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.w46-pick{display:flex;flex-wrap:wrap;gap:6px}
+.w46-pick button{font:600 13.5px/1.2 Inter,system-ui,sans-serif;color:var(--ink,#16201c);background:#fffdf7;border:1.5px solid rgba(22,32,28,.14);border-radius:999px;padding:5px 12px;cursor:pointer}
+.w46-pick button.on{background:#16201c;border-color:#16201c;color:#fff}
+.w46-bar{height:12px;border-radius:6px;background:#dfe9e2;overflow:hidden}
+.w46-bar i{display:block;height:100%;width:29%;background:#d9692c}
+.w46-out{margin:0;color:var(--ink,#16201c);font-size:14.5px}
+.w46-out .w46-n,.w46-out .w46-k{font-weight:800}
+.w46-dots{display:grid;grid-template-columns:repeat(15,14px);gap:5px}
+.w46-dots i{width:14px;height:14px;border-radius:50%;background:#dcd6ca;transition:background .3s}
+.w46-dots i.y{background:#1f7a4d}
+.w46-ven{position:relative;height:84px;width:310px;max-width:100%}
+.w46-ven i{position:absolute;top:4px;width:140px;height:76px;border-radius:50%;display:flex;align-items:center;font:600 12.5px/1 Inter,system-ui,sans-serif;font-style:normal;color:var(--ink,#16201c);transition:left .6s cubic-bezier(.4,0,.2,1)}
+.w46-ven .t{left:0;justify-content:flex-start;padding-left:14px;box-sizing:border-box;background:rgba(217,105,44,.16);border:2px solid #d9692c}
+.w46-ven .s{left:170px;justify-content:flex-end;padding-right:14px;box-sizing:border-box;background:rgba(31,122,77,.14);border:2px solid #1f7a4d}
+.w46-ven.met .t{left:40px}.w46-ven.met .s{left:110px}
+.w46-ven .w46-n{position:absolute;left:145px;top:42px;transform:translate(-50%,-50%);font:800 22px/1 var(--f-display);color:var(--ink,#16201c);opacity:0;transition:opacity .3s}
+.w46-ven.met .w46-n{opacity:1}
+.hon45-cmp tr.best td{font-size:14.5px}
+@media (prefers-reduced-motion: reduce){.w46-dots i,.w46-ven i,.w46-ven .w46-n{transition:none}}

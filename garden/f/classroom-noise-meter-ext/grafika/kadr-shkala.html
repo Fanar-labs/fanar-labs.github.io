@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- kadr-shkala — первый кадр стора вокруг шкалы (слово автора 11.12: «не хватает акцента на шкале… суть… при преодолении порогового значения…
+     4 дракона… кринж… упростим»). Одна шкала и одна черта на весь кадр: выше черты — громко, дракон проснулся; ниже — тихо, спит. 1280×800 -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><link rel="stylesheet" href="obshchee.css">
+<style>
+  body{width:1280px;height:800px;position:relative}
+  .cap{position:absolute;left:0;right:0;top:32px;text-align:center;font-size:58px}
+  .dom,.ram{position:absolute;left:50px;top:130px;width:1180px;height:624px;border-radius:22px}.dom{overflow:hidden}
+  .half{position:absolute;left:0;right:0;height:312px;overflow:hidden}.up{top:0;background:#fbd6bb}.dn{bottom:0;background:#d8eed8}
+  .half img{position:absolute;left:392px;width:900px;height:506.25px}
+  .up img{top:-106px}.dn img{top:-95px}
+  .tag{position:absolute;left:262px;font:800 48px/1 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-1px;white-space:nowrap}
+  .up .tag{top:36px;color:var(--d)}.dn .tag{bottom:44px;color:var(--ok)}
+  /* шкала — как в продукте: дорожка, столбик, черта с белой каймой; только крупно */
+  .bar{position:absolute;left:92px;top:30px;bottom:30px;width:104px;border-radius:99px;background:rgba(15,56,45,.24);overflow:hidden;box-shadow:0 0 0 6px #fff,0 4px 16px rgba(60,40,0,.28)}
+  .g,.o{position:absolute;left:0;right:0}.g{bottom:0;top:50%;background:#2f9e43}.o{bottom:50%;height:166px;background:#ea6f1f}
+  .line{position:absolute;left:0;right:0;top:305px;height:14px;background:var(--ink);box-shadow:0 0 0 3px #fff}
+  .knob{position:absolute;left:54px;top:283px;height:58px;padding:0 26px;border-radius:14px;background:var(--ink);box-shadow:0 0 0 4px #fff;color:#fff;font:800 33px/56px 'Bricolage Grotesque',system-ui,sans-serif;white-space:nowrap}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+  <div class="cap">Class too loud? <em>The dragon wakes up</em></div>
+  <div class="ram shot"></div>
+  <div class="dom">
+    <div class="half up"><img src="syroe/6-drakon-shumno.png"><div class="tag">Too loud</div></div>
+    <div class="half dn"><img src="syroe/6-drakon-tiho.png"><div class="tag">Quiet</div></div>
+    <div class="line"></div>
+    <div class="bar"><div class="g"></div><div class="o"></div></div>
+    <div class="knob">Noise level</div>
+  </div>
+</body></html>

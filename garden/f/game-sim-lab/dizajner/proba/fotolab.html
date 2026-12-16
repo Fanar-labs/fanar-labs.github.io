@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Darkroom mock</title>
+<style>
+:root{--paper:#FBF9F4;--line:#E2DCCF;--ink:#1f1d1a;--soft:#6f6a60;--blue:#3f6fb5;--gold:#d9a420;--goldbg:#fbf3dc;--green:#2f6b3a;--grey:#8d877b;--safe:#c2410c;--safebg:#fff5ec;--film:#26221e}
+*{box-sizing:border-box}
+html,body{background:var(--paper)}
+body{margin:0;color:var(--ink);font:14px/1.45 -apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+button,input,textarea{font:inherit;color:inherit}
+.gid{background:#fff8e6;border-bottom:1px solid #ecd9a6;padding:7px 16px;font-size:13px;color:#5b4a1a}
+.gid b{color:#3b2f0e}
+header{display:flex;align-items:center;gap:18px;padding:8px 16px 6px;flex-wrap:wrap}
+h1{font-size:19px;margin:0}
+.ver{font-size:12px;color:var(--soft)}
+.stages{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--soft)}
+.stages .st{padding:2px 9px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.stages .st.on{border-color:var(--ink);color:var(--ink);font-weight:700}
+.ref{margin-left:auto;max-width:540px;border:1.5px dashed var(--gold);background:var(--goldbg);border-radius:10px;padding:6px 12px;font-size:13px;color:#6a4f0c}
+.ref.on{border-style:solid}
+.ref b{color:#4d3907}
+.contact{margin:0 16px 8px;background:var(--film);border-radius:6px;padding:12px 10px;position:relative;display:flex;align-items:center;overflow-x:auto}
+.contact::before,.contact::after{content:"";position:absolute;left:8px;right:8px;height:6px;background:repeating-linear-gradient(90deg,#d8d0c2 0 9px,transparent 9px 22px);opacity:.5;border-radius:2px;pointer-events:none}
+.contact::before{top:4px}.contact::after{bottom:4px}
+.clab{flex:0 0 auto;color:#cfc6b6;font-size:10px;letter-spacing:.1em;writing-mode:vertical-rl;transform:rotate(180deg);margin-right:8px;text-transform:uppercase;cursor:help}
+.frame{flex:0 0 auto;width:178px;min-height:50px;background:#ece6da;border:2px solid #ece6da;border-radius:3px;padding:5px 8px;cursor:pointer;text-align:left;font-size:12px;color:#2b2722;display:block}
+.frame .fv{display:flex;align-items:center;gap:6px;font-weight:800;font-size:15px}
+.frame .fq{display:block;color:#5d574c;line-height:1.25;margin-top:2px;max-height:31px;overflow:hidden}
+.frame.table{border-color:var(--safe);box-shadow:0 0 0 2px #f6c9a8}
+.frame.view{outline:2px solid #fff;outline-offset:2px}
+.frame.ghost{background:transparent;border:2px dashed #8f877a;color:#cfc6b6;cursor:default}
+.frame.ghost .fq{color:#a79f91}
+.frame.more{background:transparent;border:2px dashed #5f584e;color:#a79f91;cursor:help;width:132px}
+.tag{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--safe);margin-left:auto}
+.link2{flex:0 0 auto;color:#e9e1d3;font-size:11px;padding:0 7px;width:118px;text-align:center;line-height:1.2}
+.link2 .ar{display:block;font-size:16px;color:#bdb4a5}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid #b9b2a4;background:#fff;flex:0 0 auto}
+.dot.yes{background:var(--green);border-color:var(--green)}.dot.no{background:var(--grey);border-color:var(--grey)}
+.dot.partly{background:linear-gradient(90deg,var(--gold) 50%,#fff 50%);border-color:var(--gold)}
+.star{color:var(--gold)}
+main{display:grid;grid-template-columns:700px minmax(420px,1fr);gap:16px;padding:0 16px 20px;align-items:start}
+.gbar{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft);margin-bottom:4px;min-height:24px}
+.gbar b{color:var(--ink)}
+.gbar .sp{flex:1}
+.game{position:relative;width:700px;height:500px;background:#05070d;border-radius:6px;overflow:hidden}
+.game iframe{position:absolute;inset:0;width:700px;height:500px;border:0}
+.over{position:absolute;inset:0;background:rgba(8,10,16,.86);color:#e8e4dc;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;gap:10px;font-size:15px}
+.over.on{display:flex}
+.over .big{font-size:18px;font-weight:700}
+.over .rd{font-size:13px;color:#c9c2b5;max-width:560px}
+.start{background:var(--safe);color:#fff;border:0;border-radius:24px;padding:12px 28px;font-weight:800;font-size:17px;cursor:pointer;box-shadow:0 0 0 4px rgba(194,65,12,.28)}
+.start.soft{background:transparent;color:#e8e4dc;border:1.5px solid #8f877a;box-shadow:none;padding:7px 18px;font-size:14px;font-weight:700}
+.how{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:6px 18px}
+.lab{font-weight:700;font-size:11px;letter-spacing:.07em;color:var(--soft);text-transform:uppercase;margin:8px 0 3px}
+.how .lab{margin-top:0}
+.ctl{display:flex;flex-wrap:wrap;gap:6px 14px}
+.ctl .it{display:inline-flex;align-items:center;gap:6px}
+.key{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;border:1.5px solid #9aa3b5;border-bottom-width:3px;border-radius:5px;background:#f7f8fa;font-weight:700;font-size:11px;color:#2a2f3a}
+.goal{font-weight:600}
+.prem{font-size:12px;color:var(--soft)}
+.notes{margin-top:8px;background:#fff;border:1px solid var(--line);border-radius:8px}
+.notes summary{padding:8px 12px;cursor:pointer;font-weight:600}
+.notes .body{padding:0 12px 10px}
+.seal{color:var(--soft)}
+.br{display:grid;grid-template-columns:16px 196px 1fr 62px;gap:4px 8px;padding:4px 0;border-top:1px solid #f1ece2;font-size:12.5px}
+.br .chg{color:var(--safe);font-weight:800;font-size:10.5px;letter-spacing:.05em;text-align:right}
+ul.rep{margin:4px 0 8px;padding-left:18px}
+ul.rep li{margin:2px 0}
+.now{background:var(--safebg);border:1.5px solid #f2c4a2;border-radius:8px;padding:8px 12px;color:#7c2d12;font-weight:600;margin-bottom:8px;display:flex;gap:10px;align-items:baseline}
+.now .k{font-size:10.5px;letter-spacing:.1em;color:var(--safe);font-weight:800;flex:0 0 auto}
+.tray{background:#fff;border:1px solid var(--line);border-left:4px solid var(--line);border-radius:8px;padding:8px 12px;margin-bottom:6px}
+.tray.lit{border-left-color:var(--safe);background:#fffaf5}
+.tray.wait{opacity:.5}
+.tray .h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:12px;letter-spacing:.06em;color:var(--soft);text-transform:uppercase}
+.num{width:22px;height:22px;border-radius:50%;background:#ece8df;color:var(--soft);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;flex:0 0 auto}
+.tray.lit .num{background:var(--safe);color:#fff}
+.tray.done .num{background:var(--green);color:#fff}
+.tray .sum{font-size:13px;color:var(--ink);margin:3px 0 0 30px}
+.reo{margin-left:6px;font-size:12px;text-transform:none;letter-spacing:0;font-weight:400;color:var(--soft);text-decoration-color:#cfc8ba}
+.i{margin-left:auto;cursor:help;color:var(--soft);font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;border:1px solid var(--line);border-radius:10px;padding:0 7px}
+.body2{margin:6px 0 2px 30px}
+.q{font-weight:650;font-size:16px;margin:2px 0 4px}
+.chk{font-size:12px;color:var(--green)}
+.chk.bad{color:#a1361b}
+.small{font-size:12px;color:var(--soft)}
+.caught{font-size:12px;color:#7a5a1a;background:#fbf3dc;border-radius:6px;padding:5px 8px;margin-top:6px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.btn{border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.btn.main{background:var(--safe);border-color:var(--safe);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.link{color:var(--blue);cursor:pointer;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;font-size:13px}
+input[type=text],textarea{width:100%;border:1px solid #cfc8ba;background:#fffdf8;border-radius:7px;padding:6px 9px;font-size:14px;color:var(--ink)}
+textarea{min-height:52px;resize:vertical}
+.band{border:1px solid #eadfcf;border-radius:7px;margin:6px 0;overflow:hidden}
+.band .bh{background:#f6efe4;padding:4px 8px;font-size:12px;font-weight:700;display:flex;gap:8px;align-items:center}
+.band .bh .z{margin-left:auto}
+.band .nt{padding:3px 8px;font-size:12px;border-top:1px solid #f3ece1;font-variant-numeric:tabular-nums}
+.zone{display:inline-flex;border:1.5px solid #8d877b;border-radius:8px;overflow:hidden}
+.zone button{border:0;background:#fff;padding:5px 12px;font-weight:700;font-size:13px;cursor:pointer;border-right:1px solid #cfc8ba}
+.zone button:last-child{border-right:0}
+.zone button.on{background:var(--ink);color:#fff}
+.zone.prim{border-color:var(--safe);box-shadow:0 0 0 3px #f8d3b8}
+.hw{margin-left:auto;border:1px solid var(--line);background:#fff;border-radius:11px;padding:0 9px;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--soft);cursor:pointer}
+.hw.on{background:#f1ece2;color:var(--ink)}
+.help{margin:6px 0 4px 30px;background:#f8f5ee;border:1px solid #ebe3d4;border-radius:8px;padding:8px 10px;font-size:13px}
+.help p{margin:0 0 6px}
+.help ol,.help ul{margin:4px 0 6px;padding-left:18px}
+.help li{margin:3px 0}
+.help .src{font-size:11.5px;color:var(--soft)}
+.var{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-top:1px solid #ebe3d4}
+.var .kd{flex:0 0 96px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--soft);text-transform:uppercase}
+.var .vt{flex:1 1 0}
+.knobs{display:grid;grid-template-columns:1fr 1fr;gap:5px 16px;margin-top:2px}
+.kn{display:grid;grid-template-columns:1fr 44px 36px 36px;gap:5px;align-items:center;font-size:13px}
+.kn .v{text-align:right;font-variant-numeric:tabular-nums}
+.kn .v.ch{color:var(--blue);font-weight:800}
+.kn button{border:1.5px solid #9a9488;background:#fff;color:#3a362f;border-radius:6px;font-weight:800;font-size:12px;padding:2px 0;cursor:pointer}
+.kn button.hard{border-color:var(--safe);color:var(--safe)}
+.kn button.hint{box-shadow:0 0 0 3px #f8d3b8}
+.kn button:disabled,.mask:disabled{opacity:.4;cursor:default}
+.masks{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.mask{border:1.5px solid #9a9488;background:#fff;border-radius:14px;padding:3px 10px;font-size:12px;font-weight:700;cursor:pointer}
+.mask.on{background:#2b2722;border-color:#2b2722;color:#fff}
+.pills{display:flex;gap:8px;margin:4px 0}
+.pill{border:1.5px solid;border-radius:14px;padding:3px 14px;font-weight:800;font-size:13px;background:#fff;cursor:pointer}
+.pill.yes{border-color:var(--green);color:var(--green)}.pill.no{border-color:var(--grey);color:#5f5a50}.pill.partly{border-color:var(--gold);color:#9a720b}
+.pill.on.yes{background:var(--green);color:#fff}.pill.on.no{background:var(--grey);color:#fff}.pill.on.partly{background:var(--gold);color:#fff}
+.said{font-style:italic;color:#3b3526}
+.ch{margin:5px 0;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.ch > b.k{flex:0 0 128px;font-size:10.5px;letter-spacing:.07em;color:var(--soft);font-weight:800}
+.ch > .vv{flex:1 1 0;min-width:0}
+.sorts{display:inline-flex;flex-wrap:wrap;gap:5px}
+.sort{border:1.5px solid #b8b1a3;background:#fff;border-radius:12px;padding:1px 9px;font-size:12px;font-weight:700;cursor:pointer}
+.sort.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tech{font-weight:800;font-size:15px}
+.wall{display:inline-block;vertical-align:-2px;margin-right:7px}
+.master{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px 10px;margin-top:8px}
+.master .ans{background:#f5f1e8;border-radius:7px;padding:7px 9px;font-size:13px;margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
+.chip{border:1px solid #b8b1a3;background:#fff;border-radius:12px;padding:2px 9px;font-size:12px;cursor:pointer}
+.tip{position:fixed;max-width:380px;background:#1f2430;color:#eef1f6;font-size:12.5px;padding:8px 10px;border-radius:8px;z-index:50;display:none;line-height:1.4;pointer-events:none}
+.ovl{position:fixed;inset:0;background:rgba(20,20,20,.45);display:none;align-items:flex-start;justify-content:center;padding:30px 16px;z-index:40;overflow:auto}
+.ovl.on{display:flex}
+.ovl .box{background:#fff;border-radius:12px;max-width:1060px;width:100%;padding:16px 18px}
+.wgrid{display:grid;grid-template-columns:1fr 2.4fr 1fr;gap:16px;margin-top:12px}
+.wcol .g{font-weight:800;font-size:10.5px;letter-spacing:.07em;color:var(--soft);margin-bottom:6px;min-height:28px}
+.wcol .tiles{display:grid;gap:6px}
+.wcol.mid .tiles{grid-template-columns:1fr 1fr}
+.tile{border:1.5px dashed #b8b1a3;border-radius:8px;padding:6px 8px;background:#fdfcf9;cursor:pointer;text-align:left;font-size:12px}
+.tile b{display:block;font-size:13px}
+.tile .sg{color:#7a5a1a}
+.tile.taken{border-style:solid;border-color:var(--safe);background:var(--safebg)}
+.tile:disabled{cursor:default}
+@media (max-width:1180px){main{grid-template-columns:1fr}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<div class="gid"><b>Макет фотолаборатории</b> — потыкай. Слева настоящая <b>v2 «Lamp Beside Him»</b>: ночи, числа и маски работают по-настоящему.
+Справа <b>пять лотков одной версии</b> сверху вниз, горит один — тот, что сейчас. Сверху <b>контактный лист</b> всех версий. Сборщика и
+ассистента в макете нет: их ответы написаны заранее, это помечено. Ничего не сохраняется.</div>
+<header>
+  <div><h1>Lamp Beside Him</h1><div class="ver">darkroom mock v0.1 · 21 Oct 2026</div></div>
+  <div class="stages" id="stages"></div>
+  <div class="ref" id="ref"></div>
+</header>
+<div class="contact" id="contact"></div>
+<main>
+  <section>
+    <div class="gbar"><span id="gname"></span><span class="sp"></span><span id="gstat"></span><button class="btn" id="stopN" hidden data-tip="Stop this night. It is not recorded.">‖ stop the night</button></div>
+    <div class="game"><iframe id="igra" title="Lamp Beside Him"></iframe><div class="over" id="over"></div></div>
+    <div class="how" id="how" data-tip="How to play and what for — taken from the game itself (toy contract: controls and goal). It sits under the game, never over it."></div>
+    <details class="notes" id="notes"><summary id="notesSum"></summary><div class="body" id="notesBody"></div></details>
+  </section>
+  <aside>
+    <div class="now" id="now" data-tip="One step lights at a time — like trays in a darkroom, always in the same order. This line says what to do now."></div>
+    <div id="trays"></div>
+    <div class="master" id="master"></div>
+  </aside>
+</main>
+<div class="tip" id="tip"></div>
+<div class="ovl" id="ovl"><div class="box" id="ovlbox"></div></div>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmt = x => String(+(+x).toFixed(2));
+const DIR = "/igrushki/a-boy-of-about-eight-leaves/";
+const SUDBA = {"v1": {"Environmental Storytelling": {"s": "works", "how": "Five traces (height scratches, scribbled drawing, frosted window, open door, the smiling man) are revealed only where your light passes and tell what happened without words; whether he feels it is for the test."}, "Clickability": {"s": "works", "how": "Every press gives an instant ripple, a soft tone (if sound is on) and a glowing beam; holding pulses the light and raises warm sparks from the target."}, "Trade-Offs": {"s": "works", "how": "Cup (+35 now), blanket (half cold for 35 s), stool-to-fire (a warm zone later) and the man's mitten (-20% cold for good) cost different warmth and pay back differently; the cold stove is a trap that only swallows warmth."}, "No Direct Player Influence": {"s": "works", "how": "You never move the boy; he walks to whatever has become warm and useful to him, and only light on him steadies him against the Beast."}, "Environmental Effects": {"s": "works", "how": "The draft by the door doubles the boy's cold and makes things there cool twice as fast; a burning stove makes a zone where he gains warmth."}, "Context Dependent Reactions": {"s": "works", "how": "The same light does different things: ice cup melts to drink, blanket softens to wear, stool dries to burn, iron stove swallows it, the frozen man's hand opens."}, "Scenes": {"s": "label", "how": "There is one stop only, so nothing yet differs between scenes; it is one scene with a clear end (dawn or frozen) and no second place to compare."}, "Survive": {"s": "works", "how": "Boy's warmth drains all night and reaching zero ends the run; your limited light is the only way to prevent that."}}, "v2": {"Environmental Storytelling": {"s": "works", "how": "Five traces (height scratches, scribbled drawing, frosted window, open door, the smiling man) show only where your light passes; the stiff, frosted blanket adds one more clue about the draft."}, "Clickability": {"s": "works", "how": "Every press gives an instant ripple, a soft tone (if sound is on) and a glowing beam; holding pulses the light and raises warm sparks."}, "Trade-Offs": {"s": "works", "how": "Blanket now costs 6 s of light and wears off in 25 s, so cup (+35 now), fire (warm zone) and mitten (-20% cold for good) compete with it; whether he truly hesitates is for the test."}, "No Direct Player Influence": {"s": "works", "how": "You never move the boy; he walks to whatever has become warm and useful, and light on him only steadies him against the Beast."}, "Environmental Effects": {"s": "works", "how": "The draft doubles his cold and cools things twice as fast (the blanket three times); a burning stove makes a zone where he gains warmth. Has a switch."}, "Context Dependent Reactions": {"s": "works", "how": "The same light does different things: ice cup melts, blanket softens slowly, stool dries to burn, iron stove swallows it, the frozen man's hand opens."}, "Scenes": {"s": "label", "how": "One stop only; nothing differs between scenes, so it is a label. Not part of this version's question."}, "Survive": {"s": "works", "how": "His warmth drains all night and reaching zero ends the run; your limited light is the only way to prevent it."}}};   // что стало с каждым кирпичом в v1 и v2 — из папки игры (sudba.json), 21.10
+const NAMES = ["boy", "light", "cup", "blanket", "stool", "stove", "fire", "man", "mitten", "Beast", "roar", "draft", "door", "night", "dawn", "warmth", "window", "drawing"];
+const ITEM = { cup: "cup", blanket: "blanket", stool: "stool", man: "mitten" };
+// короткое имя ручки · множитель, который делает ночь тяжелее (в инструменте это поле договора игрушки — пишет сборщик)
+const KNOB = { cold: ["cold", 2], cost: ["light cost", 2], regen: ["light recovery", 0.5], roar: ["time between roars", 0.5], night: ["night length", 2], blanket: ["blanket softening", 2] };
+const MASK = { stiff: "the stiff blanket", draft: "the draft", man: "the frozen man", beast: "the Beast" };
+const STAGES = [["Proof prints", "Find the core"], ["Work prints", "Grow it into a game"], ["Final print", "Ready"]];
+const KINDS = {
+  choice: ["a choice", "counts after 2–3 nights: a winning order shows once you have learned what pays (Schreiber, lesson 16)", "2–3"],
+  spark: ["a spark", "counts in the first 1–3 nights: is the feeling there at all? Judge the spark, not its strength", "1–3"],
+  clear: ["an understanding", "counts only on a first night — and not yours: you know the rules (Schreiber, lesson 12)", "1"],
+};
+const OTHER_Q = "Does someone who hasn't seen it get it without a word from me?";
+// стена: 16 приёмов (рамка — remeslo/ot-prototipa-k-igre.md, таблица «16 ходов»); g: 0 внутри отпечатка · 1 следующий · 2 другая дорога
+const TECH = [
+  { id: "number", n: "Turn a number", g: 0, sig: "too easy or too hard; what does this number do?", src: "Halve or double one number and play again — no build. LOOP (Zimmerman 2003); Rule of 2 (Schreiber, lesson 16).", ch: "No build: back to the test strip — one number one stop the other way, then another night." },
+  { id: "mask", n: "Switch a thing off", g: 0, sig: "where does the feeling come from?", src: "Mask one thing for a night: if the feeling drops, it came from there. Our method.", ch: "No build: back to the test strip — mask one thing for a night and compare." },
+  { id: "cut", n: "Cut it for good", g: 1, sig: "masked it — nothing changed", src: "Remove what changed nothing when it was switched off. Experimental Gameplay Project; Derek Yu.", ch: "Remove the thing that changed nothing when it was masked." },
+  { id: "add", n: "Add one thing for what's missing", g: 1, sig: "something is missing", src: "Name one lack, add one thing for it. LEGO Junkbot: moving bricks one by one was dull, so stacks (Zimmerman 2003).", ch: "One new thing for what your note says is missing." },
+  { id: "order", n: "Break the order that always wins", g: 1, sig: "one way always wins", src: "A dominant strategy makes the choice false — give it a price. SiSSYFiGHT 2000 (Zimmerman 2003); Schreiber, lesson 16.", ch: "Give the thing he always goes for first a price." },
+  { id: "why", n: "Show why it happened", g: 1, sig: "I didn't see why it happened", src: "Perceivable consequence: the player sees why the plan worked or failed (Church 1999).", ch: "What each choice costs shows on the boy at once: his warmth visibly rises or sinks under your light.", q: "Do I see what my last choice cost him?" },
+  { id: "learn", n: "Make it easier to learn", g: 1, sig: "I didn't get what to do", src: "LEGO Junkbot: children didn't get the stairs, so the first levels were redesigned to show the main idea (Zimmerman 2003).", ch: "The first night shows the main idea: one warm thing at a time, with a caption." },
+  { id: "layer", n: "Add the next layer", g: 1, sig: "it holds — what comes next?", src: "A goal, pressure, an end. LOOP grew its timer and levels out of the core (Zimmerman 2003).", ch: "Pressure: each night is longer, and the light recovers slower." },
+  { id: "place", n: "Put it in a new place", g: 1, sig: "yes — does it hold somewhere else?", src: "The same core in a new situation — does the feeling hold? Junkbot's level editor (Zimmerman 2003).", ch: "A second stop: a barn with new things to warm — the same light, the same cold.", q: "At the second stop, do I still hesitate before choosing?" },
+  { id: "rule", n: "Turn the failure into a rule", g: 1, sig: "it failed in an interesting way", src: "Iterate, ch. 9: nobody looked at each other in an early Interference playtest — so the next version made them.", ch: "What failed becomes a rule every later print keeps." },
+  { id: "keep", n: "Keep what you did that wasn't planned", g: 1, sig: "I did something unplanned and liked it", src: "Iterate, ch. 9: players ran out of pieces and stole them from neighbouring games — that became Interference itself.", ch: "What you did unplanned becomes part of the game." },
+  { id: "small", n: "Make a smaller version", g: 1, sig: "this print is too big for its question", src: "A cheaper stand-in for the same question: shorter, fewer things, one situation. SiSSYFiGHT on sticky notes (Zimmerman 2003).", ch: "A shorter night with three things only: the cup, the stool and the boy." },
+  { id: "borrow", n: "Borrow from another game", g: 1, sig: "I know a game that solved it", src: "See how a game you know solved it and lift one part. Interference borrowed from El Grande (Iterate, ch. 9).", ch: "One part from a game you know that solved it — name the game in your words." },
+  { id: "fix", n: "Fix what the build got wrong", g: 2, sig: "it's the code, not the design", src: "The cause is in the code, not in your design: fix it and ask the same question again. The builder never runs the game.", ch: "The builder fixes what the code got wrong; the same question again." },
+  { id: "other", n: "Let someone else play", g: 2, sig: "it works for me", src: "Someone who hasn't seen it plays; you watch and don't help (Zimmerman 2003; Schreiber, lessons 12–15).", ch: "Show this print to someone who hasn't seen it — without a word. Watch, don't help." },
+  { id: "core2", n: "Try another core beside this one", g: 2, sig: "two or three «no» in a row", src: "A new line of prints from the same idea with another main action; this one stays (Zimmerman 2003).", ch: "A new line of prints on the contact sheet, from the same idea, with another main action." },
+];
+const T = id => TECH.find(t => t.id === id);
+const SORTS = { yes: [["held", "it worked"]], partly: [["some", "it worked only sometimes"]], no: [["easy", "too easy or too hard"], ["unclear", "I didn't see why it happened"], ["wins", "one way always wins"], ["nothing", "a thing did nothing"]] };
+const SORT_TECH = { held: "place", some: "why", easy: "number", unclear: "why", wins: "order", nothing: "cut" };
+const NOTES = {
+  v1: { report: ["One cold room and a 100-second night.", "Hold the button to warm one thing — or the boy; your light drains while you hold and recovers slowly.", "You never move the boy: he walks to whatever has become warm and useful.", "Cup: +35 warmth at once. Blanket: halves his cold for 35 s. Stool: dries, and he burns it in the stove for a warm zone. The frozen man's mitten: −20 % cold for good, the most light. The cold stove only swallows warmth.", "The draft by the door doubles his cold.", "The Beast: a rumble and a shadow, then a roar — he crouches for about 3.5 s unless your light is on him.", "Dawn: «He is saved. Nobody is forgiven.» If he freezes: «Nothing happened.»", "Five numbers: cold, light cost, light recovery, time between roars, night length."], bricks: SUDBA.v1, first: true },
+  v2: { report: ["Your move from v1, «Break the order that always wins»: the blanket now costs more than it gives.", "It takes 6 s of light to soften (v1: 2.5).", "The draft by the door freezes it again three times faster — the blanket lies in the draft.", "Worn, it halves his cold for 25 s instead of 35.", "It is drawn with frost; the caption says the draft stiffens it again.", "Everything else is as in v1.", "Added: a number «blanket — seconds of light to soften it»; four switches — the stiff blanket, the draft, the frozen man, the Beast; the night's report lists the order in which he used things."], bricks: SUDBA.v2, changed: ["Trade-Offs", "Environmental Effects", "Context Dependent Reactions", "Environmental Storytelling"] },
+};
+
+// ── отпечатки (версии): у каждого пять лотков
+function guessKind(q) { return /without a word|get it|understand/i.test(q) ? "clear" : /hesitate|choos|choice|between|first/i.test(q) ? "choice" : "spark"; }
+function print(o) {
+  const p = Object.assign({ id: "", n: 1, other: false, real: false, src: DIR + "v2/index.html", question: "", qFrom: "", qUsed: false, knobs0: null, knobs: null, masks: [], nights: [],
+    zones: {}, stripDone: false, finalKnobs: null, finalKey: null, lookDone: false, note: { answer: null, said: "", noticed: "", saved: false }, sort: null, techId: null,
+    change: "", own: false, nextQ: "", nextDone: false, thinking: false, gate: false, ready: false, simOk: true, notes: null, history: false, sealOpen: false, useNoticed: false }, o);
+  if (!p.kind) p.kind = guessKind(p.question);
+  return p;
+}
+const S = { help: {}, varShown: false, prints: [], cur: 1, view: 1, core: null, stage: 0, building: null, placed: false, gateNo: false, warned: {}, masterAns: "", masterPending: null,
+  running: null, loadedFor: -1, rules: [], qEdit: false, lastReading: null, ownOpen: false };
+S.prints.push(print({ id: "v1", n: 1, real: true, src: DIR + "v1/index.html", qFrom: "v1 — built from the idea; the old sheet let you answer without a question", qUsed: true, stripDone: true, lookDone: true, history: true,
+  note: { answer: "no", said: "I went always for clothes first because it looked live the most valuable thing. (but I played it severa times already)", noticed: "", saved: true },
+  sort: "wins", techId: "order", nextDone: true, change: "Make the blanket cost more than it gives: it freezes stiff in the draft and takes long to soften, so clothes-first no longer beats cup, stove or mitten.",
+  nextQ: "Do I hesitate between blanket, cup and stove before choosing, instead of going for clothes?",
+  later: "там нет выигрышного порядка, т. к. игра проходится и так и так — она слишком простая была", notes: NOTES.v1 }));
+S.prints.push(print({ id: "v2", n: 2, real: true, src: DIR + "v2/index.html", question: "Do I hesitate between blanket, cup and stove before choosing?",
+  qFrom: "from v1: break the order that always wins · the builder's own question", caught: "Do I hesitate between blanket, cup and stove before choosing, instead of going for clothes?", notes: NOTES.v2 }));
+const cur = () => S.prints[S.cur];
+
+// ── игра (договор игрушки: IGRUSHKA; пауза стенда: __pauza — сервер вставляет её в каждую версию)
+const GW = () => { try { return $("#igra").contentWindow; } catch (e) { return null; } };
+const IG = () => { const w = GW(); return w && w.IGRUSHKA; };
+const PZ = () => { const w = GW(); return w && w.__pauza; };
+function load(i) { S.running = null; S.loadedFor = i; const P = S.prints[i]; $("#igra").src = (P.real ? P.src : DIR + "v2/index.html") + "?print=" + i + "&t=" + Date.now(); }
+$("#igra").addEventListener("load", () => {
+  const P = S.prints[S.loadedFor], I = IG(), pz = PZ();
+  if (pz) pz.pauza();
+  if (I && P) {
+    if (!P.knobs0) { P.knobs0 = {}; (I.ruchki || []).forEach(r => { P.knobs0[r.id] = +r.znach; }); }
+    if (!P.knobs) P.knobs = Object.assign({}, P.knobs0);
+    (I.ruchki || []).forEach(r => { if (r.id in P.knobs) I.ustanovit(r.id, P.knobs[r.id]); });
+    (I.vyklyuchateli || []).forEach(x => { try { I.pereklyuchit(x.id, !P.masks.includes(x.id)); } catch (e) {} });
+  }
+  draw();
+});
+const expKeyOf = (knobs, masks) => JSON.stringify([knobs || {}, (masks || []).slice().sort()]);
+const expKey = P => expKeyOf(P.knobs, P.masks);
+function partsOf(P, knobs, masks) {
+  const out = [];
+  for (const id in (knobs || {})) if (P.knobs0 && +knobs[id] !== +P.knobs0[id]) out.push(`${(KNOB[id] || [id])[0]} ${fmt(P.knobs0[id])} → ${fmt(knobs[id])}`);
+  for (const m of (masks || [])) out.push(`${MASK[m] || m} masked`);
+  return out;
+}
+const labelOf = (P, knobs, masks) => { const p = partsOf(P, knobs, masks); return p.length ? p.join(" · ") : "as printed"; };
+const expLabel = P => labelOf(P, P.knobs, P.masks);
+const carries = P => P.finalKnobs ? partsOf(P, P.finalKnobs, []).join(" · ") : "";
+function startNight() {
+  const I = IG(), pz = PZ(); if (!I || !pz) return;
+  const P = S.prints[S.loadedFor], rec = S.loadedFor === S.cur && P.qUsed && !P.note.saved && P.simOk;
+  S.running = { i: S.loadedFor, prev: I.poslednyaya, rec, key: expKey(P), label: expLabel(P) };
+  try { I.sbros(); } catch (e) {}
+  pz.dalshe(); try { GW().focus(); } catch (e) {}
+  draw();
+}
+function stopNight() { const pz = PZ(); if (pz) pz.pauza(); S.running = null; draw(); }
+setInterval(() => {   // ночь кончилась — игра пишет итог в IGRUSHKA.poslednyaya; лаборатория его записывает и ставит игру на паузу
+  const R = S.running; if (!R) return;
+  const I = IG(); if (!I) return;
+  if (I.poslednyaya && I.poslednyaya !== R.prev) {
+    const P = S.prints[R.i], r = Object.assign({}, I.poslednyaya);
+    S.running = null; const pz = PZ(); if (pz) pz.pauza();
+    if (R.rec) P.nights.push({ key: R.key, label: R.label, r });
+    S.lastReading = { i: R.i, r };
+    draw();
+  }
+}, 250);
+function readLine(r) {
+  const o = r.ishod === "saved" ? "saved" : r.ishod === "frozen" ? "frozen" : esc(r.ishod);
+  return `${o} at ${r.vremya} s · warmth left ${r.teplo_malchika}/100 · light left ${r.svet_ostalos}/100` +
+    (r.poryadok ? ` · he took: ${r.poryadok.split(">").map(x => ITEM[x] || x).join(" → ")}` : "");
+}
+function bands(P) { const m = new Map(); for (const nt of P.nights) { if (!m.has(nt.key)) m.set(nt.key, { key: nt.key, label: nt.label, nights: [] }); m.get(nt.key).nights.push(nt); } return [...m.values()]; }
+function firstChoice(P) {
+  const c = {}; for (const nt of P.nights) if (nt.r.pervyj_vybor) c[nt.r.pervyj_vybor] = (c[nt.r.pervyj_vybor] || 0) + 1;
+  const best = Object.entries(c).sort((a, b) => b[1] - a[1])[0]; return best ? ITEM[best[0]] || best[0] : "";
+}
+
+// ── вопрос: проверка до того, как он дойдёт до автора
+function check(q) {
+  const s = String(q || ""), w = s.trim().split(/\s+/).filter(x => /[A-Za-z0-9А-Яа-яЁё]/.test(x)).length, low = s.toLowerCase();
+  return { w, nm: NAMES.filter(n => new RegExp("\\b" + n.toLowerCase() + "s?\\b").test(low)), ok: w > 0 && w <= 14 };
+}
+function checkHtml(q) {
+  const c = check(q);
+  return `<div class="chk${c.ok ? "" : " bad"}" data-tip="Checked before it reaches you: at most 14 words, one condition, things named as the game names them. Our rule — the frame in remeslo/ot-prototipa-k-igre.md.">${c.ok ? "✓" : "✗"} ${c.w} words${c.w > 14 ? " — keep it to 14" : ""}${c.nm.length ? " · names from the game: " + c.nm.join(", ") : ""}</div>`;
+}
+
+// ── лотки
+function step(P) { if (P.history) return 6; if (!P.qUsed) return 1; if (!P.stripDone) return 2; if (!P.lookDone) return 3; if (!P.note.saved) return 4; if (!P.nextDone) return 5; return 6; }
+const TRAY = [null, "Question — what this print checks", "Test strip — bring the night into the zone · no build", "Look — play for the question", "Your note — what you saw", "Next — one technique for the next print"];
+// справка лотка: одна и та же кнопка в одном месте у всех пяти; открывается в самом лотке (второй уровень, не окно)
+const HELP_LAB = [null, "how to ask", "how to judge", "which nights count", "how to write it", "where techniques come from"];
+const VARIANTS = [   // в макете написаны заранее; в инструменте — ассистент, из вещей этой игры и последней записи, с проверкой каждого
+  ["spark", "Do I want another night right after this one?"],
+  ["choice", "When the Beast roars, do I hesitate — light on the boy or the thing?"],
+  ["clear", "Do I see what the Beast's roar costs the boy?"],
+];
+function helpHtml(k, P) {
+  if (k === 1) {
+    let h = `<p><b>A question is a hypothesis you can see in yourself while you play:</b> «I think X will make me Y» (Schreiber, lesson 2). Not «is it good?» — but «do I hesitate? freeze? want another go?»</p><ol>
+      <li><b>Spark</b> — is the feeling there at all? <span class="said">«Do I hold my breath when the light runs low?»</span> Counts in the first 1–3 nights.</li>
+      <li><b>Choice</b> — do my choices matter? <span class="said">«Do I hesitate between the cup and the stool?»</span> After 2–3 nights: a winning order shows once you've learned what pays (lessons 7, 16).</li>
+      <li><b>Understanding</b> — do I see what a thing does, and why it happened? <span class="said">«Do I see why the boy froze?»</span> On a first night — truly only someone else's (lessons 12, 15, 17; Church 1999).</li>
+      <li><b>Holding</b> — after a «yes»: does it hold longer, somewhere else, under pressure, in other hands? <span class="said">«At a second stop, do I still hesitate?»</span></li></ol>
+      <p class="src">Not for a grey print: does it look and sound right (look and feel), can it be built (implementation) — Houde &amp; Hill 1997. «Too easy or too hard?» is not a question either: the test strip answers it.</p>`;
+    if (step(P) !== 1 || S.view !== S.cur) return h;
+    if (!S.varShown) return h + `<div class="row"><button class="btn" id="varGo">✦ Suggest 3 questions for this print</button></div>`;
+    return h + `<div class="lab">Three questions for ${esc(P.id)} — one of each kind <span class="small" style="text-transform:none;letter-spacing:0;font-weight:400">· written in advance in this mock; in the tool the assistant writes them from this game's things and your last note</span></div>` +
+      VARIANTS.map(([kd, q], i) => `<div class="var"><span class="kd">${KINDS[kd][0].replace(/^an? /, "")}</span><span class="vt">«${esc(q)}»${checkHtml(q)}</span><button class="link" data-var="${i}">put on the print</button></div>`).join("");
+  }
+  if (k === 2) return `<p><b>The test strip finds the exposure where your question can show.</b> In a darkroom a strip is exposed in steps before the real print; here each step is a night.</p><ul>
+      <li><b>Too easy</b> — nothing you choose matters. <b>Too hard</b> — nothing else shows. <b>About right</b> — the night is at risk (flow channel, Schreiber, lesson 7).</li>
+      <li>Change <b>one number by one stop</b> — ×2 or ÷2 — then play again. A small step teaches little (Rule of 2, lesson 16).</li>
+      <li><b>A mask</b> hides one thing for a night: if the night doesn't change, that thing does nothing (our method).</li>
+      <li>You judge the zone; the readings only help. If the boy ends every night with most of his warmth, the night is probably too easy.</li></ul>
+      <p class="src">Numbers are not a version: no build. The numbers you settle on carry into the next print; masks don't.</p>`;
+  if (k === 3) return `<p><b>Watch yourself, not the score:</b> did you hesitate, freeze, want another go? Designers learn by observing, not by asking (Schreiber, lesson 14).</p><ul>
+      <li><b>Choice</b> — after 2–3 nights: a winning order shows once you've learned what pays (lesson 16).</li>
+      <li><b>Spark</b> — the first 1–3 nights: is the feeling there at all? Judge the spark, not its strength.</li>
+      <li><b>Understanding</b> — only a first night counts, and not yours: you know the rules (lesson 12). That is the technique «Let someone else play».</li></ul>`;
+  if (k === 4) return `<p><b>One sentence: the moment — when, and what you did — and why.</b> Write it before anyone explains anything (Schreiber, lesson 15).</p><ul>
+      <li><b>«No» is a result.</b> Say what you did instead, and why: the why decides the technique. Three kinds of «no»: too easy or too hard · I didn't see why it happened · one way always wins (lessons 7, 17).</li>
+      <li><b>Noticed something you didn't plan to check</b> — unclear, empty, surprising? Write it under «noticed». Try → see the result → understand (Dan Cook's skill atom, lesson 7): if you saw no result, the game didn't show it.</li></ul>
+      <p class="src">e.g. yes: «on the second roar I kept my light on him and let the cup go cold» · no: «every night the same order — nothing seemed to depend on it»</p>`;
+  return `<p><b>The canon's loop says test, analyze, refine — not what to change.</b> The wall fills that gap: 16 techniques, each from a case in the readings (Zimmerman 2003, Iterate ch. 9, Church 1999, Schreiber 2009; a few are our own).</p><ul>
+      <li><b>One change per print</b> — so you know what made the difference (Schreiber, lesson 16).</li>
+      <li><b>Your words → the kind → the technique.</b> If the kind is read wrong, correct it — the technique follows.</li>
+      <li>Two techniques need no build — they live on the test strip: turn a number, mask a thing.</li></ul>` +
+    (step(P) === 5 && S.view === S.cur ? "" : `<div class="row"><button class="link" id="wallOpen">look at the wall</button></div>`);
+}
+function mainAction(P) {
+  if (S.view !== S.cur || S.building || S.running) return "";
+  if (!P.simOk) return "simOk";
+  const st = step(P);
+  if (st === 1) return S.qEdit ? "qOk" : "qUse";
+  if (st === 2) { const ck = expKey(P); if (!bands(P).some(x => x.key === ck)) return "start"; return P.zones[ck] ? "" : "zone"; }   // после «too easy» ведёт подсветка чисел
+  if (st === 3) { const need = !P.other && P.kind === "choice" ? 2 : 1; return P.nights.filter(x => x.key === P.finalKey).length < need ? "start" : "looked"; }
+  if (st === 4) return P.note.answer ? "saveNote" : "";
+  if (st === 5) { if (P.thinking || P.ready) return ""; if (P.gate) return "pin"; if (!P.techId) return ""; return P.inside ? "toStrip" : P.share ? "shareGo" : "build"; }
+  return "";
+}
+const prim = (P, a) => (mainAction(P) === a ? " main" : "");
+function summary(P, k) {
+  if (k === 1) return P.question ? `«${esc(P.question)}» · ${KINDS[P.kind][0]} question` : `<span class="small">no question recorded</span>`;
+  if (k === 2) { if (P.history) return `<span class="small">no strip — the old sheet had none</span>`; const n = P.nights.filter(x => x.key !== P.finalKey).length; return `exposure: ${esc(labelOf(P, P.finalKnobs, []))}${n ? ` · ${n} night${n > 1 ? "s" : ""} on the strip` : ""}`; }
+  if (k === 3) { if (P.history) return `<span class="small">played several times</span>`; const n = P.nights.filter(x => x.key === P.finalKey).length; return `${n} night${n === 1 ? "" : "s"} at this exposure`; }
+  if (k === 4) return `<span class="dot ${P.note.answer}" style="vertical-align:-1px;margin-right:5px"></span><b>${P.note.answer}</b> · <span class="said">«${esc(P.note.said)}»</span>${P.note.noticed ? `<div class="small">noticed: «${esc(P.note.noticed)}»</div>` : ""}`;
+  if (k === 5) {
+    if (P.ready) return "final print — the prototype answered";
+    const t = P.techId && T(P.techId);
+    return `${P.own ? "your own change" : t ? esc(t.n) : "—"} · <span class="small">${esc(P.change)}</span>` + (P.history && P.sortWas ? "" : "") +
+      (P.later ? `<div class="small">read as «one way always wins». Later you said: <span class="said">«${esc(P.later)}»</span> — that is «too easy», and the strip answers it without a build.</div>` : "") +
+      (P.nextQ && P.history ? `<div class="small">next question it wrote: «${esc(P.nextQ)}» — 15 words, two conditions, «clothes» is the blanket</div>` : "");
+  }
+  return "";
+}
+function trayHtml(P, k, readonly) {
+  const st = step(P), lit = !readonly && st === k, done = readonly || st > k;
+  let h = `<div class="tray ${lit ? "lit" : done ? "done" : "wait"}" data-tray="${k}"><div class="h"><span class="num">${done && !lit ? "✓" : k}</span>${TRAY[k]}` +
+    (done && !readonly && !P.nextDone && k < 5 && !S.running ? `<button class="link reo" data-reopen="${k}">✎ again</button>` : "") + `<button class="hw${S.help[k] ? " on" : ""}" data-help="${k}">? ${HELP_LAB[k]}</button></div>`;
+  if (lit) h += `<div class="body2">${[null, qHtml, stripHtml, lookHtml, noteHtml, nextHtml][k](P)}</div>`;
+  else if (done) h += `<div class="sum">${summary(P, k)}</div>`;
+  else h += `<div class="sum small">${["", "", "after the question", "after the strip", "after you've looked", "after your note"][k]}</div>`;
+  if (S.help[k]) h += `<div class="help">${helpHtml(k, P)}</div>`;
+  return h + `</div>`;
+}
+function qHtml(P) {
+  if (S.qEdit) return `<input type="text" id="qIn" value="${esc(P.question)}"><div id="qChk">${checkHtml(P.question)}</div><div class="row"><button class="btn${prim(P, "qOk")}" id="qOk">use this question</button><button class="link" id="qCancel">cancel</button></div>`;
+  let h = `<div class="q">«${esc(P.question)}»</div>${checkHtml(P.question)}<div class="small">${esc(P.qFrom)}</div>`;
+  if (P.caught) h += `<div class="caught" data-tip="Tray 5 of v1 wrote this question from your word «clothes». The check stops a question that breaks the rule before it reaches you.">Caught before it reached you: «${esc(P.caught)}» — 15 words, two conditions, and «clothes» is not a name in the game (it is the blanket).</div>`;
+  h += `<div class="ch"><b class="k">KIND</b><span class="vv">${KINDS[P.kind][0]} question — ${KINDS[P.kind][1]}. <button class="link" id="kindNext" data-tip="The kind decides which nights count. Click to change it.">change</button></span></div>`;
+  return h + `<div class="row"><button class="btn${prim(P, "qUse")}" id="qUse">Use this question</button><button class="link" id="qRe">✎ rewrite</button></div>`;
+}
+function stripHtml(P) {
+  const I = IG(), run = !!S.running, ck = expKey(P), B = bands(P), z = P.zones[ck];
+  let h = `<div class="small">One night is one exposure. Too easy and no choice matters; too hard and nothing else shows. Play a night, judge it; change one number by one stop, play again — until the night is about right.</div>`;
+  for (const b of B) {
+    const zz = P.zones[b.key];
+    h += `<div class="band"><div class="bh">${esc(b.label)}<span class="z">${zz === "ok" ? "about right" : zz === "easy" ? "too easy" : zz === "hard" ? "too hard" : ""}</span></div>` +
+      b.nights.map((nt, j) => `<div class="nt">night ${j + 1} · ${readLine(nt.r)}</div>`).join("") + `</div>`;
+  }
+  const cb = B.find(b => b.key === ck);
+  if (!cb) h += `<div class="band"><div class="bh">${esc(expLabel(P))}<span class="z small">no night yet at this exposure — start one on the game</span></div></div>`;
+  else h += `<div class="lab">This exposure was</div><div class="zone${prim(P, "zone") ? " prim" : ""}" data-tip="You judge the zone — the numbers in the band are only the night's readings.">${[["easy", "too easy"], ["ok", "about right"], ["hard", "too hard"]].map(([k, t]) => `<button data-zone="${k}" class="${z === k ? "on" : ""}">${t}</button>`).join("")}</div>`;
+  const R = (I && I.ruchki) || [];
+  h += `<div class="lab" data-tip="One stop = ×2 or ÷2. Orange marks the way that makes the night harder — in the tool the builder marks it for every number (a field of the toy contract).">Numbers — one stop = ×2 or ÷2 · orange = harder${run ? " · locked while a night runs" : ""}</div><div class="knobs">` +
+    R.map(r => {
+      const hf = (KNOB[r.id] || [r.id, 2])[1], chg = P.knobs0 && +P.knobs[r.id] !== +P.knobs0[r.id];
+      const b = f => { const hard = f === hf, hint = (z === "easy" && hard) || (z === "hard" && !hard); return `<button data-k="${r.id}" data-f="${f}" class="${hard ? "hard" : ""}${hint ? " hint" : ""}"${run ? " disabled" : ""} data-tip="${f === 2 ? "×2" : "÷2"} — ${hard ? "harder" : "easier"}">${f === 2 ? "×2" : "÷2"}</button>`; };
+      return `<div class="kn"><span data-tip="${esc(r.nazv)}">${esc((KNOB[r.id] || [r.nazv])[0])}</span><span class="v${chg ? " ch" : ""}">${P.knobs ? fmt(P.knobs[r.id]) : "…"}</span>${b(0.5)}${b(2)}</div>`;
+    }).join("") + `</div>`;
+  const V = (I && I.vyklyuchateli) || [];
+  if (V.length) h += `<div class="lab" data-tip="A mask hides one thing for a night (the game's own switch). If the night doesn't change, the thing did nothing. Masks are tests: they don't carry into the next print.">Masks — hide one thing for a night: does the night change?</div><div class="masks">` +
+    V.map(x => `<button class="mask${P.masks.includes(x.id) ? " on" : ""}" data-mask="${x.id}"${run ? " disabled" : ""} data-tip="${esc(x.nazv)}">${P.masks.includes(x.id) ? "masked: " : "mask "}${esc(MASK[x.id] || x.nazv)}</button>`).join("") + `</div>`;
+  return h + `<div class="row"><button class="link" id="expReset">reset to the print</button><button class="link" id="stripSkip">it's in the zone as printed — skip</button></div>`;
+}
+function lookHtml(P) {
+  const K = KINDS[P.kind], n = P.nights.filter(x => x.key === P.finalKey).length;
+  return `<div class="q">«${esc(P.question)}»</div><div class="small">${P.other ? "They play; you watch and don't help. Only their first night counts." : `This is ${K[0]} question — it ${K[1]}.`}</div>
+    <div class="ch"><b class="k">NIGHTS</b><span class="vv">${n} at ${esc(labelOf(P, P.finalKnobs, []))} · counts: ${P.other ? "1" : K[2]}</span></div>
+    <div class="row"><button class="btn${prim(P, "looked")}" id="looked">I've looked — write my note</button>${n === 0 ? '<span class="small">no night yet at this exposure — start one on the game</span>' : ""}</div>`;
+}
+function noteHtml(P) {
+  const LAB = P.other ? { yes: "What they did", no: "What they did instead", partly: "When they got it, and when not" } : { yes: "The moment it worked — when, and what you did", no: "What you did instead — and why", partly: "When it worked, and when not" };
+  const EX = { yes: "on the second roar I kept my light on him and let the cup go cold", no: "every night the stool first — the fire wins the night anyway, so nothing to choose", partly: "on the first night I hesitated at the stove, later never" };
+  const a = P.note.answer;
+  let h = `<div class="pills">${["yes", "no", "partly"].map(x => `<button class="pill ${x}${a === x ? " on" : ""}" data-a="${x}">${x}</button>`).join("")}</div>`;
+  if (!a) return h + `<div class="small">Pick an answer first — then one sentence.</div>`;
+  h += `<div class="lab">${LAB[a]} — one sentence, any language</div><textarea id="said" placeholder="e.g. «${esc(EX[a])}»">${esc(P.note.said)}</textarea>`;
+  if (!P.other) h += `<div class="lab" data-tip="Something you didn't plan to check: unclear, empty or surprising. It is a finding, not your fault. One change per print — so it can become the next print's question.">Noticed by the way — optional</div><input type="text" id="noticed" value="${esc(P.note.noticed)}" placeholder="e.g. «I don't see what the Beast does — it seems to change nothing»">`;
+  const n = P.nights.length, masked = P.nights.filter(x => x.label.includes("masked")).length;
+  if (n) h += `<div class="small">attached: ${n} night${n > 1 ? "s" : ""} · exposure ${esc(labelOf(P, P.finalKnobs, []))}${masked ? ` · ${masked} with a mask` : ""}</div>`;
+  return h + `<div class="row"><button class="btn${prim(P, "saveNote")}" id="saveNote">Save the note</button></div>`;
+}
+function wallGlyph(id) {
+  let x = 0, h = "";
+  [0, 1, 2].forEach(g => { TECH.filter(t => t.g === g).forEach(t => { h += `<rect x="${x}" y="1" width="6" height="11" rx="1.5" fill="${t.id === id ? "#c2410c" : "#d8d1c4"}"/>`; x += 8; }); x += 5; });
+  return `<svg class="wall" width="${x - 5}" height="13" viewBox="0 0 ${x - 5} 13"><title>the wall</title>${h}</svg>`;
+}
+const WALL_TIP = "The wall of 16 techniques: 2 inside the print (on the test strip, no build) · 11 for the next print · 3 other roads. Lit: the one taken. Click to see the wall and take another.";
+const sortName = P => ((SORTS[P.note.answer] || []).find(s => s[0] === P.sort) || ["", ""])[1];
+function nextHtml(P) {
+  if (P.thinking) return `<div class="small">reading your note…</div>`;
+  if (P.ready) return `<div class="tech">Final print</div><div>The core held in someone else's hands. Make it for real outside this tool: looks, sound, size.</div>`;
+  if (P.gate) {
+    const M = positives().slice(-2);
+    return `<div class="tech">Pin the reference print</div><div class="small">The same moment came back in two prints? You judge:</div>` +
+      M.map(p => `<div class="ch"><b class="k">${esc(p.id)} · ${p.note.answer}</b><span class="vv said">«${esc(p.note.said)}»</span></div>`).join("") +
+      `<div class="lab">Action — from the game</div><input type="text" id="cAct" value="choose what to warm — the boy or a thing — with one small light">
+      <div class="lab">Feeling — your words</div><input type="text" id="cFeel" value="${esc(M[M.length - 1].note.said)}">
+      <div class="row"><button class="btn${prim(P, "pin")}" id="pin">Pin as reference</button><button class="link" id="pinNo">not yet — another print</button></div>`;
+  }
+  let h = `<div class="ch"><b class="k">YOU WROTE</b><span class="vv said">«${esc(P.note.said)}»</span></div>`;
+  if (!P.other && !P.useNoticed) {
+    h += `<div class="ch"><b class="k" data-tip="The kind of answer decides the technique. In v1 «always clothes first» was read as «one way always wins» — it was «too easy». So the reading is shown and you can correct it.">I READ IT AS</b><span class="vv sorts">${(SORTS[P.note.answer] || []).map(([k, t]) => `<button class="sort${P.sort === k ? " on" : ""}" data-sort="${k}">${t}</button>`).join("")}</span></div>`;
+    if (!P.sort) return h + `<div class="small">Which kind of «no» is it? Pick one — the technique depends on it.</div>`;
+  }
+  if (P.useNoticed) h += `<div class="ch"><b class="k">FROM WHAT YOU NOTICED</b><span class="vv said">«${esc(P.note.noticed)}» <button class="link" id="unNot">back to the answer</button></span></div>`;
+  if (!P.techId) return h;
+  const t = T(P.techId);
+  h += `<div class="ch"><b class="k">TECHNIQUE</b><span class="vv"><span data-tip="${esc(WALL_TIP)}">${wallGlyph(P.techId)}</span><span class="tech" data-tip="${esc(t.src)}">${esc(t.n)}</span></span></div>`;
+  h += `<div class="ch"><b class="k">${P.own ? "YOUR CHANGE" : "CHANGE"}</b><span class="vv">${esc(P.change)}</span></div>`;
+  if (!P.inside && carries(P)) h += `<div class="ch"><b class="k">CARRIES</b><span class="vv"><span style="color:var(--blue);font-weight:700">${esc(carries(P))}</span> — your exposure from the strip</span></div>`;
+  if (!P.inside && P.nextQ) h += `<div class="ch"><b class="k">NEXT PRINT CHECKS</b><span class="vv">«${esc(P.nextQ)}»${checkHtml(P.nextQ)}</span></div>`;
+  if (P.note.noticed && !P.useNoticed && !P.other && !P.inside) h += `<div class="ch"><b class="k">ALSO NOTICED</b><span class="vv"><span class="said">«${esc(P.note.noticed)}»</span> · one change per print — <button class="link" id="useNot">make it this print's change instead</button></span></div>`;
+  const nm = "v" + (S.prints.filter(p => !p.other).length + 1);
+  h += `<div class="row">` + (P.inside ? `<button class="btn${prim(P, "toStrip")}" id="toStrip">back to the test strip</button>` : P.share ? `<button class="btn${prim(P, "shareGo")}" id="shareGo">⤓ Show ${esc(P.id)} without a word</button>` : `<button class="btn${prim(P, "build")}" id="build">⚡ Build ${nm}</button>`) +
+    `<button class="link" id="wallOpen">take another from the wall</button><button class="link" id="ownOpen">✎ my own change</button></div>`;
+  if (S.ownOpen) h += `<div class="lab">Your change — in your words, any language</div><textarea id="ownT" placeholder="e.g. «the Beast's roar should blow out the fire»"></textarea><div class="row"><button class="btn" id="ownOk">use my change</button></div>`;
+  return h;
+}
+function positives() { return S.prints.filter(p => !p.other && p.note.saved && (p.note.answer === "yes" || p.note.answer === "partly") && p.note.said.trim()); }
+function guessSort(a, s) {
+  if (a !== "no") return SORTS[a][0][0];
+  if (/easy|simple|either way|any way|too hard|hard|легк|прост|и так и так|сложн|тяжел/i.test(s)) return "easy";
+  if (/did ?n.?t (get|see)|unclear|why|не понял|непонят|почему/i.test(s)) return "unclear";
+  if (/does nothing|did nothing|nothing changed|ничего не/i.test(s)) return "nothing";
+  if (/always|every (time|night)|всегда|каждый раз/i.test(s)) return "wins";
+  return null;
+}
+function applyTech(P, id, beast) {
+  const t = T(id), fc = firstChoice(P);
+  P.techId = id; P.own = false; P.inside = t.g === 0; P.share = id === "other"; P.rule = id === "rule" ? "at each stop, only one new thing" : "";
+  P.change = t.ch; P.nextQ = t.q || P.question;
+  if (id === "order") { P.change = fc ? `Give the ${fc} a price: it takes twice the light to warm.` : t.ch; P.nextQ = fc ? `Do I still warm the ${fc} first?` : P.question; }
+  if (beast) { P.change = "When the Beast roars and your light is not on him, the boy loses a chunk of warmth you can see."; P.nextQ = "When the Beast roars, do I hesitate — light on the boy or the thing?"; }
+  if (id === "other") P.nextQ = OTHER_Q;
+}
+function propose(P) {
+  P.gate = false; P.ready = false;
+  if (P.other) { if (P.note.answer === "yes" && S.core) { P.ready = true; P.techId = null; S.stage = 2; return; } return applyTech(P, "learn"); }
+  if (S.stage === 0 && !S.core && !S.gateNo && positives().length >= 2) { P.gate = true; return; }
+  if (P.useNoticed) return applyTech(P, "why", /beast|bist|бист|зверь|рык|roar/i.test(P.note.noticed));
+  if (S.stage >= 1) return applyTech(P, P.note.answer === "no" ? "rule" : S.placed ? "other" : "place");
+  if (!P.sort) { P.techId = null; return; }
+  applyTech(P, SORT_TECH[P.sort]);
+}
+
+// ── рисование
+function keepInputs() {
+  const P = cur(), s = $("#said"), n = $("#noticed"), q = $("#qIn");
+  if (s) P.note.said = s.value; if (n) P.note.noticed = n.value; if (q) S.qDraft = q.value;
+}
+function drawHeader() {
+  $("#stages").innerHTML = STAGES.map(([a, b], i) => `<span class="st${i === S.stage ? " on" : ""}" data-tip="${esc(a)} = ${esc(b)}. Three stages, one after another; inside a stage — as many prints as it takes.">${esc(a)}</span>`).join("<span>→</span>");
+  const r = $("#ref"); r.classList.toggle("on", !!S.core);
+  r.innerHTML = S.core ? `<b>REFERENCE PRINT ★ ${esc(S.core.at)}</b> · <b>Action:</b> ${esc(S.core.action)} · <b>Feeling:</b> <span class="said">«${esc(S.core.feeling)}»</span>${S.rules.map(x => `<div>RULE · ${esc(x)}</div>`).join("")}`
+    : `<b>REFERENCE PRINT</b> · none yet — pinned when the same moment comes back in two prints`;
+  r.dataset.tip = "The core: what the player does and the feeling it gives — the print every later one is checked against. Pinned when the same moment comes back in two prints (our frame, law 5).";
+}
+function drawContact() {
+  let h = `<span class="clab" data-tip="Contact sheet: every print of this game side by side. Click a frame to look at its back side — its question, your note, the technique and the builder's notes — and to play it again to compare.">contact sheet</span>`;
+  S.prints.forEach((p, i) => {
+    if (i > 0) { const q = S.prints[i - 1]; h += `<span class="link2"><span class="ar">→</span>${esc(p.other ? "shown without a word" : q.own ? "your own change" : q.techId ? T(q.techId).n : "")}</span>`; }
+    h += `<button class="frame${i === S.cur ? " table" : ""}${i === S.view && i !== S.cur ? " view" : ""}" data-fr="${i}" data-tip="${esc(p.id)} — ${esc(p.question || "no question recorded")}${p.note.saved ? " · note: " + p.note.answer : " · no note yet"}${i === S.cur ? " · on the table" : ""}">` +
+      `<span class="fv"><span class="dot ${p.note.saved ? p.note.answer : ""}"></span>${esc(p.id)}${S.core && S.core.at === p.id ? '<span class="star">★</span>' : ""}${i === S.cur ? '<span class="tag">ON THE TABLE</span>' : ""}</span>` +
+      `<span class="fq">${esc(p.question || "— no question recorded")}</span></button>`;
+  });
+  const P = cur(), nxt = "v" + (S.prints.filter(p => !p.other).length + 1);
+  if (S.building) h += `<span class="link2"><span class="ar">→</span>${esc(P.own ? "your own change" : P.techId ? T(P.techId).n : "")}</span><span class="frame ghost"><span class="fv">${esc(S.building)} ⏳</span><span class="fq">printing…</span></span>`;
+  else if (!S.prints.some(p => p.ready)) h += `<span class="link2"><span class="ar">→</span>${P.techId && P.note.saved ? esc(P.own ? "your own change" : T(P.techId).n) : ""}</span><span class="frame ghost"><span class="fv">${nxt}</span><span class="fq">after your note and ⚡</span></span>`;
+  h += `<span style="width:14px;flex:0 0 auto"></span><span class="frame more" data-tip="Another frame from the same idea: 2–3 variants side by side, each its own line of prints (asked 21 Oct: tabs when you start a prototype). The technique «Try another core beside this one» starts a line here too. Not in this mock.">+ another frame of this idea</span>`;
+  $("#contact").innerHTML = h;
+}
+function drawGame() {
+  const Pv = S.prints[S.view], P = cur(), o = $("#over");
+  $("#gname").innerHTML = S.view === S.cur ? `<b>${esc(P.id)}</b> — on the table${P.simOk ? "" : " (not printed in the mock)"}` : `looking at <b>${esc(Pv.id)}</b> — an old print · <button class="link" id="backTable">back to ${esc(P.id)} on the table</button>`;
+  $("#gstat").textContent = S.running ? "a night is running" : "";
+  $("#stopN").hidden = !S.running;
+  if (S.running) { o.classList.remove("on"); return; }
+  const len = P.knobs && P.knobs.night ? ` (${fmt(P.knobs.night)} s)` : "";
+  let h;
+  if (S.view !== S.cur) h = `<div class="big">${esc(Pv.id)} — an old print</div><div class="rd">Play it to compare with ${esc(P.id)}. Nights here are not recorded.</div><button class="start soft" id="startN">▶ Play ${esc(Pv.id)}</button>`;
+  else if (!P.simOk) h = `<div class="big">${esc(P.id)} is not really printed in this mock</div><div class="rd">In the tool the builder prints it in 30–90 s. It would check: «${esc(P.question)}»</div><button class="start" id="simOk">play v2 in its place</button>`;
+  else if (!P.qUsed) h = `<div class="big">Tray 1 first</div><div class="rd">Know what this print checks before you play it.</div>`;
+  else if (P.note.saved && !P.history) h = `<button class="start soft" id="startN">▶ Play a night${len}</button><div class="rd">The note is written — this night is not recorded.</div>`;
+  else {
+    const n = P.nights.filter(x => x.key === expKey(P)).length;
+    h = `<button class="start${mainAction(P) === "start" ? "" : " soft"}" id="startN">▶ Start a night${len}</button><div class="rd">exposure: ${esc(expLabel(P))} · nights at this exposure: ${n}</div>` +
+      (S.lastReading && S.lastReading.i === S.cur ? `<div class="rd">last night: ${readLine(S.lastReading.r)}</div>` : "");
+  }
+  o.innerHTML = h; o.classList.add("on");
+}
+function mysh(vid) {
+  const lev = vid === "click" || vid === "hold" ? "#3f6fb5" : "none", m = vid === "move", w = m ? 38 : 20, x0 = m ? 9 : 1;
+  return `<svg width="${w}" height="24" viewBox="0 0 ${w} 26" aria-hidden="true"><rect x="${x0}" y="1" width="18" height="24" rx="9" fill="#f7f8fa" stroke="#6f7686" stroke-width="1.5"/>` +
+    `<path d="M${x0 + 1} 10 H${x0 + 9} V2 A8 8 0 0 0 ${x0 + 1} 10 Z" fill="${lev}"/><path d="M${x0 + 9} 2 V10" stroke="#6f7686" stroke-width="1.2"/>` +
+    (m ? `<path d="M2 13 h5 M2 13 l2.5 -2.5 M2 13 l2.5 2.5 M36 13 h-5 M36 13 l-2.5 -2.5 M36 13 l-2.5 2.5" stroke="#6f7686" stroke-width="1.5" fill="none"/>` : "") +
+    `</svg>${vid === "hold" ? '<b style="font-size:11px;color:#3f6fb5">hold</b>' : ""}`;
+}
+function drawHow() {
+  const I = IG(), U = (I && Array.isArray(I.upravlenie)) ? I.upravlenie : [];
+  if (!I) { $("#how").innerHTML = `<div class="small">the game loads…</div>`; return; }
+  if (!U.length && !I.cel) { $("#how").innerHTML = `<div class="small">controls and goal: not in this print — prints from v2 on carry them</div>`; return; }
+  $("#how").innerHTML = `<div><div class="lab">Controls</div><div class="ctl">${U.map(x => `<span class="it">${x.klavishi ? x.klavishi.map(k => `<span class="key">${esc(k)}</span>`).join("") : mysh(x.mysh)}<span>${esc(x.chto)}</span></span>`).join("")}</div></div>` +
+    `<div><div class="lab">Goal</div><div class="goal">${esc(I.cel || "no goal — play with it")}</div>${I.vvodnaya ? `<div class="prem">${esc(I.vvodnaya)}</div>` : ""}</div>`;
+}
+function drawNotes() {
+  const P = S.prints[S.view], N = P.notes, d = $("#notes");
+  if (!N) { d.hidden = true; return; } d.hidden = false;
+  const sealed = S.view === S.cur && !P.history && !P.note.saved && !P.sealOpen;
+  $("#notesSum").innerHTML = `BUILDER'S NOTES on ${esc(P.id)} — what changed · what each brick became${sealed ? ' <span class="small">· sealed until your note</span>' : ""}`;
+  $("#notesSum").dataset.tip = "What the builder did in this print: its report and what each brick of the machine became. Sealed until your note — read first, they work like a hint.";
+  if (sealed) { $("#notesBody").innerHTML = `<div class="seal">Sealed until your note: read first, they work like a hint, and your note stops being a test (Schreiber, lesson 15). <button class="link" id="unseal">open anyway</button></div>`; return; }
+  const ic = { works: "●", label: "⚠", stub: "○" }, chg = N.changed || [];
+  $("#notesBody").innerHTML = `<div class="lab">What changed — the builder's report${N.sim ? " (in the mock nothing is built)" : ""}</div><ul class="rep">${N.report.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` +
+    `<div class="lab" data-tip="In the tool the builder marks every brick it touched in this print. Here the marks for v2 are set by hand: the builder's own words for v2 name the blanket in these four.">What each brick became${N.first ? " — the first print: all new" : N.sim ? "" : " — CHANGED = touched in this print"}</div>` +
+    Object.entries(N.bricks || {}).map(([k, x]) => `<div class="br"><span>${ic[x.s] || "○"}</span><b>${esc(k)}</b><span>${esc(x.how || "")}</span><span class="chg">${chg.includes(k) ? "CHANGED" : ""}</span></div>`).join("");
+}
+function drawTrays() {
+  const P = S.prints[S.view], ro = S.view !== S.cur || P.history;
+  let h = "";
+  for (let k = 1; k <= 5; k++) h += trayHtml(P, k, ro);
+  if (P.history) h = `<div class="small" style="margin:0 0 6px 2px">${esc(P.id)} was printed before the darkroom — its trays as they were filled.</div>` + h;
+  $("#trays").innerHTML = h;
+  const tr = document.querySelector(".tray.lit"); if (tr && S.scrollTray) { tr.scrollIntoView({ block: "nearest" }); S.scrollTray = false; }
+}
+function nowText() {
+  const P = cur();
+  if (S.view !== S.cur) return `You are looking at the back of ${S.prints[S.view].id}. The print on the table is ${P.id}.`;
+  if (S.building) return `The builder is printing ${S.building}…`;
+  if (!P.simOk) return `${P.id} is not really printed in this mock — play v2 in its place.`;
+  if (S.running) return "A night is running — watch yourself, not the numbers.";
+  const st = step(P);
+  if (st === 1) return "Read what this print checks. Use the question, or rewrite it.";
+  if (st === 2) { const ck = expKey(P), b = bands(P).find(x => x.key === ck), z = P.zones[ck]; if (!b) return "Start a night on the game (▶), then say whether it was in the zone."; if (!z) return "Was this night too easy, about right or too hard?"; return z === "easy" ? "Take one number one stop harder (the orange side), then start another night." : "Take one number one stop easier, then start another night."; }
+  if (st === 3) return `Play ${P.other ? "one night — they play, you watch" : KINDS[P.kind][2] + " nights at this exposure, watching yourself"}: «${P.question}»`;
+  if (st === 4) return "Write what you saw: yes, no or partly — the moment, and why.";
+  if (st === 5) { if (P.thinking) return "Reading your note…"; if (P.ready) return "The prototype answered."; if (P.gate) return "The same moment came back — pin the reference print, or not yet."; if (!P.techId) return "Pick which kind of «no» it is."; return P.inside ? "No build needed: back to the test strip." : P.share ? "Show it to someone without a word — then write what they did." : "Build the next print with ⚡ — or take another technique from the wall, or write your own change."; }
+  return "";
+}
+function drawMaster() {
+  const P = S.prints[S.view];
+  let h = `<div class="lab" data-tip="The assistant: answers in words at any time — and never builds. Only ⚡ builds, and only from tray 5. In this mock his answers are written in advance.">Ask the master — answers in words, never builds</div>`;
+  if (S.masterPending) h += `<div class="ans"><b>Your note on ${esc(P.id)} isn't written yet.</b> If I explain now, your note stops being a test: even «this is an auction game» said before play skews a test (Schreiber, lesson 15). What you can't see in the game is itself a finding — write it in your note under «noticed».<div class="row"><button class="btn" id="mFirst">write my note first</button><button class="link" id="mAnyway">ask anyway</button></div></div>`;
+  else if (S.masterAns) h += `<div class="ans">${S.masterAns}</div>`;
+  h += `<div class="chips">${[["changed", "What changed in this print?"], ["beast", "What does the Beast do?"], ["why", "Why this technique?"]].map(([k, t]) => `<button class="chip" data-ask="${k}">${t}</button>`).join("")}</div>` +
+    `<div class="row" style="margin-top:4px;flex-wrap:nowrap"><input type="text" id="askIn" placeholder="ask anything, any language"><button class="btn" id="askGo">ask</button></div>`;
+  $("#master").innerHTML = h;
+}
+function answer(k, text, P) {
+  if (k === "changed") return P.notes ? `<b>${esc(P.id)}:</b> ${P.notes.report.map(esc).join(" ")}${P.notes.sim ? " <span class='small'>(in the mock nothing is built)</span>" : ""}` : "—";
+  if (k === "beast") return "Every 17–28 s the Beast rumbles for 2 s, then roars. If your light is not on the boy at that moment, he crouches for 3.5 s: he drops where he was going and loses warmth 1.5× faster — about 3 of 100 (about 6 in the draft). Next to a burning stove he loses nothing: the fire gives +2 a second over everything. With your light on him, he stands his ground. <span class='small'>— read from the code of v1 and v2</span>";
+  if (k === "why") { if (!P.techId) return "The technique is read from your note — ask after tray 4."; const t = T(P.techId); return `You wrote «${esc(P.note.said)}». ${P.sort ? `I read it as «${esc(sortName(P))}». ` : ""}For that the wall has «${esc(t.n)}»: ${esc(t.src)}`; }
+  return `In the tool the master answers this in words — and never builds. In this mock he knows three questions: what changed, what the Beast does, why this technique. <span class='small'>You asked: «${esc(text)}»</span>`;
+}
+function ask(k, text) {
+  const P = S.prints[S.view];
+  if (S.view === S.cur && !P.history && !P.note.saved && !S.warned[P.id] && k !== "why") { S.masterPending = { k, text }; drawMaster(); return; }
+  S.masterPending = null; S.masterAns = answer(k, text, P); drawMaster();
+}
+function draw() { keepInputs(); drawHeader(); drawContact(); drawGame(); drawHow(); drawNotes(); drawTrays(); $("#now").innerHTML = `<span class="k">NOW</span><span>${esc(nowText())}</span>`; drawMaster(); }
+
+// ── стена
+function wall() {
+  const P = cur(), can = step(P) === 5 && !P.gate && !P.ready && !P.thinking && (P.other || P.sort || P.useNoticed);
+  const col = (g, title, cls) => `<div class="wcol ${cls}"><div class="g">${title}</div><div class="tiles">${TECH.filter(t => t.g === g).map(t =>
+    `<button class="tile${P.techId === t.id ? " taken" : ""}" data-take="${t.id}"${can ? "" : " disabled"} data-tip="${esc(t.src)}"><b>${esc(t.n)}</b><span class="sg">when: ${esc(t.sig)}</span></button>`).join("")}</div></div>`;
+  $("#ovlbox").innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><b style="font-size:17px">The wall — 16 techniques for what changes next</b><button class="btn" id="ovlx">close</button></div>
+    <div class="small">Tray 5 takes one by what your note says; ${can ? "you can take another one here." : "you can take another after your note."} Each comes from a case in the readings — Zimmerman 2003, Iterate ch. 9, Church 1999, Schreiber 2009; a few are our own. Hover one for its source. The same table with sources: remeslo/ot-prototipa-k-igre.md.</div>
+    <div class="wgrid">${col(0, "INSIDE THE PRINT — on the test strip, no build", "")}${col(1, "THE NEXT PRINT — ⚡", "mid")}${col(2, "ANOTHER ROAD", "")}</div>`;
+  $("#ovl").classList.add("on");
+}
+const closeOvl = () => $("#ovl").classList.remove("on");
+
+// ── действия
+function build() {
+  const P = cur(), n = S.prints.filter(p => !p.other).length + 1, nm = "v" + n;
+  if (P.rule) S.rules.push(P.rule); if (P.techId === "place") S.placed = true;
+  P.nextDone = true; S.building = nm; S.ownOpen = false; draw();
+  setTimeout(() => {
+    S.building = null;
+    const k0 = Object.assign({}, P.finalKnobs || P.knobs);
+    S.prints.push(print({ id: nm, n, real: false, question: P.nextQ, qFrom: `from ${P.id}: ${P.own ? "your own change" : T(P.techId).n.toLowerCase()} · checked`, knobs0: k0, knobs: Object.assign({}, k0), simOk: false,
+      notes: { report: [`${P.own ? "Your change" : T(P.techId).n}: ${P.change}`, carries(P) ? `Carries your exposure: ${carries(P)}.` : "No numbers carried.", `Everything else as in ${P.id}.`], bricks: SUDBA.v2, changed: [], sim: true } }));
+    S.cur = S.view = S.prints.length - 1; S.lastReading = null; S.masterAns = ""; load(S.cur); S.scrollTray = true; draw();
+  }, 1600);
+}
+function share() {
+  const P = cur(); P.nextDone = true;
+  const k0 = Object.assign({}, P.finalKnobs || P.knobs);
+  S.prints.push(print({ id: P.id + "·b", n: P.n, other: true, real: P.real, src: P.src, question: OTHER_Q, kind: "clear", qFrom: `the same ${P.id}, played by someone who hasn't seen it — after ⤓ export`, qUsed: true, stripDone: true,
+    knobs0: Object.assign({}, P.knobs0 || k0), knobs: k0, finalKnobs: k0, finalKey: expKeyOf(k0, []), simOk: P.simOk || true, notes: P.notes }));
+  S.cur = S.view = S.prints.length - 1; S.lastReading = null; load(S.cur); draw();
+}
+function reopen(k) {
+  const P = cur(); if (P.nextDone) return;
+  if (k <= 1) { P.qUsed = false; S.qEdit = false; }
+  if (k <= 2) { P.stripDone = false; }
+  if (k <= 3) P.lookDone = false;
+  P.note.saved = false; P.techId = null; P.gate = false; P.useNoticed = false; S.ownOpen = false; draw();
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("button"); if (!el) return;
+  const P = cur(), id = el.id, d = el.dataset;
+  if (d.fr != null) { const i = +d.fr; if (i === S.view) return; S.view = i; load(i); return draw(); }
+  if (id === "backTable") { S.view = S.cur; load(S.cur); return draw(); }
+  if (id === "startN") return startNight();
+  if (id === "stopN") return stopNight();
+  if (id === "simOk") { P.simOk = true; return draw(); }
+  if (id === "qUse") { P.qUsed = true; S.scrollTray = true; return draw(); }
+  if (id === "qRe") { S.qEdit = true; draw(); const i = $("#qIn"); if (i) { i.focus(); i.oninput = () => { $("#qChk").innerHTML = checkHtml(i.value); }; } return; }
+  if (id === "qOk") { const t = ($("#qIn").value || "").trim(); if (t && t !== P.question) { P.question = t; P.qFrom = "your own question"; P.kind = guessKind(t); P.caught = ""; } S.qEdit = false; P.qUsed = true; return draw(); }
+  if (id === "qCancel") { S.qEdit = false; return draw(); }
+  if (id === "kindNext") { const K = Object.keys(KINDS); P.kind = K[(K.indexOf(P.kind) + 1) % K.length]; return draw(); }
+  if (d.k) { const I = IG(), r = I && (I.ruchki || []).find(x => x.id === d.k); if (!r || S.running) return; let nv = P.knobs[d.k] * +d.f; nv = Math.max(r.min, Math.min(r.max, Math.round(nv / r.shag) * r.shag)); P.knobs[d.k] = +nv.toFixed(2); I.ustanovit(d.k, P.knobs[d.k]); return draw(); }
+  if (d.mask) { if (S.running) return; const on = P.masks.includes(d.mask); P.masks = on ? P.masks.filter(x => x !== d.mask) : P.masks.concat(d.mask); try { IG().pereklyuchit(d.mask, on); } catch (er) {} return draw(); }
+  if (d.zone) {
+    const ck = expKey(P); P.zones[ck] = d.zone;
+    if (d.zone === "ok") {   // экспозиция найдена: маски — пробы, их снимаем; числа едут дальше
+      const I = IG(); P.masks.forEach(m => { try { I.pereklyuchit(m, true); } catch (er) {} }); P.masks = [];
+      P.finalKnobs = Object.assign({}, P.knobs); P.finalKey = expKey(P); P.stripDone = true; S.scrollTray = true;
+    }
+    return draw();
+  }
+  if (id === "expReset") { const I = IG(); P.knobs = Object.assign({}, P.knobs0); P.masks = []; if (I) { for (const k in P.knobs) I.ustanovit(k, P.knobs[k]); (I.vyklyuchateli || []).forEach(x => I.pereklyuchit(x.id, true)); } return draw(); }
+  if (id === "stripSkip") { const I = IG(); P.masks.forEach(m => { try { I.pereklyuchit(m, true); } catch (er) {} }); P.masks = []; P.finalKnobs = Object.assign({}, P.knobs); P.finalKey = expKey(P); P.stripDone = true; return draw(); }
+  if (id === "looked") { P.lookDone = true; S.scrollTray = true; return draw(); }
+  if (d.a) { keepInputs(); P.note.answer = d.a; draw(); const t = $("#said"); if (t) t.focus(); return; }
+  if (id === "saveNote") {
+    keepInputs(); if (!P.note.said.trim()) { const t = $("#said"); if (t) { t.focus(); t.placeholder = "one sentence first — " + t.placeholder; } return; }
+    P.note.saved = true; P.thinking = true; P.sort = guessSort(P.note.answer, P.note.said); P.useNoticed = false; S.masterPending = null; draw();
+    setTimeout(() => { P.thinking = false; propose(P); $("#notes").open = true; S.scrollTray = true; draw(); }, 900); return;
+  }
+  if (d.sort) { P.sort = d.sort; propose(P); return draw(); }
+  if (id === "useNot") { P.useNoticed = true; propose(P); return draw(); }
+  if (id === "unNot") { P.useNoticed = false; propose(P); return draw(); }
+  if (id === "toStrip") { P.stripDone = false; P.lookDone = false; P.note.saved = false; P.techId = null; P.zones[expKey(P)] = null; S.scrollTray = true; return draw(); }
+  if (id === "build") return build();
+  if (id === "shareGo") return share();
+  if (id === "ownOpen") { S.ownOpen = !S.ownOpen; draw(); const t = $("#ownT"); if (t) t.focus(); return; }
+  if (id === "ownOk") { const s = ($("#ownT").value || "").trim(); if (!s) return; P.change = s; P.own = true; P.inside = false; P.share = false; if (!P.techId) P.techId = "add"; S.ownOpen = false; return draw(); }
+  if (id === "pin") { S.core = { action: $("#cAct").value.trim(), feeling: $("#cFeel").value.trim(), at: P.id }; S.stage = 1; propose(P); return draw(); }
+  if (id === "pinNo") { S.gateNo = true; applyTech(P, "place"); P.gate = false; return draw(); }
+  if (id === "unseal") { P.sealOpen = true; return draw(); }
+  if (d.ask) return ask(d.ask, "");
+  if (id === "askGo") { const v = ($("#askIn").value || "").trim(); if (v) ask(/beast|зверь|бист|рык|roar/i.test(v) ? "beast" : /chang|изменил/i.test(v) ? "changed" : /why|почему/i.test(v) ? "why" : "free", v); return; }
+  if (id === "mFirst") { S.masterPending = null; return drawMaster(); }
+  if (id === "mAnyway") { const p = S.masterPending; S.warned[cur().id] = true; S.masterPending = null; return ask(p.k, p.text); }
+  if (id === "wallOpen") return wall();
+  if (d.help) { S.help[+d.help] = !S.help[+d.help]; return draw(); }
+  if (id === "varGo") { S.varShown = true; return draw(); }
+  if (d.var != null) { const [kd, q] = VARIANTS[+d.var]; P.question = q; P.kind = kd; P.qFrom = "a suggested question — you put it on the print"; P.caught = ""; S.qEdit = false; return draw(); }
+  if (d.take) { applyTech(P, d.take, false); if (d.take === "why" && P.useNoticed) applyTech(P, "why", true); closeOvl(); return draw(); }
+  if (id === "ovlx") return closeOvl();
+  if (d.reopen) return reopen(+d.reopen);
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "askIn") $("#askGo").click(); });
+$("#ovl").addEventListener("click", e => { if (e.target.id === "ovl") closeOvl(); });
+// подсказки: наведение и касание
+const tip = $("#tip");
+function showTip(el) { tip.textContent = el.dataset.tip; tip.style.display = "block"; const r = el.getBoundingClientRect(), w = tip.offsetWidth, hgt = tip.offsetHeight; tip.style.left = Math.min(innerWidth - w - 8, Math.max(8, r.left)) + "px"; tip.style.top = (r.bottom + 8 + hgt > innerHeight ? Math.max(8, r.top - hgt - 8) : r.bottom + 8) + "px"; }
+document.addEventListener("mouseover", e => { const el = e.target.closest("[data-tip]"); if (!el) { tip.style.display = "none"; return; } showTip(el); });
+document.addEventListener("touchstart", e => { const el = e.target.closest("[data-tip]"); if (el) showTip(el); else tip.style.display = "none"; }, { passive: true });
+load(S.cur);
+draw();
+</script></body></html>

@@ -1,0 +1,28 @@
+/* v7.14 (29.11): the sheet of lines beside the board; the line under the mouse on the board; the three ways of Four corners */
+.v7 .bsheet{display:none}
+.tool.v7.sheeting .btable{display:none}
+.tool.v7.sheeting .bsheet{display:flex;flex-direction:column;min-height:0;min-width:0;overflow:hidden;background:#fffdf7;border-radius:5px;
+  padding:14px 12px 8px 10px;box-shadow:0 1px 0 rgba(60,40,10,.18),0 6px 18px -10px rgba(60,40,10,.35)}
+.tool.v7.sheeting .bsheet .fcs{flex:1}
+.bsheet .sdone{border:1.5px solid var(--ink,#16201c);background:transparent;color:var(--ink,#16201c);border-radius:999px;padding:5px 12px;
+  font:700 13px/1.1 var(--f-text,Inter,sans-serif);cursor:pointer;flex:none}
+.bsheet .sdone:hover{background:var(--ink,#16201c);color:#fffdf7}
+.bsheet .sdone:focus-visible{outline:2px solid var(--marker,#d9692c);outline-offset:2px}
+@media (min-width:901px){
+  .tool.v7.sheeting .wallin{grid-template-columns:minmax(0,1fr) clamp(330px,34vw,460px)}
+  .tool.v7.sheeting .acard.wall>.rail{margin-right:calc(clamp(330px,34vw,460px) + 10px)}
+}
+@media (max-width:900px){.tool.v7.sheeting .bsheet{margin-top:10px;max-height:78svh}}
+/* the board while the sheet is open: what the class will see, one line at a time */
+.board .play.face{left:max(70px,calc(var(--u)*9));right:max(70px,calc(var(--u)*9));top:calc(var(--u)*13 + 46px);bottom:calc(var(--u)*15)}
+.board.facing:not(.live) .face{display:flex}
+.board.facing .howp,.board.facing .nav,.board.live .face{display:none}
+.play .of{float:right;margin-left:1em;font:700 calc(var(--u)*2.6)/1.8 var(--f-text);opacity:.6}
+.play .colw.op .say{font-size:calc(var(--u)*5.2);min-height:0}
+.play .corners.op i{font:800 calc(var(--u)*3.8)/1.15 var(--f-display);text-align:center;padding:calc(var(--u)*1.2)}
+.play .pwhy{margin:0;font-size:calc(var(--u)*3.2);font-weight:700;opacity:.8}
+@media (max-width:560px){.board .play.face{left:40px;right:40px}.play .colw.op .say{font-size:calc(var(--u)*4.4)}}
+/* the three ways of Four corners — at the main button, as the grade is in the head of the board */
+.v7 .bfoot .cmode{margin-left:auto;font-size:calc(var(--u)*2.5)}
+.v7 .bfoot .cmode button{padding:.45em .85em}
+@media (max-width:700px){.v7 .bfoot{flex-wrap:wrap;row-gap:8px}.v7 .bfoot .cmode{margin-left:0;font-size:12px}}

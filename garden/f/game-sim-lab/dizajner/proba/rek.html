@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recipe rack mock</title>
+<!-- Макет рэка (23.10; слово автора: «да, состав рэка такой — нарисуй макет рэка со строками-селекторами на примере одной игры»).
+     Рецепт v1 — фраза с подстановками, каждая строка — селектор: ◀ 1 of 3 ▶ (первым — вариант ассистента) · ✎ mine (поле в той же форме) ·
+     auto (решит сборщик). Открыта одна строка за раз; её столбец подсвечен на доске, щелчок по столбцу открывает строку. На доске три
+     состояния: заказано — сплошная · может возникнуть — полупрозрачная · не хватает — красный пунктир. Данные доски — настоящие
+     (каталог: провода «can cause», призраки — 2+ кирпича ведут к паттерну); игра-пример — Night Key (вор · стражник · ключ). -->
+<style>
+:root { color-scheme:dark; --bg:#12151c; --panel:#171b24; --line:#2b3240; --line2:#3a4252; --ink:#e7e3da; --dim:#a8a194; --faint:#7f796e;
+  --acc:#6c97d4; --accbg:#1b2638; --red:#ef7d6e; --gold:#e2b04a; --cel:#b89be0; --card:#1d222d; --field:#161a22; }
+* { box-sizing:border-box; }
+html, body { height:100%; }
+body { margin:0; background:var(--bg); color:var(--ink); font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  display:grid; grid-template-rows:auto minmax(0,1fr); overflow:hidden; }
+button, input { font:inherit; color:inherit; }
+header { display:flex; align-items:center; gap:14px; padding:8px 14px; border-bottom:1px solid var(--line); }
+header h1 { font-size:15px; margin:0; } header .v { font-size:11px; color:var(--faint); }
+.tabs { display:flex; gap:4px; } .tabs span { padding:3px 12px; border-radius:14px; border:1px solid var(--line2); color:var(--dim); font-weight:600; }
+.tabs span.on { background:#3b4a7a; border-color:#6d82c4; color:#fff; }
+.mock { margin-left:auto; font-size:11px; color:var(--faint); border:1px dashed var(--line2); border-radius:10px; padding:2px 9px; }
+main { display:grid; grid-template-columns:minmax(0,1fr) 420px; min-height:0; }
+#doska { min-width:0; min-height:0; overflow:auto; padding:10px 12px; }
+#doska svg { display:block; width:100%; height:auto; }
+.leg { display:flex; flex-wrap:wrap; gap:6px 18px; margin:8px 2px 0; font-size:12px; color:var(--dim); }
+.leg i { display:inline-block; width:26px; height:14px; border-radius:4px; vertical-align:-3px; margin-right:6px; }
+.leg .l1 { border:2px solid #d6d6d6; } .leg .l2 { border:2px solid #d6d6d6; opacity:.38; } .leg .l3 { border:2px dashed var(--red); }
+aside { border-left:1px solid var(--line); background:var(--panel); min-height:0; display:flex; flex-direction:column; }
+.rHead { padding:12px 16px 6px; } .rHead b { font-size:11.5px; letter-spacing:.09em; color:var(--dim); } .rHead div { font-size:12px; color:var(--faint); margin-top:2px; }
+#rek { flex:1 1 0; min-height:0; overflow:auto; padding:0 10px 10px; }
+.row { border:1px solid transparent; border-radius:10px; margin:2px 0; }
+.row.open { border-color:var(--line2); background:var(--card); }
+.rLine { display:grid; grid-template-columns:72px minmax(0,1fr) auto; gap:8px; align-items:baseline; width:100%; text-align:left; background:none; border:0;
+  padding:7px 8px; border-radius:10px; cursor:pointer; }
+.rLine:hover { background:#1c212c; }
+.rLab { font-size:10.5px; font-weight:700; letter-spacing:.08em; color:var(--faint); }
+.rTxt { font-size:14.5px; line-height:1.4; color:var(--ink); }
+.chip { border-bottom:1.5px dotted var(--dim); font-weight:600; }
+.chip.act { color:#f0c46a; border-color:#f0c46a; } .chip.feel { color:#c9b3ec; border-color:#c9b3ec; }
+.chip.none { color:var(--faint); font-weight:400; font-style:italic; border-bottom:0; }
+.chip.auto { color:var(--acc); font-weight:400; font-style:italic; }
+.chip.empty { color:var(--red); font-weight:700; border-bottom:0; }
+.mark { font-size:11px; color:var(--faint); white-space:nowrap; } .mark.yours { color:#8cc07a; } .mark.auto { color:var(--acc); }
+.sel { padding:2px 10px 12px 88px; }
+.ctrls { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.car { display:inline-flex; align-items:center; border:1.5px solid var(--line2); border-radius:16px; overflow:hidden; }
+.car button { border:0; background:none; padding:3px 9px; cursor:pointer; color:var(--ink); } .car button:disabled { opacity:.3; cursor:default; }
+.car span { padding:0 6px; font-size:12px; color:var(--dim); min-width:52px; text-align:center; }
+.car.on { border-color:#6d82c4; background:var(--accbg); }
+.kn { border:1.5px solid var(--line2); background:none; border-radius:16px; padding:3px 12px; cursor:pointer; font-weight:600; }
+.kn.on { border-color:#6d82c4; background:var(--accbg); color:#fff; }
+.opt { margin-top:9px; font-size:14px; font-weight:600; }
+.why { margin-top:4px; font-size:12.5px; color:var(--dim); } .why b { color:var(--faint); font-weight:700; font-size:10.5px; letter-spacing:.07em; margin-right:5px; }
+.mine { margin-top:9px; font-size:14px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.mine input { flex:1 1 180px; min-width:0; background:var(--field); border:1px solid var(--acc); border-radius:7px; padding:5px 8px; font-size:14px; }
+.vq { margin:6px 10px 0; border-top:1px solid var(--line); padding-top:10px; }
+.vq .rLine { grid-template-columns:72px minmax(0,1fr) auto; }
+.vq .rTxt { font-size:15px; }
+.build { padding:10px 16px 14px; border-top:1px solid var(--line); }
+.build button { width:100%; border:0; border-radius:20px; padding:10px; font-size:15px; font-weight:800; background:#c2410c; color:#fff; cursor:pointer; }
+.build div { font-size:11.5px; color:var(--faint); margin-top:5px; text-align:center; }
+#tip { position:fixed; z-index:9; max-width:320px; background:#0e1117; border:1px solid var(--line2); border-radius:8px; padding:7px 10px; font-size:12px;
+  color:var(--ink); pointer-events:none; box-shadow:0 8px 22px rgba(0,0,0,.5); } #tip[hidden] { display:none; }
+#tip b { display:block; margin-bottom:2px; }
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<header><h1>Game Prototyper</h1><span class="v">Night Key · v1 not built yet</span>
+  <div class="tabs"><span>① Start</span><span class="on">② Machine</span><span>③ Run</span></div><span class="mock">mock</span></header>
+<main>
+  <section id="doska"><svg id="svg"></svg>
+    <div class="leg"><span data-tip="Ordered|It goes to the builder with its reason; after the build each one is reported: works · only a label · not built."><i class="l1"></i>ordered</span>
+      <span data-tip="May arise|Two or more of your bricks can cause it in the catalog. Nobody put it in and the builder does not get it — play will show if it comes. Hover it to see its wires; click it to order it."><i class="l2"></i>may arise ×N</span>
+      <span data-tip="Missing|A part of the recipe with nothing in it. Fill its line on the right — or choose «none yet» there."><i class="l3"></i>missing</span></div>
+  </section>
+  <aside>
+    <div class="rHead"><b>RECIPE OF v1</b><div>The assistant filled it from your words. Click a line to change it.</div></div>
+    <div id="rek"></div>
+    <div class="build"><button id="build">⚡ Build v1</button><div>from this recipe and the ordered bricks on the board</div></div>
+  </aside>
+</main>
+<div id="tip" hidden></div>
+<script>
+// ── рецепт: шесть строк + вопрос; первый вариант — ассистента
+const ZN = { freeze: "freeze, waiting to see how it ends", pulse: "feel my pulse go up", hesitate: "hesitate over which way to go",
+  again: "want another go right after losing", trysee: "try something just to see what it does", stoplook: "stop to look at what changed" };
+const S = [
+  { id: "feel", lab: "FEELING", pre: "It should feel like", post: ".", kl: "feel", stolb: "aes",
+    opts: [{ t: "tension", zn: ["freeze", "pulse", "hesitate"], why: "your words «sneaks», «the guard's lamp sweeps the rooms»", info: "the excitement of risk: waiting while it is decided" },
+      { t: "a real choice", zn: ["hesitate", "freeze", "again"], why: "your words «take back» — every path costs something", info: "my choice matters — and costs me something" },
+      { t: "curiosity", zn: ["trysee", "freeze", "stoplook"], why: "your words «a sleeping house» — rooms to look into", info: "wanting to see what happens" }],
+    ph: "one feeling — e.g. «calm», «triumph»", nadoske: "the feeling row and the kind of fun above it" },
+  { id: "act", lab: "ACTION", pre: "You", post: "", kl: "act", stolb: "procedures",
+    opts: [{ t: "move the thief from shadow to shadow", why: "your words «sneaks through a sleeping house»", info: "the one thing the hands do again and again — the core mechanic" },
+      { t: "hold still in the dark while the lamp passes", why: "your words «the guard's lamp sweeps the rooms»", info: "the core mechanic" },
+      { t: "pick the lock before the lamp comes back", why: "your words «take back a stolen key»", info: "the core mechanic" }],
+    ph: "a verb the player repeats — e.g. «push the crates onto the marks»", nadoske: "✋ in the procedures column" },
+  { id: "goal", lab: "GOAL", pre: "to", post: ".", stolb: "objectives",
+    opts: [{ t: "take the key back", why: "your words «take back a stolen key»", info: "what the player tries to do (Fullerton: objectives)" },
+      { t: "get out of the house with the key", why: "your words «a sleeping house»", info: "objectives" },
+      { t: "none yet — the toy first", none: true, why: "build the toy first: the action alone, no goal yet (Experimental Gameplay Project)", info: "a later move «Add the next layer» adds it" }],
+    ph: "what the player tries to do", nadoske: "the objectives column" },
+  { id: "obst", lab: "OBSTACLE", pre: "", post: "gets in the way.", stolb: "conflict",
+    opts: [{ t: "the guard's lamp, sweeping the rooms", why: "your words «the guard's lamp sweeps the rooms»", info: "what keeps the player from the goal (Fullerton: conflict)" },
+      { t: "the floor that creaks under quick steps", why: "your words «a sleeping house» — a sound wakes it", info: "conflict" },
+      { t: "nothing yet — the toy first", none: true, why: "build the toy first: nothing in the way yet", info: "a later move «Add the next layer» adds pressure" }],
+    ph: "what gets in the way", nadoske: "the conflict column" },
+  { id: "end", lab: "END", pre: "It's over when", post: ".", stolb: "outcome",
+    opts: [{ t: "the lamp finds you — or you are out with the key", why: "your words «take back a stolen key»", info: "how a round ends (Fullerton: outcome)" },
+      { t: "dawn comes after 90 seconds", why: "a sleeping house wakes at dawn", info: "outcome" },
+      { t: "it doesn't end yet — the toy first", none: true, why: "build the toy first: play as long as you like", info: "a later move «Add the next layer» adds an end" }],
+    ph: "when a round is over", nadoske: "the outcome column" },
+  { id: "ctl", lab: "CONTROLS", pre: "You play with", post: ".",
+    opts: [{ t: "the mouse — point where the thief goes", why: "the action is «move … from shadow to shadow»: pointing at a spot", info: "mouse, keyboard or both — by the action" },
+      { t: "the keyboard — arrows move the thief", why: "moving a body suits keys", info: "controls" },
+      { t: "both — keys move, the mouse aims the lamp", why: "two things to do at once", info: "controls" }],
+    ph: "e.g. «arrow keys move, space freezes»", nadoske: "" }];
+const V = {}; S.forEach(s => V[s.id] = { i: 0, mine: null, auto: false });
+const Q = { i: 0, mine: null, auto: false };
+let OPEN = null;
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const ing = t => { const w = t.split(" "), v = w[0]; w[0] = /[^e]e$/.test(v) ? v.slice(0, -1) + "ing" : v + "ing"; return w.join(" "); };
+function znach(s) { const v = V[s.id], o = s.opts[v.i];   // что стоит в строке: { t, kl } для показа
+  if (v.auto) return { t: s.id === "feel" ? "the feeling the builder picks" : s.id === "act" ? "what the builder picks" : "the builder picks", kl: "auto", st: "auto" };
+  if (v.mine != null) return v.mine.trim() ? { t: v.mine.trim(), kl: s.kl || "", st: "yours" } : { t: "— not set", kl: "empty", st: "yours" };
+  return { t: o.t, kl: o.none ? "none" : s.kl || "", st: "assistant", var: v.i, none: o.none }; }
+function stroka(s) { const z = znach(s);
+  if (z.none) return `<span class="chip none">${esc(z.t)}</span>`;
+  return `${s.pre ? esc(s.pre) + " " : ""}<span class="chip ${z.kl}">${esc(z.t)}</span>${s.post ? (s.post === "." ? "." : " " + esc(s.post)) : ""}`; }
+const MARK = { assistant: "✦ assistant", yours: "✎ yours", auto: "auto — the builder" };
+const markHtml = (st, i) => `<span class="mark ${st}">${MARK[st]}${st === "assistant" && i ? ` · option ${i + 1}` : ""}</span>`;
+function selHtml(s, v, n, opt, ph, pre, post) {
+  return `<div class="sel"><div class="ctrls"><span class="car${!v.mine && v.mine !== "" && !v.auto ? " on" : ""}"><button data-car="-1"${v.i ? "" : " disabled"} data-tip="The previous option">◀</button>` +
+    `<span>${v.i + 1} of ${n}</span><button data-car="1"${v.i < n - 1 ? "" : " disabled"} data-tip="The next option">▶</button></span>` +
+    `<button class="kn${v.mine != null ? " on" : ""}" data-mine="1" data-tip="Your own words|In the same form as the line, so you see what to write.">✎ mine</button>` +
+    `<button class="kn${v.auto ? " on" : ""}" data-auto="1" data-tip="Auto|The builder decides this one and names it in its reply.">auto</button></div>` +
+    (v.mine != null ? `<div class="mine">${pre ? esc(pre) : ""}<input id="mineIn" value="${esc(v.mine)}" placeholder="${esc(ph)}">${post ? esc(post) : ""}</div>`
+      : v.auto ? `<div class="why">The builder decides and names it in its reply.</div>`
+      : `<div class="opt">${esc(opt.t)}</div>` + (opt.info ? `<div class="why">${esc(opt.info)}</div>` : "") + (opt.why ? `<div class="why"><b>WHY</b>${esc(opt.why)}</div>` : "")) + `</div>`; }
+function rekRis(fokus) {
+  let h = "";
+  for (const s of S) { const v = V[s.id], z = znach(s), o = s.opts[v.i], open = OPEN === s.id;
+    h += `<div class="row${open ? " open" : ""}"><button class="rLine" data-row="${s.id}"><span class="rLab">${s.lab}</span><span class="rTxt">${stroka(s)}</span>${markHtml(z.st, z.var)}</button>` +
+      (open ? selHtml(s, v, s.opts.length, Object.assign({}, o, { info: o.info + (s.nadoske ? ` · on the board: ${s.nadoske}` : " · not on the board — it goes to the builder as is") }), s.ph, s.pre, s.post === "." ? "" : s.post) : "") + `</div>`; }
+  // вопрос к v1 — из двух цветных слов рецепта (ядро) и признака чувства
+  const fz = znach(S[0]), az = znach(S[1]), fo = S[0].opts[V.feel.i], zn = V.feel.auto || V.feel.mine != null ? ["freeze"] : fo.zn;
+  if (Q.i >= zn.length) Q.i = 0;
+  const qTxt = Q.auto ? `<span class="chip auto">the builder names its own question</span>` : Q.mine != null ? (Q.mine.trim() ? `<span class="chip">${esc(Q.mine)}</span>` : `<span class="chip empty">— not set</span>`) :
+    `«Does <span class="chip act">${esc(az.kl === "auto" ? az.t : ing(az.t))}</span> give <span class="chip feel">${esc(fz.t)}</span>? I'll know it if I <span class="chip">${esc(ZN[zn[Q.i]])}</span>.»`;
+  const qst = Q.auto ? "auto" : Q.mine != null ? "yours" : "assistant";
+  h += `<div class="vq"><div class="row${OPEN === "q" ? " open" : ""}"><button class="rLine" data-row="q"><span class="rLab">QUESTION<br>FOR v1</span><span class="rTxt">${qTxt}</span>${markHtml(qst, Q.i)}</button>` +
+    (OPEN === "q" ? selHtml({ id: "q" }, Q, zn.length, { t: ZN[zn[Q.i]], info: "is the spark there at all? — the sharp question, with the moment, comes after your first rounds", why: "the two coloured words are the core you test: the action and the feeling" }, "your own question for v1", "", "") : "") + `</div></div>`;
+  $("#rek").innerHTML = h;
+  if (fokus) { const i = $("#mineIn"); if (i) { i.focus(); i.setSelectionRange(i.value.length, i.value.length); } }
+  doskaRis();
+}
+const $ = s => document.querySelector(s);
+// ── доска (данные — настоящие: каталог Бьорка и Холопайнена, слои и части — наше прочтение страниц)
+const COLS = ["players", "objectives", "procedures", "rules", "resources", "conflict", "boundaries", "outcome", "drama", "interface"];
+const ROWS = ["aes", "dyn", "mech"], RL = { aes: ["#a590c3", "FEELINGS"], dyn: ["#739f59", "DYNAMICS"], mech: ["#7c9ac4", "MECHANICS"] };
+const KINDS = ["Sensation", "Fantasy", "Narrative", "Challenge", "Fellowship", "Discovery", "Expression", "Submission"];
+const B = [   // кирпичи доски: z — заказан, g — может возникнуть (×N)
+  { n: "Tension", c: "conflict", r: "aes", z: 1, up: [3, 2] }, { n: "Trade-Offs", c: "conflict", r: "dyn", z: 1 }, { n: "Enemies", c: "conflict", r: "mech", z: 1 },
+  { n: "Stealth", c: "objectives", r: "dyn", z: 1 }, { n: "Time Limits", c: "resources", r: "mech", z: 1 },
+  { n: "Challenging Gameplay", c: "conflict", r: "aes", g: 3 }, { n: "Attention Demanding Gameplay", c: "conflict", r: "dyn", g: 2 },
+  { n: "Races", c: "objectives", r: "dyn", g: 2 }, { n: "Tactical Planning", c: "procedures", r: "dyn", g: 3 }];
+const W_ = [["Enemies", "Tension"], ["Stealth", "Tension"], ["Trade-Offs", "Tension"], ["Time Limits", "Tension"], ["Time Limits", "Trade-Offs"],
+  ["Enemies", "Challenging Gameplay"], ["Time Limits", "Challenging Gameplay"], ["Tension", "Challenging Gameplay"], ["Enemies", "Tactical Planning"], ["Stealth", "Tactical Planning"],
+  ["Time Limits", "Tactical Planning"], ["Enemies", "Attention Demanding Gameplay"], ["Time Limits", "Attention Demanding Gameplay"], ["Time Limits", "Races"], ["Stealth", "Races"]];
+const SLOT_COL = { act: "procedures", goal: "objectives", obst: "conflict", end: "outcome" };
+const BW = 112, BH = 58, RH = 82, TOP = 106, KY = 22, KH = 46;
+function doskaRis() {
+  const words = {}; for (const [id, c] of Object.entries(SLOT_COL)) { const s = S.find(x => x.id === id), z = znach(s); words[c] = z; }
+  const nIn = {}; B.forEach(b => { const k = b.c + "|" + b.r; nIn[k] = (nIn[k] || 0) + 1; }); Object.keys(words).forEach(c => { const k = c + "|mech"; if (!words[c].none) nIn[k] = (nIn[k] || 0) + 1; });
+  const cw = {}; COLS.forEach(c => { const m = Math.max(...ROWS.map(r => nIn[c + "|" + r] || 0)); cw[c] = m ? m * (BW + 8) + 8 : 30; });
+  const cx = {}; let x = 4; COLS.forEach(c => { cx[c] = x; x += cw[c] + 4; }); const W = x, H = TOP + 3 * RH + 6;
+  const otkr = OPEN && SLOT_COL[OPEN] ? SLOT_COL[OPEN] : null, otkrFeel = OPEN === "feel";
+  let h = `<rect x="1" y="2" width="${W - 2}" height="${KY + KH + 12}" rx="9" fill="#1f1c23" stroke="${otkrFeel ? "#6d82c4" : "#3d334c"}" stroke-width="${otkrFeel ? 2.5 : 1.3}"/>` +
+    `<text x="9" y="15" font-size="9.5" font-weight="700" letter-spacing="1" fill="#a993cc">WHY THEY PLAY — THE KIND OF FUN</text>`;
+  const kw = (W - 16 - 7 * 6) / 8, kx = j => 8 + j * (kw + 6), lit = new Set([3, 2]), pin = 3;
+  KINDS.forEach((k, j) => { const on = lit.has(j);
+    h += `<g data-tip="${k}|${j === pin ? "Pinned by the assistant from your words. " : ""}${on ? "A feeling brick wires up to it (our reading of the catalog page)." : "No feeling brick leads here."}"><rect x="${kx(j)}" y="${KY}" width="${kw}" height="${KH}" rx="8" fill="${on ? "#221c29" : "#1e1e1e"}" stroke="${on ? "#a089bf" : "#433f36"}" stroke-width="${j === pin ? 2.8 : 1.4}"/>` +
+      `<text x="${kx(j) + kw / 2}" y="${KY + 20}" text-anchor="middle" font-size="11" font-weight="600" fill="${on ? "#e1d6f2" : "#8d877b"}">${k}</text>` +
+      `<text x="${kx(j) + kw / 2}" y="${KY + 36}" text-anchor="middle" font-size="9.5" fill="${on ? "#a993cc" : "#6f6a60"}">${j === pin ? "📌 pinned" : on ? "1 wire" : "—"}</text></g>`; });
+  ROWS.forEach((r, i) => { const y = TOP + i * RH; h += `<rect x="1" y="${y}" width="${W - 2}" height="${RH - 6}" rx="8" fill="${i === 0 ? "#211d25" : i === 1 ? "#23271e" : "#1c2026"}" stroke="${otkrFeel && r === "aes" ? "#6d82c4" : "none"}" stroke-width="2.5"/>` +
+    `<text x="7" y="${y + 12}" font-size="8.5" font-weight="700" letter-spacing="1" fill="${RL[r][0]}">${RL[r][1]}</text>`; });
+  COLS.forEach(c => { const on = c === otkr;
+    h += `<g data-kol="${c}" style="cursor:${SLOT_COL_INV[c] ? "pointer" : "default"}"><rect x="${cx[c]}" y="${TOP - 22}" width="${cw[c]}" height="${3 * RH + 16}" rx="9" fill="${on ? "rgba(108,151,212,.10)" : "transparent"}" stroke="${on ? "#6d82c4" : "none"}" stroke-width="2.5"/>` +
+      `</g>`; });
+  let kolNad = ""; COLS.forEach(c => { const on = c === otkr, uz = cw[c] < 60;
+    kolNad += uz ? `<text x="${cx[c] + cw[c] / 2 + 3}" y="${TOP + 20}" transform="rotate(90 ${cx[c] + cw[c] / 2 + 3} ${TOP + 20})" font-size="9" font-weight="600" fill="#8d877b" data-tip="${c}|Nothing here — it is not needed for v1.">${c}</text>`
+      : `<text x="${cx[c] + cw[c] / 2}" y="${TOP - 8}" text-anchor="middle" font-size="11" font-weight="700" fill="${on ? "#cfe0ff" : "#dcd9d5"}" paint-order="stroke" stroke="#12151c" stroke-width="4">${c}</text>`; });
+  const pos = {}, zan = {}; const mesto = (c, r) => { const k = c + "|" + r, m = zan[k] || 0; zan[k] = m + 1; return [cx[c] + 8 + m * (BW + 8), TOP + ROWS.indexOf(r) * RH + 14]; };
+  B.filter(b => b.z).forEach(b => pos[b.n] = mesto(b.c, b.r));
+  Object.entries(words).forEach(([c, z]) => { if (!z.none) pos["✎" + c] = mesto(c, "mech"); });
+  B.filter(b => b.g).forEach(b => pos[b.n] = mesto(b.c, b.r));
+  // провода: заказанный → заказанный — синий; к призраку — такой же, но прозрачный, как сам призрак
+  let pr = "";
+  for (const [a, b] of W_) { const A = pos[a], Bp = pos[b]; if (!A || !Bp) continue; const g = B.find(x => x.n === b).g;
+    const sx = A[0] + BW / 2, sy = A[1], tx = Bp[0] + BW / 2, ty = Bp[1] + BH, my = A[1] === Bp[1] ? A[1] - 30 : (sy + ty) / 2;
+    const d = A[1] === Bp[1] ? `M${sx} ${sy} C${sx} ${my} ${tx} ${my} ${tx} ${Bp[1]}` : `M${sx} ${sy} C${sx} ${my} ${tx} ${my} ${tx} ${ty}`;
+    pr += `<path d="${d}" fill="none" stroke="#7594c1" stroke-width="2" opacity=".9"${g ? ` class="gw" data-gw="${b}" style="display:none"` : ""}/>`; }
+  const t = pos.Tension; [3, 2].forEach((j, k) => { const x1 = t[0] + BW / 2 + (k ? 10 : -10), x2 = kx(j) + kw / 2; pr += `<path d="M${x1} ${t[1]} C${x1} ${t[1] - 40} ${x2} ${KY + KH + 30} ${x2} ${KY + KH}" fill="none" stroke="#a089bf" stroke-width="2.2" opacity=".9"/>`; });
+  h += pr + kolNad;
+  const nm = n => { const out = []; let cur = ""; for (const w of n.split(" ")) { if (cur && (cur + " " + w).length > 14) { out.push(cur); cur = w; } else cur = (cur + " " + w).trim(); } if (cur) out.push(cur); if (out.length > 3) out[2] += "…"; return out.slice(0, 3); };
+  for (const b of B) { const [x0, y0] = pos[b.n], st = RL[b.r][0], L = nm(b.n);
+    h += `<g opacity="${b.g ? .38 : 1}"${b.g ? ` data-ghost="${b.n}"` : ""} data-tip="${b.n}|${b.g ? `May arise ×${b.g}: ${b.g} of your bricks can cause it in the catalog. Not sent to the builder. Click to order it.` : "Ordered: it goes to the builder with its reason."}">` +
+      `<rect x="${x0}" y="${y0}" width="${BW}" height="${BH}" rx="10" fill="#1e1e1e" stroke="#d6d6d6" stroke-width="2"/><rect x="${x0}" y="${y0}" width="6" height="${BH}" rx="3" fill="${st}"/>` +
+      L.map((l, q) => `<text x="${x0 + BW / 2 + 3}" y="${y0 + BH / 2 + 4 + (q - (L.length - 1) / 2) * 13}" text-anchor="middle" font-size="11" font-weight="600" fill="#d6d6d6">${l}</text>`).join("") +
+      (b.g ? `<text x="${x0 + BW / 2}" y="${y0 + BH + 11}" text-anchor="middle" font-size="9.5" font-weight="600" fill="#d6d6d6">may arise ×${b.g}</text>` : "") + `</g>`; }
+  for (const [c, z] of Object.entries(words)) { const p = pos["✎" + c]; if (!p) continue; const [x0, y0] = p, empty = z.kl === "empty", ik = c === "procedures" ? "✋" : "✎";
+    const L = nm(z.t.length > 42 ? z.t.slice(0, 41) + "…" : z.t);
+    h += `<g data-kol="${c}" style="cursor:pointer" data-tip="${empty ? "Missing|Nothing in this part — fill its line on the right, or choose «none yet» there." : `${c === "procedures" ? "The main action" : "Your words for " + c}|From the line on the right. Click to open it.`}">` +
+      `<rect x="${x0}" y="${y0}" width="${BW}" height="${BH}" rx="10" fill="${empty ? "#261c1a" : "#28241b"}" stroke="${empty ? "#ef7d6e" : "#e4ab4a"}" stroke-width="2"${empty ? ' stroke-dasharray="7 5"' : ""}/>` +
+      (empty ? `<text x="${x0 + BW / 2}" y="${y0 + 32}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ef7d6e">missing</text>` :
+        `<text x="${x0 + 12}" y="${y0 + 18}" font-size="13">${ik}</text>` + L.map((l, q) => `<text x="${x0 + BW / 2 + 6}" y="${y0 + BH / 2 + 6 + (q - (L.length - 1) / 2) * 12.5}" text-anchor="middle" font-size="10.5" fill="${z.kl === "auto" ? "#6c97d4" : "#eed395"}"${z.kl === "auto" ? ' font-style="italic"' : ""}>${esc(l)}</text>`).join("")) + `</g>`; }
+  const svg = $("#svg"); svg.setAttribute("viewBox", `0 0 ${W} ${H + 8}`); svg.innerHTML = h;
+}
+const SLOT_COL_INV = Object.fromEntries(Object.entries(SLOT_COL).map(([a, b]) => [b, a]));
+// ── щелчки
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-row],[data-car],[data-mine],[data-auto],[data-kol],#build"); if (!t) return;
+  if (t.id === "build") { t.textContent = "⚡ Building v1… (mock)"; return; }
+  if (t.dataset.kol) { const id = SLOT_COL_INV[t.dataset.kol]; if (id) { OPEN = id; rekRis(); } return; }
+  if (t.dataset.row) { OPEN = OPEN === t.dataset.row ? null : t.dataset.row; return rekRis(); }
+  const v = OPEN === "q" ? Q : V[OPEN], n = OPEN === "q" ? (V.feel.auto || V.feel.mine != null ? 1 : S[0].opts[V.feel.i].zn.length) : S.find(s => s.id === OPEN).opts.length;
+  if (t.dataset.car) { v.mine = null; v.auto = false; v.i = Math.max(0, Math.min(n - 1, v.i + +t.dataset.car)); if (OPEN === "feel") Q.i = 0; return rekRis(); }
+  if (t.dataset.mine) { v.auto = false; v.mine = v.mine != null ? null : ""; return rekRis(true); }
+  if (t.dataset.auto) { v.mine = null; v.auto = !v.auto; return rekRis(); }
+});
+document.addEventListener("input", e => { if (e.target.id !== "mineIn") return; const v = OPEN === "q" ? Q : V[OPEN]; v.mine = e.target.value;
+  const r = e.target.closest(".row"); if (r) { const s = S.find(x => x.id === OPEN), line = r.querySelector(".rTxt");
+    if (s && line) line.innerHTML = stroka(s); } doskaRis(); });
+document.addEventListener("keydown", e => { if (e.target.id === "mineIn" && e.key === "Enter") { e.preventDefault(); OPEN = null; rekRis(); } });
+// подсказки: всё видимое объясняет себя при наведении
+document.addEventListener("mousemove", e => { const gh = e.target.closest && e.target.closest("[data-ghost]");   // провода призрака — при наведении на него
+  document.querySelectorAll("#svg .gw").forEach(p => p.style.display = gh && p.dataset.gw === gh.dataset.ghost ? "" : "none");
+  const t = e.target.closest && e.target.closest("[data-tip]"), tip = $("#tip");
+  if (!t) { tip.hidden = true; return; } const [a, b] = t.dataset.tip.split("|"); tip.innerHTML = b ? `<b>${esc(a)}</b>${esc(b)}` : esc(a); tip.hidden = false;
+  tip.style.left = Math.min(innerWidth - 330, e.clientX + 14) + "px"; tip.style.top = Math.min(innerHeight - 90, e.clientY + 16) + "px"; });
+rekRis();
+</script></body></html>

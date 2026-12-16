@@ -1,0 +1,137 @@
+<!doctype html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>gif v4 — языковой движок</title>
+<!-- Гифка «языковой движок» v4 (14.10): как v3, но нумерация честная — слово автора «faster получается с цифрой 2, хотя цифры 1 нигде
+     нет… better — пусть будет (1)»: один абзац, два щелчка (better → (1), faster → (2)), пример (0) выключен; в Choice варианты у обоих.
+     Лист: dv4-p-tekst → gap1 → gap2 → choice (gif/dvizhok_iz_stenda.mjs, V=4 DSF=4). Сборка: bash gif/sobrat.sh gif-dvizhok-v4 1080 1350 1080
+     Ниже — шапка v3.
+     Гифка «языковой движок» v3 для поста LinkedIn (14.10). Порядок — слово автора: «сначала видим текст, потом видим, как выбрали слово,
+     появился гэп, потом внизу несколько кнопок (не как в интерфейсе, а простые кнопки с максимально простыми пиктограммками), и потом
+     выбрал — о, поменялся вид»; «медленнее переходы». Дальше — что сделал движок. Лист — настоящий вывод стенда, печать Large (школьный
+     шрифт 16 pt — короче строки, крупнее в ленте): dv3-p-tekst → dv3-p-gap → dv3-p-choice (gif/dvizhok_iz_stenda.mjs, V=3 DSF=4).
+     Кнопки нарисованы здесь (не анатомия расширения — слово автора). Формат 4:5: bash gif/sobrat.sh gif-dvizhok-v3 1080 1350 1080 -->
+<style>
+  *{box-sizing:border-box} html,body{margin:0;background:#15171a}
+  #st{position:absolute;left:0;top:0;width:1080px;height:1350px;overflow:hidden;background:#efe9dc;font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#1f2a24}
+  #sheet{position:absolute;left:60px;top:90px;width:960px;height:300px;background:#fff;border-radius:18px;box-shadow:0 6px 26px rgba(0,0,0,.13);overflow:hidden;opacity:0}
+  #sheet img{position:absolute;left:30px;top:20px;width:900px}
+  .hl{position:absolute;border-radius:10px;opacity:0}
+  .gapHl{background:rgba(118,214,98,.35)}
+  .optHl{border:4px solid #4fb43c}
+  #btns{position:absolute;left:60px;top:450px;width:960px;display:flex;gap:30px;opacity:0}
+  .b{flex:1;height:170px;border-radius:22px;background:#fbf8f1;border:4px solid #d6cdb9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+  .b.on{background:#e4efdc;border-color:#5fb04b}
+  .b .pic{height:52px;display:flex;align-items:center;font-size:40px;font-weight:700;color:#2a2a2a;letter-spacing:2px}
+  .b .ln{display:block;width:120px;height:0;border-bottom:5px solid #2a2a2a}
+  .b .nm{font-size:34px;font-weight:700}
+  .row{position:absolute;left:66px;display:flex;align-items:baseline;gap:22px;opacity:0;white-space:nowrap}
+  .w{font-size:58px;font-weight:700;letter-spacing:-.5px}
+  .ok{color:#3d8a2c} .no{color:#b0412e;text-decoration:line-through;text-decoration-thickness:5px}
+  .note{font-size:34px;color:#5c5648}
+  .mark{font-size:50px;font-weight:800;width:44px}
+  .chip{font-size:34px;font-weight:700;background:#e3eedc;color:#2f6a22;border-radius:12px;padding:6px 18px}
+  .arr{font-size:50px;color:#8a8270}
+  #cur{position:absolute;left:0;top:0;width:44px;height:55px;display:none;z-index:5}
+  #rip{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:5px solid #76d662;opacity:0;z-index:4}
+  #cap{position:absolute;left:0;top:1200px;width:1080px;height:150px;background:#2f6b8f;display:flex;align-items:center;gap:26px;padding:0 44px;color:#fff;z-index:6}
+  #num{flex:none;width:78px;height:78px;border-radius:50%;background:#76d662;color:#173b2e;font-weight:800;font-size:48px;display:grid;place-items:center}
+  #txt{font-size:46px;font-weight:700;letter-spacing:-.5px;white-space:nowrap}
+  #end{position:absolute;inset:0;background:#2f6b8f;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:36px;opacity:0;color:#fff;z-index:7}
+  #end .nm{font-size:68px;font-weight:800;letter-spacing:-1px}
+  #end .sb{font-size:42px;font-weight:500;color:#d3e5ef}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><div id="st">
+  <div id="sheet">
+    <img id="i0" src="../gif/kadry/dv4-p-tekst.png">
+    <img id="i1" src="../gif/kadry/dv4-p-gap1.png" style="opacity:0">
+    <img id="i3" src="../gif/kadry/dv4-p-gap2.png" style="opacity:0">
+    <img id="i2" src="../gif/kadry/dv4-p-choice.png" style="opacity:0">
+    <div class="hl gapHl" id="g1"></div><div class="hl gapHl" id="g2"></div><div class="hl optHl" id="o1"></div><div class="hl optHl" id="o2"></div>
+  </div>
+  <div id="btns">
+    <div class="b on" id="bE"><span class="pic"><span class="ln"></span></span><span class="nm">Empty</span></div>
+    <div class="b" id="bF"><span class="pic">b _ _ _</span><span class="nm">First letter</span></div>
+    <div class="b" id="bC"><span class="pic" style="font-size:34px;letter-spacing:0">( a / b / c )</span><span class="nm">Choice</span></div>
+  </div>
+
+  <div class="row" id="r1" style="top:700px"><span class="w">faster</span><span class="arr">→</span><span class="chip">adjective</span></div>
+  <div class="row" id="r2" style="top:815px"><span class="mark ok">✓</span><span class="w ok">fast · faster · fastest</span></div>
+  <div class="row" id="r2n" style="top:893px;left:132px"><span class="note">forms of the same adjective</span></div>
+  <div class="row" id="r3" style="top:975px"><span class="mark no" style="text-decoration:none">✗</span><span class="w no">fasted</span><span class="note">a verb (“to fast”), never offered</span></div>
+
+  <svg id="cur" viewBox="0 0 24 30"><path d="M3 2v22l6-6 4 9 4-2-4-9h8z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  <div id="rip"></div>
+  <div id="cap"><div id="num">1</div><div id="txt"></div></div>
+  <div id="end">
+    <svg width="240" height="240" viewBox="16 16 96 96"><rect x="16" y="16" width="96" height="96" rx="22" fill="#fff" fill-opacity=".14"/>
+      <rect x="34" y="33" width="14" height="62" rx="4" fill="#fff"/><rect x="34" y="33" width="60" height="13" rx="5" fill="#fff"/>
+      <rect x="53" y="56" width="36" height="13" rx="5" fill="#76d662"/></svg>
+    <div class="nm">Fill in the Blank Generator</div><div class="sb">Chrome extension for English teachers</div>
+  </div>
+</div>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var clamp = function (x) { return Math.max(0, Math.min(1, x)); };
+  var ramp = function (t, a, b) { return clamp((t - a) / (b - a)); };
+  var ease = function (x) { x = clamp(x); return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; };
+  var lerp = function (a, b, k) { return a + (b - a) * k; };
+  function curAt(t, pts) {
+    if (!pts.length || t < pts[0][0]) return null;
+    if (t >= pts[pts.length - 1][0]) return pts[pts.length - 1].slice(1);
+    for (var i = 1; i < pts.length; i++) if (t <= pts[i][0]) { var a = pts[i - 1], b = pts[i], k = ease(ramp(t, a[0], b[0])); return [lerp(a[1], b[1], k), lerp(a[2], b[2], k)]; }
+    return null;
+  }
+  // ——— мгновения, с; затухания F (автор: «медленнее переходы»), смена от щелчка — Q ———
+  var T = { cur1: 2.4, clk1: 4.6, clk1b: 7.0, btn: 9.0, cur2: 10.0, clk2: 12.2, opt: 13.0, eng: 16.0, r1: 16.3, r2: 17.9, r3: 19.7, end: 25.3, dur: 29.0 };
+  var F = .7, Q = .4;
+  // вырезы листа 1840×530 → ×900/1840, слева 30, сверху 20 внутри карточки (60, 90); строки на y 40 · 184 · 324 · 470
+  var S = 900 / 1840, X0 = 60 + 30, Y0 = 90 + 20;
+  var pt = function (x, y) { return [X0 + x * S, Y0 + y * S]; };
+  var WORD = pt(822, 40), WORD2 = pt(1027, 184);           // «better» в dv4-p-tekst, «faster» в dv4-p-gap1
+  var GAP1 = [744, 6, 1180, 76], GAP2 = [940, 150, 1376, 220];     // пропуски (1) и (2)
+  var OPT1 = [1166, 0, 1800, 82], OPT2 = [472, 284, 1112, 366];    // варианты в dv4-p-choice
+  var BC = [60 + 960 - 300 / 2, 450 + 58];                 // кнопка Choice — значок третьей
+  function box(el, r) { el.style.left = (30 + r[0] * S) + 'px'; el.style.top = (20 + r[1] * S) + 'px'; el.style.width = ((r[2] - r[0]) * S) + 'px'; el.style.height = ((r[3] - r[1]) * S) + 'px'; }
+
+  window.__t = function (t) {
+    $('sheet').style.opacity = ease(ramp(t, 0, F));
+    $('i1').style.opacity = ease(ramp(t, T.clk1, T.clk1 + Q));
+    $('i3').style.opacity = ease(ramp(t, T.clk1b, T.clk1b + Q));
+    $('i2').style.opacity = ease(ramp(t, T.clk2, T.clk2 + Q));
+    var off = 1 - ease(ramp(t, T.clk2 - .2, T.clk2 + .2));
+    box($('g1'), GAP1); $('g1').style.opacity = ease(ramp(t, T.clk1 + .2, T.clk1 + .2 + F)) * off;
+    box($('g2'), GAP2); $('g2').style.opacity = ease(ramp(t, T.clk1b + .2, T.clk1b + .2 + F)) * off;
+    box($('o1'), OPT1); $('o1').style.opacity = ease(ramp(t, T.opt, T.opt + F));
+    box($('o2'), OPT2); $('o2').style.opacity = ease(ramp(t, T.opt + .5, T.opt + .5 + F));
+    // кнопки
+    var kb = ease(ramp(t, T.btn, T.btn + F)); $('btns').style.opacity = kb; $('btns').style.transform = 'translateY(' + (20 * (1 - kb)) + 'px)';
+    var ch = t >= T.clk2; $('bE').className = ch ? 'b' : 'b on'; $('bC').className = ch ? 'b on' : 'b';
+    // движок
+    [['r1', T.r1], ['r2', T.r2], ['r2n', T.r2 + .3], ['r3', T.r3]].forEach(function (r) {
+      var k = ease(ramp(t, r[1], r[1] + F)); $(r[0]).style.opacity = k; $(r[0]).style.transform = 'translateY(' + (16 * (1 - k)) + 'px)';
+    });
+    // курсор и щелчки
+    var cur = null;
+    if (t >= T.cur1 && t < T.clk1b + 1.4) cur = curAt(t, [[T.cur1, 820, 640], [T.clk1 - .5, WORD[0], WORD[1]], [T.clk1, WORD[0], WORD[1]],
+      [T.clk1 + .6, WORD[0] + 30, WORD[1] + 60], [T.clk1b - .5, WORD2[0], WORD2[1]], [T.clk1b, WORD2[0], WORD2[1]], [T.clk1b + 1.2, WORD2[0] + 80, WORD2[1] + 130]]);
+    else if (t >= T.cur2 && t < T.clk2 + 1.6) cur = curAt(t, [[T.cur2, 560, 760], [T.clk2 - .5, BC[0], BC[1]], [T.clk2, BC[0], BC[1]], [T.clk2 + 1.2, BC[0] + 60, BC[1] + 140]]);
+    var c = $('cur'); if (cur) { c.style.display = 'block'; c.style.transform = 'translate(' + (cur[0] - 6) + 'px,' + (cur[1] - 4) + 'px)'; } else c.style.display = 'none';
+    var rc = t < T.clk1b ? [T.clk1, WORD] : t < T.btn ? [T.clk1b, WORD2] : [T.clk2, BC], rk = ramp(t, rc[0], rc[0] + .6), r = $('rip');
+    if (rk > 0 && rk < 1) { r.style.left = rc[1][0] + 'px'; r.style.top = rc[1][1] + 'px'; r.style.opacity = 1 - rk; r.style.transform = 'scale(' + (.4 + rk) + ')'; } else r.style.opacity = 0;
+    // подпись
+    var step = t < T.cur1 ? 1 : t < T.btn ? 2 : t < T.eng ? 3 : 4;
+    var words = ['', 'Take any text', 'Click words: they become gaps', 'Pick the exercise type', 'Checked by the language engine'];
+    $('num').textContent = step; $('txt').textContent = words[step];
+    $('end').style.opacity = ease(ramp(t, T.end, T.end + F));
+  };
+  window.__dur = T.dur;
+
+  var srcs = ['../gif/kadry/dv4-p-tekst', '../gif/kadry/dv4-p-gap1', '../gif/kadry/dv4-p-gap2', '../gif/kadry/dv4-p-choice'];
+  Promise.all(srcs.map(function (s) { var i = new Image(); i.src = s + '.png'; return i.decode().catch(function () {}); })).then(function () { window.__t(0); window.__ready = true; });
+  var q = new URLSearchParams(location.search);
+  if (!q.get('cap')) { var t0 = performance.now(), still = q.get('t') != null;
+    (function loop() { if (window.__ready) window.__t(still ? +q.get('t') : ((performance.now() - t0) / 1000) % T.dur); if (!still) requestAnimationFrame(loop); })(); }
+})();
+</script>
+</body></html>

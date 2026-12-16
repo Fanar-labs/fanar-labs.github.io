@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Плотина — v2</title>
+<style>
+body{margin:0;background:#222;color:#ddd;font:14px sans-serif;text-align:center}
+#top{padding:6px;font-weight:bold}
+canvas{background:#333;display:block;margin:0 auto;cursor:crosshair}
+#rules{padding:4px 10px;color:#aaa;font-size:12px}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<div id="top">Кликай по трещинам, чтобы залатать. «R» или пробел — ещё раз.</div>
+<canvas id="c" width="700" height="380"></canvas>
+<div id="rules">Трещины появляются всё чаще, пропущенная растёт и течёт сильнее; большая трещина стоит больше заплат.
+Вода дошла до верха — прорыв, минус жизнь. Жизни или заплаты кончились и плотина прорвалась — конец. Выиграть нельзя: держись дольше рекорда.</div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const W0=60,W1=520,Y0=40,Y1=360;
+const P={r0:1.0,acc:0.01,rost:0.08,zapas:40,tech:0.015,zhizni:3};
+const DRAIN=0.01,START=3;
+let tr,flood,stock,t,over,spawnAcc,patched,total,rekord=0,flash=0,lives,breaches,msg=0;
+
+function sbros(){
+  tr=[];flood=0;stock=P.zapas;t=0;over=false;spawnAcc=0;patched=0;total=0;flash=0;
+  lives=P.zhizni;breaches=0;msg=0;
+  for(let i=0;i<START;i++)spawn();
+  IGRUSHKA.poslednyaya=null;
+}
+function spawn(){
+  tr.push({x:W0+30+Math.random()*(W1-W0-60),y:Y0+40+Math.random()*(Y1-Y0-60),sev:1,a:Math.random()*6.28});
+  total++;
+}
+function cost(c){return Math.ceil(c.sev-0.001);}
+cv.addEventListener('mousedown',e=>{
+  if(over)return;
+  const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*cv.height/r.height;
+  let best=-1,bd=26;
+  tr.forEach((c,i)=>{const d=Math.hypot(c.x-x,c.y-y);if(d<bd){bd=d;best=i;}});
+  if(best<0)return;
+  const k=cost(tr[best]);
+  if(stock>=k){stock-=k;tr.splice(best,1);patched++;}else flash=0.5;
+});
+addEventListener('keydown',e=>{if(e.key==='r'||e.key==='R'||e.key==='к'||e.key==='К'||e.code==='Space'){e.preventDefault();sbros();}});
+
+function step(dt){
+  if(over)return;
+  t+=dt;
+  spawnAcc+=(P.r0+P.acc*t)*dt;
+  while(spawnAcc>=1){spawnAcc--;spawn();}
+  let leak=0;
+  tr.forEach(c=>{c.sev=Math.min(3,c.sev+P.rost*dt);leak+=c.sev*P.tech;});
+  flood=Math.max(0,flood+(leak-DRAIN)*dt);
+  if(flash>0)flash-=dt;
+  if(msg>0)msg-=dt;
+  if(flood>=1){
+    lives--;breaches++;
+    if(lives<=0){
+      over=true;flood=1;
+      if(t>rekord)rekord=t;
+      IGRUSHKA.poslednyaya={ishod:'proryv',vremya:Math.round(t),zaplat:patched,treshchin:total,zapas_ostalos:stock,proryvov:breaches};
+    }else{
+      // прорыв, но плотина ещё стоит: вода спала наполовину, трещины залиты
+      flood=0.5;tr=[];msg=1.8;
+    }
+  }
+}
+function draw(){
+  g.clearRect(0,0,700,380);
+  g.fillStyle='#345';g.fillRect(0,Y0,W0,Y1-Y0);
+  const wh=(Y1-Y0)*flood;
+  g.fillStyle='#4a8ab5';g.fillRect(0,Y1-wh,W0,wh);
+  g.fillStyle='#777';g.fillRect(W0,Y0,W1-W0,Y1-Y0);
+  tr.forEach(c=>{
+    g.strokeStyle=c.sev>2?'#e44':c.sev>1.5?'#e90':'#111';g.lineWidth=1+c.sev*1.5;
+    g.beginPath();let x=c.x,y=c.y;g.moveTo(x,y);
+    for(let i=1;i<=4;i++){x+=Math.cos(c.a+(i%2?0.5:-0.5))*(6+c.sev*5);y+=Math.sin(c.a+(i%2?0.5:-0.5))*(6+c.sev*5);g.lineTo(x,y);}
+    g.stroke();
+    g.fillStyle='#fff';g.font='12px sans-serif';g.textAlign='left';g.fillText(cost(c),c.x-3,c.y-8);
+  });
+  const hx=W1+12;
+  g.fillStyle='#ddd';g.font='13px sans-serif';g.textAlign='left';
+  g.fillText('вода: '+Math.round(flood*100)+'%',hx,Y0+14);
+  g.fillStyle='#111';g.fillRect(hx,Y0+22,60,10);g.fillStyle='#4a8ab5';g.fillRect(hx,Y0+22,60*flood,10);
+  g.fillStyle='#ddd';g.fillText('жизни:',hx,Y0+56);
+  for(let i=0;i<P.zhizni;i++){g.fillStyle=i<lives?'#e55':'#444';g.fillRect(hx+50+i*16,Y0+45,12,12);}
+  g.fillStyle=flash>0?'#e44':'#ddd';
+  g.fillText('заплат: '+stock,hx,Y0+84);
+  g.fillStyle='#ddd';
+  g.fillText('время: '+Math.floor(t)+' с',hx,Y0+110);
+  g.fillText('рекорд: '+Math.floor(rekord)+' с',hx,Y0+128);
+  g.fillText('цифра у трещины —',hx,Y0+160);g.fillText('сколько заплат',hx,Y0+176);g.fillText('она стоит',hx,Y0+192);
+  if(msg>0&&!over){
+    g.fillStyle='rgba(0,0,0,.7)';g.fillRect(110,150,360,60);
+    g.fillStyle='#fff';g.font='18px sans-serif';g.textAlign='center';
+    g.fillText('Прорыв! Осталось жизней: '+lives,290,187);g.textAlign='left';
+  }
+  if(over){
+    g.fillStyle='rgba(0,0,0,.75)';g.fillRect(100,120,400,140);
+    g.fillStyle='#fff';g.font='22px sans-serif';g.textAlign='center';
+    g.fillText('Плотина рухнула',300,162);
+    g.font='15px sans-serif';
+    g.fillText('Продержался '+Math.round(t)+' с · прорывов '+breaches+' · залатал '+patched+' из '+total,300,195);
+    g.fillText('R или пробел — ещё раз',300,230);
+    g.textAlign='left';
+  }
+}
+let last=performance.now();
+function loop(n){const dt=Math.min(0.1,(n-last)/1000);last=n;step(dt);draw();requestAnimationFrame(loop);}
+
+window.IGRUSHKA={
+  ruchki:[
+    {id:'r0',nazv:'трещин в секунду в начале',min:0.1,max:2,shag:0.05,znach:P.r0},
+    {id:'acc',nazv:'насколько чаще каждую секунду',min:0,max:0.05,shag:0.001,znach:P.acc},
+    {id:'rost',nazv:'как быстро трещина растёт',min:0,max:0.3,shag:0.01,znach:P.rost},
+    {id:'zapas',nazv:'заплат в запасе',min:10,max:100,shag:1,znach:P.zapas},
+    {id:'tech',nazv:'сила течи',min:0.005,max:0.05,shag:0.001,znach:P.tech},
+    {id:'zhizni',nazv:'жизней (прорывов можно пережить)',min:1,max:6,shag:1,znach:P.zhizni}
+  ],
+  ustanovit(id,v){P[id]=v;if(id==='zapas'&&!over)stock=Math.min(stock,v);if(id==='zhizni'&&!over)lives=Math.min(lives,v);},
+  sbros,
+  poslednyaya:null
+};
+sbros();requestAnimationFrame(loop);
+</script></body></html>

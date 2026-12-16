@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review Games — four make screens</title>
+<!-- 28.11.2026 · four directions for the make screen of Review Games, after the author's review of v4.22:
+     «не бросать учителя» · «непонятно, куда денутся те 15, которые я вижу под собой» · «где мой набор… несколько наборов своих» ·
+     «вопросы… всегда относятся к тому набору параметров» · the AI block «Windows 97… виджет в виджете».
+     Mechanics from research/…/review-games-2026-11-25/II-MEHANIKI.md (Kahoot!, Wayground, Formative, Khanmigo, Factile, MS Forms, Google Forms).
+     A sketch, not the page: content is fixed, only the main moves react to clicks. -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter:wght@400..700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#16201c;--muted:#5d6b64;--line:#e2ddd0;--paper:#f6f1e4;--panel:#fffdf8;--bd:#f2f7f4;--bdink:#0f382d;--mk:#d9692c;--mkt:#b04e16;--mks:#fbe7d6;
+  --oak:#c9a77f;--oak2:#b48f63;--ok:#2f7a4f;--ai:#d9692c;--f:Inter,system-ui,sans-serif;--fd:"Bricolage Grotesque",Inter,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#efeae0;color:var(--ink);font:15px/1.4 var(--f)}
+.top{max-width:1320px;margin:0 auto;padding:22px 16px 6px}
+.top h1{font:800 26px/1.15 var(--fd);margin:0 0 4px}
+.top p{margin:0;color:var(--muted);max-width:90ch}
+.tabs{max-width:1320px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{border:1.5px solid var(--oak2);background:#fff;border-radius:12px;padding:9px 14px;font:600 14px/1.2 var(--f);cursor:pointer;text-align:left}
+.tabs button b{display:block;font:800 15px/1.2 var(--fd)}
+.tabs button span{color:var(--muted);font-size:12.5px}
+.tabs button[aria-pressed=true]{background:var(--bdink);border-color:var(--bdink);color:#f6f4ec}
+.tabs button[aria-pressed=true] span{color:#cfe0d8}
+.wallw{max-width:1320px;margin:12px auto 30px;padding:0 16px}
+.wall{background:linear-gradient(#d6b98f,#c9a77f);border-radius:16px;padding:8px 12px 10px;box-shadow:0 10px 30px rgba(60,40,10,.25)}
+.rail{display:flex;gap:14px;align-items:center;padding:2px 4px 8px;font:800 15px/1 var(--fd);color:#2c2418}
+.rail small{font:600 15px var(--fd);color:#6b5a44}.rail a{font:700 12.5px var(--f);color:#2c2418;opacity:.8;text-decoration:none}
+.board{background:var(--bd);border-radius:6px;box-shadow:inset 0 0 0 3px #e9e2d2;min-height:690px;position:relative;padding:14px 18px 76px;display:flex;flex-direction:column;gap:12px}
+.shelf{display:flex;align-items:center;gap:10px;padding:8px 4px 0;font:700 12.5px var(--f);color:#2c2418}
+.keys{display:inline-flex;gap:3px;padding:3px;border-radius:8px;background:#2e1f14}.keys i{width:30px;height:18px;border-radius:4px;background:#f2f7f4;display:block}.keys i+i{background:#1f4a40}
+.sp{flex:1}
+/* the board's header */
+.bh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{border:1.5px solid #c9d3cd;background:#fff;border-radius:999px;padding:5px 12px;font:600 13.5px var(--f);color:var(--bdink);white-space:nowrap}
+.chip.hw{border-color:#e7b28d}
+.gname{font:800 22px var(--fd);color:var(--bdink);border-bottom:2px dashed #c9d3cd;margin-right:auto}
+.play{position:absolute;right:18px;bottom:16px;background:var(--mk);color:#fff;border:0;border-radius:999px;padding:12px 24px;font:800 20px var(--fd);box-shadow:0 4px 0 #a9501d}
+/* lists */
+.card{background:#fff;border-radius:12px;box-shadow:0 0 0 1px #e3e8e4;display:flex;flex-direction:column;min-height:0}
+.ch{display:flex;align-items:center;gap:8px;padding:10px 12px 8px;border-bottom:1px solid #eef1ee;flex-wrap:wrap}
+.ch b{font:800 16px var(--fd)}
+.ch .note{color:var(--muted);font-size:12.5px}
+.rows{overflow:auto;padding:2px 0}
+.r{display:grid;grid-template-columns:30px minmax(0,1.5fr) minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 12px;border-bottom:1px solid #f1f3f1;font-size:13.5px}
+.r .n{color:#8a948f;font-weight:700;text-align:right;font-size:12.5px}
+.r .a{color:var(--mkt);font-weight:600}
+.r .ic{display:flex;gap:4px;color:#8a948f;font-size:13px}
+.r.empty .q,.r.empty .a{color:#9aa59f;font-style:italic;font-weight:400}
+.r.ai .n::before{content:"✨";font-size:10px;margin-right:1px}
+.r.new{background:#fff4ea}
+.src{display:inline-block;font:700 10.5px/1.6 var(--f);border-radius:999px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.src.bank{background:#e6efe9;color:#2f5a4a}.src.mine{background:#e8eaf6;color:#3b4a8a}.src.ai{background:var(--mks);color:var(--mkt)}
+.btn{border:1.5px solid #c9d3cd;background:#fff;border-radius:999px;padding:6px 13px;font:700 13px var(--f);color:var(--bdink);cursor:pointer;white-space:nowrap}
+.btn.main{background:var(--mk);border-color:#a9501d;color:#fff;box-shadow:0 2px 0 #a9501d}
+.btn.ai{border-color:var(--mk);color:var(--mkt);background:#fff7f0}
+.btn.sm{padding:3px 9px;font-size:12px}
+.tag{font:600 12px var(--f);color:var(--muted)}
+.callout{font-size:12.5px;color:var(--muted);background:#f4f6f4;border-radius:8px;padding:7px 10px}
+.callout b{color:var(--ink)}
+.lbl{font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:#7a847f}
+.why{max-width:1320px;margin:0 auto 18px;padding:0 16px}
+.why .box{background:#fff;border-radius:14px;padding:14px 16px;box-shadow:0 0 0 1px var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.why h3{margin:0 0 4px;font:800 15px var(--fd)}.why p,.why ul{margin:0;font-size:13.5px;color:var(--muted)}.why ul{padding-left:18px}
+.v[hidden]{display:none}
+/* A — tray */
+.ga{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:12px;flex:1;min-height:0}
+.aiw{background:#fffaf4;border-radius:12px;box-shadow:0 0 0 1.5px #f0c9a6;display:flex;flex-direction:column;min-height:0}
+.aiw .ch{border-bottom-color:#f6dcc4}
+.aiw .ch b::before{content:"✨ ";}
+.form{padding:10px 12px;display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;border-bottom:1px solid #f6dcc4}
+.form .full{grid-column:1/-1}
+.inp{border:1.5px solid #e4cdb7;border-radius:9px;padding:7px 10px;font:500 14px var(--f);background:#fff;width:100%}
+.seg{display:flex;gap:3px;flex-wrap:wrap}.seg span{border:1.5px solid #ead6c3;background:#fff;border-radius:8px;padding:3px 9px;font:600 12.5px var(--f)}.seg span.on{background:var(--mks);border-color:var(--mk)}
+.tray{overflow:auto;flex:1;max-height:430px}
+.t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:7px 12px;border-bottom:1px solid #f6e6d8;font-size:13.5px}
+.t .a{color:var(--mkt);font-weight:600;display:block}
+.t .acts{display:flex;gap:4px;align-items:center}
+.t.added{opacity:.35}
+.foot{display:flex;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid #f6dcc4;flex-wrap:wrap}
+/* B — fill to N, AI in the lines */
+.fill{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#fff7f0;border-top:1.5px dashed #f0c9a6;flex-wrap:wrap}
+.menu[hidden]{display:none}
+.menu{position:absolute;background:#fff;border-radius:10px;box-shadow:0 0 0 1px #e3e8e4,0 10px 26px rgba(0,0,0,.15);padding:5px;display:flex;flex-direction:column;min-width:240px;z-index:5}
+.menu span{padding:6px 10px;border-radius:7px;font-size:13px}.menu span:hover{background:#f3eee2}.menu .h{font:700 11px var(--f);color:#7a847f;text-transform:uppercase;letter-spacing:.06em;padding:4px 10px}
+/* C — sets shelf */
+.gc{display:grid;grid-template-columns:250px minmax(0,1fr);gap:12px;flex:1;min-height:0}
+.lib{background:#fff;border-radius:12px;box-shadow:0 0 0 1px #e3e8e4;padding:10px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.set{border:1.5px solid #e3e8e4;border-radius:10px;padding:8px 10px;cursor:pointer}
+.set b{display:block;font:700 14px var(--f)}.set .m{font-size:12px;color:var(--muted)}
+.set.on{border-color:var(--bdink);background:#eef4f0}
+.mix{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:6px}.mix i{display:block}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px}
+.door{border:1.5px solid #e3e8e4;border-radius:12px;padding:12px;background:#fbfcfb}
+.door b{font:800 15px var(--fd);display:block;margin-bottom:3px}.door p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+/* D — composer */
+.gd{display:flex;flex-direction:column;gap:10px;flex:1;min-height:0}
+.comp{background:#fff;border-radius:14px;box-shadow:0 0 0 1.5px #f0c9a6,0 6px 18px rgba(217,105,44,.12);padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.comp .row{display:flex;gap:8px;align-items:center}
+.comp .inp{border-color:#f0c9a6}
+.reply{background:#fffaf4;border-radius:12px;box-shadow:0 0 0 1px #f0c9a6;padding:8px 0}
+.reply .who{padding:0 12px 6px;font-size:12.5px;color:var(--muted)}
+.sugg{display:flex;gap:6px;flex-wrap:wrap}.sugg span{border:1.5px dashed #e4cdb7;border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--mkt);background:#fff}
+
+/* E — A + my sets (author 28.11: tray A «ИИ… элемент на уровне»; sets from C «сворачиваемый блок… второстепенное окно… сохранить и быть уверенным»;
+   bank · mine · AI — «весьма вспомогательная функция, не нужно её делать главной») */
+.ge{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;flex:1;min-height:0;position:relative}
+.setbtn{display:inline-flex;align-items:center;gap:7px;border:0;background:none;padding:2px 4px;border-radius:8px;cursor:pointer;font:800 16px var(--fd);color:var(--ink)}
+.setbtn:hover{background:#f1f4f2}.setbtn .fo{font-size:17px}
+.saved{font:600 12px var(--f);color:var(--ok);display:inline-flex;gap:4px;align-items:center;transition:opacity .3s}
+.saved.pulse{animation:sv 1.2s ease}@keyframes sv{0%{opacity:.2}100%{opacity:1}}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.dot.bank{background:#8fbca5}.dot.mine{background:#8e9be0}.dot.ai{background:#f0a06a}
+.r .n .dot{margin-right:3px}
+.legend{font-size:11.5px;color:#8a948f;display:inline-flex;gap:10px}
+.drawer{position:absolute;left:0;top:0;bottom:0;width:330px;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #d8dfda,12px 0 30px rgba(0,0,0,.14);z-index:6;display:flex;flex-direction:column;transform:translateX(-12px);opacity:0;pointer-events:none;transition:.2s}
+.drawer.on{transform:none;opacity:1;pointer-events:auto}
+.drawer .dh{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #eef1ee}
+.drawer .dh b{font:800 16px var(--fd)}
+.drawer .tabs2{display:flex;gap:4px;padding:8px 12px 0}
+.drawer .tabs2 span{padding:5px 11px;border-radius:999px;font:700 12.5px var(--f);border:1.5px solid #dfe5e1;cursor:pointer}
+.drawer .tabs2 span.on{background:var(--bdink);border-color:var(--bdink);color:#f6f4ec}
+.drawer .list{overflow:auto;padding:8px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.drawer .it{border:1.5px solid #e3e8e4;border-radius:10px;padding:7px 10px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.drawer .it:hover{border-color:#b9c7bf}.drawer .it.on{border-color:var(--bdink);background:#eef4f0}
+.drawer .it b{font:700 13.5px var(--f)}.drawer .it .m{font-size:11.5px;color:var(--muted);grid-column:1}.drawer .it .mx{grid-row:1/3;grid-column:2;color:#8a948f;font-size:16px}
+.drawer .grp{font:700 11px var(--f);letter-spacing:.06em;text-transform:uppercase;color:#7a847f;margin-top:6px}
+.drawer .df{padding:9px 12px;border-top:1px solid #eef1ee;font-size:12px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pop{position:absolute;z-index:7;background:#fff;border-radius:12px;box-shadow:0 0 0 1px #d8dfda,0 12px 30px rgba(0,0,0,.18);padding:12px;width:360px;font-size:13.5px;display:flex;flex-direction:column;gap:8px}
+.pop[hidden]{display:none}.pop b{font:800 15px var(--fd)}
+.pop .opt{border:1.5px solid #e3e8e4;border-radius:10px;padding:8px 10px;cursor:pointer}.pop .opt:hover{border-color:var(--bdink)}
+.pop .opt span{display:block;font-size:12px;color:var(--muted)}
+.chip.k{cursor:pointer}
+.opt2{cursor:pointer}
+.stepr .st{cursor:pointer;min-width:28px;text-align:center}
+.more summary{cursor:pointer;font:700 12.5px var(--f);color:var(--mkt)}
+#eForm[hidden],#eRes[hidden],#ePick[hidden],#eAsk2[hidden]{display:none!important}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="top">
+  <h1>Review Games — four ways to make the game</h1>
+  <p>Sketches for the make screen. Each answers the same four questions: where is my set · what will change when I press · are the questions really for Math, grades 9–12 · how do bank, my own and AI lines live together. Click the main buttons — the key moves react.</p>
+</div>
+<div class="tabs" role="group" aria-label="Variant">
+  <button type="button" data-v="e" aria-pressed="true"><b>E · A + my sets</b><span>the author’s pick, 28.11</span></button>
+  <button type="button" data-v="a" aria-pressed="false"><b>A · The tray</b><span>AI suggests on the side — you add</span></button>
+  <button type="button" data-v="b" aria-pressed="false"><b>B · Fill to N</b><span>AI only fills empty lines</span></button>
+  <button type="button" data-v="c" aria-pressed="false"><b>C · My sets</b><span>a shelf of named sets first</span></button>
+  <button type="button" data-v="d" aria-pressed="false"><b>D · Ask in words</b><span>a helper under the list</span></button>
+</div>
+
+
+<!-- ───────── E · A + MY SETS (E2, 28.11 after the author's walk through E1) ───────── -->
+<div class="v" id="ve">
+<div class="wallw"><div class="wall">
+  <div class="rail"><span>funclass<small>.games</small></span><a>← All games</a></div>
+  <div class="board">
+    <div class="bh"><span class="chip hw">▶ How to play</span><span class="gname">Trashketball ▾</span><span class="chip">Grades 9–12 ▾</span><span class="chip k" id="eSu">Math ▾</span><span class="chip">15 questions ▾</span><span class="chip">3 teams ▾</span><span class="chip">Rules ▾</span></div>
+    <div class="pop" id="ePop" hidden style="right:300px;top:52px">
+      <div id="ePick"><b>Questions from</b>
+        <div class="seg" style="margin-top:8px"><span class="opt2" data-s="History">History</span><span class="on">Math</span><span class="opt2" data-s="Science">Science</span><span class="opt2" data-s="English">English</span><span class="opt2" data-s="Mixed">Mixed</span></div>
+        <span class="tag" style="display:block;margin-top:8px">30 ready questions for Grades 9–12 in each.</span></div>
+      <div id="eAsk2" hidden>
+        <b id="eAskT">History questions — where?</b>
+        <span class="tag">Your set “Unit 4 · Linear functions” has 6 questions that you or AI wrote, about math.</span>
+        <div class="opt" id="eNewSet"><b style="font-size:14px">New set: History · Grades 9–12</b><span>15 ready history questions. Unit 4 stays in My sets, as it is.</span></div>
+        <div class="opt" id="eMix"><b style="font-size:14px">This set: swap only the 9 ready questions</b><span>They become history; your 2 and AI’s 4 stay math.</span></div>
+        <span class="btn sm" id="ePopNo" style="align-self:flex-start">Keep Math</span>
+      </div>
+    </div>
+    <div class="ge">
+      <div class="card">
+        <div class="ch"><button class="setbtn" id="eOpen" title="My sets — every set you made, saved in this browser"><span class="fo">📂</span><span id="eName">Unit 4 · Linear functions</span> ▾</button>
+          <span class="note" id="eMeta">Math · Grades 9–12 · 15</span><span class="sp"></span><span class="saved" id="eSaved">✓ Saved</span></div>
+        <div class="rows" id="eRows"></div>
+        <div class="foot"><span class="btn sm">+ Add a line</span><span class="legend"><span><i class="dot bank"></i>ready</span><span><i class="dot mine"></i>yours</span><span><i class="dot ai"></i>AI</span></span><span class="sp"></span><span class="btn sm">⬇ Answer key</span></div>
+      </div>
+      <div class="aiw">
+        <!-- state 1: ask -->
+        <div id="eForm" style="display:flex;flex-direction:column;min-height:0;flex:1">
+          <div class="ch"><b>AI helper</b><span class="note">writes on any topic · you choose what goes into your set</span></div>
+          <div class="form" style="border:0">
+            <span class="lbl full">Topic</span>
+            <input class="inp full" id="eTopic" value="linear functions" aria-label="Topic">
+            <div class="full sugg" id="eChips" style="display:flex;gap:5px;flex-wrap:wrap"><span>slope</span><span>word problems</span><span>graphs of lines</span><span>systems of equations</span><span>Thanksgiving math</span></div>
+            <div><span class="lbl">How many</span><div class="seg stepr"><span class="st">−</span><span class="on" id="eHm">10</span><span class="st">+</span></div></div>
+            <div><span class="lbl">Level</span><div class="seg"><span title="A step below Grades 9–12">Easier</span><span class="on" title="For Grades 9–12">Grades 9–12</span><span title="A step above Grades 9–12">Harder</span></div></div>
+            <details class="full more"><summary>Anything else for AI? <span class="tag">optional</span></summary><input class="inp" placeholder="e.g. use sports examples · no fractions · one-word answers" style="margin-top:6px"></details>
+          </div>
+          <div class="sp"></div>
+          <div class="foot" style="border-top:1px solid #f6dcc4"><span class="tag" id="eFootT">≈ 10 s · Math · Grades 9–12 · from your set</span><span class="sp"></span><button class="btn main" id="eAsk">✨ Write 10 questions</button></div>
+        </div>
+        <!-- state 2: the tray, in place of the form -->
+        <div id="eRes" hidden style="display:flex;flex-direction:column;min-height:0;flex:1">
+          <div class="ch"><button class="btn sm" id="eBack">← Change the request</button><span class="sp"></span><span class="note" id="eResT">10 from AI · linear functions · Grades 9–12</span></div>
+          <div class="callout" style="margin:8px 12px 4px"><b>Not in your set yet.</b> Add the ones you like — they fill the empty lines, then go to the end. AI can be wrong: check the answers.</div>
+          <div class="tray" id="eTray"></div>
+          <div class="foot"><span class="tag" id="eWill">—</span><span class="sp"></span><button class="btn sm" id="eMore">↻ 10 more</button><button class="btn main" id="eAll" disabled>Add all</button></div>
+        </div>
+      </div>
+      <div class="drawer" id="eDrawer" aria-label="My sets">
+        <div class="dh"><b>My sets</b><span class="sp"></span><span class="btn sm" id="eNew">+ New empty set</span><span class="btn sm" id="eClose">✕</span></div>
+        <div class="list" id="eList"></div>
+        <div class="df">✓ Every set saves itself as you type — in this browser, on this computer. <span class="btn sm">⬇ Back up all sets</span></div>
+      </div>
+    </div>
+    <button class="play">▶ Play</button>
+  </div>
+  <div class="shelf"><span class="keys"><i></i><i></i></span><span class="sp"></span>How it works ↓</div>
+</div></div>
+</div>
+
+<!-- ───────── A · THE TRAY ───────── -->
+<div class="v" id="va" hidden>
+<div class="wallw"><div class="wall">
+  <div class="rail"><span>funclass<small>.games</small></span><a>← All games</a></div>
+  <div class="board">
+    <div class="bh"><span class="chip hw">▶ How to play</span><span class="gname">Trashketball ▾</span><span class="chip">Grades 9–12 ▾</span><span class="chip">Math ▾</span><span class="chip">15 questions ▾</span><span class="chip">3 teams ▾</span><span class="chip">Rules ▾</span></div>
+    <div class="ga">
+      <div class="card">
+        <div class="ch"><b>Your set · 15 questions</b><span class="note">for Math · Grades 9–12</span><span class="sp"></span><span class="tag"><span class="src bank">bank 12</span><span class="src mine">mine 1</span><span class="src ai" id="aCount">AI 0</span></span></div>
+        <div class="rows" id="aRows"></div>
+        <div class="foot"><span class="btn sm">+ Add a line</span><span class="sp"></span><span class="btn sm">⬇ Answer key</span></div>
+      </div>
+      <div class="aiw">
+        <div class="ch"><b>Ask AI</b><span class="note">suggestions land here — your set does not change until you add them</span></div>
+        <div class="form">
+          <input class="inp full" value="linear functions" aria-label="Topic">
+          <div><span class="lbl">How many</span><div class="seg"><span>5</span><span class="on">10</span><span>15</span></div></div>
+          <div><span class="lbl">Level</span><div class="seg"><span>Easier</span><span class="on">Grade 9–12</span><span>Harder</span></div></div>
+          <div class="full" style="display:flex;gap:8px;align-items:center"><button class="btn ai" id="aAsk">✨ Suggest 10</button><span class="tag">≈ 10 s · from Math, Grades 9–12</span></div>
+        </div>
+        <div class="tray" id="aTray"><div class="callout" style="margin:12px"><b>Nothing here yet.</b> Suggestions come here first. You add the ones you like — one by one, or all — into the empty lines of your set, then to its end.</div></div>
+        <div class="foot"><span class="tag" id="aWill">—</span><span class="sp"></span><button class="btn main" id="aAll" disabled>Add all</button></div>
+      </div>
+    </div>
+    <button class="play">▶ Play</button>
+  </div>
+  <div class="shelf"><span class="keys"><i></i><i></i></span><span class="sp"></span>How it works ↓</div>
+</div></div>
+</div>
+
+<!-- ───────── B · FILL TO N ───────── -->
+<div class="v" id="vb" hidden>
+<div class="wallw"><div class="wall">
+  <div class="rail"><span>funclass<small>.games</small></span><a>← All games</a></div>
+  <div class="board">
+    <div class="bh"><span class="chip hw">▶ How to play</span><span class="gname">Trashketball ▾</span><span class="chip">Grades 9–12 ▾</span><span class="chip">Math ▾</span><span class="chip">20 questions ▾</span><span class="chip">3 teams ▾</span><span class="chip">Rules ▾</span></div>
+    <div class="card" style="flex:1;position:relative">
+      <div class="ch"><b>Your set · <span id="bN">13</span> of 20</b><span class="note">Math · Grades 9–12 · the empty lines are where new questions go</span><span class="sp"></span><span class="btn sm">⬇ Answer key</span></div>
+      <div class="rows" id="bRows" style="flex:1"></div>
+      <div class="fill" id="bFill">
+        <span class="lbl" style="color:var(--mkt)">✨ 7 empty lines</span>
+        <input class="inp" style="max-width:300px" value="quadratics" aria-label="Topic">
+        <span class="seg"><span class="on">From the ready bank</span><span>AI writes them</span></span>
+        <span class="sp"></span>
+        <button class="btn ai" id="bGo">Fill 7 empty lines</button>
+      </div>
+      <div class="menu" id="bMenu" style="right:16px;top:140px" hidden>
+        <span class="h">This line</span><span>🎲 Another ready question</span><span>✨ AI: a similar one</span><span>✨ AI: easier</span><span>✨ AI: harder</span><span>✨ AI: check the answer</span><span class="h">Move</span><span>↑ Up · ↓ Down · ✕ Empty this line</span>
+      </div>
+    </div>
+    <button class="play">▶ Play</button>
+  </div>
+  <div class="shelf"><span class="keys"><i></i><i></i></span><span class="sp"></span>How it works ↓</div>
+</div></div>
+</div>
+
+<!-- ───────── C · MY SETS ───────── -->
+<div class="v" id="vc" hidden>
+<div class="wallw"><div class="wall">
+  <div class="rail"><span>funclass<small>.games</small></span><a>← All games</a></div>
+  <div class="board">
+    <div class="bh"><span class="chip hw">▶ How to play</span><span class="gname">Trashketball ▾</span><span class="chip">3 teams ▾</span><span class="chip">Rules ▾</span></div>
+    <div class="gc">
+      <div class="lib">
+        <span class="lbl">My sets · in this browser</span>
+        <div class="set on" data-s="1"><b>Unit 4 · Linear functions</b><span class="m">Math · 9–12 · 18 questions · played 2× </span><div class="mix"><i style="width:40%;background:#9cc3ae"></i><i style="width:25%;background:#9aa6dc"></i><i style="width:35%;background:#f0b48a"></i></div></div>
+        <div class="set" data-s="2"><b>Periodic table</b><span class="m">Science · 9–12 · 20 · all AI</span><div class="mix"><i style="width:100%;background:#f0b48a"></i></div></div>
+        <div class="set" data-s="3"><b>Friday mix</b><span class="m">Mixed · 9–12 · 30 · ready</span><div class="mix"><i style="width:100%;background:#9cc3ae"></i></div></div>
+        <div class="set" data-s="4"><b>Students’ own · 5th period</b><span class="m">History · 9–12 · 14 · mine</span><div class="mix"><i style="width:100%;background:#9aa6dc"></i></div></div>
+        <button class="btn main" id="cNew" style="align-self:flex-start">+ New set</button>
+        <span class="callout">A set keeps its own grade and subject. Change them — the set says so, and offers to refill.</span>
+      </div>
+      <div class="card" id="cMain">
+        <div class="ch"><b>Unit 4 · Linear functions ✎</b><span class="note">Math · Grades 9–12 · 18 questions</span><span class="sp"></span><span class="tag"><span class="src bank">bank 7</span><span class="src mine">mine 5</span><span class="src ai">AI 6</span></span><span class="btn sm">⧉ Copy set</span><span class="btn sm">⬇ Answer key</span></div>
+        <div class="rows" id="cRows"></div>
+      </div>
+      <div class="card" id="cNewPane" hidden>
+        <div class="ch"><b>New set</b><span class="note">name it later — it saves as you go</span></div>
+        <div class="form" style="grid-template-columns:repeat(3,1fr);border:0"><div><span class="lbl">Grade</span><div class="seg"><span>6–8</span><span class="on">9–12</span></div></div><div><span class="lbl">Subject</span><div class="seg"><span>History</span><span class="on">Math</span><span>Science</span><span>English</span></div></div><div><span class="lbl">How many</span><div class="seg"><span>10</span><span class="on">20</span><span>30</span></div></div></div>
+        <div class="doors">
+          <div class="door"><b>🎲 Ready questions</b><p>20 checked questions for Math 9–12 from our bank. Change any line after.</p><span class="btn">Take 20 ready</span></div>
+          <div class="door"><b>✎ My own</b><p>20 empty lines. Type, or paste a list from a doc: question ⇥ answer.</p><span class="btn">Start empty</span></div>
+          <div class="door" style="border-color:#f0c9a6;background:#fffaf4"><b>✨ AI on a topic</b><p>Type a topic; AI writes 20 for Grades 9–12. You see them before they become the set.</p><input class="inp" placeholder="e.g. quadratics" style="margin-bottom:6px"><span class="btn ai">Suggest 20</span></div>
+        </div>
+      </div>
+    </div>
+    <button class="play">▶ Play this set</button>
+  </div>
+  <div class="shelf"><span class="keys"><i></i><i></i></span><span class="sp"></span>How it works ↓</div>
+</div></div>
+</div>
+
+<!-- ───────── D · ASK IN WORDS ───────── -->
+<div class="v" id="vd" hidden>
+<div class="wallw"><div class="wall">
+  <div class="rail"><span>funclass<small>.games</small></span><a>← All games</a></div>
+  <div class="board">
+    <div class="bh"><span class="chip hw">▶ How to play</span><span class="gname">Trashketball ▾</span><span class="chip">Grades 9–12 ▾</span><span class="chip">Math ▾</span><span class="chip">15 questions ▾</span><span class="chip">3 teams ▾</span><span class="chip">Rules ▾</span></div>
+    <div class="gd">
+      <div class="card" style="flex:1;min-height:0">
+        <div class="ch"><b>Your set · 15 questions</b><span class="note">Math · Grades 9–12</span><span class="sp"></span><span class="btn sm">⬇ Answer key</span></div>
+        <div class="rows" id="dRows"></div>
+      </div>
+      <div class="reply" id="dReply" hidden>
+        <div class="who">✨ 5 harder ones on linear functions, Grades 9–12 — <b>not in your set yet</b>. Check the answers.</div>
+        <div id="dTray"></div>
+        <div class="foot" style="border-color:#f6dcc4"><span class="tag">They replace lines 11–15 (the easiest ones) — or</span><span class="btn sm">add them to the end instead</span><span class="sp"></span><span class="btn sm">✕ Not these</span><button class="btn main" id="dTake">Swap in 5</button></div>
+      </div>
+      <div class="comp">
+        <div class="row"><span style="font-size:18px">✨</span><input class="inp" id="dIn" value="5 harder ones on linear functions, swap out the easiest" aria-label="Ask AI"><button class="btn ai" id="dAsk">Ask</button></div>
+        <div class="sugg"><span>+5 more like these</span><span>make it all a bit harder</span><span>swap the history ones for math</span><span>check every answer</span><span>Thanksgiving word problems</span></div>
+      </div>
+    </div>
+    <button class="play" style="bottom:auto;top:14px;right:auto;left:auto;position:static;align-self:flex-end">▶ Play</button>
+  </div>
+  <div class="shelf"><span class="keys"><i></i><i></i></span><span class="sp"></span>How it works ↓</div>
+</div></div>
+</div>
+
+<div class="why"><div class="box" id="why"></div></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const BANK = [['The slope of y = 3x + 2.','3'],['The y-intercept of y = −2x + 5.','5'],['Solve: 4x − 7 = 13.','x = 5'],['f(x) = x² − 1. What is f(3)?','8'],['The slope between (1, 2) and (3, 8).','3'],
+  ['Parallel lines have equal …','slopes'],['Simplify: 2(x + 4) − x.','x + 8'],['The vertex of y = (x − 2)² + 1.','(2, 1)'],['Solve: x² = 49.','x = 7 or −7'],['√50 in simplest form.','5√2'],
+  ['The domain of f(x) = 1/x excludes …','0'],['3⁰ = ?','1'],['The discriminant of x² + 2x + 1.','0'],['Slope of a horizontal line.','0'],['Solve: |x| = 6.','6 or −6']];
+const AI = [['A line rises 6 for every 2 it runs. Its slope?','3'],['Write y = 2x − 4 in words: start at … and climb …','−4, 2 per step'],['A gym costs $20 plus $5 a visit. The cost for v visits.','C = 20 + 5v'],
+  ['Where does y = 2x − 6 cross the x-axis?','(3, 0)'],['Two lines with slopes 2 and −½ are …','perpendicular'],['A phone plan: $30 + $0.10 a text. 200 texts cost?','$50'],['The slope of a vertical line.','undefined'],
+  ['f(x) = 5x − 3. Solve f(x) = 12.','x = 3'],['The rate of change in a table: x 1,2,3 · y 4,7,10.','3'],['Line through (0, 1) with slope −2.','y = −2x + 1']];
+const row = (n, q, a, cls, src) => '<div class="r ' + (cls || '') + '"><span class="n">' + n + '</span><span class="q">' + (src ? '<span class="src ' + src + '">' + {bank: 'bank', mine: 'mine', ai: 'AI'}[src] + '</span>' : '') + q + '</span><span class="a">' + a + '</span><span class="ic">📌 🎲 ✕</span></div>';
+/* A */
+let aAdded = 0; const aSet = BANK.slice(0, 12).map(x => ({q: x[0], a: x[1], s: 'bank'})); aSet.push({q: 'Our class’s favorite: slope of the stairs in room 214 (rise 7, run 11).', a: '7/11', s: 'mine'});
+while (aSet.length < 15) aSet.push(null);
+function aDraw() {
+  $('aRows').innerHTML = aSet.map((r, i) => r ? row(i + 1, r.q, r.a, (r.s === 'ai' ? 'ai' : '') + (r.fresh ? ' new' : ''), r.s) : row(i + 1, 'empty — a new question goes here', '', 'empty')).join('');
+  $('aCount').textContent = 'AI ' + aSet.filter(r => r && r.s === 'ai').length;
+  const left = [...$('aTray').querySelectorAll('.t:not(.added)')].length, empty = aSet.filter(r => !r).length;
+  $('aWill').textContent = left ? (left <= empty ? left + ' go into the empty lines ' + (aSet.indexOf(null) + 1) + '–' + (aSet.indexOf(null) + left) : empty + ' fill the empty lines, ' + (left - empty) + ' go to the end') + ' · nothing else changes' : '—';
+  $('aAll').disabled = !left; $('aAll').textContent = left ? 'Add all ' + left : 'Add all';
+}
+function aPut(t) { const k = aSet.indexOf(null), it = {q: t.dataset.q, a: t.dataset.a, s: 'ai', fresh: true}; if (k >= 0) aSet[k] = it; else aSet.push(it); t.classList.add('added'); aDraw(); }
+$('aAsk').addEventListener('click', () => {
+  $('aTray').innerHTML = AI.map(x => '<div class="t" data-q="' + x[0] + '" data-a="' + x[1] + '"><span>' + x[0] + '<span class="a">' + x[1] + '</span></span><span class="acts"><button class="btn sm add">+ Add</button><button class="btn sm">↻</button><button class="btn sm">✕</button></span></div>').join('')
+    + '<div class="callout" style="margin:8px 12px">AI can be wrong — check the answers before class. ↻ asks for another one in its place.</div>';
+  $('aTray').querySelectorAll('.add').forEach(b => b.addEventListener('click', () => aPut(b.closest('.t'))));
+  $('aAsk').textContent = '✨ Suggest 10 more'; aDraw();
+});
+$('aAll').addEventListener('click', () => { $('aTray').querySelectorAll('.t:not(.added)').forEach(aPut); });
+aDraw();
+/* B */
+const bSet = BANK.slice(0, 13).map((x, i) => ({q: x[0], a: x[1], s: i === 4 ? 'mine' : 'bank'})); while (bSet.length < 20) bSet.push(null);
+function bDraw() {
+  $('bRows').innerHTML = bSet.map((r, i) => r ? row(i + 1, r.q, r.a, (r.s === 'ai' ? 'ai' : '') + (r.fresh ? ' new' : ''), r.s).replace('📌 🎲 ✕', '📌 ⋯') : row(i + 1, 'empty', '', 'empty')).join('');
+  const e = bSet.filter(r => !r).length; $('bN').textContent = 20 - e;
+  $('bFill').hidden = !e; $('bGo').textContent = 'Fill ' + e + ' empty line' + (e === 1 ? '' : 's');
+  $('bRows').querySelectorAll('.ic').forEach((c, i) => c.addEventListener('click', () => { $('bMenu').hidden = !$('bMenu').hidden; $('bMenu').style.top = (100 + i * 32) + 'px'; }));
+}
+$('bGo').addEventListener('click', () => { let k = 0; bSet.forEach((r, i) => { if (!r) bSet[i] = {q: BANK[13 + (k % 2)] ? BANK[13 + k % 2][0] : AI[k][0], a: (BANK[13 + k % 2] || AI[k])[1], s: 'bank', fresh: true}; if (!r) k++; }); bDraw(); });
+bDraw();
+/* C */
+$('cRows').innerHTML = BANK.slice(0, 7).map((x, i) => row(i + 1, x[0], x[1], '', 'bank')).join('') + AI.slice(0, 6).map((x, i) => row(i + 8, x[0], x[1], 'ai', 'ai')).join('')
+  + ['Room 214 stairs: rise 7, run 11. Slope?', 'Maya saves $15 a week from $40. Equation?', 'Our field trip bus: $200 + $8 a student. 25 students?', 'Graph of y = x crosses the origin at …', 'Which is steeper: slope 3 or slope −4?'].map((q, i) => row(i + 14, q, ['7/11', 'y = 40 + 15w', '$400', '(0, 0)', '−4'][i], '', 'mine')).join('');
+document.querySelectorAll('.set').forEach(s => s.addEventListener('click', () => { document.querySelectorAll('.set').forEach(x => x.classList.toggle('on', x === s)); $('cMain').hidden = false; $('cNewPane').hidden = true; }));
+$('cNew').addEventListener('click', () => { document.querySelectorAll('.set').forEach(x => x.classList.remove('on')); $('cMain').hidden = true; $('cNewPane').hidden = false; });
+/* D */
+$('dRows').innerHTML = BANK.map((x, i) => row(i + 1, x[0], x[1], '', i === 2 ? 'mine' : 'bank')).join('');
+$('dAsk').addEventListener('click', () => { $('dReply').hidden = false; $('dTray').innerHTML = AI.slice(2, 7).map((x, i) => '<div class="t"><span>' + x[0] + '<span class="a">' + x[1] + '</span></span><span class="acts"><button class="btn sm">✓</button><button class="btn sm">↻</button><button class="btn sm">✕</button></span></div>').join(''); });
+$('dTake').addEventListener('click', () => { const rs = $('dRows').querySelectorAll('.r'); AI.slice(2, 7).forEach((x, i) => { rs[10 + i].outerHTML = row(11 + i, x[0], x[1], 'ai new', 'ai'); }); $('dReply').hidden = true; });
+
+/* E */
+const MINE = [{n: 'Unit 4 · Linear functions', m: 'Math · Grades 9–12 · 15 · edited today', on: true}, {n: 'Periodic table', m: 'Science · Grades 9–12 · 20'}, {n: 'Friday mix', m: 'Mixed · Grades 9–12 · 30'}, {n: 'Students’ own · 5th period', m: 'History · Grades 9–12 · 14'}];
+const HIST = [['The first ten amendments to the Constitution.', 'The Bill of Rights'], ['The 1803 purchase that doubled the US.', 'The Louisiana Purchase'], ['The 1954 case that ended school segregation.', 'Brown v. Board of Education'], ['The president during the Civil War.', 'Abraham Lincoln'], ['The war fought from 1914 to 1918.', 'World War I'],
+  ['The economic crisis that began in 1929.', 'The Great Depression'], ['The wall that fell in 1989.', 'The Berlin Wall'], ['The 1215 English charter.', 'The Magna Carta'], ['Rosa Parks’ protest began this boycott.', 'The Montgomery bus boycott'], ['FDR’s programs of the 1930s.', 'The New Deal'],
+  ['The first man on the Moon.', 'Neil Armstrong'], ['The 1863 battle in Pennsylvania.', 'Gettysburg'], ['The document of July 4, 1776.', 'The Declaration of Independence'], ['The Cold War rivals.', 'The US and the Soviet Union'], ['The 19th Amendment gave women …', 'The right to vote']];
+const eSet = BANK.slice(0, 9).map(x => ({q: x[0], a: x[1], s: 'bank'})).concat([{q: 'Room 214 stairs: rise 7, run 11. Slope?', a: '7/11', s: 'mine'}, {q: 'Maya saves $15 a week from $40. Equation?', a: 'y = 40 + 15w', s: 'mine'}])
+  .concat(AI.slice(0, 4).map(x => ({q: x[0], a: x[1], s: 'ai'})));
+let eSubj = 'Math', eHow = 10;
+function eSaved() { const s = $('eSaved'); s.classList.remove('pulse'); void s.offsetWidth; s.classList.add('pulse'); }
+function eDraw() {
+  $('eRows').innerHTML = eSet.map((r, i) => r ? '<div class="r' + (r.fresh ? ' new' : '') + '"><span class="n" title="' + {bank: 'A ready question from our bank', mine: 'Yours', ai: 'Written by AI'}[r.s] + '"><i class="dot ' + r.s + '"></i>' + (i + 1) + '</span><span class="q">' + r.q + '</span><span class="a">' + r.a + '</span><span class="ic">📌 🎲 ✕</span></div>'
+    : row(i + 1, 'empty — a new question goes here', '', 'empty')).join('');
+  const left = [...$('eTray').querySelectorAll('.t:not(.added)')].length, empty = eSet.filter(r => !r).length;
+  $('eWill').textContent = left ? (empty ? Math.min(left, empty) + ' fill empty lines' + (left > empty ? ', ' + (left - empty) + ' go to the end' : '') : left + ' go to the end (' + (eSet.length + left) + ' in the set)') + ' · nothing else changes' : 'All added.';
+  $('eAll').disabled = !left; $('eAll').textContent = left ? 'Add all ' + left : 'Add all';
+  $('eMeta').textContent = eSubj + ' · Grades 9–12 · ' + eSet.filter(Boolean).length;
+}
+function ePut(t) { const k = eSet.indexOf(null), it = {q: t.dataset.q, a: t.dataset.a, s: 'ai', fresh: true}; if (k >= 0) eSet[k] = it; else eSet.push(it); t.classList.add('added'); t.querySelector('.add').textContent = '✓ Added'; eDraw(); eSaved(); }
+function eFill(list) {
+  $('eTray').innerHTML = list.map(x => '<div class="t" data-q="' + x[0] + '" data-a="' + x[1] + '"><span>' + x[0] + '<span class="a">' + x[1] + '</span></span><span class="acts"><button class="btn sm add">+ Add</button><button class="btn sm" title="Another one in its place">↻</button><button class="btn sm" title="Not this one">✕</button></span></div>').join('');
+  $('eTray').querySelectorAll('.add').forEach(b => b.addEventListener('click', () => ePut(b.closest('.t')))); eDraw(); }
+$('eAsk').addEventListener('click', () => { $('eForm').hidden = true; $('eRes').hidden = false; $('eResT').textContent = eHow + ' from AI · ' + $('eTopic').value + ' · Grades 9–12'; eFill(AI.slice(4).concat(AI.slice(0, 4)).slice(0, eHow)); });
+$('eBack').addEventListener('click', () => { $('eRes').hidden = true; $('eForm').hidden = false; });
+$('eChips').addEventListener('click', e => { const c = e.target.closest('span'); if (c && c.parentElement.id === 'eChips') $('eTopic').value = c.textContent; });
+$('eMore').addEventListener('click', () => eFill(AI.slice(0, eHow)));
+$('eAll').addEventListener('click', () => $('eTray').querySelectorAll('.t:not(.added)').forEach(ePut));
+document.querySelectorAll('#ve .stepr .st').forEach(b => b.addEventListener('click', () => { eHow = Math.max(1, Math.min(20, eHow + (b.textContent === '+' ? 1 : -1))); $('eHm').textContent = eHow; $('eAsk').textContent = '✨ Write ' + eHow + ' question' + (eHow === 1 ? '' : 's'); }));
+function eList() {
+  $('eList').innerHTML = MINE.map((s, i) => '<div class="it' + (s.on ? ' on' : '') + '" data-i="' + i + '"><b>' + s.n + '</b><span class="m">' + s.m + '</span><span class="mx" title="Rename · Copy · Delete">⋯</span></div>').join('');
+  $('eList').querySelectorAll('.it').forEach(it => it.addEventListener('click', () => { MINE.forEach((s, i) => { s.on = i === +it.dataset.i; }); $('eName').textContent = MINE[+it.dataset.i].n; $('eDrawer').classList.remove('on'); }));
+}
+$('eOpen').addEventListener('click', () => { $('eDrawer').classList.toggle('on'); eList(); });
+$('eClose').addEventListener('click', () => $('eDrawer').classList.remove('on'));
+$('eNew').addEventListener('click', () => { $('eName').textContent = 'New set'; eSet.length = 0; for (let i = 0; i < 15; i++) eSet.push(null); MINE.forEach(s => { s.on = false; }); MINE.unshift({n: 'New set', m: eSubj + ' · Grades 9–12 · 0', on: true}); $('eDrawer').classList.remove('on'); eDraw(); eSaved(); });
+$('eSu').addEventListener('click', () => { $('ePop').hidden = !$('ePop').hidden; $('ePick').hidden = false; $('eAsk2').hidden = true; });
+document.querySelectorAll('#ve .opt2').forEach(o => o.addEventListener('click', () => { $('ePick').hidden = true; $('eAsk2').hidden = false; $('eAskT').textContent = o.dataset.s + ' questions — where?'; $('eNewSet').dataset.s = o.dataset.s;
+  $('eNewSet').querySelector('b').textContent = 'New set: ' + o.dataset.s + ' · Grades 9–12'; $('eNewSet').querySelector('span').textContent = '15 ready ' + o.dataset.s.toLowerCase() + ' questions. Unit 4 stays in My sets, as it is.';
+  $('eMix').querySelector('span').textContent = 'They become ' + o.dataset.s.toLowerCase() + '; your 2 and AI’s 4 stay math.'; }));
+$('ePopNo').addEventListener('click', () => { $('ePop').hidden = true; });
+$('eNewSet').addEventListener('click', () => { const sj = $('eNewSet').dataset.s || 'History'; $('ePop').hidden = true; eSubj = sj; $('eName').textContent = sj + ' · Grades 9–12'; $('eSu').textContent = sj + ' ▾';
+  MINE.forEach(s => { s.on = false; }); MINE.unshift({n: sj + ' · Grades 9–12', m: sj + ' · Grades 9–12 · 15 · new', on: true});
+  $('eTopic').value = ''; $('eTopic').placeholder = 'a ' + sj.toLowerCase() + ' topic'; $('eFootT').textContent = '≈ 10 s · ' + sj + ' · Grades 9–12 · from your set';
+  $('eChips').innerHTML = (sj === 'History' ? ['the Civil War', 'the Constitution', 'World War II', 'the civil rights movement', 'Thanksgiving history'] : ['unit review', 'key terms', 'Thanksgiving ' + sj.toLowerCase()]).map(t => '<span>' + t + '</span>').join('');
+  eSet.length = 0; (sj === 'History' ? HIST : BANK).slice(0, 15).forEach(x => eSet.push({q: sj === 'History' ? x[0] : '(' + sj.toLowerCase() + ') ' + x[0], a: x[1], s: 'bank'})); eDraw(); eSaved(); });
+$('eMix').addEventListener('click', () => { $('ePop').hidden = true; });
+eDraw();
+/* the notes under each variant */
+const WHY = {
+  e: [['How it answers', '<ul><li><b>My set:</b> its name sits on the list; 📂 opens My sets — only yours. The ready questions are chosen where they always were: Grade and “Questions from” in the board’s header.</li><li><b>Saved:</b> every change saves itself; “✓ Saved” blinks after each one.</li><li><b>Questions match the settings:</b> pick History while your set holds math you wrote — the page asks where History goes: a new set, or only the ready lines of this one.</li></ul>'],
+       ['AI helper', '<ul><li>Two states in one place: the request (topic · how many 1–20 · level · optional notes), then its 10 suggestions <b>in place of the request</b>. “← Change the request” goes back.</li><li>Nothing enters the set before “+ Add” or “Add all”; the footer says what that will change.</li><li>Inputs from what others ask: Khanmigo — grade and topic only; Factile — topic, count; Kahoot!, Formative — level; Khanmigo, Brisk — optional notes.</li></ul>'],
+       ['Still open', '<ul><li>Level is relative to the set’s grade — the model gets grade, subject and topic together.</li><li>Our own AI helper for Review Games first, shared with the other games later.</li><li>Phone: the helper goes under the list.</li></ul>']],
+  a: [['How it answers', '<ul><li>The set never changes on its own: AI suggestions wait in the tray (Kahoot!, Formative, Khanmigo do this).</li><li>The footer says what “Add all” will do: “7 go into the empty lines 14–15…, nothing else changes”.</li><li>Each line says where it came from: bank · mine · AI.</li></ul>'],
+       ['Good', '<ul><li>No surprise, no undo needed.</li><li>The AI widget has room to be a real tool: topic, how many, level.</li></ul>'],
+       ['Weak', '<ul><li>Two lists side by side — on a phone the tray drops below.</li><li>One more click to bring lines in.</li><li>Sets (“where is my set”) still need a place — C’s shelf can be added.</li></ul>']],
+  b: [['How it answers', '<ul><li>You choose the size first; what is missing shows as empty lines.</li><li>The button says exactly what it touches: “Fill 7 empty lines”. Full lines are never touched.</li><li>Every line has a ⋯ menu: another ready one · AI similar / easier / harder / check the answer (Wayground, Kahoot!).</li></ul>'],
+       ['Good', '<ul><li>One list, no tray, the smallest screen.</li><li>No pins needed: what is filled stays.</li></ul>'],
+       ['Weak', '<ul><li>To get AI questions on a full set you first empty lines.</li><li>The ⋯ menu is less visible than buttons.</li></ul>']],
+  c: [['How it answers', '<ul><li>The set is a thing with a name, its own grade and subject, and a bar of bank · mine · AI.</li><li>Grade and subject belong to the set, so they can’t drift apart from the questions.</li><li>A new set starts with one of three doors: ready · my own · AI. AI shows its 20 before they become the set.</li></ul>'],
+       ['Good', '<ul><li>“Where is my set” — on the shelf, next time too.</li><li>Several sets per class; copy a set to make a harder one.</li></ul>'],
+       ['Weak', '<ul><li>A new idea on the page: sets live in this browser only, no account.</li><li>One more screen before the first game.</li></ul>']],
+  d: [['How it answers', '<ul><li>You say what you want in words: “5 harder ones, swap out the easiest”.</li><li>AI answers with a card that says what it will change (“They replace lines 11–15”) and waits for “Swap in 5”.</li><li>Ready requests as chips: +5 more like these · harder · check every answer.</li></ul>'],
+       ['Good', '<ul><li>Most flexible; one place for every AI wish.</li><li>Refine without starting over (MS Forms, Wayground).</li></ul>'],
+       ['Weak', '<ul><li>Teachers must think what to type; costs a request each time.</li><li>Easiest to promise more than the model does well.</li></ul>']]};
+function show(v) { document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === v))); ['e', 'a', 'b', 'c', 'd'].forEach(k => { $('v' + k).hidden = k !== v; });
+  $('why').innerHTML = WHY[v].map(([h, t]) => '<div><h3>' + h + '</h3>' + t + '</div>').join(''); }
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.v)));
+show('e');
+</script>
+</body>
+</html>

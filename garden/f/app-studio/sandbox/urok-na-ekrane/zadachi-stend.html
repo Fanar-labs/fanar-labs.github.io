@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math problems from a rule — stand</title>
+<style>
+  :root { --ink:#1d2a26; --mute:#6b7a74; --line:#dfe6e2; --paper:#fbfaf6; --board:#1f4a40; --ok:#2f7d4f; --bad:#b3412e; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:18px 20px 10px; border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:2; }
+  h1 { margin:0 0 4px; font-size:20px; }
+  .sub { color:var(--mute); font-size:13px; }
+  .bar { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:10px; }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:9px; overflow:hidden; }
+  .seg button { border:0; background:#fff; padding:7px 12px; font:inherit; cursor:pointer; color:var(--ink); }
+  .seg button + button { border-left:1px solid var(--line); }
+  .seg button.on { background:var(--board); color:#fff; }
+  .lbl { font-size:12px; color:var(--mute); margin-right:4px; }
+  .dice { border:1px solid var(--line); background:#fff; border-radius:9px; padding:6px 12px; font:inherit; cursor:pointer; }
+  .dice:hover { background:#f1f5f3; }
+  #self { margin-left:auto; font-size:13px; }
+  #self.ok { color:var(--ok); } #self.bad { color:var(--bad); }
+  main { padding:14px 20px 40px; max-width:1180px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:12px; margin:0 0 14px; overflow:hidden; }
+  section h2 { margin:0; padding:10px 14px; font-size:16px; display:flex; gap:10px; align-items:baseline; border-bottom:1px solid var(--line); }
+  section h2 small { color:var(--mute); font-weight:400; font-size:13px; }
+  section h2 .star { color:#c99a1a; }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:7px 14px; border-top:1px solid #eef2f0; vertical-align:top; }
+  tr:first-child td { border-top:0; }
+  td.lv { width:56px; color:var(--mute); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  td.q { width:52%; }
+  td.a { font-weight:600; white-space:nowrap; }
+  td.w { color:var(--mute); }
+  td.w span + span::before { content:" · "; color:#c5cec9; }
+  .fin { border-color:#d9c79a; }
+  @media (max-width:640px) {
+    header { position:static; padding:14px 16px 8px; } main { padding:12px 16px 30px; }
+    td { padding:6px 10px; } td.q { width:auto; } tr { display:grid; grid-template-columns:44px 1fr; }
+    td.a, td.w { grid-column:2; padding-top:0; border-top:0; }
+    #self { margin-left:0; width:100%; }
+  }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <h1>Math problems from a rule</h1>
+  <div class="sub">zadachi.js · every problem is made by code, and the code works out the answer · traps are the usual mistakes (for A–D games)</div>
+  <div class="bar">
+    <span><span class="lbl">Grade</span><span class="seg" id="bands"></span></span>
+    <span><span class="lbl">Holiday</span><span class="seg" id="dress"></span></span>
+    <button class="dice" id="again" title="New numbers in every row">🎲 New numbers</button>
+    <span id="self" title="Each problem's answer is worked out again from the question text, by a second road"></span>
+  </div>
+</header>
+<main id="out"></main>
+<script src="zadachi.js"></script>
+<script>
+const M = window.FunclassMath;
+const DRESS = [['school', 'None'], ['xmas', 'Christmas'], ['halloween', 'Halloween'], ['thanks', 'Thanksgiving'], ['val', "Valentine's"]];
+const PER = 4;   // problems per level on screen
+let band = '35', dress = 'school';
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+function segs() {
+  $('bands').innerHTML = M.bands.map(([id, name, hint]) => `<button data-b="${id}" title="${hint}" class="${id === band ? 'on' : ''}">${name}</button>`).join('');
+  $('dress').innerHTML = DRESS.map(([id, name]) => `<button data-d="${id}" title="Word problems dress up for this day; the numbers stay the same kind" class="${id === dress ? 'on' : ''}">${name}</button>`).join('');
+}
+function draw() {
+  let n = 0, badN = 0, html = '';
+  for (const k of M.kinds(band)) {
+    let rows = '';
+    for (let L = 1; L <= 5; L++) {
+      const seen = new Set();
+      for (let i = 0; i < PER; i++) {
+        const p = M.make(k.id, L, {band, dress, avoid: seen}); seen.add(p.q); n++;
+        const ok = M.check(p); if (!ok) badN++;
+        rows += `<tr${ok ? '' : ' style="background:#fdeeea"'}><td class="lv">${i ? '' : (L * 100)}</td><td class="q">${esc(p.q)}</td><td class="a">${esc(p.a)}</td><td class="w">${p.wrong.map(w => `<span>${esc(w)}</span>`).join('')}</td></tr>`;
+      }
+    }
+    html += `<section><h2>${k.star ? '<span class="star" title="On the board by default">★</span>' : ''}${esc(M.title(k.id, band, dress))}<small>${esc(k.hint || '')}</small></h2><table>${rows}</table></section>`;
+  }
+  const f = M.final(band, dress); n++; if (!M.check(f)) badN++;
+  html += `<section class="fin"><h2>Final · ${esc(f.cat)}<small>two steps</small></h2><table><tr><td class="lv">final</td><td class="q">${esc(f.q)}</td><td class="a">${esc(f.a)}</td><td class="w">${f.wrong.map(w => `<span>${esc(w)}</span>`).join('')}</td></tr></table></section>`;
+  $('out').innerHTML = html;
+  $('self').textContent = badN ? `✗ ${badN} of ${n} answers did not pass the second check` : `✓ ${n} problems checked by a second road, 0 errors`;
+  $('self').className = badN ? 'bad' : 'ok';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-b]'), d = e.target.closest('[data-d]');
+  if (b) { band = b.dataset.b; segs(); draw(); }
+  else if (d) { dress = d.dataset.d; segs(); draw(); }
+  else if (e.target.closest('#again')) draw();
+});
+segs(); draw();
+</script>
+</body>
+</html>

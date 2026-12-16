@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 930" width="1240" height="930" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<rect width="1240" height="930" fill="#efe9dc"/>
+<text x="30" y="44" font-size="26" font-weight="700" fill="#1f2a24">Пиктограммы паттернов — образец 2, стиль ролика</text>
+<text x="30" y="72" font-size="15" fill="#5c5648">Как в ролике generator-tour-2: предмет, чёрная линия, один цветной акцент. Часы и гора с флагом — из ролика.</text>
+<text x="30" y="94" font-size="15" fill="#5c5648">В каждой клетке: крупно — и снизу так, как будет на карточке в дизайнере (20 px).</text>
+<text x="30" y="128" font-size="13" font-weight="700" fill="#8a8270" letter-spacing="1.5">ЧУВСТВА · ЦЕЛЬ (MDA)</text>
+<rect x="30" y="140" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(60.0,156) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 32c8-12 18-18 28-18s20 6 28 18c-8 12-18 18-28 18S12 44 4 32z"/><circle cx="32" cy="32" r="9" fill="#c9a24a"/><circle cx="32" cy="32" r="3" fill="#2a2a2a" stroke="none"/></g>
+<text x="98.0" y="256" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">sensation</text>
+<rect x="38" y="272" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(44,277) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 32c8-12 18-18 28-18s20 6 28 18c-8 12-18 18-28 18S12 44 4 32z"/><circle cx="32" cy="32" r="9" fill="#c9a24a"/><circle cx="32" cy="32" r="3" fill="#2a2a2a" stroke="none"/></g>
+<text x="70" y="292" font-size="11.5" fill="#1f2a24">sensation</text>
+<rect x="178" y="140" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(208.0,156) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 50L35 6l13 44z" fill="#2f6b8f"/><path d="M6 50c10 7 42 7 52 0"/><path d="M33 26l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z" fill="#c9a24a" stroke-width="2"/></g>
+<text x="246.0" y="256" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">fantasy</text>
+<rect x="186" y="272" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(192,277) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 50L35 6l13 44z" fill="#2f6b8f"/><path d="M6 50c10 7 42 7 52 0"/><path d="M33 26l2.5 5.5 5.5 2.5-5.5 2.5-2.5 5.5-2.5-5.5-5.5-2.5 5.5-2.5z" fill="#c9a24a" stroke-width="2"/></g>
+<text x="218" y="292" font-size="11.5" fill="#1f2a24">fantasy</text>
+<rect x="326" y="140" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(356.0,156) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 16c-6-4-16-6-26-4v38c10-2 20 0 26 4 6-4 16-6 26-4V12c-10-2-20 0-26 4z"/><path d="M32 16v38"/><path d="M12 24h13M12 32h13M39 40h13"/><path d="M42 13v19l4-4 4 4V12" fill="#e85d4f" stroke-width="2.5"/></g>
+<text x="394.0" y="256" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">narrative</text>
+<rect x="334" y="272" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(340,277) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 16c-6-4-16-6-26-4v38c10-2 20 0 26 4 6-4 16-6 26-4V12c-10-2-20 0-26 4z"/><path d="M32 16v38"/><path d="M12 24h13M12 32h13M39 40h13"/><path d="M42 13v19l4-4 4 4V12" fill="#e85d4f" stroke-width="2.5"/></g>
+<text x="366" y="292" font-size="11.5" fill="#1f2a24">narrative</text>
+<rect x="474" y="140" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(504.0,156) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 56L26 18l10 16 6-8 18 30z"/><path d="M26 18V4l12 5-12 5" fill="#e85d4f" stroke-width="2"/></g>
+<text x="542.0" y="256" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">challenge</text>
+<rect x="482" y="272" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(488,277) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 56L26 18l10 16 6-8 18 30z"/><path d="M26 18V4l12 5-12 5" fill="#e85d4f" stroke-width="2"/></g>
+<text x="514" y="292" font-size="11.5" fill="#1f2a24">challenge</text>
+<rect x="622" y="140" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(652.0,156) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="22" r="8"/><path d="M4 58c0-12 7-19 15-19s15 7 15 19z" fill="#2f6b8f"/><circle cx="45" cy="22" r="8"/><path d="M30 58c0-12 7-19 15-19s15 7 15 19z" fill="#c9a24a"/></g>
+<text x="690.0" y="256" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">fellowship</text>
+<rect x="630" y="272" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(636,277) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="19" cy="22" r="8"/><path d="M4 58c0-12 7-19 15-19s15 7 15 19z" fill="#2f6b8f"/><circle cx="45" cy="22" r="8"/><path d="M30 58c0-12 7-19 15-19s15 7 15 19z" fill="#c9a24a"/></g>
+<text x="662" y="292" font-size="11.5" fill="#1f2a24">fellowship</text>
+<rect x="770" y="140" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(800.0,156) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h32v50H14z" fill="#c9a24a"/><path d="M14 8L30 3v59l-16-4z" fill="#fff"/><path d="M8 58h48"/><circle cx="26" cy="34" r="1.5" fill="#2a2a2a"/></g>
+<text x="838.0" y="256" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">discovery</text>
+<rect x="778" y="272" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(784,277) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h32v50H14z" fill="#c9a24a"/><path d="M14 8L30 3v59l-16-4z" fill="#fff"/><path d="M8 58h48"/><circle cx="26" cy="34" r="1.5" fill="#2a2a2a"/></g>
+<text x="810" y="292" font-size="11.5" fill="#1f2a24">discovery</text>
+<rect x="918" y="140" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(948.0,156) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52c8-12 16 2 26-8" stroke="#e85d4f" stroke-width="6"/><path d="M58 6L37 27" stroke-width="5"/><path d="M37 27l-8 2-5 11 11-5 2-8z" fill="#e85d4f"/></g>
+<text x="986.0" y="256" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">expression</text>
+<rect x="926" y="272" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(932,277) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52c8-12 16 2 26-8" stroke="#e85d4f" stroke-width="6"/><path d="M58 6L37 27" stroke-width="5"/><path d="M37 27l-8 2-5 11 11-5 2-8z" fill="#e85d4f"/></g>
+<text x="958" y="292" font-size="11.5" fill="#1f2a24">expression</text>
+<rect x="1066" y="140" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(1096.0,156) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30h34v8c0 11-8 18-17 18s-17-7-17-18z" fill="#c9a24a"/><path d="M44 33h3a7 7 0 0 1 0 14h-6"/><path d="M6 61h44"/><path d="M20 22c-4-4 4-8 0-14M32 22c-4-4 4-8 0-14" stroke-width="3"/></g>
+<text x="1134.0" y="256" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">submission</text>
+<rect x="1074" y="272" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(1080,277) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 30h34v8c0 11-8 18-17 18s-17-7-17-18z" fill="#c9a24a"/><path d="M44 33h3a7 7 0 0 1 0 14h-6"/><path d="M6 61h44"/><path d="M20 22c-4-4 4-8 0-14M32 22c-4-4 4-8 0-14" stroke-width="3"/></g>
+<text x="1106" y="292" font-size="11.5" fill="#1f2a24">submission</text>
+<text x="30" y="348" font-size="13" font-weight="700" fill="#8a8270" letter-spacing="1.5">ПАТТЕРНЫ</text>
+<rect x="30" y="360" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(60.0,376) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h32M16 58h32M20 6c0 16 24 18 24 26S20 42 20 58M44 6c0 16-24 18-24 26s24 10 24 26"/><path d="M26 52h12l-6-8z" fill="#c9a24a" stroke="none"/></g>
+<text x="98.0" y="476" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Time Pressure</text>
+<rect x="38" y="492" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(44,497) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 6h32M16 58h32M20 6c0 16 24 18 24 26S20 42 20 58M44 6c0 16-24 18-24 26s24 10 24 26"/><path d="M26 52h12l-6-8z" fill="#c9a24a" stroke="none"/></g>
+<text x="70" y="512" font-size="11.5" fill="#1f2a24">Time Pressure</text>
+<rect x="178" y="360" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(208.0,376) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 36V16a20 20 0 0 1 19.3 14.8z" fill="#e85d4f" stroke="none"/><circle cx="32" cy="36" r="20"/><path d="M26 7h12M32 7v9M48 16l4-4"/></g>
+<text x="246.0" y="476" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Time Limits</text>
+<rect x="186" y="492" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(192,497) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 36V16a20 20 0 0 1 19.3 14.8z" fill="#e85d4f" stroke="none"/><circle cx="32" cy="36" r="20"/><path d="M26 7h12M32 7v9M48 16l4-4"/></g>
+<text x="218" y="512" font-size="11.5" fill="#1f2a24">Time Limits</text>
+<rect x="326" y="360" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(356.0,376) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16.0 32.0C4.8 23.2 4.8 10.8 11.0 10.8C14.0 10.8 16.0 13.2 16.0 16.4C16.0 13.2 18.0 10.8 21.0 10.8C27.2 10.8 27.2 23.2 16.0 32.0z" fill="#e85d4f"/><path d="M48.0 32.0C36.8 23.2 36.8 10.8 43.0 10.8C46.0 10.8 48.0 13.2 48.0 16.4C48.0 13.2 50.0 10.8 53.0 10.8C59.2 10.8 59.2 23.2 48.0 32.0z" fill="#e85d4f"/><path d="M32.0 56.0C20.8 47.2 20.8 34.8 27.0 34.8C30.0 34.8 32.0 37.2 32.0 40.4C32.0 37.2 34.0 34.8 37.0 34.8C43.2 34.8 43.2 47.2 32.0 56.0z" fill="none"/></g>
+<text x="394.0" y="476" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Lives</text>
+<rect x="334" y="492" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(340,497) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M16.0 32.0C4.8 23.2 4.8 10.8 11.0 10.8C14.0 10.8 16.0 13.2 16.0 16.4C16.0 13.2 18.0 10.8 21.0 10.8C27.2 10.8 27.2 23.2 16.0 32.0z" fill="#e85d4f"/><path d="M48.0 32.0C36.8 23.2 36.8 10.8 43.0 10.8C46.0 10.8 48.0 13.2 48.0 16.4C48.0 13.2 50.0 10.8 53.0 10.8C59.2 10.8 59.2 23.2 48.0 32.0z" fill="#e85d4f"/><path d="M32.0 56.0C20.8 47.2 20.8 34.8 27.0 34.8C30.0 34.8 32.0 37.2 32.0 40.4C32.0 37.2 34.0 34.8 37.0 34.8C43.2 34.8 43.2 47.2 32.0 56.0z" fill="none"/></g>
+<text x="366" y="512" font-size="11.5" fill="#1f2a24">Lives</text>
+<rect x="474" y="360" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(504.0,376) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52h10l3 5 3-5h36"/><path d="M32 52V28"/><path d="M32 40c-12 0-16-8-16-16 10 0 16 6 16 16z" fill="#4fa83a"/><path d="M32 33c10 0 14-7 14-14-9 0-14 5-14 14z" fill="#4fa83a"/></g>
+<text x="542.0" y="476" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Survive</text>
+<rect x="482" y="492" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(488,497) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 52h10l3 5 3-5h36"/><path d="M32 52V28"/><path d="M32 40c-12 0-16-8-16-16 10 0 16 6 16 16z" fill="#4fa83a"/><path d="M32 33c10 0 14-7 14-14-9 0-14 5-14 14z" fill="#4fa83a"/></g>
+<text x="514" y="512" font-size="11.5" fill="#1f2a24">Survive</text>
+<rect x="622" y="360" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(652.0,376) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="12" height="42" rx="2" fill="#c9a24a"/><rect x="26" y="27" width="12" height="27" rx="2" fill="#c9a24a"/><rect x="44" y="42" width="12" height="12" rx="2" fill="#c9a24a"/><path d="M4 58h56"/></g>
+<text x="690.0" y="476" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Steadily Decreasi…</text>
+<rect x="630" y="492" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(636,497) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="12" width="12" height="42" rx="2" fill="#c9a24a"/><rect x="26" y="27" width="12" height="27" rx="2" fill="#c9a24a"/><rect x="44" y="42" width="12" height="12" rx="2" fill="#c9a24a"/><path d="M4 58h56"/></g>
+<text x="662" y="512" font-size="11.5" fill="#1f2a24">Steadily Dec…</text>
+<rect x="770" y="360" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(800.0,376) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="25" cy="28" rx="15" ry="18" fill="#e85d4f"/><path d="M22 46h6l-3 4z" fill="#e85d4f" stroke-width="2"/><path d="M25 50c-3 4 3 7 0 12" stroke-width="3"/><path d="M58 6L44 20" stroke-width="3"/><circle cx="57" cy="7" r="4" fill="#c9a24a"/></g>
+<text x="838.0" y="476" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Tension</text>
+<rect x="778" y="492" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(784,497) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="25" cy="28" rx="15" ry="18" fill="#e85d4f"/><path d="M22 46h6l-3 4z" fill="#e85d4f" stroke-width="2"/><path d="M25 50c-3 4 3 7 0 12" stroke-width="3"/><path d="M58 6L44 20" stroke-width="3"/><circle cx="57" cy="7" r="4" fill="#c9a24a"/></g>
+<text x="810" y="512" font-size="11.5" fill="#1f2a24">Tension</text>
+<rect x="918" y="360" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(948.0,376) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="20" r="7"/><path d="M2 46c0-9 5-14 11-14s11 5 11 14"/><circle cx="51" cy="20" r="7"/><path d="M40 46c0-9 5-14 11-14s11 5 11 14"/><circle cx="32" cy="48" r="10" fill="#c9a24a"/><path d="M32 37v22"/></g>
+<text x="986.0" y="476" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Social Dilemmas</text>
+<rect x="926" y="492" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(932,497) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="20" r="7"/><path d="M2 46c0-9 5-14 11-14s11 5 11 14"/><circle cx="51" cy="20" r="7"/><path d="M40 46c0-9 5-14 11-14s11 5 11 14"/><circle cx="32" cy="48" r="10" fill="#c9a24a"/><path d="M32 37v22"/></g>
+<text x="958" y="512" font-size="11.5" fill="#1f2a24">Social Dilem…</text>
+<rect x="1066" y="360" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(1096.0,376) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="48" height="48" rx="4"/><path d="M32 8v48M8 32h48"/><circle cx="20" cy="20" r="6" fill="#c9a24a"/><path d="M44 12c4 5 6 8 6 10a6 6 0 0 1-12 0c0-2 2-5 6-10z" fill="#2f6b8f" stroke-width="3"/><rect x="13" y="40" width="14" height="8" rx="4" fill="#c9a24a" stroke-width="3"/></g>
+<text x="1134.0" y="476" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Resource Manageme…</text>
+<rect x="1074" y="492" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(1080,497) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="48" height="48" rx="4"/><path d="M32 8v48M8 32h48"/><circle cx="20" cy="20" r="6" fill="#c9a24a"/><path d="M44 12c4 5 6 8 6 10a6 6 0 0 1-12 0c0-2 2-5 6-10z" fill="#2f6b8f" stroke-width="3"/><rect x="13" y="40" width="14" height="8" rx="4" fill="#c9a24a" stroke-width="3"/></g>
+<text x="1106" y="512" font-size="11.5" fill="#1f2a24">Resource Man…</text>
+<rect x="30" y="556" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(60.0,572) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10v44M22 56h20M8 22l48-6"/><path d="M8 22l-5 14M8 22l5 14M56 16l-5 14M56 16l5 14" stroke-width="2"/><path d="M2 36h12c0 5-3 7-6 7s-6-2-6-7z" fill="#c9a24a" stroke-width="3"/><path d="M50 30h12c0 5-3 7-6 7s-6-2-6-7z" fill="#e85d4f" stroke-width="3"/></g>
+<text x="98.0" y="672" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Trade-Offs</text>
+<rect x="38" y="688" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(44,693) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M32 10v44M22 56h20M8 22l48-6"/><path d="M8 22l-5 14M8 22l5 14M56 16l-5 14M56 16l5 14" stroke-width="2"/><path d="M2 36h12c0 5-3 7-6 7s-6-2-6-7z" fill="#c9a24a" stroke-width="3"/><path d="M50 30h12c0 5-3 7-6 7s-6-2-6-7z" fill="#e85d4f" stroke-width="3"/></g>
+<text x="70" y="708" font-size="11.5" fill="#1f2a24">Trade-Offs</text>
+<rect x="178" y="556" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(208.0,572) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h24l10 10v40H8z"/><path d="M32 6v10h10"/><path d="M14 24h16M14 32h12"/><circle cx="38" cy="40" r="11" fill="#c9a24a" fill-opacity=".45"/><path d="M46 48l12 12" stroke-width="6"/></g>
+<text x="246.0" y="672" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Gain Information</text>
+<rect x="186" y="688" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(192,693) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h24l10 10v40H8z"/><path d="M32 6v10h10"/><path d="M14 24h16M14 32h12"/><circle cx="38" cy="40" r="11" fill="#c9a24a" fill-opacity=".45"/><path d="M46 48l12 12" stroke-width="6"/></g>
+<text x="218" y="708" font-size="11.5" fill="#1f2a24">Gain Informa…</text>
+<rect x="326" y="556" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(356.0,572) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28c0-12 10-17 24-17s24 5 24 17"/><rect x="8" y="28" width="48" height="28" rx="3"/><path d="M8 38h48"/><rect x="26" y="33" width="12" height="12" rx="2" fill="#c9a24a" stroke-width="3"/></g>
+<text x="394.0" y="672" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Secret Resources</text>
+<rect x="334" y="688" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(340,693) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 28c0-12 10-17 24-17s24 5 24 17"/><rect x="8" y="28" width="48" height="28" rx="3"/><path d="M8 38h48"/><rect x="26" y="33" width="12" height="12" rx="2" fill="#c9a24a" stroke-width="3"/></g>
+<text x="366" y="708" font-size="11.5" fill="#1f2a24">Secret Resou…</text>
+<rect x="474" y="556" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(504.0,572) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z"/><path d="M22 8v42M42 14v42"/><path d="M28 50c-7 0-9-9-2-11 0-9 11-11 15-4 5-6 17-2 15 6 7 2 5 9-2 9z" fill="#d5d9e0"/></g>
+<text x="542.0" y="672" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Fog of War</text>
+<rect x="482" y="688" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(488,693) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z"/><path d="M22 8v42M42 14v42"/><path d="M28 50c-7 0-9-9-2-11 0-9 11-11 15-4 5-6 17-2 15 6 7 2 5 9-2 9z" fill="#d5d9e0"/></g>
+<text x="514" y="708" font-size="11.5" fill="#1f2a24">Fog of War</text>
+<rect x="622" y="556" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(652.0,572) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="28" r="8"/><path d="M6 60c0-12 6-18 14-18s14 6 14 18z" fill="#fff"/><path d="M38 6h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H48l-6 6v-6h-4a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M42 16h0M48 16h0M54 16h0" stroke-width="4.5"/></g>
+<text x="690.0" y="672" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Non-Player Charac…</text>
+<rect x="630" y="688" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(636,693) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="28" r="8"/><path d="M6 60c0-12 6-18 14-18s14 6 14 18z" fill="#fff"/><path d="M38 6h20a4 4 0 0 1 4 4v12a4 4 0 0 1-4 4H48l-6 6v-6h-4a4 4 0 0 1-4-4V10a4 4 0 0 1 4-4z"/><path d="M42 16h0M48 16h0M54 16h0" stroke-width="4.5"/></g>
+<text x="662" y="708" font-size="11.5" fill="#1f2a24">Non-Player C…</text>
+<rect x="770" y="556" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(800.0,572) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="30" r="8"/><path d="M18 60c0-12 6-18 14-18s14 6 14 18z" fill="#2f6b8f"/><path d="M24 5h16l-8 10z" fill="#c9a24a"/></g>
+<text x="838.0" y="672" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Player Characters</text>
+<rect x="778" y="688" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(784,693) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="30" r="8"/><path d="M18 60c0-12 6-18 14-18s14 6 14 18z" fill="#2f6b8f"/><path d="M24 5h16l-8 10z" fill="#c9a24a"/></g>
+<text x="810" y="708" font-size="11.5" fill="#1f2a24">Player Chara…</text>
+<rect x="918" y="556" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(948.0,572) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="10" width="26" height="38" rx="3" fill="#e85d4f" transform="rotate(12 30 29)"/><path d="M50 10l7-4M52 20h8M50 30l7 4" stroke-width="3"/></g>
+<text x="986.0" y="672" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Penalties</text>
+<rect x="926" y="688" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(932,693) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="10" width="26" height="38" rx="3" fill="#e85d4f" transform="rotate(12 30 29)"/><path d="M50 10l7-4M52 20h8M50 30l7 4" stroke-width="3"/></g>
+<text x="958" y="708" font-size="11.5" fill="#1f2a24">Penalties</text>
+<rect x="1066" y="556" width="136" height="180" rx="16" fill="#fff"/>
+<g transform="translate(1096.0,572) scale(1.1875)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="48" rx="3"/><path d="M14 46c6-10 14-4 18-14s12-8 16-14" stroke-dasharray="1 7"/><circle cx="14" cy="46" r="3" fill="#2a2a2a"/><path d="M44 12l8 8M52 12l-8 8" stroke="#e85d4f"/></g>
+<text x="1134.0" y="672" font-size="13" font-weight="700" fill="#1f2a24" text-anchor="middle">Game World Explor…</text>
+<rect x="1074" y="688" width="120" height="30" rx="7" fill="#fbf8f1" stroke="#c9bfa8"/>
+<g transform="translate(1080,693) scale(0.3125)" fill="none" stroke="#2a2a2a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="52" height="48" rx="3"/><path d="M14 46c6-10 14-4 18-14s12-8 16-14" stroke-dasharray="1 7"/><circle cx="14" cy="46" r="3" fill="#2a2a2a"/><path d="M44 12l8 8M52 12l-8 8" stroke="#e85d4f"/></g>
+<text x="1106" y="708" font-size="11.5" fill="#1f2a24">Game World E…</text>
+</svg>

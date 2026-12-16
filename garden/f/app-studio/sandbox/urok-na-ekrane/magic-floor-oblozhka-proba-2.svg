@@ -1,0 +1,28 @@
+<svg class="bb-floor-cover-scene" viewBox="0 0 1000 500" preserveAspectRatio="none" aria-hidden="true">
+ <defs><g id="bbFloorCoverRoom">
+  <rect width="1000" height="500" fill="#fff7e5"/>
+  <path d="M0 323 Q229 307 493 319 T1000 316 V510H0Z" fill="#cbd9ef"/>
+  <path d="M6 355l68-4m423 6 94 1m167 26 114-7m26 65 104 2m-342 17 106 5m-378 5 58 3" fill="none" stroke="#eaf0fa" stroke-width="4" stroke-linecap="round"/>
+  <path d="M79 326q72 13 112-2m180-3q52 8 96 1" fill="none" stroke="#a6badb" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+  <g data-mf-board="" transform="translate(-17.3 19.4) scale(1.39)" stroke="#514167" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M338 40h232q5 0 5 5v86H333V45q0-5 5-5Z" fill="#dba774" stroke-width="3"/>
+   <path d="M346 49h216v74H346Z" fill="#3e6656" stroke-width="2.4"/>
+   <path d="M362 70q20-14 36 0t36-2m-68 24q30-7 52-1m30 8q16-27 36-6 8 9-5 15-15 5-14-9m33-15 24 3m-20 12 17 2" fill="none" stroke="#eaf0fa" stroke-width="2.2" opacity=".85"/>
+   <path d="M329 131h250v7H329Z" fill="#f1bc84" stroke-width="2.4"/>
+   <path d="M352 131v-5h14v5m150 0v-4h9v4" fill="#fff7e5" stroke-width="1.6"/>
+  </g>
+  <g transform="translate(0 17)">
+  <path d="M-41 402c77 5 101-49 158-45 37 2 52-31 106-28 30 2 53-14 91-7 20 4 23 19 54 18 27-1 51 7 59 17 12 15-35 30-71 33-40 4-32 26-72 36-60 15-54 34-98 58-22 12-30 13-56 23H-41Z" fill="#ec9e78" stroke="#514167" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M-20 422c76-4 104-43 154-43 44 0 52-31 104-31 27 0 56-15 79-8 17 5 30 19 56 16 15-2 29 1 26 7-3 8-35 10-59 17-44 12-40 26-74 33-54 10-54 33-91 55-32 19-48 23-92 37H-20Z" fill="#e6765b"/>
+  <path d="M-3 462q63-17 100-46t78-26m73-13q19-14 60-18m-171 111q35-19 58-44" fill="none" stroke="#ffcd80" stroke-width="6" stroke-linecap="round"/>
+  <path d="M38 464l25-14m212-49 21-7" fill="none" stroke="#fff1bf" stroke-width="4" stroke-linecap="round"/>
+  <path d="M189 366q5-17 12-13 5 4-3 13m116 23q8-13 13-9 3 4-4 10" fill="none" stroke="#994759" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g stroke-linecap="round" stroke-linejoin="round">
+   <path d="M128 183l-1 147m154-147 6 138m-84-111-2 131m125-139 10 115" fill="none" stroke="#514167" stroke-width="6"/>
+   <path d="M133 190l69 27 125-25v29l-124 25-70-28z" fill="#dba774" stroke="#514167" stroke-width="3"/>
+   <path d="M111 183l71-24 150 24 8 11-135 34-94-32z" fill="#f1bc84" stroke="#514167" stroke-width="4"/>
+   <path d="M113 183l91 30 134-29M149 183l45 14" fill="none" stroke="#fff1cc" stroke-width="4"/>
+  </g>
+ </g></defs><use href="#bbFloorCoverRoom"/>
+</svg><svg class="bb-floor-cover-phone" viewBox="0 130 510 370" preserveAspectRatio="none" aria-hidden="true"><use href="#bbFloorCoverRoom"/></svg>

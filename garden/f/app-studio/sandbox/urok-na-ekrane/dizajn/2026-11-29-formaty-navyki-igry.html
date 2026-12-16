@@ -1,0 +1,99 @@
+<!doctype html><html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Форматы, навыки, игры</title>
+<style>
+:root{--border:#c9c6bd;--text-secondary:#5f5e5a;--text-muted:#9a988f;--text-success:#2f7a3b;--text-warning:#c46a12;--bg-danger:#fbe3df;--bg-neutral:#efede6}
+body{font-family:-apple-system,system-ui,sans-serif;margin:24px 16px;color:#222;background:#fff;max-width:1100px}
+h1{font-size:18px}h2.t{font-size:15px;margin-top:32px}.sr-only{position:absolute;left:-9999px}p.s{font-size:13px;color:#5f5e5a}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<h1>Форматы материала учителя → навык ученика → игры funclass.games</h1>
+<p class="s">Таблицы из сессии главной (29.11, разбор «карты входов»), как были показаны автору; не перерисованы. Подробности — <code>dizajn/2026-11-29-karta-vhodov.md</code>.</p>
+<h2 class="t">1 · Какой должна быть: формат → глагол ученика (навык) → игры</h2>
+<h2 class="sr-only">Идеальная матрица: какие форматы материала от учителя должна принимать каждая игра funclass.games, с глаголом действия ученика у каждого формата.</h2>
+<style>
+.mx{border-collapse:collapse;font-size:12px;width:100%}
+.mx th,.mx td{border:0.5px solid var(--border);padding:4px 3px;text-align:center}
+.mx td.n{text-align:left;white-space:nowrap;padding-left:6px}
+.mx th.f{font-weight:500;vertical-align:bottom;line-height:1.25}
+.mx th.v{font-weight:400;color:var(--text-secondary);font-style:italic}
+.mx .pr{background:var(--bg-danger)}
+.mx tr.g td{background:var(--bg-neutral);text-align:left;font-weight:500;padding-left:6px}
+.h{color:var(--text-success);font-size:14px}.a{color:var(--text-warning);font-size:14px}
+.lg{font-size:12px;color:var(--text-secondary);margin-top:8px;display:flex;gap:16px;flex-wrap:wrap}
+</style>
+<div id="ix"></div>
+<div class="lg"><span><b class="h">●</b> есть сейчас</span><span><b class="a">●</b> добавить</span><span>каждая ● = свои строки + ✨ по теме + готовые наборы</span><span><span style="background:var(--bg-danger);padding:0 6px">&nbsp;</span> ученик говорит своё</span></div>
+<script>{
+const F=[['Слова','назвать'],['Пары В↔О','вспомнить'],['Открытые вопросы','рассуждать'],['Утверждения','занять позицию'],['Категории','придумать'],['Выбор A–D','проверить'],['Команды','сделать'],['Ситуации, роли','разыграть'],['Картинки','описать'],['Порядок','упорядочить'],['Текст','доказать'],['Имена','вызвать']];
+const P=[2,3,4,7];
+const R=[['g','Своя страница'],
+['Бинго-знакомство',{3:'h',2:'a'}],
+['Classroom Bingo',{0:'h',1:'h',8:'a'}],
+['Jeopardy',{1:'h',5:'a'}],
+['5 Review Games',{1:'h',5:'a'}],
+['Escape Room',{1:'h',5:'a',9:'a'}],
+['Morning Meeting',{2:'h',6:'a',11:'h'}],
+['g','Только на главной'],
+['Hot seat',{0:'h'}],
+['Charades',{0:'h',7:'a'}],
+['Pictionary',{0:'h'}],
+['Scattergories',{4:'a'}],
+['Would you rather',{3:'a',2:'a'}],
+['Four corners',{5:'a',3:'a'}],
+['g','Разминки'],
+['Simon says и др.',{6:'a'}],
+['This or that, Stand up if',{3:'a'}],
+['Story chain, Rose and thorn',{2:'a'}],
+['Line up (новая?)',{9:'a'}],
+['g','Пусто — будущие игры'],
+['Найди доказательство в тексте',{10:'a'}]];
+let h='<table class="mx"><tr><th></th>'+F.map((f,i)=>'<th class="f'+(P.includes(i)?' pr':'')+'">'+f[0]+'</th>').join('')+'</tr><tr><th></th>'+F.map((f,i)=>'<th class="v'+(P.includes(i)?' pr':'')+'">'+f[1]+'</th>').join('')+'</tr>';
+R.forEach(r=>{if(r[0]==='g'){h+='<tr class="g"><td colspan="13">'+r[1]+'</td></tr>';return}
+h+='<tr><td class="n">'+r[0]+'</td>'+F.map((f,i)=>{const v=r[1][i];return '<td class="'+(P.includes(i)?'pr':'')+'">'+(v?'<b class="'+v+'">●</b>':'')+'</td>'}).join('')+'</tr>'});
+document.getElementById('ix').innerHTML=h+'</table>';
+}</script>
+<h2 class="t">2 · Как есть сейчас: какие форматы принимает каждая игра</h2>
+<h2 class="sr-only">Матрица: какие форматы материала от учителя принимает каждая игра funclass.games сейчас.</h2>
+<style>
+.mx{border-collapse:collapse;font-size:12px;width:100%}
+.mx th,.mx td{border:0.5px solid var(--border);padding:4px 3px;text-align:center}
+.mx td.n{text-align:left;white-space:nowrap;padding-left:6px}
+.mx th.f{font-weight:400;color:var(--text-secondary);vertical-align:bottom;line-height:1.25}
+.mx .pr{background:var(--bg-danger)}
+.mx tr.g td{background:var(--bg-neutral);text-align:left;font-weight:500;padding-left:6px}
+.y{color:var(--text-success);font-weight:500}.o{color:var(--text-muted)}
+.lg{font-size:12px;color:var(--text-secondary);margin-top:8px;display:flex;gap:16px;flex-wrap:wrap}
+</style>
+<div id="mxw"></div>
+<div class="lg"><span><b class="y">●</b> учитель вводит сам</span><span><b class="y">✨</b> ИИ по теме</span><span><b class="o">○</b> только готовое, менять нельзя</span><span><span style="background:var(--bg-danger);padding:0 6px">&nbsp;</span> производство речи: ученик говорит своё</span></div>
+<script>{
+const F=['Слова','Пары: вопрос↔ответ','Открытые вопросы','Утверждения / это или то','Категории','Выбор A–D','Команды, движения','Ситуации, роли','Текст','Картинки','Имена учеников','Тема для ✨'];
+const P=[2,3,4,7];
+const R=[
+['g','Своя страница'],
+['Бинго-знакомство',{3:'●'}],
+['Classroom Bingo',{0:'●',1:'●',9:'○',11:'✨'}],
+['Jeopardy',{1:'●'}],
+['5 Review Games',{1:'●',11:'✨'}],
+['Escape Room',{1:'●',5:'○',11:'✨'}],
+['Morning Meeting',{2:'○',10:'●',11:'✨'}],
+['Шумомер',{}],
+['g','Только на главной'],
+['Hot seat',{0:'●',11:'✨'}],
+['Charades',{0:'●',11:'✨'}],
+['Pictionary',{0:'●',11:'✨'}],
+['Scattergories',{4:'○'}],
+['Would you rather',{3:'○'}],
+['Four corners',{5:'○'}],
+['g','Разминки (61)'],
+['33 — только движение',{}],
+['20 — Simon says и др.',{6:'○'}],
+['3 — This or that и др.',{3:'○'}],
+['2 — Story chain и др.',{2:'○'}],
+['3 — слова и числа',{0:'○'}]];
+let h='<table class="mx"><tr><th></th>'+F.map((f,i)=>'<th class="f'+(P.includes(i)?' pr':'')+'">'+f+'</th>').join('')+'</tr>';
+R.forEach(r=>{if(r[0]==='g'){h+='<tr class="g"><td colspan="13">'+r[1]+'</td></tr>';return}
+h+='<tr><td class="n">'+r[0]+'</td>'+F.map((f,i)=>{const v=r[1][i]||'';return '<td class="'+(P.includes(i)?'pr ':'')+(v==='○'?'o':'y')+'">'+v+'</td>'}).join('')+'</tr>'});
+document.getElementById('mxw').innerHTML=h+'</table>';
+}</script>
+</body></html>

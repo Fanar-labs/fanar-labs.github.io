@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>How a fact becomes a legend — v1</title>
+<style>html,body{margin:0;background:#14161c;overflow:hidden}canvas{display:block}</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><canvas id="c" width="700" height="500"></canvas>
+<script>
+(function(){
+const W=700,H=500,TOP=24,BOT=452,N=24,R=26,EVT=80;
+const NAMES=["Tam","Mira","Oskar","Lena","Bram","Ida","Karl","Nora","Pavel","Edda","Jory","Sima","Hugo","Vera","Finn","Alma","Ruth","Dov","Cleo","Egon","Tess","Lars","Yara","Milo"];
+const PLACES=[{n:"well",x:170,y:170},{n:"market",x:480,y:140},{n:"tavern",x:350,y:300},{n:"mill",x:120,y:370},{n:"field",x:580,y:360}];
+const K={embellish:0.4,lying:0.1,memory:0.3,forget:0.2,chatter:0.5}; // knobs; survive reset
+let rng,ag,orig,spot,log,flags,stat,order;
+const cv=document.getElementById("c"),ctx=cv.getContext("2d");
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+const g=()=>rng()+rng()-1;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function say(t){log.push({takt:M.takt,tekst:t});}
+function drift(v){return clamp((Math.abs(v.drama-orig.drama)+Math.min(1,Math.abs(v.n-orig.n)/6)+(v.who!==orig.who?1:0))/3,0,1);}
+function story(v){const n=Math.round(v.n);return NAMES[v.who]+" drove off "+n+(n===1?" wolf":" wolves");}
+
+function newGoal(a){
+  const p=rng()<0.35?a.home:(rng()*PLACES.length|0);
+  const P=PLACES[p],ang=rng()*6.283,rr=Math.sqrt(rng())*40;
+  a.tx=clamp(P.x+Math.cos(ang)*rr,14,W-14);a.ty=clamp(P.y+Math.sin(ang)*rr,TOP+14,BOT-14);
+}
+function reset(sid){
+  rng=mulberry32(sid>>>0);M.takt=0;log=M.sobytiya=[];orig=null;spot=null;
+  flags={};stat={tell:0,lies:0};M.vybrano=null;
+  ag=[];
+  for(let i=0;i<N;i++){
+    const a={id:i,x:20+rng()*(W-40),y:TOP+20+rng()*(BOT-TOP-40),home:i%PLACES.length,
+      wait:(rng()*60)|0,talk:0,cd:0,partner:-1,know:null,wit:false,tx:0,ty:0};
+    newGoal(a);ag.push(a);
+  }
+  order=ag.map((_,i)=>i);
+}
+function witness(){
+  // the event happens where one townsperson stands; those nearby see it as it was
+  const h=ag[(rng()*N)|0];
+  orig={who:h.id,n:1,drama:0.2};spot={x:h.x,y:h.y};
+  const d=ag.map(a=>({a,d:Math.hypot(a.x-h.x,a.y-h.y)})).sort((p,q)=>p.d-q.d);
+  let k=0;
+  for(const o of d){ if(o.d<70||k<3){o.a.know={who:orig.who,n:1,drama:0.2,hops:0,from:-1};o.a.wit=true;o.a.talk=40;k++;} }
+  say(NAMES[h.id]+" drove off a wolf at the "+nearestPlace(h)+". "+k+" people saw it.");
+}
+function nearestPlace(a){let b=PLACES[0],bd=1e9;for(const p of PLACES){const d=Math.hypot(a.x-p.x,a.y-p.y);if(d<bd){bd=d;b=p;}}return b.n;}
+function knowers(){let c=0;for(const a of ag)if(a.know)c++;return c;}
+
+// teller's reading of the tale (not the fact): honest slip, embellishment, boasting
+function retell(t,v){
+  const w={who:v.who,n:v.n,drama:v.drama,hops:v.hops+1,from:t.id};
+  w.n=Math.max(1,w.n+g()*K.memory*0.6);
+  if(rng()<K.embellish){const r=rng();w.n=w.n*(1+0.35*r)+0.4*r;w.drama=Math.min(1,w.drama+0.15*r);}
+  if(rng()<K.lying&&w.who!==t.id){w.who=t.id;w.drama=Math.min(1,w.drama+0.2);stat.lies++;
+    if(!flags.boast){flags.boast=1;say(NAMES[t.id]+" tells it as their own deed — the first lie.");}}
+  return w;
+}
+function hear(b,w,t){
+  stat.tell++;
+  if(!flags.first){flags.first=1;say(NAMES[t.id]+" retells the tale to "+NAMES[b.id]+" — it leaves the witnesses.");}
+  let fresh=!b.know;
+  if(fresh||rng()<0.3){b.know=w;}
+  const n=Math.round(w.n);
+  if(n>=2&&!flags.n2){flags.n2=1;say("The first retelling with 2+ wolves: "+story(w)+".");}
+  if(n>=3&&!flags.n3){flags.n3=1;say("A pack of 3 now: "+NAMES[b.id]+" has heard that "+story(w)+".");}
+  if(n>=6&&!flags.n6){flags.n6=1;say("The wolf became a horde: "+story(w)+".");}
+  if(w.who!==orig.who&&!flags.swap){flags.swap=1;say("The hero changed: "+NAMES[b.id]+" now thinks "+NAMES[w.who]+" did it.");}
+  if(fresh){const k=knowers();
+    for(const q of [6,12,24]) if(k>=q&&!flags["k"+q]){flags["k"+q]=1;say(q===24?"Everyone in town has heard a version.":k+" people know a version.");}}
+}
+const pTell=v=>0.2+0.7*v.drama; // a more dramatic tale is more worth telling
+
+function step(){
+  M.takt++;
+  if(M.takt===EVT)witness();
+  // shuffle order each tick so no one always goes first
+  for(let i=N-1;i>0;i--){const j=(rng()*(i+1))|0;const t=order[i];order[i]=order[j];order[j]=t;}
+  for(const a of ag){
+    if(a.cd>0)a.cd--;
+    if(a.talk>0){a.talk--;if(a.talk===0)a.partner=-1;}
+    else if(a.wait>0){a.wait--;if(a.wait===0)newGoal(a);}
+    else{
+      const dx=a.tx-a.x,dy=a.ty-a.y,d=Math.hypot(dx,dy);
+      if(d<3)a.wait=40+((rng()*120)|0);
+      else{a.x+=dx/d*1.1;a.y+=dy/d*1.1;}
+    }
+    if(a.know){
+      if(rng()<K.memory*0.002){a.know={...a.know,n:Math.max(1,a.know.n+g()*1.2),drama:clamp(a.know.drama+g()*0.1,0,1)};}
+      if(rng()<K.memory*0.0003){a.know={...a.know,who:(rng()*N)|0};}
+      if(rng()<K.forget*0.0004){a.know=null;
+        if(!flags.forgot){flags.forgot=1;say(NAMES[a.id]+" has forgotten the tale.");}
+        if(M.takt>EVT&&knowers()===0&&!flags.dead){flags.dead=1;say("Nobody remembers the wolf any more. The tale is dead.");}}
+    }
+  }
+  // meetings
+  const pc=0.05+K.chatter*0.4;
+  for(let ii=0;ii<N;ii++){const a=ag[order[ii]];if(a.cd>0)continue;
+    for(let jj=ii+1;jj<N;jj++){const b=ag[order[jj]];if(b.cd>0||a.cd>0)continue;
+      if(Math.abs(a.x-b.x)>R||Math.abs(a.y-b.y)>R)continue;
+      if(Math.hypot(a.x-b.x,a.y-b.y)>R||rng()>pc)continue;
+      a.talk=b.talk=25;a.cd=b.cd=90;a.partner=b.id;b.partner=a.id;
+      const va=a.know,vb=b.know; // snapshots: both speak at once
+      if(va&&rng()<pTell(va))hear(b,retell(a,va),a);
+      if(vb&&rng()<pTell(vb))hear(a,retell(b,vb),b);
+    }
+  }
+}
+
+function hue(v){return "hsl("+Math.round(120*(1-Math.min(1,drift(v)*1.6)))+",75%,50%)";}
+function draw(){
+  ctx.fillStyle="#1b1f27";ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#222833";ctx.fillRect(0,TOP,W,BOT-TOP);
+  ctx.font="11px sans-serif";ctx.textAlign="center";
+  for(const p of PLACES){
+    ctx.fillStyle="#2c3544";ctx.beginPath();ctx.arc(p.x,p.y,48,0,6.283);ctx.fill();
+    ctx.fillStyle="#56627a";ctx.fillText(p.n,p.x,p.y+3);
+  }
+  if(spot){ctx.strokeStyle="#e6c94a";ctx.lineWidth=2;const s=spot;
+    ctx.beginPath();ctx.moveTo(s.x-7,s.y-7);ctx.lineTo(s.x+7,s.y+7);ctx.moveTo(s.x+7,s.y-7);ctx.lineTo(s.x-7,s.y+7);ctx.stroke();}
+  ctx.lineWidth=1.5;ctx.strokeStyle="#aab";
+  for(const a of ag){ if(a.partner>a.id&&a.talk>0){const b=ag[a.partner];ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke();} }
+  for(const a of ag){
+    ctx.fillStyle=a.know?hue(a.know):"#6a7080";
+    ctx.beginPath();ctx.arc(a.x,a.y,8,0,6.283);ctx.fill();
+    if(orig&&a.id===orig.who){ctx.strokeStyle="#e6c94a";ctx.lineWidth=2;ctx.beginPath();ctx.arc(a.x,a.y,11,0,6.283);ctx.stroke();}
+    if(M.vybrano===a.id){ctx.strokeStyle="#fff";ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(a.x,a.y,14,0,6.283);ctx.stroke();}
+    if(a.know){
+      ctx.fillStyle="#fff";ctx.font="bold 11px sans-serif";ctx.fillText(String(Math.round(a.know.n)),a.x,a.y-12);
+      if(a.know.who!==orig.who){ctx.fillStyle="#f6a";ctx.fillText("!",a.x+10,a.y-8);}
+    }
+    if(M.vybrano===a.id){ctx.fillStyle="#cde";ctx.font="11px sans-serif";ctx.fillText(NAMES[a.id],a.x,a.y+23);}
+  }
+  ctx.textAlign="left";ctx.font="11px sans-serif";ctx.fillStyle="#d8dde8";
+  ctx.fillText("Watch one wolf tale spread: grey = never heard, green = true, red = distorted. Number = wolves told. Click a person.",8,16);
+  // bottom: truth vs. what the town says
+  ctx.fillStyle="#171a21";ctx.fillRect(0,BOT,W,H-BOT);
+  ctx.font="12px sans-serif";
+  if(!orig){ctx.fillStyle="#9aa";ctx.fillText("Waiting for something to happen…",8,BOT+20);return;}
+  ctx.fillStyle="#e6c94a";ctx.fillText("TRUTH: "+story(orig)+"   (gold ring = the real hero, X = the place)",8,BOT+18);
+  const k=ag.filter(a=>a.know);
+  if(!k.length){ctx.fillStyle="#9aa";ctx.fillText("TOWN SAYS: nothing — nobody remembers.",8,BOT+36);return;}
+  const cnt={};let best=null,bc=0,sn=0;
+  for(const a of k){cnt[a.know.who]=(cnt[a.know.who]||0)+1;sn+=a.know.n;}
+  for(const w in cnt)if(cnt[w]>bc){bc=cnt[w];best=+w;}
+  ctx.fillStyle="#f0b8a0";
+  ctx.fillText("TOWN SAYS: "+NAMES[best]+" drove off ~"+Math.round(sn/k.length)+" wolves   ("+k.length+" of "+N+" know it)",8,BOT+36);
+}
+
+function izmery(){
+  const k=ag.filter(a=>a.know);
+  if(!orig)return [{id:"know",nazv:"people who know the tale",znach:0},{id:"drift",nazv:"mean drift from truth (0–1)",znach:0},
+    {id:"wolves",nazv:"wolves in the average telling (truth 1)",znach:1},{id:"hero",nazv:"% crediting the true hero",znach:0},{id:"versions",nazv:"different versions alive",znach:0}];
+  const n=k.length||1;
+  let d=0,s=0,h=0;const vs={};
+  for(const a of k){d+=drift(a.know);s+=a.know.n;if(a.know.who===orig.who)h++;vs[Math.round(a.know.n)+"/"+a.know.who]=1;}
+  const r=x=>Math.round(x*100)/100;
+  return [
+    {id:"know",nazv:"people who know the tale",znach:k.length},
+    {id:"drift",nazv:"mean drift from truth (0–1)",znach:k.length?r(d/n):0},
+    {id:"wolves",nazv:"wolves in the average telling (truth 1)",znach:k.length?r(s/n):1},
+    {id:"hero",nazv:"% crediting the true hero",znach:k.length?Math.round(100*h/n):0},
+    {id:"versions",nazv:"different versions alive",znach:Object.keys(vs).length}
+  ];
+}
+function pokazat(id){
+  const a=ag[id];if(!a)return null;
+  if(!a.know)return {imya:NAMES[id],stroki:[orig&&a.id===orig.who?"the real hero — has forgotten it":"has not heard the tale",orig?"truth: "+story(orig):"nothing has happened yet"]};
+  const v=a.know;
+  return {imya:NAMES[id],stroki:["tells: "+story(v),"drama "+v.drama.toFixed(2)+" (truth "+orig.drama.toFixed(2)+")","drift from truth "+drift(v).toFixed(2),
+    a.wit?"saw it with own eyes (memory may have slipped)":"heard it from "+NAMES[v.from]+", retold "+v.hops+" time(s) on the way",
+    "truth: "+story(orig)]};
+}
+
+const M=window.MIR={
+  tps:30,dlina:4000,takt:0,
+  ruchki:[
+    {id:"embellish",nazv:"tale's appeal: embellishing",min:0,max:1,shag:0.05,znach:K.embellish},
+    {id:"lying",nazv:"lying (boasting) per retelling",min:0,max:1,shag:0.05,znach:K.lying},
+    {id:"memory",nazv:"memory slips",min:0,max:1,shag:0.05,znach:K.memory},
+    {id:"forget",nazv:"forgetting",min:0,max:1,shag:0.05,znach:K.forget},
+    {id:"chatter",nazv:"chattiness when meeting",min:0,max:1,shag:0.05,znach:K.chatter}
+  ],
+  ustanovit(id,v){K[id]=v;const r=M.ruchki.find(x=>x.id===id);if(r)r.znach=v;},
+  sbros:reset,shag:step,risovat:draw,izmery,sobytiya:[],vybrano:null,pokazat
+};
+cv.addEventListener("click",e=>{
+  const r=cv.getBoundingClientRect();
+  const x=(e.clientX-r.left)*cv.width/r.width,y=(e.clientY-r.top)*cv.height/r.height;
+  let b=null,bd=16;
+  for(const a of ag){const d=Math.hypot(a.x-x,a.y-y);if(d<bd){bd=d;b=a.id;}}
+  M.vybrano=b;if(window.parent===window)draw();
+});
+reset(1);
+if(window.parent===window){
+  let last=performance.now(),acc=0;
+  (function loop(t){acc+=(t-last)/1000*M.tps;last=t;let c=0;while(acc>=1&&c<10){step();acc--;c++;}if(acc>10)acc=0;draw();requestAnimationFrame(loop);})(last);
+} else draw();
+})();
+</script></body></html>

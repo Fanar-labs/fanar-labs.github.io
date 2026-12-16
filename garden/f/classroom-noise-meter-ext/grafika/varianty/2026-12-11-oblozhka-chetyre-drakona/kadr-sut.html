@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- kadr-sut — суть шумомера: тихо и шумно, вариант А автора 2.12 — крупный план двух котят (настоящий рисунок, увеличен; канон 3.1
+     разрешает увеличить элемент интерфейса), под ним маленькая вся сцена со шкалой и рамкой «вот откуда».
+     Предыдущий шаг (вся сцена, рамки и метки) — varianty/2026-12-02-sut-vsya-scena/.
+     Сырые кадры: syroe/5-{tiho,shumno}-kotyata.png (1740×750) и syroe/5-{tiho,shumno}-ves-ekran.png (1800×1800). 1280×800
+     1.2.0 (9.12, сцены Тбилиси): крупно — картинка сцены syroe/5-{tiho,shumno}-pic.png (2048×1152 = сцена 320×180), вырез x 21…298, y 50…160;
+     маленькая — весь экран 1280×800 (syroe/5-*-ves-ekran.png, 2560×1600), рамка — тот же вырез на экране. Набор 1.1.0 — varianty/2026-12-09-nabor-1.1.0/
+     9.12, слово автора «давай дракончика»: на обложке дракон (по умолчанию в расширении — тоже он). Вырез — вся ширина сцены, y 4…162,
+     чтобы вошла реплика «Quiet, please.»; по бокам поле цвета сцены. Котята — varianty/2026-12-09-oblozhka-kotyata/ -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><link rel="stylesheet" href="obshchee.css">
+<style>
+  body{width:1280px;height:800px;position:relative}
+  .cap{position:absolute;left:0;right:0;top:34px;text-align:center;font-size:50px}
+  .half{position:absolute;top:156px;width:580px;height:472px;border-radius:20px;background:#f3ead9;box-sizing:border-box;overflow:visible}
+  .l{left:45px}.r{left:655px}
+  .tag{position:absolute;top:-24px;left:50%;transform:translateX(-50%);padding:8px 26px;border-radius:99px;font-size:28px;font-weight:800;color:#fff;white-space:nowrap}
+  .l .tag{background:var(--ok)}.r .tag{background:var(--d)}
+  .box{position:absolute;overflow:hidden}
+  /* крупно: сцена 320×180, видно y 4…162 (158 единиц) в 221 px — 1,3987 px на единицу, по ширине 448 px по центру */
+  .zoom{left:12px;top:40px;width:556px;height:221px;background:#f3ead9}.zoom img{position:absolute;width:448px;height:252px;left:54px;top:-6px}
+  .zoom i{position:absolute;left:484px;top:102px;width:20px;height:16px;background:#f3ead9}   /* метка шкалы «Partner voices», попавшая в кадр картинки */
+  /* весь экран 1280×800 в 0,21875 (280×175), сверху и снизу срезано по 3,5 px */
+  .mini{left:150px;top:288px;width:280px;height:168px;border-radius:8px;box-shadow:0 0 0 1px rgba(15,56,45,.15)}
+  .mini img{position:absolute;width:280px;height:175px;left:0;top:-3.5px}
+  /* тот же вырез на экране: картинка 128,122.7 · 1024×576 (3,2 px на единицу) → x 128…1152, y 135…641 → в 0,21875 */
+  .mark{position:absolute;left:175px;top:311px;width:230px;height:117px;border:3px solid;border-radius:8px;box-sizing:border-box}
+  .l .mark{border-color:var(--ok)}.r .mark{border-color:var(--d)}
+  .lab{position:absolute;top:664px;width:580px;text-align:center;font-size:34px;font-weight:700}
+  .lab{font-family:'Bricolage Grotesque',system-ui,sans-serif}.lab.l{color:var(--ok)}.lab.r{color:var(--d)}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+  <div class="cap">A quiet class <em>keeps the dragon asleep</em></div>
+  <div class="half l shot"><div class="tag">Quiet</div>
+    <div class="box zoom"><img src="syroe/5-tiho-pic.png"><i></i></div>
+    <div class="box mini"><img src="syroe/5-tiho-ves-ekran.png"></div><div class="mark"></div></div>
+  <div class="half r shot"><div class="tag">Too loud</div>
+    <div class="box zoom"><img src="syroe/5-shumno-pic.png"><i></i></div>
+    <div class="box mini"><img src="syroe/5-shumno-ves-ekran.png"></div><div class="mark"></div></div>
+  <div class="lab l">The dragon sleeps, the jar fills</div>
+  <div class="lab r">The dragon wakes up</div>
+</body></html>

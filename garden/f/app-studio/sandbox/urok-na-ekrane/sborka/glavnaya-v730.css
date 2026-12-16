@@ -1,0 +1,18 @@
+/* ── v7.30 (02.12): the file button and the mark — after Morning Meeting 2.22 (the author, 02.12: «очень нравится вот эта вот белая кнопка
+   PowerPoint 5 Slides и стрелочка вниз… именно в таком формате я хочу и ее размер, и содержимое»; о знаке: «черный лаконичный вариант»;
+   measures — dizajn/2026-12-02-knopka-fajla.md). The button stays in the head of the sheet: here the file is the lines of the sheet, and
+   the bottom row of the board already holds the game, its modes and Play (on 375 it is full). ── */
+.bsheet .sdone.s27pp{background:#fff;border:1.5px solid rgba(22,32,28,.16);color:#16201c;border-radius:99px;padding:8px 13px;
+  font:700 13px/1 var(--f-text,Inter,Arial,sans-serif);white-space:nowrap}
+.bsheet .sdone.s27pp:hover{background:#fff;color:#16201c;border-color:#16201c}
+.bsheet .s25 .s27pp{padding-inline:13px}
+/* the white button is wider (178 px with «9 slides» against 168): the head row gives up 2 px of gap and 2 px of padding on Save and My sets,
+   so «‹ Other games» stays on the row at 1512 even with «34 slides» */
+.bsheet .s25{gap:4px}
+.bsheet .s25 .sdone:not(.s27pp):not(.s25bk){padding-inline:8px}
+.bsheet .sdone.s27pp:disabled:hover{border-color:rgba(22,32,28,.16)}
+/* the mark on the board (and beside it, in the rail): black text, no tile */
+.v7 .board .top>.railmark .tile,.v7 .rail .railmark .tile{display:none}
+.v7 .board .top>.railmark,.v7 .rail .railmark{font:800 15px/1 Lexend,var(--f-text,Inter,Arial,sans-serif);gap:0}
+.v7 .board .top>.railmark small,.v7 .rail .railmark small{font:600 15px/1 Lexend,var(--f-text,Inter,Arial,sans-serif);color:inherit;opacity:.55}
+.v7 .board.light .top>.railmark,.v7 .rail .railmark{color:#16201c}

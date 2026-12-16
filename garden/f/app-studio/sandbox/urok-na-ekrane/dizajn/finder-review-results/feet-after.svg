@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title desc">
+<title id="title">Stinky Feet: a stinky sock costs 10 points</title><desc id="desc">Sock 7 reveals minus ten, taking Team 1 from 30 to 20.</desc>
+<defs><pattern id="wall" width="150" height="90" patternUnits="userSpaceOnUse"><path d="M0 1h150M40 0v45M0 46h150m-37 0v44" fill="none" stroke="#203130" stroke-opacity=".085" stroke-width="1.5"/></pattern><clipPath id="sockclip"><path d="M16 2h46v56q0 9 10 15l11 6q15 10 7 22-9 15-27 8L20 91q-18-8-14-23l10-26z"/></clipPath>
+<g id="sockshape"><path d="M16 2h46v56q0 9 10 15l11 6q15 10 7 22-9 15-27 8L20 91q-18-8-14-23l10-26z" stroke="#22232a" stroke-width="4.3" stroke-linejoin="round"/><g clip-path="url(#sockclip)"><path d="M11 0h55v21H11zM13 32h55v8H13zm-3 17h59v7H10z" fill="#fff8e8" stroke="#22232a" stroke-width="2.1"/><path d="M76 76q-13 8-13 32l29 9 13-24z" fill="#fff8e8" stroke="#22232a" stroke-width="2.5"/></g></g></defs>
+<path fill="#bce3d1" d="M0 0h600v420H0z"/><path fill="url(#wall)" d="M0 0h600v420H0z"/>
+<path d="M-18 281q36 30 69 8 14-9 12-18-5-11-14-3m444-163q44-22 70 3 8 10 2 19-8 9-15 2" fill="none" stroke="#fff8e8" stroke-width="5" stroke-linecap="round"/>
+<path d="m68 127 4-14 8 12 14-4-6 12 10 10-15 0-7 12-4-13-12-6zM514 280l4-14 8 11 14-3-6 12 10 10-15 0-7 12-4-13-12-6z" fill="#f07a43" stroke="#22232a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M112 72 502 89l-11 204-387-7z" fill="#22232a"/>
+<path d="M104 60 490 77l-11 204-387-7z" fill="#fff8e8" stroke="#22232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="m114 104 358 13m-356 139 344 7" fill="none" stroke="#22232a" stroke-opacity=".16" stroke-width="2"/>
+<text x="292" y="98" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="800" font-size="17" letter-spacing="2.5">TEAM 1 PICKED SOCK 7</text>
+<g transform="translate(135 137) rotate(10 45 55)"><use href="#sockshape" fill="#f07a43"/><text x="40" y="77" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="850" font-size="25">6</text></g>
+<g transform="translate(246 124) rotate(-13 45 55)">
+<path d="m43-12 8 17 22-18 1 25 30-3-15 24 23 12-17 14 17 20-29 5 3 27-24-10-12 24-18-18-22 12 3-24-27-4 15-23-17-13 21-12-4-28 23 11z" fill="#f6a3c2" stroke="#22232a" stroke-width="3.6" stroke-linejoin="round"/>
+<use href="#sockshape" fill="#d8508a"/><text x="40" y="77" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="850" font-size="25">7</text>
+</g>
+<g transform="translate(365 147) rotate(6 45 55)"><use href="#sockshape" fill="#f07a43"/><text x="40" y="77" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="850" font-size="25">8</text></g>
+<path d="M344 141q15-14 9-27t7-19m4 52q18-11 12-22t7-17" fill="none" stroke="#22232a" stroke-width="3.7" stroke-linecap="round"/><g transform="translate(301 243) rotate(7)"><path d="m-52-13 120-4 3 33-120 4z" fill="#f07a43" stroke="#22232a" stroke-width="3" stroke-linejoin="round"/><text x="9" y="9" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="900" font-size="19">STINKY! −10</text></g>
+<path d="m201 299 210 10-5 71-210-3z" fill="#22232a"/><path d="m194 292 209 9-5 71-209-3z" fill="#fff8e8" stroke="#22232a" stroke-width="4.8" stroke-linejoin="round"/>
+<text x="237" y="336" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="800" font-size="14" letter-spacing="1">TEAM 1</text>
+<text x="291" y="345" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="800" font-size="24">30</text><path d="m274 345 33-16m8 9h18l-5-5m5 5-5 5" fill="none" stroke="#d8508a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><text x="365" y="351" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="900" font-size="34">20</text>
+</svg>

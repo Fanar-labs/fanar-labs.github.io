@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Стенд боковой панели</title>
+<style>html,body{margin:0;height:100%;background:#fffdf8}</style>
+<script>
+/* Стенд боковой панели: подставной chrome — вкладка с маркером (content.js) отвечает как настоящая: hello, выделение, whole page.
+   Проверяет мост sidepanel.js ↔ панель без настоящего Chrome (боковую панель во встроенном браузере не открыть).
+   Маркер на странице (27.09, баг «две закладки вместо трёх»): ?nomarker=1 — маркера нет с самого начала (PDF, служебная страница) ·
+   ?race=1 — гонка открытия: панель стучится раньше, чем маркер встал, «reconnect» от фона приходит, пока мёртвое соединение ещё открыто ·
+   __page.close() + __marker(false) — учитель ушёл на другую страницу (маркер умер) · __marker(true) — нажал иконку (маркер встал, reconnect) ·
+   &old=1 — sidepanel.js до починки (variants/2026-09-27-do-budilnika-sidepanel.js) ·
+   ?shot=deny — снимок вкладки Chrome не дал (28.09) · ?blind=pdf|docs (28.09) — маркер встал, но слеп (встроенный просмотр PDF, Google Docs): hello с blind — закладка Marker учит «скопируйте и вставьте». */
+window.__log = [];
+// ?nodl=1 (28.09) — выгрузки не скачивают файлы на машину: щелчок по ссылке-загрузке пишется в журнал (проверка «Rate us» после скачиваний)
+if (/[?&]nodl=1/.test(location.search)) (function (click) {
+  HTMLAnchorElement.prototype.click = function () { if (this.download) { window.__log.push('download ' + this.download); return; } return click.call(this); };
+})(HTMLAnchorElement.prototype.click);
+(function () {
+  var store = {}, Q = location.search, markerUp = !/[?&](nomarker|race)=1/.test(Q);
+  /* ?win=1 (09.10, 1.0.3: панель одна на окно) — адрес без ?tab=: панель спрашивает активную вкладку (5, окно 1) и слушает смену вкладок.
+     __switch(id) — учитель перешёл на вкладку id · __up(id, true|false) — маркер на вкладке id стоит или нет (по умолчанию стоит только на 5) ·
+     __pages[id].send(m) — сообщение со страницы вкладки id. Журнал: «to page <id>: …» */
+  var WIN = /[?&]win=1/.test(Q), upTabs = { 5: markerUp }, onAct = ev(), onRem = ev(), onUpd = ev();
+  window.__switch = function (id) { window.__log.push('switch ' + id); onAct.fire({ tabId: id, windowId: 1 }); };
+  window.__up = function (id, v) { upTabs[id] = v; };
+  function ev() { var ls = []; return { addListener: function (f) { ls.push(f); }, fire: function (a) { ls.forEach(function (f) { try { f(a); } catch (e) { window.__log.push('listener error: ' + e.message); } }); }, n: function () { return ls.length; } }; }
+  window.chrome = {
+    runtime: { id: 'stend', lastError: null, onMessage: ev(), sendMessage: function (m, cb) {
+      if (m && m.type === 'opts') { window.__optsReq = m.req; setTimeout(function () { if (cb) cb((function (req) {   // стенд: варианты и корни «от ИИ» — подставные, чтобы видеть путь «Выбора» и «Слова от корня» без воркера
+      var SUF = /(fulness|lessness|ation|ition|ment|ness|able|ible|less|ful|ous|ive|ity|ly|al|er)$/;
+      return { items: (req.items || []).map(function (it) { var a = it.a.toLowerCase(); return { d: [a + 'ed', 'the ' + a], r: SUF.test(a) ? a.replace(SUF, '').toUpperCase() : '' }; }) };
+    })(m.req)); }, 300); return; }
+      // «Screenshot the page» (28.09): распознавание — подставное (без трат воркера); что пришло — в __ocrReq
+      if (m && m.type === 'ocr') { window.__ocrReq = { mime: m.mime, len: (m.image || '').length }; setTimeout(function () { if (cb) cb({ title: 'A Page in a PDF',
+        paragraphs: ['This text was read from a screenshot of the page.', 'The stand returns it instead of the real reader.'] }); }, 300); return; }
+      if (cb) cb({ error: 'offline' }); } },
+    storage: {
+      session: { get: function (k, cb) { var o = {}; k.forEach(function (x) { if (store[x]) o[x] = store[x]; }); setTimeout(function () { cb(o); }, 0); },
+        set: function (o) { Object.keys(o).forEach(function (k) { store[k] = JSON.parse(JSON.stringify(o[k])); }); window.__log.push('saved ' + Object.keys(o)[0]); } },
+      // ?rate=ask|later|rated|one (1.0.5): с чем открывается панель — вопрос ждёт ответа · «не сейчас» после 2-го листа · уже оценил · один лист;
+      // запись fibRate — в журнал
+      local: { get: function (k, cb) { var o = {}, r = (Q.match(/[?&]rate=(\w+)/) || [])[1];
+          if (r && [].concat(k).indexOf('fibRate') >= 0) o.fibRate = { ask: { n: 2, rated: false, ask: true }, later: { n: 2, rated: false, ask: false },
+            rated: { n: 3, rated: true, ask: false }, one: { n: 1, rated: false, ask: false } }[r];
+          cb(o); },
+        set: function (o) { if (o && o.fibRate) window.__log.push('fibRate ' + JSON.stringify(o.fibRate)); } }
+    },
+    tabs: {
+      query: function (q, cb) { setTimeout(function () { cb([{ id: 5, windowId: 1, active: true }]); }, 0); },
+      onActivated: onAct, onRemoved: onRem, onUpdated: onUpd,
+      get: function (id, cb) { setTimeout(function () { cb({ id: id, status: 'complete', windowId: 1, url: 'https://example.org/city.pdf', title: 'city.pdf' }); }, 0); },
+      // снимок видимой части вкладки: ?shot=deny — Chrome отказал (служебная страница или уснувший activeTab)
+      captureVisibleTab: function (win, opt, cb) {
+        setTimeout(function () {
+          if (/[?&]shot=deny/.test(Q)) { window.chrome.runtime.lastError = { message: 'Either the \'<all_urls>\' or \'activeTab\' permission is required.' }; cb(undefined); window.chrome.runtime.lastError = null; return; }
+          var c = document.createElement('canvas'); c.width = 800; c.height = 300; var g = c.getContext('2d');
+          g.fillStyle = '#fff'; g.fillRect(0, 0, 800, 300); g.fillStyle = '#222'; g.font = '28px Georgia'; g.fillText('This text was read from a screenshot.', 30, 120);
+          window.__log.push('capture ' + win + ' ' + opt.format); cb(c.toDataURL('image/jpeg', 0.9));
+        }, 50);
+      },
+      connect: function (tabId, info) {
+        var onMsg = ev(), onDis = ev(), up = WIN ? !!upTabs[tabId] : markerUp;
+        var port = { name: info.name, onMessage: onMsg, onDisconnect: onDis,
+          postMessage: function (m) {
+            window.__log.push('to page' + (WIN ? ' ' + tabId : '') + ': ' + m.type + (m.on != null ? ' ' + m.on : ''));
+            if (m.type === 'whole') setTimeout(function () { onMsg.fire({ type: 'whole', paras: ['First paragraph of the whole page with enough words to count as text.', 'Second paragraph of the page, also long enough to be taken.'], cut: false }); }, 50);
+          } };
+        window.__page = { port: port, send: function (m) { onMsg.fire(m); }, close: function () { onDis.fire(); } };
+        (window.__pages = window.__pages || {})[tabId] = window.__page;
+        window.__log.push(Math.round(performance.now()) + ' connect' + (WIN ? ' ' + tabId : '') + ' ' + (up ? 'ok' : 'no marker'));
+        if (up) setTimeout(function () { onMsg.fire({ type: 'hello', title: tabId === 5 ? 'My City Has Changed' : 'Page of tab ' + tabId, url: 'https://example.org/' + (tabId === 5 ? 'city' : 'tab' + tabId), blind: (Q.match(/[?&]blind=(\w+)/) || [])[1] || '' }); }, 30);
+        else setTimeout(function () { window.__log.push(Math.round(performance.now()) + ' disconnect'); onDis.fire(); }, 60);   // «Receiving end does not exist» — не сразу
+        return port;
+      }
+    }
+  };
+  window.__store = store;
+  window.__marker = function (up) { markerUp = up; window.__log.push(Math.round(performance.now()) + ' marker ' + up + ' (listeners ' + window.chrome.runtime.onMessage.n() + ')'); if (up) window.chrome.runtime.onMessage.fire({ type: 'reconnect', tabId: 5 }); };
+  // гонка: маркер встаёт через 20 мс после первого стука панели, и фон тут же шлёт reconnect — первое соединение ещё не закрыто
+  if (/[?&]race=1/.test(Q)) { var c0 = null; setTimeout(function wait() { if (!window.__page) return setTimeout(wait, 5); setTimeout(function () { window.__marker(true); }, 20); }, 5); }
+  // ?draft=1 — лист уже с пропусками (черновик вкладки), чтобы сразу проверить превью и выгрузку
+  if (/[?&]draft=1/.test(location.search)) store['draft:5'] = { title: 'My City Has Changed', origin: 'Highlighted text', model: [
+    { text: 'My city has changed a lot since I was a child. When I was young, people bought food at the market.', gaps: [[12, 19], [72, 78], [91, 97]] },
+    { text: 'Now there are modern buildings everywhere, and the old houses have disappeared.', gaps: [[21, 30], [67, 78]] }] };
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="fib-panel-host"></div>
+<script src="../extension/track.js"></script>
+<script>/* события GA4 на стенде — в журнал (сам track.js у не-магазинной сборки молчит) */
+(function (t) { window.fibTrack = function (n, p) { window.__log.push('track ' + n + ' ' + JSON.stringify(p || {})); if (t) t(n, p); }; })(window.fibTrack);</script>
+<script src="../extension/formy.js"></script>
+<script src="../extension/core.js"></script>
+<script src="../extension/fokusy.js"></script>
+<script src="../extension/export.js"></script>
+<script src="../extension/ttf.js"></script>
+<script src="../extension/pdfout.js"></script>
+<script src="../extension/qr.js"></script>
+<script src="../extension/panel.js"></script>
+<script>document.write('<script src="' + (/[?&]old=1/.test(location.search) ? '../variants/2026-09-27-do-budilnika-sidepanel.js' : '../extension/sidepanel.js') + '"><\/script>');</script>
+<script src="skin-mult.js"></script>
+</body>
+</html>

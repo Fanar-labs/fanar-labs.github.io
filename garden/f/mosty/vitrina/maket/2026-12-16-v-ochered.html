@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>When do you get in line? · a threshold experiment</title>
+<!-- Проба мастерской Fanar Labs, 16.12.2026. v3 эксперимента «кто первым». Форма — мерка, не задачка: посетитель сам пассажир,
+     чисел до участия нет. Слово автора после v2 (2026-12-16-kto-pervym.html): «продолжает быть математической задачкой… а что, если
+     мы вообще уберём какие-либо цифры?» Урок записан в рамке (../2026-12-16-ramka-eksperimentov.md).
+     v3.1 (слово автора о v3: «потрясающий ход… но ничего не тяготит меня, надо погрузить» · «меньше прозы, больше интерактива»):
+     - погружение: вопрос-воспоминание («когда ты встал в последний раз?») — после сцены, до результата (слово автора: «перенести в конец»;
+       на входе свежий глаз читал его как анкету), потом сравнивается с поступком;
+       две тяги словами (рано — стоишь один у стойки, поздно — в хвосте), часы на табло (1 с = 1 мин), в зале привстают и садятся
+       обратно те, кому не хватает одного-двух, в конце цена (сколько простоял, чемодан в багаж);
+     - раскрытие: «без тебя / с тобой» проигрывается на тех же людях с числами; толпа Грановеттера на 100 человек — живая.
+     Сцена: 20 мест, твоё пустое; числа 19 заданы мной (CHISLA): цепочка 0,1,1,2…11 доходит до 14 и встаёт, следующий ждёт 15.
+     С тобой в очереди она доходит до конца.
+     Social Board: exp gate-line, вариант = сумка (small — рюкзак под сиденье, спешить незачем · bin — чемодан на полку, полки быстро
+     занимают), выбор — корзина порога. Ответы хранятся в этом браузере, ничего не отправляется. ?sumka=small|bin — нужная сумка.
+     Точное число модуль пока не хранит (только корзину); «очередь из посетителей» — когда ответы станут общими. -->
+<style>
+:root{--paper:#F7F4EE;--ink:#14110E;--mute:#6B635A;--accent:#D93A00;--hair:#DBD4C7;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--floor:#EFE8DA;--chair:#CDC3B2;--board:#FFD23F}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bench{font:12.5px/1.35 system-ui,sans-serif;background:#FFF6C8;border-bottom:2px dashed #B08A00;color:#3D3214;padding:7px 16px}
+.bench a{color:#3D3214}
+main{width:min(760px,100% - 28px);margin:0 auto;padding:clamp(22px,5vw,48px) 0 60px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);display:inline-block;padding:7px 10px 6px}
+h1{font-size:clamp(32px,6.6vw,52px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 12px;font-weight:800}
+.vvod{font-size:clamp(16.5px,3vw,19px);margin:0 0 6px;max-width:660px}
+.vvod.pravilo{font-weight:650}
+h2{font:600 11px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin:36px 0 12px;padding-top:12px;border-top:2px solid var(--ink)}
+p{margin:0 0 .8em}
+
+/* ── сцена ── */
+.scena{border:2px solid var(--ink);background:var(--floor);box-shadow:6px 6px 0 var(--ink);margin:16px 0 0}
+.tablo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;background:var(--ink);color:var(--board);font:700 12px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:7px 12px}
+.tablo{align-items:center}.tablo b{font-weight:700;letter-spacing:.04em}.tablo #chasy{font-size:20px;letter-spacing:.02em;color:#fff;margin-left:4px}
+.obyavlenie{margin:0;background:var(--accent);color:#fff;font:700 14px/1.3 var(--mono);padding:8px 12px;animation:vhod .3s ease-out}
+.metka{display:block;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.verh{display:flex;align-items:flex-end;gap:14px;padding:10px 12px 10px;border-bottom:2px dashed var(--hair);min-height:80px}
+.stol{flex:none;width:58px;height:26px;background:var(--ink);border-radius:3px 3px 0 0;display:grid;place-items:center;font:700 9px/1 var(--mono);letter-spacing:.1em;color:var(--board)}
+.ochered-boks{flex:1;min-width:0}
+.ochered{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 5px;min-height:34px;margin-top:6px}
+.chel{display:grid;justify-items:center}
+.chel svg{width:16px;height:28px;fill:var(--ink)}
+.chel.ya svg{fill:var(--accent)}
+.niz{padding:10px 12px 22px}
+.kresla{display:grid;grid-template-columns:repeat(10,1fr);gap:14px 4px;margin-top:8px}
+.mesto{position:relative;height:42px;display:grid;justify-items:center}
+.mesto::after{content:"";position:absolute;bottom:0;left:50%;width:26px;height:20px;margin-left:-13px;background:var(--chair);border-radius:6px 6px 2px 2px}
+.mesto svg{position:relative;z-index:1;width:16px;height:28px;fill:var(--ink);transition:opacity .25s}
+.mesto.pusto svg{opacity:0}
+.mesto.ya svg{fill:var(--accent);opacity:0}
+.mesto.ya.sel:not(.pusto) svg{opacity:1}
+.mesto.ya:not(.sel)::after{background:none;border:2px dashed var(--accent)}
+.mesto.ya small{position:absolute;bottom:-15px;font:700 10px/1 var(--mono);color:var(--accent);letter-spacing:.06em}
+.mesto.privstal svg{animation:privstat .9s ease-in-out}
+@keyframes privstat{35%{transform:translateY(-7px)}60%{transform:translateY(-7px)}}
+.letit{position:fixed;z-index:10;pointer-events:none;transform-origin:0 0;fill:var(--ink)}
+.letit.ya{fill:var(--accent)}
+.letit svg{width:100%;height:100%;display:block}
+@keyframes vhod{from{opacity:0;transform:translateY(6px)}}
+
+.start{margin:20px 0 0}
+.start-q{font-size:18px;font-weight:750;margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:2px solid var(--ink);background:var(--paper);padding:8px 14px;font-size:15px;font-weight:650;line-height:1.25}
+.seg button:hover{background:#fff}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:disabled:not([aria-pressed=true]){opacity:.5;cursor:default}
+.knopka{display:block;margin:22px 0 0;border:2px solid var(--ink);background:var(--accent);color:#fff;font-weight:800;font-size:18px;padding:12px 22px;box-shadow:4px 4px 0 var(--ink)}
+.knopka:hover:not(:disabled){background:var(--ink)}
+.knopka:disabled{background:var(--paper);color:var(--mute);box-shadow:none;cursor:default}
+.tiho{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.5em}
+
+/* ── после ── */
+.itog{display:flex;gap:16px;align-items:center;margin:4px 0 14px}
+.bolshoe{flex:none;font:800 40px/1 var(--mono);background:var(--accent);color:#fff;border:2px solid var(--ink);padding:10px 14px 8px;min-width:76px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.itog p{margin:0;font-size:18px}
+.sravn{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0 0 14px;background:#fff;border:2px solid var(--ink);padding:10px 12px}
+.sravn dt{font:600 11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sravn dd{margin:0;font-weight:600}
+.rule{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:6px}
+.rule li{padding-left:14px;border-left:3px solid var(--ink)}
+.rule b{font-weight:750}
+.grp{border:2px solid var(--ink);background:#fff;padding:10px 12px 12px;margin:10px 0 0}
+.polosa{background:var(--floor);border-radius:8px 8px 0 0;border-bottom:2px dashed var(--hair);padding:7px 8px 6px}
+.ryad{display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 3px;margin-top:6px;min-height:50px}
+.ryad:empty::before{content:"nobody yet";font:italic 13px/50px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--mute)}
+.mesta{background:var(--floor);border-radius:0 0 8px 8px;padding:7px 8px 10px}
+.setka{display:grid;grid-template-columns:repeat(10,1fr);gap:8px 2px;margin-top:6px}
+.pass{display:grid;justify-items:center;gap:6px;min-width:0}
+.pass svg{width:15px;height:26px;fill:var(--ink);transition:opacity .25s}
+.pass.ushel svg{opacity:.12}.pass.ushel .puz{opacity:.3}
+.pass.ya svg{fill:var(--accent)}
+.pass.net .puz{color:var(--mute);border-style:dashed}
+.puz{position:relative;font:700 12.5px/1 var(--mono);background:#fff;border:2px solid var(--ink);border-radius:7px;padding:4px 0 3px;min-width:25px;text-align:center}
+.puz::after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-4px;border:4px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.pass.ya .puz{background:var(--accent);border-color:var(--accent);color:#fff}
+.pass.ya .puz::after{border-top-color:var(--accent)}
+.pass.zhdet .puz{background:#FFE3D6}
+.pass.izm .puz{outline:2px dashed var(--accent);outline-offset:2px}
+.razbor{margin:18px 0 0;padding:12px 14px 4px;background:#fff;border:2px dashed var(--ink)}
+.razbor .seg{margin:0 0 12px}
+.voshel{animation:vhod .3s ease-out}
+.takt{font:600 12.5px/1.5 var(--mono);color:var(--ink);margin:10px 0 0;min-height:1.5em}
+.tolpa{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:340px;margin:10px 0 0}
+.tolpa i{font:600 11px/1 var(--mono);font-style:normal;aspect-ratio:1;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ink);transition:background .15s,color .15s}
+.tolpa i.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tolpa i.izm{outline:2px dashed var(--accent);outline-offset:1px}
+.ist{font-size:14px;color:var(--mute)}
+.ist a,.dalshe a{color:var(--ink)}
+.dalshe{margin:0;padding-left:18px}
+.dalshe li{margin-bottom:6px}
+.chestno{color:var(--mute);font-size:13.5px;margin-top:10px}
+.zanovo{border:2px solid var(--ink);background:var(--paper);font-weight:750;padding:9px 16px;box-shadow:3px 3px 0 var(--ink);margin-top:14px}
+.zanovo:hover{background:#fff}
+.board{--sb-line:var(--ink);--sb-radius:0;--sb-bg:#fff;--sb-accent:var(--accent);--sb-mute:var(--mute);--sb-mono:var(--mono);--sb-track:#ece6da}
+.board .sb{border-width:2px;margin-top:12px}
+@media(max-width:560px){
+ .scena{box-shadow:3px 3px 0 var(--ink)}
+ .tablo{font-size:11px;padding:6px 8px}
+ .verh{gap:8px;padding:8px 8px;min-height:72px}.niz{padding:8px 6px 20px}
+ .stol{width:44px;height:22px}
+ .kresla{gap:12px 2px}.mesto{height:34px}.mesto::after{width:20px;height:16px;margin-left:-10px}
+ .mesto svg,.chel svg{width:12px;height:22px}.ochered{gap:3px 3px;min-height:26px}
+ .obyavlenie{font-size:12.5px;padding:7px 8px}
+ .grp{padding:8px 6px}.polosa,.mesta{padding:6px 4px}.setka{gap:8px 1px}.pass svg{width:11px;height:20px}
+ .puz{font-size:10.5px;min-width:20px;border-radius:6px;padding:3px 0 2px}.ryad{gap:6px 2px}
+ .bolshoe{font-size:32px;min-width:64px;padding:8px 10px 6px}.itog p{font-size:16.5px}
+ .tolpa i{font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce){.obyavlenie,.voshel{animation:none}.mesto svg,.pass svg{transition:none}.mesto.privstal svg{animation:none}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="bench" lang="ru">Проба мастерской 16.12 · v3.1 «кто первым»: ты сам пассажир, чисел до участия нет · часы, живой зал, цена, вопрос-воспоминание после сцены · A/B — сумка: <a href="?sumka=small">рюкзак под сиденье</a> · <a href="?sumka=bin">чемодан на полку</a> · не выложено · первые ответы хранятся только в этом браузере · модель с числами: <a href="2026-12-16-kto-pervym.html">v2</a> · <a href="2026-12-16-kto-tancuet-pervym.html">v1</a></div>
+<main>
+<span class="kicker">Workshop · Fanar Labs</span>
+<h1>When do you get in line?</h1>
+<p class="vvod">You are at gate C, waiting for your flight to Lisbon. Boarding has not been called yet.</p>
+<p class="vvod">Get up too early, and you stand alone at the desk while the whole gate watches. Too late, and you are at the back of the line.</p>
+<p class="vvod" id="sumka"></p>
+<p class="vvod pravilo">Take your seat. Soon people will start to get up. Press “Get in line” at the moment you would get up too.</p>
+
+<section class="scena" id="scena" aria-label="The gate: a desk with a line, and two rows of seats">
+ <div class="tablo"><b>Gate C · Lisbon · Boarding 10:40</b><span>Now <b id="chasy">10:15</b></span></div>
+ <p class="obyavlenie" id="obyavlenie" hidden>Gate C: “Now boarding all groups.”</p>
+ <div class="verh">
+  <span class="stol">DESK</span>
+  <div class="ochered-boks"><span class="metka">Line</span><div class="ochered" id="ochered"></div></div>
+ </div>
+ <div class="niz"><span class="metka">Seats</span><div class="kresla" id="kresla"></div></div>
+</section>
+
+<button type="button" class="knopka" id="knopka">Take your seat</button>
+<p class="tiho" id="tiho" aria-live="polite"></p>
+<div class="start" id="start" hidden>
+ <p class="start-q" id="startQ">Before your result: think of the last time you flew. When did you get up?</p>
+ <div class="seg" id="pamyat" role="group" aria-labelledby="startQ">
+  <button type="button" data-k="early">Before most people</button>
+  <button type="button" data-k="with">When others got up</button>
+  <button type="button" data-k="call">When my group was called</button>
+ </div>
+</div>
+
+<div id="posle" hidden>
+ <h2>Your number</h2>
+ <div class="itog"><span class="bolshoe" id="bolshoe"></span><p id="itog"></p></div>
+ <dl class="sravn">
+  <dt>You said</dt><dd id="skazal"></dd>
+  <dt>You did</dt><dd id="sdelal"></dd>
+  <dt>Then</dt><dd id="cena"></dd>
+ </dl>
+ <p>In sociology this number is called a threshold: how many people have to do something before you do it too.</p>
+
+ <h2>The numbers I hid</h2>
+ <p>The other 19 passengers had numbers too. Each one got up when the line was as long as their number.</p>
+ <ul class="rule">
+  <li><b>Without you:</b> 0 goes first, then the two 1s, then the 2, and so on up to 11. That makes 14 people. Everyone still seated waits for 15 or more, so the line stops at 14.</li>
+  <li><b>With you:</b> 14 people plus you make 15. The passenger who waits for 15 gets up, and the line is 16. Then the 16 gets up, then the 17, then the 18.</li>
+ </ul>
+ <div class="seg" id="rezhim" role="group" aria-label="Replay the line">
+  <button type="button" data-r="bez" aria-pressed="false">Play without you</button>
+  <button type="button" data-r="s" aria-pressed="false">Play with you</button>
+ </div>
+ <div class="grp" id="model" aria-label="The same gate with each passenger’s number">
+  <div class="polosa"><span class="metka">Line</span><div class="ryad" id="ryadM"></div></div>
+  <div class="mesta"><span class="metka">Seats</span><div class="setka" id="setkaM"></div></div>
+ </div>
+ <p class="takt" id="taktM" aria-live="polite"></p>
+ <p>I set these numbers so that the line stops one person short. That one person was you.</p>
+ <div class="razbor">
+  <p class="start-q">So without me, the last five stay seated?</p>
+  <ul class="rule">
+   <li><b>In this scene, yes,</b> until boarding is called. They wait for 15, 16, 17 and 18 people in line, and without you there are only 14.</li>
+   <li><b>Not because of you in particular.</b> They need one more person in line, anyone at all. You were the last one who could get up before them.</li>
+   <li><b>When you get up does not change it.</b> After 4 people or after 14, the line reaches 15 either way.</li>
+  </ul>
+  <div class="seg"><button type="button" data-r="drugoj" aria-pressed="false">Play: one passenger waits for 14, not 15</button></div>
+  <p>A real gate has more than one reason to get up: the boarding call, the clock, the staff at the desk. The model counts one thing only: how many people are already standing.</p>
+ </div>
+
+ <h2>Where the rule comes from</h2>
+ <p>The sociologist Mark Granovetter described this rule in 1978. His example is 100 people in a square, deciding whether to join a riot. Their numbers go from 0 to 99, one person each.</p>
+ <div class="seg" id="bunt" role="group" aria-label="Play Granovetter’s crowd">
+  <button type="button" data-b="a" aria-pressed="false">Play his crowd</button>
+  <button type="button" data-b="b" aria-pressed="false">Make the 1 a 2, and play</button>
+ </div>
+ <div class="tolpa" id="tolpa" role="img" aria-label="100 people with numbers from 0 to 99"></div>
+ <p class="takt" id="taktB" aria-live="polite"></p>
+ <p>The two crowds differ in one person. A newspaper would call the first crowd rioters, and the second a quiet crowd with one troublemaker.</p>
+ <p class="ist">Mark Granovetter, <a href="https://doi.org/10.1086/226707">“Threshold Models of Collective Behavior”</a>, American Journal of Sociology, 1978.</p>
+
+ <h2>Other visitors</h2>
+ <p id="sumki"></p>
+ <div class="board" id="board"></div>
+
+ <h2>Try next</h2>
+ <ul class="dalshe">
+  <li><a href="2026-12-16-kto-pervym.html">Who goes first?</a> Two crowds with their numbers shown, in six everyday situations. You guess which crowd moves.</li>
+  <li><a href="2026-12-15-byudzhet-vnimaniya.html">Attention budget</a>: two edits to one airport screen, and how people chose after each.</li>
+ </ul>
+ <p class="ist">I first built this rule as a small game for game makers, in October 2026. <a href="/game-sim-lab/igrushki/who-dances-first/v3/index.html">Who Dances First</a> has three evenings and a hundred random parties.</p>
+ <p class="chestno">Only your first try counts. It is kept in this browser and is not sent anywhere. A page is not a real gate. The other passengers get up at a pace I set, and one second here is one minute there. So your number here is a rough one.</p>
+ <button type="button" class="zanovo" id="zanovo">Start over</button>
+</div>
+</main>
+
+<script src="social-board/social-board.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CHEL='<svg viewBox="0 0 18 32" aria-hidden="true"><circle cx="9" cy="5.5" r="4.3"/><path d="M3.5 31V17a5.5 5.5 0 0 1 11 0v14z"/></svg>';
+
+/* 20 мест в два ряда, твоё — 12. Числа остальных 19 задал я: цепочка 0,1,1,2…11 без дыр доходит до 14 человек,
+   дальше все ждут 15 и больше. Без тебя очередь встаёт на 14; с тобой доходит до конца. RASSADKA — на каком месте кто сидит. */
+const MEST=20,YA=12;
+const CHISLA=[0,1,1,2,3,4,4,5,6,7,8,9,10,11,15,15,16,17,18];
+const RASSADKA=[6,15,2,18,9,0,13,4,17,8,11,1,19,7,3,16,10,5,14];
+const T=Array(MEST).fill(null);RASSADKA.forEach((m,i)=>T[m]=CHISLA[i]);
+const BEZ=(()=>{const s=CHISLA.slice().sort((a,b)=>a-b);let n=0;while(n<s.length&&s[n]<=n)n++;return{stop:n,next:s[n],ost:s.length-n}})();
+
+/* темп: первый встаёт через ~2,4 с, дальше быстрее (до 0,7 с); 14 человек — около 17 с. RITM — неровность, одинаковая для всех.
+   Часы: 1 с = 1 мин, с 10:15. Полки: с чемоданом, если перед тобой 12 и больше, чемодан уходит в багаж. */
+const RITM=[1,.85,1.2,.9,1.1,.8,1.25,.95,1.05,.9,1.15,.85,1,1.1,.9,1.05,.95,1.1,.9];
+const zaderzhka=k=>Math.round(Math.max(700,2400*Math.pow(.86,k))*RITM[k%RITM.length]);
+const ZATISHE=5000,START_MIN=15,POLKI=12;
+
+const SUMKA={small:{tab:'Backpack under the seat',kto:'the backpack',txt:'Your backpack fits under the seat, so you are in no hurry.'},
+ bin:{tab:'Carry-on for the overhead bin',kto:'the carry-on',txt:'Your carry-on needs space in the overhead bin, and on this flight the bins fill up fast.'}};
+const VYBOR={first:'Got up first',few:'After 1–3 people',some:'After 4–8 people',many:'After 9 or more people',call:'Waited for the boarding call'};
+const PAMYAT={early:'Before most people',with:'When others got up',call:'When my group was called'};
+const board=SocialBoard.create({exp:'gate-line',lang:'en',variants:['small','bin'],
+ labels:{small:SUMKA.small.tab,bin:SUMKA.bin.tab},choices:VYBOR,
+ text:{others:'Others · first tries with the same bag',screen:'Bag: ',none:'No first tries from other people with this bag yet.',
+  sec:s=>s+' s in the seat',median:(m,k)=>'Median time in the seat: '+m+' s, from '+k+(k===1?' try.':' tries.')}});
+const q=new URLSearchParams(location.search);
+const sumka=SUMKA[q.get('sumka')]?q.get('sumka'):board.variant;
+$('sumka').textContent=SUMKA[sumka].txt;
+
+const knopka=$('knopka');
+let sost,n,ushli,ya,yaVstal,sek,t0,taimer,pauza,vyzvali,poryadok,pamyat,minYa,minVyzov,minOdin,chasyT,shevT,shevK;
+const sidyat=new Set();
+const minuta=()=>START_MIN+Math.floor((performance.now()-t0)/1000);
+const vremya=m=>`10:${String(m).padStart(2,'0')}`;
+
+function snachala(){
+ clearTimeout(taimer);clearInterval(chasyT);clearInterval(shevT);clearInterval(mTaimer);clearInterval(bTaimer);
+ sost='zhdu';n=0;ushli=0;ya=null;yaVstal=false;sek=null;pauza=false;vyzvali=false;poryadok=[];pamyat=null;
+ minYa=null;minVyzov=null;minOdin=null;shevK=0;mPokazan=false;
+ $('kresla').innerHTML=T.map((t,i)=>`<span class="mesto${i===YA?' ya':''}">${CHEL}${i===YA?'<small>you</small>':''}</span>`).join('');
+ $('ochered').replaceChildren();
+ sidyat.clear();T.forEach((t,i)=>{if(t!==null)sidyat.add(i)});
+ $('obyavlenie').hidden=true;$('tiho').textContent='';$('chasy').textContent=vremya(START_MIN);
+ $('start').hidden=true;$('pamyat').querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed','false');b.disabled=false});
+ knopka.disabled=false;knopka.textContent='Take your seat';
+ $('posle').hidden=true;$('board').replaceChildren();
+}
+
+/* человек с места перелетает в конец очереди */
+function perelet(i,etoYa){
+ const mesto=$('kresla').children[i],ot=mesto.querySelector('svg').getBoundingClientRect();
+ const v=document.createElement('span');v.className='chel'+(etoYa?' ya':'');v.innerHTML=CHEL;$('ochered').append(v);
+ mesto.classList.add('pusto');
+ if(REDUCE)return;
+ const k=v.querySelector('svg').getBoundingClientRect();
+ v.style.visibility='hidden';
+ const c=document.createElement('span');c.className='letit'+(etoYa?' ya':'');c.innerHTML=CHEL;
+ Object.assign(c.style,{left:ot.left+'px',top:ot.top+'px',width:ot.width+'px',height:ot.height+'px'});
+ document.body.append(c);
+ const a=c.animate([{transform:'translate(0,0)'},{transform:`translate(${k.left-ot.left}px,${k.top-ot.top}px) scale(${k.width/ot.width})`}],{duration:520,easing:'cubic-bezier(.4,.1,.2,1)'});
+ a.onfinish=a.oncancel=()=>{c.remove();v.style.visibility=''};
+}
+function vstat(i){
+ sidyat.delete(i);ushli++;n++;poryadok.push({t:T[i],ya:false,poVyzovu:vyzvali});perelet(i,false);
+ if(ya===0&&minOdin===null)minOdin=minuta(); /* ты встал первым: до этой минуты стоял один */
+}
+function vstatYa(){yaVstal=true;n++;poryadok.push({t:ya,ya:true,poVyzovu:vyzvali});perelet(YA,true)}
+
+/* живой зал: привстаёт и садится обратно тот, кому не хватает одного-двух человек в очереди */
+function shevelenie(){
+ if(REDUCE)return;
+ const pochti=[...sidyat].filter(i=>T[i]>n&&T[i]<=n+2);
+ if(!pochti.length)return;
+ const el=$('kresla').children[pochti[shevK++%pochti.length]];
+ el.classList.remove('privstal');void el.offsetWidth;el.classList.add('privstal');
+}
+
+/* каждый шаг: встаёт тот, чьё число уже набрано (меньшее число — раньше); никого — очередь встала */
+const dalshe=ms=>{clearTimeout(taimer);taimer=setTimeout(shag,ms)};
+function shag(){
+ const kand=[...sidyat].filter(i=>T[i]<=n).sort((a,b)=>T[a]-T[b]||RASSADKA.indexOf(a)-RASSADKA.indexOf(b));
+ if(kand.length){vstat(kand[0]);dalshe(zaderzhka(ushli));return}
+ if(!sidyat.size){taimer=setTimeout(vyzov,1100);return}
+ pauza=true;taimer=setTimeout(vyzov,ZATISHE);
+}
+function vyzov(){
+ vyzvali=true;pauza=false;minVyzov=minuta();clearInterval(shevT);clearInterval(chasyT);$('chasy').textContent=vremya(minVyzov);
+ $('obyavlenie').hidden=false;
+ if(ya===null){sek=(performance.now()-t0)/1000;knopka.disabled=true;knopka.textContent='Boarding is called';$('tiho').textContent='Boarding is called. Everyone gets up.'}
+ const ost=[...sidyat].sort((a,b)=>T[a]-T[b]);let k=0;
+ const sled=()=>{
+  if(k<ost.length){vstat(ost[k++]);taimer=setTimeout(sled,200);return}
+  if(!yaVstal)vstatYa();
+  taimer=setTimeout(konec,900);
+ };
+ taimer=setTimeout(sled,ost.length?700:0);
+}
+
+function sest(){
+ sost='idu';$('kresla').children[YA].classList.add('sel');t0=performance.now();
+ knopka.textContent='Get in line';knopka.disabled=true;
+ setTimeout(()=>{if(sost==='idu'&&!vyzvali&&ya===null)knopka.disabled=false},700);
+ chasyT=setInterval(()=>{$('chasy').textContent=vremya(minuta())},250);
+ shevT=setInterval(shevelenie,1100);
+ dalshe(zaderzhka(0));
+}
+/* вопрос-воспоминание — после сцены, до результата; ответ открывает результат */
+$('pamyat').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(sost!=='vopros')return;
+ sost='konec';pamyat=b.dataset.k;b.setAttribute('aria-pressed','true');
+ $('pamyat').querySelectorAll('button').forEach(x=>x.disabled=true);
+ otkryt();
+});
+knopka.onclick=()=>{
+ if(sost==='zhdu')return sest();
+ if(sost!=='idu'||ya!==null||vyzvali)return;
+ ya=n;sek=(performance.now()-t0)/1000;minYa=minuta();vstatYa();
+ knopka.disabled=true;knopka.textContent='You are in line';$('tiho').textContent='You are in line.';
+ if(pauza){pauza=false;dalshe(900)}
+};
+
+const lyudi=x=>`${x} ${x===1?'person':'people'}`;
+const min=x=>`${x} min`;
+function konec(){
+ sost='vopros';clearInterval(shevT);clearInterval(chasyT);
+ $('start').hidden=false;
+ setTimeout(()=>$('start').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'}),300);
+}
+function otkryt(){
+ const choice=ya===null?'call':ya===0?'first':ya<=3?'few':ya<=8?'some':'many';
+ const you=ya===null?VYBOR.call:ya===0?VYBOR.first:`After ${lyudi(ya)}`;
+ $('bolshoe').textContent=ya===null?`${BEZ.stop+1}+`:String(ya);
+ $('itog').innerHTML=ya===null
+  ?`You stayed seated until boarding was called. By then ${lyudi(BEZ.stop)} were in line, so your number is <b>more than ${BEZ.stop}</b>.`
+  :ya===0?'You got up first, before anyone else. Your number is <b>0</b>.'
+  :`You got up when <b>${lyudi(ya)}</b> ${ya===1?'was':'were'} already in line. That count is your number.`;
+ $('skazal').textContent=PAMYAT[pamyat];
+ $('sdelal').textContent=ya===null?'Waited for the boarding call':ya===0?'Got up first':`Got up after ${lyudi(ya)}, at ${vremya(minYa)}`;
+ const vperedi=ya===null?MEST-1:ya,vBagazh=sumka==='bin'&&vperedi>=POLKI;
+ let c=ya===null?'You got on last.':`You stood in line for ${min(minVyzov-minYa)} before boarding was called.`;
+ if(ya===0&&minOdin!==null&&minOdin>minYa)c+=` The first ${min(minOdin-minYa)} you stood there alone.`;
+ if(vBagazh)c+=' The bins were full by the time you got on, so your carry-on went in the hold.';
+ $('cena').textContent=c;
+ $('sumki').innerHTML=`Does a reason to hurry change when people get up? To find out, half of the visitors get a carry-on for the overhead bin, where space runs out. The other half get a small backpack. You had ${SUMKA[sumka].kto}. The answers below are from people with the same bag.`;
+ board.answer($('board'),{variant:sumka,choice,seconds:sek,you});
+ postroitModel(ya===null?'bez':'s');
+ $('posle').hidden=false;
+ setTimeout(()=>$('posle').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'}),500);
+}
+
+/* ── те же люди с числами: без тебя / с тобой ── */
+let mTaimer=null,mPokazan=false,mRezhim='s';
+const yaChislo=()=>ya===null?BEZ.stop:ya;
+/* «drugoj»: тебя нет, зато один из ждущих 15 ждёт 14 — очередь доходит до конца без тебя */
+const IZM=T.indexOf(BEZ.next);
+const needFor=r=>T.map((t,i)=>i===YA?(r==='s'?yaChislo():null):(r==='drugoj'&&i===IZM?BEZ.stop:t));
+function postroitModel(r){
+ mRezhim=r;clearInterval(mTaimer);
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+ $('ryadM').replaceChildren();$('taktM').textContent='';
+ const need=needFor(r);
+ $('setkaM').innerHTML=T.map((t,i)=>{
+  if(i!==YA)return`<span class="pass${r==='drugoj'&&i===IZM?' izm':''}" role="img" aria-label="Passenger who waits for ${need[i]}"><span class="puz">${need[i]}</span>${CHEL}</span>`;
+  return r==='s'?`<span class="pass ya" role="img" aria-label="You, ${yaChislo()}"><span class="puz">${yaChislo()}</span>${CHEL}</span>`
+   :`<span class="pass ya net" role="img" aria-label="You, not getting up"><span class="puz">–</span>${CHEL}</span>`;
+ }).join('');
+}
+function igratModel(r){
+ postroitModel(r);
+ const need=needFor(r),on=new Set();let m=0;
+ const sh=REDUCE?120:320;
+ mTaimer=setInterval(()=>{
+  $('setkaM').querySelectorAll('.zhdet').forEach(e=>e.classList.remove('zhdet'));
+  const kand=need.map((t,i)=>[t,i]).filter(([t,i])=>t!==null&&!on.has(i)&&t<=m).sort((a,b)=>a[0]-b[0]||(a[1]===YA)-(b[1]===YA));
+  if(!kand.length){
+   clearInterval(mTaimer);
+   if(need.some((t,i)=>t!==null&&!on.has(i))){
+    need.forEach((t,i)=>{if(t===BEZ.next&&!on.has(i))$('setkaM').children[i].classList.add('zhdet')});
+    $('taktM').textContent=`In line: ${m}. The next passenger waits for ${BEZ.next}. Nobody moves.`;
+   }else $('taktM').textContent=r==='drugoj'?`In line: ${m}. Everyone but you, and you never got up.`:`In line: ${m}. Everyone is in line.`;
+   return;
+  }
+  const i=kand[0][1];on.add(i);m++;
+  $('setkaM').children[i].classList.add('ushel');
+  const f=document.createElement('span');f.className='pass voshel'+(i===YA?' ya':'');f.innerHTML=`<span class="puz">${need[i]}</span>${CHEL}`;$('ryadM').append(f);
+  $('taktM').textContent=`In line: ${m}`;
+ },sh);
+}
+$('rezhim').querySelectorAll('button').forEach(b=>b.onclick=()=>{mPokazan=true;igratModel(b.dataset.r)});
+document.querySelector('.razbor [data-r=drugoj]').onclick=()=>{mPokazan=true;$('model').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});igratModel('drugoj')};
+/* сам проигрывается один раз, когда показался на экране */
+new IntersectionObserver(z=>{if(z[0].isIntersecting&&sost==='konec'&&!mPokazan){mPokazan=true;igratModel(mRezhim)}},{threshold:.6}).observe($('model'));
+
+/* ── толпа Грановеттера: 100 человек, числа 0…99; во второй толпе 1 стал 2 ── */
+let bTaimer=null;
+function tolpa(v){
+ const need=[...Array(100).keys()];if(v==='b')need[1]=2;
+ $('tolpa').innerHTML=need.map((x,i)=>`<i${v==='b'&&i===1?' class="izm"':''}>${x}</i>`).join('');
+ return need;
+}
+function bunt(v){
+ clearInterval(bTaimer);
+ $('bunt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===v));
+ const need=tolpa(v),kl=$('tolpa').children,on=new Set();let m=0;
+ bTaimer=setInterval(()=>{
+  const novye=need.map((x,i)=>i).filter(i=>!on.has(i)&&need[i]<=m);
+  if(!novye.length){
+   clearInterval(bTaimer);
+   $('taktB').textContent=m===100?'Joined: 100 of 100.':`Joined: ${m} of 100. Nobody waits for exactly ${m}.`;
+   return;
+  }
+  novye.forEach(i=>{on.add(i);kl[i].classList.add('on')});m+=novye.length;
+  $('taktB').textContent=`Joined: ${m}`;
+ },REDUCE?20:45);
+}
+$('bunt').querySelectorAll('button').forEach(b=>b.onclick=()=>bunt(b.dataset.b));
+tolpa('a');
+
+$('zanovo').onclick=()=>{snachala();tolpa('a');$('taktB').textContent='';scrollTo({top:0,behavior:REDUCE?'auto':'smooth'})};
+snachala();
+</script>
+</body></html>

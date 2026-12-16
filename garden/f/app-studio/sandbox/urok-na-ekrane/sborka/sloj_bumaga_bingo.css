@@ -1,0 +1,6 @@
+/* ══ rule 35 (master design, 02.12): what the class reads is a paper card; a button stays a button — sample Review Games v4.34 ══ */
+#tiles .tile:not(.add){--c:#16201c;background:#fffdf7;color:#16201c;box-shadow:0 1px 0 rgba(22,32,28,.06),0 2px 6px rgba(22,32,28,.12),inset 0 0 0 1px rgba(22,32,28,.1)}
+#tiles .tile:not(.add):hover{background:#fff;box-shadow:0 2px 0 rgba(22,32,28,.06),0 6px 14px rgba(22,32,28,.18),inset 0 0 0 1px rgba(22,32,28,.18)}
+#tiles .tile:not(.add)[aria-expanded="true"]{background:#fff;box-shadow:0 6px 14px rgba(22,32,28,.18),inset 0 0 0 2px #16201c}
+#tiles .tile:not(.add).flash{animation:tflash35 .9s ease}
+@keyframes tflash35{0%{background:color-mix(in srgb,var(--m) 40%,#fffdf7)}100%{background:#fffdf7}}

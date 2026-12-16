@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Attention budget · two edits to one screen</title>
+<!-- Проба мастерской Fanar Labs, 15.12.2026, по письму Dot («Бюджет внимания»). Не выложено. Материал — главная FunClass:
+     карточка One Teacher Move (13.12 «Ana has an idea.» → 14.12 «One minute left. Ana hasn't had a turn.») и подпись
+     «Pause examples» у живых примеров игр. Иконка паузы нарисована здесь, в FunClass её нет. Ничего не сохраняется и не отправляется. -->
+<style>
+:root{--paper:#F7F4EE;--ink:#14110E;--mute:#6B635A;--accent:#D93A00;--hair:#DBD4C7;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+ --fc-bg:#eee3f3;--fc-ink:#281f32;--fc-line:#cbb9d4;--fc-btn:#fffaff;--fc-pur:#6d3f8f}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bench{font:12.5px/1.35 system-ui,sans-serif;background:#FFF6C8;border-bottom:2px dashed #B08A00;color:#3D3214;padding:7px 16px}
+main{width:min(760px,100% - 28px);margin:0 auto;padding:clamp(22px,5vw,48px) 0 60px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);display:inline-block;padding:7px 10px 6px}
+h1{font-size:clamp(34px,7vw,56px);line-height:1;letter-spacing:-.04em;margin:14px 0 8px;font-weight:800}
+.zadacha{font-size:clamp(18px,3.4vw,22px);font-weight:700;margin:0 0 16px}
+h2{font:600 11px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin:34px 0 12px;padding-top:12px;border-top:2px solid var(--ink)}
+p{margin:0 0 .8em}
+
+/* ── экран: кусок главной FunClass ── */
+.ekran{border:2px solid var(--ink);box-shadow:7px 7px 0 var(--ink);background:#fbf7fd;color:var(--fc-ink);padding:12px;display:grid;gap:12px}
+.igry{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;position:relative}
+.igra{border:1px solid var(--fc-line);border-radius:12px;background:#fff;padding:7px 7px 6px;text-align:left;min-height:86px;display:grid;align-content:space-between;gap:6px}
+.igra b{font-size:12.5px;line-height:1.15}
+.anim{height:36px;border-radius:7px;background:#f3ecf7;position:relative;overflow:hidden}
+.anim i{position:absolute;display:block}
+.bingo i{width:16px;height:16px;border-radius:50%;background:#e2734a;top:10px;animation:katit 2.4s linear infinite}
+.bingo i:nth-child(2){background:#5b8fd6;animation-delay:-.8s}.bingo i:nth-child(3){background:#58a86e;animation-delay:-1.6s}
+@keyframes katit{from{left:-18px}to{left:100%}}
+.breaks i{width:12px;height:22px;bottom:4px;background:var(--fc-pur);border-radius:6px 6px 2px 2px;left:calc(50% - 6px);animation:prygat .9s ease-in-out infinite alternate}
+@keyframes prygat{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+.shum i{bottom:4px;width:7px;background:#58a86e;border-radius:2px;animation:shumet 1.1s ease-in-out infinite alternate}
+.shum i:nth-child(1){left:20%;height:10px}.shum i:nth-child(2){left:38%;height:18px;animation-delay:-.3s}.shum i:nth-child(3){left:56%;height:13px;animation-delay:-.6s;background:#e0a33a}.shum i:nth-child(4){left:74%;height:22px;animation-delay:-.2s}
+@keyframes shumet{from{transform:scaleY(.4);transform-origin:bottom}to{transform:scaleY(1.1);transform-origin:bottom}}
+.ekran.stoit .anim i{animation-play-state:paused}
+.pauza-slova{justify-self:end;border:0;background:none;color:#4b3560;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:2px;padding:2px 2px;margin-top:-4px}
+.pauza-ikona{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;border:1px solid var(--fc-line);background:#fff;color:#4b3560;display:grid;place-items:center;padding:0}
+.pauza-ikona svg{width:12px;height:12px}
+.hod{border:1px solid #a99bb7;border-radius:15px;background:var(--fc-bg);overflow:hidden}
+.hod header{padding:8px 13px;border-bottom:1px solid var(--fc-line);font-weight:800;font-size:16px;letter-spacing:-.02em}
+.hod .telo{padding:11px 13px 13px}
+.hod small{display:block;font-size:12.5px;color:#5b4d68;font-weight:600}
+.situ{font-size:18px;font-weight:750;line-height:1.25;margin:3px 0 10px}
+.hod h3{font-size:14px;margin:0 0 7px;color:#4b3560}
+.vybor{display:grid;gap:7px}
+.vybor button{text-align:left;border:1px solid #a99bb7;border-radius:10px;background:var(--fc-btn);padding:9px 11px;font-size:15px;font-weight:650;line-height:1.3}
+.vybor button:hover:not(:disabled){border-color:var(--fc-pur);box-shadow:0 2px 0 #cdbbd8}
+.vybor button[aria-pressed=true]{background:var(--fc-pur);border-color:var(--fc-pur);color:#fff}
+.vybor button:disabled:not([aria-pressed=true]){opacity:.55;cursor:default}
+.ishod{margin:10px 0 0;font-size:14.5px;padding:8px 10px;background:#fff;border-radius:9px;border:1px dashed #a99bb7}
+
+/* ── под экраном ── */
+.schet{font:600 11px/1.5 var(--mono);letter-spacing:.04em;color:var(--mute);margin:14px 0 0}
+.schet b{color:var(--ink)}
+.pult{display:grid;gap:14px}
+.pereklyuch{display:grid;gap:6px}
+.pereklyuch>span{font:600 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:2px solid var(--ink);background:var(--paper);padding:7px 11px;font-size:14px;line-height:1.25;text-align:left}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.esche{justify-self:start;border:2px solid var(--ink);background:var(--accent);color:#fff;font-weight:750;padding:9px 16px;box-shadow:3px 3px 0 var(--ink)}
+.esche:hover{background:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:6px}
+th{font:600 10px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;text-align:left;color:var(--mute);border-bottom:2px solid var(--ink);padding:5px 6px 5px 0}
+td{border-bottom:1px solid var(--hair);padding:6px 6px 6px 0;vertical-align:top}
+td.n{font-family:var(--mono);white-space:nowrap}
+.tablica{overflow-x:auto}
+.chestno{color:var(--mute);font-size:13.5px;margin-top:8px}
+.hody{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hody article{border:2px solid var(--ink);padding:12px 13px;background:#fff}
+.hody h3{font-size:16px;line-height:1.2;margin:0 0 6px}
+.hody .bylo{font-size:13.5px;color:var(--mute);margin:0 0 4px}
+.hody p{font-size:14.5px;line-height:1.42}
+.itog{font-weight:700;margin-top:14px}
+.ist{font-size:14px;color:var(--mute)}
+.ist a{color:var(--ink)}
+@media(max-width:560px){.hody{grid-template-columns:1fr}.igra b{font-size:11.5px}.ekran{padding:9px}}
+@media(prefers-reduced-motion:reduce){.anim i{animation-play-state:paused!important}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="bench" lang="ru">Первая версия (учительская) · Проба мастерской 15.12 по письму Dot · не выложено · считает только эта страница, ничего не сохраняется</div>
+<main>
+<span class="kicker">Workshop · Fanar Labs</span>
+<h1>Attention budget</h1>
+<p class="zadacha">You are the teacher. This is on your screen. Choose what to say.</p>
+
+<section class="ekran" id="ekran" aria-label="A screen from a classroom games site">
+ <div class="igry" id="igry">
+  <button type="button" class="igra" data-chto="Classroom Bingo tile"><b>Classroom Bingo</b><span class="anim bingo"><i></i><i></i><i></i></span></button>
+  <button type="button" class="igra" data-chto="Brain Breaks tile"><b>Brain Breaks</b><span class="anim breaks"><i></i></span></button>
+  <button type="button" class="igra" data-chto="Noise Meter tile"><b>Noise Meter</b><span class="anim shum"><i></i><i></i><i></i><i></i></span></button>
+  <button type="button" class="pauza-ikona" id="pauzaIkona" data-chto="pause icon" aria-label="Pause animation" hidden><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="1.5" y="1" width="3" height="10" fill="currentColor"/><rect x="7.5" y="1" width="3" height="10" fill="currentColor"/></svg></button>
+ </div>
+ <button type="button" class="pauza-slova" id="pauzaSlova" data-chto="“Pause examples”">Pause examples</button>
+ <div class="hod">
+  <header>One Teacher Move</header>
+  <div class="telo">
+   <div aria-live="polite"><small>Grade 3 · Morning meeting</small><p class="situ" id="situ"></p></div>
+   <h3 id="vopros">What would you say next?</h3>
+   <div class="vybor" role="group" aria-labelledby="vopros" id="vybor">
+    <button type="button" aria-pressed="false" data-i="0">“Who else wants to share?”</button>
+    <button type="button" aria-pressed="false" data-i="1">“Tell your partner first.”</button>
+   </div>
+   <p class="ishod" id="ishod" hidden aria-live="polite"></p>
+  </div>
+ </div>
+</section>
+<p class="schet" id="schet" aria-live="polite"></p>
+
+<div id="posle" hidden>
+ <h2>Change the screen and choose again</h2>
+ <div class="pult">
+  <div class="pereklyuch"><span>Situation line</span>
+   <div class="seg" role="group" aria-label="Situation line">
+    <button type="button" data-situ="a" aria-pressed="true">Ana has an idea.</button>
+    <button type="button" data-situ="b" aria-pressed="false">One minute left. Ana hasn’t had a turn.</button>
+   </div></div>
+  <div class="pereklyuch"><span>Pause control</span>
+   <div class="seg" role="group" aria-label="Pause control">
+    <button type="button" data-pauza="a" aria-pressed="true">Words: “Pause examples”</button>
+    <button type="button" data-pauza="b" aria-pressed="false">Icon with a hidden label</button>
+   </div></div>
+  <button type="button" class="esche" id="esche">Choose again on this screen</button>
+ </div>
+ <div class="tablica"><table>
+  <thead><tr><th>#</th><th>Situation line</th><th>Pause</th><th>Seconds</th><th>Taps before choosing</th><th>Choice</th></tr></thead>
+  <tbody id="popytki"></tbody>
+ </table></div>
+ <p class="chestno">Seconds run from the screen to your choice. Taps are anything else you pressed first. Neither one measures attention, and a second try is faster anyway: by then you know the screen. Nothing is sent or saved.</p>
+
+ <h2>Two edits</h2>
+ <div class="hody">
+  <article>
+   <h3>Add a signal that helps the choice</h3>
+   <p class="bylo">“Ana has an idea.” → “One minute left. Ana hasn’t had a turn.”</p>
+   <p>The new line names the time left and the child who has not spoken. Now there is a reason to step in, and a way to judge the two answers.</p>
+  </article>
+  <article>
+   <h3>Mute a signal that competes with it</h3>
+   <p class="bylo">“Pause examples” → a pause icon</p>
+   <p>The words read like a task of their own: learn the controls before you pick a game. Pausing still matters, because moving pictures pull the eye. So the pause stays, as an icon with a label for screen readers.</p>
+  </article>
+ </div>
+ <p class="itog">One edit adds words, the other takes words away. Both decide what the screen asks of the teacher first.</p>
+
+ <h2>Where this comes from</h2>
+ <p class="ist">The front page of funclass.games, a site of classroom games, in December 2026. On 13 December the One Teacher Move card said “Ana has an idea.” On 14 December it said “One minute left. Ana hasn’t had a turn.” The game examples on that page have a “Pause examples” link. The icon version is drawn for this page only.</p>
+ <p class="ist">The idea is older. Herbert A. Simon, 1971: “a wealth of information creates a poverty of attention.” From <a href="https://digitalcollections.library.cmu.edu/node/45427">Designing Organizations for an Information-Rich World</a>. Simon is where the idea comes from. He does not show that these two edits work.</p>
+</div>
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const SITU={a:'Ana has an idea.',b:'One minute left. Ana hasn’t had a turn.'};
+const ISHOD=['The invitation is still to speak to the whole class. Ana’s hand stays down.','Ana tries her idea with one person first.'];
+const VYBOR=['“Who else wants to share?”','“Tell your partner first.”'];
+let situ='a',pauza='a',t0=null,taps=[],vybrano=false,nomer=0,stoit=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function ekran(){
+ $('situ').textContent=SITU[situ];
+ $('pauzaSlova').hidden=pauza!='a';$('pauzaIkona').hidden=pauza!='b';
+ $('ekran').classList.toggle('stoit',stoit);
+ $('pauzaSlova').textContent=stoit?'Play examples':'Pause examples';
+ $('pauzaIkona').setAttribute('aria-label',stoit?'Play animation':'Pause animation');
+ $('pauzaIkona').querySelector('svg').innerHTML=stoit?'<path d="M2.5 1 11 6 2.5 11Z" fill="currentColor"/>':'<rect x="1.5" y="1" width="3" height="10" fill="currentColor"/><rect x="7.5" y="1" width="3" height="10" fill="currentColor"/>';
+}
+function nachat(){
+ vybrano=false;taps=[];t0=performance.now();
+ document.querySelectorAll('#vybor button').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')});
+ $('ishod').hidden=true;$('schet').textContent='';
+ ekran();
+}
+/* всё, что нажато на экране до выбора, — «другие нажатия» этой попытки */
+$('ekran').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||vybrano)return;
+ if(b.closest('#vybor'))return;
+ taps.push(b.dataset.chto);
+ if(b.id=='pauzaSlova'||b.id=='pauzaIkona'){stoit=!stoit;ekran()}
+});
+document.querySelectorAll('#vybor button').forEach(b=>b.onclick=()=>{
+ if(vybrano)return;vybrano=true;nomer++;
+ const i=+b.dataset.i,sek=(performance.now()-t0)/1000;
+ document.querySelectorAll('#vybor button').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x==b)});
+ $('ishod').textContent=ISHOD[i];$('ishod').hidden=false;
+ const pro=taps.length?` · <b>${taps.length}</b> other ${taps.length==1?'tap':'taps'} (${[...new Set(taps)].join(', ')})`:' · no other taps';
+ $('schet').innerHTML=`This try: <b>${sek.toFixed(1)} s</b> to choose${pro}`;
+ const tr=document.createElement('tr');
+ tr.innerHTML=`<td class="n">${nomer}</td><td>${SITU[situ]}</td><td>${pauza=='a'?'words':'icon'}</td><td class="n">${sek.toFixed(1)}</td><td class="n">${taps.length}</td><td>${VYBOR[i]}</td>`;
+ $('popytki').append(tr);
+ $('posle').hidden=false;
+});
+document.querySelectorAll('[data-situ]').forEach(b=>b.onclick=()=>{situ=b.dataset.situ;document.querySelectorAll('[data-situ]').forEach(x=>x.setAttribute('aria-pressed',x==b));nachat()});
+document.querySelectorAll('[data-pauza]').forEach(b=>b.onclick=()=>{pauza=b.dataset.pauza;document.querySelectorAll('[data-pauza]').forEach(x=>x.setAttribute('aria-pressed',x==b));nachat()});
+$('esche').onclick=()=>{nachat();$('ekran').scrollIntoView({behavior:'smooth',block:'start'})};
+/* время первой попытки идёт с момента, когда экран виден */
+ekran();
+new IntersectionObserver((z,o)=>{if(z[0].isIntersecting&&t0===null){nachat();o.disconnect()}},{threshold:.5}).observe($('ekran'));
+</script>
+</body></html>

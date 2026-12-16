@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Почему толпа бунтует — или нет</title>
+<!-- лист для чужого, 28.10: модель порогов Грановеттера (1978) — как из правил людей возникает событие; что это значит для создателя миров. Прежняя версия — _superseded/2026-10-28-lodka-v-dvizhenii.html -->
+<style>
+:root{--ink:#111;--g:#555;--g2:#8a8a8a;--hair:#e2e2e2;--red:#e30613}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.42 'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+.cap{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+header{margin:0 28px;padding:12px 0 10px;border-bottom:4px solid var(--ink)}
+h1{font-size:30px;line-height:1.05;margin:4px 0 6px;font-weight:700;letter-spacing:-.6px}
+.for{font-size:15px;color:var(--g);max-width:1000px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:0 32px;margin:12px 28px 0}
+.left{display:flex;flex-direction:column;min-height:0}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button{font:inherit;font-size:14px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:6px 14px;cursor:pointer;border-radius:0}
+button:hover{background:#f2f2f2}
+button.on{background:var(--ink);color:#fff}
+.count{margin-left:auto;font-size:15px;color:var(--g)}
+.count b{font-size:28px;color:var(--red);font-variant-numeric:tabular-nums;vertical-align:-3px}
+.res{font-size:20px;font-weight:700;min-height:28px;margin:8px 0 2px}
+.res span{color:var(--red)}
+.hint{color:var(--g);font-size:13px;margin:0 0 4px}
+.left svg{flex:1;min-height:0;width:100%;display:block}
+.steps{display:flex;flex-direction:column;gap:8px}
+.st{border-top:2px solid var(--hair);padding:8px 0 4px;color:var(--g2);transition:color .25s,border-color .25s}
+.st h3{margin:0 0 3px;font-size:16px;color:inherit}
+.st h3 b{color:var(--red);margin-right:6px}
+.st p{margin:0;font-size:14px}
+.st.on{border-color:var(--ink);color:var(--ink)}
+.st.on p{color:var(--g)}
+.st.on h3{color:var(--ink)}
+footer{margin:10px 28px 12px;border-top:4px solid var(--ink);padding-top:8px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 300px;gap:0 28px;margin-top:6px}
+.cols h4{margin:0 0 3px;font-size:15px}
+.cols h4 b{color:var(--red);margin-right:6px}
+.cols p{margin:0;font-size:13.5px;color:var(--g)}
+.src{font-size:12.5px;color:var(--g)}
+.src b{color:var(--ink);font-weight:600}
+.p .hd,.p .bd{fill:#fff;stroke:#111;stroke-width:1.6}
+.p .arm{stroke:#111;stroke-width:2.2;stroke-linecap:round;display:none}
+.p.out .hd,.p.out .bd{fill:#111}
+.p.out .arm{display:inline}
+.p.new .hd,.p.new .bd{fill:#e30613;stroke:#e30613}
+.p.new .arm{display:inline;stroke:#e30613}
+.p .th{font-size:12px;text-anchor:middle;fill:#555;font-variant-numeric:tabular-nums}
+.p.ed .th{fill:#e30613;font-weight:700}
+.p{cursor:pointer}
+.p:hover .hd,.p:hover .bd{stroke-width:2.6}
+#tip{position:fixed;z-index:9;max-width:340px;background:#fff;border:1px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.4;pointer-events:none;display:none}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div class="cap">Как из поступков людей возникает событие</div>
+  <h1>Почему толпа бунтует — или нет</h1>
+  <div class="for">Модель социолога Марка Грановеттера, 1978. Сто человек, у каждого своё простое правило. Посмотри, как из почти одинаковых людей получается бунт — или тишина, и что это значит для тех, кто строит живые миры.</div>
+</header>
+
+<main>
+  <div class="left">
+    <div class="bar">
+      <button id="runA">▶ Толпа А</button>
+      <button id="runB">▶ Толпа Б</button>
+      <button id="runC">▶ Своя толпа</button>
+      <span class="count">Вышли: <b id="n">0</b> из 100</span>
+    </div>
+    <div class="res" id="res"></div>
+    <p class="hint">Число под человеком — его порог. Стоят по порядку: слева вверху самые смелые, справа внизу самые осторожные. Щёлкни человека — поменяешь ему порог, потом «▶ Своя толпа».</p>
+    <svg id="s" viewBox="0 0 880 360" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Сто человек с порогами от 0 до 99"></svg>
+  </div>
+  <div class="steps">
+    <div class="st on" id="st1"><h3><b>1</b>У каждого свой порог</h3><p>Порог — сколько людей должно выйти, прежде чем выйду я. Порог 0 — зачинщик: выходит сам. Порог 5 — выйду, когда увижу пятерых.</p></div>
+    <div class="st" id="st2"><h3><b>2</b>Толпа А: цепочка</h3><p>Пороги идут подряд: 0, 1, 2 … 99. Вышел зачинщик — хватает тому, у кого порог 1. Вышли двое — хватает порогу 2. И так до последнего: выходят все сто.</p></div>
+    <div class="st" id="st3"><h3><b>3</b>Толпа Б: одно звено</h3><p>Всё то же, только у одного человека порог не 1, а 2. Зачинщик выходит — и всё: одного вышедшего не хватает никому.</p></div>
+    <div class="st" id="st4"><h3><b>4</b>Что это значит</h3><p>У обеих толп средний порог почти одинаковый — 49,5. А исход противоположный. Со стороны одну назовут буйной, другую мирной, хотя люди в них почти те же.</p></div>
+  </div>
+</main>
+
+<footer>
+  <div class="cap">Тем, кто строит живые миры</div>
+  <div class="cols">
+    <div><h4><b>1</b>Событие не пишут — его выращивают</h4><p>В правилах нет слова «бунт». Каждый видит, сколько вышло, решает и выходит — мир складывает выходы в новое число, и круг повторяется. Этот круг — сердце любой симуляции с существами.</p></div>
+    <div><h4><b>2</b>Мелочь внизу переворачивает исход</h4><p>Один порог из ста решил, будет ли бунт. Поэтому мир с существами проверяют сериями прогонов: один прогон ничего не доказывает.</p></div>
+    <div><h4><b>3</b>Смотри на разброс, а не на среднее</h4><p>Среднее у толп одно, исход — разный. Чтобы понять мир, смотри, как распределены существа, а не какое среднее.</p></div>
+    <div class="src">Где ещё работает, по самой статье: забастовки, голосование, слухи, новинки, переезды.<br><b>Источник:</b> Mark Granovetter, «Threshold Models of Collective Behavior», American Journal of Sociology 83(6), 1978.</div>
+  </div>
+</footer>
+
+<div id="tip"></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('s');
+const people = [];
+for (let i = 0; i < 100; i++) {
+  const x = 22 + (i % 20) * 44, y = 52 + Math.floor(i / 20) * 70;
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'p'); g.setAttribute('transform', `translate(${x} ${y})`); g.dataset.i = i;
+  g.innerHTML = '<rect x="-21" y="-34" width="42" height="68" fill="transparent"/><line class="arm" x1="9" y1="-6" x2="15" y2="-26"/><circle class="hd" cx="0" cy="-16" r="7"/><path class="bd" d="M-11 10 Q-11 -6 0 -6 Q11 -6 11 10 Z"/><text class="th" x="0" y="27"></text>';
+  svg.appendChild(g); people.push(g);
+}
+const note = document.createElementNS(NS, 'text');
+note.setAttribute('font-size', '13'); note.setAttribute('font-weight', '700'); note.setAttribute('fill', '#e30613');
+svg.appendChild(note);
+
+let th = [], edited = new Set(), out = [], N = 0, timer = null, crowd = '', seenA = false, seenB = false;
+function setCrowd(kind){
+  th = Array.from({length: 100}, (_, i) => i); edited = new Set(); crowd = kind;
+  if (kind === 'B') { th[1] = 2; edited.add(1); }
+  clear();
+}
+function clear(){ stop(); out = Array(100).fill(false); N = 0; document.getElementById('res').innerHTML = ''; note.textContent = ''; draw(); }
+function draw(){
+  people.forEach((g, i) => {
+    g.querySelector('.th').textContent = th[i];
+    g.setAttribute('class', 'p' + (out[i] ? ' out' : '') + (edited.has(i) ? ' ed' : ''));
+  });
+  document.getElementById('n').textContent = N;
+  document.getElementById('runA').classList.toggle('on', crowd === 'A');
+  document.getElementById('runB').classList.toggle('on', crowd === 'B');
+  document.getElementById('runC').classList.toggle('on', crowd === 'C');
+}
+function steps(){
+  document.getElementById('st2').classList.toggle('on', seenA);
+  document.getElementById('st3').classList.toggle('on', seenB);
+  document.getElementById('st4').classList.toggle('on', seenA && seenB);
+}
+function stop(){ if (timer) clearTimeout(timer); timer = null; }
+function finish(){
+  stop();
+  const res = document.getElementById('res');
+  if (N === 100) res.innerHTML = 'Бунт: вышли <span>все 100</span>.';
+  else if (N === 1) res.innerHTML = 'Тишина: вышел <span>один</span> зачинщик — следом никто.';
+  else res.innerHTML = 'Вышли <span>' + N + '</span> из 100 — и цепочка остановилась.';
+  if (N < 100) {
+    const k = th.map((t, i) => [t, i]).filter(([t, i]) => !out[i]).sort((a, b) => a[0] - b[0])[0];
+    if (k) {
+      const i = k[1], x = 22 + (i % 20) * 44, y = 52 + Math.floor(i / 20) * 70;
+      note.setAttribute('x', x - 6); note.setAttribute('y', y - 34);
+      note.textContent = '↓ ему нужно ' + k[0] + ', а вышел ' + (N === 1 ? 'один' : N);
+    }
+  }
+}
+function step(k){
+  const fresh = [];
+  for (let i = 0; i < 100; i++) if (!out[i] && th[i] <= N) fresh.push(i);
+  if (!fresh.length) { finish(); return; }
+  fresh.forEach(i => people[i].classList.add('new'));
+  const slow = k < 5;
+  timer = setTimeout(() => {
+    fresh.forEach(i => out[i] = true);
+    N += fresh.length; draw();
+    if (N >= 100) { finish(); return; }
+    timer = setTimeout(() => step(k + 1), slow ? 450 : 40);
+  }, slow ? 450 : 70);
+}
+function run(kind){
+  if (kind === 'C') { crowd = 'C'; clear(); } else setCrowd(kind);
+  if (kind === 'A') seenA = true;
+  if (kind === 'B') seenB = true;
+  steps(); draw();
+  timer = setTimeout(() => step(0), 300);
+}
+document.getElementById('runA').onclick = () => run('A');
+document.getElementById('runB').onclick = () => run('B');
+document.getElementById('runC').onclick = () => run('C');
+svg.addEventListener('click', e => {
+  const g = e.target.closest('.p'); if (!g) return;
+  const i = +g.dataset.i;
+  th[i] = Math.max(0, Math.min(99, th[i] + (e.shiftKey ? -1 : 1)));
+  edited.add(i); crowd = 'C'; clear(); showTip(e, i);
+});
+const tip = document.getElementById('tip');
+function showTip(e, i){
+  tip.innerHTML = '<b>Порог ' + th[i] + '</b>: ' + (th[i] === 0 ? 'зачинщик — выходит сам.' : 'выйдет, когда выйдут ' + th[i] + '.') + '<br><span style="color:#555">Щёлкни — порог +1, с Shift — −1. Потом «▶ Своя толпа».</span>';
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 16;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+svg.addEventListener('mousemove', e => { const g = e.target.closest && e.target.closest('.p'); if (g) showTip(e, +g.dataset.i); else tip.style.display = 'none'; });
+svg.addEventListener('mouseleave', () => tip.style.display = 'none');
+setCrowd('A');
+</script>
+</body>
+</html>

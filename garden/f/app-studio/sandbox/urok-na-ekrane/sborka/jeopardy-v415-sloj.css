@@ -1,0 +1,8 @@
+/* ══ v4.15 (01.12, the author: «внимание 50/50… дать одному превосходство… я бы дал иллюстрации» — «Да»): the picture leads the cover
+     (≈ 60 % of the width), the steps are its captions — a step smaller ══ */
+.howp{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:calc(var(--u)*3.5)}
+.howp .hside{gap:calc(var(--u)*1.8)}
+.howp .hlede{font-size:max(12px,calc(var(--u)*2.6))}
+.howp .ksteps{gap:calc(var(--u)*1.4)}
+.howp .ksteps li{font-size:calc(var(--u)*3.3);gap:calc(var(--u)*1.6);padding:calc(var(--u)*1.2) calc(var(--u)*1.7)}
+.howp .ksteps li .k{width:calc(var(--u)*4.4);height:calc(var(--u)*4.4);font-size:calc(var(--u)*2.4)}

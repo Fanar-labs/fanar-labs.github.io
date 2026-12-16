@@ -1,0 +1,75 @@
+<svg viewBox="0 0 780 600" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <rect x="0" y="0" width="780" height="600" fill="#FDFCFA"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.6"/>
+    </marker>
+  </defs>
+
+  <text x="40" y="34" font-size="17" font-weight="700" fill="#2B2B2B">Путь звука: от воздуха до движения</text>
+  <text x="40" y="52" font-size="10.5" fill="#6B7280">living-ai · 2026-08-04 · ступень 3, звено 2 «уши». Зеркало схемы put-signala (там путь команды, тут путь слуха)</text>
+
+  <rect x="30" y="72" width="720" height="112" rx="8" fill="none" stroke="#D1D5DB" stroke-dasharray="4 4"/>
+  <text x="46" y="92" font-size="11" font-weight="700" fill="#374151">У ТЕБЯ В КОМНАТЕ · звук становится числами</text>
+  <rect x="55" y="102" width="150" height="62" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="130" y="126" font-size="12" font-weight="700" fill="#2B2B2B" text-anchor="middle">воздух</text>
+  <text x="130" y="144" font-size="10" fill="#6B7280" text-anchor="middle">ты говоришь</text>
+  <rect x="230" y="102" width="150" height="62" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="305" y="126" font-size="12" font-weight="700" fill="#2B2B2B" text-anchor="middle">микрофон Мака</text>
+  <text x="305" y="144" font-size="10" fill="#6B7280" text-anchor="middle">мембрана дрожит</text>
+  <rect x="405" y="102" width="150" height="62" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="480" y="126" font-size="12" font-weight="700" fill="#2B2B2B" text-anchor="middle">оцифровка</text>
+  <text x="480" y="144" font-size="10" fill="#6B7280" text-anchor="middle">16 000 замеров в секунду</text>
+  <rect x="580" y="102" width="150" height="62" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="655" y="126" font-size="12" font-weight="700" fill="#2B2B2B" text-anchor="middle">пачки по 512</text>
+  <text x="655" y="144" font-size="10" fill="#6B7280" text-anchor="middle">кусочек ≈ 32 мс</text>
+  <line x1="205" y1="133" x2="230" y2="133" stroke="#374151" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="380" y1="133" x2="405" y2="133" stroke="#374151" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="555" y1="133" x2="580" y2="133" stroke="#374151" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <rect x="30" y="204" width="720" height="112" rx="8" fill="none" stroke="#D97706" stroke-dasharray="4 4"/>
+  <text x="46" y="224" font-size="11" font-weight="700" fill="#92400E">В НАШЕЙ ПРОГРАММЕ · из тысяч чисел остаётся ОДНО</text>
+  <rect x="55" y="234" width="150" height="62" rx="6" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="130" y="258" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">громкость (RMS)</text>
+  <text x="130" y="276" font-size="10" fill="#92400E" text-anchor="middle">512 чисел → одно</text>
+  <rect x="230" y="234" width="150" height="62" rx="6" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="305" y="258" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">порог</text>
+  <text x="305" y="276" font-size="10" fill="#92400E" text-anchor="middle">фон комнаты × 4</text>
+  <rect x="405" y="234" width="150" height="62" rx="6" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="480" y="258" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">сглаживание</text>
+  <text x="480" y="276" font-size="10" fill="#92400E" text-anchor="middle">чтобы не дёргался</text>
+  <rect x="580" y="234" width="150" height="62" rx="6" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="655" y="258" font-size="12" font-weight="700" fill="#92400E" text-anchor="middle">таблица поз</text>
+  <text x="655" y="276" font-size="10" fill="#92400E" text-anchor="middle">21 готовая, выбрать одну</text>
+  <line x1="205" y1="265" x2="230" y2="265" stroke="#D97706" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="380" y1="265" x2="405" y2="265" stroke="#D97706" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="555" y1="265" x2="580" y2="265" stroke="#D97706" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <rect x="30" y="336" width="720" height="112" rx="8" fill="none" stroke="#D1D5DB" stroke-dasharray="4 4"/>
+  <text x="46" y="356" font-size="11" font-weight="700" fill="#374151">ВНУТРИ РИЧИ · поза становится движением</text>
+  <rect x="55" y="366" width="150" height="62" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="130" y="390" font-size="12" font-weight="700" fill="#2B2B2B" text-anchor="middle">set_target</text>
+  <text x="130" y="408" font-size="10" fill="#6B7280" text-anchor="middle">«цель прямо сейчас»</text>
+  <rect x="230" y="366" width="150" height="62" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="305" y="390" font-size="12" font-weight="700" fill="#2B2B2B" text-anchor="middle">вебсокет</text>
+  <text x="305" y="408" font-size="10" fill="#6B7280" text-anchor="middle">труба Мак ↔ робот</text>
+  <rect x="405" y="366" width="150" height="62" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="480" y="390" font-size="12" font-weight="700" fill="#2B2B2B" text-anchor="middle">демон</text>
+  <text x="480" y="408" font-size="10" fill="#6B7280" text-anchor="middle">поза → углы моторов</text>
+  <rect x="580" y="366" width="150" height="62" rx="6" fill="#FFFFFF" stroke="#9CA3AF"/>
+  <text x="655" y="390" font-size="12" font-weight="700" fill="#2B2B2B" text-anchor="middle">6 моторов + 2 антенны</text>
+  <text x="655" y="408" font-size="10" fill="#6B7280" text-anchor="middle">он прислушивается</text>
+  <line x1="205" y1="397" x2="230" y2="397" stroke="#374151" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="380" y1="397" x2="405" y2="397" stroke="#374151" stroke-width="1.4" marker-end="url(#ar)"/>
+  <line x1="555" y1="397" x2="580" y2="397" stroke="#374151" stroke-width="1.4" marker-end="url(#ar)"/>
+
+  <path d="M745 133 C 768 133 768 265 745 265" fill="none" stroke="#D97706" stroke-width="1.2" marker-end="url(#ar)"/>
+  <path d="M745 265 C 768 265 768 397 745 397" fill="none" stroke="#D97706" stroke-width="1.2" marker-end="url(#ar)"/>
+
+  <rect x="30" y="470" width="720" height="52" rx="6" fill="#FFFBEB" stroke="#D97706"/>
+  <text x="46" y="492" font-size="12" font-weight="700" fill="#92400E">Нигде в этой цепочке нет СЛОВ.</text>
+  <text x="46" y="510" font-size="11" fill="#92400E">Ричи реагирует на силу звука, как растение на свет: громче — выше антенны. Слова появятся в звене 3 (распознавание).</text>
+
+  <text x="40" y="548" font-size="10" fill="#6B7280">Весь путь занимает ~50 мс и повторяется 50 раз в секунду. Слух живёт в отдельном потоке, тело — в главном:</text>
+  <text x="40" y="564" font-size="10" fill="#6B7280">закон «одно тело — один хозяин» (ступень 2) соблюдён — слушатель только кладёт число, команды шлёт единственный цикл.</text>
+</svg>

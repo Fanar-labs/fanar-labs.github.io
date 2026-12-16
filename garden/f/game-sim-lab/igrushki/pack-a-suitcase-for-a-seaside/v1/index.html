@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Seaside Suitcase v1</title>
+<style>html,body{margin:0;background:#1d2a33;overflow:hidden}canvas{display:block;margin:0 auto}</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv = document.getElementById('c'), g = cv.getContext('2d');
+const W = 700, H = 500, CELL = 32, ROWS = 7, SY = 46, TRAY_Y = 284;
+let COLS = 11, snapPx = 24, settle = 18, sqAmt = 0.12, toothPx = 12;
+const S = { feel: true, fold: true, zip: true };
+let soundOn = true;
+
+const rect = (w, h) => { const a = []; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) a.push([x, y]); return a; };
+// cloth: three forms (flat, folded, rolled). Rigid things: one shape.
+const DEFS = [
+  { name: 'beach towel',    ic: '🏖️', clr: '#4aa3c7', cloth: true, forms: [rect(6,4), rect(3,4), rect(6,2)], hx: 14,  hy: TRAY_Y },
+  { name: 'hardcover book', ic: '📕', clr: '#9a4b5c', forms: [rect(3,4)],                                 hx: 216, hy: TRAY_Y },
+  { name: 'tee',            ic: '👕', clr: '#e8826a', cloth: true, forms: [rect(4,3), rect(3,2), rect(6,1)], hx: 322, hy: TRAY_Y },
+  { name: 'flip-flops',     ic: '🩴', clr: '#e2b94a', forms: [[[0,0],[0,1],[0,2],[1,1],[1,2],[1,3]]],      hx: 460, hy: TRAY_Y },
+  { name: 'water bottle',   ic: '🥤', clr: '#5fb3a1', forms: [rect(1,4)],                                 hx: 534, hy: TRAY_Y },
+  { name: 'sunscreen',      ic: '🧴', clr: '#d98c3f', forms: [rect(1,2)],                                 hx: 580, hy: TRAY_Y },
+  { name: 'cookie tin',     ic: '🍪', clr: '#7a8fc4', forms: [rect(2,2)],                                 hx: 622, hy: TRAY_Y },
+  { name: 'sun hat',        ic: '👒', clr: '#c9a46a', forms: [[[1,0],[2,0],[3,0],[0,1],[1,1],[2,1],[3,1],[4,1]]], hx: 14,  hy: 420 },
+  { name: 'shorts',         ic: '🩳', clr: '#6aa56a', cloth: true, forms: [rect(5,2), rect(3,2), rect(6,1)], hx: 190, hy: 420 },
+];
+
+let items, drag = null, zip, moves, folds, tStart, tEnd, msg = '', msgT = 0, mx = -99, my = -99, last = 0;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const sx = () => Math.round((W - COLS * CELL) / 2);
+const say = t => { msg = t; msgT = 5; };
+
+function rotc(c) { const h = Math.max(...c.map(p => p[1])) + 1; return c.map(([x, y]) => [h - 1 - y, x]); }
+function shape(o) {
+  const f = o.cloth ? (S.fold ? o.f : 1) : 0;
+  let c = o.forms[f];
+  for (let i = 0; i < o.rot; i++) c = rotc(c);
+  return { cells: c, w: Math.max(...c.map(p => p[0])) + 1, h: Math.max(...c.map(p => p[1])) + 1 };
+}
+
+function reset() {
+  items = DEFS.map(d => ({ name: d.name, ic: d.ic, clr: d.clr, cloth: !!d.cloth, forms: d.forms, hx: d.hx, hy: d.hy,
+    f: 0, rot: 0, placed: false, pc: 0, pr: 0, x: d.hx, y: d.hy, tx: d.hx, ty: d.hy, sq: 0 }));
+  drag = null;
+  zip = { p: 0, held: false, done: false, tick: 0 };
+  moves = 0; folds = 0; tStart = null; tEnd = null;
+  say('Drag a piece into the case.');
+}
+const allIn = () => items.every(o => o.placed);
+const locked = () => zip.p > 0.02 || zip.done;
+
+function occSet(self) {
+  const s = new Set();
+  for (const o of items) { if (o === self || !o.placed) continue; for (const [x, y] of shape(o).cells) s.add((o.pc + x) + ',' + (o.pr + y)); }
+  return s;
+}
+function fits(sh, c, r, occ) {
+  for (const [x, y] of sh.cells) {
+    const cc = c + x, rr = r + y;
+    if (cc < 0 || cc >= COLS || rr < 0 || rr >= ROWS || occ.has(cc + ',' + rr)) return false;
+  }
+  return true;
+}
+function findSpot(o) {
+  const sh = shape(o), occ = occSet(o);
+  const c0 = Math.round((o.x - sx()) / CELL), r0 = Math.round((o.y - SY) / CELL);
+  let best = null, bd = 1e9;
+  for (let dc = -1; dc <= 1; dc++) for (let dr = -1; dr <= 1; dr++) {
+    const c = c0 + dc, r = r0 + dr;
+    const d = Math.hypot(o.x - (sx() + c * CELL), o.y - (SY + r * CELL));
+    if (d > snapPx || !fits(sh, c, r, occ)) continue;
+    if (d < bd) { bd = d; best = { c, r }; }
+  }
+  return best;
+}
+function touchesCase(o) {
+  const b = shape(o);
+  return o.x < sx() + COLS * CELL && o.x + b.w * CELL > sx() && o.y < SY + ROWS * CELL && o.y + b.h * CELL > SY;
+}
+function normalize() {
+  const s = new Set();
+  for (const o of items) {
+    if (!o.placed) continue;
+    const sh = shape(o);
+    if (fits(sh, o.pc, o.pr, s)) {
+      for (const [x, y] of sh.cells) s.add((o.pc + x) + ',' + (o.pr + y));
+      o.tx = o.x = sx() + o.pc * CELL; o.ty = o.y = SY + o.pr * CELL;
+    } else { o.placed = false; o.x = o.tx = o.hx; o.y = o.ty = o.hy; }
+  }
+  if (!allIn() && !zip.done) { zip.p = 0; zip.held = false; }
+}
+
+function hit(x, y, ignoreLock) {
+  for (let i = items.length - 1; i >= 0; i--) {
+    const o = items[i];
+    if (o.placed && locked() && !ignoreLock) continue;
+    const cx = Math.floor((x - o.x) / CELL), cy = Math.floor((y - o.y) / CELL);
+    if (shape(o).cells.some(c => c[0] === cx && c[1] === cy)) return o;
+  }
+  return null;
+}
+const pullX = () => sx() + zip.p * COLS * CELL;
+const pullActive = () => allIn() && S.zip && !zip.done;
+const btn = { x: 604, y: 4, w: 92, h: 20 };
+const inBtn = (x, y) => x >= btn.x && x <= btn.x + btn.w && y >= btn.y && y <= btn.y + btn.h;
+
+// ---------- sound (only when the sound button is on; closed on page exit) ----------
+let AC = null;
+function ac() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; } }
+  if (AC.state === 'suspended') AC.resume();
+  return AC;
+}
+const snd = () => soundOn && S.feel && AC;
+function tone(f0, f1, dur, vol, type) {
+  if (!snd()) return; const a = AC, t = a.currentTime;
+  const o = a.createOscillator(), gn = a.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(f1, t + dur);
+  gn.gain.setValueAtTime(vol, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(gn).connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function nz(dur, vol, type, f, q) {
+  if (!snd()) return; const a = AC, t = a.currentTime;
+  const b = a.createBuffer(1, Math.max(1, Math.floor(a.sampleRate * dur)), a.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+  const s = a.createBufferSource(), fl = a.createBiquadFilter(), gn = a.createGain();
+  s.buffer = b; fl.type = type; fl.frequency.value = f; fl.Q.value = q;
+  gn.gain.setValueAtTime(vol, t); gn.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(fl).connect(gn).connect(a.destination); s.start(t);
+}
+const sndPick = () => nz(0.03, 0.05, 'highpass', 2500, 1);
+const sndPlace = () => { tone(170, 70, 0.1, 0.22); nz(0.05, 0.08, 'lowpass', 900, 1); };
+const sndSoft = () => tone(150, 90, 0.08, 0.1);
+const sndFold = () => nz(0.14, 0.12, 'bandpass', 1800, 0.8);
+const sndNo = () => tone(110, 90, 0.12, 0.12, 'triangle');
+const sndTick = p => nz(0.018, 0.07, 'highpass', 2200 + p * 2500, 1);
+const sndZipEnd = () => { tone(120, 55, 0.28, 0.25); nz(0.2, 0.08, 'lowpass', 700, 1); };
+document.addEventListener('visibilitychange', () => { if (AC) { document.hidden ? AC.suspend() : AC.resume(); } });
+window.addEventListener('pagehide', () => { if (AC) { AC.close(); AC = null; } });
+
+// ---------- actions ----------
+function reshape(o, fn) {
+  const a = shape(o); fn(o); const b = shape(o);
+  if (drag && drag.it === o) { drag.ox = b.w * CELL / 2; drag.oy = b.h * CELL / 2; o.x = mx - drag.ox; o.y = my - drag.oy; }
+  else {
+    o.x = clamp(o.x + (a.w - b.w) * CELL / 2, 0, W - b.w * CELL);
+    o.y = clamp(o.y + (a.h - b.h) * CELL / 2, TRAY_Y - 2, H - b.h * CELL);
+    o.tx = o.x; o.ty = o.y;
+  }
+}
+function keyTarget() {
+  if (drag) return drag.it;
+  const o = hit(mx, my, true);
+  if (o && o.placed) { say('Pick the piece up first, then turn or fold it.'); return null; }
+  return o;
+}
+function doRotate() { const o = keyTarget(); if (!o) return; reshape(o, p => p.rot = (p.rot + 1) % 4); sndPick(); }
+function doFold() {
+  const o = keyTarget(); if (!o) return;
+  if (!o.cloth) { say('The ' + o.name + ' is rigid — it will not fold.'); return; }
+  if (!S.fold) { say('Folding is switched off.'); return; }
+  reshape(o, p => p.f = (p.f + 1) % 3); folds++; if (S.feel) o.sq = 0.8; sndFold();
+}
+function drop() {
+  const d = drag, o = d.it; drag = null;
+  const spot = findSpot(o);
+  if (spot) {
+    o.placed = true; o.pc = spot.c; o.pr = spot.r;
+    o.tx = sx() + spot.c * CELL; o.ty = SY + spot.r * CELL;
+    if (S.feel) o.sq = 1; else { o.x = o.tx; o.y = o.ty; }
+    moves++; sndPlace();
+    if (allIn()) say(S.zip ? 'Everything fits! Pull the zip across.' : 'Everything fits!');
+    else say('');
+  } else if (touchesCase(o)) {
+    const p = d.prev;
+    Object.assign(o, { f: p.f, rot: p.rot, placed: p.placed, pc: p.pc, pr: p.pr });
+    o.tx = p.placed ? sx() + p.pc * CELL : p.x; o.ty = p.placed ? SY + p.pr * CELL : p.y;
+    if (!S.feel) { o.x = o.tx; o.y = o.ty; }
+    sndNo(); say('No room there — turn it (R), fold it (F) or try another spot.');
+  } else {
+    const b = shape(o);
+    o.x = clamp(o.x, 0, W - b.w * CELL); o.y = clamp(o.y, TRAY_Y - 2, H - b.h * CELL);
+    o.tx = o.x; o.ty = o.y; sndSoft();
+  }
+}
+function finishZip() {
+  zip.p = 1; zip.done = true; zip.held = false; tEnd = performance.now(); sndZipEnd();
+  const t = Math.round((tEnd - (tStart || tEnd)) / 1000);
+  window.IGRUSHKA.poslednyaya = { ishod: 'zipped', vremya: t, hody: moves, skladki: folds,
+    stroka: 'zipped in ' + t + ' s · ' + moves + ' drops · ' + folds + ' folds' };
+  say('');
+}
+function zipTo(p) {
+  zip.p = p;
+  const idx = Math.floor(p * COLS * CELL / toothPx);
+  if (idx !== zip.tick) { if (idx > zip.tick) for (let i = 0; i < Math.min(3, idx - zip.tick); i++) sndTick(p); zip.tick = idx; }
+  if (p >= 0.985) finishZip();
+}
+
+// ---------- input ----------
+function pt(e) {
+  const r = cv.getBoundingClientRect();
+  return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height];
+}
+cv.addEventListener('contextmenu', e => { e.preventDefault(); if (drag) doRotate(); });
+cv.addEventListener('mousedown', e => {
+  const [x, y] = pt(e); mx = x; my = y; ac();
+  if (e.button === 2) return;
+  if (inBtn(x, y)) { soundOn = !soundOn; say(soundOn ? 'Sound on.' : 'Sound off.'); return; }
+  if (zip.done) return;
+  if (pullActive() && Math.hypot(x - pullX(), y - 28) <= 16) { zip.held = true; return; }
+  const o = hit(x, y, true);
+  if (!o) return;
+  if (o.placed && locked()) { say('Pull the zip back open to move things.'); return; }
+  items.splice(items.indexOf(o), 1); items.push(o);
+  drag = { it: o, ox: x - o.x, oy: y - o.y, prev: { x: o.x, y: o.y, placed: o.placed, pc: o.pc, pr: o.pr, f: o.f, rot: o.rot } };
+  o.placed = false; o.tx = o.x; o.ty = o.y;
+  if (!tStart) tStart = performance.now();
+  sndPick(); say('');
+});
+window.addEventListener('mousemove', e => {
+  const [x, y] = pt(e); mx = x; my = y;
+  if (drag) { drag.it.x = x - drag.ox; drag.it.y = y - drag.oy; drag.it.tx = drag.it.x; drag.it.ty = drag.it.y; }
+  if (zip.held) zipTo(clamp((x - sx()) / (COLS * CELL), 0, 1));
+});
+window.addEventListener('mouseup', e => {
+  if (e.button !== 0) return;
+  if (drag) drop();
+  if (zip.held) zip.held = false;
+});
+window.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === 'r') doRotate(); else if (k === 'f') doFold(); else if (k === 'n') reset();
+});
+
+// ---------- drawing ----------
+function drawPiece(o, lift, hov) {
+  const sh = shape(o), w = sh.w * CELL, h = sh.h * CELL;
+  g.save();
+  g.translate(o.x + w / 2, o.y + h / 2);
+  let kx = 1, ky = 1;
+  if (S.feel && o.sq > 0) { ky = 1 - sqAmt * o.sq; kx = 1 + sqAmt * 0.6 * o.sq; }
+  if (lift) { kx *= 1.04; ky *= 1.04; g.shadowColor = 'rgba(0,0,0,.45)'; g.shadowBlur = 12; g.shadowOffsetY = 6; }
+  g.scale(kx, ky); g.translate(-w / 2, -h / 2);
+  const set = new Set(sh.cells.map(c => c[0] + ',' + c[1]));
+  g.fillStyle = o.clr;
+  for (const [x, y] of sh.cells) g.fillRect(x * CELL, y * CELL, CELL, CELL);
+  g.shadowColor = 'transparent';
+  g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1;
+  for (const [x, y] of sh.cells) g.strokeRect(x * CELL + .5, y * CELL + .5, CELL - 1, CELL - 1);
+  g.strokeStyle = hov ? '#fff' : 'rgba(20,20,30,.75)'; g.lineWidth = 2; g.beginPath();
+  for (const [x, y] of sh.cells) {
+    const X = x * CELL, Y = y * CELL;
+    if (!set.has(x + ',' + (y - 1))) { g.moveTo(X, Y); g.lineTo(X + CELL, Y); }
+    if (!set.has(x + ',' + (y + 1))) { g.moveTo(X, Y + CELL); g.lineTo(X + CELL, Y + CELL); }
+    if (!set.has((x - 1) + ',' + y)) { g.moveTo(X, Y); g.lineTo(X, Y + CELL); }
+    if (!set.has((x + 1) + ',' + y)) { g.moveTo(X + CELL, Y); g.lineTo(X + CELL, Y + CELL); }
+  }
+  g.stroke();
+  if (o.cloth && S.fold && o.f > 0) { // fold crease / roll bands
+    g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = 2; g.beginPath();
+    if (o.f === 1) { if (w >= h) { g.moveTo(w / 2, 3); g.lineTo(w / 2, h - 3); } else { g.moveTo(3, h / 2); g.lineTo(w - 3, h / 2); } }
+    else { const n = Math.max(w, h) / CELL; for (let i = 1; i < n; i++) { if (w >= h) { g.moveTo(i * CELL, 3); g.lineTo(i * CELL, h - 3); } else { g.moveTo(3, i * CELL); g.lineTo(w - 3, i * CELL); } } }
+    g.stroke();
+  }
+  g.font = '18px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(o.ic, w / 2, h / 2 + 1);
+  g.restore();
+}
+function cellsAt(sh, c, r, fill, stroke) {
+  g.fillStyle = fill; g.strokeStyle = stroke; g.lineWidth = 2;
+  for (const [x, y] of sh.cells) {
+    const cc = c + x, rr = r + y;
+    if (cc < 0 || cc >= COLS || rr < 0 || rr >= ROWS) continue;
+    g.fillRect(sx() + cc * CELL, SY + rr * CELL, CELL, CELL);
+    g.strokeRect(sx() + cc * CELL + 1, SY + rr * CELL + 1, CELL - 2, CELL - 2);
+  }
+}
+function draw(hov) {
+  g.clearRect(0, 0, W, H);
+  g.fillStyle = '#f2e6cf'; g.fillRect(0, 0, W, H);                       // sand
+  g.fillStyle = '#e4d3b2'; g.fillRect(0, TRAY_Y - 8, W, H - TRAY_Y + 8); // tray
+  g.fillStyle = '#3b3b3b'; g.font = '12px sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+  g.fillText('Drag pieces in · R turn · F fold/roll clothes · then pull the zip', 10, 15);
+  // sound button
+  g.fillStyle = soundOn ? '#4aa3c7' : '#a9a9a9'; g.fillRect(btn.x, btn.y, btn.w, btn.h);
+  g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(soundOn ? '♪ sound on' : '♪ sound off', btn.x + btn.w / 2, btn.y + btn.h / 2 + 1);
+  // suitcase
+  const X = sx(), cw = COLS * CELL, ch = ROWS * CELL;
+  g.fillStyle = '#b5502f'; g.beginPath(); g.roundRect(X - 10, SY - 10, cw + 20, ch + 20, 12); g.fill();
+  g.fillStyle = '#fbf3e2'; g.fillRect(X, SY, cw, ch);
+  g.strokeStyle = 'rgba(0,0,0,.08)'; g.lineWidth = 1; g.beginPath();
+  for (let i = 1; i < COLS; i++) { g.moveTo(X + i * CELL, SY); g.lineTo(X + i * CELL, SY + ch); }
+  for (let j = 1; j < ROWS; j++) { g.moveTo(X, SY + j * CELL); g.lineTo(X + cw, SY + j * CELL); }
+  g.stroke();
+  if (drag) {
+    const o = drag.it, sp = findSpot(o);
+    if (sp) cellsAt(shape(o), sp.c, sp.r, 'rgba(70,190,110,.35)', 'rgba(40,150,80,.9)');
+    else if (touchesCase(o)) cellsAt(shape(o), Math.round((o.x - X) / CELL), Math.round((o.y - SY) / CELL), 'rgba(220,70,60,.25)', 'rgba(200,60,50,.8)');
+  }
+  for (const o of items) if (o !== (drag && drag.it)) drawPiece(o, false, o === hov);
+  if (drag) drawPiece(drag.it, true, false);
+  // zip
+  if (zip.p > 0) {
+    g.fillStyle = '#c9633f'; g.fillRect(X - 6, SY - 6, zip.p * cw + 6, ch + 12);
+    g.strokeStyle = 'rgba(255,255,255,.25)'; g.lineWidth = 1; g.setLineDash([6, 5]);
+    g.strokeRect(X - 2, SY - 2, zip.p * cw, ch + 4); g.setLineDash([]);
+  }
+  if (pullActive() || zip.done) {
+    g.strokeStyle = '#6b3320'; g.lineWidth = 3; g.beginPath(); g.moveTo(X, 28); g.lineTo(X + cw, 28); g.stroke();
+    g.strokeStyle = '#e9d9a8'; g.lineWidth = 3; g.setLineDash([2, toothPx - 2]); g.beginPath(); g.moveTo(X, 28); g.lineTo(pullX(), 28); g.stroke(); g.setLineDash([]);
+    const px = pullX();
+    g.fillStyle = '#e9c24a'; g.beginPath(); g.arc(px, 28, 10, 0, 7); g.fill();
+    g.strokeStyle = '#7a5a10'; g.lineWidth = 2; g.stroke();
+    if (!zip.done && zip.p < 0.02) { g.fillStyle = '#6b3320'; g.font = '12px sans-serif'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText('pull →', px + 16, 28); }
+  }
+  if (zip.done) {
+    g.fillStyle = 'rgba(40,30,20,.55)'; g.fillRect(X + cw / 2 - 150, SY + ch / 2 - 40, 300, 80);
+    g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 26px sans-serif'; g.fillText('Zipped!', X + cw / 2, SY + ch / 2 - 12);
+    g.font = '13px sans-serif'; g.fillText(Math.round((tEnd - tStart) / 1000) + ' s · press N to pack again', X + cw / 2, SY + ch / 2 + 16);
+  }
+  // tooltip
+  if (hov && !drag) {
+    g.font = '12px sans-serif'; const tw = g.measureText(hov.name).width + 10;
+    const tx = clamp(mx + 12, 2, W - tw - 2), ty = clamp(my - 24, 2, H - 20);
+    g.fillStyle = 'rgba(30,30,30,.85)'; g.fillRect(tx, ty, tw, 18);
+    g.fillStyle = '#fff'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(hov.name, tx + 5, ty + 9);
+  }
+  // bottom line
+  g.font = '12px sans-serif'; g.textBaseline = 'alphabetic'; g.textAlign = 'left'; g.fillStyle = '#5a3b2a';
+  if (msgT > 0 && msg) g.fillText(msg, 10, 496);
+  g.textAlign = 'right';
+  const cells = items.filter(o => o.placed).reduce((a, o) => a + shape(o).cells.length, 0);
+  g.fillText('packed ' + items.filter(o => o.placed).length + '/' + items.length + ' · ' + cells + ' cells of ' + COLS * ROWS, W - 10, 496);
+}
+
+function frame(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  for (const o of items) {
+    if (drag && drag.it === o) continue;
+    if (S.feel) { const k = Math.min(1, dt * settle); o.x += (o.tx - o.x) * k; o.y += (o.ty - o.y) * k; if (Math.abs(o.tx - o.x) < .3) o.x = o.tx; if (Math.abs(o.ty - o.y) < .3) o.y = o.ty; }
+    else { o.x = o.tx; o.y = o.ty; }
+    o.sq = Math.max(0, o.sq - dt * 4);
+  }
+  if (msgT > 0) msgT -= dt;
+  if (!S.zip && allIn() && !zip.done) zipTo(Math.min(1, zip.p + dt * 1.6));
+  const hov = drag ? null : hit(mx, my);
+  let cur = 'default';
+  if (drag || zip.held) cur = 'grabbing';
+  else if (inBtn(mx, my)) cur = 'pointer';
+  else if (pullActive() && Math.hypot(mx - pullX(), my - 28) <= 16) cur = 'grab';
+  else if (hov && !zip.done) cur = 'grab';
+  cv.style.cursor = cur;
+  draw(hov);
+  requestAnimationFrame(frame);
+}
+
+window.IGRUSHKA = {
+  ruchki: [
+    { id: 'cols', nazv: 'suitcase width — columns of room', min: 9, max: 14, shag: 1, znach: 11, tyazhelee: 'down' },
+    { id: 'snap', nazv: 'snap reach — how far a piece is pulled into a free spot (px)', min: 6, max: 48, shag: 6, znach: 24, tyazhelee: 'down' },
+    { id: 'settle', nazv: 'settle speed — how fast a piece glides into place', min: 4, max: 40, shag: 4, znach: 18, tyazhelee: '' },
+    { id: 'squash', nazv: 'squash — how hard a piece squashes when it lands (%)', min: 0, max: 30, shag: 6, znach: 12, tyazhelee: '' },
+    { id: 'teeth', nazv: 'zip teeth spacing — px between zip clicks', min: 4, max: 40, shag: 4, znach: 12, tyazhelee: '' },
+  ],
+  vyklyuchateli: [
+    { id: 'feel', nazv: 'snug feel — glide, squash and sounds', kirpich: 'Sensory-Motoric Engrossment', vkl: true },
+    { id: 'fold', nazv: 'fold and roll — clothes can change shape', kirpich: '', vkl: true },
+    { id: 'zip', nazv: 'zip pull — drag it shut by hand', kirpich: '', vkl: true },
+  ],
+  upravlenie: [
+    { mysh: 'drag', chto: 'carry a piece into the case' },
+    { klavishi: ['R'], chto: 'turn the piece you hold (or right-click)' },
+    { klavishi: ['F'], chto: 'fold / roll a cloth piece' },
+    { mysh: 'drag', chto: 'pull the zip across when all is in' },
+    { klavishi: ['N'], chto: 'pack again' },
+  ],
+  cel: 'Fit every piece into the case, then zip it shut.',
+  vvodnaya: 'You are packing for a seaside holiday.',
+  veshchi: ['beach towel', 'tee', 'shorts', 'sun hat', 'flip-flops', 'hardcover book', 'water bottle', 'cookie tin', 'sunscreen', 'zip pull'],
+  ustanovit(id, v) {
+    if (id === 'cols') { COLS = v; normalize(); }
+    else if (id === 'snap') snapPx = v;
+    else if (id === 'settle') settle = v;
+    else if (id === 'squash') sqAmt = v / 100;
+    else if (id === 'teeth') toothPx = v;
+  },
+  pereklyuchit(id, vkl) { S[id] = vkl; if (id === 'fold') normalize(); if (id === 'zip' && vkl && zip.done === false) zip.p = 0; },
+  sbros() { reset(); },
+  poslednyaya: null,
+};
+
+reset();
+requestAnimationFrame(frame);
+</script></body></html>

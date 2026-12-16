@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Разводка пропусков — интерактивный стенд</title>
+<!-- Стенд 25.09 (просьба автора: «покажи наглядно эту классификацию уже как блок интерфейса, сделай интерактивный стенд»).
+     Не рабочий код расширения: отдельная модель пульта задания. Четыре вопроса по порядку работы учителя — какие слова спрятать ·
+     что пишет ученик · что ему дано · где это на листе — и живой лист справа. Методика — METODIKA.md, схема — schemas/razvodka.svg. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#dfe4d8;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#1d1c17}
+.page{display:grid;grid-template-columns:400px minmax(0,1fr);gap:18px;padding:16px;align-items:start;max-width:1280px;margin:0 auto}
+@media (max-width:980px){.page{grid-template-columns:minmax(0,420px);justify-content:center}.sheets.three{flex-direction:column}}
+/* пульт */
+.pult{position:relative;padding:12px 12px 14px 26px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;gap:10px;
+ background:repeating-linear-gradient(0deg,rgba(90,70,40,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(90,70,40,.045) 0 1px,transparent 1px 3px),var(--linen);
+ box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.cheek{position:absolute;left:0;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(255,236,205,.18),transparent 30%,transparent 70%,rgba(0,0,0,.22)),var(--wood);box-shadow:inset -1px 0 0 rgba(0,0,0,.28)}
+.mod{background:linear-gradient(180deg,#e9efe2,#dde6d4);border:1px solid #c3cfb7;border-radius:11px;padding:8px 10px 10px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,50,30,.08)}
+.mod h4{margin:0 0 8px;font:700 10.5px/1 system-ui;letter-spacing:1.3px;text-transform:uppercase;color:#5b7152;display:flex;align-items:center;gap:7px}
+.mod h4 .n{width:17px;height:17px;border-radius:50%;background:#5b7152;color:#fff;display:grid;place-items:center;font-size:10px;letter-spacing:0}
+.mod.dim{opacity:.55}
+.keys{display:flex;gap:7px}
+.hk{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px 6px;
+ border:1px solid #cbbfa7;border-radius:8px;background:linear-gradient(180deg,#fffdf7,#f1eadc);box-shadow:0 2px 0 #c9bca3,0 1px 0 #fff inset;cursor:pointer;
+ font:600 12px/1.15 system-ui;color:#3b3a32;text-align:center}
+.hk small{font-weight:400;font-size:10.5px;color:#6f6a5c}
+.hk.on{background:linear-gradient(180deg,#f3f8ee,#d9e8cd);border-color:#8fb27d;color:#2f4a26;transform:translateY(1px);box-shadow:0 1px 0 #8fb27d,0 1px 3px rgba(40,60,20,.12) inset}
+.hk:disabled{opacity:.42;cursor:not-allowed}
+.hk:before{content:"";position:absolute;top:5px;left:5px;width:6px;height:6px;border-radius:50%;background:#cfc4ad}.hk.on:before{background:#46c233;box-shadow:0 0 6px 1px rgba(70,194,51,.7)}
+.ex{font:13px/1 Helvetica,Arial,sans-serif;color:#1d1c17}.ex b{font-weight:400;color:#7d8a72}
+.small .hk{padding:5px 4px 4px;font-size:11.5px}
+.row{display:flex;gap:10px;align-items:center}
+/* крутилка N */
+.knobw{display:flex;align-items:center;gap:8px;font:600 12px system-ui;color:#3b3a32}
+.kn{width:40px;height:40px;border-radius:50%;border:1px solid #b5a88d;background:radial-gradient(circle at 36% 30%,#fffdf6 0,#efe7d6 55%,#d3c6ab 100%);box-shadow:0 3px 6px rgba(60,40,15,.25);position:relative;cursor:grab;touch-action:none}
+.kn:after{content:"";position:absolute;left:50%;top:4px;width:3px;height:12px;margin-left:-1.5px;border-radius:2px;background:#c46f4c}
+/* шкала помощи */
+.fends{display:flex;justify-content:space-between;margin:2px 4px 0;font:700 10px/1 system-ui;letter-spacing:.8px;text-transform:uppercase;color:#7d8a72}
+.fad{position:relative;height:88px;margin:0 2px;touch-action:none;user-select:none;cursor:pointer}
+.gauge{position:relative;touch-action:none;user-select:none;cursor:pointer}
+.gauge svg{display:block;width:100%;height:auto}
+.gauge .face{fill:url(#gface);stroke:#b9ae96}
+.gauge .arcb{fill:none;stroke:#cfc5b0;stroke-width:10;stroke-linecap:round}
+.gauge .tick{stroke:#7d735e;stroke-width:1.4}
+.gauge .gl{font:11px Helvetica,Arial,sans-serif;fill:#1d1c17}
+.gauge .gl.on{font-weight:700;fill:#2f4a26}
+.gauge .glb{fill:#fffdf7;stroke:#333;stroke-width:.9}
+.gauge .ends{font:700 8.5px system-ui;letter-spacing:.8px;fill:#7d8a72}
+.gauge .nm{font:600 11.5px system-ui;fill:#2f4a26}
+.gauge .needle{stroke:#c46f4c;stroke-width:3;stroke-linecap:round;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.gauge .needle.alt{stroke:#5b7152;stroke-width:2.2}
+.gauge .hub{fill:#fffdf6;stroke:#9d8e70}
+.gauge .nb{font:700 9px system-ui;fill:#fff}
+.ftr{position:absolute;left:18px;right:18px;top:20px;height:8px;border-radius:5px;background:linear-gradient(180deg,#b8ad96,#d8cfbc);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.fdt{position:absolute;top:12px;width:1px;height:24px;background:#9d937d}
+.fdl{position:absolute;top:43px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;width:70px;text-align:center}
+.fdl .g{font:11px/1 Helvetica,Arial,sans-serif;white-space:nowrap;padding:2px 3px;border-radius:3px}.fdl .g.bx{border:1px solid #333}
+.fdl .t{font:600 9.5px/1.15 system-ui;color:#6f6a5c}
+.fdl.on .t{color:#2f4a26}
+.fcap{position:absolute;top:8px;width:30px;height:32px;margin-left:-15px;border-radius:5px;border:1px solid #9d8e70;cursor:grab;display:grid;place-items:center;
+ background:linear-gradient(180deg,#fffdf6,#e9e0cc);box-shadow:0 3px 5px rgba(60,40,15,.3),0 1px 0 #fff inset;transition:left .15s}
+.fcap:before{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:#c46f4c}
+.fcap .m{position:relative;z-index:1;background:#fffdf6;border-radius:3px;padding:0 2px;font:700 10px/1.3 system-ui;color:#2f4a26}
+.fcap.act{border-color:#5fbf4b;box-shadow:0 0 0 2px rgba(95,191,75,.55),0 3px 5px rgba(60,40,15,.3)}
+.det{border-top:1px dashed #b9c6ad;margin-top:6px;padding-top:8px}
+.det .lab{font:700 9.5px/1 system-ui;letter-spacing:1px;text-transform:uppercase;color:#7d8a72;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{border:1px solid #cbbfa7;border-radius:12px;padding:3px 9px;background:#fffdf7;cursor:pointer;font:12px/1.2 system-ui;color:#3b3a32}
+.chip.on{background:#d9e8cd;border-color:#8fb27d;color:#2f4a26}
+.x3{flex:none;width:52px}
+.note{font-size:11.5px;color:#6f6a5c;margin-top:6px}
+/* живой лист */
+.right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.say{background:#1d1c17;color:#f3efe4;border-radius:10px;padding:10px 14px;font-size:13.5px;line-height:1.5}
+.say b{color:#bff0b0;font-weight:600}
+.sheets{display:flex;gap:12px;align-items:flex-start}
+.sheet{flex:1;min-width:0;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18);padding:22px 26px 26px;font:14.5px/2 Helvetica,Arial,sans-serif;color:#111}
+.sheets.three .sheet{padding:14px 14px 16px;font-size:11.5px;line-height:1.9}
+.sheet h3{margin:0 0 2px;font-size:17px}.sheets.three .sheet h3{font-size:13px}
+.sheet .lvl{float:right;font:700 11px system-ui;color:#5b7152}
+.rub{font-style:italic;color:#333;margin:0 0 8px;line-height:1.45;font-size:13px}.sheets.three .rub{font-size:10.5px}
+.box{border:1.5px solid #222;padding:3px 10px;margin:4px 0 10px;display:flex;flex-wrap:wrap;gap:2px 16px;line-height:1.6}
+.box s{color:#999}
+.gap{white-space:nowrap}
+.no{font-size:.7em;color:#777;margin-right:2px}
+.ln{display:inline-block;min-width:68px;border-bottom:1.3px solid #222;height:1.1em;vertical-align:-2px}
+.sheets.three .ln{min-width:40px}
+.hint{color:#444;font-style:italic;margin-left:3px}
+.opt{font-size:.85em;color:#333;margin-left:3px}
+.caps{float:right;font-weight:700;letter-spacing:.5px;margin-left:10px;color:#222}
+p{margin:0 0 6px}
+.legend{background:#f6f3ec;border:1px solid #d6cfbf;border-radius:10px;padding:10px 14px;font-size:12.5px;color:#3b3a32;line-height:1.55}
+.legend b{color:#1d1c17}
+</style>
+<script>
+(function () {
+  function svgUrl(svg) { return 'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")'; }
+  document.documentElement.style.setProperty('--wood', svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="28" height="1600"><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.5 0.007" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0 0.04  0 0 0 -2.8 2"/></filter><rect width="100%" height="100%" fill="#b07d4e"/><rect width="100%" height="100%" filter="url(#g)" opacity=".95"/></svg>'));
+  document.documentElement.style.setProperty('--linen', svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.29  0 0 0 0 0.19  0 0 0 0.46 -0.05"/></filter><rect width="100%" height="100%" fill="#efe7d6"/><rect width="100%" height="100%" filter="url(#n)"/></svg>'));
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="page">
+  <div class="pult"><i class="cheek"></i>
+    <div class="mod" id="m1"><h4><span class="n">1</span>Which words to hide</h4>
+      <div class="row"><div class="keys" style="flex:1"><button class="hk" data-pick="hand">By hand<small>click words</small></button>
+        <button class="hk" data-pick="auto">Every Nth word<small>classic cloze</small></button></div>
+        <div class="knobw" id="nw"><div class="kn" id="kn" title="Drag, scroll or click"></div><span id="nv">7</span></div></div>
+    </div>
+    <div class="mod" id="m2"><h4><span class="n">2</span>What students write</h4>
+      <div class="keys"><button class="hk" data-task="word"><span class="ex">went</span>Word<small>as in the text</small></button>
+        <button class="hk" data-task="form"><span class="ex">go <b>→</b> went</span>Form<small>of a given word</small></button>
+        <button class="hk" data-task="new"><span class="ex">joy <b>→</b> enjoy</span>New word<small>from a root · later</small></button></div>
+    </div>
+    <div class="mod" id="m3"><h4><span class="n">3</span>What students get <span style="flex:1"></span><button class="hk x3" id="x3">×3</button></h4>
+      <div class="gauge" id="fad"></div>
+      <div class="det" id="det"></div>
+    </div>
+    <div class="mod" id="m4"><h4><span class="n">4</span>Where it stands on the sheet</h4><div id="lay"></div>
+      <div class="note">Page settings — they change the look, not the task.</div></div>
+  </div>
+  <div class="right">
+    <div class="say" id="say"></div>
+    <div class="sheets" id="sheets"></div>
+    <div class="legend"><b>Как читать:</b> четыре вопроса по порядку работы учителя. <b>1</b> — какие слова спрятать (руками или каждое N-е).
+      <b>2</b> — что ученик пишет: само слово, форму данного слова или новое слово из корня. <b>3</b> — что ему дано: одна шкала от большей
+      помощи к меньшей, у каждого задания — своя; детали деления — под шкалой; ×3 — три бегунка. <b>4</b> — где подсказка стоит на листе:
+      это вид, не задание. Скобки — лишь место: в них может стоять начальная форма (задание «Форма») или перемешанные буквы ответа
+      (помощь «Буквы» у задания «Слово»).</div>
+  </div>
+</div>
+<script>
+(function () {
+  'use strict';
+  var TEXT = [
+    'My city has changed a lot since I was a child. When I was young, there were no big shopping centres and people bought food at the market.',
+    'Now there are modern buildings everywhere, and the old houses have disappeared. The streets are busier and the air is not as clean as it used to be.',
+    'However, some things are better. There is a new park near my house, and the buses are faster and more comfortable than before.'
+  ];
+  // что учитель спрятал руками — для каждого задания свой разумный набор
+  var HAND = {
+    word: ['changed', 'bought', 'market', 'buildings', 'disappeared', 'busier', 'clean', 'better', 'faster', 'comfortable'],
+    form: ['changed', 'bought', 'buildings', 'disappeared', 'busier', 'better', 'faster'],
+    'new': ['shopping', 'disappeared', 'comfortable']
+  };
+  var BASE = { changed: 'change', bought: 'buy', buildings: 'building', disappeared: 'disappear', busier: 'busy', better: 'good', faster: 'fast' };
+  var ROOT = { shopping: 'SHOP', disappeared: 'APPEAR', comfortable: 'COMFORT' };
+  var OPTS = { changed: ['grown', 'moved'], bought: ['sold', 'paid'], market: ['station', 'garden'], buildings: ['rivers', 'trees'],
+    disappeared: ['arrived', 'appeared'], busier: ['quieter', 'emptier'], clean: ['dirty', 'loud'], better: ['worse', 'older'],
+    faster: ['slower', 'longer'], comfortable: ['expensive', 'crowded'] };
+  var EXTRA = { word: ['station', 'quiet', 'river'], form: ['sell', 'tall', 'grow'] };
+
+  var SCALE = {
+    word: [{ k: 'order', g: 'a b c', bx: 1, t: 'Box, in order' }, { k: 'box', g: 'c a b', bx: 1, t: 'Box, mixed' },
+      { k: 'extra', g: 'c a b +', bx: 1, t: 'Box + extra words' }, { k: 'opts', g: 'a / b / c', t: 'Options at each gap' },
+      { k: 'letters', g: 'h _ _', t: 'Letters of the word' }, { k: 'none', g: '____', t: 'Nothing' }],
+    form: [{ k: 'base', g: '(go)', t: 'Base form at each gap' }, { k: 'fbox', g: 'go · run', bx: 1, t: 'Box of base forms' },
+      { k: 'fextra', g: 'go · run +', bx: 1, t: 'Box of base forms + extra' }],
+    'new': [{ k: 'rootl', g: 'COMFORT c…', t: 'Root + first letter' }, { k: 'root', g: 'COMFORT', t: 'Root only' }]
+  };
+  var S = { pick: 'hand', n: 7, task: 'word', pos: { word: 1, form: 0, 'new': 1 }, x3: false, caps: { word: [0, 2, 5], form: [0, 1, 2] },
+    letters: 'firstlen', place: 'after', boxPos: 'top', optPlace: 'inline' };
+  var LV = ['Easy', 'Medium', 'Hard'];
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+
+  // какие слова спрятаны: руками — набор задания; каждое N-е — механически, со второго предложения (так делают клоуз-тест)
+  function hidden() {
+    if (S.pick === 'hand') return { set: HAND[S.task], auto: false };
+    var n = 0, out = [], firstEnd = TEXT[0].indexOf('.');         // первое предложение не трогаем — оно даёт тему
+    TEXT.forEach(function (p, pi) {
+      p.replace(/[A-Za-z']+/g, function (w, i) {
+        if (pi === 0 && i < firstEnd) return w;
+        n++;
+        if (n % S.n === 0) out.push(pi + ':' + i);
+        return w;
+      });
+    });
+    return { set: out, auto: true };
+  }
+  function isHidden(h, w, pi, i) { return h.auto ? h.set.indexOf(pi + ':' + i) >= 0 : h.set.indexOf(w) >= 0; }
+  function shuffle(a, seed) { var r = a.slice(), s = seed || 7; for (var i = r.length - 1; i > 0; i--) { s = (s * 9301 + 49297) % 233280; var j = s % (i + 1), t = r[i]; r[i] = r[j]; r[j] = t; } return r; }
+  function mixLetters(w) { var a = shuffle(w.split(''), w.length * 13 + 5).join(''); return a === w ? w.split('').reverse().join('') : a; }
+  function letterHint(w) {
+    if (S.letters === 'mixed') return { tag: '<span class="hint">(' + esc(mixLetters(w)) + ')</span>', line: '' };
+    if (S.letters === 'half') { var h = Math.ceil(w.length / 2); return { tag: '', line: esc(w.slice(0, h)) + '<span class="ln" style="min-width:' + (w.length - h) * 9 + 'px"></span>' }; }
+    if (S.letters === 'first') return { tag: '', line: esc(w[0]) + '<span class="ln"></span>' };
+    return { tag: '', line: esc(w[0]) + ' ' + new Array(w.length).join('_ ') };
+  }
+  function rubric(task, k, h) {
+    if (task === 'word') {
+      if (k === 'order' || k === 'box') return 'Complete the text with the words from the box.';
+      if (k === 'extra') return 'Complete the text with the words from the box. There are three extra words.';
+      if (k === 'opts') return 'Choose the correct word for each gap: a, b or c.';
+      if (k === 'letters') return S.letters === 'mixed' ? 'Complete the text. The letters in brackets are mixed up.'
+        : S.letters === 'half' ? 'Complete the words.' : S.letters === 'first' ? 'Complete the words. The first letter is given.'
+        : 'Complete the words. The first letter and the number of letters are given.';
+      return h.auto ? 'Fill in each gap with one word.' : 'Fill in the gaps.';
+    }
+    if (task === 'form') {
+      if (k === 'base') return S.place === 'end' ? 'Put the word in capitals at the end of the line into the correct form.' : 'Put the words in brackets into the correct form.';
+      return 'Complete the text with the correct form of the words in the box.' + (k === 'fextra' ? ' There are three extra words.' : '');
+    }
+    return 'Use the word in capitals at the end of the line to form a word that fits the gap.';
+  }
+  // один лист: задание task, деление k
+  function sheet(task, k, label) {
+    var h = hidden(), answers = [], no = 0, body = '';
+    TEXT.forEach(function (p, pi) {
+      var html = '', last = 0, ends = [];
+      p.replace(/[A-Za-z']+/g, function (w, i) {
+        if (!isHidden(h, w, pi, i)) return w;
+        html += esc(p.slice(last, i)); last = i + w.length; no++; answers.push(w);
+        var num = '<span class="no">(' + no + ')</span>', g = '<span class="ln"></span>', tail = '';
+        if (task === 'word') {
+          if (k === 'opts') tail = S.optPlace === 'inline' ? '<span class="opt">(' + shuffle([w].concat(OPTS[w] || ['?', '?']), no).map(function (x, j) { return 'abc'[j] + ') ' + esc(x); }).join(' ') + ')</span>' : '';
+          if (k === 'letters') { var lh = letterHint(w); if (lh.line) g = lh.line; tail = lh.tag; }
+        } else if (task === 'form') {
+          if (k === 'base') { if (S.place === 'after') tail = '<span class="hint">(' + esc(BASE[w] || w) + ')</span>'; else ends.push((BASE[w] || w).toUpperCase()); }
+        } else {
+          if (k === 'rootl') g = esc(w[0]) + '<span class="ln"></span>';
+          ends.push(ROOT[w] || w.toUpperCase());
+        }
+        html += '<span class="gap">' + num + g + tail + '</span>';
+        return w;
+      });
+      html += esc(p.slice(last));
+      body += '<p>' + (ends.length ? '<span class="caps">' + ends.join(' · ') + '</span>' : '') + html + '</p>';
+    });
+    var st = SCALE[task].filter(function (x) { return x.k === k; })[0] || {}, box = '';
+    if (st.bx) {
+      var words = task === 'form' ? answers.map(function (w) { return BASE[w] || w; }) : answers.slice();
+      if (k === 'extra' || k === 'fextra') words = words.concat(EXTRA[task]);
+      if (k !== 'order') words = shuffle(words, 11);
+      box = '<div class="box">' + words.map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</div>';
+    }
+    var top = S.boxPos === 'top' ? box : '', bot = S.boxPos === 'bottom' ? box : '';
+    return '<div class="sheet">' + (label ? '<span class="lvl">' + label + '</span>' : '') + '<h3>My City Has Changed</h3><p class="rub">' + rubric(task, k, h) + '</p>' +
+      top + body + bot + '</div>';
+  }
+
+  // ——— пульт
+  function left(i, n) { return 'calc(18px + (100% - 36px) * ' + (n > 1 ? i / (n - 1) : 0) + ')'; }
+  function canX3() { return SCALE[S.task].length >= 3; }
+  function draw() {
+    [].forEach.call(document.querySelectorAll('[data-pick]'), function (b) { b.classList.toggle('on', b.dataset.pick === S.pick); });
+    $('nw').style.opacity = S.pick === 'auto' ? 1 : .35;
+    // каждое N-е — это слово как в тексте: для «Формы» и «Нового слова» механический выбор бессмыслен
+    [].forEach.call(document.querySelectorAll('[data-task]'), function (b) {
+      b.classList.toggle('on', b.dataset.task === S.task);
+      b.disabled = S.pick === 'auto' && b.dataset.task !== 'word';
+    });
+    var sc = SCALE[S.task], n = sc.length, pos = S.pos[S.task];
+    $('x3').classList.toggle('on', S.x3 && canX3()); $('x3').disabled = !canX3();
+    $('fad').innerHTML = gauge(sc, pos);
+    // детали выбранного деления
+    var k = sc[pos].k, det = '';
+    if (k === 'letters') det = '<div class="lab">Letters</div><div class="chips">' + [['mixed', 'all, mixed up'], ['half', 'half the word'], ['firstlen', 'first + length'], ['first', 'first letter']]
+      .map(function (c) { return '<button class="chip' + (S.letters === c[0] ? ' on' : '') + '" data-let="' + c[0] + '">' + c[1] + '</button>'; }).join('') + '</div>';
+    else if (k === 'extra' || k === 'fextra') det = '<div class="lab">Extra words</div><div class="chips"><span class="chip on">' + EXTRA[S.task].join(', ') + '</span></div>';
+    else if (k === 'opts') det = '<div class="lab">Options</div><div class="chips"><span class="chip on">3 per gap</span><span class="chip">written by AI, you edit</span></div>';
+    $('det').innerHTML = det; $('det').hidden = !det;
+    // 4 — оформление: только то, что есть на листе
+    var lay = '';
+    if (sc[pos].bx || (S.x3 && S.caps[S.task] && S.caps[S.task].some(function (p) { return sc[p] && sc[p].bx; })))
+      lay += row('Box', [['top', 'on top'], ['bottom', 'below']], 'boxPos');
+    if (S.task === 'form' && k === 'base') lay += row('Base form', [['after', '(go) after the gap'], ['end', 'GO at line end']], 'place');
+    if (S.task === 'word' && k === 'opts') lay += row('Options', [['inline', 'after the gap'], ['under', 'under the line']], 'optPlace');
+    $('lay').innerHTML = lay || '<div class="note" style="margin:0">Nothing to place for this choice.</div>';
+    say(); paint();
+  }
+  // полукруглая шкала: слева больше помощи, справа меньше; деления — картинкой пропуска; стрелка из центра; при ×3 — три стрелки
+  var GW = 340, GH = 196, CX = 170, CY = 168, R = 118;
+  function ang(i, n) { return Math.PI - (n > 1 ? i / (n - 1) : 0) * Math.PI; }
+  function gauge(sc, pos) {
+    var n = sc.length, out = '<svg viewBox="0 0 ' + GW + ' ' + GH + '"><defs><radialGradient id="gface" cx="50%" cy="100%" r="80%"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#ece5d4"/></radialGradient></defs>';
+    out += '<path class="face" d="M' + (CX - R - 34) + ' ' + CY + ' A' + (R + 34) + ' ' + (R + 34) + ' 0 0 1 ' + (CX + R + 34) + ' ' + CY + ' Z"/>';
+    out += '<path class="arcb" d="M' + (CX - R) + ' ' + CY + ' A' + R + ' ' + R + ' 0 0 1 ' + (CX + R) + ' ' + CY + '"/>';
+    sc.forEach(function (st, i) {
+      var a = ang(i, n), c = Math.cos(a), sn = Math.sin(a);
+      out += '<line class="tick" x1="' + (CX + c * (R - 9)) + '" y1="' + (CY - sn * (R - 9)) + '" x2="' + (CX + c * (R + 7)) + '" y2="' + (CY - sn * (R + 7)) + '"/>';
+      var lx = CX + c * (R + 22), ly = CY - sn * (R + 22) + 4, w = st.g.length * 5.6 + 8;
+      if (st.bx) out += '<rect class="glb" x="' + (lx - w / 2) + '" y="' + (ly - 11) + '" width="' + w + '" height="15" rx="2"/>';
+      out += '<text class="gl' + (i === pos ? ' on' : '') + '" x="' + lx + '" y="' + ly + '" text-anchor="middle">' + esc(st.g) + '</text>';
+    });
+    out += '<text class="ends" x="' + (CX - R - 30) + '" y="' + (CY + 20) + '">MORE HELP</text><text class="ends" x="' + (CX + R + 30) + '" y="' + (CY + 20) + '" text-anchor="end">LESS HELP</text>';
+    var caps = S.x3 && canX3() ? S.caps[S.task] : [pos];
+    caps.forEach(function (p, j) {
+      var a = ang(p, n), deg = -(a * 180 / Math.PI) + 90, act = p === pos, L = act ? R - 18 : R - 34;
+      out += '<g style="transform-origin:' + CX + 'px ' + CY + 'px;transform:rotate(' + deg + 'deg)"><line class="needle' + (act ? '' : ' alt') + '" x1="' + CX + '" y1="' + CY + '" x2="' + CX + '" y2="' + (CY - L) + '"/>' +
+        (S.x3 && canX3() ? '<circle cx="' + CX + '" cy="' + (CY - L - 7) + '" r="7" fill="' + (act ? '#c46f4c' : '#5b7152') + '"/><text class="nb" x="' + CX + '" y="' + (CY - L - 4) + '" text-anchor="middle">' + (j + 1) + '</text>' : '') + '</g>';
+    });
+    out += '<circle class="hub" cx="' + CX + '" cy="' + CY + '" r="11"/><text class="nm" x="' + CX + '" y="' + (CY + 26) + '" text-anchor="middle">' + esc(sc[pos].t) + '</text></svg>';
+    return out;
+  }
+  function row(lab, items, key) {
+    return '<div class="lab" style="font:700 9.5px/1 system-ui;letter-spacing:1px;text-transform:uppercase;color:#7d8a72;margin:6px 0 5px">' + lab + '</div><div class="keys small">' +
+      items.map(function (it) { return '<button class="hk' + (S[key] === it[0] ? ' on' : '') + '" data-lay="' + key + '" data-v="' + it[0] + '">' + it[1] + '</button>'; }).join('') + '</div>';
+  }
+  // простыми словами — что сейчас собрано
+  function say() {
+    var sc = SCALE[S.task], st = sc[S.pos[S.task]];
+    var a = S.pick === 'hand' ? 'Слова прячет <b>учитель, щелчками</b>.' : 'Прячется <b>каждое ' + S.n + '-е слово</b>, начиная со второго предложения (клоуз-тест).';
+    var b = { word: 'Ученик пишет <b>само слово</b>, как в тексте.', form: 'Ученику дано слово, он пишет его <b>в нужной форме</b>.', 'new': 'Ученику дан корень, он пишет <b>новое слово</b> от него.' }[S.task];
+    var c = S.x3 && canX3() ? 'Три листа: <b>' + S.caps[S.task].map(function (p) { return sc[p].t.toLowerCase(); }).join(' · ') + '</b>.'
+      : 'Дано: <b>' + st.t.toLowerCase() + '</b>' + (st.k === 'letters' ? ' (' + { mixed: 'все буквы вперемешку', half: 'половина слова', firstlen: 'первая буква и длина', first: 'первая буква' }[S.letters] + ')' : '') + '.';
+    $('say').innerHTML = a + ' ' + b + ' ' + c;
+  }
+  function paint() {
+    var sc = SCALE[S.task];
+    if (S.x3 && canX3()) {
+      $('sheets').className = 'sheets three';
+      $('sheets').innerHTML = S.caps[S.task].map(function (p, j) { return sheet(S.task, sc[p].k, LV[j]); }).join('');
+    } else {
+      $('sheets').className = 'sheets';
+      $('sheets').innerHTML = sheet(S.task, sc[S.pos[S.task]].k, '');
+    }
+  }
+
+  // ——— щелчки
+  document.addEventListener('click', function (e) {
+    var t = e.target.closest && e.target.closest('button');
+    if (!t || t.disabled) return;
+    if (t.dataset.pick) { S.pick = t.dataset.pick; if (S.pick === 'auto') S.task = 'word'; }
+    else if (t.dataset.task) S.task = t.dataset.task;
+    else if (t.dataset.let) S.letters = t.dataset.let;
+    else if (t.dataset.lay) S[t.dataset.lay] = t.dataset.v;
+    else if (t.id === 'x3') S.x3 = !S.x3;
+    else return;
+    draw();
+  });
+  // шкала: тянуть или щёлкнуть; при ×3 — щёлк по бегунку делает его активным, тянется активный, через соседей не перескакивает
+  function pickAt(x, y) {
+    var r = $('fad').getBoundingClientRect(), k = r.width / GW, cx = r.left + CX * k, cy = r.top + CY * k, n = SCALE[S.task].length;
+    var a = Math.atan2(cy - y, x - cx); if (a < 0) a = x < cx ? Math.PI : 0;
+    return Math.max(0, Math.min(n - 1, Math.round((Math.PI - a) / Math.PI * (n - 1))));
+  }
+  function moveTo(p) {
+    if (!(S.x3 && canX3())) { S.pos[S.task] = p; return draw(); }
+    var c = S.caps[S.task], i = c.indexOf(S.pos[S.task]);
+    if (c.indexOf(p) >= 0) { S.pos[S.task] = p; return draw(); }
+    var lo = i > 0 ? c[i - 1] : -1, hi = i < c.length - 1 ? c[i + 1] : SCALE[S.task].length;
+    if (p <= lo || p >= hi) return;
+    c[i] = p; S.pos[S.task] = p; draw();
+  }
+  var down = false;
+  $('fad').addEventListener('pointerdown', function (e) { down = true; try { $('fad').setPointerCapture(e.pointerId); } catch (er) { } moveTo(pickAt(e.clientX, e.clientY)); });
+  $('fad').addEventListener('pointermove', function (e) { if (down) moveTo(pickAt(e.clientX, e.clientY)); });
+  ['pointerup', 'pointercancel'].forEach(function (t) { $('fad').addEventListener(t, function () { down = false; }); });
+  // крутилка N (как во всём продукте: ось выбирает рука; вверх и вправо — больше); 5…12
+  (function () {
+    var kn = $('kn'), x0 = 0, y0 = 0, from = 7, axis = null, dn = false, moved = false;
+    function set(v) { S.n = Math.max(5, Math.min(12, v)); $('nv').textContent = S.n; kn.style.transform = 'rotate(' + ((S.n - 8.5) * 30) + 'deg)'; if (S.pick !== 'auto') S.pick = 'auto', S.task = 'word'; draw(); }
+    kn.addEventListener('pointerdown', function (e) { try { kn.setPointerCapture(e.pointerId); } catch (er) { } dn = true; moved = false; axis = null; x0 = e.clientX; y0 = e.clientY; from = S.n; });
+    kn.addEventListener('pointermove', function (e) { if (!dn) return; var dx = e.clientX - x0, dy = e.clientY - y0; if (!axis) { if (Math.max(Math.abs(dx), Math.abs(dy)) < 4) return; axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y'; } moved = true; var v = from + Math.round((axis === 'y' ? -dy : dx) / 18); if (v !== S.n) set(v); });
+    kn.addEventListener('pointerup', function () { dn = false; });
+    kn.addEventListener('click', function () { if (moved) { moved = false; return; } set(S.n >= 12 ? 5 : S.n + 1); });
+    kn.addEventListener('wheel', function (e) { e.preventDefault(); set(S.n + (e.deltaY < 0 ? 1 : -1)); }, { passive: false });
+    kn.style.transform = 'rotate(' + ((S.n - 8.5) * 30) + 'deg)';
+  })();
+  draw();
+})();
+</script>
+</body>
+</html>

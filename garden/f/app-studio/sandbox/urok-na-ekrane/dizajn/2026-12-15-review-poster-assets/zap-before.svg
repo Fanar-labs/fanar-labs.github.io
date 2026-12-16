@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" role="img" aria-labelledby="title desc">
+<title id="title">Zap: a card can wipe your score</title><desc id="desc">A flipped Zap card flashes orange and sends Team 1’s score from 40 to zero.</desc>
+<defs><pattern id="wall" width="150" height="90" patternUnits="userSpaceOnUse"><path d="M0 1h150M40 0v45M0 46h150m-37 0v44" fill="none" stroke="#203130" stroke-opacity=".085" stroke-width="1.5"/></pattern></defs>
+
+<path d="M-12 250q40-31 71-17 18 8 12 19-5 7-17 3m443 69q48 10 63-3 6-7-3-13m-81-201q40-18 69-18" fill="none" stroke="#fff8e8" stroke-width="5" stroke-linecap="round"/>
+<path d="m61 92 5-15 7 13 14-5-6 13 10 9-14 2-8 12-3-12-14-6zM533 197l5-15 7 13 14-5-6 13 10 9-14 2-8 12-3-12-14-6z" fill="#f07a43" stroke="#22232a" stroke-width="3" stroke-linejoin="round"/>
+<path d="M130 92 289 72l31 244-161 26z" fill="#22232a" stroke="#22232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="m117 80 160-21 32 244-161 28z" fill="#fff8e8" stroke="#22232a" stroke-width="5" stroke-linejoin="round"/>
+<path d="m130 97 132-18 28 207-128 21z" fill="#d8508a" stroke="#22232a" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="m182 173 16-29 14 26 35-5-23 26 20 26-36-1-20 31-4-33-30-12 29-10z" fill="#f6a3c2" stroke="#22232a" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="m107 161-20-15m21 32-26-6m28 21-16 1m247-82 17-17m-14 30 24-8" fill="none" stroke="#22232a" stroke-width="4" stroke-linecap="round"/>
+<path d="M366 147 536 154l-8 137-174-5z" fill="#22232a" stroke="#22232a" stroke-width="4" stroke-linejoin="round"/>
+<path d="M357 138 529 144l-8 137-173-5z" fill="#fff8e8" stroke="#22232a" stroke-width="5" stroke-linejoin="round"/>
+<text x="439" y="169" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="800" font-size="15" letter-spacing="2">TEAM 1</text>
+<path d="M366 178l146 5" fill="none" stroke="#22232a" stroke-width="2" opacity=".19"/>
+<text x="438" y="248" text-anchor="middle" fill="#22232a" font-family="Lexend,Arial,sans-serif" font-weight="850" font-size="63">40</text>
+<path d="M369 309q54 7 86 2m-47 11q37 1 62-4" stroke="#22232a" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+</svg>

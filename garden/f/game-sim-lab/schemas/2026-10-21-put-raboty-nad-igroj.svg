@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 1214" width="1660" height="1214" font-family="-apple-system, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+<defs><marker id="m6f6a60" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6f6a60"/></marker><marker id="mc2410c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#c2410c"/></marker><marker id="md9a420" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d9a420"/></marker><marker id="m3f6fb5" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#3f6fb5"/></marker></defs>
+<rect width="1660" height="1214" fill="#FBF9F4"/>
+<text x="22" y="34" font-size="22" font-weight="800" fill="#1f1d1a" text-anchor="start">Как идёт работа над игрой — гейм-дизайнер v4.29</text>
+<text x="22" y="56" font-size="13" font-weight="400" fill="#6f6a60" text-anchor="start">синее — делаешь ты · серое — делает инструмент (ассистент или сборщик) · рыжее — развилки · «в кавычках» — как написано на экране</text>
+<text x="22" y="94" font-size="15.5" font-weight="800" fill="#1f1d1a" text-anchor="start">1 · ДО ПЕРВОЙ ВЕРСИИ — один раз на игру</text>
+<rect x="22" y="108" width="214" height="132" rx="9" fill="#e9f0fb" stroke="#3f6fb5" stroke-width="2"/>
+<text x="33" y="130" font-size="14.5" font-weight="700" fill="#24467a">«① Start» — откуда игра</text>
+<text x="33" y="150.5" font-size="13" fill="#2d2a26">«From an idea» — идея</text>
+<text x="33" y="167.5" font-size="13" fill="#2d2a26">словами · «From a game» —</text>
+<text x="33" y="184.5" font-size="13" fill="#2d2a26">игра, которую знаешь · или</text>
+<text x="33" y="201.5" font-size="13" fill="#2d2a26">пустая доска</text>
+<rect x="260" y="108" width="214" height="132" rx="9" fill="#f1eee8" stroke="#9a9488" stroke-width="1.4"/>
+<text x="271" y="130" font-size="14.5" font-weight="700" fill="#3f3b35">Черновик машины</text>
+<text x="271" y="150.5" font-size="13" fill="#2d2a26">ассистент раскладывает</text>
+<text x="271" y="167.5" font-size="13" fill="#2d2a26">кирпичи (паттерны каталога)</text>
+<text x="271" y="184.5" font-size="13" fill="#2d2a26">и пишет, зачем каждый</text>
+<rect x="498" y="108" width="214" height="132" rx="9" fill="#e9f0fb" stroke="#3f6fb5" stroke-width="2"/>
+<text x="509" y="130" font-size="14.5" font-weight="700" fill="#24467a">«② Machine» — машина</text>
+<text x="509" y="150.5" font-size="13" fill="#2d2a26">смотришь, меняешь кирпичи</text>
+<text x="509" y="167.5" font-size="13" fill="#2d2a26">или оставляешь; можно</text>
+<text x="509" y="184.5" font-size="13" fill="#2d2a26">выбрать вопрос v1 — или его</text>
+<text x="509" y="201.5" font-size="13" fill="#2d2a26">назовёт сборщик</text>
+<rect x="736" y="108" width="214" height="132" rx="9" fill="#e9f0fb" stroke="#3f6fb5" stroke-width="2"/>
+<text x="747" y="130" font-size="14.5" font-weight="700" fill="#24467a">«④ Run the machine ⚡»</text>
+<text x="747" y="150.5" font-size="13" fill="#2d2a26">жмёшь — первая сборка</text>
+<rect x="974" y="108" width="214" height="132" rx="9" fill="#f1eee8" stroke="#9a9488" stroke-width="1.4"/>
+<text x="985" y="130" font-size="14.5" font-weight="700" fill="#3f3b35">Сборщик собирает v1</text>
+<text x="985" y="150.5" font-size="13" fill="#2d2a26">30–90 секунд: серая</text>
+<text x="985" y="167.5" font-size="13" fill="#2d2a26">играбельная страница</text>
+<path d="M238 174.0 H257" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<path d="M476 174.0 H495" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<path d="M714 174.0 H733" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<path d="M952 174.0 H971" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<text x="22" y="290" font-size="15.5" font-weight="800" fill="#1f1d1a" text-anchor="start">2 · ПЕТЛЯ ОДНОЙ ВЕРСИИ — экран «③ Run»: справа лист версии, пять лотков, горит один</text>
+<text x="22" y="309" font-size="12.5" font-weight="400" fill="#6f6a60" text-anchor="start">строка «NOW» над лотками всегда говорит, что делать сейчас</text>
+<rect x="22" y="330" width="214" height="178" rx="9" fill="#e9f0fb" stroke="#3f6fb5" stroke-width="2"/>
+<text x="33" y="352" font-size="14.5" font-weight="700" fill="#24467a">1 · «Question» — что</text>
+<text x="33" y="370.5" font-size="14.5" font-weight="700" fill="#24467a">проверяет версия</text>
+<text x="33" y="391.0" font-size="13" fill="#2d2a26">инструмент предлагает</text>
+<text x="33" y="408.0" font-size="13" fill="#2d2a26">вопрос; ты — «Use this</text>
+<text x="33" y="425.0" font-size="13" fill="#2d2a26">question» или «✎ rewrite».</text>
+<text x="33" y="442.0" font-size="13" fill="#2d2a26">Пока лоток 1 не готов, игра</text>
+<text x="33" y="459.0" font-size="13" fill="#2d2a26">стоит</text>
+<rect x="260" y="330" width="214" height="178" rx="9" fill="#e9f0fb" stroke="#3f6fb5" stroke-width="2"/>
+<text x="271" y="352" font-size="14.5" font-weight="700" fill="#24467a">2 · «Test strip» — без</text>
+<text x="271" y="370.5" font-size="14.5" font-weight="700" fill="#24467a">сборки</text>
+<text x="271" y="391.0" font-size="13" fill="#2d2a26">«▶ Start a round» → оцени</text>
+<text x="271" y="408.0" font-size="13" fill="#2d2a26">партию: «too easy» · «about</text>
+<text x="271" y="425.0" font-size="13" fill="#2d2a26">right» · «too hard»</text>
+<rect x="498" y="330" width="214" height="178" rx="9" fill="#e9f0fb" stroke="#3f6fb5" stroke-width="2"/>
+<text x="509" y="352" font-size="14.5" font-weight="700" fill="#24467a">3 · «Look» — играть для</text>
+<text x="509" y="370.5" font-size="14.5" font-weight="700" fill="#24467a">вопроса</text>
+<text x="509" y="391.0" font-size="13" fill="#2d2a26">1–3 партии (вопрос о выборе</text>
+<text x="509" y="408.0" font-size="13" fill="#2d2a26">— 2–3); смотришь на себя:</text>
+<text x="509" y="425.0" font-size="13" fill="#2d2a26">колеблюсь? замираю? хочу</text>
+<text x="509" y="442.0" font-size="13" fill="#2d2a26">ещё?</text>
+<rect x="736" y="330" width="214" height="178" rx="9" fill="#e9f0fb" stroke="#3f6fb5" stroke-width="2"/>
+<text x="747" y="352" font-size="14.5" font-weight="700" fill="#24467a">4 · «Your note» — что</text>
+<text x="747" y="370.5" font-size="14.5" font-weight="700" fill="#24467a">увидел</text>
+<text x="747" y="391.0" font-size="13" fill="#2d2a26">«yes» · «no» · «partly» +</text>
+<text x="747" y="408.0" font-size="13" fill="#2d2a26">одна фраза: когда и что ты</text>
+<text x="747" y="425.0" font-size="13" fill="#2d2a26">делал — и почему</text>
+<rect x="974" y="330" width="214" height="178" rx="9" fill="#f1eee8" stroke="#9a9488" stroke-width="1.4"/>
+<text x="985" y="352" font-size="14.5" font-weight="700" fill="#3f3b35">5 · «Next» — что</text>
+<text x="985" y="370.5" font-size="14.5" font-weight="700" fill="#3f3b35">меняется</text>
+<text x="985" y="391.0" font-size="13" fill="#2d2a26">ассистент выбирает один ход</text>
+<text x="985" y="408.0" font-size="13" fill="#2d2a26">из 16 и пишет перемену и</text>
+<text x="985" y="425.0" font-size="13" fill="#2d2a26">новый вопрос; ты —</text>
+<text x="985" y="442.0" font-size="13" fill="#2d2a26">«⚡ Build» или «✎ my own</text>
+<text x="985" y="459.0" font-size="13" fill="#2d2a26">change instead»</text>
+<path d="M238 400 H257" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<path d="M476 400 H495" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<path d="M714 400 H733" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<path d="M952 400 H971" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<path d="M407.0 510 C 427.0 558, 307.0 558, 327.0 512" fill="none" stroke="#c2410c" stroke-width="1.8" marker-end="url(#mc2410c)"/>
+<rect x="254" y="554" width="226" height="78" rx="9" fill="#fff3ea" stroke="#c2410c" stroke-width="2"/>
+<text x="265" y="576" font-size="13" font-weight="700" fill="#9a3412">слишком легко или тяжело?</text>
+<text x="265" y="595" font-size="12.5" fill="#2d2a26">одно число ×2 или ÷2 (или</text>
+<text x="265" y="611.5" font-size="12.5" fill="#2d2a26">маска) → ещё партия</text>
+<rect x="974" y="554" width="214" height="96" rx="9" fill="#f1eee8" stroke="#9a9488" stroke-width="1.4"/>
+<text x="985" y="576" font-size="14.5" font-weight="700" fill="#3f3b35">⚡ Сборщик собирает</text>
+<text x="985" y="594.5" font-size="14.5" font-weight="700" fill="#3f3b35">следующую версию</text>
+<text x="985" y="615.0" font-size="13" fill="#2d2a26">30–90 с; в ней твоя</text>
+<text x="985" y="632.0" font-size="13" fill="#2d2a26">перемена и числа с полосы</text>
+<path d="M1081.0 510 V551" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<text x="137.0" y="652" font-size="1" font-weight="400" fill="#2d2a26" text-anchor="start"></text>
+<path d="M971 634 H129.0 V512" fill="none" stroke="#3f6fb5" stroke-width="1.8" marker-end="url(#m3f6fb5)"/>
+<text x="518" y="652" font-size="13" font-weight="700" fill="#24467a" text-anchor="start">новая версия — v2, v3… — та же петля с лотка 1</text>
+<text x="498" y="688" font-size="13" font-weight="700" fill="#9a3412" text-anchor="start">развилки лотка 5 — какой ход выбран:</text>
+<rect x="498" y="694" width="302" height="94" rx="9" fill="#fff3ea" stroke="#c2410c" stroke-width="2"/>
+<text x="509" y="716" font-size="13.5" font-weight="700" fill="#9a3412">ход без сборки</text>
+<text x="509" y="735.5" font-size="12.5" fill="#2d2a26">«Turn a number», «Switch a thing off» →</text>
+<text x="509" y="752.0" font-size="12.5" fill="#2d2a26">назад на пробную полосу</text>
+<rect x="814" y="694" width="302" height="94" rx="9" fill="#fff3ea" stroke="#c2410c" stroke-width="2"/>
+<text x="825" y="716" font-size="13.5" font-weight="700" fill="#9a3412">«Let someone else play»</text>
+<text x="825" y="735.5" font-size="12.5" fill="#2d2a26">«⤓ export» → лист «v·b»: играет другой,</text>
+<text x="825" y="752.0" font-size="12.5" fill="#2d2a26">ты молча смотришь и пишешь, что он сделал</text>
+<rect x="498" y="800" width="302" height="94" rx="9" fill="#fff3ea" stroke="#c2410c" stroke-width="2"/>
+<text x="509" y="822" font-size="13.5" font-weight="700" fill="#9a3412">«Fix what the build got wrong»</text>
+<text x="509" y="841.5" font-size="12.5" fill="#2d2a26">ошибка в коде, а не в замысле → ⚡ с тем</text>
+<text x="509" y="858.0" font-size="12.5" fill="#2d2a26">же вопросом</text>
+<rect x="814" y="800" width="302" height="94" rx="9" fill="#fbf3dc" stroke="#d9a420" stroke-width="2"/>
+<text x="825" y="822" font-size="13.5" font-weight="700" fill="#6a4f0c">«Write down the core»</text>
+<text x="825" y="841.5" font-size="12.5" fill="#2d2a26">момент вернулся в двух версиях → ты</text>
+<text x="825" y="858.0" font-size="12.5" fill="#2d2a26">пишешь ядро: действие + чувство → стадия</text>
+<text x="825" y="874.5" font-size="12.5" fill="#2d2a26">2</text>
+<rect x="22" y="694" width="442" height="200" rx="9" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.4"/>
+<text x="33" y="716" font-size="14" font-weight="700" fill="#3f3b35">16 ходов — что это и где</text>
+<text x="33" y="736" font-size="12.5" fill="#2d2a26">Ход — вид перемены для следующей версии; их 16, каждый — из</text>
+<text x="33" y="752.5" font-size="12.5" fill="#2d2a26">случая в прочитанных текстах. На экране это жирная строка в</text>
+<text x="33" y="769.0" font-size="12.5" fill="#2d2a26">лотке 5, например «Put it in a new place». Весь список —</text>
+<text x="33" y="785.5" font-size="12.5" fill="#2d2a26">«? the moves» → «the 16 moves». Выбирать самому не нужно: ход</text>
+<text x="33" y="802.0" font-size="12.5" fill="#2d2a26">выбирает ассистент по твоей записи.</text>
+<text x="22" y="940" font-size="15.5" font-weight="800" fill="#1f1d1a" text-anchor="start">3 · СТАДИИ — над всеми версиями (строка «stage» в шапке листа)</text>
+<rect x="22" y="954" width="300" height="76" rx="9" fill="#2b2722" stroke="#2b2722" stroke-width="1.4"/>
+<text x="33" y="976" font-size="14" font-weight="700" fill="#ffffff">«Find the core»</text>
+<text x="33" y="996" font-size="12.5" fill="#ffffff">ищешь момент, который хочется повторить</text>
+<rect x="462" y="954" width="300" height="76" rx="9" fill="#2b2722" stroke="#2b2722" stroke-width="1.4"/>
+<text x="473" y="976" font-size="14" font-weight="700" fill="#ffffff">«Grow it into a game»</text>
+<text x="473" y="996" font-size="12.5" fill="#ffffff">растишь вокруг ядра: новое место,</text>
+<text x="473" y="1012.5" font-size="12.5" fill="#ffffff">давление, цель</text>
+<rect x="902" y="954" width="260" height="76" rx="9" fill="#2b2722" stroke="#2b2722" stroke-width="1.4"/>
+<text x="913" y="976" font-size="14" font-weight="700" fill="#ffffff">«Ready»</text>
+<text x="913" y="996" font-size="12.5" fill="#ffffff">дальше — вне инструмента: картинка,</text>
+<text x="913" y="1012.5" font-size="12.5" fill="#ffffff">звук, уровни</text>
+<path d="M326 992 H458" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<text x="392" y="984" font-size="11.5" font-weight="700" fill="#6f6a60" text-anchor="middle">ядро записано</text>
+<path d="M766 992 H898" fill="none" stroke="#6f6a60" stroke-width="1.8" marker-end="url(#m6f6a60)"/>
+<text x="832" y="984" font-size="11.5" font-weight="700" fill="#6f6a60" text-anchor="middle">другой понял без слов</text>
+<rect x="22" y="1060" width="560" height="118" rx="9" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.4"/>
+<text x="33" y="1082" font-size="14" font-weight="700" fill="#3f3b35">Куда всё пишется</text>
+<text x="33" y="1102" font-size="12.5" fill="#2d2a26">журнал игры: каждая запись, ход и сборка · сборщик получает перемену, числа с</text>
+<text x="33" y="1118.5" font-size="12.5" fill="#2d2a26">полосы и ядро · ассистент видит твои записи и полосу словами · черновик листа</text>
+<text x="33" y="1135.0" font-size="12.5" fill="#2d2a26">до записи хранится в браузере</text>
+<rect x="598" y="1060" width="560" height="118" rx="9" fill="#ffffff" stroke="#cfc8ba" stroke-width="1.4"/>
+<text x="609" y="1082" font-size="14" font-weight="700" fill="#3f3b35">Скоро</text>
+<text x="609" y="1102" font-size="12.5" fill="#2d2a26">v4.30 — лотки 4–5: строка «noticed», цепочка «твои слова → какой ответ → ход»,</text>
+<text x="609" y="1118.5" font-size="12.5" fill="#2d2a26">взять другой ход; ход со старой версии не упирается в тупик · v4.31 —</text>
+<text x="609" y="1135.0" font-size="12.5" fill="#2d2a26">контактный лист (все версии рядом), заметки сборщика, мастер-ассистент,</text>
+<text x="609" y="1151.5" font-size="12.5" fill="#2d2a26">«✦ Suggest 3 questions»</text>
+<rect x="1202" y="76" width="436" height="1116" rx="10" fill="#ffffff" stroke="#cfc8ba"/>
+<text x="1216" y="104" font-size="15" font-weight="800" fill="#1f1d1a" text-anchor="start">СЛОВАРЬ — слова, которыми я говорю</text>
+<text x="1216" y="132" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Игра</text>
+<text x="1216" y="150" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">папка с версиями; вкладка с названием наверху</text>
+<text x="1216" y="175.5" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Кирпич</text>
+<text x="1216" y="193.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">паттерн каталога (их 623) на машине</text>
+<text x="1216" y="219.0" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Машина «② Machine»</text>
+<text x="1216" y="237.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">из каких кирпичей собирается игра</text>
+<text x="1216" y="262.5" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Ассистент · сборщик</text>
+<text x="1216" y="280.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">ИИ: ассистент предлагает, сборщик строит; без ⚡ ничего не</text>
+<text x="1216" y="297.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">строится</text>
+<text x="1216" y="322.5" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Сборка «⚡»</text>
+<text x="1216" y="340.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">сборщик пишет новую версию по машине и перемене, 30–90 с</text>
+<text x="1216" y="366.0" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Версия «v1, v2…»</text>
+<text x="1216" y="384.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">одна серая играбельная страница; вкладки над игрой</text>
+<text x="1216" y="409.5" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Лист</text>
+<text x="1216" y="427.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">правая колонка на «③ Run»: пять лотков одной версии</text>
+<text x="1216" y="453.0" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Лоток</text>
+<text x="1216" y="471.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">один шаг листа; горит один, «NOW» говорит, что делать</text>
+<text x="1216" y="496.5" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Партия «round»</text>
+<text x="1216" y="514.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">одно прохождение игры от начала до конца</text>
+<text x="1216" y="540.0" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Пробная полоса «Test strip»</text>
+<text x="1216" y="558.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">партии с разными числами, пока не «about right»; без сборки</text>
+<text x="1216" y="583.5" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Экспозиция «exposure»</text>
+<text x="1216" y="601.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">какие числа и маски стоят в этой партии; «as built» — как</text>
+<text x="1216" y="618.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">собрано</text>
+<text x="1216" y="643.5" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Маска «mask»</text>
+<text x="1216" y="661.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">выключить одну вещь игры на одну партию</text>
+<text x="1216" y="687.0" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Ход «move»</text>
+<text x="1216" y="705.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">вид перемены для следующей версии, один из 16</text>
+<text x="1216" y="730.5" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Перемена «change»</text>
+<text x="1216" y="748.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">что именно поменяет сборщик; у Caesar 3 это «вторая карта с</text>
+<text x="1216" y="765.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">запутанными дорогами» — содержание хода, а не слово</text>
+<text x="1216" y="781.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">инструмента</text>
+<text x="1216" y="807.0" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Ядро «core»</text>
+<text x="1216" y="825.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">действие и чувство, которые держатся из версии в версию</text>
+<text x="1216" y="850.5" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Стадия «stage»</text>
+<text x="1216" y="868.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">Find the core → Grow it into a game → Ready</text>
+<text x="1216" y="894.0" font-size="13.5" font-weight="700" fill="#24467a" text-anchor="start">Фотолаборатория</text>
+<text x="1216" y="912.0" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">наша метафора из разговора и макета; на экране её слов нет,</text>
+<text x="1216" y="928.5" font-size="12.5" font-weight="400" fill="#2d2a26" text-anchor="start">кроме «Test strip» и «exposure»</text>
+</svg>

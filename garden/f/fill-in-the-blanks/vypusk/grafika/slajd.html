@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Слайды CWS 1280×800 · плитка 440×280</title>
+<style>
+  /* Графика листинга (канон 3.1; скелет — слово автора 28.09 «скелет принимаем»): по мысли на кадр, в кадре — настоящий интерфейс со
+     стендов (закон таймера «инструмент = явь»), фон — контрастный синий бренда, подпись коротко; ключевое слово — зелёным маркером, как
+     выделение в продукте. Спокойный стиль интерфейса (мультяшность отложена 28.09). ?n=1…5 — кадр, ?t=1 — плитка 440×280. */
+  :root{ --b1:#2f6b8f; --b2:#1d4a63; --green:#76d662; --ink:#1d1c17 }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1280px;height:800px;overflow:hidden;background:linear-gradient(135deg,var(--b1) 0%,var(--b2) 100%);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff;position:relative}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 18% 20%,rgba(255,255,255,.10),transparent 60%)}
+  .cap{position:absolute;left:72px;top:0;bottom:0;width:360px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+  .cap h1{margin:0;font-size:50px;line-height:1.08;font-weight:800;letter-spacing:-.02em}
+  .cap h1 mark{background:linear-gradient(transparent 12%,rgba(118,214,98,.9) 12%,rgba(118,214,98,.9) 88%,transparent 88%);color:#10240a;padding:0 .12em;border-radius:6px}
+  .cap p{margin:0;font-size:22px;line-height:1.35;color:rgba(255,255,255,.82);font-weight:500}
+  .brand{position:absolute;left:72px;bottom:44px;display:flex;align-items:center;gap:10px;font-size:18px;font-weight:700;color:rgba(255,255,255,.9)}
+  .brand img{width:30px;height:30px}
+  .shot{position:absolute;border-radius:16px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.38),0 0 0 1px rgba(255,255,255,.14);background:#fff}
+  .shot img{display:block;position:absolute}
+  .lbl{position:absolute;font-size:17px;font-weight:700;color:rgba(255,255,255,.92);letter-spacing:.02em}
+  /* плитка */
+  body.tile{width:440px;height:280px}
+  .tile .t{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+  .tile .t .pl{width:112px;height:112px;border-radius:28px;background:#fff;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .tile .t img{width:84px;height:84px}
+  .tile .t b{font-size:30px;font-weight:800;letter-spacing:-.01em}
+  .tile .t i{font-style:normal;display:flex;gap:8px;align-items:flex-end;font-size:18px;font-weight:600;color:rgba(255,255,255,.85)}
+  .tile .t i span{display:inline-block;width:70px;height:18px;border-bottom:3px solid var(--green)}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), n = +q.get('n') || 1, R = 'syroe/';
+  // кадры: подпись, пояснение, куски сырых снимков 1440×900 — {src, x, y, w, h (что вырезать), X, Y, W (куда и какой ширины)}
+  var S = {
+    1: { h: 'Any text → a worksheet with <mark>gaps</mark>', p: 'Highlight a paragraph on the page. Click a word, and it becomes a gap.',
+      shots: [{ src: '1-marker.png', x: 150, y: 30, w: 1290, h: 870, X: 470, Y: 140, W: 770 }] },
+    2: { h: 'Sheet and <mark>answer key</mark>, apart', p: 'One click — two PDFs: the student sheet and its key.',
+      shots: [{ src: '2-list.png', x: 90, y: 188, w: 464, h: 654, X: 480, Y: 110, W: 360, label: 'Sheet' },
+              { src: '2-klyuch.png', x: 90, y: 188, w: 464, h: 654, X: 870, Y: 110, W: 360, label: 'Answer key' }] },
+    3: { h: 'Seven <mark>exercise</mark> types', p: 'Word box, brackets, first letters, cloze, choice, word formation — as on the sheet.',
+      shots: [{ src: '3-vidy.png', x: 80, y: 40, w: 960, h: 860, X: 470, Y: 60, W: 760 }] },
+    4: { h: 'Three <mark>levels</mark> for one class', p: 'One text, three sheets — from easy to hard. A small shape, not a label, marks each sheet.',
+      shots: [{ src: '4-urovni.png', x: 0, y: 40, w: 1040, h: 860, X: 470, Y: 70, W: 770 }] },
+    5: { h: 'From a <mark>photo</mark> or AI', p: 'Snap a textbook page, or let AI write a text for your lesson.',
+      shots: [{ src: '5-foto.png', x: 1056, y: 40, w: 384, h: 800, X: 500, Y: 50, W: 330, label: 'Photo' },
+              { src: '5-generate.png', x: 1056, y: 40, w: 384, h: 800, X: 880, Y: 50, W: 330, label: 'Generate' }] }
+  };
+  if (q.get('t') === '1') {
+    document.body.className = 'tile';
+    document.body.innerHTML = '<div class="t"><span class="pl"><img src="icon128.png" alt=""></span><b>Fill in the Blank</b><i>text <span></span> worksheet</i></div>';
+    return;
+  }
+  var s = S[n], html = '<div class="cap"><h1>' + s.h + '</h1><p>' + s.p + '</p></div><div class="brand"><img src="icon128.png" alt="">Fill in the Blank Generator</div>';
+  s.shots.forEach(function (c) {
+    var k = c.W / c.w, H = Math.round(c.h * k);
+    html += '<div class="shot" style="left:' + c.X + 'px;top:' + c.Y + 'px;width:' + c.W + 'px;height:' + H + 'px">' +
+      '<img src="' + R + c.src + '" style="width:' + Math.round(1440 * k) + 'px;left:' + Math.round(-c.x * k) + 'px;top:' + Math.round(-c.y * k) + 'px"></div>';
+    if (c.label) html += '<div class="lbl" style="left:' + c.X + 'px;top:' + (c.Y + H + 14) + 'px">' + c.label + '</div>';
+  });
+  document.body.insertAdjacentHTML('beforeend', html);
+})();
+</script>
+</body>
+</html>

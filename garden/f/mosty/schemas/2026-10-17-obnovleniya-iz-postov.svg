@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1060" width="1240" height="1060" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<rect width="1240" height="1060" fill="#FBF9F4"/>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d6656"/></marker></defs>
+
+<text x="30" y="44" font-size="26" font-weight="700" fill="#1f2a24">Страница проекта без ручного прогресса — скелет</text>
+<text x="30" y="72" font-size="15" fill="#5c5648">Боль автора 17.10: проекты растут, страницы на fanarlabs.com отстают, вести сайт руками не выходит. Ход: прогресс на сайт</text>
+<text x="30" y="94" font-size="15" fill="#5c5648">не пишется. Пост пишется один раз (LinkedIn), а журнал страницы сам подбирает вышедшие посты при сборке. Пока без вёрстки.</text>
+
+<!-- ЛЕВО: путь записи -->
+<text x="30" y="136" font-size="13" font-weight="700" fill="#1f2a24">КАК ПОСТ ПОПАДАЕТ НА СТРАНИЦУ</text>
+
+<rect x="30" y="150" width="560" height="74" rx="10" fill="#fff" stroke="#1f2a24" stroke-width="2"/>
+<text x="50" y="178" font-size="16" font-weight="700" fill="#1f2a24">1 · Пост вышел в LinkedIn</text>
+<text x="50" y="204" font-size="13.5" fill="#5c5648">Автор публикует сам и говорит «выложил» — как сейчас.</text>
+<line x1="310" y1="226" x2="310" y2="250" stroke="#6d6656" stroke-width="1.6" marker-end="url(#m)"/>
+
+<rect x="30" y="254" width="560" height="214" rx="10" fill="#fff" stroke="#1f2a24" stroke-width="2"/>
+<text x="50" y="282" font-size="16" font-weight="700" fill="#1f2a24">2 · Три строки в начале post.md</text>
+<text x="50" y="306" font-size="13.5" fill="#5c5648">garden-herald/drafts/&lt;пост&gt;/post.md — пишет сессия вестника, услышав «выложил»:</text>
+<rect x="50" y="320" width="520" height="108" rx="6" fill="#f3efe5" stroke="#c9bfa8"/>
+<text font-family="Menlo, monospace" font-size="13.5" fill="#1f2a24">
+<tspan x="66" y="344">---</tspan>
+<tspan x="66" y="364">published: 2026-10-14       <tspan fill="#8a8270">← дата выхода</tspan></tspan>
+<tspan x="66" y="384">project: fill-in-the-blank  <tspan fill="#8a8270">← на какую страницу</tspan></tspan>
+<tspan x="66" y="404">link: https://linkedin…     <tspan fill="#8a8270">← можно без неё</tspan></tspan>
+<tspan x="66" y="422">---</tspan>
+</text>
+<text x="50" y="452" font-size="13" fill="#8a8270">Запасное поле title: — если первая фраза поста не годится в строку журнала.</text>
+<line x1="310" y1="470" x2="310" y2="494" stroke="#6d6656" stroke-width="1.6" marker-end="url(#m)"/>
+
+<rect x="30" y="498" width="560" height="130" rx="10" fill="#fff" stroke="#1f2a24" stroke-width="2"/>
+<text x="50" y="526" font-size="16" font-weight="700" fill="#1f2a24">3 · Сборка сайта (gen_pages.py)</text>
+<text x="50" y="552" font-size="13.5" fill="#5c5648">Читает все post.md, где есть published:, и кладёт строку</text>
+<text x="50" y="572" font-size="13.5" fill="#5c5648">в журнал страницы из project:. Новое сверху, обе локали сразу.</text>
+<text x="50" y="598" font-size="13.5" fill="#5c5648">Без project: — никуда (пост про подборку иллюстраторов:</text>
+<text x="50" y="616" font-size="13.5" fill="#5c5648">подборка сама и есть материал, журнала у неё нет).</text>
+<line x1="310" y1="630" x2="310" y2="654" stroke="#6d6656" stroke-width="1.6" marker-end="url(#m)"/>
+
+<rect x="30" y="658" width="560" height="74" rx="10" fill="#fff" stroke="#1f2a24" stroke-width="2"/>
+<text x="50" y="686" font-size="16" font-weight="700" fill="#1f2a24">4 · Выкладка на fanarlabs.com</text>
+<text x="50" y="712" font-size="13.5" fill="#5c5648">Только твоим словом, как сейчас. Сам сайт себя не выкладывает.</text>
+
+<!-- ПРАВО: страница -->
+<text x="630" y="136" font-size="13" font-weight="700" fill="#1f2a24">СТРАНИЦА  fanarlabs.com/projects/fill-in-the-blank.html</text>
+<rect x="630" y="150" width="580" height="582" rx="14" fill="#fff" stroke="#1f2a24" stroke-width="2.5"/>
+
+<rect x="648" y="166" width="544" height="214" rx="8" fill="#f6f3ec" stroke="#c9bfa8" stroke-dasharray="5 4"/>
+<text x="664" y="190" font-size="12" font-weight="700" fill="#8a8270">СТАБИЛЬНОЕ — руками, меняется редко (как сейчас)</text>
+<text x="664" y="220" font-size="18" font-weight="700" fill="#1f2a24">Fill in the Blank Generator</text>
+<rect x="920" y="205" width="62" height="21" rx="4" fill="#fbf8f1" stroke="#c9bfa8"/>
+<text x="929" y="220" font-size="12" fill="#5c5648">in use</text>
+<text x="664" y="246" font-size="13.5" fill="#5c5648">что это · главная картинка · Add to Chrome</text>
+<rect x="664" y="258" width="512" height="50" rx="4" fill="#EDE7DB"/>
+<text x="664" y="330" font-size="13.5" fill="#5c5648">разделы: три входа · семь видов · три уровня · как устроено</text>
+<text x="664" y="356" font-size="13" fill="#8a8270">Сюда новые посты не пишутся.</text>
+
+<text x="664" y="414" font-size="16" font-weight="700" fill="#1f2a24">Devlog · Журнал</text>
+<text x="1176" y="414" font-size="12" fill="#8a8270" text-anchor="end">новое сверху</text>
+
+<rect x="648" y="428" width="544" height="66" rx="6" fill="#e9f2ea" stroke="#7fa886"/>
+<text x="664" y="452" font-size="13.5" font-weight="700" fill="#1f2a24">16 Oct</text>
+<rect x="722" y="439" width="114" height="19" rx="4" fill="#fff" stroke="#7fa886"/>
+<text x="730" y="453" font-size="12" fill="#2f6b3a">LinkedIn post ↗</text>
+<text x="664" y="480" font-size="13.5" fill="#1f2a24">Design evolution: Fill in the Blank, v0.1.0 → v1.0.3</text>
+
+<rect x="648" y="500" width="544" height="66" rx="6" fill="#e9f2ea" stroke="#7fa886"/>
+<text x="664" y="524" font-size="13.5" font-weight="700" fill="#1f2a24">14 Oct</text>
+<rect x="722" y="511" width="114" height="19" rx="4" fill="#fff" stroke="#7fa886"/>
+<text x="730" y="525" font-size="12" fill="#2f6b3a">LinkedIn post ↗</text>
+<text x="664" y="552" font-size="13.5" fill="#1f2a24">The small language engine inside the extension</text>
+
+<text x="664" y="594" font-size="13.5" font-weight="700" fill="#1f2a24">7 Oct</text>
+<text x="722" y="594" font-size="12" fill="#8a8270">release</text>
+<text x="790" y="594" font-size="13.5" fill="#5c5648">1.0.2: finding a text by topic.</text>
+<text x="664" y="620" font-size="13.5" font-weight="700" fill="#1f2a24">6 Oct</text>
+<text x="722" y="620" font-size="12" fill="#8a8270">use</text>
+<text x="790" y="620" font-size="13.5" fill="#5c5648">The first sheet downloaded by a teacher I do not…</text>
+<text x="664" y="646" font-size="13.5" font-weight="700" fill="#1f2a24">30 Sep · 26 Sep · 22 Sep</text>
+<text x="880" y="646" font-size="13" fill="#8a8270">— прежние записи, как есть</text>
+
+<rect x="664" y="672" width="16" height="12" rx="2" fill="#e9f2ea" stroke="#7fa886"/>
+<text x="688" y="683" font-size="12.5" fill="#5c5648">собрано из постов само</text>
+<text x="860" y="683" font-size="12.5" fill="#5c5648">без заливки — прежние записи руками</text>
+<text x="664" y="712" font-size="12.5" fill="#8a8270">На русской странице строка поста остаётся английской, с меткой EN.</text>
+
+<!-- НИЗ: что получится сейчас и выбор -->
+<text x="30" y="776" font-size="13" font-weight="700" fill="#1f2a24">ЧТО ВСТАНЕТ НА СТРАНИЦЫ СЕГОДНЯ (вышедшие посты)</text>
+<text x="30" y="802" font-size="13.5" fill="#5c5648">Fill in the Blank — 2 строки (14.10 движок · 16.10 эволюция дизайна) · Game &amp; Sim Lab — 1 строка (15.10 каталог × MDA),</text>
+<text x="30" y="822" font-size="13.5" fill="#5c5648">журнала там нет, он появится внизу страницы. Подборка иллюстраторов — ничего. Остальные — пока ничего, постов о них не было.</text>
+
+<text x="30" y="866" font-size="13" font-weight="700" fill="#1f2a24">ГДЕ ДЕРЖАТЬ СВЯЗЬ «ПОСТ → СТРАНИЦА»</text>
+<rect x="30" y="880" width="580" height="150" rx="10" fill="#e9f2ea" stroke="#7fa886" stroke-width="2"/>
+<text x="50" y="908" font-size="15" font-weight="700" fill="#1f2a24">А · три строки в самом post.md — советую</text>
+<text x="50" y="934" font-size="13.5" fill="#1f2a24">«Вышел, когда, о чём» — факты о посте, им место у поста.</text>
+<text x="50" y="956" font-size="13.5" fill="#1f2a24">Сейчас «вышел» разбросан: у одного — в заголовке файла,</text>
+<text x="50" y="976" font-size="13.5" fill="#1f2a24">у двух — только в STATE вестника, у одного — «публикую сам».</text>
+<text x="50" y="1002" font-size="13.5" fill="#1f2a24">Пишет та сессия, что слышит «выложил»; mosty трогать не надо.</text>
+
+<rect x="630" y="880" width="580" height="150" rx="10" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<text x="650" y="908" font-size="15" font-weight="700" fill="#1f2a24">Б · список постов в mosty (content/posts.txt)</text>
+<text x="650" y="934" font-size="13.5" fill="#5c5648">Сайт не заглядывает в чужую папку.</text>
+<text x="650" y="956" font-size="13.5" fill="#5c5648">Но «вышел» записан дважды — у вестника и здесь,</text>
+<text x="650" y="976" font-size="13.5" fill="#5c5648">и после каждого поста надо не забыть второе место.</text>
+<text x="650" y="1002" font-size="13.5" fill="#5c5648">Забудется — страница снова отстанет, той же болезнью.</text>
+</svg>

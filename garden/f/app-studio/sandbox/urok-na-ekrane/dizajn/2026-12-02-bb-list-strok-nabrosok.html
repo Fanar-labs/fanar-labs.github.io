@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Brain Breaks lines sheet — sketch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Inter:wght@400..700&family=Lexend:wght@400..700&display=swap">
+<style>
+/* A sketch, not a version (02.12): the lines sheet of Classroom Brain Breaks on the look of v0.60 — the board on the left, the sheet in the
+   white column (as the home page v7.25–v7.29: the board shows the line the teacher is on). Three breaks, switched by the strip above.
+   Static: nothing plays, nothing is saved. Lines are the page's own data (v0.60); «sing a song!» is a sample of a teacher's own line. */
+:root{color-scheme:light;--paper:#f4f6f1;--ink:#16201c;--muted:#55625c;--marker:#d9692c;--marker-edge:#a9501d;--oak:#d9ba8c;
+  --f-text:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--f-display:"Bricolage Grotesque","Inter",system-ui,sans-serif;--f-kid:"Lexend","Inter",system-ui,sans-serif;
+  --card:#fffdf7;--card-sh:0 1px 0 rgba(22,32,28,.06),0 2px 6px rgba(22,32,28,.12),inset 0 0 0 1px rgba(22,32,28,.1)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.4 var(--f-text);-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+
+/* the sketch strip — not the page */
+.sk{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 14px;background:#16201c;color:#fffdf7;font:600 13px/1.2 var(--f-text)}
+.sk b{font-weight:800;margin-right:6px}
+.sk button{border:1px solid rgba(255,253,247,.4);background:none;border-radius:999px;padding:6px 12px;cursor:pointer;color:#fffdf7;font-weight:700}
+.sk button[aria-pressed=true]{background:#fffdf7;color:#16201c}
+
+/* the desk: wood, the board, the white column (v0.60) */
+.gk{background:var(--oak);background-image:repeating-linear-gradient(90deg,rgba(120,80,30,.05) 0 2px,transparent 2px 9px);padding:12px 14px 10px}
+.gk-in{max-width:1500px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px;align-items:stretch}
+.screen{background:#eef2ed;border-radius:6px;box-shadow:0 0 0 1px rgba(60,40,10,.4),0 16px 30px -20px rgba(60,40,15,.7);display:flex;flex-direction:column;min-width:0}
+.gbh{display:flex;align-items:center;gap:10px;padding:14px 18px 0;flex-wrap:wrap}
+.gsign{font:800 15px/1 var(--f-display);letter-spacing:-.02em;display:flex;align-items:center}
+.gsign i{width:20px;height:20px;border-radius:6px;background:#1f4a40;display:inline-block;margin-right:6px}
+.gsign small{font:inherit;opacity:.6}
+.gback{font:600 12px/1 var(--f-text);opacity:.72}
+.hset{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.gseg{display:inline-flex;padding:2px;border-radius:999px;background:#e3e8e2;box-shadow:inset 0 0 0 1.5px rgba(22,32,28,.42)}
+.gseg button{border:0;background:none;font:700 13px/1 var(--f-text);padding:0 12px;min-height:30px;border-radius:999px;cursor:pointer}
+.gseg button[aria-pressed=true]{background:#16201c;color:#eef2ed}
+.gseg button:disabled{opacity:.35;cursor:default}
+.hsep{width:1px;align-self:stretch;margin:4px 1px;background:rgba(22,32,28,.3)}
+.hpair{display:inline-flex;gap:8px}
+.hbtn{display:inline-flex;align-items:center;gap:.35em;border:0;border-radius:999px;background:#e3e8e2;box-shadow:inset 0 0 0 1.5px rgba(22,32,28,.42);
+  font:700 13px/1 var(--f-text);padding:0 13px;min-height:34px;cursor:pointer;white-space:nowrap}
+.hbtn.done{background:#f3dccd;box-shadow:inset 0 0 0 1.5px var(--marker)}
+.hbtn small{font:inherit;opacity:.75}
+
+/* the class's screen */
+.gstage{flex:1;padding:12px 18px;display:flex;align-items:center;justify-content:center;min-height:0}
+.frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:10px;background:#f2f5f0;box-shadow:0 0 0 1.5px rgba(22,32,28,.18);overflow:hidden;container-type:inline-size;
+  font-family:var(--f-kid)}
+.ftop{position:absolute;left:4%;right:4%;top:5%;display:flex;align-items:center;gap:1.4cqw}
+.dice{width:5.4cqw;height:5.4cqw;border-radius:1.2cqw;box-shadow:inset 0 0 0 .3cqw #16201c;display:grid;place-items:center;font-size:2.6cqw}
+.fname{font:700 2.9cqw/1 var(--f-kid)}
+.fpos{margin-left:auto;font:600 2cqw/1 var(--f-text);color:var(--muted)}
+.fclock{font:700 3.4cqw/1 var(--f-kid);margin-left:2cqw}
+.fq{position:absolute;left:6%;right:6%;top:20%;text-align:center;font:700 4.6cqw/1.15 var(--f-kid)}
+.fsides{position:absolute;left:6%;right:6%;top:45%;display:grid;grid-template-columns:1fr 1fr;gap:3cqw}
+.pc{background:var(--card);color:#16201c;box-shadow:var(--card-sh);border-radius:1.4cqw;padding:2.6cqw 2.4cqw;font:700 3.4cqw/1.15 var(--f-kid);text-align:center}
+.pc small{display:block;font:600 1.9cqw/1.2 var(--f-text);color:var(--muted);margin-bottom:.8cqw}
+.fhint{position:absolute;left:0;right:0;bottom:12%;text-align:center;font:600 2.2cqw/1 var(--f-text);color:var(--muted)}
+.fdots{position:absolute;left:0;right:0;bottom:7%;display:flex;justify-content:center;gap:1cqw}
+.fdots i{width:1.3cqw;height:1.3cqw;border-radius:50%;background:#c7cfc4}.fdots i:first-child{background:#16201c}
+.fprog{position:absolute;left:4%;right:4%;bottom:3.4%;height:.6cqw;border-radius:9px;background:#dfe4dd}
+.fprog i{display:block;height:100%;width:30%;background:var(--marker);border-radius:9px}
+.fhero{position:absolute;left:12%;top:18%;height:68%}
+.fsay{position:absolute;left:42%;right:5%;top:30%;font:700 5.4cqw/1.1 var(--f-kid)}
+.fsay .w{background:linear-gradient(transparent 82%,var(--marker) 82% 92%,transparent 92%)}
+.ftag{display:inline-block;margin-top:2.4cqw;font:600 1.9cqw/1.2 var(--f-text);color:var(--muted);border:1.5px dashed #b9c3bd;border-radius:99px;padding:.7cqw 1.6cqw}
+
+/* the foot of the board: the name, then the buttons — the orange one at the right edge (rule 34) */
+.bfoot{display:flex;align-items:flex-end;gap:12px;padding:0 18px 14px;flex-wrap:wrap}
+.bid b{display:block;font:800 21px/1.1 var(--f-display);letter-spacing:-.01em}
+.bid span{font-size:12.5px;color:var(--muted)}
+.bbtns{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.sec{border:0;border-radius:999px;background:#e3e8e2;box-shadow:inset 0 0 0 1.5px rgba(22,32,28,.42);font:700 13.5px/1 var(--f-text);padding:0 15px;min-height:40px;cursor:pointer;white-space:nowrap}
+.sec[aria-pressed=true]{background:#16201c;color:#eef2ed;box-shadow:none}
+.go{border:0;border-radius:999px;background:var(--marker);color:#fff;font:800 16px/1 var(--f-text);padding:0 22px;min-height:46px;box-shadow:0 3px 0 var(--marker-edge);cursor:pointer;white-space:nowrap}
+
+/* the white column: the lines sheet in the place of the list of breaks (as the home page: the sheet beside the board) */
+.col{background:#fffdf7;border-radius:5px;padding:14px 12px 12px;display:flex;flex-direction:column;gap:10px;min-width:0;box-shadow:0 0 0 1px rgba(60,40,10,.25)}
+.back{border:0;background:none;padding:0;font:700 12.5px/1 var(--f-text);color:var(--muted);cursor:pointer;align-self:flex-start}
+.sh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sh b{font:800 19px/1.15 var(--f-display)}
+.sh small{font:600 12.5px/1.2 var(--f-text);color:var(--muted)}
+.rdy{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rdy>span{font:700 12px/1.2 var(--f-text);color:var(--muted)}
+.rdy button{border:1.5px solid #16201c;background:transparent;border-radius:4px;padding:4px 9px;font:700 12.5px/1.2 var(--f-text);cursor:pointer}
+.rdy button[aria-pressed=true]{background:#16201c;color:#fffdf7}
+.who{display:flex;align-items:center;gap:8px;font:700 12px/1.2 var(--f-text);color:var(--muted)}
+.who input{width:110px;border:0;border-bottom:1.5px solid #16201c;background:none;font:700 14px/1.3 var(--f-text);color:#16201c;padding:2px 0}
+.ls{list-style:none;margin:0;padding:2px 2px 4px;display:flex;flex-direction:column;gap:7px;overflow:auto;flex:1;min-height:0;max-height:430px;counter-reset:n}
+/* a line the class reads is a paper card (rule 35); the one the board shows has the dark ring */
+.ls li{counter-increment:n;display:grid;grid-template-columns:18px minmax(0,1fr) auto;align-items:center;gap:6px;background:var(--card);border-radius:8px;
+  box-shadow:var(--card-sh);padding:6px 6px 6px 8px}
+.ls li::before{content:counter(n);font:700 11.5px/1 var(--f-text);color:var(--muted);text-align:right}
+.ls li.on{box-shadow:0 2px 8px rgba(22,32,28,.16),inset 0 0 0 2px #16201c}
+.tx{display:flex;flex-direction:column;min-width:0}
+.tx textarea{border:0;background:transparent;resize:none;font:600 14px/1.3 var(--f-text);padding:2px 0;min-height:21px;height:21px;overflow:hidden;width:100%}
+.tx textarea:focus{outline:none}
+.tx .or{display:flex;align-items:center;gap:6px}
+.tx .or i{font:italic 600 12px/1 var(--f-text);color:var(--muted);flex:none}
+.tx .or textarea{flex:1}
+.pose{justify-self:start;display:inline-flex;align-items:center;gap:4px;font:600 11px/1 var(--f-text);color:var(--muted);margin-top:2px}
+.pose svg{width:12px;height:12px}
+.pose.none{color:#b04e16}
+.bt{display:flex}
+.bt button{width:26px;height:26px;border:0;background:none;border-radius:5px;cursor:pointer;display:grid;place-items:center;font-size:13px;padding:0}
+.bt button:hover{background:rgba(22,32,28,.08)}
+.bt .pin{opacity:.25}.bt .pin[aria-pressed=true]{opacity:1}
+.bt svg{width:17px;height:17px}
+.add{border:1.5px dashed #b9c3bd;background:none;border-radius:8px;padding:9px 10px;text-align:left;font:600 13.5px/1.2 var(--f-text);color:var(--muted);cursor:pointer}
+.calc{margin:0;font:600 12.5px/1.3 var(--f-text);color:var(--muted)}
+.calc b{color:#16201c}
+.pptb{border:0;border-radius:999px;background:#fffdf7;box-shadow:inset 0 0 0 1.5px #16201c;padding:9px 14px;font:700 14px/1.2 var(--f-text);cursor:pointer}
+
+@media (max-width:900px){
+  .gk{padding:8px}
+  .gk-in{grid-template-columns:minmax(0,1fr)}
+  .gbh{padding:12px 12px 0}
+  .hset{margin-left:0;flex:1 1 100%;justify-content:flex-start}
+  .hsep{display:none}
+  .gstage{padding:10px 8px}
+  .bfoot{flex-direction:column;align-items:stretch;padding:0 12px 14px}
+  .bbtns{margin-left:0;justify-content:stretch}
+  .bbtns .go{flex:1 1 100%;order:-1}
+  .bbtns .sec{flex:1}
+  .ls{max-height:none}
+  .tx textarea{font-size:16px}
+}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="sk" role="toolbar" aria-label="Sketch: which break"><b>Sketch · lines sheet</b>
+  <button type="button" data-b="wyr" aria-pressed="true">Would you rather</button>
+  <button type="button" data-b="simon" aria-pressed="false">Simon says</button>
+  <button type="button" data-b="hunt" aria-pressed="false">Scavenger call</button>
+</div>
+
+<section class="gk"><div class="gk-in">
+  <div class="screen">
+    <div class="gbh">
+      <span class="gsign"><i></i>funclass<small>.games</small></span><span class="gback">← All games</span>
+      <div class="hset">
+        <div class="gseg" id="seg"><button type="button">K–2</button><button type="button">3–5</button><button type="button">6–12</button></div>
+        <i class="hsep"></i>
+        <span class="hpair"><button class="hbtn" type="button" id="save">☆ Save</button><button class="hbtn" type="button">My breaks ▾ <small>· 2</small></button></span>
+      </div>
+    </div>
+    <div class="gstage"><div class="frame" id="frame"></div></div>
+    <div class="bfoot">
+      <div class="bid"><b>Classroom brain breaks</b><span>Whole class · 1–5 min · no prep</span></div>
+      <div class="bbtns"><button class="sec" type="button">Instructions</button><button class="sec" type="button" id="lines" aria-pressed="true"></button><button class="go" type="button" id="go"></button></div>
+    </div>
+  </div>
+  <aside class="col" id="col"></aside>
+</div></section>
+
+<script>
+(() => {
+  const DIE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.3" cy="8.3" r="1.6" fill="currentColor"/><circle cx="15.7" cy="15.7" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg>';
+  const FIG = '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="3" r="2" fill="currentColor"/><path d="M8 5v6M8 7l-4-2M8 7l4-2M8 11l-3 4M8 11l3 4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+  /* the hero, as a still: a shadow figure — standing, or reaching up */
+  const hero = up => '<svg class="fhero" viewBox="0 0 120 220" aria-hidden="true"><ellipse cx="60" cy="110" rx="58" ry="100" fill="#f7eedb" opacity=".7"/>'
+    + '<g fill="#16201c" stroke="#16201c" stroke-linecap="round"><circle cx="60" cy="40" r="20"/><rect x="46" y="62" width="28" height="70" rx="12"/>'
+    + (up ? '<path d="M50 70L34 22M70 70L86 22" stroke-width="9" fill="none"/>' : '<path d="M48 72L36 118M72 72L84 118" stroke-width="9" fill="none"/>')
+    + '<path d="M54 128L50 196M66 128L70 196" stroke-width="10" fill="none"/></g><g fill="#fffdf7"><circle cx="53" cy="38" r="3.5"/><circle cx="67" cy="38" r="3.5"/></g></svg>';
+  const top = (n, pos) => '<div class="ftop"><span class="dice">⚄</span><span class="fname">' + n + '</span><span class="fpos">' + pos + '</span><span class="fclock">2:00</span></div>';
+  const foot = '<div class="fdots"><i></i><i></i><i></i><i></i></div><div class="fprog"><i></i></div>';
+
+  /* the page's own lines (v0.60), the grade sets they already have; pose = the hero's move for the line */
+  const B = {
+    wyr: {grade: 1, grades: [0, 1, 1], noun: ['question', 'questions'], title: 'Questions', two: true, ph: ['+ Add a question', 'or…'],
+      ready: [['Everyday', 1], ['100th day', 0]], on: 0, pin: [1], calc: '= 2 min → <b>9 questions</b> on the board · 1 comes twice', ppt: 9,
+      rows: [['fly', 'be invisible'], ['talk to animals', 'speak every language'], ['live in space', 'live under the sea'], ['be super fast', 'be super strong'],
+        ['always be 10 minutes early', 'always be 10 minutes late'], ['have a robot', 'have a dragon'], ['have no homework', 'have no chores'], ['read minds', 'see the future']],
+      board: r => top('Would you rather', '1 of 8') + '<div class="fq">Would you rather ' + r[0] + ' — or ' + r[1] + '?</div>'
+        + '<div class="fsides"><div class="pc"><small>Stand up</small>' + r[0] + '</div><div class="pc"><small>Stay sitting</small>' + r[1] + '</div></div><div class="fhint">Think…</div>' + foot},
+    simon: {grade: 0, grades: [1, 1, 0], noun: ['command', 'commands'], title: 'Commands', ph: ['+ Add a command'], who: 'Simon',
+      ready: [['Everyday', 1], ['Thanksgiving', 0], ['Halloween', 0], ['Christmas', 0], ['Valentine’s', 0], ['St. Patrick’s', 0], ['Spring', 0]], on: 14, pin: [0],
+      calc: '= 2 min → <b>22 commands</b> on the board · about 1 in 3 without “Simon says”', ppt: 16,
+      rows: [['touch your nose!', 'nose'], ['hands on your head!', 'head'], ['clap your hands!', 'clap'], ['reach up high!', 'reach'], ['arms out like a plane!', 'out'],
+        ['touch your toes!', 'toes'], ['stand on one foot!', 'onRight'], ['wave hello!', 'wave'], ['march in place!', 'march'], ['hands on your shoulders!', 'shoulders'],
+        ['jump!', 'hop'], ['wiggle!', 'wiggle'], ['touch your ears!', 'ears'], ['cover your eyes!', 'eyes'], ['sing a song!', '']],
+      board: r => top('Simon says', '15 of 15') + hero(false) + '<div class="fsay">Simon says: <span class="w">' + r[0] + '</span><br><span class="ftag">no move for this line → the hero stands</span></div>' + foot},
+    hunt: {grade: 2, grades: [0, 0, 1], noun: ['call', 'calls'], title: 'Things to find', ph: ['+ Add a thing'], fixed: 'hold it up',
+      ready: [['Everyday', 1]], on: 1, pin: [],
+      calc: '= 2 min → <b>12 calls</b> on the board · 4 come twice', ppt: 9,
+      rows: [['Something yellow — hold it up!'], ['Something round!'], ['Something older than you!'], ['Something that makes a sound!'], ['Something with letters on it!'],
+        ['Something soft!'], ['Something smaller than your thumb!'], ['Something blue!']],
+      board: r => top('Scavenger call', '2 of 8') + hero(true) + '<div class="fsay"><span class="w">' + r[0] + '</span></div><div class="fhint" style="left:42%;text-align:left">Find it — hold it up!</div>' + foot}
+  };
+
+  const $ = id => document.getElementById(id);
+  const many = (n, b) => n + ' ' + b.noun[n === 1 ? 0 : 1];
+  function show(id) {
+    const b = B[id], n = b.rows.length;
+    document.querySelectorAll('.sk button').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.b === id)));
+    [...$('seg').children].forEach((x, i) => { x.setAttribute('aria-pressed', String(i === b.grade)); x.disabled = !b.grades[i]; x.title = b.grades[i] ? '' : 'Not for this grade'; });
+    const sv = $('save'); sv.classList.toggle('done', id === 'wyr'); sv.textContent = id === 'wyr' ? '★ Saved' : '☆ Save';
+    $('frame').innerHTML = b.board(b.rows[b.on]);
+    $('lines').textContent = '✎ ' + many(n, b);
+    $('go').textContent = '▶ Play ' + many(n, b);
+    const c = $('col');
+    let h = '<button class="back" type="button">‹ All breaks</button>'
+      + '<div class="sh"><b>' + b.title + '</b><small>' + many(n, b) + ' · ' + ['Grades K–2', 'Grades 3–5', 'Grades 6–12'][b.grade] + '</small></div>'
+      + '<div class="rdy"><span>💡 Ready</span>' + b.ready.map(([t, on]) => '<button type="button" aria-pressed="' + !!on + '">' + t + '</button>').join('') + '</div>';
+    if (b.who) h += '<label class="who">Who says <input value="' + b.who + '" aria-label="Who says"></label>';
+    h += '<ol class="ls">' + b.rows.map((r, i) => {
+      const t = b.two ? '<textarea rows="1">' + r[0] + '</textarea><span class="or"><i>or</i><textarea rows="1">' + r[1] + '</textarea></span>' : '<textarea rows="1">' + r[0] + '</textarea>';
+      const pose = b.who ? (r[1] ? '<span class="pose">' + FIG + ' ' + r[1] + '</span>' : '<span class="pose none">' + FIG + ' no move · text only</span>') : '';
+      return '<li' + (i === b.on ? ' class="on"' : '') + '><span class="tx">' + t + pose + '</span><span class="bt"><button class="pin" type="button" aria-pressed="' + b.pin.includes(i)
+        + '" title="Keep this line">📌</button><button type="button" title="Another line from the ready sets">' + DIE + '</button><button type="button" title="Take this line out">×</button></span></li>';
+    }).join('') + '</ol>'
+      + '<button class="add" type="button">' + b.ph[0] + '</button>'
+      + '<p class="calc">' + b.calc + '</p>'
+      + '<button class="pptb" type="button">⬇ PowerPoint · ' + b.ppt + ' slides</button>';
+    c.innerHTML = h;
+    c.querySelectorAll('textarea').forEach(a => { const fit = () => { a.style.height = 'auto'; a.style.height = a.scrollHeight + 'px'; }; fit(); a.addEventListener('input', fit); });
+    const on = c.querySelector('.ls li.on'); if (on) { const L = on.parentElement; L.scrollTop = Math.max(0, on.offsetTop - L.offsetTop - L.clientHeight + on.offsetHeight + 8); }   /* the line on the board is in view */
+  }
+  document.querySelectorAll('.sk button').forEach(x => x.addEventListener('click', () => show(x.dataset.b)));
+  let first = 'wyr'; try { const q = new URLSearchParams(location.search).get('b'); if (B[q]) first = q; } catch (e) {}
+  show(first);
+  addEventListener('resize', () => document.querySelectorAll('.ls textarea').forEach(a => { a.style.height = 'auto'; a.style.height = a.scrollHeight + 'px'; }));
+})();
+</script>
+</body>
+</html>

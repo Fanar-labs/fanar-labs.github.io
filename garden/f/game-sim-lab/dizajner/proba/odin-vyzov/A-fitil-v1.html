@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Wick - v1</title>
+<style>
+html,body{margin:0;background:#111;color:#ccc;font-family:sans-serif}
+canvas{display:block;margin:0 auto;background:#000}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<canvas id="c" width="700" height="500"></canvas>
+<script>
+(function(){
+var cv=document.getElementById('c'),ctx=cv.getContext('2d');
+var W=700,H=500;
+var LAMP={x:330,y:290},BOY={x:292,y:296};
+var SL={x:650,top:110,bot:420};
+var P={night:100,cold:5,gust:2.4,drain:1,sight:1,chase:22};
+var S,mx=-1,my=-1,dragging=false;
+
+function reset(){
+  S={t:0,w:0.4,warm:70,ker:100,alert:0,d:230,a:-0.6,dir:1,
+     gust:0,gustT:0,nextGust:9,over:false,res:'',minWarm:70,tick:0};
+  window.IGRUSHKA.poslednyaya=null;
+}
+function reach(){return (50+200*S.w)*P.sight;}
+function setW(y){S.w=Math.max(0,Math.min(1,(SL.bot-y)/(SL.bot-SL.top)));}
+function finish(res){
+  S.over=true;S.res=res;
+  window.IGRUSHKA.poslednyaya={ishod:res,vremya:Math.round(S.t*10)/10,
+    teplo_min:Math.round(S.minWarm),kerosin_ostalos:Math.round(S.ker),trevoga_zverya:Math.round(S.alert*100)/100};
+}
+
+function update(dt){
+  if(S.over)return;
+  S.t+=dt;
+  // gusts: warning 1.5s, then 4s of strong cold
+  if(S.gust===0&&S.t>=S.nextGust){S.gust=1;S.gustT=1.5;}
+  else if(S.gust>0){
+    S.gustT-=dt;
+    if(S.gustT<=0){
+      if(S.gust===1){S.gust=2;S.gustT=4;}
+      else{S.gust=0;S.nextGust=S.t+10+Math.random()*8;}
+    }
+  }
+  // lamp
+  var lit=S.ker>0;
+  var heat=lit?15*S.w:0;
+  var cold=P.cold*(S.gust===2?P.gust:1);
+  S.warm=Math.min(100,S.warm+(heat-cold)*dt);
+  S.minWarm=Math.min(S.minWarm,S.warm);
+  if(lit){S.ker-=P.drain*(0.25+1.6*S.w)*dt;if(S.ker<0)S.ker=0;}
+  var r=lit?reach():0;
+  // beast
+  S.a+=S.dir*0.22*dt;
+  if(Math.random()<dt*0.15)S.dir=-S.dir;
+  if(S.alert>0.35){
+    S.d-=P.chase*dt;if(S.d<30)S.d=30;
+  }else{
+    var tgt=180+60*Math.sin(0.23*S.t+1)+20*Math.sin(0.71*S.t);
+    var diff=tgt-S.d;
+    S.d+=Math.max(-40*dt,Math.min(40*dt,diff));
+  }
+  if(S.d<r){S.alert+=(0.35+0.9*(1-S.d/r))*dt;}
+  else{S.alert-=0.2*dt;}
+  S.alert=Math.max(0,Math.min(1,S.alert));
+  if(S.alert>=1||S.d<=32){finish('beast');return;}
+  if(S.warm<=0){S.warm=0;finish('cold');return;}
+  if(S.t>=P.night){finish('dawn');}
+}
+
+function beastPos(){return {x:LAMP.x+Math.cos(S.a)*S.d,y:LAMP.y+Math.sin(S.a)*S.d*0.7};}
+function bar(x,y,w,h,v,col,label){
+  ctx.fillStyle='#222';ctx.fillRect(x,y,w,h);
+  ctx.fillStyle=col;ctx.fillRect(x,y,w*Math.max(0,Math.min(1,v)),h);
+  ctx.strokeStyle='#666';ctx.strokeRect(x,y,w,h);
+  ctx.fillStyle='#ddd';ctx.font='11px sans-serif';ctx.textAlign='left';ctx.fillText(label,x+4,y+h-3);
+}
+var BTN={x:260,y:300,w:180,h:44};
+function inBtn(x,y){return x>=BTN.x&&x<=BTN.x+BTN.w&&y>=BTN.y&&y<=BTN.y+BTN.h;}
+
+function draw(){
+  var p=Math.min(1,S.t/P.night);
+  var sky=Math.round(10+p*p*70);
+  ctx.fillStyle='rgb('+sky+','+Math.round(sky*1.05)+','+Math.round(sky*1.5+8)+')';
+  ctx.fillRect(0,0,W,H);
+  // clearing
+  ctx.fillStyle='rgba(60,64,70,0.5)';
+  ctx.beginPath();ctx.ellipse(LAMP.x-20,LAMP.y+10,290,200,0,0,7);ctx.fill();
+  // light
+  var lit=S.ker>0,r=lit?reach():0;
+  if(r>1){
+    var fl=1+0.02*Math.sin(S.t*17)+0.02*Math.sin(S.t*7);
+    var g=ctx.createRadialGradient(LAMP.x,LAMP.y,4,LAMP.x,LAMP.y,r*fl);
+    g.addColorStop(0,'rgba(255,210,120,0.75)');g.addColorStop(1,'rgba(255,210,120,0)');
+    ctx.fillStyle=g;
+    ctx.beginPath();ctx.ellipse(LAMP.x,LAMP.y,r*fl,r*fl*0.7,0,0,7);ctx.fill();
+  }
+  // wind
+  if(S.gust>0){
+    ctx.strokeStyle=S.gust===1?'rgba(200,220,255,0.25)':'rgba(220,235,255,0.7)';
+    ctx.lineWidth=2;
+    for(var i=0;i<14;i++){
+      var yy=(i*37+S.t*10)%H,xx=((S.t*(S.gust===2?900:300)+i*131)%(W+200))-100;
+      ctx.beginPath();ctx.moveTo(xx,yy);ctx.lineTo(xx+60,yy+4);ctx.stroke();
+    }
+  }
+  // boy (grey, shivers when cold)
+  var sh=S.warm<35?Math.sin(S.t*40)*2:0;
+  ctx.fillStyle='#9aa';ctx.fillRect(BOY.x-9+sh,BOY.y-8,18,24);
+  ctx.beginPath();ctx.arc(BOY.x+sh,BOY.y-16,9,0,7);ctx.fill();
+  // lamp
+  ctx.fillStyle='#777';ctx.fillRect(LAMP.x-8,LAMP.y-6,16,18);
+  if(lit){ctx.fillStyle='#ffd070';ctx.beginPath();ctx.arc(LAMP.x,LAMP.y-10,3+S.w*7,0,7);ctx.fill();}
+  // beast eyes
+  var b=beastPos(),vis=S.d<r;
+  ctx.globalAlpha=vis?1:0.25;
+  ctx.fillStyle=S.alert>0.35?'#f55':'#e8e070';
+  ctx.beginPath();ctx.arc(b.x-6,b.y,3.5,0,7);ctx.arc(b.x+6,b.y,3.5,0,7);ctx.fill();
+  if(vis){ctx.fillStyle='rgba(30,20,20,0.7)';ctx.beginPath();ctx.ellipse(b.x,b.y+10,16,12,0,0,7);ctx.fill();
+    ctx.fillStyle=S.alert>0.35?'#f55':'#e8e070';ctx.beginPath();ctx.arc(b.x-6,b.y,3.5,0,7);ctx.arc(b.x+6,b.y,3.5,0,7);ctx.fill();}
+  ctx.globalAlpha=1;
+  // wick slider
+  ctx.fillStyle='#ccc';ctx.font='12px sans-serif';ctx.textAlign='center';
+  ctx.fillText('WICK',SL.x,SL.top-30);ctx.fillText('bright',SL.x,SL.top-14);ctx.fillText('dark',SL.x,SL.bot+30);
+  ctx.fillStyle='#333';ctx.fillRect(SL.x-5,SL.top,10,SL.bot-SL.top);
+  var hy=SL.bot-S.w*(SL.bot-SL.top);
+  ctx.fillStyle=lit?'#ffd070':'#666';ctx.fillRect(SL.x-16,hy-8,32,16);
+  ctx.strokeStyle='#999';ctx.strokeRect(SL.x-16,hy-8,32,16);
+  // HUD
+  ctx.fillStyle='#eee';ctx.font='13px sans-serif';ctx.textAlign='left';
+  ctx.fillText('Drag the wick (right) or scroll. Brighter = warmer, but the Beast sees the light. R = restart.',10,18);
+  bar(10,30,200,16,S.warm/100,S.warm<30?'#d55':'#e9a050','Boy\'s warmth');
+  bar(10,52,200,16,S.ker/100,'#c8b030','Kerosene (never refills)');
+  bar(10,74,200,16,S.alert,S.alert>0.35?'#e33':'#a55','Beast alert');
+  bar(230,30,250,16,p,'#6a8acc','Night -> dawn');
+  if(S.gust===1){ctx.fillStyle='#bdf';ctx.font='bold 16px sans-serif';ctx.fillText('Gust coming!',230,70);}
+  if(S.gust===2){ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.fillText('GUST - cold is stronger',230,70);}
+  if(S.alert>0.35&&!S.over){ctx.fillStyle='#f66';ctx.font='bold 14px sans-serif';ctx.fillText('The Beast is coming closer - dim the light!',10,110);}
+  if(!lit&&!S.over){ctx.fillStyle='#f88';ctx.font='bold 14px sans-serif';ctx.fillText('The kerosene is gone.',10,130);}
+  // end overlay
+  if(S.over){
+    ctx.fillStyle='rgba(0,0,0,0.75)';ctx.fillRect(0,0,W,H);
+    ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='bold 26px sans-serif';
+    var msg=S.res==='dawn'?'Dawn. The boy is safe.':S.res==='cold'?'The boy froze. The night starts again.':'The Beast found you. The night starts again.';
+    ctx.fillText(msg,W/2,250);
+    ctx.font='13px sans-serif';ctx.fillStyle='#bbb';
+    ctx.fillText('Time '+Math.round(S.t)+' s - lowest warmth '+Math.round(S.minWarm)+' - kerosene left '+Math.round(S.ker),W/2,275);
+    ctx.fillStyle=inBtn(mx,my)?'#556':'#334';ctx.fillRect(BTN.x,BTN.y,BTN.w,BTN.h);
+    ctx.strokeStyle='#99a';ctx.strokeRect(BTN.x,BTN.y,BTN.w,BTN.h);
+    ctx.fillStyle='#fff';ctx.font='16px sans-serif';ctx.fillText('Again (R)',W/2,BTN.y+28);
+  }
+}
+
+function pos(e){var r=cv.getBoundingClientRect();return {x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height};}
+function onSlider(x,y){return Math.abs(x-SL.x)<30&&y>SL.top-14&&y<SL.bot+14;}
+cv.addEventListener('mousedown',function(e){
+  var p=pos(e);mx=p.x;my=p.y;
+  if(S.over){if(inBtn(p.x,p.y))reset();return;}
+  if(onSlider(p.x,p.y)){dragging=true;setW(p.y);}
+});
+window.addEventListener('mousemove',function(e){var p=pos(e);mx=p.x;my=p.y;if(dragging&&!S.over)setW(p.y);});
+window.addEventListener('mouseup',function(){dragging=false;});
+cv.addEventListener('wheel',function(e){e.preventDefault();if(S.over)return;S.w=Math.max(0,Math.min(1,S.w-e.deltaY*0.001));},{passive:false});
+window.addEventListener('keydown',function(e){if(e.key==='r'||e.key==='R')reset();});
+
+window.IGRUSHKA={
+  ruchki:[
+    {id:'night',nazv:'night length (s)',min:40,max:200,shag:5,znach:100},
+    {id:'cold',nazv:'cold - how fast the boy cools',min:2,max:10,shag:0.25,znach:5},
+    {id:'gust',nazv:'gust - cold multiplier in a gust',min:1,max:5,shag:0.1,znach:2.4},
+    {id:'drain',nazv:'kerosene - how fast it burns',min:0.4,max:2,shag:0.05,znach:1},
+    {id:'sight',nazv:'Beast sight - how far it sees the light',min:0.5,max:1.6,shag:0.05,znach:1},
+    {id:'chase',nazv:'Beast speed when it hunts',min:5,max:60,shag:1,znach:22}
+  ],
+  ustanovit:function(id,v){P[id]=v;},
+  sbros:function(){reset();},
+  poslednyaya:null
+};
+
+var last=performance.now();
+function loop(now){
+  var dt=Math.min(0.05,(now-last)/1000);last=now;
+  update(dt);draw();
+  var hand=S.over?inBtn(mx,my):(dragging||onSlider(mx,my));
+  cv.style.cursor=hand?'pointer':'default';
+  requestAnimationFrame(loop);
+}
+reset();
+requestAnimationFrame(loop);
+})();
+</script>
+</body></html>

@@ -1,0 +1,136 @@
+{
+ "tekst": "A thief sneaks through a sleeping house to take back a stolen key; the guard’s lamp sweeps the rooms.",
+ "shag1": {
+  "title": "Sleeping House Thief",
+  "goal": [
+   "challenge",
+   "fantasy"
+  ],
+  "goal_why": "\"Sneaks through a sleeping house\" is a thief fantasy, and the \"lamp sweeps\" timing makes it a test of nerve.",
+  "core": "Sneak the thief from room to room, slipping out of the lamp's sweep",
+  "core_proposed": false,
+  "controls": "keyboard",
+  "cards": [
+   {
+    "name": "Stealth",
+    "why": "\"A thief sneaks through a sleeping house\": moving unseen is the heart of the game."
+   },
+   {
+    "name": "Evade",
+    "why": "\"The guard's lamp sweeps the rooms\": the thief must keep slipping out of its path."
+   },
+   {
+    "name": "Guard",
+    "why": "\"The guard's lamp\": a watcher whose patrol the thief must get past."
+   },
+   {
+    "name": "Line of Sight",
+    "why": "\"Lamp sweeps the rooms\": the lit area decides whether the thief is seen."
+   },
+   {
+    "name": "Hiding Places",
+    "why": "\"Sneaks through a sleeping house\": furniture and dark corners give shelter while the lamp passes."
+   },
+   {
+    "name": "Gain Ownership",
+    "why": "\"Take back a stolen key\": the thief wins by getting the key back."
+   },
+   {
+    "name": "MacGuffins",
+    "why": "\"A stolen key\": a single object that gives the whole break-in its reason."
+   },
+   {
+    "name": "Game Worlds",
+    "why": "\"Sleeping house\" and \"the rooms\": a connected space the thief explores."
+   },
+   {
+    "name": "Enemies",
+    "why": "\"The guard's lamp sweeps\": the guard is the opposing force that threatens the thief."
+   },
+   {
+    "name": "Tension",
+    "why": "\"Sneaks\" while \"the lamp sweeps\": waiting for a safe moment to move builds suspense."
+   }
+  ],
+  "gaps": {
+   "outcome": [
+    {
+     "name": "Game Over",
+     "why": "If the thief is caught in \"the guard's lamp\", the run ends."
+    },
+    {
+     "name": "Goal Achievements",
+     "why": "Having \"taken back\" the \"stolen key\" is the clear win moment."
+    }
+   ]
+  }
+ },
+ "shag2": {
+  "goal": [
+   "challenge",
+   "fantasy"
+  ],
+  "goal_why": "\"A thief sneaks through a sleeping house\" is a test of nerve and timing (challenge) in a burglar's role (fantasy).",
+  "core": "Move the thief with the arrow keys from room to room, waiting in shadow while the lamp's cone sweeps past, then grab the key and slip back out.",
+  "core_proposed": true,
+  "controls": "keyboard: arrow keys to move the thief, Space to take the key",
+  "cards": [
+   {
+    "name": "Stealth",
+    "why": "\"A thief sneaks through a sleeping house\": the player wins by moving unseen, and waiting must be a real option."
+   },
+   {
+    "name": "Line of Sight",
+    "why": "\"The guard's lamp sweeps the rooms\": walls and doors block the lamp's cone, so where the thief stands decides if they're seen."
+   },
+   {
+    "name": "Hiding Places",
+    "why": "\"Sneaks through a sleeping house\": furniture and dark corners the lamp can't reach let the thief wait safely."
+   },
+   {
+    "name": "Enemies",
+    "why": "\"The guard's lamp sweeps the rooms\": the guard patrols on a set route and catching the thief ends the run."
+   },
+   {
+    "name": "Tension",
+    "why": "\"Sneaks\" while \"the lamp sweeps\": waiting for the right moment to cross a lit room should feel nerve-racking."
+   },
+   {
+    "name": "Game Over",
+    "why": "If the thief is seen in \"the guard's lamp\", the run ends and restarts, so being caught has a real cost."
+   },
+   {
+    "name": "MacGuffins",
+    "why": "\"A stolen key\": one visible object in a far room gives the whole break-in its target."
+   }
+  ],
+  "gaps": {},
+  "dropped": [
+   {
+    "name": "Evade",
+    "why": "Dodging the lamp is already what Stealth means here; a second card would only repeat it."
+   },
+   {
+    "name": "Guard",
+    "why": "Means defending a zone from players; here the guard is simply an Enemy, and the thief isn't attacking anything."
+   },
+   {
+    "name": "Gain Ownership",
+    "why": "Needs a contest over who holds something; here the key is a plain pickup that nobody can take back."
+   },
+   {
+    "name": "Game Worlds",
+    "why": "Would be wallpaper here: a small grid of rooms works the same, and the house adds no rules of its own."
+   },
+   {
+    "name": "Goal Achievements",
+    "why": "Needs persistent, visible achievements that show mastery; a one-screen prototype records nothing, so it would be only a label."
+   }
+  ]
+ },
+ "sek1": 19,
+ "sek2": 18,
+ "cena_usd": 0.1121,
+ "zapisano": "2026-10-26 14:37:10",
+ "kak": "server.chernovik_zadanie → chernovik_utochnit, вне сервера; в igrushki ничего не писалось"
+}

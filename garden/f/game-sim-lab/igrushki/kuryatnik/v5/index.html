@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Chicken Coop v5</title>
+<style>
+  html, body { margin: 0; padding: 0; background: #222; overflow: hidden; font-family: sans-serif; color: #ddd; }
+  #bar { height: 28px; box-sizing: border-box; padding: 5px 8px; font-size: 12px; background: #333; white-space: nowrap; overflow: hidden; }
+  #bar button { font-size: 11px; background: #444; color: #ddd; border: 1px solid #666; margin-left: 4px; }
+  canvas { display: block; }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="bar"><span id="hint">A name = a blue flag. Does it bring power? Click yard: grain · click hen: inspect · M: name her.</span>
+  <button id="bnew">+ hen</button></div>
+<canvas id="c" width="700" height="472"></canvas>
+<script>
+(function () {
+  var cv = document.getElementById('c'), g = cv.getContext('2d');
+  var YW = 500, YH = 472, MAXH = 12, START = 8, TPS = 30, DT = 1 / TPS;
+  var INSIDE = window.parent !== window;
+  var POOL = ['Duchess', 'Rex', 'Pip', 'Boss'];
+
+  // knobs live here and survive sbros()
+  var P = { pobeditel: 0.2, proigravshiy: 0.2, zerna: 14, pamyat: 4, okno: 300, golod: 0.08, fermer: 6, imena: 1, slava: 150 };
+
+  var hens, grains, feathers, pings, flash, rings, nextId, takt, stats, rank, lastEval, evalT, farmT, rng, namedList;
+  var mouse = null, msg = '', msgT = 0, showAll = false, speed = 1, fightLog = [];
+  var loopSeen, annLabel, candLabel, candT, annTop, candTop, candTopT, lastUpsetT, annLast, candLast, candLastT, seenFirst;
+
+  function mulberry32(a) {
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function rnd(a, b) { return a + rng() * (b - a); }
+  function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
+  function secs() { return takt / TPS; }
+
+  var MIR = window.MIR = {
+    tps: TPS,
+    dlina: 4500,
+    takt: 0,
+    ruchki: [
+      { id: 'pobeditel', nazv: 'winner effect — strength gained after a win', min: 0, max: 0.5, shag: 0.01, znach: 0.2 },
+      { id: 'proigravshiy', nazv: 'loser effect — strength lost after a loss', min: 0, max: 0.5, shag: 0.01, znach: 0.2 },
+      { id: 'zerna', nazv: 'grains per handful', min: 3, max: 30, shag: 1, znach: 14 },
+      { id: 'pamyat', nazv: 'fights remembered per hen', min: 1, max: 10, shag: 1, znach: 4 },
+      { id: 'okno', nazv: 'window — how far a hen sees grain, px', min: 60, max: 500, shag: 10, znach: 300 },
+      { id: 'golod', nazv: 'hunger — how fast a hen gets hungry', min: 0.01, max: 0.2, shag: 0.005, znach: 0.08 },
+      { id: 'fermer', nazv: 'farmer — seconds between handfuls (0 = only on click)', min: 0, max: 20, shag: 1, znach: 6 },
+      { id: 'imena', nazv: 'named hens — how many wear a name (picked by the seed)', min: 0, max: 4, shag: 1, znach: 1 },
+      { id: 'slava', nazv: 'fame — how far a named hen\'s fights are seen, px (0 = a name is only a label)', min: 0, max: 300, shag: 10, znach: 150 }
+    ],
+    ustanovit: function (id, znach) {
+      if (!(id in P)) return;
+      P[id] = +znach;
+      MIR.ruchki.forEach(function (r) { if (r.id === id) r.znach = +znach; });
+      if (id === 'imena' && hens) syncNames();
+    },
+    sbros: function (sid) { reset(sid); },
+    shag: function () { step(); },
+    risovat: function () { draw(); },
+    izmery: function () {
+      var cut = takt - 1800, c = 0, i;
+      for (i = 0; i < fightLog.length; i++) if (fightLog[i] > cut) c++;
+      var per = takt < 1800 ? c * 1800 / Math.max(takt, 1) : c;
+      var nr = 0, ne = 0, n = hens.length;
+      namedList.forEach(function (h) { nr += h.rk + 1; if (h.rk === 0 || h.rk === n - 1) ne++; });
+      var k = namedList.length;
+      return [
+        { id: 'fights', nazv: 'fights per minute', znach: Math.round(per * 10) / 10 },
+        { id: 'decided', nazv: 'pairs with a known winner, %', znach: lastEval.resheno },
+        { id: 'loops', nazv: 'loops (A beats B beats C beats A)', znach: lastEval.cikly },
+        { id: 'linearity', nazv: 'linearity h (1 = straight line)', znach: Math.round(lastEval.h * 100) / 100 },
+        { id: 'namedrank', nazv: 'rank of the named hen (1 = top; no power: ~4.5 of 8)', znach: k ? Math.round(nr / k * 10) / 10 : 0 },
+        { id: 'namedext', nazv: 'named hen at the top or last place, % (no power: ~25)', znach: k ? Math.round(100 * ne / k) : 0 }
+      ];
+    },
+    sobytiya: [],
+    vybrano: null,
+    pokazat: function (id) {
+      var h = byId(id);
+      if (!h) return { imya: 'Hen ' + id, stroki: ['not in the yard'] };
+      var beats = [], fears = [], known = 0;
+      hens.forEach(function (o) {
+        if (o === h) return;
+        var s = score(h, o);
+        if (s > 0) beats.push(o.id); else if (s < 0) fears.push(o.id);
+        if (o.mem[h.id] && o.mem[h.id].length) known++;
+      });
+      return { imya: 'Hen ' + h.id + (h.title ? ' «' + h.title + '»' : ''), stroki: [
+        'rank ' + (h.rk + 1) + ' of ' + hens.length + (h.title ? ' · named' : ''),
+        'hunger ' + Math.round(h.hunger * 100) + '%',
+        'strength x' + h.f.toFixed(2) + ' (born ' + h.base.toFixed(2) + ')',
+        'known by ' + known + ' of ' + (hens.length - 1) + ' hens (they hold a memory of her)',
+        'memory: beats ' + (beats.length ? beats.join(', ') : 'nobody') + '; fears ' + (fears.length ? fears.join(', ') : 'nobody')
+      ] };
+    }
+  };
+
+  function ev(text) {
+    MIR.sobytiya.push({ takt: takt, tekst: text });
+    if (MIR.sobytiya.length > 80) MIR.sobytiya.shift();
+  }
+  function byId(id) { for (var i = 0; i < hens.length; i++) if (hens[i].id === id) return hens[i]; return null; }
+  function hn(id) { var h = byId(id); return 'hen ' + id + (h && h.title ? ' «' + h.title + '»' : ''); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  function newHen(x, y) {
+    return { id: nextId++, x: x, y: y, base: rnd(0.8, 1.2), f: 1, hunger: rnd(0.7, 1),
+             mem: {}, flee: 0, fx: 0, fy: 0, wx: x, wy: y, wt: 0, cool: 0, peck: 0, dir: 1, tg: null, seeking: false,
+             rk: 0, w: 0, boss: null, look: 0, rkPrev: -1, rkFlash: 0, rkUp: true, title: null };
+  }
+
+  // a name is given by the observer; it changes what the other hens can see, not what they want
+  function nameHen(h) {
+    if (h.title) return;
+    var used = namedList.map(function (q) { return q.title; }), t = null, i;
+    for (i = 0; i < POOL.length; i++) if (used.indexOf(POOL[i]) < 0) { t = POOL[i]; break; }
+    if (!t) return;
+    h.title = t; namedList.push(h);
+    ev('Hen ' + h.id + ' is named «' + t + '»' + (P.slava > 0 ? ' — her fights can now be seen from ' + Math.round(P.slava) + ' px' : ' — but fame is 0, the name is only a label'));
+  }
+  function unnameHen(h) {
+    var i = namedList.indexOf(h);
+    if (i < 0) return;
+    ev('Hen ' + h.id + ' loses the name «' + h.title + '»');
+    h.title = null; namedList.splice(i, 1);
+  }
+  function syncNames() {
+    var want = Math.round(P.imena), cand;
+    while (namedList.length < want && namedList.length < Math.min(hens.length, POOL.length)) {
+      cand = hens.filter(function (q) { return !q.title; });
+      nameHen(cand[Math.floor(rng() * cand.length)]);
+    }
+    while (namedList.length > want) unnameHen(namedList[namedList.length - 1]);
+  }
+  function toggleName(h) {
+    if (!h) { msg = 'click a hen first, then press M'; msgT = 2.5; return; }
+    if (h.title) unnameHen(h);
+    else if (namedList.length >= POOL.length) { msg = 'only ' + POOL.length + ' names to give'; msgT = 2.5; return; }
+    else nameHen(h);
+    P.imena = namedList.length;
+    MIR.ruchki.forEach(function (r) { if (r.id === 'imena') r.znach = P.imena; });
+  }
+
+  function reset(sid) {
+    rng = mulberry32((sid | 0) || 1);
+    hens = []; grains = []; feathers = []; pings = []; flash = []; rings = []; nextId = 1; takt = 0; MIR.takt = 0;
+    rank = []; evalT = 0; fightLog = []; namedList = [];
+    stats = { stychki: 0, ustupki: 0 };
+    lastEval = { ishod: 'nesloilas', cikly: 0, resheno: 0, h: 0 };
+    MIR.sobytiya = []; MIR.vybrano = null;
+    loopSeen = false; annLabel = 'nesloilas'; candLabel = 'nesloilas'; candT = 0; seenFirst = false;
+    annTop = null; candTop = null; candTopT = 0; lastUpsetT = -999;
+    annLast = null; candLast = null; candLastT = 0;
+    for (var i = 0; i < START; i++) hens.push(newHen(rnd(40, YW - 40), rnd(40, YH - 40)));
+    syncNames();
+    throwGrain(YW / 2, YH / 2);
+    farmT = P.fermer;
+    msg = ''; msgT = 0;
+    evaluate();
+  }
+
+  function score(a, b) {
+    var m = a.mem[b.id];
+    if (!m) return 0;
+    var s = 0, from = Math.max(0, m.length - Math.round(P.pamyat));
+    for (var i = from; i < m.length; i++) s += m[i];
+    return s;
+  }
+  function record(a, b, r) {
+    (a.mem[b.id] = a.mem[b.id] || []).push(r);
+    if (a.mem[b.id].length > 30) a.mem[b.id].shift();
+  }
+
+  // only a NAMED hen can be recognised from afar: hens within the fame radius who watch her fight
+  // keep a memory of how it went. Unnamed hens are remembered only by the hens who fought them.
+  function witness(star, won, other) {
+    if (!star.title || P.slava <= 0) return;
+    var cnt = 0;
+    for (var j = 0; j < hens.length; j++) {
+      var w = hens[j];
+      if (w === star || w === other) continue;
+      if (Math.hypot(w.x - star.x, w.y - star.y) > P.slava) continue;
+      record(w, star, won ? -1 : 1);
+      cnt++;
+    }
+    rings.push({ x: star.x, y: star.y, t: 0.7 });
+    if (cnt && !seenFirst) {
+      seenFirst = true;
+      ev('The first watched fight: ' + hn(star.id) + (won ? ' beat ' : ' lost to ') + hn(other.id) + ' in front of ' + cnt + ' hens — they now remember her too');
+    }
+  }
+
+  var NAMES = { linejnaya: 'linear', despot: 'despot', zaputannaya: 'tangled', nesloilas: 'not formed yet' };
+
+  function evaluate() {
+    var n = hens.length, i, j, k, S = [], w = [], decided = 0, pairs = n * (n - 1) / 2, cycles = 0, tri = null;
+    for (i = 0; i < n; i++) { S.push([]); w.push(0); }
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) S[i][j] = i === j ? 0 : score(hens[i], hens[j]);
+    for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+      if (S[i][j] > 0) { w[i]++; decided++; }
+      else if (S[i][j] < 0) { w[j]++; decided++; }
+    }
+    for (i = 0; i < n; i++) for (j = 0; j < n; j++) {
+      if (i === j || S[i][j] <= 0) continue;
+      for (k = 0; k < n; k++) {
+        if (k === i || k === j) continue;
+        if (S[j][k] > 0 && S[k][i] > 0) { cycles++; if (!tri) tri = [hens[i].id, hens[j].id, hens[k].id]; }
+      }
+    }
+    cycles = Math.round(cycles / 3);
+    var idx = hens.map(function (_, q) { return q; });
+    idx.sort(function (a, b) { return w[b] - w[a] || hens[a].id - hens[b].id; });
+    rank = idx.map(function (q) { return hens[q]; });
+    for (i = 0; i < n; i++) hens[i].w = w[i];
+    rank.forEach(function (h, r) {
+      if (h.rkPrev >= 0 && h.rkPrev !== r && decided / Math.max(pairs, 1) >= 0.3) { h.rkFlash = 0.9; h.rkUp = r < h.rkPrev; }
+      h.rkPrev = r; h.rk = r;
+    });
+    // the hen each one fears most (permanent arrows)
+    for (i = 0; i < n; i++) {
+      var worst = null, ws = -0.5;
+      for (j = 0; j < n; j++) if (i !== j && S[i][j] < 0 && S[i][j] <= ws) { ws = S[i][j]; worst = hens[j]; }
+      hens[i].boss = worst;
+    }
+    // linearity h (Landau): 1 = every hen has a distinct number of wins
+    var hh = 0;
+    if (n >= 3) {
+      var sum = 0;
+      for (i = 0; i < n; i++) sum += (w[i] - (n - 1) / 2) * (w[i] - (n - 1) / 2);
+      hh = 12 / (n * n * n - n) * sum;
+    }
+    var label = 'nesloilas';
+    if (n >= 3 && pairs > 0) {
+      var top = rank[0], ti = hens.indexOf(top), others = 0, othersDecided = 0;
+      for (i = 0; i < n; i++) for (j = i + 1; j < n; j++) {
+        if (i === ti || j === ti) continue;
+        others++; if (S[i][j] !== 0 || S[j][i] !== 0) othersDecided++;
+      }
+      if (cycles > 0 && decided / pairs >= 0.5) label = 'zaputannaya';
+      else if (cycles === 0 && decided / pairs >= 0.6) label = 'linejnaya';
+      else if (top.w === n - 1 && others > 0 && othersDecided / others < 0.4) label = 'despot';
+    }
+    lastEval = { ishod: label, cikly: cycles, resheno: pairs ? Math.round(100 * decided / pairs) : 0, h: hh };
+
+    // chronicle: only the notable
+    if (cycles > 0 && !loopSeen && tri) {
+      loopSeen = true;
+      ev('First loop: hen ' + tri[0] + ' beats ' + tri[1] + ', ' + tri[1] + ' beats ' + tri[2] + ', ' + tri[2] + ' beats ' + tri[0] + ' — the order is not a straight line');
+    }
+    if (label !== candLabel) { candLabel = label; candT = takt; }
+    else if (takt - candT >= 3 * TPS && label !== annLabel) {
+      ev('The yard\'s order is now: ' + NAMES[label] + (label === 'nesloilas' ? '' : ' (' + lastEval.resheno + '% of pairs decided)'));
+      annLabel = label;
+    }
+    var topNow = lastEval.resheno >= 30 && n > 2 ? rank[0].id : null;
+    if (topNow !== candTop) { candTop = topNow; candTopT = takt; }
+    else if (topNow && takt - candTopT >= 3 * TPS && topNow !== annTop) {
+      ev(annTop === null ? cap(hn(topNow)) + ' is the first to wear the crown' : cap(hn(topNow)) + ' takes the crown from ' + hn(annTop));
+      annTop = topNow;
+    }
+    // the last place is told only when it is a named hen
+    var lastNow = lastEval.resheno >= 30 && n > 3 ? rank[n - 1].id : null;
+    if (lastNow !== candLast) { candLast = lastNow; candLastT = takt; }
+    else if (lastNow && takt - candLastT >= 3 * TPS && lastNow !== annLast) {
+      if (rank[n - 1].title) ev(cap(hn(lastNow)) + ' is now the last in the order — the name did not keep her up');
+      annLast = lastNow;
+    }
+  }
+
+  function throwGrain(x, y) {
+    for (var i = 0; i < Math.round(P.zerna); i++) {
+      var a = rnd(0, 6.283), r = Math.sqrt(rng()) * 30;
+      grains.push({ x: clamp(x + Math.cos(a) * r, 8, YW - 8), y: clamp(y + Math.sin(a) * r, 8, YH - 8), taken: false });
+    }
+    pings.push({ x: x, y: y, t: 0.6 });
+  }
+
+  function addHen() {
+    if (hens.length >= MAXH) { msg = 'already ' + MAXH + ' hens in the yard — crowded'; msgT = 2.5; return; }
+    var h = newHen(14, YH - 24);
+    hens.push(h);
+    msg = 'new hen #' + h.id + ' at the gate'; msgT = 2.5;
+    ev('Hen ' + h.id + ' joins at the gate — nobody knows her yet');
+  }
+
+  // a hen sees grain inside her window; she does not go to a spot where a hen she fears is eating
+  function nearestGrain(h) {
+    var best = null, bd = P.okno, fear = [], i, j;
+    for (j = 0; j < hens.length; j++) if (hens[j] !== h && score(h, hens[j]) < 0) fear.push(hens[j]);
+    for (i = 0; i < grains.length; i++) {
+      var gr = grains[i];
+      if (gr.taken) continue;
+      var d = Math.hypot(gr.x - h.x, gr.y - h.y);
+      if (d >= bd) continue;
+      var blocked = false;
+      for (j = 0; j < fear.length; j++) if (Math.hypot(gr.x - fear[j].x, gr.y - fear[j].y) < 24) { blocked = true; break; }
+      if (blocked) continue;
+      bd = d; best = gr;
+    }
+    return best;
+  }
+
+  function shuffled(n) {
+    var a = [], i, j, t;
+    for (i = 0; i < n; i++) a.push(i);
+    for (i = n - 1; i > 0; i--) { j = Math.floor(rng() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+
+  function step() {
+    var dt = DT, i, j, h, oi, order;
+    takt++; MIR.takt = takt;
+    if (P.fermer > 0) {
+      farmT -= dt;
+      if (farmT <= 0) { throwGrain(rnd(60, YW - 60), rnd(60, YH - 60)); farmT = P.fermer; }
+    }
+    order = shuffled(hens.length);
+    for (oi = 0; oi < order.length; oi++) {
+      i = order[oi]; h = hens[i];
+      h.hunger = clamp(h.hunger + P.golod * dt, 0, 1);
+      h.f += (1 - h.f) * 0.01 * dt;
+      if (h.cool > 0) h.cool -= dt;
+      if (h.look > 0) h.look -= dt;
+      var tx, ty, sp = 30, seeking = false;
+      if (h.flee > 0) {
+        h.flee -= dt; h.peck = 0;
+        var dx = h.x - h.fx, dy = h.y - h.fy, dl = Math.hypot(dx, dy) || 1;
+        tx = h.x + dx / dl * 50; ty = h.y + dy / dl * 50; sp = 120;
+      } else {
+        if (h.tg && (h.tg.taken || h.hunger <= 0.1)) h.tg = null;
+        if (!h.tg && h.hunger > 0.15 && h.look <= 0) { h.tg = nearestGrain(h); if (!h.tg) h.look = 0.25; }
+        if (h.tg) { tx = h.tg.x; ty = h.tg.y; sp = 110; seeking = true; }
+        else {
+          h.wt -= dt;
+          if (h.wt <= 0) { h.wx = clamp(h.x + rnd(-60, 60), 14, YW - 14); h.wy = clamp(h.y + rnd(-60, 60), 14, YH - 14); h.wt = rnd(1, 3); }
+          tx = h.wx; ty = h.wy; sp = 22;
+          // a hen keeps away from the hens she fears (body + memory, not a rule of rank)
+          var ax = 0, ay = 0, nf = 0;
+          for (j = 0; j < hens.length; j++) {
+            if (j === i) continue;
+            var fo = hens[j], fdx = h.x - fo.x, fdy = h.y - fo.y, fd = Math.hypot(fdx, fdy) || 1;
+            if (fd < 80 && score(h, fo) < 0) { ax += fdx / fd; ay += fdy / fd; nf++; }
+          }
+          if (nf) { var al = Math.hypot(ax, ay) || 1; tx = h.x + ax / al * 50; ty = h.y + ay / al * 50; sp = 45; }
+        }
+      }
+      var ddx = tx - h.x, ddy = ty - h.y, dd = Math.hypot(ddx, ddy);
+      if (dd > 1) { var mv = Math.min(dd, sp * dt); h.x += ddx / dd * mv; h.y += ddy / dd * mv; if (Math.abs(ddx) > 2) h.dir = ddx > 0 ? 1 : -1; }
+      for (j = 0; j < hens.length; j++) {
+        if (j === i) continue;
+        var o = hens[j], sx = h.x - o.x, sy = h.y - o.y, sd = Math.hypot(sx, sy);
+        if (sd < 18 && sd > 0.01) { h.x += sx / sd * (18 - sd) * 0.3; h.y += sy / sd * (18 - sd) * 0.3; }
+      }
+      h.x = clamp(h.x, 12, YW - 12); h.y = clamp(h.y, 12, YH - 12);
+      h.seeking = seeking;
+    }
+
+    // fights: two hungry hens close together at grain (hens taken in a fresh random order each tick)
+    var thr = Math.max(1, Math.ceil(P.pamyat / 2));
+    order = shuffled(hens.length);
+    for (oi = 0; oi < order.length; oi++) {
+      var a = hens[order[oi]];
+      if (a.flee > 0 || !a.seeking || a.cool > 0 || !a.tg || Math.hypot(a.tg.x - a.x, a.tg.y - a.y) > 40) continue;
+      for (j = 0; j < hens.length; j++) {
+        var b = hens[j];
+        if (b === a || b.flee > 0 || !b.seeking || b.cool > 0 || !b.tg || Math.hypot(b.tg.x - b.x, b.tg.y - b.y) > 40) continue;
+        if (Math.hypot(a.x - b.x, a.y - b.y) > 26) continue;
+        var ya = score(a, b) <= -thr, yb = score(b, a) <= -thr;
+        if (ya !== yb) {
+          var yl = ya ? a : b, wn = ya ? b : a;
+          retreat(yl, wn); stats.ustupki++; flashAt(yl, 'co-o…', '#fff');
+          if (stats.ustupki === 1) ev('The first yield: ' + hn(yl.id) + ' gave way to ' + hn(wn.id) + ' without a fight — she remembers losing');
+        } else {
+          var sa = a.base * a.f, sb = b.base * b.f;
+          var win = rng() < sa / (sa + sb) ? a : b, lose = win === a ? b : a;
+          stats.stychki++; fightLog.push(takt);
+          record(win, lose, 1); record(lose, win, -1);
+          win.f = clamp(win.f * (1 + P.pobeditel), 0.25, 4);
+          lose.f = clamp(lose.f * (1 - P.proigravshiy), 0.25, 4);
+          retreat(lose, win); win.cool = 0.6;
+          flashAt(lose, 'bwak!', '#fff');
+          burst((a.x + b.x) / 2, (a.y + b.y) / 2);
+          witness(win, true, lose);
+          witness(lose, false, win);
+          if (hens.length >= 4 && lastEval.resheno >= 40 && win.rk - lose.rk >= 3) {
+            flashAt(win, 'UPSET!', '#f2c230');
+            if (takt - lastUpsetT >= 8 * TPS) {
+              ev(cap(hn(win.id)) + ' (rank ' + (win.rk + 1) + ') beat ' + hn(lose.id) + ' (rank ' + (lose.rk + 1) + ') — ' + (lastUpsetT < 0 ? 'the first time the weak won' : 'an upset'));
+              lastUpsetT = takt;
+            }
+          }
+          if (stats.stychki === 1) ev('The first fight: ' + hn(win.id) + ' beat ' + hn(lose.id) + ' at the grain');
+        }
+        break;
+      }
+    }
+    while (fightLog.length && fightLog[0] < takt - 1800) fightLog.shift();
+
+    // pecking grain (a stronger hen pecks faster)
+    for (i = 0; i < hens.length; i++) {
+      h = hens[i];
+      if (h.flee > 0 || !h.seeking || !h.tg || h.tg.taken) { h.peck = 0; continue; }
+      if (Math.hypot(h.tg.x - h.x, h.tg.y - h.y) > 7) { h.peck = 0; continue; }
+      h.peck += dt;
+      if (h.peck >= 0.3 / clamp(h.f, 0.7, 1.6)) { h.tg.taken = true; h.hunger = Math.max(0, h.hunger - 0.12); h.peck = 0; h.tg = null; }
+    }
+    grains = grains.filter(function (x) { return !x.taken; });
+
+    for (i = feathers.length - 1; i >= 0; i--) {
+      var f = feathers[i];
+      f.t -= dt; f.x += f.vx * dt; f.y += f.vy * dt; f.vy += 60 * dt; f.vx *= 0.98;
+      if (f.t <= 0) feathers.splice(i, 1);
+    }
+    for (i = pings.length - 1; i >= 0; i--) { pings[i].t -= dt; if (pings[i].t <= 0) pings.splice(i, 1); }
+    for (i = rings.length - 1; i >= 0; i--) { rings[i].t -= dt; if (rings[i].t <= 0) rings.splice(i, 1); }
+    for (i = 0; i < hens.length; i++) if (hens[i].rkFlash > 0) hens[i].rkFlash -= dt;
+    evalT -= dt;
+    if (evalT <= 0) { evaluate(); evalT = 0.25; }
+    if (msgT > 0) msgT -= dt;
+    for (i = flash.length - 1; i >= 0; i--) { flash[i].t -= dt; flash[i].y -= 10 * dt; if (flash[i].t <= 0) flash.splice(i, 1); }
+  }
+  function retreat(l, w) { l.flee = 1.2; l.fx = w.x; l.fy = w.y; l.cool = 1.6; l.tg = null; }
+  function flashAt(h, s, c) { flash.push({ x: h.x, y: h.y - 20, s: s, c: c, t: 0.9 }); }
+  function burst(x, y) {
+    for (var i = 0; i < 8; i++) feathers.push({ x: x, y: y, vx: rnd(-70, 70), vy: rnd(-90, -10), t: rnd(0.6, 1.2), a: rnd(0, 3.14) });
+  }
+
+  function arrow(x1, y1, x2, y2, col, lw) {
+    var dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy);
+    if (d < 34) return;
+    var ux = dx / d, uy = dy / d;
+    var sx = x1 + ux * 16, sy = y1 + uy * 16, ex = x2 - ux * 16, ey = y2 - uy * 16;
+    g.strokeStyle = col; g.fillStyle = col; g.lineWidth = lw;
+    g.beginPath(); g.moveTo(sx, sy); g.lineTo(ex, ey); g.stroke();
+    g.beginPath(); g.moveTo(ex, ey); g.lineTo(ex - ux * 7 - uy * 4, ey - uy * 7 + ux * 4); g.lineTo(ex - ux * 7 + uy * 4, ey - uy * 7 - ux * 4); g.closePath(); g.fill();
+  }
+
+  function drawHen(h) {
+    var n = rank.length;
+    var lvl = n > 1 ? 1 - h.rk / (n - 1) : 1;
+    var isTop = h.rk === 0 && n > 2, isLast = h.rk === n - 1 && n > 3;
+    var c = Math.round(100 + lvl * 140);
+    var r = clamp(11 + (h.f - 1) * 3, 8, 16), d = h.dir;
+    // high rank stands tall, low rank hunches and sinks
+    var stand = isLast ? 3 : (lvl > 0.66 ? -2 : 0);
+    var dip = (h.peck > 0 ? 5 : 0) + (isLast ? 3 : 0);
+    var col = 'rgb(' + c + ',' + c + ',' + c + ')';
+    var y0 = h.y + stand;
+    if (MIR.vybrano === h.id) {
+      g.strokeStyle = '#6cf'; g.lineWidth = 2;
+      g.beginPath(); g.arc(h.x, y0, r + 7, 0, 6.283); g.stroke();
+    }
+    g.lineWidth = isTop ? 2 : 1; g.strokeStyle = h.flee > 0 ? '#e88' : (isTop ? '#e8c040' : '#111');
+    g.fillStyle = col;
+    g.beginPath(); g.moveTo(h.x - d * r * 0.8, y0 - r * 0.1); g.lineTo(h.x - d * r * 1.5, y0 - r * 0.9 + (isLast ? 6 : 0)); g.lineTo(h.x - d * r * 0.6, y0 - r * 0.6); g.closePath(); g.fill(); g.stroke();
+    g.beginPath(); g.ellipse(h.x, y0, r, r * 0.8, 0, 0, 6.283); g.fill(); g.stroke();
+    var hx = h.x + d * r * 0.85, hy = y0 - r * 0.65 + dip - (lvl > 0.66 ? 2 : 0);
+    g.beginPath(); g.arc(hx, hy, r * 0.5, 0, 6.283); g.fill(); g.stroke();
+    g.fillStyle = '#c33';
+    g.beginPath(); g.arc(hx - d * 1, hy - r * 0.5, r * 0.2, 0, 6.283); g.arc(hx + d * r * 0.2, hy - r * 0.5, r * 0.18, 0, 6.283); g.fill();
+    g.fillStyle = '#e0a030';
+    g.beginPath(); g.moveTo(hx + d * r * 0.45, hy - r * 0.12); g.lineTo(hx + d * r * 0.95, hy + r * 0.08); g.lineTo(hx + d * r * 0.45, hy + r * 0.25); g.closePath(); g.fill();
+    g.fillStyle = '#111'; g.fillRect(hx + d * r * 0.15 - 1, hy - r * 0.15, 2, 2);
+    g.fillStyle = c > 170 ? '#111' : '#eee';
+    g.font = '9px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(h.id, h.x - d * r * 0.2, y0 + 1);
+    if (h.hunger > 0.6) { g.fillStyle = '#c9a24a'; g.fillRect(h.x - 4, y0 + r * 0.8 + 3, 8, 2); }
+    if (isTop) {
+      var cx = hx - d * 1, cy = hy - r * 0.55;
+      g.fillStyle = '#f2c230'; g.strokeStyle = '#7a5a10'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(cx - 6, cy); g.lineTo(cx - 6, cy - 7); g.lineTo(cx - 3, cy - 3); g.lineTo(cx, cy - 8); g.lineTo(cx + 3, cy - 3); g.lineTo(cx + 6, cy - 7); g.lineTo(cx + 6, cy); g.closePath(); g.fill(); g.stroke();
+    }
+    if (isLast) {
+      g.fillStyle = '#6ab0e8';
+      g.beginPath(); g.arc(hx + d * 3, hy + r * 0.9, 2, 0, 6.283); g.fill();
+      g.beginPath(); g.moveTo(hx + d * 3 - 2, hy + r * 0.9 - 1); g.lineTo(hx + d * 3, hy + r * 0.9 - 6); g.lineTo(hx + d * 3 + 2, hy + r * 0.9 - 1); g.fill();
+    }
+    // rank badge above every hen; a ring flashes when her rank changes (green up, red down)
+    var by = y0 - r - 14;
+    g.fillStyle = isTop ? '#f2c230' : (isLast ? '#4a6a8a' : '#222');
+    g.strokeStyle = '#aaa'; g.lineWidth = 1;
+    g.beginPath(); g.arc(h.x, by, 7, 0, 6.283); g.fill(); g.stroke();
+    if (h.rkFlash > 0) {
+      g.strokeStyle = h.rkUp ? '#5f5' : '#f55'; g.lineWidth = 2; g.globalAlpha = clamp(h.rkFlash * 1.5, 0, 1);
+      g.beginPath(); g.arc(h.x, by, 7 + (0.9 - h.rkFlash) * 14, 0, 6.283); g.stroke();
+      g.globalAlpha = 1;
+    }
+    g.fillStyle = isTop ? '#222' : '#eee'; g.font = 'bold 9px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(h.rk + 1, h.x, by + 0.5);
+    // the name: a blue flag beside the badge and the name under the hen
+    if (h.title) {
+      g.strokeStyle = '#9cf'; g.lineWidth = 1.5;
+      g.beginPath(); g.moveTo(h.x + 11, by + 6); g.lineTo(h.x + 11, by - 9); g.stroke();
+      g.fillStyle = '#4aa8ff';
+      g.beginPath(); g.moveTo(h.x + 11, by - 9); g.lineTo(h.x + 21, by - 5.5); g.lineTo(h.x + 11, by - 2); g.closePath(); g.fill();
+      g.font = 'bold 10px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      var tw = g.measureText(h.title).width + 8, ty2 = y0 + r * 0.8 + 13;
+      g.fillStyle = 'rgba(30,70,120,0.85)'; g.fillRect(h.x - tw / 2, ty2 - 6, tw, 12);
+      g.fillStyle = '#cfe6ff'; g.fillText(h.title, h.x, ty2 + 0.5);
+    }
+  }
+
+  function draw() {
+    g.fillStyle = '#2b2b2b'; g.fillRect(0, 0, 700, YH);
+    g.fillStyle = '#3a3a36'; g.fillRect(0, 0, YW, YH);
+    g.strokeStyle = '#666'; g.lineWidth = 1; g.strokeRect(0.5, 0.5, YW - 1, YH - 1);
+    g.fillStyle = '#555'; g.fillRect(0, YH - 40, 5, 36);
+    g.fillStyle = '#888'; g.font = '9px sans-serif'; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillText('gate', 8, YH - 6);
+    pings.forEach(function (p) {
+      g.strokeStyle = '#f2d34a'; g.lineWidth = 1; g.globalAlpha = clamp(p.t * 2, 0, 1);
+      g.beginPath(); g.arc(p.x, p.y, 10 + (0.6 - p.t) * 60, 0, 6.283); g.stroke();
+    });
+    g.globalAlpha = 1;
+    // fame radius of a named hen who is hovered or selected
+    var hov = null;
+    hens.forEach(function (h) { if (mouse && Math.hypot(mouse.x - h.x, mouse.y - h.y) < 16) hov = h; });
+    hens.forEach(function (h) {
+      if (h.title && P.slava > 0 && (h === hov || MIR.vybrano === h.id)) {
+        g.strokeStyle = 'rgba(100,170,255,0.5)'; g.lineWidth = 1; g.setLineDash([4, 4]);
+        g.beginPath(); g.arc(h.x, h.y, P.slava, 0, 6.283); g.stroke(); g.setLineDash([]);
+      }
+    });
+    // a watched fight of a named hen: a blue ring spreads to the edge of her fame
+    rings.forEach(function (q) {
+      g.strokeStyle = '#6cf'; g.lineWidth = 2; g.globalAlpha = clamp(q.t * 1.4, 0, 0.8);
+      g.beginPath(); g.arc(q.x, q.y, Math.max(4, P.slava * (1 - q.t / 0.7)), 0, 6.283); g.stroke();
+    });
+    g.globalAlpha = 1;
+    grains.forEach(function (x) {
+      g.fillStyle = '#f2d34a'; g.strokeStyle = '#7a5a10'; g.lineWidth = 1;
+      g.beginPath(); g.ellipse(x.x, x.y, 5, 3.5, 0.6, 0, 6.283); g.fill(); g.stroke();
+    });
+    // permanent arrows: each hen -> the hen she fears most (all fears with V)
+    g.globalAlpha = 0.6;
+    hens.forEach(function (a) {
+      if (showAll) {
+        hens.forEach(function (o) { if (o !== a && score(a, o) < 0) arrow(a.x, a.y, o.x, o.y, '#d66', 1); });
+      } else if (a.boss) arrow(a.x, a.y, a.boss.x, a.boss.y, '#d66', 1.5);
+    });
+    g.globalAlpha = 1;
+    if (hov) hens.forEach(function (o) {
+      if (o === hov) return;
+      var s = score(hov, o);
+      if (s === 0) return;
+      g.strokeStyle = s > 0 ? '#6c6' : '#d66'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(hov.x, hov.y); g.lineTo(o.x, o.y); g.stroke();
+    });
+    hens.forEach(drawHen);
+    g.fillStyle = '#eee'; g.strokeStyle = '#999'; g.lineWidth = 1;
+    feathers.forEach(function (f) {
+      g.globalAlpha = clamp(f.t, 0, 1);
+      g.beginPath(); g.ellipse(f.x, f.y, 4, 1.5, f.a + f.t * 4, 0, 6.283); g.fill();
+    });
+    g.globalAlpha = 1;
+    g.font = 'bold 12px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+    flash.forEach(function (f) { g.fillStyle = f.c; g.globalAlpha = clamp(f.t * 2, 0, 1); g.fillText(f.s, f.x, f.y); });
+    g.globalAlpha = 1;
+    g.font = '10px sans-serif';
+    if (hov) {
+      g.textAlign = 'left'; g.fillStyle = '#ccc';
+      g.fillText('#' + hov.id + (hov.title ? ' «' + hov.title + '»' : '') + ': green = she beats, red = she fears · strength x' + hov.f.toFixed(2), 8, 12);
+    }
+    if (msgT > 0) { g.textAlign = 'center'; g.fillStyle = '#e8d890'; g.font = '12px sans-serif'; g.fillText(msg, YW / 2, 28); }
+    if (!grains.length && takt > 90 && P.fermer <= 0) { g.textAlign = 'center'; g.fillStyle = '#aaa'; g.font = '13px sans-serif'; g.fillText('click the yard — throw a handful of grain', YW / 2, YH / 2 + 60); }
+
+    var px = YW + 10; g.textAlign = 'left'; g.textBaseline = 'alphabetic';
+    g.fillStyle = '#ddd'; g.font = 'bold 12px sans-serif'; g.fillText('Pecking order', px, 16);
+    g.font = '11px sans-serif';
+    var y = 34;
+    rank.forEach(function (h, i) {
+      var last = i === rank.length - 1 && rank.length > 3;
+      g.fillStyle = h.title ? '#8cf' : (i === 0 && rank.length > 2 ? '#f2c230' : (last ? '#c99' : '#bbb'));
+      g.fillText((i + 1) + '. #' + h.id + (h.title ? ' ' + h.title : '') + ' — beats ' + h.w, px, y);
+      y += 14;
+    });
+    y = Math.max(y, 34 + 12 * 14) + 8;
+    g.fillStyle = '#ddd';
+    g.fillText('Hierarchy: ' + NAMES[lastEval.ishod], px, y); y += 14;
+    g.fillStyle = '#bbb';
+    g.fillText('pairs decided: ' + lastEval.resheno + '% · loops: ' + lastEval.cikly, px, y); y += 14;
+    g.fillText('fights ' + stats.stychki + ' · yields ' + stats.ustupki, px, y); y += 14;
+    g.fillText('grains in yard: ' + grains.length, px, y); y += 14;
+    if (namedList.length) {
+      g.fillStyle = '#8cf';
+      g.fillText('named: ' + namedList.map(function (q) { return q.title + ' #' + (q.rk + 1); }).join(' · '), px, y); y += 14;
+    }
+    g.fillStyle = '#bbb';
+    g.fillText('time ' + Math.round(secs()) + ' s' + (speed > 1 ? ' (x' + speed + ')' : ''), px, y); y += 16;
+    g.fillStyle = '#888'; g.font = '10px sans-serif';
+    ['Badge = rank, crown = top,', 'drop = last. Red arrow: hen ->', 'the one she fears most. Ring on', 'a badge: rank moved (green up).',
+     'Gold UPSET!: a low hen beat a', 'high one. V: all fears.',
+     'Blue flag = named hen. Blue', 'ring = her fight was watched.', 'M: name / unname chosen hen.'].forEach(function (s) { g.fillText(s, px, y); y += 12; });
+  }
+
+  // click -> canvas coordinates with the scale correction (the Stand scales the frame from outside)
+  function pos(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height };
+  }
+  cv.addEventListener('click', function (e) {
+    var p = pos(e), x = p.x, y = p.y;
+    if (x >= YW) return;
+    var hit = null, bd = 18;
+    hens.forEach(function (h) { var d = Math.hypot(h.x - x, h.y - y); if (d < bd) { bd = d; hit = h; } });
+    if (hit) MIR.vybrano = MIR.vybrano === hit.id ? null : hit.id;
+    else throwGrain(x, y);
+  });
+  cv.addEventListener('mousemove', function (e) { mouse = pos(e); });
+  cv.addEventListener('mouseleave', function () { mouse = null; });
+  document.addEventListener('keydown', function (e) {
+    var k = e.key.toLowerCase();
+    if (k === 'n' || k === 'т') addHen();
+    else if (k === 'm' || k === 'ь') toggleName(MIR.vybrano ? byId(MIR.vybrano) : null);
+    else if (k === 'v' || k === 'м') showAll = !showAll;
+    else if (!INSIDE && (k === 'r' || k === 'к')) reset((Date.now() & 0x7fffffff) || 1);
+    else if (!INSIDE && (k === 'f' || k === 'а')) speed = speed === 1 ? 3 : 1;
+  });
+  document.getElementById('bnew').addEventListener('click', function (e) { addHen(); e.target.blur(); });
+
+  reset(1);
+  if (!INSIDE) {
+    document.getElementById('hint').textContent += ' F faster · R restart.';
+    reset((Date.now() & 0x7fffffff) || 1);
+    var acc = 0, prev = performance.now();
+    (function loop(now) {
+      acc += Math.min(0.1, (now - prev) / 1000); prev = now;
+      while (acc >= DT) { for (var k = 0; k < speed; k++) step(); acc -= DT; }
+      draw();
+      requestAnimationFrame(loop);
+    })(prev);
+  } else {
+    draw();
+  }
+})();
+</script>
+</body>
+</html>

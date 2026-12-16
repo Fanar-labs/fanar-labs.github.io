@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>new2 v1 - how life starts from the non-living</title>
+<style>html,body{margin:0;background:#0b0e14;overflow:hidden}canvas{display:block}</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><canvas id="c" width="700" height="500"></canvas>
+<script>
+(function(){
+// ---- constants ----
+const W=36,H=24,CS=17,OX=44,OY=36,NS=6,MAXLEN=10;
+const LET="ABCSRX";                       // 0 A,1 B,2 C (copy loop = A,B,C in a row), 3 S shield, 4 R reach, 5 X nothing
+const COL=["#e8685a","#e8b24a","#6fd16f","#5ab0e8","#c07ae8","#8a939e"];
+const DX=[1,-1,0,0],DY=[0,0,1,-1];
+const PJ=0.1,PE=0.3,EDECAY=0.01,INFLOW=0.5;
+const cv=document.getElementById("c"),ctx=cv.getContext("2d");
+
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash(s){let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h);}
+
+const K={energy:4,matter:300,mu:0.03,decay:0.004};
+let rng,parts,chains,en,S,hist;
+const head=new Int32Array(W*H),nxt=new Int32Array(8192);
+
+function ev(txt){ if(M.sobytiya.length<300) M.sobytiya.push({takt:S.t,tekst:txt}); }
+function setSeq(c,seq){
+  c.seq=seq; c.key=seq.map(s=>LET[s]).join("");
+  let can=false;
+  for(let i=0;i+2<seq.length;i++) if(seq[i]===0&&seq[i+1]===1&&seq[i+2]===2){can=true;break;}
+  c.can=can; let sh=0,re=false;
+  for(const s of seq){ if(s===3)sh++; else if(s===4)re=true; }
+  c.shield=sh; c.reach=re?2:1; c.hue=hash(c.key)%360;
+}
+function mkChain(x,y,seq,gen){
+  const c={id:S.nid++,x:x,y:y,gen:gen,born:S.t,copies:0,rep:null,dead:false,by:"chance"};
+  setSeq(c,seq); return c;
+}
+function loose(x,y,s){ parts.push({x:x,y:y,s:s,dead:false}); }
+function noteChance(c){        // a chain put together by chemistry only
+  if(!c.can) return;
+  S.kindsEver[c.key]=1;
+  if(!S.firstCopier){ S.firstCopier=true; ev("A copier formed by pure chance: "+c.key+" (chain "+c.id+"). Nothing told it to."); }
+}
+function releaseOut(c){ if(c.rep){ for(const s of c.rep.out) loose(c.x,c.y,s); c.rep=null; } }
+
+function sbros(sid){
+  rng=mulberry32(sid|0);
+  parts=[];chains=[];en=new Int16Array(W*H);hist=[];
+  S={t:0,nid:1,copies:0,maxGen:0,kindsEver:{},firstCopier:false,firstCopy:false,firstMutant:false,firstChain:false,
+     firstR:false,firstS:false,kmark:{3:0,5:0,10:0,20:0},pmark:{20:0,60:0,150:0},leader:"",alive:false,
+     cop:0,kinds:0,counts:{}};
+  for(let i=0;i<K.matter*0.8;i++) loose((rng()*W)|0,(rng()*H)|0,(rng()*NS)|0);
+  for(let i=0;i<60;i++) en[(rng()*W*H)|0]++;
+  M.takt=0; M.sobytiya.length=0; M.vybrano=null;
+}
+
+function shag(){
+  S.t++; M.takt=S.t;
+  // energy arrives, and fades
+  let n=Math.floor(K.energy); if(rng()<K.energy-n) n++;
+  for(let i=0;i<n;i++) en[(rng()*W*H)|0]++;
+  for(let c=0;c<W*H;c++){ const e=en[c]; if(e>0&&rng()<EDECAY*e) en[c]=e-1; }
+  // matter in the soup (a fixed supply)
+  let mass=parts.length;
+  for(const c of chains){ mass+=c.seq.length; if(c.rep) mass+=c.rep.out.length; }
+  if(mass<K.matter&&rng()<INFLOW) loose((rng()*W)|0,(rng()*H)|0,(rng()*NS)|0);
+  // drift
+  for(const p of parts) if(rng()<0.5){ const d=(rng()*4)|0; p.x=(p.x+DX[d]+W)%W; p.y=(p.y+DY[d]+H)%H; }
+  for(const c of chains) if(rng()<0.1){ const d=(rng()*4)|0; c.x=(c.x+DX[d]+W)%W; c.y=(c.y+DY[d]+H)%H; }
+  // index loose parts by cell
+  head.fill(-1);
+  for(let i=0;i<parts.length;i++){ const p=parts[i]; const cl=p.y*W+p.x; nxt[i]=head[cl]; head[cl]=i; }
+  // two loose parts in one cell + energy: may join
+  for(let cl=0;cl<W*H;cl++){
+    if(en[cl]>0&&head[cl]>=0){
+      const i=head[cl],j=nxt[i];
+      if(j>=0&&rng()<PJ){
+        let a=parts[i],b=parts[j]; if(rng()<0.5){const t=a;a=b;b=t;}
+        const c=mkChain(a.x,a.y,[a.s,b.s],0); a.dead=b.dead=true; en[cl]--; chains.push(c);
+        if(!S.firstChain){ S.firstChain=true; ev("The first chain formed: "+c.key+". Two loose parts met where there was energy."); }
+        noteChance(c);
+      }
+    }
+  }
+  // a chain can pick up one more loose part from its own cell
+  const n0=chains.length;
+  for(let k=0;k<n0;k++){
+    const c=chains[k]; if(c.dead||c.seq.length>=MAXLEN||(c.rep&&c.rep.k>0)) continue;
+    const cl=c.y*W+c.x; if(en[cl]<=0) continue;
+    let i=head[cl]; while(i>=0&&parts[i].dead) i=nxt[i];
+    if(i>=0&&rng()<PE){
+      en[cl]--; parts[i].dead=true;
+      const was=c.can; setSeq(c,c.seq.concat([parts[i].s]));
+      if(c.can&&!was) noteChance(c);
+    }
+  }
+  // chains that hold the copy loop try to copy themselves, one part per step
+  const n1=chains.length;
+  for(let k=0;k<n1;k++){
+    const c=chains[k]; if(c.dead||!c.can) continue;
+    if(!c.rep) c.rep={k:0,out:[],err:false};
+    const r=c.reach, need=c.seq[c.rep.k];
+    let ec=-1,pi=-1;
+    for(let dy=-r;dy<=r;dy++) for(let dx=-r;dx<=r;dx++){
+      const cl=((c.y+dy+H)%H)*W+((c.x+dx+W)%W);
+      if(ec<0&&en[cl]>0) ec=cl;
+      if(pi<0) for(let i=head[cl];i>=0;i=nxt[i]){ const p=parts[i]; if(!p.dead&&p.s===need){pi=i;break;} }
+    }
+    if(ec<0||pi<0) continue;
+    en[ec]--; parts[pi].dead=true;
+    const rp=c.rep; let s=need;
+    if(rng()<K.mu){
+      const q=rng(); rp.err=true;
+      if(q<0.7) s=(rng()*NS)|0; else if(q<0.85) s=-1; else rp.out.push((rng()*NS)|0);
+    }
+    if(s>=0) rp.out.push(s);
+    rp.k++;
+    if(rp.k>=c.seq.length){
+      const out=rp.out; c.rep=null; c.copies++; S.copies++;
+      const d2=(rng()*4)|0, nx=(c.x+DX[d2]+W)%W, ny=(c.y+DY[d2]+H)%H;
+      if(out.length>=2){
+        const d=mkChain(nx,ny,out,c.gen+1); d.by="copy"; chains.push(d);
+        if(d.gen>S.maxGen) S.maxGen=d.gen;
+        if(!S.firstCopy){ S.firstCopy=true; ev("First copy made: "+c.key+" -> "+d.key+". Life, by the Tierra test: it copies itself."); }
+        if(d.can){
+          if(!S.kindsEver[d.key]){
+            S.kindsEver[d.key]=1;
+            if(d.key!==c.key&&!S.firstMutant){ S.firstMutant=true; ev("First copying slip that still copies: "+c.key+" -> "+d.key+". A new kind."); }
+          }
+        }
+      } else if(out.length===1) loose(nx,ny,out[0]);
+    }
+  }
+  // decay: longer chains break more easily; shields help
+  const added=[], n2=chains.length;
+  for(let k=0;k<n2;k++){
+    const c=chains[k]; if(c.dead) continue;
+    const L=c.seq.length;
+    if(rng()<K.decay*L/(1+0.8*c.shield)){
+      releaseOut(c);
+      const i=1+((rng()*(L-1))|0), left=c.seq.slice(0,i), right=c.seq.slice(i);
+      if(left.length>=2){ setSeq(c,left); } else { c.dead=true; loose(c.x,c.y,left[0]); }
+      if(right.length>=2){
+        const d2=(rng()*4)|0, d=mkChain((c.x+DX[d2]+W)%W,(c.y+DY[d2]+H)%H,right,c.gen); d.by="break"; added.push(d);
+      } else loose(c.x,c.y,right[0]);
+    }
+  }
+  for(const d of added) chains.push(d);
+  parts=parts.filter(p=>!p.dead); chains=chains.filter(c=>!c.dead);
+  observe();
+}
+
+function observe(){
+  const counts={}; let cop=0,kinds=0;
+  for(const c of chains) if(c.can){
+    cop++; if(!counts[c.key]){counts[c.key]=0;kinds++;}
+    counts[c.key]++;
+    if(c.reach>1&&!S.firstR){S.firstR=true;ev("First copier with a reach part (R): "+c.key+". It can gather from farther away.");}
+    if(c.shield>0&&!S.firstS){S.firstS=true;ev("First copier with a shield part (S): "+c.key+". It breaks less often.");}
+  }
+  S.cop=cop;S.kinds=kinds;S.counts=counts;
+  for(const m of [20,60,150]) if(cop>=m&&!S.pmark[m]){S.pmark[m]=1;ev("There are "+m+" copiers now.");}
+  for(const m of [3,5,10,20]) if(kinds>=m&&!S.kmark[m]){S.kmark[m]=1;ev(m+" different kinds of copiers alive at once.");}
+  if(cop>0) S.alive=true;
+  else if(S.alive){ S.alive=false; ev("No copier is left. Life went out at tick "+S.t+"."); }
+  if(S.t%100===0&&cop>=15){
+    let best="",bn=0; for(const k in counts) if(counts[k]>bn){bn=counts[k];best=k;}
+    if(best!==S.leader&&bn/cop>=0.4){ S.leader=best; ev("Kind "+best+" now leads: "+bn+" of "+cop+" copiers."); }
+  }
+  if(S.t%10===0){ hist.push([cop,kinds]); if(hist.length>400) hist.shift(); }
+}
+
+// ---- drawing ----
+function risovat(){
+  ctx.fillStyle="#0b0e14"; ctx.fillRect(0,0,700,500);
+  ctx.font="11px sans-serif"; ctx.textBaseline="alphabetic";
+  ctx.fillStyle="#cfd6e0"; ctx.fillText("Watch: loose parts join into chains. A chain with A-B-C in a row copies itself. Click a chain to inspect it.",44,14);
+  ctx.fillStyle="#8a939e"; ctx.fillText("A B C = copy loop · S shield (breaks less) · R reach (gathers farther) · X nothing. Bright halo = copier; halo colour = kind.",44,29);
+  ctx.fillStyle="#10151e"; ctx.fillRect(OX,OY,W*CS,H*CS);
+  for(let cl=0;cl<W*H;cl++){ const e=en[cl]; if(e>0){ ctx.fillStyle="rgba(232,200,80,"+Math.min(0.35,0.06+e*0.06)+")"; ctx.fillRect(OX+(cl%W)*CS,OY+((cl/W)|0)*CS,CS,CS); } }
+  for(const p of parts){ ctx.fillStyle=COL[p.s]; ctx.globalAlpha=0.8; ctx.fillRect(OX+p.x*CS+CS/2-1.5+((p.s%3)-1)*3,OY+p.y*CS+CS/2-1.5+((p.s/3|0)-0.5)*4,3,3); }
+  ctx.globalAlpha=1;
+  for(const c of chains){
+    const L=c.seq.length, px=OX+c.x*CS+CS/2-L*2, py=OY+c.y*CS+CS/2-2;
+    ctx.globalAlpha=c.can?1:0.5;
+    for(let i=0;i<L;i++){ ctx.fillStyle=COL[c.seq[i]]; ctx.fillRect(px+i*4,py,4,4); }
+    ctx.globalAlpha=1;
+    if(c.can){
+      ctx.strokeStyle="hsl("+c.hue+",85%,60%)"; ctx.lineWidth=2; ctx.strokeRect(px-2,py-2,L*4+4,8);
+      if(c.rep){ ctx.fillStyle="hsl("+c.hue+",85%,60%)"; ctx.fillRect(px,py+7,L*4*c.rep.k/L,2); }
+    }
+    const age=S.t-c.born;
+    if(c.can&&age<30){
+      ctx.strokeStyle=c.by==="chance"?"rgba(255,255,255,"+(1-age/30)+")":"hsla("+c.hue+",90%,65%,"+(1-age/30)+")";
+      ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(px+L*2,py+2,6+age*(c.by==="chance"?0.9:0.5),0,6.283); ctx.stroke();
+    }
+    if(M.vybrano===c.id){
+      ctx.strokeStyle="#ffe14a"; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(px+L*2,py+2,L*2+9,0,6.283); ctx.stroke();
+      if(c.can){ ctx.strokeStyle="rgba(255,225,74,0.5)"; ctx.strokeRect(OX+(c.x-c.reach)*CS,OY+(c.y-c.reach)*CS,(2*c.reach+1)*CS,(2*c.reach+1)*CS); }
+    }
+  }
+  // history strip
+  const gx=44,gy=452,gw=360,gh=44;
+  ctx.fillStyle="#10151e"; ctx.fillRect(gx,gy,gw,gh);
+  let mx=10; for(const h of hist) if(h[0]>mx) mx=h[0];
+  for(let s=0;s<2;s++){
+    ctx.strokeStyle=s?"#e8b24a":"#6fd16f"; ctx.lineWidth=1.2; ctx.beginPath();
+    for(let i=0;i<hist.length;i++){ const x=gx+i*gw/400, y=gy+gh-2-hist[i][s]/mx*(gh-4); if(i)ctx.lineTo(x,y); else ctx.moveTo(x,y); }
+    ctx.stroke();
+  }
+  ctx.fillStyle="#8a939e"; ctx.fillText("green: copiers · orange: kinds (last 4000 ticks)",gx+4,gy+10);
+  ctx.fillStyle="#cfd6e0";
+  ctx.fillText("tick "+S.t+" · copiers "+S.cop+" · kinds "+S.kinds,420,466);
+  ctx.fillText("copies made "+S.copies+" · deepest generation "+S.maxGen,420,482);
+  ctx.fillText("loose parts "+parts.length+" · chains "+chains.length,420,498);
+}
+
+// ---- stand interface ----
+const M=window.MIR={
+  tps:30, dlina:3000, takt:0,
+  ruchki:[
+    {id:"energy",nazv:"energy per tick",min:0,max:10,shag:0.5,znach:4},
+    {id:"matter",nazv:"matter in the soup",min:100,max:600,shag:20,znach:300},
+    {id:"mu",nazv:"copying error per part",min:0,max:0.15,shag:0.005,znach:0.03},
+    {id:"decay",nazv:"chain breaking",min:0,max:0.01,shag:0.0005,znach:0.004}
+  ],
+  ustanovit(id,v){ K[id]=v; for(const r of M.ruchki) if(r.id===id) r.znach=v; },
+  sbros, shag, risovat,
+  izmery(){ return [
+    {id:"copiers",nazv:"copiers alive",znach:S.cop},
+    {id:"kinds",nazv:"kinds of copier alive",znach:S.kinds},
+    {id:"kindsever",nazv:"kinds ever seen",znach:Object.keys(S.kindsEver).length},
+    {id:"copies",nazv:"copies made",znach:S.copies},
+    {id:"gen",nazv:"deepest generation",znach:S.maxGen},
+    {id:"loose",nazv:"loose parts",znach:parts.length}
+  ]; },
+  sobytiya:[], vybrano:null,
+  pokazat(id){
+    const c=chains.find(x=>x.id===id);
+    if(!c) return {imya:"Chain "+id,stroki:["gone - it broke apart"]};
+    const st=["sequence: "+c.key,c.can?"copier: yes (A-B-C found)":"copier: no (no A-B-C in a row)",
+      "age "+(S.t-c.born)+" · generation "+c.gen+" · origin: "+(c.by==="copy"?"copied":c.by==="break"?"piece of a broken chain":"joined by chance"),
+      "shield parts "+c.shield+" · reach "+c.reach+" cell"+(c.reach>1?"s":""),
+      "copies made: "+c.copies];
+    if(c.rep) st.push("copying now: "+c.rep.k+" of "+c.seq.length+" parts"+(c.rep.err?" (a slip happened)":""));
+    return {imya:"Chain "+c.id,stroki:st};
+  }
+};
+cv.addEventListener("click",function(e){
+  const r=cv.getBoundingClientRect();
+  const x=(e.clientX-r.left)*cv.width/r.width, y=(e.clientY-r.top)*cv.height/r.height;
+  let best=null,bd=18*18;
+  for(const c of chains){ const dx=OX+c.x*CS+CS/2-x, dy=OY+c.y*CS+CS/2-y, d=dx*dx+dy*dy; if(d<bd){bd=d;best=c;} }
+  M.vybrano=best?best.id:null;
+  if(window.parent===window) risovat();
+});
+
+sbros(1); risovat();
+if(window.parent===window){          // opened alone: run our own loop
+  let acc=0,last=performance.now();
+  (function loop(now){
+    acc+=Math.min(100,now-last)*M.tps/1000; last=now;
+    while(acc>=1){ shag(); acc--; }
+    risovat(); requestAnimationFrame(loop);
+  })(last);
+}
+})();
+</script></body></html>

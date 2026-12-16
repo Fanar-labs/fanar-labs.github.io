@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>icon</title>
+<!-- Иконка A «лист с пропуском» (выбор автора 27.09). ?s=16 — размер; ?frame=1 — рисунок 96 в прозрачной рамке 128 (канон 3.1). -->
+<style>html,body{margin:0;background:transparent;width:100%;height:100%}body{display:grid;place-items:center}</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><div id="i"></div>
+<script>
+var q = new URLSearchParams(location.search), s = +q.get('s') || 128, fr = q.get('frame') === '1';
+var vb = fr ? '0 0 128 128' : '16 16 96 96';
+document.getElementById('i').innerHTML = '<svg width="' + s + '" height="' + s + '" viewBox="' + vb + '" style="display:block">' +
+  '<rect x="16" y="16" width="96" height="96" rx="22" fill="#2f6b8f"/>' +
+  '<rect x="32" y="38" width="64" height="10" rx="5" fill="#fff"/>' +
+  '<rect x="32" y="59" width="18" height="10" rx="5" fill="#fff"/><rect x="55" y="56" width="41" height="16" rx="5" fill="#76d662"/>' +
+  '<rect x="32" y="80" width="46" height="10" rx="5" fill="#fff"/></svg>';
+</script></body></html>

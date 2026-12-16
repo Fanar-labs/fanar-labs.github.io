@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Granovetter’s threshold model — Who Dances First</title>
+<style>
+  :root { --ink: #111; --mute: #6b6b6b; --rule: #d9d9d9; --red: #e0301e; --soft: #f3f3f3; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #fff; color: var(--ink);
+    font: 14px/1.45 "Helvetica Neue", Helvetica, Arial, sans-serif; }
+  a { color: inherit; }
+  .page { max-width: 1360px; margin: 0 auto; padding: 12px 20px 28px; }
+  .top { display: grid; grid-template-columns: minmax(0, 1fr) 470px; gap: 32px; padding-bottom: 10px; border-bottom: 4px solid var(--ink); }
+  .cap { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+  h1 { font-size: 30px; line-height: 1.05; margin: 3px 0 6px; letter-spacing: -0.02em; }
+  .lead { font-size: 14.5px; max-width: 800px; margin: 0; }
+  .lab { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); font-weight: 700; margin: 0 0 6px; }
+  .where ul, .more ul { margin: 0; padding-left: 16px; }
+  .where li { margin: 2px 0; font-size: 13px; }
+  .where .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .lang { display: flex; gap: 4px; }
+  .lang button { border: 1px solid var(--ink); background: #fff; color: var(--ink); font: inherit; font-size: 11px; padding: 1px 7px; cursor: pointer; }
+  .lang button.on { background: var(--ink); color: #fff; }
+  .cols { display: grid; grid-template-columns: 330px minmax(0, 960px); gap: 28px; margin-top: 14px; }
+  .rules section { margin-bottom: 14px; }
+  .rule { display: grid; grid-template-columns: 20px 1fr; gap: 6px; padding: 5px 8px 5px 6px; border-left: 4px solid transparent; font-size: 13.5px; }
+  .rule .n { font-weight: 700; font-size: 15px; }
+  .rule .live { display: block; font-size: 12px; color: var(--mute); min-height: 17px; }
+  .rule.on { border-left-color: var(--ink); background: var(--soft); }
+  .rule.on .live { color: var(--red); font-weight: 700; }
+  .key p { margin: 0; font-size: 13px; }
+  .how { font-size: 12px; color: var(--mute); }
+  .gtitle { display: flex; gap: 12px; align-items: baseline; margin-top: 2px; }
+  .gtitle b { font-size: 17px; }
+  .gtitle span { font-size: 13px; color: var(--mute); }
+  .tabs { display: flex; gap: 6px; margin: 8px 0 4px; flex-wrap: wrap; }
+  .tabs button { border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+  .tabs button.on { background: var(--ink); color: #fff; }
+  .exp { min-height: 46px; margin: 6px 0; font-size: 14px; }
+  .exp .lab { display: inline; margin-right: 6px; }
+  .exp .shows { font-weight: 700; }
+  canvas { display: block; width: 100%; height: auto; }
+  .narr { min-height: 23px; font-size: 15px; font-weight: 700; margin: 2px 0; }
+  .narr.stop { color: var(--red); }
+  .bar { display: flex; gap: 8px; align-items: center; margin-top: 4px; flex-wrap: wrap; }
+  button.act { border: 1px solid var(--ink); background: #fff; color: var(--ink); padding: 6px 12px; font: inherit; cursor: pointer; }
+  button.act.main { background: var(--ink); color: #fff; }
+  button.act:disabled { opacity: .3; cursor: default; }
+  .k { font-size: 11px; border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; margin-left: 6px; opacity: .75; }
+  .status { margin-left: auto; font-size: 13px; color: var(--mute); }
+  .party { display: none; margin-top: 10px; border-top: 1px solid var(--rule); padding-top: 8px; }
+  .party.on { display: block; }
+  .knobs { display: grid; grid-template-columns: repeat(4, 1fr) auto; gap: 6px 18px; align-items: end; margin-bottom: 6px; }
+  .knobs label { display: block; font-size: 12px; color: var(--mute); }
+  .knobs output { color: var(--ink); font-weight: 700; margin-left: 4px; }
+  .knobs input { width: 100%; accent-color: #111; }
+  .more { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 28px; margin-top: 22px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 13px; }
+  .more li { margin: 3px 0; }
+  .sub { font-size: 15px; margin: 0 0 8px; }
+  .leadlist { margin: 0; padding-left: 18px; font-size: 14px; }
+  .leadlist li { margin: 1px 0; }
+  .finding { margin: 6px 0 0; font-size: 14.5px; font-weight: 700; }
+  .dia-key { font-size: 11.5px; color: var(--mute); margin: 0 0 4px; }
+  .tail { margin: 8px 0 0; font-weight: 700; }
+  .note { margin: 10px 0 0; color: var(--mute); font-size: 12px; }
+  #tip { position: fixed; z-index: 9; display: none; pointer-events: none; max-width: 300px;
+    background: #111; color: #fff; font-size: 12px; line-height: 1.35; padding: 6px 8px; }
+  @media (max-width: 1150px) { .top, .cols, .more { grid-template-columns: 1fr; } }
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <div class="cap" data-t="cap"></div>
+      <h1 data-t="title"></h1>
+      <p class="sub" data-t="sub"></p>
+      <ul class="leadlist" id="leadList"></ul>
+      <p class="finding" data-t="finding"></p>
+    </div>
+    <div class="where">
+      <div class="row"><div class="lab" data-t="where_h"></div>
+        <div class="lang" id="lang"><button data-l="en">EN</button><button data-l="ru">RU</button></div></div>
+      <ul id="whereList"></ul>
+    </div>
+  </header>
+  <div class="cols">
+    <aside class="rules">
+      <section>
+        <div class="lab" data-t="rules_h"></div>
+        <div class="rule" id="r1"><span class="n">1</span><span><span data-t="r1"></span><span class="live" id="l1"></span></span></div>
+        <div class="rule" id="r2"><span class="n">2</span><span><span data-t="r2"></span><span class="live" id="l2"></span></span></div>
+        <div class="rule" id="r3"><span class="n">3</span><span><span data-t="r3"></span><span class="live" id="l3"></span></span></div>
+        <div class="rule" id="r4"><span class="n">4</span><span><span data-t="r4"></span><span class="live" id="l4"></span></span></div>
+        <div class="rule" id="r5"><span class="n">★</span><span><span data-t="r5"></span><span class="live" id="l5"></span></span></div>
+      </section>
+      <section class="chain">
+        <div class="lab" data-t="chain_h"></div>
+        <div class="dia-key" data-t="chain_key"></div>
+        <canvas id="dia" width="330" height="150"></canvas>
+      </section>
+    </aside>
+    <section class="game">
+      <div class="how" data-t="how"></div>
+      <div class="gtitle"><b data-t="game"></b><span data-t="goal"></span></div>
+      <div class="tabs" id="tabs"></div>
+      <div class="exp" id="exp"></div>
+      <canvas id="room" width="960" height="330"></canvas>
+      <div class="narr" id="narr"></div>
+      <canvas id="line" width="960" height="112"></canvas>
+      <div class="bar">
+        <button class="act main" id="bMusic"><span data-t="b_music"></span><span class="k">Space</span></button>
+        <button class="act" id="bStep"><span data-t="b_step"></span><span class="k">→</span></button>
+        <button class="act" id="bAgain"><span data-t="b_again"></span><span class="k">R</span></button>
+        <button class="act" id="bNext"><span data-t="b_next"></span><span class="k">N</span></button>
+        <span class="status" id="status"></span>
+      </div>
+      <div class="party" id="party">
+        <div class="knobs">
+          <div data-tk="t_guests"><label><span data-t="k_guests"></span> <output id="o-guests"></output></label><input type="range" id="guests" min="10" max="40" step="2"></div>
+          <div data-tk="t_shy"><label><span data-t="k_shy"></span> <output id="o-shy"></output></label><input type="range" id="shy" min="0" max="12" step="1"></div>
+          <div data-tk="t_spread"><label><span data-t="k_spread"></span> <output id="o-spread"></output></label><input type="range" id="spread" min="0" max="8" step="0.5"></div>
+          <div data-tk="t_nudges"><label><span data-t="k_nudges"></span> <output id="o-nudges"></output></label><input type="range" id="nudges" min="0" max="6" step="1"></div>
+          <div><button class="act" id="bNew" data-tk="t_new"><span data-t="b_new"></span><span class="k">G</span></button></div>
+        </div>
+        <canvas id="series" width="960" height="150"></canvas>
+      </div>
+    </section>
+  </div>
+  <section class="more">
+    <div><div class="lab" data-t="games_h"></div><ul id="gamesList"></ul><p class="tail" data-t="games_tail"></p></div>
+    <div><div class="lab" data-t="src_h"></div><ul id="srcList"></ul><p class="note" data-t="note"></p></div>
+  </section>
+</div>
+<div id="tip"></div>
+<script>
+'use strict';
+// Who Dances First v3 — Granovetter's threshold model (1978) as a lesson: first the principle and the rules,
+// then the party, where every beat shows which rule fired and why a guest stepped out.
+
+// ---------- words, in two languages ----------
+const pl = (n, f) => { const a = Math.abs(n) % 100, b = a % 10; return f[a > 10 && a < 20 ? 2 : b === 1 ? 0 : b > 1 && b < 5 ? 1 : 2]; };
+const GUESTS = ['гость', 'гостя', 'гостей'], DANCE = ['танцует', 'танцуют', 'танцуют'], DANCED = ['танцевал', 'танцевали', 'танцевали'];
+const L = {
+  en: {
+    cap: 'Interactive lesson',
+    title: 'Granovetter’s threshold model',
+    sub: 'Why a crowd moves all at once — or not at all. Sociologist Mark Granovetter’s model (1978), as a party.',
+    lead: ['A person joins once “enough” others already have.',
+      'Everyone has their own “enough” — their threshold: one needs one person, another needs twenty.',
+      'So a crowd moves like dominoes: everyone who joins is one more for the next. No next one — everything stops.'],
+    finding: 'Granovetter showed: one person in such a chain can decide whether everyone joins or nobody does.',
+    where_h: 'Where it shows up',
+    where: ['Riots, strikes, voting — Granovetter’s own examples',
+      'Ovations: a hall stands once enough neighbours stand',
+      'Live: a lone dancer at a festival, his first follower — then the whole hill (<a href="https://sive.rs/ff" target="_blank" rel="noopener">Derek Sivers, TED 2010</a>)',
+      'Games — below the party'],
+    rules_h: 'The rules of this party',
+    r1: 'Every guest has a number: how many people must already be dancing before they join. 0 — dances even alone.',
+    r2: 'Everyone sees how many are dancing right now.',
+    r3: 'On each beat, everyone whose number is reached steps out.',
+    r4: 'If on a beat nobody steps out, nobody ever will.',
+    r5: 'Your move: nudge a guest — their number goes down by 1.',
+    chain_h: 'How the chain goes',
+    chain_key: 'in the circle — how many the guest needs · above — how many already dance when their turn comes',
+    dia_run: 'runs', dia_break: 'breaks',
+    dia_run_note: 'each next guest has enough dancers',
+    dia_break_note: '1 is dancing, the next needs 2 — stop',
+    how: 'Click a guest to nudge · Space — play · → — one beat · R — start over · N — next experiment',
+    game: 'The game: Who Dances First', goal: 'Goal: everyone on the dance floor.',
+    games_h: 'In games: a recipe for events nobody wrote',
+    games: ['<b>Dwarf Fortress</b> — the “tantrum spiral”: one dwarf’s tantrum upsets the others, and the chain can bring down the whole fortress.',
+      '<b>RimWorld</b> — every colonist has their own breaking point; traits move it (a volatile colonist breaks much sooner).',
+      '<b>Total War</b> — the chain rout: a fleeing unit scares its neighbours, and they flee too (players’ term).',
+      '<b>Pandemic</b>, the board game — a city with three disease cubes spills over to its neighbours, and outbreaks run on in a chain reaction.'],
+    games_tail: 'The designer does not write “a riot on turn 50”. They hand out thresholds — and the riot happens when the chain lines up.',
+    note: 'A model, not a measurement: nobody carries a number in their head — it is the model’s way of saying “shy” or “bold”.',
+    src_h: 'Sources',
+    b_music: '▶ Play', b_step: '+1 beat', b_again: '↺ Start over', b_next: 'Next experiment →', b_new: 'New guests',
+    k_guests: 'guests', k_shy: 'how shy', k_spread: 'how different', k_nudges: 'nudges',
+    t_guests: 'How many people come to your party.', t_shy: 'The bigger it is, the more dancers the guests need before they join.',
+    t_spread: 'How much the guests differ from each other. 0 — all alike.', t_nudges: 'How many times you can nudge a guest.',
+    t_new: 'The next party: the same knobs, other people.',
+    t_music: 'The party runs by itself, beat after beat.',
+    t_step: 'One beat and a pause — to see who stepped out and why.', t_again: 'This experiment from the start: the same guests, your nudges back.',
+    t_next: 'Go to the next experiment.',
+    q: 'Question', watch: 'Watch', result: 'Result', shows: 'What this shows',
+    status: (i, n) => `Experiment ${i} of ${n}`,
+    hud_d: 'DANCING', hud_of: n => `of ${n}`, hud_beat: b => `beat ${b}`, hud_off: 'music off', hud_full: b => `everyone by beat ${b}`,
+    hud_stop: 'music stopped', hud_n: 'NUDGES',
+    legend: ['waits', 'closer to their number', 'ring closed — steps out', 'dancing'],
+    line_h: 'THE LINE: in the circle — how many the guest needs · above — how many already dance when their turn comes',
+    line_gap: (need, k) => `gap: needs ${need}, has ${k}`, line_ok: 'no gaps — the chain runs to the end',
+    line_mark: N => `${N} dancing`, next_lbl: (need, N) => `needs ${need} · sees ${N}`,
+    pop: { over: 'R — start over', dancing: 'dancing', zero: 'already 0', none: 'no nudges', before: 'before music only' },
+    why: { over: 'The experiment is over — R to start over.', dancing: 'Already dancing.', zero: 'Number 0 already: dances even alone.',
+      none: 'No nudges left.', before: 'Nudges only before the music.' },
+    narr(o) {
+      if (o.k) {
+        if (o.N === 0) return o.k === 1 ? `Beat ${o.b}: nobody is dancing yet → only the brave one (number 0) steps out.`
+          : `Beat ${o.b}: nobody is dancing yet → the ${o.k} guests with number 0 step out.`;
+        if (o.k === 1) return `Beat ${o.b}: ${o.N} dancing → the guest with number ${o.needs[0]} sees enough and steps out.`;
+        return `Beat ${o.b}: ${o.N} dancing → ${o.k} guests with numbers up to ${o.N} step out at once.`;
+      }
+      const tail = o.ended ? ' The music stopped.' : o.canAct ? (o.auto ? ' Nudge them — or the music stops.' : ' Nudge them, or press Play to let it run.') : ' Nobody will move now.';
+      return o.N === 0 ? `Beat ${o.b}: nobody is dancing → nobody starts: the boldest guest needs ${o.next}.` + tail
+        : `Beat ${o.b}: ${o.N} dancing → nobody new: the next guest needs ${o.next}.` + tail;
+    },
+    all: ' Everyone is dancing.',
+    live1: (need, N) => `this guest: needs ${need}, sees ${N}`,
+    live2: N => `now dancing: ${N}`,
+    live3: (b, N, k) => k ? `beat ${b}: numbers up to ${N} step out → ${k} ${k === 1 ? 'guest' : 'guests'}` : `beat ${b}: numbers up to ${N} — nobody new`,
+    live4: (M, n, left) => left === 0 ? `frozen at ${M} of ${n}` : left === Infinity ? 'nobody new — the music waits for you' : `nobody new — the music stops in ${left}`,
+    live5: left => `nudges left: ${left}`,
+    res_full: (n, b) => `Everyone danced — ${n} of ${n} by beat ${b}.`,
+    res_empty: 'Nobody danced.',
+    res_stall: (N, n, next) => `The party froze at ${N} of ${n}: the next guest needed ${next}, but only ${N} ${N === 1 ? 'was' : 'were'} dancing.`,
+    again: ' R — start over.',
+    tipGuest(g, N) {
+      if (g.dancing) return g.joinN === 0 ? `Dancing since beat ${g.joinBeat + 1} — stepped out first, when nobody was dancing.`
+        : `Dancing since beat ${g.joinBeat + 1} — stepped out when ${g.joinN} ${g.joinN === 1 ? 'was' : 'were'} dancing.`;
+      if (g.need === 0) return 'Number 0 — the brave one: dances even alone.';
+      return `Needs ${g.need}, sees ${N}. ` + (N >= g.need ? 'Ring closed: steps out on the next beat.' : `${g.need - N} more and they step out.`);
+    },
+    nudged: n0 => ` Nudged: was ${n0}.`, click: ' Click to nudge: −1.',
+    tipPlace: (k, gap) => `When their turn comes, ${k} ${k === 1 ? 'is' : 'are'} already dancing.` + (gap ? ' Their number is bigger — a gap.' : ''),
+    tipMark: N => `${N} dancing: everyone left of this mark. The next in line steps out only if their number is ${N} or less.`,
+    tipLine: 'The same guests, in order of their number. A number bigger than the dancers above it is a gap: the chain stops there.',
+    tipHudD: 'How many guests are dancing — what every guest sees (rule 2).',
+    tipHudN: 'A nudge lowers one guest’s number by 1: they need one dancer fewer.',
+    tipFloor: 'The dance floor. It pulses on each beat while the music plays.',
+    ser_took: t => `${t} of 100 parties took off`,
+    ser_text: ['Each square is one party: the same knobs,', 'other people. Black — it took off: at least', 'half the guests danced. The red frame is', 'the party in the room; click any square', 'to throw that one instead.'],
+    ser_chart: 'Parties that took off, by how different the guests are', ser_axis: 'how different →', ser_now: t => `your knobs: ${t}`,
+    tipSq: (k, N, n, took) => `Party ${k}: ${N} of ${n} danced — ${took ? 'took off' : 'froze'}. Click to throw it in the room.`,
+    tipPt: (s, t, m, n) => `How different ${s}: ${t} of 100 parties took off (how shy ${m}, ${n} guests).`,
+    ev: [
+      { tab: 'A chain', q: 'The guests need 0, 1, 2 … 19 dancers. Will everyone dance?',
+        watch: 'When a ring closes, that guest steps out on the next beat.',
+        win: 'Everyone danced, one per beat. Nobody gave orders: each guest only watched how many were dancing.',
+        shows: 'A crowd moves as a chain: everyone who steps out is one more for the next.' },
+      { tab: 'One weak link', q: 'The same guests, one change: the guest who needed 1 now needs 2. Will everyone dance?',
+        watch: 'The line under the room, before the music: see the red gap?',
+        lose: 'Only the brave one dances; everyone behind the gap waits. You have 1 nudge — whom?',
+        lose2: 'The nudge went to the wrong guest — the gap is still there. Nudge the guest at the gap.',
+        win: 'One nudge on the right guest — and all 20 danced.',
+        shows: 'One guest decided it for everyone.' },
+      { tab: 'All alike', q: 'Here everyone needs just 2 — bolder than the guests in experiment 1. Will they dance?',
+        watch: 'Nobody has a 0 — nobody can go first.',
+        lose: 'Everyone waits for two others, and nobody goes first. You have 3 nudges: make a first and a second.',
+        lose2: 'No ladder yet: you need one guest at 0 and one at 1.',
+        win: 'You made a first (0) and a second (1) — and all the others came at once.',
+        shows: 'Different people start a crowd. Alike ones wait for each other forever.' },
+      { tab: 'A hundred parties', q: 'Random guests. You set how shy they are and how different. How often does a party take off?',
+        watch: 'Each square is a party with the same knobs and other people. Drag “how different” slowly.',
+        lose: 'This one froze — find the gap in the line.', win: 'This one took off.',
+        shows: 'A party either takes off whole or freezes. A little more difference between the guests — and almost all take off.' },
+    ],
+  },
+  ru: {
+    cap: 'Интерактивный урок',
+    title: 'Пороговая модель Грановеттера',
+    sub: 'Почему толпа срывается вся сразу — или не двигается вовсе. Модель социолога Марка Грановеттера (1978) — в виде вечеринки.',
+    lead: ['Человек присоединяется, когда уже присоединилось «достаточно» других.',
+      'У каждого своё «достаточно» — это его порог: одному хватит одного человека, другому нужно двадцать.',
+      'Поэтому толпа идёт, как домино: каждый вышедший — ещё один для следующего. Нет следующего — всё встаёт.'],
+    finding: 'Грановеттер показал: один человек в такой цепочке может решить, выйдут все или никто.',
+    where_h: 'Где это встречается',
+    where: ['Бунты, забастовки, выборы — примеры самого Грановеттера',
+      'Овации: зал встаёт, когда встало достаточно соседей',
+      'Вживую: одинокий танцор на фестивале, его первый последователь — и весь холм (<a href="https://sive.rs/ff" target="_blank" rel="noopener">Дерек Сиверс, TED 2010</a>)',
+      'Игры — под вечеринкой'],
+    rules_h: 'Правила этой вечеринки',
+    r1: 'У каждого гостя есть число: сколько людей должно уже танцевать, чтобы он вышел. 0 — выйдет и один.',
+    r2: 'Все видят, сколько людей танцует сейчас.',
+    r3: 'На каждом такте выходят все, до чьего числа дошло.',
+    r4: 'Если на такте никто не вышел — больше не выйдет никто.',
+    r5: 'Твой ход — подбодрить гостя: его число уменьшится на 1.',
+    chain_h: 'Как идёт цепочка',
+    chain_key: 'в кружке — сколько гостю нужно · сверху — сколько уже танцует, когда до него доходит очередь',
+    dia_run: 'идёт', dia_break: 'рвётся',
+    dia_run_note: 'каждому следующему хватает уже вышедших',
+    dia_break_note: 'танцует 1, а следующему нужно 2 — стоп',
+    how: 'Щелчок по гостю — подбодрить · Пробел — играть · → — один такт · R — сначала · N — следующий опыт',
+    game: 'Игра «Кто танцует первым»', goal: 'Цель: чтобы танцевали все.',
+    games_h: 'В играх: рецепт событий, которых никто не писал',
+    games: ['<b>Dwarf Fortress</b> — «спираль истерик»: истерика одного дворфа расстраивает других, и цепочка может погубить всю крепость.',
+      '<b>RimWorld</b> — у каждого колониста свой порог срыва; черты характера сдвигают его (вспыльчивый срывается намного раньше).',
+      '<b>Total War</b> — цепное бегство: бегущий отряд пугает соседей, и они бегут следом (так это называют игроки).',
+      '<b>Pandemic</b>, настольная игра — город с тремя кубиками болезни заражает соседей, и вспышки идут цепной реакцией.'],
+    games_tail: 'Дизайнер не пишет «бунт на 50-м ходу». Он раздаёт пороги — и бунт случается сам, когда цепочка сложится.',
+    note: 'Это модель, а не замер: никто не носит число в голове — так модель говорит «робкий» или «смелый».',
+    src_h: 'Источники',
+    b_music: '▶ Играть', b_step: '+1 такт', b_again: '↺ Сначала', b_next: 'Следующий опыт →', b_new: 'Другие гости',
+    k_guests: 'гостей', k_shy: 'насколько робкие', k_spread: 'насколько разные', k_nudges: 'толчки',
+    t_guests: 'Сколько людей пришло на вечеринку.', t_shy: 'Чем больше, тем больше танцующих нужно гостям, чтобы выйти.',
+    t_spread: 'Насколько гости отличаются друг от друга. 0 — все одинаковые.', t_nudges: 'Сколько раз можно подбодрить гостя.',
+    t_new: 'Следующая вечеринка: те же ручки, другие люди.',
+    t_music: 'Вечеринка пойдёт сама, такт за тактом.',
+    t_step: 'Один такт и пауза — разглядеть, кто вышел и почему.', t_again: 'Этот опыт с начала: те же гости, толчки вернутся.',
+    t_next: 'К следующему опыту.',
+    q: 'Вопрос', watch: 'Смотри', result: 'Итог', shows: 'Что это показывает',
+    status: (i, n) => `Опыт ${i} из ${n}`,
+    hud_d: 'ТАНЦУЮТ', hud_of: n => `из ${n}`, hud_beat: b => `такт ${b}`, hud_off: 'музыка не играет', hud_full: b => `все к такту ${b}`,
+    hud_stop: 'музыка стихла', hud_n: 'ТОЛЧКИ',
+    legend: ['ждёт', 'ближе к своему числу', 'замкнулось — выйдет', 'танцует'],
+    line_h: 'ОЧЕРЕДЬ: в кружке — сколько гостю нужно · сверху — сколько уже танцует, когда до него доходит очередь',
+    line_gap: (need, k) => `дыра: нужно ${need}, а есть ${k}`, line_ok: 'дыр нет — цепочка дойдёт до конца',
+    line_mark: N => `${pl(N, DANCE)} ${N}`, next_lbl: (need, N) => `нужно ${need} · видит ${N}`,
+    pop: { over: 'R — сначала', dancing: 'танцует', zero: 'уже 0', none: 'толчков нет', before: 'только до музыки' },
+    why: { over: 'Опыт окончен — R, чтобы начать сначала.', dancing: 'Уже танцует.', zero: 'У него уже 0: выйдет и один.',
+      none: 'Толчков не осталось.', before: 'Подбадривать можно только до музыки.' },
+    narr(o) {
+      if (o.k) {
+        if (o.N === 0) return o.k === 1 ? `Такт ${o.b}: пока никто не танцует → выходит только смелый, его число 0.`
+          : `Такт ${o.b}: пока никто не танцует → выходят все с числом 0 — их ${o.k}.`;
+        if (o.k === 1) return `Такт ${o.b}: ${pl(o.N, DANCE)} ${o.N} → гость с числом ${o.needs[0]} видит, что хватает, и выходит.`;
+        return `Такт ${o.b}: ${pl(o.N, DANCE)} ${o.N} → разом выходят ${o.k} ${pl(o.k, GUESTS)} с числом до ${o.N}.`;
+      }
+      const tail = o.ended ? ' Музыка стихла.' : o.canAct ? (o.auto ? ' Подбодри его — иначе музыка стихнет.' : ' Подбодри его или нажми «Играть» — пусть доиграет.') : ' Теперь не выйдет никто.';
+      return o.N === 0 ? `Такт ${o.b}: никто не танцует → и начать некому: самому смелому нужно ${o.next}.` + tail
+        : `Такт ${o.b}: ${pl(o.N, DANCE)} ${o.N} → никто не вышел: следующему нужно ${o.next}.` + tail;
+    },
+    all: ' Танцуют все.',
+    live1: (need, N) => `этот гость: нужно ${need}, видит ${N}`,
+    live2: N => `сейчас ${pl(N, DANCE)}: ${N}`,
+    live3: (b, N, k) => k ? `такт ${b}: выходят числа до ${N} → ${k} ${pl(k, GUESTS)}` : `такт ${b}: числа до ${N} — никого нового`,
+    live4: (M, n, left) => left === 0 ? `застыла на ${M} из ${n}` : left === Infinity ? 'никого нового — музыка ждёт тебя' : `никого нового — музыка стихнет через ${left}`,
+    live5: left => `толчков осталось: ${left}`,
+    res_full: (n, b) => `Танцуют все — ${n} из ${n} к такту ${b}.`,
+    res_empty: 'Никто не вышел.',
+    res_stall: (N, n, next) => `Вечеринка застыла на ${N} из ${n}: следующему нужно было ${next}, а ${pl(N, DANCED)} только ${N}.`,
+    again: ' R — сначала.',
+    tipGuest(g, N) {
+      if (g.dancing) return g.joinN === 0 ? `Танцует с такта ${g.joinBeat + 1} — вышел первым, когда не танцевал никто.`
+        : `Танцует с такта ${g.joinBeat + 1} — вышел, когда ${pl(g.joinN, DANCED)} ${g.joinN}.`;
+      if (g.need === 0) return 'Число 0 — смелый: выйдет и один.';
+      return `Нужно ${g.need}, видит ${N}. ` + (N >= g.need ? 'Кольцо замкнулось: выйдет на следующем такте.' : `Ещё ${g.need - N} — и выйдет.`);
+    },
+    nudged: n0 => ` Подбодрён: было ${n0}.`, click: ' Щелчок — подбодрить: −1.',
+    tipPlace: (k, gap) => `Когда дойдёт его очередь, уже ${pl(k, DANCE)} ${k}.` + (gap ? ' Его число больше — это дыра.' : ''),
+    tipMark: N => `${pl(N, DANCE)[0].toUpperCase() + pl(N, DANCE).slice(1)} ${N}: все левее черты. Следующий выйдет, только если его число не больше ${N}.`,
+    tipLine: 'Те же гости, выстроенные по числу. Если число больше, чем танцует к очереди гостя, — это дыра: на ней цепочка встанет.',
+    tipHudD: 'Сколько гостей танцует — это видит каждый гость (правило 2).',
+    tipHudN: 'Толчок уменьшает число одного гостя на 1: ему нужно на одного танцующего меньше.',
+    tipFloor: 'Танцпол. Мигает на каждом такте, пока играет музыка.',
+    ser_took: t => `взлетели ${t} из 100 вечеринок`,
+    ser_text: ['Каждый квадрат — вечеринка с теми же', 'ручками, но другими людьми. Чёрный —', 'взлетела: танцевала хотя бы половина.', 'Красная рамка — вечеринка в зале;', 'щелчок по квадрату — бросить другую.'],
+    ser_chart: 'Сколько вечеринок взлетает — смотря насколько гости разные', ser_axis: 'насколько разные →', ser_now: t => `твои ручки: ${t}`,
+    tipSq: (k, N, n, took) => `Вечеринка ${k}: танцевали ${N} из ${n} — ${took ? 'взлетела' : 'застыла'}. Щелчок — бросить её в зал.`,
+    tipPt: (s, t, m, n) => `Насколько разные — ${s}: взлетели ${t} из 100 (насколько робкие — ${m}, гостей ${n}).`,
+    ev: [
+      { tab: 'Цепочка', q: 'Гостям нужно 0, 1, 2 … 19 танцующих. Выйдут ли все?',
+        watch: 'Кольцо замкнулось — гость выйдет на следующем такте.',
+        win: 'Вышли все, по одному за такт. Никто не командовал: каждый только смотрел, сколько уже танцует.',
+        shows: 'Толпа идёт цепочкой: каждый вышедший — ещё один для следующего.' },
+      { tab: 'Одно слабое звено', q: 'Те же гости, одна перемена: тому, кому было нужно 1, теперь нужно 2. Выйдут ли все?',
+        watch: 'Очередь под залом — ещё до музыки: видишь красную дыру?',
+        lose: 'Танцует один смелый, а все за дырой ждут. У тебя один толчок — кого подбодрить?',
+        lose2: 'Толчок достался не тому — дыра осталась. Подбодри гостя на дыре.',
+        win: 'Один толчок нужному гостю — и вышли все 20.',
+        shows: 'Исход за всех решил один гость.' },
+      { tab: 'Все одинаковые', q: 'Здесь каждому нужно всего двое — гости смелее, чем в опыте 1. Выйдут?',
+        watch: 'Ни у кого нет 0 — первым быть некому.',
+        lose: 'Каждый ждёт двоих, и никто не идёт первым. У тебя 3 толчка: сделай первого и второго.',
+        lose2: 'Лесенки пока нет: нужен один гость с 0 и один с 1.',
+        win: 'Ты сделал первого (0) и второго (1) — и все остальные вышли разом.',
+        shows: 'Толпу запускают разные люди. Одинаковые ждут друг друга вечно.' },
+      { tab: 'Сто вечеринок', q: 'Гости случайные. Ты задаёшь, насколько они робкие и насколько разные. Как часто вечеринка взлетает?',
+        watch: 'Каждый квадрат — вечеринка с теми же ручками, но другими людьми. Медленно тяни «насколько разные».',
+        lose: 'Эта застыла — найди дыру в очереди.', win: 'Эта взлетела.',
+        shows: 'Вечеринка либо взлетает целиком, либо застывает. Чуть больше разницы между гостями — и взлетают почти все.' },
+    ],
+  },
+};
+const SOURCES = [
+  ['Granovetter, M. (1978). Threshold Models of Collective Behavior. <i>American Journal of Sociology</i> 83(6): 1420–1443', 'https://sociology.stanford.edu/publications/threshold-models-collective-behavior'],
+  ['Miller, J. H., Page, S. E. (2004). The Standing Ovation Problem. <i>Complexity</i> 9(5): 8–16', 'https://jhmsfi.github.io/papers/ovation.pdf'],
+  ['Centola, D. et al. (2018). Experimental evidence for tipping points in social convention. <i>Science</i> 360: 1116–1119', 'https://doi.org/10.1126/science.aas8827'],
+  ['Sivers, D. (2010). First follower: leadership lessons from a dancing guy (TED: How to start a movement)', 'https://sive.rs/ff'],
+  ['Dwarf Fortress Wiki: Tantrum — tantrum spiral', 'https://dwarffortresswiki.org/index.php/Tantrum'],
+  ['RimWorld Wiki: Mental break threshold', 'https://rimworldwiki.com/wiki/Mental_Break_Threshold'],
+  ['Total War, chain rout — players’ forum', 'https://steamcommunity.com/app/1142710/discussions/0/3826414483641885353'],
+  ['Pandemic (board game): outbreaks and chain reactions', 'https://en.wikipedia.org/wiki/Pandemic_(board_game)'],
+];
+function pickLang() {
+  const q = new URLSearchParams(location.search).get('lang');
+  if (q === 'ru' || q === 'en') return q;
+  try { const s = localStorage.getItem('wdf-lang'); if (s === 'ru' || s === 'en') return s; } catch (e) { /* storage may be blocked */ }
+  return (navigator.language || '').toLowerCase().startsWith('ru') ? 'ru' : 'en';
+}
+let lang = pickLang();
+const T = () => L[lang];
+
+// ---------- the model ----------
+const W = 960, RH = 330, LH = 112, SW = 960, SH = 150;
+const DPR = Math.min(2, window.devicePixelRatio || 1);
+const $ = id => document.getElementById(id);
+const room = $('room'), cx = room.getContext('2d'), lineC = $('line'), lx = lineC.getContext('2d'), ser = $('series'), sx = ser.getContext('2d');
+function fit(c, w, h) { c.width = w * DPR; c.height = h * DPR; c.getContext('2d').setTransform(DPR, 0, 0, DPR, 0, 0); }
+const dia = $('dia'), dx = dia.getContext('2d');
+fit(room, W, RH); fit(lineC, W, LH); fit(ser, SW, SH); fit(dia, 330, 150);
+const FONT = '"Helvetica Neue", Helvetica, Arial, sans-serif';
+const RED = '#e0301e', INK = '#111', MUTE = '#6b6b6b', GRAY = '#8a8a8a', TAU = Math.PI * 2;
+
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function gauss(r) { let u = 0, v = 0; while (!u) u = r(); while (!v) v = r(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(TAU * v); }
+
+const K = { guests: 30, shy: 6, spread: 3, nudges: 2, beat: 550, patience: 12 };
+const S = { numbers: true, line: true, live: true };
+const ladder = n => Array.from({ length: n }, (_, i) => i);
+const EV = [
+  { needs: ladder(20), nudges: 0 },
+  { needs: ladder(20).map(x => x === 1 ? 2 : x), nudges: 1 },
+  { needs: Array(20).fill(2), nudges: 3 },
+  { sandbox: true },
+];
+
+const FLOOR = { x: 250, y: 46, w: 460, h: 226 }, COLS = 8, ROWS = 5;
+const RING = { x: 200, y: 18, w: 560, h: 286 };
+const LY = 58;
+const FSPOTS = (() => {
+  const out = [], mx = FLOOR.x + FLOOR.w / 2, my = FLOOR.y + FLOOR.h / 2;
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++)
+    out.push({ x: FLOOR.x + (c + 0.5) * FLOOR.w / COLS, y: FLOOR.y + (r + 0.5) * FLOOR.h / ROWS });
+  return out.sort((a, b) => Math.hypot(a.x - mx, (a.y - my) * 1.6) - Math.hypot(b.x - mx, (b.y - my) * 1.6));
+})();
+function ringSpots(n) {
+  const P = 2 * (RING.w + RING.h), out = [];
+  for (let i = 0; i < n; i++) {
+    let d = (i + 0.5) * P / n, x, y;
+    if (d < RING.w) { x = RING.x + d; y = RING.y; }
+    else if ((d -= RING.w) < RING.h) { x = RING.x + RING.w; y = RING.y + d; }
+    else if ((d -= RING.h) < RING.w) { x = RING.x + RING.w - d; y = RING.y + RING.h; }
+    else { d -= RING.w; x = RING.x; y = RING.y + RING.h - d; }
+    out.push({ x, y });
+  }
+  return out;
+}
+
+let ev = 0, G = [], state = 'idle', auto = false, beat = 0, stall = 0, acc = 0, nudgesLeft = 0, used = 0, t0 = 0, nextSpot = 0;
+let partySeed = 1, result = null, pulse = 0, pops = [], SER = null, mouse = null, lastNow = 0, last = null, ruleOn = 0, nudgeAt = -1e9;
+
+function genNeeds(n, mean, spread, seed) {
+  const r = mulberry32(seed * 2654435761 >>> 0);
+  return Array.from({ length: n }, () => Math.max(0, Math.round(mean + spread * gauss(r))));
+}
+// where the floor stops: the count grows while somebody's number is reached
+function finalN(needs) {
+  const s = needs.slice().sort((a, b) => a - b), n = s.length;
+  let N = 0;
+  for (;;) { let c = 0; while (c < n && s[c] <= N) c++; if (c === N) return N; N = c; }
+}
+function makeGuests(needs, seed) {
+  const n = needs.length, spots = ringSpots(n), r = mulberry32(seed * 7919 + 13), order = spots.map((_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  return needs.map((need, i) => {
+    const h = spots[order[i]];
+    return { i, need, need0: need, x: h.x, y: h.y, dx: h.x, dy: h.y, dancing: false, spot: null, from: null, walk: 1,
+      ph: r() * TAU, joinBeat: -1, joinN: 0, flash: 0, lx: null, lk: 0 };
+  });
+}
+const nDancing = () => G.reduce((s, g) => s + (g.dancing ? 1 : 0), 0);
+const nextInLine = () => G.filter(g => !g.dancing).sort((a, b) => a.need - b.need || a.i - b.i)[0] || null;
+const musicOn = () => (state === 'playing' && auto) || (state === 'ended' && result.kind === 'full');
+const canAct = () => S.live && nudgesLeft > 0;
+// with nudges in hand the music waits for you (and waits forever while you step by hand); without them it stops soon
+const patienceNow = () => canAct() ? (auto ? K.patience : Infinity) : (auto ? 2 : 1);
+const beatMs = () => beat < 3 ? K.beat * 1.8 : K.beat;   // the first beats are slow, to read what happens
+
+function load(k) {
+  ev = k;
+  const E = EV[k];
+  G = makeGuests(E.sandbox ? genNeeds(K.guests, K.shy, K.spread, partySeed) : E.needs.slice(), E.sandbox ? 1000 + partySeed : k + 1);
+  nudgesLeft = E.sandbox ? K.nudges : E.nudges;
+  state = 'idle'; auto = false; beat = 0; stall = 0; acc = 0; used = 0; nextSpot = 0; result = null; pops = []; pulse = 0; last = null; ruleOn = 0;
+  if (E.sandbox) series();
+  ui();
+}
+function start() { if (state === 'idle') { state = 'playing'; t0 = performance.now(); acc = beatMs() * 0.5; } }
+function music() { if (state === 'ended') return; start(); auto = true; ui(); }
+function stepOnce() { if (state === 'ended') return; start(); auto = false; doBeat(); }
+function doBeat() {
+  const N = nDancing(), joiners = G.filter(g => !g.dancing && g.need <= N);
+  for (const g of joiners) {
+    g.dancing = true; g.joinBeat = beat; g.joinN = N;
+    g.spot = FSPOTS[nextSpot++]; g.from = { x: g.x, y: g.y }; g.walk = 0;
+  }
+  beat++; pulse = 1;
+  stall = joiners.length ? 0 : stall + 1;
+  const M = N + joiners.length, nx = nextInLine();
+  last = { b: beat, N, k: joiners.length, needs: joiners.map(g => g.need).sort((a, b) => a - b), M, next: nx ? nx.need : null };
+  ruleOn = joiners.length ? 3 : 4;
+  if (M === G.length) return end('full');
+  if (stall >= patienceNow()) return end(M === 0 ? 'empty' : 'stalled');
+  ui();
+}
+function end(kind) {
+  state = 'ended';
+  const N = nDancing(), n = G.length, next = nextInLine();
+  result = { kind, N, n, next, beat };
+  const stroka = kind === 'full' ? `experiment ${ev + 1}: everyone danced by beat ${beat} · ${used} nudge${used === 1 ? '' : 's'}`
+    : kind === 'empty' ? `experiment ${ev + 1}: nobody danced · ${used} nudge${used === 1 ? '' : 's'}`
+    : `experiment ${ev + 1}: froze at ${N} of ${n} · next needed ${next.need}`;
+  window.IGRUSHKA.poslednyaya = { ishod: kind, tancevali: N, gostej: n, opyt: ev + 1, podbadrivanij: used, takty: beat,
+    vremya: +((performance.now() - t0) / 1000).toFixed(1), stroka };
+  ui();
+}
+function whyNot(g) {
+  if (state === 'ended') return 'over';
+  if (g.dancing) return 'dancing';
+  if (g.need === 0) return 'zero';
+  if (nudgesLeft <= 0) return 'none';
+  if (state === 'playing' && !S.live) return 'before';
+  return '';
+}
+function nudge(g, at) {
+  const why = whyNot(g);
+  if (why) { pops.push({ x: at.x, y: at.y - 18, t: 0, text: T().pop[why], red: false, c: at.c }); return false; }
+  g.need--; nudgesLeft--; used++; g.flash = 1; nudgeAt = performance.now();
+  pops.push({ x: at.x, y: at.y - 18, t: 0, text: '−1', red: true, c: at.c });
+  ui();
+  return true;
+}
+
+// ---------- drawing: the room ----------
+function draw(now) {
+  cx.clearRect(0, 0, W, RH);
+  cx.textBaseline = 'middle';
+  cx.strokeStyle = '#e4e4e4'; cx.lineWidth = 1; cx.strokeRect(182.5, 0.5, 595, 326);
+  const tw = FLOOR.w / COLS, th = FLOOR.h / ROWS, on = musicOn();
+  const fade = state === 'playing' ? 1 - 0.75 * Math.min(1, stall / patienceNow()) : 1;   // the music fades while nobody new joins
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    const lift = on ? fade * pulse * ((r + c + beat) % 2 ? 1 : 0.45) : 0, v = Math.round(236 - 26 * lift);
+    cx.fillStyle = `rgb(${v},${v},${v})`;
+    cx.fillRect(FLOOR.x + c * tw + 1, FLOOR.y + r * th + 1, tw - 2, th - 2);
+  }
+  const N = nDancing();
+  const nx = (state === 'playing' && stall > 0) || (state === 'ended' && result.kind !== 'full') ? nextInLine() : null;
+  for (const g of G) if (!g.dancing) drawGuest(g, now, on, N);
+  for (const g of G) if (g.dancing) drawGuest(g, now, on, N);
+  if (nx) drawNext(nx, N);
+  drawHud(N);
+  drawPops(cx, 'room');
+}
+function drawGuest(g, now, on, N) {
+  let x = g.x, y = g.y;
+  if (g.dancing && g.walk >= 1 && on) { const p = now / K.beat * Math.PI + g.ph; y -= 4 * Math.abs(Math.sin(p)); x += 1.5 * Math.sin(p / 2); }
+  g.dx = x; g.dy = y;
+  if (!g.dancing && S.numbers) {   // the ring: how close the dancers are to this guest's number
+    const f = g.need === 0 ? 1 : Math.min(1, N / g.need);
+    cx.beginPath(); cx.arc(x, y, 16.5, 0, TAU); cx.strokeStyle = '#ececec'; cx.lineWidth = 3; cx.stroke();
+    if (f > 0) { cx.beginPath(); cx.arc(x, y, 16.5, -Math.PI / 2, -Math.PI / 2 + TAU * f); cx.strokeStyle = f >= 1 ? INK : '#a3a3a3'; cx.lineWidth = 3; cx.stroke(); }
+  }
+  cx.beginPath(); cx.arc(x, y, 12, 0, TAU);
+  if (g.dancing) { cx.fillStyle = INK; cx.fill(); }
+  else {
+    cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 1.5;
+    cx.strokeStyle = mouse && mouse.h && mouse.h.g === g && !whyNot(g) ? INK : GRAY; cx.stroke();
+  }
+  if (g.flash > 0) {
+    cx.beginPath(); cx.arc(x, y, 20 + 6 * (1 - g.flash), 0, TAU);
+    cx.strokeStyle = `rgba(224,48,30,${g.flash})`; cx.lineWidth = 2; cx.stroke();
+  }
+  if (S.numbers) {
+    cx.fillStyle = g.dancing ? '#fff' : (g.need < g.need0 ? RED : INK);
+    cx.font = `bold 12px ${FONT}`; cx.textAlign = 'center'; cx.fillText(g.need, x, y + 0.5);
+  }
+}
+function drawNext(g, N) {
+  cx.beginPath(); cx.arc(g.dx, g.dy, 21, 0, TAU); cx.strokeStyle = RED; cx.lineWidth = 2; cx.stroke();
+  const t = S.numbers ? T().next_lbl(g.need, N) : '…';
+  cx.font = `bold 12px ${FONT}`; cx.textAlign = 'center';
+  const w = cx.measureText(t).width + 10, y = g.dy < 60 ? g.dy + 34 : g.dy - 34;
+  cx.fillStyle = '#fff'; cx.fillRect(g.dx - w / 2, y - 9, w, 18);
+  cx.fillStyle = RED; cx.fillText(t, g.dx, y + 0.5);
+}
+function drawHud(N) {
+  const n = G.length, t = T();
+  cx.textAlign = 'left'; cx.fillStyle = MUTE; cx.font = `11px ${FONT}`; cx.fillText(t.hud_d, 20, 30);
+  cx.fillStyle = INK; cx.font = `bold 54px ${FONT}`; cx.fillText(N, 17, 76);
+  cx.fillStyle = MUTE; cx.font = `14px ${FONT}`; cx.fillText(t.hud_of(n), 20, 112);
+  cx.fillText(state === 'idle' ? t.hud_off : state === 'playing' ? t.hud_beat(beat)
+    : result.kind === 'full' ? t.hud_full(beat) : t.hud_stop, 20, 132);
+  cx.textAlign = 'right'; cx.fillStyle = MUTE; cx.font = `11px ${FONT}`; cx.fillText(t.hud_n, 940, 30);
+  cx.fillStyle = INK; cx.font = `bold 54px ${FONT}`; cx.fillText(nudgesLeft, 942, 76);
+  if (S.numbers) {   // what the ring says, in four pictures
+    [[3, 0], [3, 0.5], [2, 1], [-1, 1]].forEach(([need, f], i) => {
+      const x = 30, y = 186 + i * 30;
+      if (need < 0) { cx.beginPath(); cx.arc(x, y, 9, 0, TAU); cx.fillStyle = INK; cx.fill(); }
+      else {
+        cx.beginPath(); cx.arc(x, y, 12.5, 0, TAU); cx.strokeStyle = '#ececec'; cx.lineWidth = 2.5; cx.stroke();
+        if (f > 0) { cx.beginPath(); cx.arc(x, y, 12.5, -Math.PI / 2, -Math.PI / 2 + TAU * f); cx.strokeStyle = f >= 1 ? INK : '#a3a3a3'; cx.stroke(); }
+        cx.beginPath(); cx.arc(x, y, 9, 0, TAU); cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 1.2; cx.strokeStyle = GRAY; cx.stroke();
+        cx.fillStyle = INK; cx.font = `bold 10px ${FONT}`; cx.textAlign = 'center'; cx.fillText(need, x, y + 0.5);
+      }
+      cx.fillStyle = MUTE; cx.font = `11px ${FONT}`; cx.textAlign = 'left'; cx.fillText(t.legend[i], x + 20, y);
+    });
+  }
+}
+function drawPops(c, where) {
+  for (const p of pops) {
+    if (p.c !== where) continue;
+    c.globalAlpha = 1 - p.t / 900; c.fillStyle = p.red ? RED : MUTE; c.font = `bold ${p.red ? 14 : 11}px ${FONT}`; c.textAlign = 'center';
+    c.fillText(p.text, p.x, p.y - 16 * (p.t / 900));
+  }
+  c.globalAlpha = 1;
+}
+
+// ---------- drawing: the line ----------
+function lineGeom() {
+  const n = G.length, step = Math.min(38, 860 / Math.max(1, n - 1));
+  return { n, step, x0: (W - step * (n - 1)) / 2, r: step < 26 ? 9 : 11 };
+}
+function drawLine(N) {
+  lx.clearRect(0, 0, W, LH);
+  if (!S.line) { for (const g of G) g.lx = null; return; }
+  const { n, step, x0, r } = lineGeom(), t = T();
+  const Ls = G.slice().sort((a, b) => a.need - b.need || (b.dancing - a.dancing) || a.i - b.i);
+  lx.textBaseline = 'middle'; lx.textAlign = 'left'; lx.fillStyle = MUTE; lx.font = `11px ${FONT}`;
+  lx.fillText(t.line_h, x0 - r, 10);
+  let firstGap = null;
+  Ls.forEach((g, k) => {
+    const x = x0 + k * step, gap = S.numbers && !g.dancing && g.need > k;
+    g.lx = x; g.lk = k; g.gap = gap;
+    if (gap && !firstGap) firstGap = g;
+    lx.fillStyle = gap ? RED : '#9a9a9a'; lx.font = `${gap ? 'bold ' : ''}9px ${FONT}`; lx.textAlign = 'center'; lx.fillText(k, x, 33);
+    lx.beginPath(); lx.arc(x, LY, r, 0, TAU);
+    if (g.dancing) { lx.fillStyle = INK; lx.fill(); }
+    else { lx.fillStyle = '#fff'; lx.fill(); lx.lineWidth = gap ? 2 : 1.2; lx.strokeStyle = gap ? RED : GRAY; lx.stroke(); }
+    if (S.numbers) {
+      lx.fillStyle = g.dancing ? '#fff' : (g.need < g.need0 ? RED : INK);
+      lx.font = `bold ${r < 10 ? 10 : 11}px ${FONT}`; lx.fillText(g.need, x, LY + 0.5);
+    }
+  });
+  if (S.numbers) {
+    lx.font = `bold 11px ${FONT}`;
+    if (firstGap) { lx.fillStyle = RED; lx.textAlign = 'left'; lx.fillText(t.line_gap(firstGap.need, firstGap.lk), firstGap.lx - r, 86); }
+    else { lx.fillStyle = INK; lx.textAlign = 'right'; lx.fillText(t.line_ok, x0 + (n - 1) * step + r, 86); }
+  }
+  const mx = x0 + (N - 0.5) * step;
+  lx.strokeStyle = INK; lx.lineWidth = 2; lx.beginPath(); lx.moveTo(mx, 40); lx.lineTo(mx, 76); lx.stroke();
+  lx.fillStyle = INK; lx.font = `bold 11px ${FONT}`; lx.textAlign = N === 0 ? 'left' : 'right';
+  lx.fillText(t.line_mark(N), N === 0 ? mx + 4 : mx - 4, 102);
+  drawPops(lx, 'line');
+}
+
+// ---------- the chain, drawn: one that runs and one that breaks ----------
+function drawDia() {
+  const t = T();
+  dx.clearRect(0, 0, 330, 150); dx.textBaseline = 'middle';
+  const rows = [
+    { y: 40, label: t.dia_run, needs: [0, 1, 2, 3, 4], has: [0, 1, 2, 3, 4], gap: -1, note: t.dia_run_note },
+    { y: 112, label: t.dia_break, needs: [0, 2, 2, 3, 4], has: [0, 1], gap: 1, note: t.dia_break_note },
+  ];
+  for (const R of rows) {
+    dx.textAlign = 'left'; dx.font = `bold 12px ${FONT}`; dx.fillStyle = R.gap < 0 ? INK : RED; dx.fillText(R.label, 0, R.y);
+    R.needs.forEach((need, k) => {
+      const x = 78 + k * 52, went = R.gap < 0 || k < R.gap, isGap = k === R.gap;
+      if (k > 0) {
+        const c = went || isGap ? INK : '#c8c8c8';
+        dx.strokeStyle = c; dx.fillStyle = c; dx.lineWidth = 1.2;
+        dx.beginPath(); dx.moveTo(x - 37, R.y); dx.lineTo(x - 16, R.y); dx.stroke();
+        dx.beginPath(); dx.moveTo(x - 15, R.y); dx.lineTo(x - 21, R.y - 3.5); dx.lineTo(x - 21, R.y + 3.5); dx.closePath(); dx.fill();
+      }
+      if (k < R.has.length) { dx.font = `${isGap ? 'bold ' : ''}11px ${FONT}`; dx.fillStyle = isGap ? RED : MUTE; dx.textAlign = 'center'; dx.fillText(R.has[k], x, R.y - 22); }
+      dx.beginPath(); dx.arc(x, R.y, 12, 0, TAU);
+      if (went) { dx.fillStyle = INK; dx.fill(); }
+      else { dx.fillStyle = '#fff'; dx.fill(); dx.lineWidth = isGap ? 2 : 1.2; dx.strokeStyle = isGap ? RED : '#b5b5b5'; dx.stroke(); }
+      dx.font = `bold 12px ${FONT}`; dx.textAlign = 'center'; dx.fillStyle = went ? '#fff' : isGap ? RED : '#b5b5b5'; dx.fillText(need, x, R.y + 0.5);
+    });
+    dx.textAlign = 'left'; dx.font = `11px ${FONT}`; dx.fillStyle = R.gap < 0 ? MUTE : RED; dx.fillText(R.note, 66, R.y + 25);
+  }
+}
+
+// ---------- 100 parties at once ----------
+const WF = { x: 20, y: 22, sz: 10, gap: 2 }, CH = { x0: 530, x1: 930, y0: 24, y1: 116 };
+function series() {
+  const n = K.guests, res = [], curve = [];
+  for (let k = 1; k <= 100; k++) res.push(finalN(genNeeds(n, K.shy, K.spread, k)));
+  for (let s2 = 0; s2 <= 16; s2++) {
+    let c = 0;
+    for (let k = 1; k <= 100; k++) if (finalN(genNeeds(n, K.shy, s2 / 2, k)) * 2 >= n) c++;
+    curve.push({ s: s2 / 2, t: c });
+  }
+  SER = { n, res, took: res.filter(N => N * 2 >= n).length, curve };
+}
+const chX = s => CH.x0 + (CH.x1 - CH.x0) * s / 8, chY = t => CH.y1 - (CH.y1 - CH.y0) * t / 100;
+function drawSeries() {
+  sx.clearRect(0, 0, SW, SH);
+  if (!SER || !EV[ev].sandbox) return;
+  const t = T();
+  sx.textBaseline = 'middle'; sx.textAlign = 'left';
+  sx.fillStyle = INK; sx.font = `bold 12px ${FONT}`; sx.fillText(t.ser_took(SER.took), WF.x, 9);
+  SER.res.forEach((N, k) => {
+    const x = WF.x + (k % 10) * (WF.sz + WF.gap), y = WF.y + Math.floor(k / 10) * (WF.sz + WF.gap), took = N * 2 >= SER.n;
+    sx.fillStyle = took ? INK : '#fff'; sx.fillRect(x, y, WF.sz, WF.sz);
+    if (!took) { sx.strokeStyle = '#bdbdbd'; sx.lineWidth = 1; sx.strokeRect(x + .5, y + .5, WF.sz - 1, WF.sz - 1); }
+    if (k + 1 === partySeed) { sx.strokeStyle = RED; sx.lineWidth = 2; sx.strokeRect(x - 1.5, y - 1.5, WF.sz + 3, WF.sz + 3); }
+  });
+  sx.fillStyle = MUTE; sx.font = `12px ${FONT}`;
+  t.ser_text.forEach((s, i) => sx.fillText(s, 160, 30 + i * 17));
+  sx.fillStyle = INK; sx.font = `bold 12px ${FONT}`; sx.fillText(t.ser_chart, CH.x0, 9);
+  sx.font = `11px ${FONT}`;
+  [0, 50, 100].forEach(v => {
+    sx.strokeStyle = '#e0e0e0'; sx.lineWidth = 1; sx.beginPath(); sx.moveTo(CH.x0, chY(v) + .5); sx.lineTo(CH.x1, chY(v) + .5); sx.stroke();
+    sx.fillStyle = MUTE; sx.textAlign = 'right'; sx.fillText(v, CH.x0 - 6, chY(v));
+  });
+  sx.textAlign = 'center'; [0, 2, 4, 6, 8].forEach(s => sx.fillText(s, chX(s), CH.y1 + 12));
+  sx.textAlign = 'right'; sx.fillText(t.ser_axis, CH.x1, CH.y1 + 27);
+  sx.strokeStyle = INK; sx.lineWidth = 2; sx.beginPath();
+  SER.curve.forEach((p, i) => i ? sx.lineTo(chX(p.s), chY(p.t)) : sx.moveTo(chX(p.s), chY(p.t))); sx.stroke();
+  const px = chX(K.spread), py = chY(SER.took);
+  sx.strokeStyle = RED; sx.lineWidth = 1; sx.setLineDash([3, 3]); sx.beginPath(); sx.moveTo(px, CH.y0); sx.lineTo(px, CH.y1); sx.stroke(); sx.setLineDash([]);
+  sx.fillStyle = RED; sx.beginPath(); sx.arc(px, py, 4.5, 0, TAU); sx.fill();
+  sx.font = `bold 11px ${FONT}`; const right = px > CH.x1 - 90;
+  sx.textAlign = right ? 'right' : 'left';
+  sx.fillText(t.ser_now(SER.took), px + (right ? -8 : 8), py - 10 < CH.y0 + 4 ? py + 12 : py - 10);
+}
+
+// ---------- the page ----------
+const tabs = $('tabs');
+function applyLang() {
+  const t = T();
+  document.documentElement.lang = lang;
+  document.querySelectorAll('[data-t]').forEach(el => { const v = t[el.dataset.t]; if (typeof v === 'string') el.textContent = v; });
+  $('whereList').innerHTML = t.where.map(s => `<li>${s}</li>`).join('');
+  $('leadList').innerHTML = t.lead.map(s => `<li>${s}</li>`).join('');
+  $('gamesList').innerHTML = t.games.map(s => `<li>${s}</li>`).join('');
+  $('srcList').innerHTML = SOURCES.map(([s, u]) => `<li><a href="${u}" target="_blank" rel="noopener">${s}</a></li>`).join('');
+  $('bMusic').dataset.tk = 't_music'; $('bStep').dataset.tk = 't_step'; $('bAgain').dataset.tk = 't_again'; $('bNext').dataset.tk = 't_next';
+  tabs.innerHTML = '';
+  t.ev.forEach((E, k) => {
+    const b = document.createElement('button');
+    b.textContent = `${k + 1} · ${E.tab}`;
+    b.onclick = () => { b.blur(); load(k); };
+    tabs.appendChild(b);
+  });
+  [...$('lang').children].forEach(b => b.classList.toggle('on', b.dataset.l === lang));
+  drawDia();
+  ui();
+}
+function resultText() {
+  const t = T(), E = t.ev[ev], { kind, N, n, next } = result, lose = (used && E.lose2) || E.lose || '';
+  if (kind === 'full') return `<b>${t.res_full(n, result.beat)}</b> ${E.win}`;
+  if (kind === 'empty') return `<b>${t.res_empty}</b> ${lose}${t.again}`;
+  return `<b>${t.res_stall(N, n, next.need)}</b> ${lose}${t.again}`;
+}
+function ui() {
+  const t = T(), E = t.ev[ev], N = nDancing();
+  [...tabs.children].forEach((b, k) => b.classList.toggle('on', k === ev));
+  $('exp').innerHTML = result
+    ? `<span class="lab">${t.result}</span>${resultText()}<br><span class="lab">${t.shows}</span><span class="shows">${E.shows}</span>`
+    : `<span class="lab">${t.q}</span>${E.q}<br><span class="lab">${t.watch}</span>${E.watch}`;
+  const narr = $('narr');
+  if (last) {
+    narr.textContent = t.narr({ ...last, canAct: canAct(), auto, ended: state === 'ended' }) + (last.M === G.length ? t.all : '');
+    narr.classList.toggle('stop', !last.k);
+  } else { narr.textContent = ''; narr.classList.remove('stop'); }
+  $('status').textContent = t.status(ev + 1, EV.length, E.tab);
+  $('bMusic').disabled = state === 'ended' || (state === 'playing' && auto);
+  $('bStep').disabled = state === 'ended';
+  $('party').classList.toggle('on', !!EV[ev].sandbox);
+  // the rules, live
+  $('l2').textContent = t.live2(N);
+  $('l3').textContent = last ? t.live3(last.b, last.N, last.k) : '';
+  const left = state === 'ended' ? (result.kind === 'full' ? null : 0) : state === 'playing' && stall > 0 ? patienceNow() - stall : null;
+  $('l4').textContent = left === null ? '' : t.live4(state === 'ended' ? result.N : N, G.length, left);
+  $('l5').textContent = t.live5(nudgesLeft);
+  $('r2').classList.toggle('on', state !== 'idle' && ruleOn > 0 && !(state === 'ended' && result.kind !== 'full'));
+  $('r3').classList.toggle('on', ruleOn === 3 && state !== 'idle');
+  $('r4').classList.toggle('on', ruleOn === 4 && state !== 'idle');
+}
+function syncKnobs() { for (const id of ['guests', 'shy', 'spread', 'nudges']) { $(id).value = K[id]; $('o-' + id).textContent = K[id]; } }
+for (const id of ['guests', 'shy', 'spread', 'nudges']) {
+  $(id).addEventListener('input', () => { K[id] = +$(id).value; syncKnobs(); if (EV[ev].sandbox) load(ev); });
+  $(id).addEventListener('change', () => $(id).blur());   // so Space starts the music again
+}
+function newGuests() { partySeed = partySeed % 100 + 1; load(ev); }
+$('bMusic').onclick = e => { e.currentTarget.blur(); music(); };
+$('bStep').onclick = e => { e.currentTarget.blur(); stepOnce(); };
+$('bAgain').onclick = e => { e.currentTarget.blur(); load(ev); };
+$('bNext').onclick = e => { e.currentTarget.blur(); load((ev + 1) % EV.length); };
+$('bNew').onclick = e => { e.currentTarget.blur(); newGuests(); };
+[...$('lang').children].forEach(b => b.onclick = () => {
+  lang = b.dataset.l; b.blur();
+  try { localStorage.setItem('wdf-lang', lang); } catch (e) { /* storage may be blocked */ }
+  applyLang();
+});
+addEventListener('keydown', e => {
+  if (e.target && e.target.tagName === 'INPUT') return;
+  const k = e.key.toLowerCase();
+  if (e.code === 'Space') { e.preventDefault(); music(); }
+  else if (e.key === 'ArrowRight') { e.preventDefault(); stepOnce(); }
+  else if (k === 'r' || k === 'к') load(ev);
+  else if (k === 'n' || k === 'т') load((ev + 1) % EV.length);
+  else if ((k === 'g' || k === 'п') && EV[ev].sandbox) newGuests();
+  else if (k.length === 1 && k >= '1' && k <= '4') load(+k - 1);
+});
+
+// pointer: canvas coordinates with the scale correction (the page may be zoomed by the browser or the stand)
+function pos(e, c, w, h) { const r = c.getBoundingClientRect(); return { x: (e.clientX - r.left) * w / r.width, y: (e.clientY - r.top) * h / r.height }; }
+function hitRoom(p) {
+  for (const g of G) if (Math.hypot(p.x - g.dx, p.y - g.dy) <= 17) return { g, where: 'room' };
+  if (p.x < 180 && p.y < 145) return { hud: 'd' };
+  if (p.x > 790 && p.y < 95) return { hud: 'n' };
+  if (p.x > FLOOR.x && p.x < FLOOR.x + FLOOR.w && p.y > FLOOR.y && p.y < FLOOR.y + FLOOR.h) return { floor: true };
+  return null;
+}
+function hitLine(p) {
+  if (!S.line) return null;
+  if (Math.abs(p.y - LY) <= 14) {
+    let best = null, bd = 14;
+    for (const g of G) if (g.lx != null) { const d = Math.abs(p.x - g.lx); if (d < bd) { bd = d; best = g; } }
+    if (best) return { g: best, where: 'line' };
+  }
+  const { step, x0 } = lineGeom(), mx = x0 + (nDancing() - 0.5) * step;
+  if (Math.abs(p.x - mx) < 8 && p.y > 36 && p.y < 108) return { marker: true };
+  if (p.y < 40) return { lineLabel: true };
+  return null;
+}
+function tipFor(h) {
+  const t = T(), N = nDancing();
+  if (h.g) {
+    const g = h.g;
+    let s = S.numbers ? t.tipGuest(g, N) : '';
+    if (S.numbers && g.need < g.need0) s += t.nudged(g.need0);
+    if (!g.dancing) { const w = whyNot(g); s += w === 'zero' && S.numbers ? '' : w ? ' ' + t.why[w] : t.click; }
+    return h.where === 'line' ? t.tipPlace(g.lk, g.gap) + ' ' + s : s;
+  }
+  if (h.marker) return t.tipMark(N);
+  if (h.lineLabel) return t.tipLine;
+  if (h.hud === 'd') return t.tipHudD;
+  if (h.hud === 'n') return t.tipHudN;
+  if (h.floor) return t.tipFloor;
+  return '';
+}
+function hitSeries(p) {
+  if (!SER || !EV[ev].sandbox) return null;
+  const c = Math.floor((p.x - WF.x) / (WF.sz + WF.gap)), r = Math.floor((p.y - WF.y) / (WF.sz + WF.gap));
+  if (c >= 0 && c < 10 && r >= 0 && r < 10) return { sq: r * 10 + c };
+  if (p.x >= CH.x0 - 6 && p.x <= CH.x1 + 6 && p.y >= CH.y0 - 6 && p.y <= CH.y1 + 6) {
+    let best = SER.curve[0];
+    for (const q of SER.curve) if (Math.abs(chX(q.s) - p.x) < Math.abs(chX(best.s) - p.x)) best = q;
+    return { pt: best };
+  }
+  return null;
+}
+function tipSeries(h) {
+  const t = T();
+  if (h.sq != null) { const N = SER.res[h.sq]; return t.tipSq(h.sq + 1, N, SER.n, N * 2 >= SER.n); }
+  return t.tipPt(h.pt.s, h.pt.t, K.shy, K.guests);
+}
+const tip = $('tip');
+function showTip(text, e) {
+  if (!text) { tip.style.display = 'none'; return; }
+  tip.textContent = text; tip.style.display = 'block';
+  const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(e.clientY + 16, innerHeight - tip.offsetHeight - 8);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+for (const [c, name] of [[room, 'room'], [lineC, 'line'], [ser, 'ser']]) {
+  c.addEventListener('mousemove', e => { mouse = { e, c: name }; });
+  c.addEventListener('mouseleave', () => { mouse = null; tip.style.display = 'none'; c.style.cursor = 'default'; $('l1').textContent = ''; $('r1').classList.remove('on'); });
+}
+room.addEventListener('click', e => { const h = hitRoom(pos(e, room, W, RH)); if (h && h.g) nudge(h.g, { x: h.g.dx, y: h.g.dy, c: 'room' }); });
+lineC.addEventListener('click', e => { const h = hitLine(pos(e, lineC, W, LH)); if (h && h.g) nudge(h.g, { x: h.g.lx, y: LY - 4, c: 'line' }); });
+ser.addEventListener('click', e => { const h = hitSeries(pos(e, ser, SW, SH)); if (h && h.sq != null) { partySeed = h.sq + 1; load(ev); } });
+document.addEventListener('mouseover', e => {
+  const el = e.target.closest && e.target.closest('[data-tk]');
+  if (el && !mouse) showTip(T()[el.dataset.tk], e); else if (!mouse) tip.style.display = 'none';
+});
+document.addEventListener('mousemove', e => {
+  const el = e.target.closest && e.target.closest('[data-tk]');
+  if (el && !mouse) showTip(T()[el.dataset.tk], e);
+});
+// honest cursor and live rule 1: recomputed every frame, not only when the mouse moves
+function hoverFrame() {
+  if (!mouse) return;
+  let h = null;
+  if (mouse.c === 'room') h = hitRoom(pos(mouse.e, room, W, RH));
+  else if (mouse.c === 'line') h = hitLine(pos(mouse.e, lineC, W, LH));
+  mouse.h = h;
+  if (mouse.c === 'ser') {
+    const hs = hitSeries(pos(mouse.e, ser, SW, SH));
+    ser.style.cursor = hs && hs.sq != null ? 'pointer' : 'default';
+    showTip(hs ? tipSeries(hs) : '', mouse.e);
+    return;
+  }
+  const c = mouse.c === 'room' ? room : lineC;
+  c.style.cursor = h && h.g && !h.g.dancing && !whyNot(h.g) ? 'pointer' : 'default';
+  showTip(h ? tipFor(h) : '', mouse.e);
+  const g = h && h.g && !h.g.dancing && S.numbers ? h.g : null;
+  $('l1').textContent = g ? T().live1(g.need, nDancing()) : '';
+  $('r1').classList.toggle('on', !!g);
+}
+
+function frame(now) {
+  const dt = Math.min(64, now - (lastNow || now)); lastNow = now;
+  if (state === 'playing' && auto) { acc += dt; while (state === 'playing' && auto && acc >= beatMs()) { acc -= beatMs(); doBeat(); } }
+  for (const g of G) {
+    if (g.walk < 1) {
+      g.walk = Math.min(1, g.walk + dt / 480);
+      const e = 1 - Math.pow(1 - g.walk, 3);
+      g.x = g.from.x + (g.spot.x - g.from.x) * e; g.y = g.from.y + (g.spot.y - g.from.y) * e;
+    }
+    if (g.flash > 0) g.flash = Math.max(0, g.flash - dt / 900);
+  }
+  pulse = Math.max(0, pulse - dt / (K.beat * 0.8));
+  pops = pops.filter(p => (p.t += dt) < 900);
+  $('r5').classList.toggle('on', now - nudgeAt < 1200);
+  hoverFrame();
+  draw(now); drawLine(nDancing()); drawSeries();
+  requestAnimationFrame(frame);
+}
+
+window.IGRUSHKA = {
+  ruchki: [
+    { id: 'guests', nazv: 'guests — how many people come to your party', min: 10, max: 40, shag: 2, znach: 30, tyazhelee: '' },
+    { id: 'shy', nazv: 'average number — how many dancers a guest of your party needs, on average', min: 0, max: 12, shag: 1, znach: 6, tyazhelee: 'up' },
+    { id: 'spread', nazv: 'how different — how far the guests of your party differ from the average', min: 0, max: 8, shag: 0.5, znach: 3, tyazhelee: 'down' },
+    { id: 'nudges', nazv: 'nudges — how many times you can nudge a guest at your party', min: 0, max: 6, shag: 1, znach: 2, tyazhelee: 'down' },
+    { id: 'beat', nazv: 'beat — how long one step of the music lasts (ms)', min: 200, max: 1400, shag: 50, znach: 550, tyazhelee: '' },
+    { id: 'patience', nazv: 'patience — beats the music plays on while nobody new joins and you still have nudges', min: 1, max: 20, shag: 1, znach: 12, tyazhelee: 'down' },
+  ],
+  vyklyuchateli: [
+    { id: 'numbers', nazv: 'numbers — each guest shows how many dancers they need, with a ring', kirpich: 'Predictable Consequences', vkl: true },
+    { id: 'line', nazv: 'the line — the same guests in order of their number, gaps in red', kirpich: '', vkl: true },
+    { id: 'live', nazv: 'live nudges — you can nudge a guest while the music plays', kirpich: '', vkl: true },
+  ],
+  upravlenie: [
+    { mysh: 'click', chto: 'nudge a guest: their number goes down by 1' },
+    { klavishi: ['Space'], chto: 'play the music' },
+    { klavishi: ['→'], chto: 'one beat' },
+    { klavishi: ['R'], chto: 'this experiment again' },
+    { klavishi: ['N'], chto: 'next experiment' },
+    { klavishi: ['1', '2', '3', '4'], chto: 'pick an experiment' },
+    { klavishi: ['G'], chto: 'other guests at the hundred parties' },
+  ],
+  cel: 'Get every guest onto the dance floor.',
+  vvodnaya: 'You host a party. Nobody wants to dance first.',
+  veshchi: ['guest', 'the number on a guest', 'the ring', 'the dance floor', 'nudge', 'music', 'the line', 'the gap', 'the rules', 'parties'],
+  ustanovit(id, v) {
+    if (!(id in K)) return;
+    K[id] = +v; syncKnobs();
+    if (['guests', 'shy', 'spread', 'nudges'].includes(id) && EV[ev].sandbox) load(ev);
+  },
+  pereklyuchit(id, vkl) { if (id in S) S[id] = !!vkl; },
+  sbros() { load(ev); },
+  poslednyaya: null,
+};
+// for checks from the browser console, like MIR in the worlds
+window.PARTY = {
+  finalN, genNeeds, load, music, nudge: i => nudge(G[i], { x: G[i].dx, y: G[i].dy, c: 'room' }),
+  guests: () => G.map(g => ({ i: g.i, need: g.need, dancing: g.dancing })),
+  step() { stepOnce(); return this.now; },
+  run() { music(); while (state === 'playing') doBeat(); return this.now; },
+  paint() { for (const g of G) if (g.walk < 1) { g.walk = 1; g.x = g.spot.x; g.y = g.spot.y; } draw(performance.now()); drawLine(nDancing()); drawSeries(); },
+  lang(l) { lang = l; applyLang(); },
+  tipAt(c, x, y) { const h = c === 'line' ? hitLine({ x, y }) : hitRoom({ x, y }); return h ? tipFor(h) : ''; },   // what hover would say
+  where: i => ({ room: [Math.round(G[i].dx), Math.round(G[i].dy)], line: G[i].lx != null ? [Math.round(G[i].lx), LY] : null }),
+  get series() { return SER && { took: SER.took, curve: SER.curve.map(p => p.s + ':' + p.t).join(' ') }; },
+  get now() { return { experiment: ev + 1, state, beat, dancing: nDancing(), nudgesLeft, result: result && { kind: result.kind, N: result.N },
+    narr: $('narr').textContent, exp: $('exp').innerText }; },
+};
+
+syncKnobs();
+applyLang();
+load(0);
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

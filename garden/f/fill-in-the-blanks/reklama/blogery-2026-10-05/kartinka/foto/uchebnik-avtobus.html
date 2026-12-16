@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Страница учебника «A dog's day out» — своя, для слайда 2 витрины (08.10)</title>
+<style>
+  /* 08.10: копия под слайд 2 витрины — 3A Reading «A dog's day out», статья «The Dog Who Takes the Bus» (собака Eclipse, Сиэтл: сама ездит на автобусе
+     в собачий парк — новости 01.2015, KOMO/Columbian; клип King County Metro «Bus Doggy Dog»), пересказ учебника своими словами, Present Simple.
+     Автор 08.10: «придумаем какой-нибудь более забавный, чем пожар в Лондоне». Ниже — шапка исходника.
+     Своя страница «международного учебника» для картинки Нику (07.10; автор: «переделай концепт и дизайн того учебника под эту страницу…
+     текст должен быть классным, не скучным»). Как vypusk/grafika/foto/uchebnik.html (?v=en), но урок истории: 5C Reading «London's burning»,
+     статья «A Fire, a Diary and a Cheese» — Сэмюэл Пепис во время пожара 1666 закопал в саду бумаги конторы, вино и пармезан (дневник,
+     4 сентября 1666). Факты сверены: начало 2.09 в пекарне на Pudding Lane, четыре дня, 13 200 домов, 87 церквей, до дома Пеписа огонь не дошёл.
+     Картинка — kartinki/pozhar.png (gen_pozhar.py), взята левая часть: купол Св. Павла справа — постройка после пожара, анахронизм.
+     ?v=l — левая страница разворота (видна краем). Снять: W=1240 H=1754 URL=…/uchebnik-pozhar.html node rolik/sceny/snyat.mjs <папка> check 0 */
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:1240px;height:1754px;overflow:hidden;background:#fffefb;color:#1b1b1b;position:relative;font-family:"Avenir Next",Avenir,"Helvetica Neue",sans-serif}
+  .a{position:absolute}
+  .sq{left:110px;top:78px;width:126px;height:104px;background:#0b6e75;color:#fff;font-size:54px;font-weight:700;display:grid;place-items:center}
+  .kind{left:262px;top:80px;font-size:28px;font-weight:700;letter-spacing:.14em;color:#d9822b}
+  h1{position:absolute;left:260px;top:112px;margin:0;font-size:60px;line-height:1.1;font-weight:700;color:#14282b}
+  .unit{right:80px;top:92px;font-size:24px;letter-spacing:.2em;color:#a08f8a;font-weight:600}
+  .rule{left:110px;right:80px;top:212px;height:3px;background:#0b6e75}
+  .ex{position:absolute;left:110px;right:80px;font-size:29px;line-height:1.4;padding-left:58px}
+  .ex b.n{position:absolute;left:0;top:-1px;width:42px;height:42px;border-radius:50%;background:#d9822b;color:#fff;font-size:26px;display:grid;place-items:center}
+  .pic{position:absolute;overflow:hidden;background:#1d2433}
+  .pic img{position:absolute;display:block}
+  .dyk{left:770px;top:352px;width:390px;height:470px;padding:26px 28px;background:#e8f3f2;border-left:8px solid #d9822b;font-size:27px;line-height:1.45;color:#14282b}
+  .dyk b{display:block;margin-bottom:12px;color:#0b6e75;letter-spacing:.12em;font-size:23px}
+  .art{left:110px;width:1050px}
+  .art h2{margin:0;font:700 50px/1.1 Charter,Georgia,serif;color:#14282b}
+  .art .by{margin:8px 0 18px;font:italic 24px/1.2 Charter,Georgia,serif;color:#6f5f5a}
+  .art .cols{column-count:2;column-gap:44px;font:28px/1.52 Charter,Georgia,serif}
+  .art p{margin:0 0 12px}
+  .art p:first-child:first-letter{float:left;font-size:92px;line-height:.82;padding:6px 10px 0 0;color:#0b6e75;font-weight:700}
+  .tf{margin-top:8px;font-size:27px;line-height:1.5}
+  .tf span{display:inline-block;width:40px;font-weight:700;color:#0b6e75}
+  .vocab{right:80px;top:1532px;width:340px;padding:16px 20px;border:2px solid #0b6e75;border-radius:4px;font-size:24px;line-height:1.45;color:#14282b}
+  .vocab b{color:#0b6e75;letter-spacing:.12em;font-size:21px}
+  .pn{right:80px;bottom:34px;font-size:30px;font-weight:700;color:#0b6e75}
+  .foot{left:110px;bottom:36px;font-size:23px;color:#a08f8a;letter-spacing:.06em}
+  .gl{height:14px;background:#d4d0c6;border-radius:2px}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  var v = new URLSearchParams(location.search).get('v') || 'r', b = document.body;
+  function add(h) { b.insertAdjacentHTML('beforeend', h); }
+  if (v === 'r') {
+    add('<div class="a sq">3A</div><div class="a kind">READING</div><h1>A dog\u2019s day out</h1><div class="a unit">UNIT 3</div><div class="a rule"></div>' +
+      '<div class="ex" style="top:244px"><b class="n">1</b>Work in pairs. How do you get to school or work? Do you ever travel on your own?</div>' +
+      '<div class="pic" style="left:110px;top:352px;width:630px;height:470px"><img src="kartinki/avtobus.png" style="width:705px;left:-40px;top:0"></div>' +
+      '<div class="a dyk"><b>DID YOU KNOW?</b>Eclipse became so famous that the city\u2019s bus company made a music video about her.</div>' +
+      '<div class="ex" style="top:860px"><b class="n">2</b>Read the article. Where does Eclipse go every morning?</div>' +
+      '<div class="a art" style="top:932px"><h2>The Dog Who Takes the Bus</h2><div class="by">by Sam Reed</div><div class="cols">' +
+      '<p>Every morning in Seattle, a black Labrador called Eclipse waits at the bus stop near her home. When the bus arrives, she gets on ' +
+      'and sits by the window. She doesn\u2019t have a ticket, but the drivers know her well. Three or four stops later, she gets off at the dog park.</p>' +
+      '<p>Eclipse\u2019s owner, Jeff, usually travels with her. But sometimes he is too slow, and the bus leaves without him. Then Eclipse ' +
+      'goes on her own, and Jeff meets her at the park later. The other passengers love her.</p></div></div>' +
+      '<div class="ex" style="top:1480px"><b class="n">3</b>Read again. Are the sentences true (T) or false (F)?' +
+      '<div class="tf"><span>a</span>Eclipse has a bus ticket.<br><span>b</span>The park is three or four stops from her home.<br><span>c</span>Jeff never takes the bus.</div></div>' +
+      '<div class="a vocab"><b>VOCABULARY</b><br>owner (n) \u00b7 passenger (n) \u00b7 on your own</div>' +
+      '<div class="a foot">UNIT 3 \u00b7 EVERYDAY LIFE</div><div class="a pn">31</div>');
+  } else {                                                          // левая страница разворота: серые строки, у корешка чистое поле 200 px
+    var c = '#0b6e75', h = '';
+    for (var y = 200; y < 1600; y += 46) if ((y / 46 | 0) % 9 !== 0) h += '<div class="a gl" style="top:' + y + 'px;right:200px;left:' + (80 + (y * 7 % 90)) + 'px"></div>';
+    h += '<div class="a" style="left:80px;top:150px;width:46px;height:46px;border-radius:50%;background:' + c + '"></div>';
+    h += '<div class="a" style="left:80px;bottom:56px;font:700 30px/1 sans-serif;color:' + c + '">30</div>';
+    add(h);
+  }
+  window.__t = function () {}; window.__dur = 1;
+  var im = document.querySelector('img'); if (im && !im.complete) im.onload = function () { window.__ready = true; }; else window.__ready = true;
+})();
+</script>
+</body>
+</html>

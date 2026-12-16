@@ -1,0 +1,199 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="775" viewBox="0 0 1290 775" role="img" aria-label="Fill in the blanks: разводка пропусков снизу вверх">
+<style>
+.bg{fill:#fbf9f4}
+.t{fill:#1d1c17;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.h1{font-size:21px;font-weight:700}
+.sub{font-size:12.5px;fill:#5a564c}
+.ch{font-size:14.5px;font-weight:700}
+.it{font-size:13px}
+.sm{font-size:12px}
+.b{font-weight:700}
+.m{fill:#5a564c}
+.gr{fill:#9b968a}
+.g1{fill:#1d1c17}.g2{fill:#8a8579}.g3{fill:#cfc9bb}
+.ok{fill:#2e7d4f;font-weight:700}.no{fill:#9b968a}
+.col{fill:#ffffff;stroke:#dcd7ca}
+.in{fill:#e8f1f7;stroke:#9cc0d6}
+.wk{fill:#fff4cf;stroke:#d9b64a}
+.out{fill:#e3f1e5;stroke:#8fbf97}
+.star{stroke:#1d1c17;stroke-width:2}
+.req{fill:none;stroke:#b9b4a8}
+.later{fill:none;stroke:#b9b4a8;stroke-dasharray:5 4}
+.band{fill:#f1ede3;stroke:#dcd7ca}
+.grp{fill:#f1ede3}
+.line{stroke:#e6e1d5}
+.ar{stroke:#5a564c;stroke-width:2;fill:none}
+.arh{fill:#5a564c}
+@media (prefers-color-scheme:dark){
+.bg{fill:#1c1b18}.t{fill:#ece8df}.sub,.m{fill:#a8a396}.gr{fill:#77726a}
+.g1{fill:#ece8df}.g2{fill:#8f8a7e}.g3{fill:#45423b}.ok{fill:#7cc79a}.no{fill:#77726a}
+.col{fill:#24231f;stroke:#3a3832}.in{fill:#1f3340;stroke:#3f6a85}.wk{fill:#3a3218;stroke:#8a7430}.out{fill:#1f3524;stroke:#4f7f58}
+.star{stroke:#ece8df}.req,.later{stroke:#5a564c}.band,.grp{fill:#2a2925;stroke:#3a3832}.line{stroke:#33312c}
+.ar{stroke:#a8a396}.arh{fill:#a8a396}
+}
+</style>
+<rect class="bg" x="0" y="0" width="1290" height="775"/>
+<text x="24" y="38" class="t h1" text-anchor="start">Разводка пропусков — снизу вверх: все виды из практики → что меняется → как ложится в интерфейс</text>
+<text x="24" y="60" class="t sub" text-anchor="start">Слева — каждый вид, найденный в экзаменах, учебниках, листах и тестах (METODIKA.md, источники там). Справа — оси, которые из них проступают сами.</text>
+<text x="30" y="98" class="t sm b" text-anchor="start">вид</text>
+<text x="132" y="98" class="t sm b" text-anchor="start">что это</text>
+<text x="408" y="98" class="t sm b" text-anchor="start">где живёт</text>
+<text x="668" y="98" class="t sm b" text-anchor="start">что делает ученик</text>
+<text x="870" y="98" class="t sm b" text-anchor="start">у нас</text>
+<rect class="grp" x="24" y="108" width="916" height="22" rx="4"/>
+<text x="32" y="123" class="t sm b m" text-anchor="start">Ответ — из общей рамки</text>
+<text x="30" y="152" class="t it b" text-anchor="start">a b c</text>
+<text x="132" y="152" class="t sm" text-anchor="start">Рамка, слова по порядку пропусков</text>
+<text x="408" y="152" class="t sm m" text-anchor="start">листы для новичков; YLE — с картинками</text>
+<text x="668" y="152" class="t sm" text-anchor="start">выбрать и переписать</text>
+<text x="870" y="152" class="t sm ok" text-anchor="start">есть</text>
+<line class="line" x1="24" y1="160" x2="940" y2="160"/>
+<text x="30" y="179" class="t it b" text-anchor="start">c a b</text>
+<text x="132" y="179" class="t sm" text-anchor="start">Рамка вперемешку</text>
+<text x="408" y="179" class="t sm m" text-anchor="start">«Complete with the words from the box»</text>
+<text x="668" y="179" class="t sm" text-anchor="start">узнать слово</text>
+<text x="870" y="179" class="t sm ok" text-anchor="start">есть</text>
+<line class="line" x1="24" y1="187" x2="940" y2="187"/>
+<text x="30" y="206" class="t it b" text-anchor="start">c a b +</text>
+<text x="132" y="206" class="t sm" text-anchor="start">Рамка с лишними словами</text>
+<text x="408" y="206" class="t sm m" text-anchor="start">IELTS: пересказ со списком слов</text>
+<text x="668" y="206" class="t sm" text-anchor="start">узнать, не исключением</text>
+<text x="870" y="206" class="t sm ok" text-anchor="start">есть</text>
+<line class="line" x1="24" y1="214" x2="940" y2="214"/>
+<text x="30" y="233" class="t it b" text-anchor="start">go · run</text>
+<text x="132" y="233" class="t sm" text-anchor="start">Рамка начальных форм</text>
+<text x="408" y="233" class="t sm m" text-anchor="start">учебники, грамматика</text>
+<text x="668" y="233" class="t sm" text-anchor="start">выбрать слово и изменить</text>
+<text x="870" y="233" class="t sm ok" text-anchor="start">есть</text>
+<line class="line" x1="24" y1="241" x2="940" y2="241"/>
+<rect class="grp" x="24" y="242" width="916" height="22" rx="4"/>
+<text x="32" y="257" class="t sm b m" text-anchor="start">Ответ — из подсказки у пропуска</text>
+<text x="30" y="286" class="t it b" text-anchor="start">(go)</text>
+<text x="132" y="286" class="t sm" text-anchor="start">Начальная форма в скобках</text>
+<text x="408" y="286" class="t sm m" text-anchor="start">«Put the verbs in brackets into…»</text>
+<text x="668" y="286" class="t sm" text-anchor="start">изменить форму</text>
+<text x="870" y="286" class="t sm ok" text-anchor="start">есть</text>
+<line class="line" x1="24" y1="294" x2="940" y2="294"/>
+<text x="30" y="313" class="t it b" text-anchor="start">a / b / c</text>
+<text x="132" y="313" class="t sm" text-anchor="start">Свои варианты у каждого пропуска</text>
+<text x="408" y="313" class="t sm m" text-anchor="start">A2 Key ч.4 · B1–C1 ч.1</text>
+<text x="668" y="313" class="t sm" text-anchor="start">выбрать из похожих</text>
+<text x="870" y="313" class="t sm no" text-anchor="start">план</text>
+<line class="line" x1="24" y1="321" x2="940" y2="321"/>
+<text x="30" y="340" class="t it b" text-anchor="start">SUCCESS</text>
+<text x="132" y="340" class="t sm" text-anchor="start">Корень ЗАГЛАВНЫМИ в конце строки</text>
+<text x="408" y="340" class="t sm m" text-anchor="start">B2 First ч.3 · C1 ч.3</text>
+<text x="668" y="340" class="t sm" text-anchor="start">образовать новое слово</text>
+<text x="870" y="340" class="t sm no" text-anchor="start">потом</text>
+<line class="line" x1="24" y1="348" x2="940" y2="348"/>
+<text x="30" y="367" class="t it b" text-anchor="start">(пойти)</text>
+<text x="132" y="367" class="t sm" text-anchor="start">Перевод или толкование в скобках</text>
+<text x="408" y="367" class="t sm m" text-anchor="start">учебники разных стран</text>
+<text x="668" y="367" class="t sm" text-anchor="start">вспомнить слово</text>
+<text x="870" y="367" class="t sm no" text-anchor="start">потом</text>
+<line class="line" x1="24" y1="375" x2="940" y2="375"/>
+<text x="30" y="394" class="t it b" text-anchor="start">[картинка]</text>
+<text x="132" y="394" class="t sm" text-anchor="start">Картинка вместо слова</text>
+<text x="408" y="394" class="t sm m" text-anchor="start">YLE Starters–Flyers</text>
+<text x="668" y="394" class="t sm" text-anchor="start">назвать и написать</text>
+<text x="870" y="394" class="t sm no" text-anchor="start">не наше</text>
+<line class="line" x1="24" y1="402" x2="940" y2="402"/>
+<rect class="grp" x="24" y="403" width="916" height="22" rx="4"/>
+<text x="32" y="418" class="t sm b m" text-anchor="start">Ответ — из самого слова</text>
+<text x="30" y="447" class="t it b" text-anchor="start">h _ _</text>
+<text x="132" y="447" class="t sm" text-anchor="start">Первые буквы (и длина)</text>
+<text x="408" y="447" class="t sm m" text-anchor="start">тест Laufer–Nation; листы</text>
+<text x="668" y="447" class="t sm" text-anchor="start">вспомнить; синонимы отсечены</text>
+<text x="870" y="447" class="t sm ok" text-anchor="start">есть</text>
+<line class="line" x1="24" y1="455" x2="940" y2="455"/>
+<text x="30" y="474" class="t it b" text-anchor="start">o g d</text>
+<text x="132" y="474" class="t sm" text-anchor="start">Буквы вперемешку</text>
+<text x="408" y="474" class="t sm m" text-anchor="start">листы для младших</text>
+<text x="668" y="474" class="t sm" text-anchor="start">собрать слово</text>
+<text x="870" y="474" class="t sm ok" text-anchor="start">есть</text>
+<line class="line" x1="24" y1="482" x2="940" y2="482"/>
+<text x="30" y="501" class="t it b" text-anchor="start">stu___</text>
+<text x="132" y="501" class="t sm" text-anchor="start">Половина слова (C-тест)</text>
+<text x="408" y="501" class="t sm m" text-anchor="start">тест Klein-Braley и Raatz</text>
+<text x="668" y="501" class="t sm" text-anchor="start">достроить слово</text>
+<text x="870" y="501" class="t sm no" text-anchor="start">можно</text>
+<line class="line" x1="24" y1="509" x2="940" y2="509"/>
+<rect class="grp" x="24" y="510" width="916" height="22" rx="4"/>
+<text x="32" y="525" class="t sm b m" text-anchor="start">Ответ — из головы</text>
+<text x="30" y="554" class="t it b" text-anchor="start">____</text>
+<text x="132" y="554" class="t sm" text-anchor="start">Открытый пропуск: служебные слова</text>
+<text x="408" y="554" class="t sm m" text-anchor="start">A2 Key ч.5 · B1 ч.6 · B2 ч.2</text>
+<text x="668" y="554" class="t sm" text-anchor="start">вспомнить артикль, предлог</text>
+<text x="870" y="554" class="t sm ok" text-anchor="start">есть</text>
+<line class="line" x1="24" y1="562" x2="940" y2="562"/>
+<text x="30" y="581" class="t it b" text-anchor="start">____</text>
+<text x="132" y="581" class="t sm" text-anchor="start">Открытый пропуск: слова темы</text>
+<text x="408" y="581" class="t sm m" text-anchor="start">листы, контрольные</text>
+<text x="668" y="581" class="t sm" text-anchor="start">вспомнить слово</text>
+<text x="870" y="581" class="t sm ok" text-anchor="start">есть</text>
+<line class="line" x1="24" y1="589" x2="940" y2="589"/>
+<text x="30" y="608" class="t it b" text-anchor="start">____ ×7</text>
+<text x="132" y="608" class="t sm" text-anchor="start">Каждое 7-е слово подряд</text>
+<text x="408" y="608" class="t sm m" text-anchor="start">классический клоуз-тест</text>
+<text x="668" y="608" class="t sm" text-anchor="start">вспомнить любое</text>
+<text x="870" y="608" class="t sm no" text-anchor="start">убрали</text>
+<line class="line" x1="24" y1="616" x2="940" y2="616"/>
+<rect class="grp" x="24" y="617" width="916" height="22" rx="4"/>
+<text x="32" y="632" class="t sm b m" text-anchor="start">Ответ — из другого источника или крупнее слова</text>
+<text x="30" y="661" class="t it b" text-anchor="start">♪</text>
+<text x="132" y="661" class="t sm" text-anchor="start">На слух: песня, запись</text>
+<text x="408" y="661" class="t sm m" text-anchor="start">листы Лиама, ролики YouTube</text>
+<text x="668" y="661" class="t sm" text-anchor="start">услышать и записать</text>
+<text x="870" y="661" class="t sm no" text-anchor="start">потом</text>
+<line class="line" x1="24" y1="669" x2="940" y2="669"/>
+<text x="30" y="688" class="t it b" text-anchor="start">≡</text>
+<text x="132" y="688" class="t sm" text-anchor="start">Пропуски в пересказе другого текста</text>
+<text x="408" y="688" class="t sm m" text-anchor="start">IELTS: summary, notes, table</text>
+<text x="668" y="688" class="t sm" text-anchor="start">найти в тексте</text>
+<text x="870" y="688" class="t sm no" text-anchor="start">не наше</text>
+<line class="line" x1="24" y1="696" x2="940" y2="696"/>
+<text x="30" y="715" class="t it b" text-anchor="start">[ … ]</text>
+<text x="132" y="715" class="t sm" text-anchor="start">Пропущенное предложение или абзац</text>
+<text x="408" y="715" class="t sm m" text-anchor="start">B2 ч.6 · C1 ч.7</text>
+<text x="668" y="715" class="t sm" text-anchor="start">вставить на место</text>
+<text x="870" y="715" class="t sm no" text-anchor="start">не наше</text>
+<line class="line" x1="24" y1="723" x2="940" y2="723"/>
+<text x="30" y="742" class="t it b" text-anchor="start">→ KEY</text>
+<text x="132" y="742" class="t sm" text-anchor="start">Перефразирование с ключевым словом</text>
+<text x="408" y="742" class="t sm m" text-anchor="start">B2 · C1 ч.4</text>
+<text x="668" y="742" class="t sm" text-anchor="start">перестроить фразу</text>
+<text x="870" y="742" class="t sm no" text-anchor="start">не наше</text>
+<line class="line" x1="24" y1="750" x2="940" y2="750"/>
+<rect class="band" x="954" y="80" width="312" height="671" rx="10"/>
+<text x="968" y="100" class="t ch" text-anchor="start">Что меняется от строки к строке</text>
+<text x="968" y="126" class="t sm"><tspan class="b">1. Откуда ответ</tspan><tspan class="m"> — это помощь:</tspan></text>
+<text x="968" y="144" class="t sm"><tspan class="b"></tspan><tspan class="m">рамка → подсказка у пропуска →</tspan></text>
+<text x="968" y="162" class="t sm"><tspan class="b"></tspan><tspan class="m">часть слова → голова.</tspan></text>
+<text x="968" y="180" class="t sm"><tspan class="b"></tspan><tspan class="m">Узнать легче, чем вспомнить</tspan></text>
+<text x="968" y="198" class="t sm"><tspan class="b"></tspan><tspan class="m">(Laufer и др., 2004).</tspan></text>
+<text x="968" y="216" class="t sm"><tspan class="b">2. Что делать с ответом</tspan><tspan class="m"> — это тип:</tspan></text>
+<text x="968" y="234" class="t sm"><tspan class="b"></tspan><tspan class="m">выбрать слово · изменить форму ·</tspan></text>
+<text x="968" y="252" class="t sm"><tspan class="b"></tspan><tspan class="m">образовать новое · выбрать из похожих.</tspan></text>
+<text x="968" y="270" class="t sm"><tspan class="b">3. Где подсказка на листе</tspan><tspan class="m"> — оформление:</tspan></text>
+<text x="968" y="288" class="t sm"><tspan class="b"></tspan><tspan class="m">рамка сверху или снизу, скобки у</tspan></text>
+<text x="968" y="306" class="t sm"><tspan class="b"></tspan><tspan class="m">пропуска, корень в конце строки.</tspan></text>
+<text x="968" y="324" class="t sm"><tspan class="b">За рамкой продукта:</tspan><tspan class="m"> другой канал</tspan></text>
+<text x="968" y="342" class="t sm"><tspan class="b"></tspan><tspan class="m">(звук, картинка, текст-источник)</tspan></text>
+<text x="968" y="360" class="t sm"><tspan class="b"></tspan><tspan class="m">и то, что крупнее слова.</tspan></text>
+<text x="968" y="394" class="t ch" text-anchor="start">Наша разводка</text>
+<text x="968" y="420" class="t sm"><tspan class="b">Клавиши типа:</tspan><tspan class="m"></tspan></text>
+<text x="968" y="438" class="t sm"><tspan class="b"></tspan><tspan class="m">go — слова ·  (go) — формы</tspan></text>
+<text x="968" y="456" class="t sm"><tspan class="b"></tspan><tspan class="m">a/b/c — выбор (план)</tspan></text>
+<text x="968" y="474" class="t sm"><tspan class="b"></tspan><tspan class="m">SUCCESS — словообразование (потом)</tspan></text>
+<text x="968" y="492" class="t sm"><tspan class="b">Шкала помощи своего типа:</tspan><tspan class="m"></tspan></text>
+<text x="968" y="510" class="t sm"><tspan class="b"></tspan><tspan class="m">слова: a b c → c a b → c a b + →</tspan></text>
+<text x="968" y="528" class="t sm"><tspan class="b"></tspan><tspan class="m">   h _ _ → ____</tspan></text>
+<text x="968" y="546" class="t sm"><tspan class="b"></tspan><tspan class="m">формы: (go) → go·run → go·run +</tspan></text>
+<text x="968" y="564" class="t sm"><tspan class="b"></tspan><tspan class="m">выбор: 2 → 3 → 4 варианта</tspan></text>
+<text x="968" y="582" class="t sm"><tspan class="b">×3</tspan><tspan class="m"> — три бегунка на этой шкале.</tspan></text>
+<text x="968" y="600" class="t sm"><tspan class="b">Детали у деления:</tspan><tspan class="m"> лишние слова,</tspan></text>
+<text x="968" y="618" class="t sm"><tspan class="b"></tspan><tspan class="m">вид букв (+ половина слова?).</tspan></text>
+<text x="968" y="636" class="t sm"><tspan class="b">Пульт страницы:</tspan><tspan class="m"> рамка сверху/снизу,</tspan></text>
+<text x="968" y="654" class="t sm"><tspan class="b"></tspan><tspan class="m">пример (0), ключ; корень в конце</tspan></text>
+<text x="968" y="672" class="t sm"><tspan class="b"></tspan><tspan class="m">строки — со словообразованием.</tspan></text>
+</svg>

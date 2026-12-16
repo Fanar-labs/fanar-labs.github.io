@@ -1,0 +1,14 @@
+/* obshchee.css — картинки стора в красках funclass.games (слово автора 2.12: «в стилистике Fun Classroom… в первую очередь в колористике»):
+   бумага сайта, доска в дубовой кромке, пробковая полка, тёмно-зелёные чернила, оранжевый маркер; заголовки — Bricolage Grotesque сайта
+   (шрифт и лицензия OFL — fonts/, взяты из funclass-games/site/fonts). */
+@font-face{font-family:'Bricolage Grotesque';font-weight:400 800;src:url(fonts/bricolage.woff2) format('woff2')}
+:root{--ink:#16322a;--d:#b8420a;--paper:#ffc845;--board:#f2f7f4;--oak:#1f4a40;--oak2:#163a32;--cork:#2a5a4e;--ok:#1f7a33}
+/* 2.12 автор: кадры — в палитру нового значка и плитки («sun»): жёлтый фон, рамки — тёмно-зелёная доска. Прежние (бумага, дуб, пробка) —
+   varianty/2026-12-02-kadry-bumaga/ */
+html,body{margin:0;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+  background:radial-gradient(120% 90% at 50% 0%,#ffd970 0%,var(--paper) 55%,#f5b935 100%)}
+.cap{font-family:'Bricolage Grotesque',system-ui,sans-serif;font-weight:800;letter-spacing:-.8px;line-height:1.06;color:var(--ink)}
+.cap em{font-style:normal;color:var(--d)}
+/* доска в дубовой кромке, как игровая доска сайта */
+.shot{box-shadow:0 0 0 9px var(--oak),0 0 0 10px var(--oak2),0 18px 36px rgba(90,55,0,.28)}

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Макет 25.09 — логика интерфейса</title>
+<!-- Макет предложения 25.09 (не рабочий код): главный пульт с типом задания и шкалой помощи, ×3 — три бегунка, пульт страницы с пресетом
+     печати. ?s=a — панель · ?s=b — панель с ×3 · ?s=c — пульт страницы. Кадры — dizajn/kadr.sh … maket-2026-09-25.html -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;color:#1d1c17}
+body{background:#dfe4d8}
+.scr{display:none}.scr.on{display:block}#a.on,#b.on{display:flex;justify-content:center}
+/* фактуры — те же, что в extension/panel.js */
+.linen{background:repeating-linear-gradient(0deg,rgba(90,70,40,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(90,70,40,.045) 0 1px,transparent 1px 3px),var(--linen)}
+.cheek{position:absolute;left:0;top:0;bottom:0;width:14px;z-index:5;background:linear-gradient(90deg,rgba(255,236,205,.18),transparent 30%,transparent 70%,rgba(0,0,0,.22)),var(--wood);box-shadow:inset -1px 0 0 rgba(0,0,0,.28),1px 0 3px rgba(0,0,0,.18)}
+/* панель */
+.panel{position:relative;width:400px;height:860px;display:flex;flex-direction:column;padding-left:14px}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid #d6cdb9;background:rgba(250,246,237,.82)}
+.logo{width:28px;height:28px;border-radius:7px;background:#2f6b8f;color:#fff;display:grid;place-items:center;font:700 15px/1 Georgia,serif}
+.ph b{flex:1;font-size:15px}.x{font-size:20px;color:#6b675c}
+.pb{flex:1;padding:12px 14px 10px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.inrow{display:flex;gap:8px}.inb{flex:1;height:32px;border:1px solid #dcd7ca;border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;font:600 13px/1 system-ui}
+.inb.on{background:#dff5d6;border-color:#5fbf4b;color:#1e5a14}
+.lbl{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.4px;text-transform:uppercase;color:#5a564c}.lbl a{text-transform:none;letter-spacing:0;color:#2f6b8f;text-decoration:underline;font-size:13px}
+.sheet{background:#fff;border:1px solid #dcd7ca;border-radius:8px;padding:10px 12px;font:15px/1.75 Helvetica,Arial,sans-serif;height:262px;overflow:hidden}
+.sheet h3{margin:0;font-size:16.5px}.sheet .ins{margin:0 0 6px;font-style:italic;color:#555;font-size:14px;line-height:1.35}
+.bank{border:1.5px solid #333;border-radius:3px;padding:3px 8px;display:flex;flex-wrap:wrap;gap:2px 12px;margin-bottom:6px;font-size:14.5px}
+.bank s{color:#888}.gap{background:#e3f4dc;border-bottom:2px solid #333;padding:0 3px;color:#1e5a14}.no{font-size:11px;color:#777}
+/* главный пульт: задание */
+.mod{background:linear-gradient(180deg,#e9efe2,#dde6d4);border:1px solid #c3cfb7;border-radius:11px;padding:8px 10px 10px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 1px 2px rgba(60,50,30,.08)}
+.mod h4{margin:0 0 7px;font:700 10.5px/1 system-ui;letter-spacing:1.4px;text-transform:uppercase;color:#5b7152;display:flex;justify-content:space-between;align-items:center}
+.mod h4 i{font-style:normal;font-weight:600;letter-spacing:.6px;color:#8a947f}
+.keys{display:flex;gap:7px}
+.hk{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:7px 4px 5px;border:1px solid #cbbfa7;border-radius:8px;background:linear-gradient(180deg,#fffdf7,#f1eadc);box-shadow:0 2px 0 #c9bca3,0 1px 0 #fff inset;font:600 11.5px/1.1 system-ui;color:#3b3a32}
+.hk.on{background:linear-gradient(180deg,#f3f8ee,#d9e8cd);border-color:#8fb27d;color:#2f4a26;transform:translateY(1px);box-shadow:0 1px 0 #8fb27d,0 1px 3px rgba(40,60,20,.12) inset}
+.hk .led{position:absolute;top:5px;left:5px;width:6px;height:6px;border-radius:50%;background:#cfc4ad}.hk.on .led{background:#46c233;box-shadow:0 0 6px 1px rgba(70,194,51,.7)}
+.hk.row{flex-direction:row;justify-content:flex-start;padding:8px 6px 8px 17px}.hk.row .led{top:50%;margin-top:-3px;left:7px}
+.hk.small{flex:none;padding:4px 7px 4px 15px;font-size:10.5px;box-shadow:0 1.5px 0 #c9bca3}.hk.small .led{width:5px;height:5px;left:5px;top:50%;margin-top:-2.5px}
+.hk.dis{opacity:.4}
+.glyph{font:12px/1 Helvetica,Arial,sans-serif;letter-spacing:.5px}.glyph.bx{border:1px solid #333;border-radius:3px;padding:2px 4px;font-size:10.5px}
+/* фейдер помощи */
+.fad{position:relative;height:74px;margin:0 6px}
+.track{position:absolute;left:14px;right:14px;top:18px;height:8px;border-radius:5px;background:linear-gradient(180deg,#b8ad96,#d8cfbc);box-shadow:inset 0 1px 2px rgba(0,0,0,.35)}
+.det{position:absolute;top:10px;width:1px;height:24px;background:#9d937d}
+.dl{position:absolute;top:40px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.dl .glyph{font-size:10.5px}.dl .glyph.bx{font-size:9.5px;padding:1px 3px}
+.cap{position:absolute;top:6px;width:28px;height:32px;margin-left:-14px;border-radius:5px;border:1px solid #9d8e70;
+ background:linear-gradient(180deg,#fffdf6,#e9e0cc);box-shadow:0 3px 5px rgba(60,40,15,.3),0 1px 0 #fff inset;display:grid;place-items:center}
+.cap:before{content:"";position:absolute;left:4px;right:4px;top:50%;height:2px;margin-top:-1px;background:#c46f4c}
+.cap .mt{position:relative;z-index:1;background:#fffdf6;border-radius:3px;padding:1px}
+.ends{display:flex;justify-content:space-between;font:600 10px/1 system-ui;color:#8a947f;letter-spacing:.5px;text-transform:uppercase;margin:0 4px}
+.det-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+/* лента */
+.pages{border-top:1px solid #d3d9c9;background:#e6eadf;padding:10px 12px 6px;display:flex;gap:10px;justify-content:center;position:relative}
+.pc{display:flex;flex-direction:column;align-items:center;gap:5px;font:600 11.5px/1 system-ui;color:#5a564c}
+.pg{width:100px;height:141px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);border-radius:2px;position:relative;overflow:hidden}
+.pc.hot .pg{outline:2.5px solid #5fbf4b;outline-offset:2px}.pc.hot{color:#1e5a14}
+.pc em{font-style:normal;font-weight:400;color:#9a9486}
+.arr{position:absolute;right:4px;top:60px;width:26px;height:44px;border-radius:8px;background:rgba(255,255,255,.92);box-shadow:0 1px 5px rgba(0,0,0,.2);display:grid;place-items:center;font-size:22px}
+.pf{padding:12px 16px;border-top:1px solid #dcd7ca;display:flex;align-items:center;gap:10px}
+.pf .cnt{flex:1;color:#5a564c}.pf .cnt b{color:#1d1c17}
+.split{display:flex}.act{background:#2f6b8f;color:#fff;border-radius:8px 0 0 8px;padding:9px 16px;font-weight:600}.act.m{border-radius:0 8px 8px 0;border-left:1px solid rgba(255,255,255,.4);padding:9px 12px}
+/* пульт страницы */
+.pv{width:1000px;height:700px;display:grid;grid-template-columns:1fr 300px;grid-template-rows:38px 1fr}
+.pvbar{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:0 12px 0 16px;background:#f7f2e7;border-bottom:1px solid #d6cfbf;font-weight:700}
+.pvmain{display:flex;flex-direction:column;align-items:center;padding:12px}
+.nav{display:flex;gap:10px;margin-bottom:10px}.nav .pg{width:44px;height:62px}
+.big{width:420px;height:594px;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.2);padding:40px 44px;font:12px/1.9 Helvetica,Arial,sans-serif;overflow:hidden}
+.big h3{margin:0;font-size:15px}.big .ins{margin:0 0 8px;font-style:italic;font-size:10px;color:#444}
+.dev{position:relative;padding:12px 12px 12px 26px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.tiles{display:flex;gap:8px}
+.tile{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 4px 7px;border:1px solid #cbbfa7;border-radius:9px;background:linear-gradient(180deg,#fffdf7,#f1eadc);box-shadow:0 2px 0 #c9bca3;font:600 12px/1.1 system-ui}
+.tile.on{background:linear-gradient(180deg,#f3f8ee,#d9e8cd);border-color:#8fb27d;color:#2f4a26;box-shadow:0 1px 0 #8fb27d,0 1px 3px rgba(40,60,20,.12) inset}
+.tile .led{position:absolute;top:6px;left:6px;width:6px;height:6px;border-radius:50%;background:#cfc4ad}.tile.on .led{background:#46c233;box-shadow:0 0 6px 1px rgba(70,194,51,.7)}
+.tile small{font-weight:400;font-size:10px;color:#6f6a5c}
+.params{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px 22px;margin-top:9px;padding-top:8px;border-top:1px dashed #b9c6ad}.params .pgrp:first-child{flex-basis:100%}
+.pgrp{display:flex;flex-direction:column;gap:4px;font:700 9.5px/1 system-ui;letter-spacing:1px;text-transform:uppercase;color:#7d8a72}
+.kn{width:38px;height:38px;border-radius:50%;border:1px solid #b5a88d;background:radial-gradient(circle at 36% 30%,#fffdf6 0,#efe7d6 55%,#d3c6ab 100%);box-shadow:0 3px 6px rgba(60,40,15,.25);position:relative;margin:0 auto}
+.kn:after{content:"";position:absolute;left:50%;top:4px;width:3px;height:11px;margin-left:-1.5px;border-radius:2px;background:#c46f4c}
+.kv{font:600 10.5px/1 system-ui;letter-spacing:0;text-transform:none;color:#3b3a32;text-align:center}
+.third{display:flex;flex-direction:column;gap:6px;padding:4px 2px 0;font:700 9.5px/1 system-ui;letter-spacing:1px;text-transform:uppercase;color:#8a8579}
+.third>span{display:flex;flex-wrap:wrap;gap:4px;align-items:center}.third .hk{text-transform:none;letter-spacing:0}
+.lock{font-size:9px}
+.note{position:fixed;left:0;right:0;bottom:0;background:#1d1c17;color:#fff;font-size:12px;padding:6px 10px;display:none}
+</style>
+<script>
+(function(){
+  function svgUrl(svg){return 'url("data:image/svg+xml,'+encodeURIComponent(svg)+'")';}
+  var wood=svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="28" height="1600"><filter id="g" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.5 0.007" numOctaves="3" seed="11"/><feColorMatrix values="0 0 0 0 0.22  0 0 0 0 0.12  0 0 0 0 0.04  0 0 0 -2.8 2"/></filter><rect width="100%" height="100%" fill="#b07d4e"/><rect width="100%" height="100%" filter="url(#g)" opacity=".95"/></svg>');
+  var linen=svgUrl('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="180"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0.36  0 0 0 0 0.29  0 0 0 0 0.19  0 0 0 0.46 -0.05"/></filter><rect width="100%" height="100%" fill="#efe7d6"/><rect width="100%" height="100%" filter="url(#n)"/></svg>');
+  document.documentElement.style.setProperty('--wood',wood); document.documentElement.style.setProperty('--linen',linen);
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <symbol id="m0" viewBox="0 0 15 13"><rect x="1" y="9" width="3.4" height="4" rx=".8" fill="currentColor"/><rect x="6" y="6" width="3.4" height="7" rx=".8" fill="currentColor" opacity=".28"/><rect x="11" y="3" width="3.4" height="10" rx=".8" fill="currentColor" opacity=".28"/></symbol>
+  <symbol id="m1" viewBox="0 0 15 13"><rect x="1" y="9" width="3.4" height="4" rx=".8" fill="currentColor"/><rect x="6" y="6" width="3.4" height="7" rx=".8" fill="currentColor"/><rect x="11" y="3" width="3.4" height="10" rx=".8" fill="currentColor" opacity=".28"/></symbol>
+  <symbol id="m2" viewBox="0 0 15 13"><rect x="1" y="9" width="3.4" height="4" rx=".8" fill="currentColor"/><rect x="6" y="6" width="3.4" height="7" rx=".8" fill="currentColor"/><rect x="11" y="3" width="3.4" height="10" rx=".8" fill="currentColor"/></symbol>
+  <!-- мини-страницы: строки текста разного размера и плотности -->
+  <symbol id="pStd" viewBox="0 0 40 56"><rect width="40" height="56" fill="#fff" stroke="#8a8579" stroke-width=".8"/><rect x="6" y="6" width="16" height="2.4" fill="#333"/><rect x="6" y="11" width="28" height="4" fill="none" stroke="#555" stroke-width=".6"/><g fill="#999"><rect x="6" y="19" width="28" height="1.4"/><rect x="6" y="23" width="26" height="1.4"/><rect x="6" y="27" width="28" height="1.4"/><rect x="6" y="31" width="22" height="1.4"/><rect x="6" y="35" width="27" height="1.4"/><rect x="6" y="39" width="20" height="1.4"/></g></symbol>
+  <symbol id="pBig" viewBox="0 0 40 56"><rect width="40" height="56" fill="#fff" stroke="#8a8579" stroke-width=".8"/><rect x="6" y="6" width="20" height="3.2" fill="#333"/><rect x="6" y="12" width="28" height="6" fill="none" stroke="#555" stroke-width=".7"/><g fill="#999"><rect x="6" y="23" width="28" height="2.2"/><rect x="6" y="31" width="25" height="2.2"/><rect x="6" y="39" width="28" height="2.2"/><rect x="6" y="47" width="18" height="2.2"/></g></symbol>
+  <symbol id="pCmp" viewBox="0 0 40 56"><rect width="40" height="56" fill="#fff" stroke="#8a8579" stroke-width=".8"/><rect x="6" y="5" width="14" height="2" fill="#333"/><rect x="6" y="9" width="28" height="3.2" fill="none" stroke="#555" stroke-width=".5"/><g fill="#999"><rect x="6" y="15" width="28" height="1"/><rect x="6" y="18" width="27" height="1"/><rect x="6" y="21" width="28" height="1"/><rect x="6" y="24" width="26" height="1"/><rect x="6" y="27" width="28" height="1"/><rect x="6" y="30" width="25" height="1"/><rect x="6" y="33" width="28" height="1"/><rect x="6" y="36" width="22" height="1"/><rect x="6" y="39" width="27" height="1"/></g></symbol>
+</defs></svg>
+
+<!-- A · главный пульт: тип задания и шкала помощи под листом -->
+<div class="scr" id="a"><div class="panel linen"><i class="cheek"></i>
+  <div class="ph"><div class="logo">F</div><b>Fill in the blanks</b><span class="x">×</span></div>
+  <div class="pb">
+    <div class="inrow"><span class="inb on">✎ Marker</span><span class="inb">◉ Photo</span><span class="inb">✦ Generate</span></div>
+    <div class="lbl"><span>Selected text · 33 words</span><a>Whole page</a></div>
+    <div class="sheet"><h3>My City Has Changed</h3><p class="ins">Fill in the gaps with the words from the box. There is one example.</p>
+      <div class="bank"><s>changed</s><span>buildings</span><span>bought</span><span>market</span><span>disappeared</span></div>
+      My city has <span class="no">(0)</span> <i style="color:#1e5a14">changed</i> a lot since I was a child. When I was young, people <span class="no">(1)</span> <span class="gap">bought</span> food at the <span class="no">(2)</span> <span class="gap">market</span>. Now there are modern <span class="no">(3)</span> <span class="gap">buildings</span> everywhere…</div>
+    <div class="mod">
+      <h4>What students do <i></i></h4>
+      <div class="keys"><span class="hk on row"><i class="led"></i>Words&nbsp;<span class="glyph" style="color:#6f6a5c">— pick the word</span></span><span class="hk row"><i class="led"></i>Forms&nbsp;<span class="glyph" style="color:#6f6a5c">— go → went</span></span></div>
+      <h4 style="margin-top:10px">Help <span class="hk small"><i class="led"></i>×3</span></h4>
+      <div class="ends"><span>more help</span><span>less help</span></div>
+      <div class="fad"><div class="track"></div>
+        <i class="det" style="left:14px"></i><i class="det" style="left:calc(14px + (100% - 28px)*.25)"></i><i class="det" style="left:50%"></i><i class="det" style="left:calc(14px + (100% - 28px)*.75)"></i><i class="det" style="left:calc(100% - 14px)"></i>
+        <span class="dl" style="left:14px"><span class="glyph bx">a b c</span></span><span class="dl" style="left:calc(14px + (100% - 28px)*.25)"><span class="glyph bx">c a b</span></span>
+        <span class="dl" style="left:50%"><span class="glyph bx">c a b +</span></span><span class="dl" style="left:calc(14px + (100% - 28px)*.75)"><span class="glyph">h _ _</span></span>
+        <span class="dl" style="left:calc(100% - 14px)"><span class="glyph">____</span></span>
+        <span class="cap" style="left:calc(14px + (100% - 28px)*.25)"></span>
+      </div>
+    </div>
+  </div>
+  <div class="pages"><div class="pc"><div class="pg"><svg width="100" height="141"><use href="#pStd"/></svg></div>Sheet</div><div class="pc"><div class="pg"><svg width="100" height="141"><use href="#pStd"/></svg></div>Key</div></div>
+  <div class="pf"><span class="cnt"><b>5</b> gaps</span><span class="split"><span class="act">PDF</span><span class="act m">▾</span></span></div>
+</div></div>
+
+<!-- B · ×3: три бегунка на одной шкале -->
+<div class="scr" id="b"><div class="panel linen"><i class="cheek"></i>
+  <div class="ph"><div class="logo">F</div><b>Fill in the blanks</b><span class="x">×</span></div>
+  <div class="pb">
+    <div class="inrow"><span class="inb on">✎ Marker</span><span class="inb">◉ Photo</span><span class="inb">✦ Generate</span></div>
+    <div class="lbl"><span>Selected text · 33 words</span><a>Whole page</a></div>
+    <div class="sheet"><h3>My City Has Changed</h3><p class="ins">Fill in the gaps with the words from the box. There is one example.</p>
+      <div class="bank"><s>changed</s><span>bought</span><span>buildings</span><span>disappeared</span><span>market</span></div>
+      My city has <span class="no">(0)</span> <i style="color:#1e5a14">changed</i> a lot since I was a child. When I was young, people <span class="no">(1)</span> <span class="gap">bought</span> food at the <span class="no">(2)</span> <span class="gap">market</span>. Now there are modern <span class="no">(3)</span> <span class="gap">buildings</span> everywhere…</div>
+    <div class="mod">
+      <h4>What students do</h4>
+      <div class="keys"><span class="hk on row"><i class="led"></i>Words&nbsp;<span class="glyph" style="color:#6f6a5c">— pick the word</span></span><span class="hk row"><i class="led"></i>Forms&nbsp;<span class="glyph" style="color:#6f6a5c">— go → went</span></span></div>
+      <h4 style="margin-top:10px">Help <span class="hk small on"><i class="led"></i>×3</span></h4>
+      <div class="ends"><span>more help</span><span>less help</span></div>
+      <div class="fad"><div class="track"></div>
+        <i class="det" style="left:14px"></i><i class="det" style="left:calc(14px + (100% - 28px)*.25)"></i><i class="det" style="left:50%"></i><i class="det" style="left:calc(14px + (100% - 28px)*.75)"></i><i class="det" style="left:calc(100% - 14px)"></i>
+        <span class="dl" style="left:14px"><span class="glyph bx">a b c</span></span><span class="dl" style="left:calc(14px + (100% - 28px)*.25)"><span class="glyph bx">c a b</span></span>
+        <span class="dl" style="left:50%"><span class="glyph bx">c a b +</span></span><span class="dl" style="left:calc(14px + (100% - 28px)*.75)"><span class="glyph">h _ _</span></span>
+        <span class="dl" style="left:calc(100% - 14px)"><span class="glyph">____</span></span>
+        <span class="cap" style="left:14px;color:#2f4a26"><svg class="mt" width="14" height="12"><use href="#m0"/></svg></span>
+        <span class="cap" style="left:50%;color:#2f4a26"><svg class="mt" width="14" height="12"><use href="#m1"/></svg></span>
+        <span class="cap" style="left:calc(100% - 14px);color:#2f4a26"><svg class="mt" width="14" height="12"><use href="#m2"/></svg></span>
+      </div>
+    </div>
+  </div>
+  <div class="pages" style="justify-content:flex-start">
+    <div class="pc hot"><div class="pg"><svg width="100" height="141"><use href="#pStd"/></svg></div><span><svg width="14" height="12" style="vertical-align:-1px"><use href="#m0"/></svg> Easy <em>△</em></span></div>
+    <div class="pc"><div class="pg"><svg width="100" height="141"><use href="#pStd"/></svg></div><span><svg width="14" height="12" style="vertical-align:-1px"><use href="#m1"/></svg> Medium <em>○</em></span></div>
+    <div class="pc"><div class="pg"><svg width="100" height="141"><use href="#pStd"/></svg></div><span><svg width="14" height="12" style="vertical-align:-1px"><use href="#m2"/></svg> Hard <em>□</em></span></div>
+    <span class="arr">›</span></div>
+  <div class="pf"><span class="cnt"><b>5</b> gaps · 3 sheets</span><span class="split"><span class="act">PDF</span><span class="act m">▾</span></span></div>
+</div></div>
+
+<!-- C · пульт страницы: главное — стиль печати; его параметры — вторым планом; редкое — мелко внизу -->
+<div class="scr" id="c"><div class="pv">
+  <div class="pvbar"><span>The sheet as it will print</span><span class="x">×</span></div>
+  <div class="pvmain"><div class="nav"><div class="pc hot"><div class="pg"><svg width="44" height="62"><use href="#pStd"/></svg></div>Sheet</div><div class="pc"><div class="pg"><svg width="44" height="62"><use href="#pStd"/></svg></div>Key</div></div>
+    <div class="big"><h3>My City Has Changed</h3><p class="ins">Fill in the gaps with the words from the box. There is one example.</p>
+      <div class="bank" style="font-size:11px"><s>changed</s><span>buildings</span><span>bought</span><span>market</span><span>disappeared</span></div>
+      My city has <span class="no">(0)</span> <u><i>changed</i></u> a lot since I was a child. When I was young, people <span class="no">(1)</span> ________ food at the <span class="no">(2)</span> ________. Now there are modern <span class="no">(3)</span> ________ everywhere, and the old houses have <span class="no">(4)</span> ________.</div></div>
+  <aside class="dev linen"><i class="cheek"></i>
+    <div class="mod" style="padding-bottom:11px"><h4>Print style <i>Standard</i></h4>
+      <div class="tiles">
+        <span class="tile on"><i class="led"></i><svg width="40" height="56"><use href="#pStd"/></svg>Standard<small>everyday</small></span>
+        <span class="tile"><i class="led"></i><svg width="40" height="56"><use href="#pBig"/></svg>Large<small>young · new</small></span>
+        <span class="tile"><i class="led"></i><svg width="40" height="56"><use href="#pCmp"/></svg>Compact<small>fewer pages</small></span>
+      </div>
+      <div class="params">
+        <div class="pgrp">Font<div class="keys" style="gap:4px"><span class="hk small on"><i class="led"></i>Sans</span><span class="hk small"><i class="led"></i>Serif</span><span class="hk small dis"><i class="led"></i>School <span class="lock">🔒</span></span></div></div>
+        <div class="pgrp">Size<div class="kn"></div><span class="kv">12.5 pt</span></div>
+        <div class="pgrp">Spacing<div class="kn" style="transform:rotate(-20deg)"></div><span class="kv">1.9</span></div>
+      </div>
+    </div>
+    <div class="mod"><h4>Layout</h4>
+      <div class="keys"><span class="hk on"><i class="led"></i>Box on top</span><span class="hk"><i class="led"></i>Box below</span><span class="hk on"><i class="led"></i>Example (0)</span></div>
+      <div class="keys" style="margin-top:6px"><span class="hk dis"><i class="led"></i>(go) after the gap</span><span class="hk dis"><i class="led"></i>GO at line end</span></div>
+    </div>
+    <div class="mod"><h4>Answer key</h4><div class="keys"><span class="hk on"><i class="led"></i>In text</span><span class="hk"><i class="led"></i>List</span><span class="hk"><i class="led"></i>None</span></div></div>
+    <div class="mod"><h4>Header</h4><div class="keys"><span class="hk row"><i class="led"></i>Name</span><span class="hk row"><i class="led"></i>Class</span><span class="hk row"><i class="led"></i>Date</span><span class="hk row"><i class="led"></i>Source</span></div></div>
+    <div class="third"><span>Level marks <span class="hk small on"><i class="led"></i>○□△ mixed</span><span class="hk small"><i class="led"></i>Mild · Spicy · Hot</span><span class="hk small"><i class="led"></i>None</span></span>
+      <span>Paper <span class="hk small on"><i class="led"></i>A4</span><span class="hk small"><i class="led"></i>Letter</span></span></div>
+  </aside>
+</div></div>
+
+<script>
+var s = (new URLSearchParams(location.search).get('s') || 'a');
+document.getElementById(s).classList.add('on');
+</script>
+</body>
+</html>

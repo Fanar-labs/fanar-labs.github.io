@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="Fill in the blanks: этапы панели">
+<style>
+.bg{fill:#fbf9f4}
+.t{fill:#1d1c17;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.h1{font-size:21px;font-weight:700}
+.sub{font-size:12.5px;fill:#5a564c}
+.ch{font-size:14.5px;font-weight:700}
+.it{font-size:13px}
+.sm{font-size:12px}
+.b{font-weight:700}
+.m{fill:#5a564c}
+.gr{fill:#9b968a}
+.g1{fill:#1d1c17}.g2{fill:#8a8579}.g3{fill:#cfc9bb}
+.ok{fill:#2e7d4f;font-weight:700}.no{fill:#9b968a}
+.col{fill:#ffffff;stroke:#dcd7ca}
+.in{fill:#e8f1f7;stroke:#9cc0d6}
+.wk{fill:#fff4cf;stroke:#d9b64a}
+.out{fill:#e3f1e5;stroke:#8fbf97}
+.star{stroke:#1d1c17;stroke-width:2}
+.req{fill:none;stroke:#b9b4a8}
+.later{fill:none;stroke:#b9b4a8;stroke-dasharray:5 4}
+.band{fill:#f1ede3;stroke:#dcd7ca}
+.grp{fill:#f1ede3}
+.line{stroke:#e6e1d5}
+.ar{stroke:#5a564c;stroke-width:2;fill:none}
+.arh{fill:#5a564c}
+@media (prefers-color-scheme:dark){
+.bg{fill:#1c1b18}.t{fill:#ece8df}.sub,.m{fill:#a8a396}.gr{fill:#77726a}
+.g1{fill:#ece8df}.g2{fill:#8f8a7e}.g3{fill:#45423b}.ok{fill:#7cc79a}.no{fill:#77726a}
+.col{fill:#24231f;stroke:#3a3832}.in{fill:#1f3340;stroke:#3f6a85}.wk{fill:#3a3218;stroke:#8a7430}.out{fill:#1f3524;stroke:#4f7f58}
+.star{stroke:#ece8df}.req,.later{stroke:#5a564c}.band,.grp{fill:#2a2925;stroke:#3a3832}.line{stroke:#33312c}
+.ar{stroke:#a8a396}.arh{fill:#a8a396}
+}
+</style>
+<rect class="bg" x="0" y="0" width="1200" height="600"/>
+<text x="30" y="40" class="t h1" text-anchor="start">Панель по этапам: видно только то, что уже имеет смысл</text>
+<text x="30" y="64" class="t sub" text-anchor="start">Этап открывается сам, когда прошлый что-то дал; будущее не висит выключенными кнопками. Главная кнопка одна — PDF, появляется с первым пропуском.</text>
+<text x="30" y="100" class="t ch" text-anchor="start">0 · Пусто</text>
+<rect class="col" x="30" y="112" width="270" height="400" rx="12"/>
+<rect class="band" x="30" y="112" width="270" height="36" rx="12"/>
+<text x="44" y="135" class="t sm b" text-anchor="start">F  маркер · фото · ✨ текст</text>
+<rect class="in" x="44" y="160" width="242" height="250" rx="8"/>
+<text x="54" y="184" class="t sm m" text-anchor="start">Закрась текст на странице —</text>
+<text x="54" y="204" class="t sm m" text-anchor="start">он появится здесь.</text>
+<text x="54" y="224" class="t sm m" text-anchor="start">Или вставь, или фото,</text>
+<text x="54" y="244" class="t sm m" text-anchor="start">или сгенерируй.</text>
+<rect class="later" x="44" y="462" width="242" height="34" rx="8"/>
+<text x="165" y="484" class="t sm gr" text-anchor="middle">кнопки выгрузки ещё нет</text>
+<path class="ar" d="M302 310 H314"/>
+<path class="arh" d="M313 304 L319 310 L313 316 Z"/>
+<text x="320" y="100" class="t ch" text-anchor="start">1 · Есть текст</text>
+<rect class="col" x="320" y="112" width="270" height="400" rx="12"/>
+<rect class="band" x="320" y="112" width="270" height="36" rx="12"/>
+<text x="334" y="135" class="t sm b" text-anchor="start">F  маркер · фото · ✨ текст</text>
+<rect class="wk" x="334" y="160" width="196" height="250" rx="8"/>
+<text x="344" y="184" class="t sm" text-anchor="start">Many new cafés have opened</text>
+<text x="344" y="204" class="t sm" text-anchor="start">in the old town…</text>
+<text x="344" y="224" class="t sm" text-anchor="start"></text>
+<text x="344" y="244" class="t sm m" text-anchor="start">«Кликни слово — спрячется»</text>
+<rect class="col" x="542" y="164" width="34" height="30" rx="6"/>
+<rect class="col" x="542" y="200" width="34" height="30" rx="6"/>
+<rect class="col" x="542" y="236" width="34" height="30" rx="6"/>
+<rect class="col" x="542" y="272" width="34" height="30" rx="6"/>
+<rect class="col" x="542" y="308" width="34" height="30" rx="6"/>
+<rect class="later" x="334" y="462" width="242" height="34" rx="8"/>
+<text x="455" y="484" class="t sm gr" text-anchor="middle">кнопки выгрузки ещё нет</text>
+<path class="ar" d="M592 310 H604"/>
+<path class="arh" d="M603 304 L609 310 L603 316 Z"/>
+<text x="610" y="100" class="t ch" text-anchor="start">2 · Есть пропуски</text>
+<rect class="col" x="610" y="112" width="270" height="400" rx="12"/>
+<rect class="band" x="610" y="112" width="270" height="36" rx="12"/>
+<text x="624" y="135" class="t sm b" text-anchor="start">F  маркер · фото · ✨ текст</text>
+<rect class="wk" x="624" y="160" width="196" height="250" rx="8"/>
+<text x="634" y="184" class="t sm" text-anchor="start">[ opened · become ]  ⤢</text>
+<text x="634" y="204" class="t sm" text-anchor="start">Many new cafés (1)____</text>
+<text x="634" y="224" class="t sm" text-anchor="start">in the old town…</text>
+<text x="634" y="244" class="t sm m" text-anchor="start">(клик по пропуску — вернуть)</text>
+<rect class="in" x="832" y="164" width="34" height="30" rx="6"/>
+<rect class="in" x="832" y="200" width="34" height="30" rx="6"/>
+<rect class="in" x="832" y="236" width="34" height="30" rx="6"/>
+<rect class="in" x="832" y="272" width="34" height="30" rx="6"/>
+<rect class="in" x="832" y="308" width="34" height="30" rx="6"/>
+<rect class="out star" x="624" y="462" width="242" height="34" rx="8"/>
+<text x="745" y="484" class="t it b" text-anchor="middle">3 пропуска   [ PDF ▾ ]</text>
+<path class="ar" d="M882 310 H894"/>
+<path class="arh" d="M893 304 L899 310 L893 316 Z"/>
+<text x="900" y="100" class="t ch" text-anchor="start">3 · Страница — по ⤢</text>
+<rect class="col" x="900" y="112" width="270" height="400" rx="12"/>
+<rect class="wk" x="914" y="126" width="90" height="128" rx="4"/>
+<text x="959" y="186" class="t sm m" text-anchor="middle">лист A4</text>
+<text x="959" y="204" class="t sm m" text-anchor="middle">целиком</text>
+<text x="1014" y="138" class="t sm" text-anchor="start">Бумага: A4 · Letter</text>
+<text x="1014" y="157" class="t sm" text-anchor="start">Шрифт и размер</text>
+<text x="1014" y="176" class="t sm" text-anchor="start">Шапка: Name · Date · Class</text>
+<text x="1014" y="195" class="t sm" text-anchor="start">Банк: сверху · снизу</text>
+<text x="1014" y="214" class="t sm" text-anchor="start">Ключ: отдельно</text>
+<text x="1014" y="233" class="t sm" text-anchor="start">2 копии на лист</text>
+<text x="1014" y="252" class="t sm" text-anchor="start">Варианты A / B</text>
+<text x="1014" y="271" class="t sm" text-anchor="start">Лёгкий · трудный</text>
+<text x="914" y="312" class="t sm b" text-anchor="start">Настройки листа — редкие:</text>
+<text x="914" y="331" class="t sm m" text-anchor="start">ставят раз и запоминаются.</text>
+<text x="914" y="350" class="t sm m" text-anchor="start">Меняешь — сразу видишь</text>
+<text x="914" y="369" class="t sm m" text-anchor="start">на большом листе.</text>
+<rect class="out star" x="914" y="462" width="242" height="34" rx="8"/>
+<text x="1035" y="484" class="t it b" text-anchor="middle">PDF ▾</text>
+<rect class="band" x="30" y="530" width="1140" height="52" rx="12"/>
+<text x="48" y="552" class="t sm" text-anchor="start">Правка текста (✎), варианты ступени, меню выгрузки (▾) и страница (⤢) — второй уровень: по запросу, рядом с тем, что меняют.</text>
+<text x="48" y="571" class="t sm m" text-anchor="start">Больше двух уровней не делаем (Nielsen, 2006): панель → то, что открыл из неё.</text>
+</svg>

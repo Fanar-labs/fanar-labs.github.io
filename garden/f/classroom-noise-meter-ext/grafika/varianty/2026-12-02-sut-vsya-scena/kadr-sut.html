@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- kadr-sut — суть шумомера: пополам — тихо и шумно (взгляд автора 2.12: «в фокусе должен быть наш шумомер»; потом — «найди 10 отличий…
+     не хватает контраста»). Поэтому: цветная рамка и метка у каждой половины, котята крупнее, шкала придвинута к картинке.
+     Сырые кадры syroe/5-tiho-ves-ekran.png и syroe/5-shumno-ves-ekran.png (1800×1800, 2×), из каждого две вырезки: картинка и шкала. 1280×800 -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><link rel="stylesheet" href="../../obshchee.css">
+<style>
+  body{width:1280px;height:800px;position:relative}
+  .cap{position:absolute;left:0;right:0;top:34px;text-align:center;font-size:50px}
+  .half{position:absolute;top:150px;width:580px;height:470px;border-radius:20px;background:#f2f7f4;box-sizing:border-box;border:7px solid}
+  .l{left:45px;border-color:#3a9742}.r{left:655px;border-color:#e8933a}
+  .tag{position:absolute;top:-24px;left:50%;transform:translateX(-50%);padding:8px 26px;border-radius:99px;font-size:28px;font-weight:800;color:#fff;white-space:nowrap}
+  .l .tag{background:#3a9742}.r .tag{background:#e8933a}
+  .box{position:absolute;overflow:hidden}
+  .box img{position:absolute;width:810px;height:810px}
+  /* картинка: исходник x 290…1450, y 380…1290 — в 0,45 */
+  .pic{left:10px;top:26px;width:522px;height:410px}.pic img{left:-130px;top:-171px}
+  /* шкала: исходник x 1738…1792, y 228…1572 — в 0,31 */
+  .bar{right:14px;top:30px;width:17px;height:417px}.bar img{width:558px;height:558px;left:-539px;top:-71px}
+  .lab{position:absolute;top:654px;width:580px;text-align:center;font-size:34px;font-weight:700}
+  .lab.l{color:#bfe8c8;border:0}.lab.r{color:#ffb36b;border:0}
+  .lab span{opacity:.75;font-weight:500;margin:0 10px}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+  <div class="cap">A quiet class <em>keeps the kittens asleep</em></div>
+  <div class="half l shot"><div class="tag">Quiet</div>
+    <div class="box pic"><img src="../../syroe/5-tiho-ves-ekran.png"></div><div class="box bar"><img src="syroe/5-tiho-ves-ekran.png"></div></div>
+  <div class="half r shot"><div class="tag">Too loud</div>
+    <div class="box pic"><img src="../../syroe/5-shumno-ves-ekran.png"></div><div class="box bar"><img src="syroe/5-shumno-ves-ekran.png"></div></div>
+  <div class="lab l">Stars keep coming</div>
+  <div class="lab r">The kittens wake up</div>
+</body></html>

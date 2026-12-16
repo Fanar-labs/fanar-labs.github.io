@@ -1,0 +1,8 @@
+/* v7.33 (02.12): How it works — one class, five steps with button names and a frame of the board each (canon 2.0, meeting 5, §1.2 p.3) */
+.how-lead{color:var(--muted);max-width:72ch;font-size:16.5px;margin:0}
+.how.how33{grid-template-columns:1fr;gap:22px;max-width:820px}
+.how.how33 li{gap:10px;padding:18px 18px 16px}
+.how.how33 h3{display:flex;align-items:center;gap:10px;margin:0;font:750 18px/1.25 var(--f-display)}
+.how.how33 h3 .n{flex:none}
+.how.how33 p{margin:0;font-size:15.5px;line-height:1.5;color:var(--muted)}
+.how.how33 img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 0 0 1px var(--line);background:#f4efe6}

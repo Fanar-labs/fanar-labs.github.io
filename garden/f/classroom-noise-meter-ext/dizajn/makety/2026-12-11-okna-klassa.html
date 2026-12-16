@@ -1,0 +1,69 @@
+<!doctype html><meta charset="utf-8"><title>Окна для класса — макет 11.12</title>
+<!-- ?a=k2|g35|g612 & w=quiet|partner|group & v=silence|voice|rules|end|almost · сцены — из sborka/, слова и рисунки голосов — здесь -->
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:100vw;height:100vh;overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--cap);display:grid;grid-template-rows:auto 1fr auto;padding:4vh 4vw 3.4vh}
+h1{position:relative;z-index:1;font-weight:800;line-height:1.14;letter-spacing:-.015em;text-align:center;font-size:8.2vw}
+h1.two{font-size:5.6vw;line-height:1.1}h1.two i{display:block}h1 i{font-style:normal;color:#cb5a00}
+h2{font-weight:600;text-align:center;font-size:3.3vw;line-height:1.15;margin-top:0}
+.mid{min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.mid .tbv{height:100%;aspect-ratio:16/9;max-width:100%}.mid .tbv svg{display:block;width:100%;height:100%}
+.mid .voice{height:96%}
+.low{display:flex;align-items:center;justify-content:space-between;gap:3vw;min-height:13vh}
+.badge{display:flex;align-items:center;gap:1.4vw;font-weight:800;font-size:4vw;line-height:1;white-space:nowrap}
+.badge svg{height:13vh;width:auto;display:block}
+.ten{display:flex;gap:.55vw;align-items:center}.ten span{font-size:3.6vw;line-height:1;color:#cdbf9f}.ten span.on{color:var(--on)}
+.time{font-weight:800;font-size:4vw;font-variant-numeric:tabular-nums;white-space:nowrap}
+.go{font:700 1.75vw/1 system-ui,-apple-system,sans-serif;padding:1.1vw 1.8vw;border:0;border-radius:.8vw;background:#cb5a00;color:#fff;white-space:nowrap}
+.ring{width:15vh;height:15vh}.ring text{font:800 52px system-ui;fill:var(--cap)}
+.center{justify-content:center}
+.teach{display:flex;gap:1vw;align-items:center;font-size:1.35vw;font-weight:500}.teach .go{font-size:1.35vw;padding:.8vw 1.3vw}.teach .ghost{background:#fffaf0;color:var(--cap)}
+</style>
+<body><script src="../../sborka/scenes/list.js"></script><script src="../../sborka/scenes/tbilisi.js"></script>
+<script>
+const q = new URLSearchParams(location.search), A = q.get('a') || 'g35', WK = q.get('w') || 'partner', V = q.get('v') || 'rules';
+const PIC = q.get('p') || { k2: 'kittens', g35: 'dragon', g612: 'city' }[A];
+const T = NM_TB[PIC], P = T.pal.light; document.body.style.setProperty('--bg', P.bg); document.body.style.setProperty('--cap', '#5b1f1a');
+document.head.append(Object.assign(document.createElement('style'), { textContent: NM_TB_CSS }));
+const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
+// слова: сколько ребёнок успевает за 5 секунд — K–2 до 5 слов, 3–5 до 8, 6–12 до 11
+const RULES = { kittens: ['Let the kittens sleep'], panda: ['Let the pandas sleep'], dragon: ['Get the gold.', 'Don’t wake the dragon!'], forest: ['Catch the fireflies.', 'Don’t wake the owl!'],
+  city: ['Put the city to sleep', '', 'Quiet turns the lights off.'], lighthouse: ['Put the ship to sleep', '', 'Quiet turns the lights off.'] };
+const SIL = { k2: 'Shh…', g35: 'Not a sound', g612: 'Silence' };
+const VOI = { quiet: 'Now whisper', partner: 'Now talk to your partner', group: 'Now talk at your table' };
+const LVL = { quiet: 'Whisper', partner: 'Partner voices', group: 'Table voices' };
+const END = { kittens: 'The kittens slept!', panda: 'The pandas slept!', dragon: 'All the gold is ours!', forest: 'We caught them all!', city: 'The city is asleep', lighthouse: 'The ship is asleep' };
+const SOME = { kittens: '7 stars!', panda: '7 new leaves!', dragon: '7 coins!', forest: '7 fireflies!', city: '7 of 10 lights out', lighthouse: '7 of 10 lights out' };
+const SYM = { kittens: '★', panda: '❦', dragon: '●', forest: '✦', city: '■', lighthouse: '■' }, ON = { kittens: '#e9a92c', panda: '#5f9e57', dragon: '#e2a021', forest: '#e2a021', city: '#3a4660', lighthouse: '#3a4660' };
+document.body.style.setProperty('--on', ON[PIC]);
+function scene(st, n) { const d = el('div', 'tbv s-' + PIC); d.innerHTML = T.draw(P, st, n, -1, null); return d; }
+// рисунок голоса: один с пальцем у губ · двое лицом к лицу · четверо за столом
+function head(x, y, r, skin, hair, dir, mouth) {
+  const E = '#2a1a14', dx = dir * r * .3; return `<g stroke="${E}" stroke-width="${r * .09}" stroke-linejoin="round" stroke-linecap="round">
+  <path d="M${x - r * 1.15} ${y + r * 2.1} Q${x - r * 1.1} ${y + r * 1.05} ${x} ${y + r * 1.05} Q${x + r * 1.1} ${y + r * 1.05} ${x + r * 1.15} ${y + r * 2.1} Z" fill="${hair[1]}"/>
+  <circle cx="${x}" cy="${y}" r="${r}" fill="${skin}"/><path d="M${x - r} ${y + r * .05} A${r} ${r} 0 0 1 ${x + r} ${y + r * .05} Q${x + r * .5} ${y - r * .55} ${x} ${y - r * .5} Q${x - r * .5} ${y - r * .55} ${x - r} ${y + r * .05} Z" fill="${hair[0]}"/>
+  <circle cx="${x + dx - r * .32}" cy="${y + r * .1}" r="${r * .07}" fill="${E}"/><circle cx="${x + dx + r * .32}" cy="${y + r * .1}" r="${r * .07}" fill="${E}"/>
+  ${mouth === 'o' ? `<ellipse cx="${x + dx}" cy="${y + r * .52}" rx="${r * .2}" ry="${r * .17}" fill="#7a2a24"/>` : `<path d="M${x + dx - r * .22} ${y + r * .5} Q${x + dx} ${y + r * .66} ${x + dx + r * .22} ${y + r * .5}" fill="none"/>`}</g>`;
+}
+const waves = (x, y, dir, n, s, col) => { let o = ''; for (let i = 0; i < n; i++) { const a = s * (1 + i * .75); o += `<path d="M${x + dir * a * .5} ${y - a * .8} Q${x + dir * a * 1.15} ${y} ${x + dir * a * .5} ${y + a * .8}" fill="none" stroke="${col}" stroke-width="${s * .22}" stroke-linecap="round"/>`; } return o; };
+const H1 = ['#6b3a22', '#3f7d5a'], H2 = ['#1f1714', '#c0442e'], H3 = ['#b8561f', '#2d6e73'], H4 = ['#3a2a20', '#eaa928'];
+const S1 = '#f1c9a2', S2 = '#a66f47', S3 = '#f6dcc0', S4 = '#7d4f31', W = '#cb5a00';
+const DRAW = {
+  quiet: `<svg viewBox="0 0 290 200">${head(84, 84, 50, S1, H1, 1, 'o')}${head(206, 84, 50, S4, H2, -1, '')}<g stroke="#2a1a14" stroke-width="4" stroke-linejoin="round"><path d="M116 106 Q130 98 139 108 Q142 128 126 138 Q113 134 116 106 Z" fill="${S1}"/></g>${waves(143, 110, 1, 1, 10, W)}</svg>`,
+  partner: `<svg viewBox="0 0 360 200">${head(84, 84, 50, S2, H2, 1, 'o')}${head(276, 84, 50, S3, H3, -1, '')}${waves(140, 110, 1, 2, 17, W)}</svg>`,
+  group: `<svg viewBox="0 0 440 220">${head(136, 64, 38, S1, H1, 1, 'o')}${head(304, 64, 38, S4, H2, -1, '')}<ellipse cx="220" cy="172" rx="196" ry="42" fill="#c9873f" stroke="#2a1a14" stroke-width="5"/>${head(52, 104, 38, S3, H3, 1, '')}${head(388, 104, 38, S2, H4, -1, 'o')}${waves(182, 86, 1, 2, 15, W)}</svg>` };
+const voice = cls => { const d = el('div', cls); d.innerHTML = DRAW[WK]; return d; };
+const ring = n => { const d = el('div', 'ring'); const c = 2 * Math.PI * 42; d.innerHTML = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fffaf0" stroke="#e2d5b8" stroke-width="10"/><circle cx="50" cy="50" r="42" fill="none" stroke="#cb5a00" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c * n / 5} ${c}" transform="rotate(-90 50 50)"/><text x="50" y="69" text-anchor="middle">${n}</text></svg>`; return d; };
+const ten = n => { const d = el('div', 'ten'); for (let i = 0; i < 10; i++) d.append(el('span', i < n ? 'on' : '', SYM[PIC])); return d; };
+const badge = () => { const d = el('div', 'badge'); d.innerHTML = DRAW[WK]; d.append(document.createTextNode(LVL[WK])); return d; };
+const top_ = el('div'), mid = el('div', 'mid'), low = el('div', 'low');
+if (V === 'silence') { top_.append(el('h1', '', SIL[A])); mid.append(scene('asleep', 0)); low.className = 'low center'; low.append(ring(4)); }
+if (V === 'voice') { top_.append(el('h1', WK === 'quiet' ? '' : 'two', VOI[WK])); mid.append(voice('voice')); mid.firstChild.innerHTML = DRAW[WK].replace('<svg', '<svg style="height:100%"'); low.className = 'low center'; low.append(ring(3)); }
+if (V === 'rules') { const r = RULES[PIC], h = el('h1', r[1] ? 'two' : ''); h.append(document.createTextNode(r[0])); if (r[1]) h.append(document.createTextNode(' '), el('i', '', r[1])); top_.append(h); if (r[2]) top_.append(el('h2', '', r[2]));
+  mid.append(scene('asleep', 0)); low.append(badge()); low.append(A === 'k2' ? ten(0) : el('div', 'time', '10 min')); low.append(el('button', 'go', 'Let’s go')); }
+if (V === 'end' || V === 'almost') { const full = V === 'end'; top_.append(el('h1', '', full ? END[PIC] : SOME[PIC])); mid.append(scene('asleep', full ? 10 : 7)); low.append(ten(full ? 10 : 7));
+  const t = el('div', 'teach'); t.append(el('span', '', 'Drop a marble in the class jar.'), el('button', 'go', 'Again'), el('button', 'go ghost', 'Close')); low.append(t); }
+document.body.append(top_, mid, low);
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

@@ -1,0 +1,4 @@
+/* v7.26 (02.12): a setting that does not change the game being made steps aside; the old word editor is gone */
+#hSet [hidden]{display:none!important}
+#bMine{display:none!important}
+.board .play.face .wordc span{display:block}

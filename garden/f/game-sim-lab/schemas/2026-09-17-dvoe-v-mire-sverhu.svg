@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b6b6b"/>
+    </marker>
+    <marker id="arrP" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#7A5BA6"/>
+    </marker>
+    <marker id="arrO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#C98A1E"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="780" fill="#FBF9F4"/>
+
+  <!-- Заголовок -->
+  <text x="40" y="50" font-size="26" font-weight="700" fill="#222">Соседи: двое в мире сверху</text>
+  <text x="40" y="80" font-size="15" fill="#555">Новая концепция (слово автора, 17.09): встреча не назначена — она лишь возможна. У каждого свой ум, тело и память.</text>
+
+  <!-- ЛЕВО: мир сверху -->
+  <text x="40" y="122" font-size="15" font-weight="700" fill="#4d6b3c" letter-spacing="1">МИР СВЕРХУ</text>
+  <rect x="40" y="135" width="540" height="440" rx="10" fill="#E6EFDB" stroke="#B9C7A8"/>
+
+  <!-- лес -->
+  <g fill="#7FA46F" opacity="0.9">
+    <circle cx="400" cy="182" r="22"/><circle cx="430" cy="165" r="20"/><circle cx="458" cy="195" r="22"/>
+    <circle cx="422" cy="212" r="18"/><circle cx="480" cy="168" r="17"/>
+    <circle cx="100" cy="478" r="20"/><circle cx="130" cy="500" r="22"/><circle cx="92" cy="515" r="17"/><circle cx="150" cy="468" r="16"/>
+  </g>
+  <!-- ручей -->
+  <path d="M300 136 C 280 220, 340 270, 302 340 S 240 470, 266 574" stroke="#5DA3D6" stroke-width="14" fill="none" stroke-linecap="round"/>
+  <!-- брод и место возможной встречи -->
+  <g fill="#CFC7B6" stroke="#9d9584" stroke-width="1">
+    <circle cx="288" cy="338" r="5"/><circle cx="303" cy="343" r="5"/><circle cx="318" cy="348" r="5"/>
+  </g>
+  <circle cx="303" cy="343" r="32" fill="none" stroke="#8E44AD" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="344" y="350" font-size="13" fill="#3d3d3d">брод</text>
+  <!-- родник -->
+  <circle cx="190" cy="318" r="13" fill="#5DA3D6" stroke="#3F7FB0"/>
+  <text x="165" y="350" font-size="13" fill="#3d3d3d">родник</text>
+  <!-- камни -->
+  <polygon points="175,418 192,411 202,425 184,433" fill="#B5B0A6"/>
+  <polygon points="206,432 220,428 226,442 210,446" fill="#B5B0A6"/>
+  <!-- ягоды -->
+  <g>
+    <circle cx="372" cy="505" r="9" fill="#6E9A5E"/><circle cx="372" cy="505" r="3.5" fill="#C0504D"/>
+    <circle cx="395" cy="520" r="9" fill="#6E9A5E"/><circle cx="395" cy="520" r="3.5" fill="#C0504D"/>
+    <circle cx="360" cy="530" r="9" fill="#6E9A5E"/><circle cx="360" cy="530" r="3.5" fill="#C0504D"/>
+  </g>
+  <text x="342" y="488" font-size="13" fill="#3d3d3d">ягоды</text>
+
+  <!-- житель А: обзор, тропа к роднику -->
+  <circle cx="130" cy="215" r="72" fill="#2F6FB5" fill-opacity="0.06" stroke="#2F6FB5" stroke-opacity="0.6" stroke-dasharray="4 5"/>
+  <path d="M137 228 Q 152 268 182 305" stroke="#2F6FB5" stroke-width="3" fill="none" stroke-dasharray="2 8" stroke-linecap="round"/>
+  <circle cx="130" cy="215" r="11" fill="#2F6FB5"/>
+  <text x="130" y="219.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">А</text>
+
+  <!-- житель Б: обзор, костёр и дым -->
+  <circle cx="490" cy="490" r="72" fill="#D9822B" fill-opacity="0.07" stroke="#D9822B" stroke-opacity="0.65" stroke-dasharray="4 5"/>
+  <path d="M452 498 C 442 482, 462 468, 450 452 S 462 428, 452 412" stroke="#9A9A9A" stroke-width="3" fill="none" opacity="0.75"/>
+  <polygon points="444,512 452,498 460,512" fill="#E07B39"/>
+  <circle cx="490" cy="490" r="11" fill="#D9822B"/>
+  <text x="490" y="494.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">Б</text>
+
+  <!-- легенда мира -->
+  <g font-size="13" fill="#3d3d3d">
+    <text x="40" y="602">• А и Б стартуют далеко друг от друга и не знают, что они не одни</text>
+    <text x="40" y="624">• пунктир вокруг — что каждый видит; слышит дальше</text>
+    <text x="40" y="646">• мир идёт сам: день и ночь, погода, ягоды растут и гниют</text>
+    <text x="40" y="668">• следы остаются: тропа, дым и пепел костра — о другом узнают раньше встречи</text>
+    <text x="40" y="690"><tspan fill="#8E44AD">• круг у брода</tspan> — здесь встреча возможна, но не назначена</text>
+  </g>
+
+  <!-- ПРАВО: житель изнутри -->
+  <text x="630" y="122" font-size="15" font-weight="700" fill="#444" letter-spacing="1">ОДИН ЖИТЕЛЬ ИЗНУТРИ · у каждого свой</text>
+
+  <rect x="630" y="138" width="150" height="58" rx="8" fill="#E6EFDB" stroke="#9FB58C"/>
+  <text x="705" y="163" font-size="15" font-weight="700" fill="#4d6b3c" text-anchor="middle">МИР</text>
+  <text x="705" y="184" font-size="12" fill="#4d6b3c" text-anchor="middle">идёт сам</text>
+
+  <rect x="830" y="138" width="320" height="58" rx="8" fill="#FFFFFF" stroke="#C4C4C4"/>
+  <text x="990" y="163" font-size="15" font-weight="700" fill="#333" text-anchor="middle">Что вижу и слышу сейчас</text>
+  <text x="990" y="184" font-size="12" fill="#666" text-anchor="middle">только своё окно, не весь мир</text>
+  <line x1="780" y1="167" x2="826" y2="167" stroke="#6b6b6b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- тело -->
+  <rect x="630" y="240" width="230" height="112" rx="10" fill="#EAF2FA" stroke="#2F6FB5" stroke-width="1.5"/>
+  <text x="645" y="266" font-size="15" font-weight="700" fill="#2F6FB5">ТЕЛО · каждый такт</text>
+  <g font-size="13" fill="#333">
+    <text x="645" y="290">идёт к цели, обходит камни,</text>
+    <text x="645" y="310">пьёт, ест, спит, когда надо</text>
+    <text x="645" y="334" fill="#666">простой код, без ИИ</text>
+  </g>
+  <path d="M990 196 L990 214 L745 214 L745 236" stroke="#6b6b6b" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+
+  <!-- ум -->
+  <rect x="930" y="240" width="220" height="112" rx="10" fill="#F3ECF8" stroke="#7A5BA6" stroke-width="1.5"/>
+  <text x="945" y="266" font-size="15" font-weight="700" fill="#7A5BA6">УМ · только по поводу</text>
+  <g font-size="13" fill="#333">
+    <text x="945" y="290">языковая модель, отвечает:</text>
+    <text x="945" y="310">мысль (никто не слышит),</text>
+    <text x="945" y="330">речь (слышат рядом), цель</text>
+  </g>
+  <line x1="862" y1="276" x2="926" y2="276" stroke="#6b6b6b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="895" y="268" font-size="11" fill="#555" text-anchor="middle">повод</text>
+  <line x1="926" y1="318" x2="864" y2="318" stroke="#6b6b6b" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="895" y="336" font-size="11" fill="#555" text-anchor="middle">цель</text>
+
+  <g font-size="13" fill="#444">
+    <text x="630" y="378">Повод думать: увидел новое, услышал звук, проголодался, дошёл.</text>
+    <text x="630" y="398">Тело тикает часто, ум думает редко — хода никто не ждёт.</text>
+  </g>
+
+  <!-- память -->
+  <text x="630" y="432" font-size="15" font-weight="700" fill="#7A5BA6">ПАМЯТЬ — модель сама не помнит, её строим</text>
+  <line x1="1132" y1="446" x2="1132" y2="357" stroke="#7A5BA6" stroke-width="2" marker-end="url(#arrP)"/>
+  <text transform="translate(1150,446) rotate(-90)" font-size="11" fill="#7A5BA6">перед мыслью</text>
+
+  <g font-size="13" fill="#333">
+    <rect x="630" y="446" width="480" height="40" rx="7" fill="#FFFFFF" stroke="#CDBBE0"/>
+    <text x="645" y="471"><tspan font-weight="700">Сейчас:</tspan> цель и несколько последних событий</text>
+    <rect x="630" y="492" width="480" height="40" rx="7" fill="#FFFFFF" stroke="#CDBBE0"/>
+    <text x="645" y="517"><tspan font-weight="700">Карта в голове:</tspan> где был, где вода и ягоды; остальное — туман</text>
+    <rect x="630" y="538" width="480" height="40" rx="7" fill="#FFFFFF" stroke="#CDBBE0"/>
+    <text x="645" y="563"><tspan font-weight="700">Кто для меня другой:</tspan> впечатление, которое может ошибаться</text>
+    <rect x="630" y="584" width="480" height="40" rx="7" fill="#FFFFFF" stroke="#CDBBE0"/>
+    <text x="645" y="609"><tspan font-weight="700">Дневник:</tspan> пишет сам, своими словами, только для себя</text>
+  </g>
+
+  <!-- сон -->
+  <rect x="630" y="648" width="480" height="46" rx="8" fill="#FFF6E6" stroke="#D9A441"/>
+  <text x="645" y="669" font-size="13" fill="#333"><tspan font-weight="700">СОН:</tspan> ночью перечитывает день и пишет в дневник 2–3 строки;</text>
+  <text x="645" y="687" font-size="13" fill="#333">мелочи забываются</text>
+  <line x1="870" y1="648" x2="870" y2="628" stroke="#C98A1E" stroke-width="2" marker-end="url(#arrO)"/>
+
+  <!-- низ: что переносим -->
+  <rect x="40" y="712" width="1120" height="52" rx="8" fill="#F1EEE6"/>
+  <text x="56" y="734" font-size="13" fill="#444"><tspan font-weight="700">Из прежних «Соседей»:</tspan> мысль не выходит наружу · сказанное можно сделать · последствие возвращается · мир не выбирает сторону</text>
+  <text x="56" y="754" font-size="13" fill="#444"><tspan font-weight="700">Из SwarmWorld:</tspan> следы остаются в мире — о другом можно узнать раньше, чем встретишь</text>
+</svg>

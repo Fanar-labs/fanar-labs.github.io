@@ -1,0 +1,4 @@
+/* v7.38 (02.12, canon meeting 5 §4: two or three bold places on the whole page): the «Why» headings keep their look without <b>;
+   «Last updated» under the questions, as on Privacy */
+.why li .wt38{font:750 16px/1.25 var(--f-display);color:inherit}
+.upd38{color:var(--muted);font-size:14px;margin:18px 0 0}

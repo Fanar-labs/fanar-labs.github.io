@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Камера маркера</title>
+<style>
+  /* страница — как на стенде stend/vkladki.html (тот же текст и вёрстка), чтобы кадры легли в ту же камеру, что и stranica@2x */
+  html,body{margin:0;background:#fff}
+  .page{width:1040px;font:17px/1.65 Georgia,serif;color:#222;background:#fff}
+  .site{display:flex;align-items:center;gap:14px;padding:12px 28px;border-bottom:1px solid #e3e3e3;font:600 14px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:#0b3b6f}
+  .site i{font-style:normal;font-weight:400;color:#777}
+  article{max-width:680px;margin:28px auto;padding:0 24px}
+  article h1{font:700 32px/1.2 Georgia,serif;margin:0 0 6px}
+  article .by{font:13px/1 -apple-system,sans-serif;color:#888;margin-bottom:22px}
+  #fib-panel-host{display:none!important}   /* встроенная панель ранних версий — не в кадре: снимаем только страницу */
+</style>
+<script>
+/* Маркер любой версии на странице: ?b=<папка проекта> (dist/unpacked-0.5.1-dev, variants/2026-09-24-dva-zadaniya) · без b — расширения нет
+   (версия 1: обычное выделение браузера). &mode=inpage — ранний маркер со встроенной панелью (24.09: core.js + panel.js + content.js, FIB.toggle) ·
+   &mode=port — маркер боковой панели: подставной порт, как stend/marker-test.html ({type:'marker', on, empty}). Снимает marker-kamera.mjs. */
+(function () {
+  var q = new URLSearchParams(location.search), b = q.get('b'), mode = q.get('mode') || 'port';
+  window.__ready = false;
+  if (!b) return;
+  var base = '../../' + b.replace(/\/?$/, '/');
+  if (mode === 'inpage') {
+    window.FIB_STEND = true;
+    ['formy.js', 'core.js', 'export.js', 'pdfout.js', 'qr.js', 'panel.js', 'content.js'].forEach(function (f) {
+      document.write('<script src="' + base + f + '" onerror="this.remove()"><\/script>');
+    });
+  } else {
+    var ls = [], store = {};
+    window.chrome = { runtime: { onConnect: { addListener: function (f) { ls.push(f); } }, getURL: function (p) { return base + p; },
+      sendMessage: function () {}, onMessage: { addListener: function () {} } },
+      storage: { local: { get: function (k, cb) { cb && cb({}); }, set: function (o, cb) { Object.assign(store, o); cb && cb(); } },
+        session: { get: function (k, cb) { cb && cb({}); }, set: function (o, cb) { cb && cb(); } } } };
+    window.__connect = function () {
+      var inbox = [], port = { name: 'fib', postMessage: function (m) { (window.__msgs = window.__msgs || []).push(m); },
+        onMessage: { addListener: function (f) { inbox.push(f); } }, onDisconnect: { addListener: function () {} }, disconnect: function () {} };
+      ls.forEach(function (f) { f(port); });
+      inbox.forEach(function (f) { f({ type: 'marker', on: true, empty: q.get('empty') !== '0' }); });
+    };
+    document.write('<script src="' + base + 'content.js"><\/script>');
+  }
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="page">
+  <div class="site">LearnEnglish Daily <i>· Reading · A2</i></div>
+  <article>
+    <h1>My City Has Changed</h1>
+    <div class="by">A short text for A2 learners</div>
+    <p>My city has changed a lot since I was a child. When I was young, people bought food at the market.</p>
+    <p>Now there are modern buildings everywhere, and the old houses have disappeared. The streets are busier and the air is not as clean as it used to be.</p>
+    <p>However, some things are better. There is a new park near my house, and the buses are faster than before.</p>
+  </article>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), mode = q.get('mode') || 'port';
+  try {
+    if (q.get('b') && mode === 'inpage' && window.FIB && FIB.toggle) FIB.toggle();
+    if (q.get('b') && mode === 'port' && window.__connect) window.__connect();
+  } catch (e) { window.__err = String(e); }
+  setTimeout(function () { window.__ready = true; }, 400);
+})();
+</script>
+</body>
+</html>

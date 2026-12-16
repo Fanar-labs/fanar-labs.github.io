@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Who goes first? · a threshold experiment</title>
+<!-- Проба мастерской Fanar Labs, 16.12.2026. v2 эксперимента «кто первым» (v1 — 2026-12-16-kto-tancuet-pervym.html, голые числа
+     на кругах; слово автора: «обычный человек увидит эти две карточки и мало что поймёт»). Пороговая модель Грановеттера (1978)
+     в шести историях из жизни: аэропорт · вечеринка · концерт · офис · чат класса · видеозвонок. Числа во всех историях одни:
+     группа A — по одному с каждым числом 0…9, группа B — ноль, пять двоек, четыре тройки (единицы нет).
+     Правило рамки (../2026-12-16-ramka-eksperimentov.md): первый экран понятен без темы — ситуация, правило словами ситуации до
+     участия, числа у людей.
+     Social Board: вариант = история. Первая история выпадает случайно (или ?s=<история>), в счёт идёт только первая попытка;
+     так видно, меняет ли история ответ. Ответы хранятся в этом браузере, ничего не отправляется. Заглушек нет (слово автора).
+     ?sb=reset сбрасывает ответы при каждой смене истории — режим только для проверки. -->
+<style>
+:root{--paper:#F7F4EE;--ink:#14110E;--mute:#6B635A;--accent:#D93A00;--hair:#DBD4C7;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--floor:#EFE8DA}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.bench{font:12.5px/1.35 system-ui,sans-serif;background:#FFF6C8;border-bottom:2px dashed #B08A00;color:#3D3214;padding:7px 16px}
+.bench a{color:#3D3214}
+main{width:min(760px,100% - 28px);margin:0 auto;padding:clamp(22px,5vw,48px) 0 60px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);display:inline-block;padding:7px 10px 6px}
+h1{font-size:clamp(32px,6.6vw,52px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 10px;font-weight:800}
+.zadacha{font-size:clamp(17px,3.2vw,20px);font-weight:600;margin:0 0 14px;max-width:640px}
+h2{font:600 11px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin:34px 0 12px;padding-top:12px;border-top:2px solid var(--ink)}
+p{margin:0 0 .8em}
+
+/* ── как читать пузырь ── */
+.legenda{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0 0 18px}
+.legenda p{flex-basis:100%;margin:0;font-size:15.5px}
+.primer{display:flex;align-items:flex-end;gap:10px;font-size:15.5px}
+.primer>span:last-child{padding-bottom:4px}
+
+/* ── группы ── */
+.zal{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grp{border:2px solid var(--ink);background:#fff;padding:10px 12px 12px;box-shadow:6px 6px 0 var(--ink);min-width:0}
+.grp h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.grp h3 span{font:600 12px/1 var(--mono);color:var(--mute);white-space:nowrap}
+.metka{display:block;font:600 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.polosa{background:var(--floor);border-radius:8px 8px 0 0;border-bottom:2px dashed var(--hair);padding:7px 8px 5px}
+.ryad{display:flex;flex-wrap:wrap;align-items:flex-end;gap:2px 5px;margin-top:5px;min-height:42px}
+.ryad:empty::before{content:"nobody yet";font:italic 13px/42px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--mute)}
+.sdelal{display:grid;justify-items:center;gap:2px;font:700 10px/1 var(--mono);color:var(--accent);animation:vhod .35s ease-out}
+.sdelal svg{width:13px;height:24px;fill:var(--accent)}
+@keyframes vhod{from{opacity:0;transform:translateY(10px)}}
+.mesta{background:var(--floor);border-radius:0 0 8px 8px;padding:7px 8px 10px}
+.setka{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 4px;margin-top:6px}
+.pass{display:grid;justify-items:center;gap:6px;padding:2px 0;border:0;background:none;min-width:0;border-radius:8px}
+.puz{position:relative;font:700 clamp(13px,3vw,15px)/1 var(--mono);background:#fff;border:2px solid var(--ink);border-radius:8px;padding:4px 0 3px;min-width:30px;text-align:center}
+.puz::after{content:"";position:absolute;left:50%;bottom:-7px;margin-left:-5px;border:5px solid transparent;border-top-color:var(--ink);border-bottom:0}
+.pass svg{width:17px;height:30px;fill:var(--ink);transition:opacity .3s}
+.pass.ushel svg{opacity:.15}
+.pass.ushel .puz{opacity:.35}
+button.pass:hover:not(:disabled) .puz{background:#FFE3D6}
+button.pass:disabled{cursor:default}
+button.pass[aria-pressed=true] .puz{background:var(--accent);border-color:var(--accent);color:#fff}
+
+.vopros{font-size:18px;font-weight:750;margin:20px 0 8px}
+.seg,.istorii{display:flex;flex-wrap:wrap;gap:8px}
+.seg button,.istorii button{border:2px solid var(--ink);background:var(--paper);padding:8px 14px;font-size:15px;font-weight:650;line-height:1.25}
+.seg button:hover:not(:disabled),.istorii button:hover{background:#fff}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.seg button:disabled:not([aria-pressed=true]){opacity:.5;cursor:default}
+.takt{font:600 12px/1.5 var(--mono);color:var(--mute);margin:12px 0 0;min-height:1.5em}
+.ishod{margin:12px 0 0;font-size:15.5px;padding:10px 12px;background:#fff;border:2px dashed var(--ink)}
+.ishod b{font-weight:750}
+
+/* ── правило ── */
+.pravila{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;gap:6px}
+.pravila li{counter-increment:p;display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:baseline}
+.pravila li::before{content:counter(p);font:700 12px/22px var(--mono);text-align:center;border:2px solid var(--ink);border-radius:50%;width:24px;height:24px}
+.cep{display:grid;gap:10px;margin:14px 0 10px}
+.cep div{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:700 14px/1 var(--mono)}
+.cep b{font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;min-width:84px;color:var(--mute)}
+.cep i{font-style:normal;border:2px solid var(--ink);border-radius:50%;width:28px;height:28px;display:grid;place-items:center;background:#fff}
+.cep i.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.cep s{text-decoration:none;color:var(--mute)}
+.cep .dyra{border:2px dashed var(--accent);color:var(--accent);border-radius:50%;width:28px;height:28px;display:grid;place-items:center}
+.cep small{font:600 12px/1.3 var(--mono);color:var(--accent);margin-left:4px}
+.ist{font-size:14px;color:var(--mute)}
+.ist a,.dalshe a{color:var(--ink)}
+.dalshe{margin:0;padding-left:18px}
+.chestno{color:var(--mute);font-size:13.5px;margin-top:10px}
+.zanovo{border:2px solid var(--ink);background:var(--accent);color:#fff;font-weight:750;padding:9px 16px;box-shadow:3px 3px 0 var(--ink);margin-top:14px}
+.zanovo:hover{background:var(--ink)}
+.board{--sb-line:var(--ink);--sb-radius:0;--sb-bg:#fff;--sb-accent:var(--accent);--sb-mute:var(--mute);--sb-mono:var(--mono);--sb-track:#ece6da}
+.board .sb{border-width:2px;margin-top:12px}
+@media(max-width:560px){.zal{gap:8px}.grp{padding:8px 6px 8px;box-shadow:3px 3px 0 var(--ink)}.grp h3{font-size:14.5px;flex-wrap:wrap;gap:2px 6px}.grp h3 span{font-size:10.5px}.polosa,.mesta{padding:6px 4px}.setka{gap:5px 1px}.puz{min-width:22px;font-size:12px;padding:3px 0 2px;border-radius:6px}.puz::after{bottom:-6px;border-width:4px;margin-left:-4px}.pass{gap:5px}.pass svg{width:12px;height:22px}.sdelal svg{width:10px;height:19px}.ryad{gap:2px 3px;min-height:34px}.ryad:empty::before{line-height:34px}.metka{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.sdelal{animation:none}}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div class="bench" lang="ru">Проба мастерской 16.12 · модель Грановеттера: одно правило, шесть историй · не выложено · первые ответы хранятся только в этом браузере · истории: <a href="?s=gate">аэропорт</a> · <a href="?s=dance">вечеринка</a> · <a href="?s=ovation">концерт</a> · <a href="?s=office">офис</a> · <a href="?s=chat">чат класса</a> · <a href="?s=camera">видеозвонок</a> · <a href="2026-12-16-kto-tancuet-pervym.html">v1</a> · <a href="2026-12-16-v-ochered.html">v3 — ты сам пассажир, без цифр</a></div>
+<main>
+<span class="kicker">Workshop · Fanar Labs</span>
+<h1 id="h1"></h1>
+<p class="zadacha" id="zadacha"></p>
+<div class="legenda" id="legenda"></div>
+
+<section class="zal" id="zal" aria-label="Two groups">
+ <div class="grp"><h3><b id="imyaA"></b><span id="schetA"></span></h3>
+  <div class="polosa"><span class="metka" data-m="done"></span><div class="ryad" id="ryadA"></div></div>
+  <div class="mesta"><span class="metka" data-m="wait"></span><div class="setka" id="setkaA"></div></div></div>
+ <div class="grp"><h3><b id="imyaB"></b><span id="schetB"></span></h3>
+  <div class="polosa"><span class="metka" data-m="done"></span><div class="ryad" id="ryadB"></div></div>
+  <div class="mesta"><span class="metka" data-m="wait"></span><div class="setka" id="setkaB"></div></div></div>
+</section>
+
+<p class="vopros" id="vopros1"></p>
+<div class="seg" id="vybor1" role="group" aria-labelledby="vopros1">
+ <button type="button" data-k="a" aria-pressed="false"></button>
+ <button type="button" data-k="b" aria-pressed="false"></button>
+ <button type="button" data-k="both" aria-pressed="false">Both</button>
+ <button type="button" data-k="neither" aria-pressed="false">Neither</button>
+</div>
+<p class="takt" id="takt1" aria-live="polite"></p>
+<p class="ishod" id="ishod1" hidden></p>
+<div class="board" id="board1"></div>
+
+<div id="posle" hidden>
+ <h2>One nudge</h2>
+ <p id="nudge"></p>
+ <div class="grp" style="max-width:380px"><h3><b id="imyaN"></b><span id="schetN"></span></h3>
+  <div class="polosa"><span class="metka" data-m="done"></span><div class="ryad" id="ryadN"></div></div>
+  <div class="mesta"><span class="metka" data-m="wait"></span><div class="setka" id="setkaN" role="group" aria-label="Pick one person to ask"></div></div></div>
+ <p class="takt" id="takt2" aria-live="polite"></p>
+ <p class="ishod" id="ishod2" hidden></p>
+ <div class="board" id="board2"></div>
+
+ <div id="pravilo" hidden>
+  <h2>How the rule works</h2>
+  <ol class="pravila" id="pravila"></ol>
+  <div class="cep" id="cep"></div>
+  <p id="obyasn"></p>
+  <p id="sred"></p>
+
+  <h2>Same rule, other stories</h2>
+  <p>Every story has the same numbers: one of each from 0 to 9 in group A, mostly 2s and 3s in group B. Only your first answer counts, so these are free to play.</p>
+  <div class="istorii" id="istorii"></div>
+
+  <h2>Where this comes from</h2>
+  <p class="ist">Mark Granovetter, <a href="https://doi.org/10.1086/226707">“Threshold Models of Collective Behavior”</a>, American Journal of Sociology, 1978. His example is a crowd of 100 people deciding whether to riot, with numbers from 0 to 99. Change the person with 1 into a 2, and only one person riots.</p>
+  <p class="ist">I first built this rule as a small game for game makers, in October 2026. <a href="/game-sim-lab/igrushki/who-dances-first/v3/index.html">Who Dances First</a> has three more evenings and a hundred random parties.</p>
+
+  <h2>Try next</h2>
+  <ul class="dalshe">
+   <li><a href="2026-12-15-byudzhet-vnimaniya.html">Attention budget</a>: two edits to one airport screen, and how people chose after each.</li>
+  </ul>
+  <p class="chestno">Your first answer and your first nudge count, in the story you got first. They are kept in this browser only. Nothing is sent.</p>
+  <button type="button" class="zanovo" id="zanovo">Start over</button>
+ </div>
+</div>
+</main>
+
+<script src="social-board/social-board.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+/* числа одни во всех историях: A — по одному с каждым числом 0…9, B — смелее в среднем, но без единицы. Порядок перемешан. */
+const A=[3,7,0,5,9,1,6,2,8,4], B=[2,3,2,0,3,2,3,2,2,3];
+const SHAG_MS=matchMedia('(prefers-reduced-motion: reduce)').matches?350:650;
+const mn=(n,one,many)=>n===1?one:many;
+const S={
+ gate:{tab:'Airport',h1:'Which gate lines up?',
+  zadacha:'Boarding has started at two gates, ten passengers at each. Nobody wants to stand in line alone, so each passenger waits until enough people are in line.',
+  say:n=>n?`“I’ll get up when ${n} ${mn(n,'person is','people are')} in line.”`:'“I’ll get up first.”',
+  g:['Gate A','Gate B'],kto:'passenger',ktoMn:'passengers',done:'In line',wait:'Seated',sost:'in line',go:'get in line',go1:'gets in line',v:'at',
+  q:'At which gate does everyone end up in line?',odin:'one passenger stands in line alone',kogo:'The gate agent'},
+ dance:{tab:'Party',h1:'Which party dances?',
+  zadacha:'Two parties, ten guests at each. Nobody wants to dance alone, so each guest waits until enough people are dancing.',
+  say:n=>n?`“I’ll dance when ${n} ${mn(n,'person is','people are')} dancing.”`:'“I’ll dance first.”',
+  g:['Party A','Party B'],kto:'guest',ktoMn:'guests',done:'Dance floor',wait:'By the wall',sost:'dancing',go:'start dancing',go1:'starts dancing',v:'at',
+  q:'At which party does everyone end up dancing?',odin:'one guest dances alone',kogo:'The host'},
+ ovation:{tab:'Concert',h1:'Which row stands up?',
+  zadacha:'The concert is over. Two rows, ten people in each. Nobody wants to stand and clap alone, so each person waits until enough people are standing.',
+  say:n=>n?`“I’ll stand when ${n} ${mn(n,'person is','people are')} standing.”`:'“I’ll stand first.”',
+  g:['Row A','Row B'],kto:'person',ktoMn:'people',done:'Standing',wait:'Seated',sost:'standing',go:'stand up',go1:'stands up',v:'in',
+  q:'In which row does everyone end up standing?',odin:'one person stands and claps alone',kogo:'A friend in the row'},
+ office:{tab:'Office',h1:'Which office goes home on time?',
+  zadacha:'It is 6 pm in two offices, ten people at each. Nobody wants to be the first to leave, so each person waits until enough people have gone home.',
+  say:n=>n?`“I’ll leave when ${n} ${mn(n,'person has','people have')} left.”`:'“I’ll leave first.”',
+  g:['Office A','Office B'],kto:'person',ktoMn:'people',done:'Gone home',wait:'At their desks',sost:'gone home',go:'go home',go1:'goes home',v:'in',
+  q:'In which office does everyone go home?',odin:'one person goes home and nine stay',kogo:'The manager'},
+ chat:{tab:'Class chat',h1:'Which class moves to the new chat?',
+  zadacha:'Two classes of ten students are asked to move their group chat to a new app. Nobody wants to sit in an empty chat, so each student waits until enough classmates have joined.',
+  say:n=>n?`“I’ll join when ${n} ${mn(n,'classmate is','classmates are')} there.”`:'“I’ll join first.”',
+  g:['Class A','Class B'],kto:'student',ktoMn:'students',done:'New chat',wait:'Old chat',sost:'in the new chat',go:'join',go1:'joins',v:'in',
+  q:'Which class ends up all in the new chat?',odin:'one student sits in the new chat alone',kogo:'The teacher'},
+ camera:{tab:'Video call',h1:'Which call turns cameras on?',
+  zadacha:'Two video calls, ten people in each, all cameras off. Nobody wants to be the only face on screen, so each person waits until enough cameras are on.',
+  say:n=>n?`“I’ll turn mine on when ${n} ${mn(n,'camera is','cameras are')} on.”`:'“I’ll turn mine on first.”',
+  g:['Call A','Call B'],kto:'person',ktoMn:'people',done:'Camera on',wait:'Camera off',sost:'cameras on',go:'turn their camera on',go1:'turns their camera on',v:'in',
+  q:'In which call do all cameras end up on?',odin:'one camera is on and nine stay off',kogo:'The host'}
+};
+const IDS=Object.keys(S),TABS=Object.fromEntries(IDS.map(x=>[x,S[x].tab]));
+const CHEL='<svg viewBox="0 0 18 32" aria-hidden="true"><circle cx="9" cy="5.5" r="4.3"/><path d="M3.5 31V17a5.5 5.5 0 0 1 11 0v14z"/></svg>';
+const TXT={others:'Others · first tries in this story',screen:'Story: ',none:'No first tries from other people in this story yet.'};
+
+const q=new URLSearchParams(location.search);
+let id=IDS.includes(q.get('s'))?q.get('s'):IDS[Math.floor(Math.random()*IDS.length)];
+let s=S[id],board1,board2,t0=null,t2=null,otvecheno=false,podtolknuto=false,taimer=null;
+
+/* правило Грановеттера, шаг за шагом: на каждом шаге идут все, чьё число уже набрано */
+function shagi(need){
+ const on=need.map(()=>false),out=[];let n=0;
+ for(;;){const poshli=[];need.forEach((x,i)=>{if(!on[i]&&x<=n)poshli.push(i)});if(!poshli.length)break;poshli.forEach(i=>on[i]=true);n+=poshli.length;out.push(poshli)}
+ return out;
+}
+const kto=x=>`${s.kto[0].toUpperCase()+s.kto.slice(1)} who ${x?`waits for ${x}`:'goes first'}`;
+function setka(el,need,knopki){
+ el.innerHTML=need.map((x,i)=>knopki
+  ?`<button type="button" class="pass" data-i="${i}" aria-pressed="false"${x===0?' disabled':''} aria-label="${kto(x)}"><span class="puz">${x}</span>${CHEL}</button>`
+  :`<span class="pass" role="img" aria-label="${kto(x)}"><span class="puz">${x}</span>${CHEL}</span>`).join('');
+}
+function poshli(z,idx){idx.forEach(i=>{
+ z.setka.children[i].classList.add('ushel');
+ const f=document.createElement('span');f.className='sdelal';f.innerHTML=CHEL+`<span>${z.need[i]}</span>`;z.ryad.append(f);
+})}
+/* показать группы шаг за шагом; done — когда все остановились */
+function igrat(gruppy,podpis,done){
+ const plan=gruppy.map(z=>({...z,sh:shagi(z.need),n:0}));let k=0;
+ clearInterval(taimer);
+ taimer=setInterval(()=>{
+  let ktoto=false;
+  plan.forEach(z=>{if(k<z.sh.length){poshli(z,z.sh[k]);z.n+=z.sh[k].length;ktoto=true}z.schet.textContent=`${z.n} of ${z.need.length} ${s.sost}`});
+  k++;
+  if(ktoto)podpis.textContent=`Step ${k} · `+plan.map(z=>`${z.imya}: ${z.n}`).join(' · ');
+  else{clearInterval(taimer);podpis.textContent=`Step ${k}: nobody new. ${plan.length>1?'Both stop':'It stops'} here.`;done(plan)}
+ },SHAG_MS);
+}
+
+function nachat(){
+ clearInterval(taimer);otvecheno=false;podtolknuto=false;
+ setka($('setkaA'),A,false);setka($('setkaB'),B,false);setka($('setkaN'),B,true);
+ ['ryadA','ryadB','ryadN'].forEach(x=>$(x).replaceChildren());
+ ['schetA','schetB','schetN','takt1','takt2'].forEach(x=>$(x).textContent='');
+ document.querySelectorAll('#vybor1 button').forEach(b=>{b.disabled=false;b.setAttribute('aria-pressed','false')});
+ ['ishod1','ishod2','posle','pravilo'].forEach(x=>$(x).hidden=true);
+ $('board1').replaceChildren();$('board2').replaceChildren();
+ podklyuchitNudge();
+}
+
+/* текст страницы под историю; доски пересоздаются, чтобы подписи были словами этой истории */
+function pokazat(novaya){
+ id=novaya;s=S[id];
+ document.title=`${s.h1} · a threshold experiment`;
+ $('h1').textContent=s.h1;$('zadacha').textContent=s.zadacha;
+ $('legenda').innerHTML=`<p>The number over each ${s.kto} is how many people must ${s.go} before them.</p>`+[3,0].map(x=>`<div class="primer"><span class="pass" aria-hidden="true"><span class="puz">${x}</span>${CHEL}</span><span>${s.say(x)}</span></div>`).join('');
+ $('imyaA').textContent=s.g[0];$('imyaB').textContent=$('imyaN').textContent=s.g[1];
+ document.querySelectorAll('[data-m=done]').forEach(e=>e.textContent=s.done);
+ document.querySelectorAll('[data-m=wait]').forEach(e=>e.textContent=s.wait);
+ $('vopros1').textContent=s.q;
+ document.querySelector('#vybor1 [data-k=a]').textContent=s.g[0];
+ document.querySelector('#vybor1 [data-k=b]').textContent=s.g[1];
+ $('nudge').textContent=`${s.g[1]} again. ${s.kogo} can ask one ${s.kto} to wait for one fewer: a 3 becomes a 2, a 2 becomes a 1. Whom do you ask?`;
+ $('pravila').innerHTML=[`Each ${s.kto} waits until the number in their bubble is reached.`,
+  `At each step, all ${s.ktoMn} whose number is reached ${s.go} together.`,
+  'It stops at the first step when nobody new moves.'].map(x=>`<li>${x}</li>`).join('');
+ const krug=x=>`<i class="on">${x}</i>`;
+ $('cep').setAttribute('aria-label',`The ${s.ktoMn} of each group in order of their numbers`);
+ $('cep').innerHTML=`<div><b>${s.g[0]}</b>${A.slice().sort((a,b)=>a-b).map(krug).join('<s>›</s>')}</div>`+
+  `<div><b>${s.g[1]}</b>${krug(0)}<s>›</s><span class="dyra">1</span><small>nobody</small>${'<i>2</i>'.repeat(5)}${'<i>3</i>'.repeat(4)}</div>`;
+ $('obyasn').textContent=`${s.v[0].toUpperCase()+s.v.slice(1)} ${s.g[0]} every number from 0 to 9 has a ${s.kto}, so each step brings the next one. ${s.v[0].toUpperCase()+s.v.slice(1)} ${s.g[1]} nobody waits for exactly 1. The ${s.kto} with 0 ${s.go1} alone, and the five who wait for 2 wait for a second one who never comes.`;
+ $('sred').textContent=`On average, the ${s.ktoMn} ${s.v} ${s.g[1]} wait for fewer: 2.2 against 4.5. ${s.g[1]} still stops at 1 of 10.`;
+ $('istorii').innerHTML=IDS.filter(x=>x!==id).map(x=>`<button type="button" data-s="${x}">${S[x].tab}</button>`).join('');
+ $('istorii').querySelectorAll('button').forEach(b=>b.onclick=()=>{pokazat(b.dataset.s);t0=performance.now();scrollTo({top:0,behavior:'smooth'})});
+ board1=SocialBoard.create({exp:'who-goes-first',lang:'en',variants:IDS,labels:TABS,text:TXT,
+  choices:{a:s.g[0],b:s.g[1],both:'Both',neither:'Neither'}});
+ board2=SocialBoard.create({exp:'who-goes-first-nudge',lang:'en',variants:IDS,labels:TABS,text:TXT,
+  choices:{two:`Asked a ${s.kto} who waited for 2`,three:`Asked a ${s.kto} who waited for 3`}});
+ const u=new URL(location.href);u.searchParams.set('s',id);history.replaceState(null,'',u);
+ nachat();
+}
+
+document.querySelectorAll('#vybor1 button').forEach(b=>b.onclick=()=>{
+ if(otvecheno)return;otvecheno=true;
+ if(t0===null)t0=0; /* ответ раньше, чем группы показались наполовину: время от загрузки */
+ const k=b.dataset.k,sek=(performance.now()-t0)/1000,otvet=b.textContent;
+ document.querySelectorAll('#vybor1 button').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x===b)});
+ igrat([{setka:$('setkaA'),ryad:$('ryadA'),need:A,schet:$('schetA'),imya:s.g[0]},{setka:$('setkaB'),ryad:$('ryadB'),need:B,schet:$('schetB'),imya:s.g[1]}],$('takt1'),()=>{
+  $('ishod1').innerHTML=`<b>${s.g[0]}: everyone, 10 of 10.</b> ${s.g[1]}: 1 of 10, ${s.odin}. Your answer: ${otvet}.`;
+  $('ishod1').hidden=false;
+  board1.answer($('board1'),{variant:id,choice:k,seconds:sek,you:otvet});
+  $('posle').hidden=false;t2=performance.now();
+ });
+});
+
+function podklyuchitNudge(){
+ $('setkaN').querySelectorAll('button.pass').forEach(g=>g.onclick=()=>{
+  if(podtolknuto)return;podtolknuto=true;
+  const i=+g.dataset.i,bylo=B[i],sek=(performance.now()-t2)/1000,need=B.slice();need[i]=bylo-1;
+  $('setkaN').querySelectorAll('button.pass').forEach(x=>{x.disabled=true;x.setAttribute('aria-pressed',x===g)});
+  g.querySelector('.puz').textContent=need[i];g.setAttribute('aria-label',`${kto(bylo)}, now waits for ${need[i]}`);
+  igrat([{setka:$('setkaN'),ryad:$('ryadN'),need,schet:$('schetN'),imya:s.g[1]}],$('takt2'),plan=>{
+   const vse=plan[0].n===need.length;
+   $('ishod2').innerHTML=vse
+    ?`<b>Everyone, 10 of 10.</b> The ${s.kto} you asked now waits for 1 and ${s.go1} at step 2. Then the four others who wait for 2, then the four who wait for 3.`
+    :`<b>Still 1 of 10.</b> The ${s.kto} you asked now waits for 2. Nobody ${s.v} ${s.g[1]} waits for exactly 1.`;
+   $('ishod2').hidden=false;
+   board2.answer($('board2'),{variant:id,choice:bylo===2?'two':'three',seconds:sek,you:`A ${s.kto} who waited for ${bylo} now waits for ${need[i]}`});
+   $('pravilo').hidden=false;
+  });
+ });
+}
+
+$('zanovo').onclick=()=>{t0=performance.now();nachat();scrollTo({top:0,behavior:'smooth'})};
+pokazat(id);
+/* время первого ответа идёт с момента, когда группы видны */
+new IntersectionObserver((z,o)=>{if(z[0].isIntersecting&&t0===null){t0=performance.now();o.disconnect()}},{threshold:.5}).observe($('zal'));
+</script>
+</body></html>

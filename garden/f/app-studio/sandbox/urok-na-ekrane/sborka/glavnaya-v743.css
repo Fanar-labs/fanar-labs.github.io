@@ -1,0 +1,18 @@
+/* v7.43 (03.12, the author: «Да, такой»): one honesty block after How it works — research, PowerPoint or the board, limits.
+   Not second and not the largest block (canon meeting 5). Numbers in .todo are assumed until the author's stopwatch; futer.py --proverit stops them */
+.hon43 h3{margin:22px 0 8px;font:700 18px/1.3 var(--f-display)}
+.hon43-lead,.hon43 p{color:var(--muted);max-width:72ch;margin:0 0 12px;line-height:1.5}
+.hon43-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0;padding:0;max-width:980px}
+.hon43-facts li{list-style:none;background:var(--panel);border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:4px;color:var(--muted);font-size:14.5px;line-height:1.45}
+.hon43-facts .big{font:800 26px/1.1 var(--f-display);color:var(--ink,#16201c)}
+.hon43 a{color:var(--marker-text,#b04e16);text-underline-offset:3px}
+.hon43-cmp{border-collapse:collapse;max-width:980px;width:100%;font-size:15px}
+.hon43-cmp th,.hon43-cmp td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+.hon43-cmp thead th{font-weight:700;color:var(--ink,#16201c)}
+.hon43-cmp tbody th{font-weight:600;color:var(--ink,#16201c);width:34%}
+.hon43-cmp td{color:var(--muted)}
+.hon43 .hon43-src{font-size:13.5px;margin-top:8px}
+.hon43-lim{margin:0;padding-left:20px;color:var(--muted);line-height:1.5;max-width:72ch}
+.hon43-lim li{margin:4px 0}
+.hon43 .todo{background:#fff1b8;border-radius:4px;padding:0 3px;cursor:help}
+@media (max-width:760px){.hon43-facts{grid-template-columns:1fr}}

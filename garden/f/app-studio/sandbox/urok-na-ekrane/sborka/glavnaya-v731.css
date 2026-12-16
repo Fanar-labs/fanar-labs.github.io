@@ -1,0 +1,16 @@
+/* ── v7.31 (02.12): «▶ Go on» — the line above the main button says what the game kept ── */
+.bfoot .goon{position:static;margin:0 0 0 auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:baseline;column-gap:8px;row-gap:2px;
+  max-width:300px;text-align:right;font:600 13px/1.25 var(--f-text,Inter,Arial,sans-serif);color:inherit;opacity:.85}
+/* in the row of the board's foot, just left of «▶ Go on»: above it, it lay over the line on the board */
+.bfoot .goon[hidden]{display:none}
+.bfoot .goon .goonx{border:0;background:none;padding:2px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.bfoot .goon .goonx:hover{opacity:1;text-decoration-thickness:2px}
+.bfoot .goon .goonx.sure{color:var(--marker,#d9692c)}
+.bfoot .goon .goonx:focus-visible{outline:2px solid var(--marker,#d9692c);outline-offset:2px;border-radius:4px}
+/* phone: only «↻ Start over» beside «▶ Go on» — the button already says a game is kept; the whole line grew the foot up over
+   the board (it sits at the bottom of the board), and cut short it read «q…» */
+@media (max-width:700px){
+  .v7 .bfoot .goon{max-width:none;flex-wrap:nowrap;font-size:12px}
+  .v7 .bfoot .goon .goont{display:none}
+  .v7 .bfoot .goon .goonx{flex:none;white-space:nowrap}
+}

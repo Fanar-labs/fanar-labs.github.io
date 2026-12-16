@@ -1,0 +1,385 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1560 2090" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" fill="#111">
+<title>Главная на всю ширину, как у YouTube — скелет. Эскиз для автора, не макет. 29.11.2026</title>
+<rect x="0" y="0" width="1560" height="2090" rx="0" fill="#fff" stroke="none" stroke-width="0"/>
+<text x="40" y="46" font-size="24" font-weight="700" fill="#111">Главная на всю ширину, как у YouTube: доска главная, лента справа</text>
+<text x="40" y="70" font-size="13" fill="#666">Эскиз для автора, не макет. «Сейчас» — замер страницы v7.14 в браузере 29.11; «предложение» — расчёт. Рамки — экраны в настоящих пикселях, уменьшены.</text>
+<text x="40" y="88" font-size="13" fill="#666">Слова автора: «можно взять у YouTube… полное распространение на весь экран по ширине» · «проектор доминирует» · «лаконизм и минимализм».</text>
+<text x="40" y="128" font-size="12" font-weight="700" fill="#111" letter-spacing="1.2">1 · КАКИЕ ЭКРАНЫ У УЧИТЕЛЕЙ — И КАК ДЕЛАЕТ YOUTUBE</text>
+<line x1="40" y1="136" x2="1520" y2="136" stroke="#111" stroke-width="2"/>
+<text x="40" y="160" font-size="14" font-weight="700" fill="#111">Компьютеры в США, октябрь 2026, доля экранов ✅ (StatCounter, desktop, United States)</text>
+<text x="40" y="191" font-size="13" font-weight="700" fill="#111">1920×1080</text>
+<rect x="140" y="179" width="403.76" height="16" rx="2" fill="#d9692c" stroke="none" stroke-width="0"/>
+<text x="551.76" y="192" font-size="13" fill="#111">28,84 %</text>
+<text x="40" y="217" font-size="13" font-weight="700" fill="#111">800×600 *</text>
+<rect x="140" y="205" width="158.9" height="16" rx="2" fill="#999" stroke="none" stroke-width="0"/>
+<text x="306.9" y="218" font-size="13" fill="#111">11,35 %</text>
+<text x="40" y="243" font-size="13" font-weight="700" fill="#111">1536×864</text>
+<rect x="140" y="231" width="87.08" height="16" rx="2" fill="#999" stroke="none" stroke-width="0"/>
+<text x="235.07999999999998" y="244" font-size="13" fill="#111">6,22 %</text>
+<text x="40" y="269" font-size="13" font-weight="700" fill="#111">1366×768</text>
+<rect x="140" y="257" width="82.74000000000001" height="16" rx="2" fill="#999" stroke="none" stroke-width="0"/>
+<text x="230.74" y="270" font-size="13" fill="#111">5,91 %</text>
+<text x="40" y="295" font-size="13" font-weight="700" fill="#111">2560×1440</text>
+<rect x="140" y="283" width="51.800000000000004" height="16" rx="2" fill="#999" stroke="none" stroke-width="0"/>
+<text x="199.8" y="296" font-size="13" fill="#111">3,7 %</text>
+<text x="40" y="321" font-size="13" font-weight="700" fill="#111">1440×900</text>
+<rect x="140" y="309" width="51.1" height="16" rx="2" fill="#999" stroke="none" stroke-width="0"/>
+<text x="199.1" y="322" font-size="13" fill="#111">3,65 %</text>
+<text x="40" y="352" font-size="12" fill="#666">* 800×600 — почти наверняка не экран, а боты и виртуальные машины 🔶 (наше прочтение).</text>
+<text x="40" y="370" font-size="13" font-weight="700" fill="#111">Вывод: чаще всего у учителя 1920×1080 — и сейчас на нём по бокам главной пусто (кадр в разделе 3).</text>
+<text x="820" y="160" font-size="14" font-weight="700" fill="#111">YouTube, окно 1280×800 (замер 29.11)</text>
+<text x="820" y="184" font-size="13" fill="#111">Плеер — 873 px, 68 % ширины; лента справа — 360 px.</text>
+<text x="820" y="204" font-size="13" fill="#111">Имя ролика и автор — под плеером, не на нём.</text>
+<text x="820" y="224" font-size="13" fill="#111">Стена растёт с окном до ~1754 px, поля маленькие.</text>
+<text x="820" y="262" font-size="14" font-weight="700" fill="#111">Главная сейчас (v7.14, замер 29.11)</text>
+<text x="820" y="286" font-size="13" fill="#111">Стена — 1400 px при любом экране: на 1920 по бокам пусто 260 + 260 px.</text>
+<text x="820" y="306" font-size="13" fill="#111">Доска — 1120 px всегда, лента — 250 px.</text>
+<text x="820" y="326" font-size="13" fill="#111">Имя игры, классы, время — в голове доски; кнопка «Play» — в её подвале.</text>
+<text x="40" y="410" font-size="12" font-weight="700" fill="#111" letter-spacing="1.2">2 · MAC АВТОРА, 1512×900</text>
+<line x1="40" y1="418" x2="1520" y2="418" stroke="#111" stroke-width="2"/>
+<g transform="translate(40,440) scale(0.46)">
+<rect x="0" y="0" width="1512" height="900" rx="10" fill="#f6f1e6" stroke="#111" stroke-width="3"/>
+<rect x="49" y="20" width="1400" height="880" rx="0" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="10 8"/>
+<rect x="59" y="58" width="1120" height="776" rx="8" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<circle cx="361.40000000000003" cy="446.0" r="170.72" fill="none" stroke="#f2f0e6" stroke-width="4.4799999999999995"/>
+<text x="361.40000000000003" y="459.44" font-size="35.839999999999996" font-weight="700" text-anchor="middle" fill="#f2f0e6">breathe</text>
+<circle cx="641.4" cy="325.04" r="17.919999999999998" fill="#d9692c"/>
+<text x="686.2" y="337.36" font-size="24.64" font-weight="700" fill="#f2f0e6">Sit still, feet on the floor</text>
+<circle cx="641.4" cy="441.44" r="17.919999999999998" fill="#d9692c"/>
+<text x="686.2" y="453.76" font-size="24.64" font-weight="700" fill="#f2f0e6">Follow the board — slow and quiet</text>
+<circle cx="641.4" cy="557.8399999999999" r="17.919999999999998" fill="#d9692c"/>
+<text x="686.2" y="570.16" font-size="24.64" font-weight="700" fill="#f2f0e6">The clock ends it — back to work</text>
+<rect x="87.0" y="80.4" width="40.32" height="40.32" rx="6.72" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="137.39999999999998" y="114.0" font-size="40.32" font-weight="700" fill="#f2f0e6">Melting ice</text>
+<rect x="87.0" y="136.39999999999998" width="77.28" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="125.64" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">K–2</text>
+<rect x="175.48000000000002" y="136.39999999999998" width="77.28" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="214.12" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">3–5</text>
+<rect x="263.96000000000004" y="136.39999999999998" width="91.83999999999999" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="309.88000000000005" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">6–12</text>
+<rect x="367.0" y="136.39999999999998" width="91.83999999999999" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="412.92" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">Time</text>
+<rect x="470.03999999999996" y="136.39999999999998" width="150.07999999999998" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="545.0799999999999" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">What for</text>
+<rect x="631.3199999999999" y="136.39999999999998" width="135.51999999999998" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="699.0799999999999" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">Holiday</text>
+<rect x="778.04" y="136.39999999999998" width="135.51999999999998" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="845.8" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">Subject</text>
+<rect x="849" y="758" width="300" height="52" rx="26" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="999" y="792" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">▶ Play the break</text>
+<rect x="1189" y="58" width="250" height="776" rx="6" fill="#fff" stroke="#bbb" stroke-width="1"/>
+<text x="1203" y="84" font-size="15" font-weight="700" fill="#111">More games</text>
+<rect x="1201" y="100" width="226" height="100" rx="5" fill="#f4f1ea" stroke="#ccc" stroke-width="1"/>
+<line x1="1249" y1="140" x2="1379" y2="140" stroke="#999" stroke-width="2"/>
+<line x1="1249" y1="160" x2="1349" y2="160" stroke="#999" stroke-width="2"/>
+<text x="1201" y="224" font-size="15" font-weight="700" fill="#111">Would you rather</text>
+<text x="1201" y="244" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<rect x="1201" y="272" width="226" height="100" rx="5" fill="#f4f1ea" stroke="#ccc" stroke-width="1"/>
+<line x1="1249" y1="312" x2="1379" y2="312" stroke="#999" stroke-width="2"/>
+<line x1="1249" y1="332" x2="1349" y2="332" stroke="#999" stroke-width="2"/>
+<text x="1201" y="396" font-size="15" font-weight="700" fill="#111">Get to Know You Bingo</text>
+<text x="1201" y="416" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<rect x="1201" y="444" width="226" height="100" rx="5" fill="#f4f1ea" stroke="#ccc" stroke-width="1"/>
+<line x1="1249" y1="484" x2="1379" y2="484" stroke="#999" stroke-width="2"/>
+<line x1="1249" y1="504" x2="1349" y2="504" stroke="#999" stroke-width="2"/>
+<text x="1201" y="568" font-size="15" font-weight="700" fill="#111">Hot seat</text>
+<text x="1201" y="588" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<rect x="1201" y="784" width="226" height="38" rx="19" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="1314.0" y="809" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">All 76 games →</text>
+</g>
+<g transform="translate(787.52,440) scale(0.46)">
+<rect x="0" y="0" width="1512" height="900" rx="10" fill="#f6f1e6" stroke="#111" stroke-width="3"/>
+<rect x="24.0" y="24" width="1060" height="596" rx="8" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<circle cx="310.20000000000005" cy="322.0" r="131.12" fill="none" stroke="#f2f0e6" stroke-width="4.24"/>
+<text x="310.20000000000005" y="334.72" font-size="33.92" font-weight="700" text-anchor="middle" fill="#f2f0e6">breathe</text>
+<circle cx="575.2" cy="226.9" r="16.96" fill="#d9692c"/>
+<text x="617.6" y="238.56" font-size="23.32" font-weight="700" fill="#f2f0e6">Sit still, feet on the floor</text>
+<circle cx="575.2" cy="316.29999999999995" r="16.96" fill="#d9692c"/>
+<text x="617.6" y="327.96" font-size="23.32" font-weight="700" fill="#f2f0e6">Follow the board — slow and quiet</text>
+<circle cx="575.2" cy="405.7" r="16.96" fill="#d9692c"/>
+<text x="617.6" y="417.36" font-size="23.32" font-weight="700" fill="#f2f0e6">The clock ends it — back to work</text>
+<rect x="50.5" y="45.2" width="73.14" height="33.92" rx="16.96" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="87.07" y="69.58" font-size="16.96" font-weight="700" text-anchor="middle" fill="#f2f0e6">K–2</text>
+<rect x="134.24" y="45.2" width="73.14" height="33.92" rx="16.96" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="170.81" y="69.58" font-size="16.96" font-weight="700" text-anchor="middle" fill="#f2f0e6">3–5</text>
+<rect x="217.98000000000002" y="45.2" width="86.91999999999999" height="33.92" rx="16.96" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="261.44" y="69.58" font-size="16.96" font-weight="700" text-anchor="middle" fill="#f2f0e6">6–12</text>
+<rect x="315.5" y="45.2" width="86.91999999999999" height="33.92" rx="16.96" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="358.96" y="69.58" font-size="16.96" font-weight="700" text-anchor="middle" fill="#f2f0e6">Time</text>
+<rect x="413.02" y="45.2" width="142.04" height="33.92" rx="16.96" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="484.03999999999996" y="69.58" font-size="16.96" font-weight="700" text-anchor="middle" fill="#f2f0e6">What for</text>
+<rect x="565.66" y="45.2" width="128.26" height="33.92" rx="16.96" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="629.79" y="69.58" font-size="16.96" font-weight="700" text-anchor="middle" fill="#f2f0e6">Holiday</text>
+<rect x="704.52" y="45.2" width="128.26" height="33.92" rx="16.96" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="768.65" y="69.58" font-size="16.96" font-weight="700" text-anchor="middle" fill="#f2f0e6">Subject</text>
+<rect x="50.5" y="527.78" width="46.64" height="46.64" rx="7.419999999999999" fill="none" stroke="#d9692c" stroke-width="2"/>
+<text x="73.82" y="562.76" font-size="27.56" text-anchor="middle" fill="#111">🎲</text>
+<text x="114.1" y="561.7" font-size="38.16" font-weight="700" fill="#f2f0e6">Melting ice</text>
+<text x="114.1" y="593.5" font-size="16.96" fill="#f2f0e6" opacity=".75">Whole class · 1–5 min · calm down</text>
+<rect x="819.0" y="529.9" width="238.5" height="57.24" rx="28.62" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="938.25" y="568.06" font-size="23.32" font-weight="700" text-anchor="middle" fill="#fff">▶ Play the break</text>
+<rect x="39.9" y="517.1800000000001" width="424.0" height="91.16" rx="10.6" fill="none" stroke="#d9692c" stroke-width="2.65" stroke-dasharray="10.6 7.419999999999999"/>
+<rect x="1108.0" y="24" width="380" height="596" rx="6" fill="#fff" stroke="#bbb" stroke-width="1"/>
+<text x="1122.0" y="50" font-size="15" font-weight="700" fill="#111">More games</text>
+<rect x="1120.0" y="66" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1148.0" y1="96" x2="1248.0" y2="96" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1148.0" y1="114" x2="1228.0" y2="114" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1292.0" y="88" font-size="15" font-weight="700" fill="#111">Would you rather</text>
+<text x="1292.0" y="108" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1292.0" y="126" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1120.0" y="168" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1148.0" y1="198" x2="1248.0" y2="198" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1148.0" y1="216" x2="1228.0" y2="216" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1292.0" y="190" font-size="15" font-weight="700" fill="#111">Get to Know You Bingo</text>
+<text x="1292.0" y="210" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1292.0" y="228" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1120.0" y="270" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1148.0" y1="300" x2="1248.0" y2="300" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1148.0" y1="318" x2="1228.0" y2="318" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1292.0" y="292" font-size="15" font-weight="700" fill="#111">Four corners</text>
+<text x="1292.0" y="312" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1292.0" y="330" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1120.0" y="372" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1148.0" y1="402" x2="1248.0" y2="402" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1148.0" y1="420" x2="1228.0" y2="420" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1292.0" y="394" font-size="15" font-weight="700" fill="#111">Hot seat</text>
+<text x="1292.0" y="414" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1292.0" y="432" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1120.0" y="570" width="356" height="38" rx="19" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="1298.0" y="595" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">All 76 games →</text>
+<text x="24.0" y="684" font-size="30" font-weight="700" fill="#111">Fun Classroom Games for the class screen</text>
+<text x="24.0" y="716" font-size="18" fill="#666">H1 сайта и каталог — дальше по странице, как комментарии под роликом</text>
+<rect x="24.0" y="740" width="250" height="140" rx="6" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<rect x="294.0" y="740" width="250" height="140" rx="6" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<rect x="564.0" y="740" width="250" height="140" rx="6" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<rect x="834.0" y="740" width="250" height="140" rx="6" fill="#fff" stroke="#ccc" stroke-width="1"/>
+</g>
+<text x="40" y="882.0" font-size="15" font-weight="700" fill="#111">Сейчас</text>
+<text x="40" y="902.0" font-size="13" fill="#666">Доска 1120×776, лента 250. Почти то же, что предложение: экран и так узкий.</text>
+<text x="787.52" y="882.0" font-size="15" font-weight="700" fill="#d9692c">Предложение</text>
+<text x="787.52" y="902.0" font-size="13" fill="#666">Доска 1060×596 (16:9), лента 380; кубик и имя — в левом нижнем углу, «Play» — справа; H1 сайта — в первом экране.</text>
+<text x="40" y="946.0" font-size="12" font-weight="700" fill="#111" letter-spacing="1.2">3 · САМЫЙ ЧАСТЫЙ ЭКРАН УЧИТЕЛЯ, 1920×1080 — ЗДЕСЬ РАЗНИЦА</text>
+<line x1="40" y1="954.0" x2="1520" y2="954.0" stroke="#111" stroke-width="2"/>
+<g transform="translate(40,976.0) scale(0.36)">
+<rect x="0" y="0" width="1920" height="1080" rx="10" fill="#f6f1e6" stroke="#111" stroke-width="3"/>
+<rect x="3" y="3" width="254" height="1074" rx="0" fill="#e8e2d4" stroke="none" stroke-width="0" opacity=".9"/>
+<rect x="1663" y="3" width="254" height="1074" rx="0" fill="#e8e2d4" stroke="none" stroke-width="0" opacity=".9"/>
+<rect x="260" y="20" width="1400" height="1060" rx="0" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="10 8"/>
+<rect x="270" y="58" width="1120" height="956" rx="8" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<circle cx="572.4000000000001" cy="536.0" r="210.32" fill="none" stroke="#f2f0e6" stroke-width="4.4799999999999995"/>
+<text x="572.4000000000001" y="549.44" font-size="35.839999999999996" font-weight="700" text-anchor="middle" fill="#f2f0e6">breathe</text>
+<circle cx="852.4" cy="389.84" r="17.919999999999998" fill="#d9692c"/>
+<text x="897.2" y="402.15999999999997" font-size="24.64" font-weight="700" fill="#f2f0e6">Sit still, feet on the floor</text>
+<circle cx="852.4" cy="533.2399999999999" r="17.919999999999998" fill="#d9692c"/>
+<text x="897.2" y="545.56" font-size="24.64" font-weight="700" fill="#f2f0e6">Follow the board — slow and quiet</text>
+<circle cx="852.4" cy="676.64" r="17.919999999999998" fill="#d9692c"/>
+<text x="897.2" y="688.96" font-size="24.64" font-weight="700" fill="#f2f0e6">The clock ends it — back to work</text>
+<rect x="298.0" y="80.4" width="40.32" height="40.32" rx="6.72" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="348.4" y="114.0" font-size="40.32" font-weight="700" fill="#f2f0e6">Melting ice</text>
+<rect x="298.0" y="136.39999999999998" width="77.28" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="336.64" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">K–2</text>
+<rect x="386.48" y="136.39999999999998" width="77.28" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="425.12" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">3–5</text>
+<rect x="474.96000000000004" y="136.39999999999998" width="91.83999999999999" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="520.88" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">6–12</text>
+<rect x="578.0" y="136.39999999999998" width="91.83999999999999" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="623.92" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">Time</text>
+<rect x="681.04" y="136.39999999999998" width="150.07999999999998" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="756.0799999999999" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">What for</text>
+<rect x="842.3199999999999" y="136.39999999999998" width="135.51999999999998" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="910.0799999999999" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">Holiday</text>
+<rect x="989.04" y="136.39999999999998" width="135.51999999999998" height="35.839999999999996" rx="17.919999999999998" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="1056.8" y="162.16" font-size="17.919999999999998" font-weight="700" text-anchor="middle" fill="#f2f0e6">Subject</text>
+<rect x="1060" y="938" width="300" height="52" rx="26" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="1210" y="972" font-size="22" font-weight="700" text-anchor="middle" fill="#fff">▶ Play the break</text>
+<rect x="1400" y="58" width="250" height="956" rx="6" fill="#fff" stroke="#bbb" stroke-width="1"/>
+<text x="1414" y="84" font-size="15" font-weight="700" fill="#111">More games</text>
+<rect x="1412" y="100" width="226" height="100" rx="5" fill="#f4f1ea" stroke="#ccc" stroke-width="1"/>
+<line x1="1460" y1="140" x2="1590" y2="140" stroke="#999" stroke-width="2"/>
+<line x1="1460" y1="160" x2="1560" y2="160" stroke="#999" stroke-width="2"/>
+<text x="1412" y="224" font-size="15" font-weight="700" fill="#111">Would you rather</text>
+<text x="1412" y="244" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<rect x="1412" y="272" width="226" height="100" rx="5" fill="#f4f1ea" stroke="#ccc" stroke-width="1"/>
+<line x1="1460" y1="312" x2="1590" y2="312" stroke="#999" stroke-width="2"/>
+<line x1="1460" y1="332" x2="1560" y2="332" stroke="#999" stroke-width="2"/>
+<text x="1412" y="396" font-size="15" font-weight="700" fill="#111">Get to Know You Bingo</text>
+<text x="1412" y="416" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<rect x="1412" y="444" width="226" height="100" rx="5" fill="#f4f1ea" stroke="#ccc" stroke-width="1"/>
+<line x1="1460" y1="484" x2="1590" y2="484" stroke="#999" stroke-width="2"/>
+<line x1="1460" y1="504" x2="1560" y2="504" stroke="#999" stroke-width="2"/>
+<text x="1412" y="568" font-size="15" font-weight="700" fill="#111">Hot seat</text>
+<text x="1412" y="588" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<rect x="1412" y="616" width="226" height="100" rx="5" fill="#f4f1ea" stroke="#ccc" stroke-width="1"/>
+<line x1="1460" y1="656" x2="1590" y2="656" stroke="#999" stroke-width="2"/>
+<line x1="1460" y1="676" x2="1560" y2="676" stroke="#999" stroke-width="2"/>
+<text x="1412" y="740" font-size="15" font-weight="700" fill="#111">Four corners</text>
+<text x="1412" y="760" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<rect x="1412" y="964" width="226" height="38" rx="19" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="1525.0" y="989" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">All 76 games →</text>
+</g>
+<g transform="translate(783.1999999999999,976.0) scale(0.36)">
+<rect x="0" y="0" width="1920" height="1080" rx="10" fill="#f6f1e6" stroke="#111" stroke-width="3"/>
+<rect x="80.0" y="24" width="1356" height="763" rx="8" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<circle cx="446.12" cy="405.5" r="167.86" fill="none" stroke="#f2f0e6" stroke-width="5.424"/>
+<text x="446.12" y="421.772" font-size="43.392" font-weight="700" text-anchor="middle" fill="#f2f0e6">breathe</text>
+<circle cx="785.12" cy="283.764" r="21.696" fill="#d9692c"/>
+<text x="839.3600000000001" y="298.68" font-size="29.832000000000004" font-weight="700" fill="#f2f0e6">Sit still, feet on the floor</text>
+<circle cx="785.12" cy="398.214" r="21.696" fill="#d9692c"/>
+<text x="839.3600000000001" y="413.13" font-size="29.832000000000004" font-weight="700" fill="#f2f0e6">Follow the board — slow and quiet</text>
+<circle cx="785.12" cy="512.664" r="21.696" fill="#d9692c"/>
+<text x="839.3600000000001" y="527.58" font-size="29.832000000000004" font-weight="700" fill="#f2f0e6">The clock ends it — back to work</text>
+<rect x="113.9" y="51.120000000000005" width="93.56400000000001" height="43.392" rx="21.696" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="160.68200000000002" y="82.30800000000002" font-size="21.696" font-weight="700" text-anchor="middle" fill="#f2f0e6">K–2</text>
+<rect x="221.024" y="51.120000000000005" width="93.56400000000001" height="43.392" rx="21.696" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="267.806" y="82.30800000000002" font-size="21.696" font-weight="700" text-anchor="middle" fill="#f2f0e6">3–5</text>
+<rect x="328.148" y="51.120000000000005" width="111.192" height="43.392" rx="21.696" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="383.744" y="82.30800000000002" font-size="21.696" font-weight="700" text-anchor="middle" fill="#f2f0e6">6–12</text>
+<rect x="452.90000000000003" y="51.120000000000005" width="111.192" height="43.392" rx="21.696" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="508.49600000000004" y="82.30800000000002" font-size="21.696" font-weight="700" text-anchor="middle" fill="#f2f0e6">Time</text>
+<rect x="577.652" y="51.120000000000005" width="181.704" height="43.392" rx="21.696" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="668.504" y="82.30800000000002" font-size="21.696" font-weight="700" text-anchor="middle" fill="#f2f0e6">What for</text>
+<rect x="772.916" y="51.120000000000005" width="164.076" height="43.392" rx="21.696" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="854.9540000000001" y="82.30800000000002" font-size="21.696" font-weight="700" text-anchor="middle" fill="#f2f0e6">Holiday</text>
+<rect x="950.552" y="51.120000000000005" width="164.076" height="43.392" rx="21.696" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="1032.59" y="82.30800000000002" font-size="21.696" font-weight="700" text-anchor="middle" fill="#f2f0e6">Subject</text>
+<rect x="113.9" y="669.028" width="59.66400000000001" height="59.66400000000001" rx="9.491999999999999" fill="none" stroke="#d9692c" stroke-width="2"/>
+<text x="143.732" y="713.7760000000001" font-size="35.256" text-anchor="middle" fill="#111">🎲</text>
+<text x="195.26" y="712.4200000000001" font-size="48.816" font-weight="700" fill="#f2f0e6">Melting ice</text>
+<text x="195.26" y="753.1" font-size="21.696" fill="#f2f0e6" opacity=".75">Whole class · 1–5 min · calm down</text>
+<rect x="1097.0" y="671.74" width="305.1" height="73.224" rx="36.612" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="1249.55" y="720.556" font-size="29.832000000000004" font-weight="700" text-anchor="middle" fill="#fff">▶ Play the break</text>
+<rect x="100.34" y="655.4680000000001" width="542.4" height="116.616" rx="13.56" fill="none" stroke="#d9692c" stroke-width="3.39" stroke-dasharray="13.56 9.491999999999999"/>
+<rect x="1460.0" y="24" width="380" height="763" rx="6" fill="#fff" stroke="#bbb" stroke-width="1"/>
+<text x="1474.0" y="50" font-size="15" font-weight="700" fill="#111">More games</text>
+<rect x="1472.0" y="66" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1500.0" y1="96" x2="1600.0" y2="96" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1500.0" y1="114" x2="1580.0" y2="114" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1644.0" y="88" font-size="15" font-weight="700" fill="#111">Would you rather</text>
+<text x="1644.0" y="108" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1644.0" y="126" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1472.0" y="168" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1500.0" y1="198" x2="1600.0" y2="198" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1500.0" y1="216" x2="1580.0" y2="216" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1644.0" y="190" font-size="15" font-weight="700" fill="#111">Get to Know You Bingo</text>
+<text x="1644.0" y="210" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1644.0" y="228" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1472.0" y="270" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1500.0" y1="300" x2="1600.0" y2="300" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1500.0" y1="318" x2="1580.0" y2="318" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1644.0" y="292" font-size="15" font-weight="700" fill="#111">Four corners</text>
+<text x="1644.0" y="312" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1644.0" y="330" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1472.0" y="372" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1500.0" y1="402" x2="1600.0" y2="402" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1500.0" y1="420" x2="1580.0" y2="420" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1644.0" y="394" font-size="15" font-weight="700" fill="#111">Hot seat</text>
+<text x="1644.0" y="414" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1644.0" y="432" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1472.0" y="474" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1500.0" y1="504" x2="1600.0" y2="504" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1500.0" y1="522" x2="1580.0" y2="522" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1644.0" y="496" font-size="15" font-weight="700" fill="#111">Mingle mingle</text>
+<text x="1644.0" y="516" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1644.0" y="534" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1472.0" y="576" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1500.0" y1="606" x2="1600.0" y2="606" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1500.0" y1="624" x2="1580.0" y2="624" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1644.0" y="598" font-size="15" font-weight="700" fill="#111">Two truths and a lie</text>
+<text x="1644.0" y="618" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1644.0" y="636" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1472.0" y="737" width="356" height="38" rx="19" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="1650.0" y="762" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">All 76 games →</text>
+<text x="80.0" y="851" font-size="30" font-weight="700" fill="#111">Fun Classroom Games for the class screen</text>
+<text x="80.0" y="883" font-size="18" fill="#666">H1 сайта и каталог — дальше по странице, как комментарии под роликом</text>
+<rect x="80.0" y="907" width="250" height="140" rx="6" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<rect x="350.0" y="907" width="250" height="140" rx="6" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<rect x="620.0" y="907" width="250" height="140" rx="6" fill="#fff" stroke="#ccc" stroke-width="1"/>
+<rect x="890.0" y="907" width="250" height="140" rx="6" fill="#fff" stroke="#ccc" stroke-width="1"/>
+</g>
+<text x="40" y="1392.8" font-size="15" font-weight="700" fill="#111">Сейчас</text>
+<text x="40" y="1412.8" font-size="13" fill="#666">Стена 1400 посередине, по бокам по 260 px пустого фона. Доска 1120×956.</text>
+<text x="783.1999999999999" y="1392.8" font-size="15" font-weight="700" fill="#d9692c">Предложение</text>
+<text x="783.1999999999999" y="1412.8" font-size="13" fill="#666">Доска 1356×763 — на 21 % шире; лента 380 px, видно 7 игр.</text>
+<text x="40" y="1456.8" font-size="12" font-weight="700" fill="#111" letter-spacing="1.2">4 · ХРОМБУК 1366×768 — И ТЕЛЕФОН</text>
+<line x1="40" y1="1464.8" x2="1520" y2="1464.8" stroke="#111" stroke-width="2"/>
+<g transform="translate(40,1486.8) scale(0.5)">
+<rect x="0" y="0" width="1366" height="768" rx="10" fill="#f6f1e6" stroke="#111" stroke-width="3"/>
+<rect x="24.0" y="24" width="954" height="537" rx="8" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<circle cx="281.58000000000004" cy="292.5" r="118.14" fill="none" stroke="#f2f0e6" stroke-width="3.816"/>
+<text x="281.58000000000004" y="303.948" font-size="30.528" font-weight="700" text-anchor="middle" fill="#f2f0e6">breathe</text>
+<circle cx="520.08" cy="206.826" r="15.264" fill="#d9692c"/>
+<text x="558.24" y="217.32" font-size="20.988" font-weight="700" fill="#f2f0e6">Sit still, feet on the floor</text>
+<circle cx="520.08" cy="287.376" r="15.264" fill="#d9692c"/>
+<text x="558.24" y="297.87" font-size="20.988" font-weight="700" fill="#f2f0e6">Follow the board — slow and quiet</text>
+<circle cx="520.08" cy="367.92599999999993" r="15.264" fill="#d9692c"/>
+<text x="558.24" y="378.41999999999996" font-size="20.988" font-weight="700" fill="#f2f0e6">The clock ends it — back to work</text>
+<rect x="47.849999999999994" y="43.080000000000005" width="65.826" height="30.528" rx="15.264" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="80.76299999999999" y="65.02199999999999" font-size="15.264" font-weight="700" text-anchor="middle" fill="#f2f0e6">K–2</text>
+<rect x="123.21599999999998" y="43.080000000000005" width="65.826" height="30.528" rx="15.264" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="156.12899999999996" y="65.02199999999999" font-size="15.264" font-weight="700" text-anchor="middle" fill="#f2f0e6">3–5</text>
+<rect x="198.58199999999997" y="43.080000000000005" width="78.22799999999998" height="30.528" rx="15.264" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="237.69599999999997" y="65.02199999999999" font-size="15.264" font-weight="700" text-anchor="middle" fill="#f2f0e6">6–12</text>
+<rect x="286.3499999999999" y="43.080000000000005" width="78.22799999999998" height="30.528" rx="15.264" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="325.4639999999999" y="65.02199999999999" font-size="15.264" font-weight="700" text-anchor="middle" fill="#f2f0e6">Time</text>
+<rect x="374.1179999999999" y="43.080000000000005" width="127.836" height="30.528" rx="15.264" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="438.0359999999999" y="65.02199999999999" font-size="15.264" font-weight="700" text-anchor="middle" fill="#f2f0e6">What for</text>
+<rect x="511.4939999999999" y="43.080000000000005" width="115.43399999999998" height="30.528" rx="15.264" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="569.2109999999999" y="65.02199999999999" font-size="15.264" font-weight="700" text-anchor="middle" fill="#f2f0e6">Holiday</text>
+<rect x="636.4679999999998" y="43.080000000000005" width="115.43399999999998" height="30.528" rx="15.264" fill="none" stroke="#f2f0e6" stroke-width="1"/>
+<text x="694.1849999999998" y="65.02199999999999" font-size="15.264" font-weight="700" text-anchor="middle" fill="#f2f0e6">Subject</text>
+<rect x="47.849999999999994" y="478.00199999999995" width="41.976" height="41.976" rx="6.677999999999999" fill="none" stroke="#d9692c" stroke-width="2"/>
+<text x="68.838" y="509.484" font-size="24.804" text-anchor="middle" fill="#111">🎲</text>
+<text x="105.08999999999999" y="508.53" font-size="34.344" font-weight="700" fill="#f2f0e6">Melting ice</text>
+<text x="105.08999999999999" y="537.15" font-size="15.264" fill="#f2f0e6" opacity=".75">Whole class · 1–5 min · calm down</text>
+<rect x="739.5" y="479.90999999999997" width="214.64999999999998" height="51.516" rx="25.758" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="846.825" y="514.254" font-size="20.988" font-weight="700" text-anchor="middle" fill="#fff">▶ Play the break</text>
+<rect x="38.31" y="468.462" width="381.59999999999997" height="82.04399999999998" rx="9.54" fill="none" stroke="#d9692c" stroke-width="2.385" stroke-dasharray="9.54 6.677999999999999"/>
+<rect x="1002.0" y="24" width="340" height="537" rx="6" fill="#fff" stroke="#bbb" stroke-width="1"/>
+<text x="1016.0" y="50" font-size="15" font-weight="700" fill="#111">More games</text>
+<rect x="1014.0" y="66" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1042.0" y1="96" x2="1142.0" y2="96" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1042.0" y1="114" x2="1122.0" y2="114" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1186.0" y="88" font-size="15" font-weight="700" fill="#111">Would you rather</text>
+<text x="1186.0" y="108" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1186.0" y="126" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1014.0" y="168" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1042.0" y1="198" x2="1142.0" y2="198" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1042.0" y1="216" x2="1122.0" y2="216" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1186.0" y="190" font-size="15" font-weight="700" fill="#111">Get to Know You Bingo</text>
+<text x="1186.0" y="210" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1186.0" y="228" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1014.0" y="270" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1042.0" y1="300" x2="1142.0" y2="300" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1042.0" y1="318" x2="1122.0" y2="318" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1186.0" y="292" font-size="15" font-weight="700" fill="#111">Four corners</text>
+<text x="1186.0" y="312" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1186.0" y="330" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1014.0" y="372" width="160" height="90" rx="5" fill="#1f4a40" stroke="none" stroke-width="0"/>
+<line x1="1042.0" y1="402" x2="1142.0" y2="402" stroke="#f2f0e6" stroke-width="2"/>
+<line x1="1042.0" y1="420" x2="1122.0" y2="420" stroke="#f2f0e6" stroke-width="2"/>
+<text x="1186.0" y="394" font-size="15" font-weight="700" fill="#111">Hot seat</text>
+<text x="1186.0" y="414" font-size="12" fill="#666">5–10 min · Grades 3–8</text>
+<text x="1186.0" y="432" font-size="12" fill="#666">One line: what the class does</text>
+<rect x="1014.0" y="511" width="316" height="38" rx="19" fill="#d9692c" stroke="#d9692c" stroke-width="1"/>
+<text x="1172.0" y="536" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">All 76 games →</text>
+<text x="24.0" y="625" font-size="30" font-weight="700" fill="#111">Fun Classroom Games for the class screen</text>
+<text x="24.0" y="657" font-size="18" fill="#666">H1 сайта и каталог — дальше по странице, как комментарии под роликом</text>
+</g>
+<text x="40" y="1898.8" font-size="15" font-weight="700" fill="#d9692c">Предложение на 1366×768</text>
+<text x="40" y="1918.8" font-size="13" fill="#666">Доска 954×537, лента 340. Всё — в первом экране.</text>
+<text x="783.0" y="1506.8" font-size="15" font-weight="700" fill="#111">Что не меняется</text>
+<text x="783.0" y="1532.8" font-size="13" fill="#111">· Телефон (уже 900 px): всё как в v7.14 — доска сверху, лента под ней.</text>
+<text x="783.0" y="1554.8" font-size="13" fill="#111">· Лист строк (v7.14): занимает место ленты справа — 330–460 px, как сейчас.</text>
+<text x="783.0" y="1576.8" font-size="13" fill="#111">· Страница светлая (правило 23); доска — тёмная, как у класса.</text>
+<text x="783.0" y="1598.8" font-size="13" fill="#111">· Кнопка «All 76 games» — та же, только внизу ленты (решение по ней — автора).</text>
+<text x="783.0" y="1646.8" font-size="15" font-weight="700" fill="#111">Как считается доска</text>
+<text x="783.0" y="1670.8" font-size="13" fill="#111">Стена = ширина окна − поля 24 + 24 (потолок 1760, как у YouTube).</text>
+<text x="783.0" y="1690.8" font-size="13" fill="#111">Лента = 380 px (на окнах уже 1440 — 340). Доска = остаток, 16:9,</text>
+<text x="783.0" y="1710.8" font-size="13" fill="#111">как у проектора. Не влезла в первый экран —</text>
+<text x="783.0" y="1730.8" font-size="13" fill="#111">доска считается от высоты окна.</text>
+<text x="40" y="1960.8" font-size="12" font-weight="700" fill="#111" letter-spacing="1.2">5 · РЕШАТЬ АВТОРУ</text>
+<line x1="40" y1="1968.8" x2="1520" y2="1968.8" stroke="#111" stroke-width="2"/>
+<text x="40" y="1996.8" font-size="15" font-weight="700" fill="#111">1. Ширина: доска 16:9 на всю ширину, лента справа — берём?</text>
+<text x="40" y="2020.8" font-size="15" font-weight="700" fill="#111">2. Кубик и имя игры — в левый нижний угол доски, рядом с «Play» (идея автора; обведено пунктиром) — так?</text>
+<text x="40" y="2042.8" font-size="13" fill="#666">   Строку под доской, как у YouTube, не берём: она уходит за первый экран и пропадает, когда доска во весь экран. Голова доски остаётся настройкам.</text>
+</svg>

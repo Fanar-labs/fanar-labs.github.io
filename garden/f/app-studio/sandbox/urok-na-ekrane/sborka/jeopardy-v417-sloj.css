@@ -1,0 +1,30 @@
+/* ══ v4.17 (02.12, the author over v4.16: «визуально увеличить поле… ready sets можно налево… final и team one picks — точно куда-то
+     убрать… снизу на одну строчку»): on a wide screen the ready sets stand in a column left of the board, ★ Final ✎ and the line under
+     the board (tips, 25 / 25) — in a column right of it; the board takes the freed lines. Narrower than 1280 px — as v4.16 ══ */
+.jl,.jr{display:none}
+html[data-jside] .stage{gap:14px}
+html[data-jside] .jl,html[data-jside] .jr{display:flex;flex-direction:column;flex:none;min-height:0}
+html[data-jside] .jl{width:146px}
+html[data-jside] .jr{width:160px;justify-content:space-between;align-items:flex-end;text-align:right}
+html[data-jside] .jl .tchips{display:flex;flex-direction:column;align-items:stretch;gap:6px;margin:0;overflow-y:auto;scrollbar-width:none}
+html[data-jside] .jl .tlab{display:block;font:700 11px/1.1 var(--f-text);letter-spacing:.06em;text-transform:uppercase;color:var(--c);opacity:.6;padding:2px 4px 3px}
+.jl .tch{display:flex;align-items:center;gap:7px;border:0;border-radius:999px;cursor:pointer;padding:7px 12px;text-align:left;white-space:nowrap;
+  background:color-mix(in srgb,var(--c) 9%,transparent);color:var(--c);font:600 13.5px/1.1 var(--f-text)}
+.jl .tch i{font-style:normal}
+.jl .tch:hover{background:color-mix(in srgb,var(--c) 18%,transparent)}
+.jl .tch[aria-pressed="true"]{background:var(--c);color:var(--bg)}
+.jl .tch:disabled{opacity:.5;cursor:progress}
+.jl .tch:focus-visible,.jr button:focus-visible{outline:2px solid var(--marker);outline-offset:2px}
+.jrt{display:flex;align-items:center;gap:2px}
+.jr .fined{border:0;background:none;color:var(--c);font:700 14px/1 var(--f-text);padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor;
+  opacity:.85;cursor:pointer;white-space:nowrap}
+.jr .fined:hover{opacity:1}
+.jr .fined[aria-pressed="true"]{background:var(--c);color:var(--bg);box-shadow:none;opacity:1}
+.jr .fined.off{opacity:.55}
+.jr .finpen{border:0;background:none;color:var(--c);font:600 17px/1 var(--f-text);padding:7px 9px;border-radius:999px;opacity:.75;cursor:pointer}
+.jr .finpen:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}
+.jr .fined[hidden],.jr .finpen[hidden]{display:none}
+html[data-jside] .jr .nrow{flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:8px;text-align:right}
+/* the board: no line over it in the editor (★ Final has gone right, «Team 1 picks» means nothing before the game) */
+html[data-jside] #proj.pv.emode .top{display:none}
+html[data-jside] #proj.pv.emode .gv{top:calc(var(--u)*3.5);left:calc(var(--u)*3);right:calc(var(--u)*3)}

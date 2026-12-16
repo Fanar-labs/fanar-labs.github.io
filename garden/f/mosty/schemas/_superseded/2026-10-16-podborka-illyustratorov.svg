@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 1150" width="1240" height="1150" font-family="-apple-system, Helvetica, Arial, sans-serif">
+<rect width="1240" height="1150" fill="#FBF9F4"/>
+<defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6d6656"/></marker></defs>
+<text x="30" y="44" font-size="26" font-weight="700" fill="#1f2a24" text-anchor="start">Подборка иллюстраторов на fanarlabs.com и пост — скелет</text>
+<text x="30" y="72" font-size="15" font-weight="400" fill="#5c5648" text-anchor="start">Двенадцать художников сухого юмора, которых мы смотрели, когда искали руку для ворона Edgar (маскот Fill in the Blank, 08.10).</text>
+<text x="30" y="94" font-size="15" font-weight="400" fill="#5c5648" text-anchor="start">Пока без вёрстки: смысл и порядок блоков. Страница по-английски, русская копия собирается сама.</text>
+<text x="30" y="134" font-size="13" font-weight="700" fill="#8a8270" text-anchor="start">ВХОДЫ НА СТРАНИЦУ</text>
+<rect x="30" y="146" width="360" height="50" rx="10" fill="#fff" stroke="#4fa83a" stroke-width="2.5"/>
+<text x="46" y="168" font-size="15" font-weight="700" fill="#1f2a24" text-anchor="start">Пост в LinkedIn</text>
+<text x="46" y="187" font-size="12.5" font-weight="400" fill="#5c5648" text-anchor="start">ссылка — первым комментарием</text>
+<rect x="410" y="146" width="390" height="50" rx="10" fill="#fff" stroke="#c9bfa8" stroke-width="2"/>
+<text x="426" y="168" font-size="15" font-weight="700" fill="#1f2a24" text-anchor="start">Страница Fill in the Blank</text>
+<text x="426" y="187" font-size="12.5" font-weight="400" fill="#5c5648" text-anchor="start">одна строка внизу: «Edgar, our mascot in the works →»</text>
+<path d="M210 198 V 232" stroke="#4fa83a" stroke-width="3" fill="none" marker-end="url(#m)"/>
+<path d="M605 198 V 232" stroke="#4fa83a" stroke-width="3" fill="none" marker-end="url(#m)"/>
+<rect x="30" y="236" width="780" height="892" rx="16" fill="#fff" stroke="#4fa83a" stroke-width="3"/>
+<text x="54" y="270" font-size="13" font-weight="700" fill="#3f7a2c" text-anchor="start">СТРАНИЦА  fanarlabs.com/projects/illustrators</text>
+<text x="786" y="270" font-size="13" font-weight="400" fill="#8a8270" text-anchor="end">← Fill in the Blank</text>
+<text x="54" y="298" font-size="17" font-weight="700" fill="#1f2a24" text-anchor="start">Twelve illustrators of dry humour  ·  Двенадцать иллюстраторов сухого юмора</text>
+<rect x="54" y="316" width="732" height="150" rx="10" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="2"/>
+<text x="72" y="344" font-size="16" font-weight="700" fill="#1f2a24" text-anchor="start">1 · Зачем собирали</text>
+<rect x="72" y="360" width="150" height="94" rx="6" fill="#f6ead4" stroke="#c9bfa8" stroke-width="1.5"/>
+<text x="147" y="400" font-size="12" font-weight="400" fill="#8a8270" text-anchor="middle">черновик Edgar</text>
+<text x="147" y="417" font-size="12" font-weight="400" fill="#8a8270" text-anchor="middle">ворон у стопки</text>
+<text x="147" y="434" font-size="12" font-weight="400" fill="#8a8270" text-anchor="middle">книг (наш)</text>
+<text x="240" y="376" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Две-три строки. Делаем маскота для Fill in the Blank: ворон Edgar,</text>
+<text x="240" y="396" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">учитель английского, говорит одну сухую строку («Six gaps. Bold choice.»).</text>
+<text x="240" y="416" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Хотели юмор без улыбки — собрали художников, у которых смешно</text>
+<text x="240" y="436" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">с каменным лицом. Подпись к рисунку: «draft, style still open».</text>
+<rect x="240" y="439" width="292.0" height="22" rx="6" fill="#fdf5dc" stroke="#b8860b" stroke-width="1.5"/>
+<text x="248" y="455" font-size="12.5" font-weight="700" fill="#b8860b" text-anchor="start">слово автора: показываем черновик Edgar?</text>
+<rect x="54" y="482" width="732" height="440" rx="10" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="2"/>
+<text x="72" y="510" font-size="16" font-weight="700" fill="#1f2a24" text-anchor="start">2 · Двенадцать художников, четыре манеры — ядро страницы</text>
+<text x="72" y="532" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Группа: название и одна строка, как выглядит манера. ★ — «начать с них» (выбор автора 08.10).</text>
+<rect x="72.0" y="548" width="341.0" height="104" rx="8" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<text x="86.0" y="572" font-size="14.5" font-weight="700" fill="#1f2a24" text-anchor="start">Deadpan minimal</text>
+<text x="215.5" y="572" font-size="12.5" font-weight="400" fill="#8a8270" text-anchor="start">невозмутимый минимум</text>
+<text x="86.0" y="596" font-size="13.5" font-weight="700" fill="#3f7a2c" text-anchor="start">★ Jon Klassen</text>
+<text x="86.0" y="615" font-size="13.5" font-weight="700" fill="#3f7a2c" text-anchor="start">★ Tom Gauld</text>
+<text x="86.0" y="634" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">Noritake</text>
+<rect x="427.0" y="548" width="341.0" height="104" rx="8" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<text x="441.0" y="572" font-size="14.5" font-weight="700" fill="#1f2a24" text-anchor="start">Scratchy satirical pen</text>
+<text x="627.2" y="572" font-size="12.5" font-weight="400" fill="#8a8270" text-anchor="start">колючее перо, сатира</text>
+<text x="441.0" y="596" font-size="13.5" font-weight="700" fill="#3f7a2c" text-anchor="start">★ Ronald Searle</text>
+<text x="441.0" y="615" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">Quentin Blake</text>
+<text x="441.0" y="634" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">Tomi Ungerer</text>
+<rect x="72.0" y="664" width="341.0" height="104" rx="8" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<text x="86.0" y="688" font-size="14.5" font-weight="700" fill="#1f2a24" text-anchor="start">Newspaper strip</text>
+<text x="215.5" y="688" font-size="12.5" font-weight="400" fill="#8a8270" text-anchor="start">газетная полоса</text>
+<text x="86.0" y="712" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">George Herriman</text>
+<text x="86.0" y="731" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">Gary Larson</text>
+<text x="86.0" y="750" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">Tony Millionaire</text>
+<rect x="427.0" y="664" width="341.0" height="104" rx="8" fill="#fff" stroke="#c9bfa8" stroke-width="1.5"/>
+<text x="441.0" y="688" font-size="14.5" font-weight="700" fill="#1f2a24" text-anchor="start">Dark elegant wit</text>
+<text x="578.6" y="688" font-size="12.5" font-weight="400" fill="#8a8270" text-anchor="start">тёмная изящная ирония</text>
+<text x="441.0" y="712" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">Edward Gorey</text>
+<text x="441.0" y="731" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">Wilhelm Busch</text>
+<text x="441.0" y="750" font-size="13.5" font-weight="400" fill="#5c5648" text-anchor="start">Joshua Barkman (False Knees)</text>
+<text x="72" y="800" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Строка художника: имя · страна, годы · что смотреть (одна строка, видно на его странице) · ссылка.</text>
+<rect x="72" y="812" width="696" height="48" rx="6" fill="#fff" stroke="#4fa83a" stroke-width="1.5"/>
+<text x="86" y="832" font-size="13" font-weight="400" fill="#1f2a24" text-anchor="start">★ Jon Klassen · Canada, b. 1981 — a white eye with the pupil pushed into the corner, no mouth:</text>
+<text x="86" y="851" font-size="13" font-weight="400" fill="#1f2a24" text-anchor="start">the joke is the side glance.</text>
+<text x="754" y="851" font-size="13" font-weight="700" fill="#3f7a2c" text-anchor="end">See the work → (Carle Museum shop)</text>
+<text x="72" y="880" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Чужая рука на странице — только Буш: «Ганс Хукебайн», 1867, общественное достояние,</text>
+<text x="72" y="899" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">первый ворон с дурным характером в книжке. У остальных — ссылки туда, где их работы показаны.</text>
+<rect x="54" y="938" width="732" height="170" rx="10" fill="#fbf8f1" stroke="#c9bfa8" stroke-width="2"/>
+<text x="72" y="966" font-size="16" font-weight="700" fill="#1f2a24" text-anchor="start">3 · Что выяснилось и где Edgar сейчас</text>
+<text x="72" y="990" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Пробы переносили линию, а лицо Edgar везде выходило одно. Художники различаются тем,</text>
+<text x="72" y="1010" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">что происходит на картинке: у Гори люди спокойны посреди беды, у Унгерера страшные</text>
+<text x="72" y="1030" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">с виду оказываются добрыми. Решено: терракота с кремом, стопка тонких учебников А4.</text>
+<text x="72" y="1050" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Манеру ищем дальше.</text>
+<rect x="72" y="1071" width="423.1" height="22" rx="6" fill="#fdf5dc" stroke="#b8860b" stroke-width="1.5"/>
+<text x="80" y="1087" font-size="12.5" font-weight="700" fill="#b8860b" text-anchor="start">слово автора: называем, что пробы делал генератор картинок?</text>
+<rect x="834" y="146" width="376" height="494" rx="16" fill="#fff" stroke="#4fa83a" stroke-width="3"/>
+<text x="854" y="178" font-size="13" font-weight="700" fill="#3f7a2c" text-anchor="start">ПОСТ · LinkedIn, по-английски</text>
+<text x="854" y="198" font-size="12.5" font-weight="400" fill="#8a8270" text-anchor="start">русский — в Telegram, если захочешь</text>
+<text x="854" y="232" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Картинка</text>
+<text x="946" y="232" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">черновик Edgar — наш рисунок,</text>
+<text x="946" y="251" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">их рисунков в посте нет</text>
+<text x="854" y="286" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Крючок</text>
+<text x="946" y="286" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">до 140 знаков: Fill in the Blank</text>
+<text x="946" y="305" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">получает маскота — ворона Edgar</text>
+<text x="854" y="340" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Тело</text>
+<text x="946" y="340" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">та же цепочка, что на странице:</text>
+<text x="946" y="359" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">зачем → четыре манеры списком →</text>
+<text x="946" y="378" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">трое, что зацепили (Сёрл, Гаулд,</text>
+<text x="946" y="397" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Классен) → что выяснилось →</text>
+<text x="946" y="416" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">где Edgar сейчас</text>
+<text x="854" y="451" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Ссылка</text>
+<text x="946" y="451" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">на страницу — первым комментарием,</text>
+<text x="946" y="470" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">после выкладки сайта</text>
+<text x="854" y="505" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Черновик</text>
+<text x="946" y="505" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">garden-herald/drafts/</text>
+<text x="946" y="524" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">linkedin-05-illustrators/post.md</text>
+<rect x="834" y="660" width="376" height="468" rx="16" fill="#f8ebe6" stroke="#b5523b" stroke-width="2"/>
+<text x="854" y="692" font-size="13" font-weight="700" fill="#b5523b" text-anchor="start">НАРУЖУ НЕ ИДЁТ</text>
+<text x="854" y="726" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Их рисунки</text>
+<text x="854" y="747" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">права у авторов; исключение —</text>
+<text x="854" y="766" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">Буш (1867) и ранний Херриман</text>
+<text x="854" y="803" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Пробы «Edgar в манере X»</text>
+<text x="854" y="824" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">рядом с именами художников это</text>
+<text x="854" y="843" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">прочтут как присвоение манеры</text>
+<text x="854" y="880" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Сверка с «Cranky, Crabby Crow»</text>
+<text x="854" y="901" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">книжка Табора — для себя,</text>
+<text x="854" y="920" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">чтобы не совпасть</text>
+<text x="854" y="957" font-size="14" font-weight="700" fill="#1f2a24" text-anchor="start">Цены и модели</text>
+<text x="854" y="978" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">сколько стоили пробы, чем</text>
+<text x="854" y="997" font-size="13" font-weight="400" fill="#5c5648" text-anchor="start">генерировали</text>
+</svg>

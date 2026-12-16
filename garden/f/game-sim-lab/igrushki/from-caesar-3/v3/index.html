@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>From caesar 3 — v3</title>
+<style>html,body{margin:0;background:#1b1b1b}canvas{display:block}</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const T = 28, GX = 10, GY = 52, W = 20, H = 15, PX = 582;
+const COST = { road: 2, house: 8, market: 25, temple: 35 };
+const UPKEEP = { market: 2, temple: 3 };
+const TOOLS = [
+  { id: 'road', n: 'Road  2', k: '1' }, { id: 'house', n: 'House  8', k: '2' },
+  { id: 'market', n: 'Market  25', k: '3' }, { id: 'temple', n: 'Temple  35', k: '4' },
+  { id: 'erase', n: 'Erase', k: '5' }, { id: 'staff', n: 'Staff on/off', k: '6' }
+];
+const P = { speed: 4, range: 30, decay: 3, spawn: 8, tax: 1, wbase: 6 };
+const SW = { agents: true, workers: true, religion: true, decay: true };
+const TARGET_POP = 60, TARGET_L2 = 3, SETTLERS = 2;
+let S, tool = 'house', mx = -1, my = -1, down = false, lastCell = -1;
+
+function reset() {
+  S = { grid: [], houses: {}, blds: [], walkers: [], money: 150, t: 0, taxT: 0, pop: 0, l2: 0,
+        workersUsed: 0, workersAvail: 0, over: null, msg: 'A market is ready. Place houses next to the road: settlers move in.', msgT: 9, net: 0,
+        pickT: 0, hes: [] };
+  for (let y = 0; y < H; y++) { S.grid.push(new Array(W).fill(0)); }
+  for (let x = 6; x <= 13; x++) S.grid[7][x] = 1;
+  // a starting market on the road, so the first minute has something to serve
+  S.grid[6][9] = 3; S.blds.push({ x: 9, y: 6, type: 'market', timer: P.spawn - 1, staffed: true, on: true });
+  window.IGRUSHKA.poslednyaya = null;
+}
+const idx = (x, y) => y * W + x;
+const inb = (x, y) => x >= 0 && y >= 0 && x < W && y < H;
+const NB = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+function roadNear(x, y) { return NB.some(d => inb(x + d[0], y + d[1]) && S.grid[y + d[1]][x + d[0]] === 1); }
+function say(m) { S.msg = m; S.msgT = 4; }
+function bldAt(x, y) { return S.blds.find(b => b.x === x && b.y === y); }
+function freeWorkers() { return S.workersAvail - S.workersUsed; }
+
+function reason(t, x, y) {
+  if (!inb(x, y)) return 'x';
+  const g = S.grid[y][x];
+  if (t === 'erase') return g ? '' : 'Nothing to erase here.';
+  if (t === 'staff') return (g === 3 || g === 4) ? '' : 'Click a market or temple to staff or unstaff it.';
+  if (g) return 'That tile is taken.';
+  if (S.money < COST[t]) return 'Not enough denarii (' + COST[t] + ').';
+  if (t === 'house' && !roadNear(x, y)) return 'A house must touch a road.';
+  return '';
+}
+function place(t, x, y) {
+  const r = reason(t, x, y);
+  if (r) { if (r !== 'x') say(r); return; }
+  if (t === 'staff') {
+    const b = bldAt(x, y);
+    if (b.on) { b.on = false; say('Staff sent home. 3 workers are free again.'); }
+    else if (!SW.workers || freeWorkers() >= 3) { b.on = true; say('Staffed.'); }
+    else say('Only ' + Math.max(0, freeWorkers()) + ' free workers. It needs 3. Unstaff another building first.');
+    return;
+  }
+  if (t === 'erase') {
+    const g = S.grid[y][x], tt = ['', 'road', 'house', 'market', 'temple'][g];
+    S.money += Math.floor(COST[tt] / 2);
+    S.grid[y][x] = 0; delete S.houses[idx(x, y)];
+    S.blds = S.blds.filter(b => !(b.x === x && b.y === y));
+    return;
+  }
+  S.money -= COST[t];
+  S.grid[y][x] = { road: 1, house: 2, market: 3, temple: 4 }[t];
+  if (t === 'house') S.houses[idx(x, y)] = { x, y, pop: 0, lvl: 1, food: 0, rel: 0, gt: 0, ut: 0, dt: 0 };
+  if (t === 'market' || t === 'temple') {
+    // hesitation: seconds from picking the tool (or the last such build) to this placement
+    S.hes.push(+(S.t - S.pickT).toFixed(1)); S.pickT = S.t;
+    const fits = !SW.workers || freeWorkers() >= 3;
+    S.blds.push({ x, y, type: t, timer: P.spawn - 1, staffed: false, on: fits });
+    if (!fits) say('Built, but no free workers: it stands empty. Unstaff another building to move workers here.');
+    else if (!roadNear(x, y)) say('This ' + t + ' touches no road: its walker cannot leave.');
+  }
+}
+
+function serve(hx, hy, kind) {
+  const h = S.houses[idx(hx, hy)];
+  if (!h) return;
+  if (kind === 'market') h.food = 100; else h.rel = 100;
+}
+function serveAround(x, y, kind) { NB.forEach(d => { if (inb(x + d[0], y + d[1])) serve(x + d[0], y + d[1], kind); }); }
+function pickNext(w) {
+  const c = NB.map(d => [w.x + d[0], w.y + d[1]]).filter(p => inb(p[0], p[1]) && S.grid[p[1]][p[0]] === 1 && !(w.prev && p[0] === w.prev[0] && p[1] === w.prev[1]));
+  if (w.steps <= 0) return false;
+  if (c.length) { const p = c[Math.floor(Math.random() * c.length)]; w.nx = p[0]; w.ny = p[1]; return true; }
+  if (w.prev && S.grid[w.prev[1]][w.prev[0]] === 1) { w.nx = w.prev[0]; w.ny = w.prev[1]; return true; }
+  return false;
+}
+function spawnWalker(b) {
+  const c = NB.map(d => [b.x + d[0], b.y + d[1]]).filter(p => inb(p[0], p[1]) && S.grid[p[1]][p[0]] === 1);
+  if (!c.length) return;
+  const p = c[Math.floor(Math.random() * c.length)];
+  const w = { x: p[0], y: p[1], prev: null, steps: P.range, kind: b.type, p: 0, nx: 0, ny: 0 };
+  serveAround(w.x, w.y, w.kind);
+  if (pickNext(w)) S.walkers.push(w);
+}
+
+function update(dt) {
+  S.t += dt;
+  if (S.msgT > 0) S.msgT -= dt;
+  // workforce (Resources): each service building needs 3 workers; the player decides which buildings are staffed
+  S.workersAvail = SW.workers ? P.wbase + Math.floor(S.pop / 4) : 999;
+  let used = 0;
+  S.blds.forEach(b => { if (b.on && (!SW.workers || used + 3 <= S.workersAvail)) { b.staffed = true; used += 3; } else b.staffed = false; });
+  S.workersUsed = SW.workers ? used : 0;
+  // buildings send walkers (Agents) or serve a radius (switch off)
+  S.blds.forEach(b => {
+    if (!b.staffed) return;
+    if (SW.agents) {
+      b.timer += dt;
+      if (b.timer >= P.spawn) { b.timer = 0; spawnWalker(b); }
+    } else {
+      Object.values(S.houses).forEach(h => { if (Math.abs(h.x - b.x) + Math.abs(h.y - b.y) <= 4) serve(h.x, h.y, b.type); });
+    }
+  });
+  // walkers
+  S.walkers = S.walkers.filter(w => {
+    w.p += P.speed * dt;
+    while (w.p >= 1) {
+      w.p -= 1;
+      if (S.grid[w.ny][w.nx] !== 1) return false;
+      w.prev = [w.x, w.y]; w.x = w.nx; w.y = w.ny; w.steps--;
+      serveAround(w.x, w.y, w.kind);
+      if (!pickNext(w)) return false;
+    }
+    return true;
+  });
+  // houses
+  let pop = 0, l2 = 0;
+  Object.values(S.houses).forEach(h => {
+    if (SW.decay) { h.food = Math.max(0, h.food - P.decay * dt); h.rel = Math.max(0, h.rel - P.decay * dt); }
+    const cap = h.lvl === 1 ? 4 : 8;
+    const hasRoad = roadNear(h.x, h.y);
+    h.gt += dt;
+    if (h.gt >= 1.5) {
+      h.gt = 0;
+      // settlers: any house on a road fills to 2 by itself; growth beyond that needs food
+      if (!hasRoad) { if (h.pop > 0) h.pop--; }
+      else if (h.pop < SETTLERS) h.pop++;
+      else if (h.food > 0 && h.pop < cap) h.pop++;
+      else if (h.food <= 0 && h.pop > SETTLERS) h.pop--;
+    }
+    const relOk = !SW.religion || h.rel > 40;
+    if (h.lvl === 1) {
+      if (h.pop >= 4 && h.food > 40 && relOk) { h.ut += dt; if (h.ut >= 4) { h.lvl = 2; h.ut = 0; } } else h.ut = 0;
+    } else {
+      if (h.food <= 0 || (SW.religion && h.rel <= 0)) { h.dt += dt; if (h.dt >= 5) { h.lvl = 1; h.dt = 0; h.pop = Math.min(h.pop, 4); } } else h.dt = 0;
+    }
+    pop += h.pop; if (h.lvl === 2) l2++;
+  });
+  S.pop = pop; S.l2 = l2;
+  // taxes and upkeep every 3 s (Real-Time: the city earns and costs while you wait)
+  let inc = 0;
+  Object.values(S.houses).forEach(h => { inc += h.pop * (h.lvl === 1 ? 0.4 : 0.9) * P.tax; });
+  S.blds.forEach(b => { inc -= UPKEEP[b.type]; });
+  S.net = inc;
+  S.taxT += dt;
+  if (S.taxT >= 3) { S.taxT = 0; S.money += inc; }
+  if (pop >= TARGET_POP && l2 >= TARGET_L2) finish('win');
+  else if (S.money < -40) finish('lose');
+}
+function finish(r) {
+  S.over = r;
+  const n = S.hes.length, avg = n ? +(S.hes.reduce((a, b) => a + b, 0) / n).toFixed(1) : 0;
+  window.IGRUSHKA.poslednyaya = { ishod: r === 'win' ? 'win' : 'lose', vremya: Math.round(S.t), pop: S.pop, level2: S.l2, money: Math.round(S.money),
+    markets: S.blds.filter(b => b.type === 'market').length, temples: S.blds.filter(b => b.type === 'temple').length,
+    market_temple_builds: n, avg_seconds_before_market_or_temple: avg, seconds_each: S.hes.slice(0, 12) };
+}
+
+// ---------- input
+function pos(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; }
+function cellAt(x, y) { const cx = Math.floor((x - GX) / T), cy = Math.floor((y - GY) / T); return inb(cx, cy) ? [cx, cy] : null; }
+function toolAt(x, y) { for (let i = 0; i < TOOLS.length; i++) if (x >= PX && x <= PX + 114 && y >= GY + i * 34 && y <= GY + i * 34 + 30) return TOOLS[i].id; return null; }
+function pick(t) { tool = t; if (t === 'market' || t === 'temple') S.pickT = S.t; }
+cv.addEventListener('mousemove', e => {
+  [mx, my] = pos(e);
+  if (down && !S.over && (tool === 'road' || tool === 'erase')) { const c = cellAt(mx, my); if (c && idx(c[0], c[1]) !== lastCell) { lastCell = idx(c[0], c[1]); place(tool, c[0], c[1]); } }
+});
+cv.addEventListener('mousedown', e => {
+  [mx, my] = pos(e);
+  if (S.over) { reset(); return; }
+  const t = toolAt(mx, my);
+  if (t) { pick(t); return; }
+  const c = cellAt(mx, my);
+  if (c) { down = true; lastCell = idx(c[0], c[1]); place(tool, c[0], c[1]); }
+});
+window.addEventListener('mouseup', () => { down = false; lastCell = -1; });
+cv.addEventListener('mouseleave', () => { mx = my = -1; });
+window.addEventListener('keydown', e => {
+  if (e.key === 'r' || e.key === 'R') reset();
+  const t = TOOLS.find(t => t.k === e.key); if (t) pick(t.id);
+});
+
+// ---------- drawing
+function txt(s, x, y, col, size, al) { ctx.fillStyle = col || '#ddd'; ctx.font = (size || 12) + 'px monospace'; ctx.textAlign = al || 'left'; ctx.fillText(s, x, y); }
+function bar(x, y, w, h, f, col) { ctx.fillStyle = '#333'; ctx.fillRect(x, y, w, h); ctx.fillStyle = col; ctx.fillRect(x, y, w * Math.max(0, Math.min(1, f)), h); }
+function draw() {
+  ctx.fillStyle = '#1b1b1b'; ctx.fillRect(0, 0, 700, 500);
+  txt('Mouse: pick a tool, click or drag on the map. Keys 1–6 pick tools, R restarts.', 10, 16, '#ccc', 12);
+  txt('Market = food (houses grow past 2). Temple = religion (needed for level 2). Each building needs 3 workers: staff only some.', 10, 34, '#999', 10);
+  ctx.fillStyle = '#262626'; ctx.fillRect(GX, GY, W * T, H * T);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const px = GX + x * T, py = GY + y * T, g = S.grid[y][x];
+    ctx.strokeStyle = '#2e2e2e'; ctx.strokeRect(px + .5, py + .5, T, T);
+    if (g === 1) { ctx.fillStyle = '#7a7a72'; ctx.fillRect(px + 3, py + 3, T - 6, T - 6); }
+  }
+  // road links look joined
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (S.grid[y][x] === 1) {
+    const px = GX + x * T, py = GY + y * T; ctx.fillStyle = '#7a7a72';
+    if (x + 1 < W && S.grid[y][x + 1] === 1) ctx.fillRect(px + T - 4, py + 3, 8, T - 6);
+    if (y + 1 < H && S.grid[y + 1][x] === 1) ctx.fillRect(px + 3, py + T - 4, T - 6, 8);
+  }
+  Object.values(S.houses).forEach(h => {
+    const px = GX + h.x * T, py = GY + h.y * T;
+    ctx.fillStyle = h.lvl === 2 ? '#d8d0b0' : '#a89878'; ctx.fillRect(px + 2, py + 2, T - 4, T - 9);
+    for (let i = 0; i < h.pop; i++) { ctx.fillStyle = '#333'; ctx.fillRect(px + 4 + (i % 4) * 5, py + 5 + Math.floor(i / 4) * 5, 3, 3); }
+    bar(px + 2, py + T - 6, 11, 3, h.food / 100, '#e0a040');
+    if (SW.religion) bar(px + 15, py + T - 6, 11, 3, h.rel / 100, '#6aa0e0');
+    // wants: what this house is waiting for
+    if (h.pop >= SETTLERS && h.food <= 0 && h.lvl === 1) { ctx.fillStyle = '#e0a040'; ctx.fillRect(px + T - 9, py + 3, 6, 6); }
+    else if (SW.religion && h.lvl === 1 && h.pop >= 4 && h.food > 40 && h.rel <= 40) { ctx.fillStyle = '#6aa0e0'; ctx.fillRect(px + T - 9, py + 3, 6, 6); }
+    if (!roadNear(h.x, h.y)) { ctx.strokeStyle = '#d44'; ctx.strokeRect(px + 2, py + 2, T - 4, T - 4); }
+  });
+  S.blds.forEach(b => {
+    const px = GX + b.x * T, py = GY + b.y * T;
+    ctx.fillStyle = b.type === 'market' ? '#c8802a' : '#4a7ac0'; ctx.fillRect(px + 2, py + 2, T - 4, T - 4);
+    txt(b.type === 'market' ? 'M' : 'T', px + T / 2, py + T / 2 + 5, '#111', 14, 'center');
+    if (!b.staffed) { ctx.strokeStyle = '#e44'; ctx.lineWidth = 2; ctx.strokeRect(px + 1, py + 1, T - 2, T - 2); ctx.lineWidth = 1; txt('empty', px + T / 2, py - 2, '#e66', 9, 'center'); }
+  });
+  S.walkers.forEach(w => {
+    const x = GX + (w.x + (w.nx - w.x) * w.p) * T + T / 2, y = GY + (w.y + (w.ny - w.y) * w.p) * T + T / 2;
+    ctx.fillStyle = w.kind === 'market' ? '#ffb347' : '#8fc0ff'; ctx.beginPath(); ctx.arc(x, y, 5, 0, 7); ctx.fill();
+    ctx.strokeStyle = '#111'; ctx.stroke();
+  });
+  // ghost
+  const c = cellAt(mx, my); let canClick = false;
+  if (c && !S.over) {
+    const r = reason(tool, c[0], c[1]); canClick = !r;
+    ctx.strokeStyle = r ? '#d44' : '#6d6'; ctx.lineWidth = 2; ctx.strokeRect(GX + c[0] * T + 1, GY + c[1] * T + 1, T - 2, T - 2); ctx.lineWidth = 1;
+    if (!r && tool !== 'erase' && tool !== 'road' && tool !== 'staff') { ctx.globalAlpha = .4; ctx.fillStyle = '#fff'; ctx.fillRect(GX + c[0] * T + 4, GY + c[1] * T + 4, T - 8, T - 8); ctx.globalAlpha = 1; }
+  }
+  // panel
+  TOOLS.forEach((t, i) => {
+    const y = GY + i * 34, on = tool === t.id;
+    ctx.fillStyle = on ? '#4a4a40' : '#2c2c2c'; ctx.fillRect(PX, y, 114, 30);
+    ctx.strokeStyle = on ? '#e8e0a0' : '#555'; ctx.strokeRect(PX + .5, y + .5, 114, 30);
+    txt(t.k + '  ' + t.n, PX + 8, y + 20, on ? '#fff' : '#bbb', 12);
+  });
+  let y0 = GY + 6 * 34 + 12;
+  txt('Denarii  ' + Math.floor(S.money), PX, y0, S.money < 0 ? '#e66' : '#ee9', 13);
+  txt((S.net >= 0 ? '+' : '') + S.net.toFixed(1) + ' per 3s', PX, y0 + 14, S.net < 0 ? '#e88' : '#9c9', 11);
+  const fw = freeWorkers();
+  txt('Workers ' + (SW.workers ? S.workersUsed + '/' + S.workersAvail : 'free'), PX, y0 + 32, SW.workers && fw < 3 ? '#e88' : '#ccc', 12);
+  if (SW.workers) txt(fw >= 3 ? 'room for 1 more building' : 'no room: ' + fw + ' free', PX, y0 + 44, fw >= 3 ? '#9c9' : '#e88', 10);
+  txt('Population', PX, y0 + 62, '#ccc', 11); txt(S.pop + '/' + TARGET_POP, PX + 114, y0 + 62, '#ccc', 11, 'right');
+  bar(PX, y0 + 66, 114, 8, S.pop / TARGET_POP, S.pop >= TARGET_POP ? '#6c6' : '#999');
+  txt('Level-2 houses', PX, y0 + 88, '#ccc', 11); txt(S.l2 + '/' + TARGET_L2, PX + 114, y0 + 88, '#ccc', 11, 'right');
+  bar(PX, y0 + 92, 114, 8, S.l2 / TARGET_L2, S.l2 >= TARGET_L2 ? '#6c6' : '#999');
+  txt('Orange dot: house wants food', PX, y0 + 116, '#888', 9); txt('Blue dot: wants religion', PX, y0 + 128, '#888', 9);
+  txt('Under -40: Caesar recalls you', PX, y0 + 142, '#888', 9);
+  txt('Time ' + Math.floor(S.t) + 's', PX, y0 + 156, '#888', 10);
+  if (S.msgT > 0) txt(S.msg, 10, 492, '#e8d890', 12);
+  if (S.over) {
+    ctx.fillStyle = 'rgba(0,0,0,.72)'; ctx.fillRect(0, 0, 700, 500);
+    txt(S.over === 'win' ? 'Caesar is pleased.' : 'Caesar recalls you.', 350, 230, '#fff', 26, 'center');
+    txt('Pop ' + S.pop + ' · level-2 houses ' + S.l2 + ' · ' + Math.floor(S.t) + ' s', 350, 260, '#bbb', 13, 'center');
+    txt('Click or press R to play again', 350, 290, '#e8d890', 13, 'center');
+    canClick = true;
+  }
+  if (toolAt(mx, my)) canClick = true;
+  cv.style.cursor = canClick ? 'pointer' : 'default';
+}
+
+// ---------- toy contract
+window.IGRUSHKA = {
+  ruchki: [
+    { id: 'wbase', nazv: 'starting workers (3 per building)', min: 3, max: 20, shag: 1, znach: 6 },
+    { id: 'speed', nazv: 'walker speed — tiles per second', min: 1, max: 10, shag: 0.5, znach: 4 },
+    { id: 'range', nazv: 'walker range — steps before it vanishes', min: 8, max: 80, shag: 2, znach: 30 },
+    { id: 'spawn', nazv: 'seconds between walkers from one building', min: 2, max: 20, shag: 1, znach: 8 },
+    { id: 'decay', nazv: 'how fast a house forgets service', min: 0.5, max: 8, shag: 0.5, znach: 3 },
+    { id: 'tax', nazv: 'tax income multiplier', min: 0.3, max: 3, shag: 0.1, znach: 1 }
+  ],
+  vyklyuchateli: [
+    { id: 'agents', nazv: 'Walkers — services travel by road (off: instant radius 4)', kirpich: 'Agents', vkl: true },
+    { id: 'workers', nazv: 'Workforce — buildings need 3 workers each', kirpich: 'Resources', vkl: true },
+    { id: 'religion', nazv: 'Temples — level 2 needs religion too', kirpich: 'Upgrades', vkl: true },
+    { id: 'decay', nazv: 'Fading service — houses forget over time', kirpich: 'Real-Time Games', vkl: true }
+  ],
+  ustanovit(id, v) { if (id in P) P[id] = v; },
+  pereklyuchit(id, vkl) { if (id in SW) SW[id] = vkl; if (id === 'agents' && !vkl) S.walkers = []; },
+  sbros() { reset(); },
+  poslednyaya: null
+};
+
+reset();
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
+  if (!S.over) update(dt);
+  draw();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>

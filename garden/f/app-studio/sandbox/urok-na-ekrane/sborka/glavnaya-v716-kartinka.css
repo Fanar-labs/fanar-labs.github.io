@@ -1,0 +1,10 @@
+/* v7.16 (29.11, author «Собирай» after his pass over v7.15).
+   (1) The settings go up and to the right (author: «настройки, которые сейчас сверху влево… логично, конечно, наверх с притягиванием к
+   праву»): the head of the board holds only them now, the name lives at the bottom left. An auto margin, not flex-end, so a row wider than
+   the board still scrolls from its first chip. */
+.v7 .board.namedown .hset>:first-child{margin-left:auto}
+/* (2) The picture is the big button (author: «интуитивно хочется нажать на этот интерфейс бинго и что-то получить»; his rule of 26.11:
+   «нам нужна большая область, нажав на которую мы попадём… в экран конструктора», no pulsing). A click anywhere on the scheme and the
+   steps does what the one button does; the button stays where it is, across from the name. */
+.v7 .board:not(.live):not(.facing) .howp.tap{cursor:pointer;border-radius:calc(var(--u)*2);transition:background-color .15s}
+.v7 .board:not(.live):not(.facing) .howp.tap:hover{background-color:rgba(212,94,20,.05)}

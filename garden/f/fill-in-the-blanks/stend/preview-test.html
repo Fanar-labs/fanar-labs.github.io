@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Стенд окна превью</title>
+<style>html,body{margin:0;height:100%;background:#e4e1d8}</style>
+<script>
+/* Стенд окна превью (extension/preview.html): подставной chrome с листом в хранилище сессии — как его кладёт боковая панель.
+   ?lv=1 — три уровня; ?long=1 — длинный текст на две страницы; &pg=<json> — запомненные настройки страницы (fibPage2) для кадра;
+   &go=<n> — открыть n-ю страницу (0 — первая); &lvc=2,3,5:firstlen — свои коды уровней (это — готовые уровни панели, lvDefault3). */
+(function () {
+  var q = new URLSearchParams(location.search), local = {}, session = {}, ls = [];
+  function area(st) {
+    return {
+      get: function (k, cb) { var o = {}; k.forEach(function (x) { if (st[x] != null) o[x] = st[x]; }); setTimeout(function () { cb(o); }, 0); },
+      set: function (o) { var ch = {}; Object.keys(o).forEach(function (k) { st[k] = JSON.parse(JSON.stringify(o[k])); ch[k] = { newValue: st[k] }; });
+        window.__log.push('set ' + Object.keys(o).join(',')); setTimeout(function () { ls.forEach(function (f) { f(ch); }); }, 0); }
+    };
+  }
+  window.__log = [];
+  window.chrome = { runtime: { id: '' }, storage: { local: area(local), session: area(session), onChanged: { addListener: function (f) { ls.push(f); } } } };
+  window.__session = session; window.__local = local;
+  window.__lv = q.get('lv') === '1'; if (q.get('lvc')) window.__lvc = q.get('lvc').split(','); window.__long = q.get('long') === '1'; window.__go = q.get('go');
+  if (q.get('pg')) try { local.fibPage2 = JSON.parse(q.get('pg')); } catch (e) { /* кривой json — настройки по умолчанию */ }
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="fib-preview-host"></div>
+<script src="../extension/formy.js"></script>
+<script src="../extension/core.js"></script>
+<script src="../extension/export.js"></script>
+<script src="../extension/ttf.js"></script>
+<script src="../extension/pdfout.js"></script>
+<script src="../extension/panel.js"></script>
+<script>
+(function () {
+  var T = ['My city has changed a lot since I was a child. When I was young, there were no big shopping centres and people bought food at the market.',
+    'Now there are modern buildings everywhere, and the old houses have disappeared. The streets are busier and the air is not as clean as it used to be.',
+    'However, some things are better. There is a new park near my house, and the buses are faster and more comfortable than before.'];
+  if (window.__long) for (var i = 0; i < 4; i++) T = T.concat(T.slice(0, 3));
+  var hide = ['changed', 'bought', 'disappeared', 'busier', 'clean', 'better', 'faster', 'comfortable', 'buildings', 'market'];
+  var model = T.map(function (t) {
+    var gaps = [];
+    hide.forEach(function (w) { var i = t.indexOf(w); if (i >= 0) gaps.push([i, i + w.length]); });
+    gaps.sort(function (a, b) { return a[0] - b[0]; });
+    return { text: t, gaps: gaps };
+  });
+  var o = { level: 2, clue: 'firstlen', extra: '', listen: false, key: 'text', title: 'My City Has Changed', bank: 'mix', bankForms: false,
+    hint: 'none', baseBr: false, bankBase: false, src: 'https://example.org/city', levels: window.__lv ? (window.__lvc || ['1', '3', '6']) : null };
+  var r = FIB.rungOpts(o, 2, false, 'firstlen', '');
+  ['bank', 'baseBr', 'hint', 'bankBase', 'extra'].forEach(function (k) { o[k] = r[k]; });
+  window.__session['pv:5'] = { model: model, o: o, letter: false };
+  if (window.__go != null) window.__session['pv:5'].go = { i: +window.__go, t: 1 };
+  history.replaceState(null, '', location.pathname + '?tab=5' + (window.__lv ? '&lv=1' : '') + (window.__long ? '&long=1' : '') +
+    (/[?&]inpage=1/.test(location.search) ? '&inpage=1' : ''));
+})();
+</script>
+<script src="../extension/preview.js"></script>
+</body>
+</html>

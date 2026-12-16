@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Fill in the blanks — buttons</title>
+<style>html,body{margin:0;height:100%;background:#fffdf8}</style>
+<script>
+/* Панель для stend/knopki.html: живой код extension/, поверх — аналоговый набор кнопок (stend/knopki-kit.js). ?kit=0|A|B · &lv=1 */
+(function () {
+  var st = {};
+  window.chrome = { runtime: { id: 'stend', lastError: null, getURL: function (p) { return '../extension/' + p; }, onMessage: { addListener: function () {} } },
+    storage: { session: { get: function (k, cb) { setTimeout(function () { cb({}); }, 0); }, set: function (o) { for (var k in o) st[k] = o[k]; } },
+      local: { get: function (k, cb) { setTimeout(function () { cb({}); }, 0); }, set: function () {} }, onChanged: { addListener: function () {} } } };
+  try { localStorage.setItem('fibCoach2', '3'); localStorage.setItem('fibCoach', '2'); } catch (e) { /* пусто */ }
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="fib-panel-host"></div>
+<script>
+['formy.js', 'core.js', 'fokusy.js', 'export.js', 'ttf.js', 'pdfout.js', 'qr.js', 'panel.js'].forEach(function (f) {
+  document.write('<script src="../extension/' + f + '?t=' + Date.now() + '"><\/script>');
+});
+document.write('<script src="knopki-kit.js?t=' + Date.now() + '"><\/script>');
+</script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), kit = q.get('kit') || '0';
+  var P = ['My city has changed a lot since I was a child. When I was young, people bought food at the market.',
+    'Now there are modern buildings everywhere, and the old houses have disappeared. The streets are busier and the air is not as clean as it used to be.',
+    'However, some things are better. There is a new park near my house, and the buses are faster than before.'];
+  function gaps(t, words) { var at = 0; return words.map(function (w) { var i = t.indexOf(w, at); at = i + w.length; return [i, i + w.length]; }); }
+  var api = FIB.mountPanel(document.getElementById('fib-panel-host'), { side: true, tabId: 5, paras: [], title: 'My City Has Changed', onClose: function () {} });
+  api.restore({ title: 'My City Has Changed', origin: 'Selected text', model: [
+    { text: P[0], gaps: gaps(P[0], ['changed', 'bought', 'market']) },
+    { text: P[1], gaps: gaps(P[1], ['buildings', 'disappeared', 'busier']) },
+    { text: P[2], gaps: gaps(P[2], ['better', 'faster']) }] });
+  if (kit !== '0' && window.FIB_KIT) { var s = document.createElement('style'); s.textContent = FIB_KIT.common + FIB_KIT[kit]; api.shadow.appendChild(s); }
+  if (q.get('lv') === '1') setTimeout(function () { api.shadow.querySelector('.x3').click(); }, 200);
+})();
+</script>
+</body>
+</html>

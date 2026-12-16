@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Bell in the Deep v1</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:700px;height:500px}</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const CX = 260, CY = 250, R = 196, PX = 24, PANEL = 520, N = 6;
+const K = { sp: 14, winch: 12, light: 140, big: 50 };
+const SW = { gauge: true, big: true, fish: true, light: true, details: true };
+
+const BANDS = [
+  { sign: 'CAM ROOMS · AI-RUN · NO EXPERIENCE', col: '#ff4fa0',
+    title: 'People stream into AI-run cam rooms.',
+    detail: 'The AI writes the script, the chat and the face. People are the warm body in the chair.' },
+  { sign: 'SHIFT CHANGE · 4,000 ON THE LIST', col: '#ffb347',
+    title: 'A queue for the night shift at the cam rooms.',
+    detail: 'An AI ranks them every hour. The bottom tenth is cut and the list refills by morning.' },
+  { sign: 'FACE LICENSE · RENT YOUR LOOK', col: '#7be0ff',
+    title: 'People rent their faces to AI models and stream behind the mask.',
+    detail: 'The face is the product. The person under it is paid per hour of being watched.' },
+  { sign: 'SCAM FLOOR 6 · SCRIPTS BY AI', col: '#b6ff6a',
+    title: 'People line up to man the phones of an AI-run scam floor.',
+    detail: 'The AI picks the victims and writes the lines. Humans are hired for the trusted voice.' },
+  { sign: 'VERIFIED HUMAN · PREMIUM', col: '#d49bff',
+    title: 'A queue to be the "real human" in chats for paying lonely users.',
+    detail: 'Being human became a luxury tier. The badge costs extra and the human is paid little.' },
+  { sign: 'LAST SHIFT · MODELS RETIRED', col: '#ff6a5a',
+    title: 'Cam rooms with no model left. Only the audience is human.',
+    detail: 'AI performers stream to AI viewers. People are hired to watch, so the numbers look real.' }
+];
+
+let S;
+function roof(k) { return 12 + k * K.sp; }
+function floorD() { return roof(N - 1) + K.sp + 8; }
+function hash(n) { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+function sy(wy) { return CY + (wy - S.depth) * PX; }
+
+function reset() {
+  S = { depth: 0, target: 0, speed: 0, t: 0, clock: 0, started: false, over: false,
+    passed: Array(N).fill(false), read: Array(N).fill(false), dwell: 0,
+    ev: null, evTimer: K.big * 0.6, fleeT: 0, sway: 0, bigSeen: 0,
+    flash: 0, flashN: 0, drag: false, mx: 0, my: 0, fish: [] };
+  const F = floorD();
+  for (let i = 0; i < 30; i++) {
+    const wy = 3 + Math.random() * (F - 3);
+    S.fish.push({ wy, x: (Math.random() - 0.5) * 520, vx: (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 25),
+      s: 0.8 + Math.random() * 0.7, a: 1, flee: 0, ph: Math.random() * 6 });
+  }
+}
+
+function startIfNeeded() { if (!S.started) S.started = true; }
+function pay(dm) { if (S.over) return; startIfNeeded(); S.target = Math.max(0, Math.min(floorD(), S.target + dm)); }
+
+function pos(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height };
+}
+function endBtn() { return { x: 190, y: 290, w: 160, h: 34 }; }
+function inRect(p, b) { return p.x >= b.x && p.x <= b.x + b.w && p.y >= b.y && p.y <= b.y + b.h; }
+
+cv.addEventListener('mousedown', e => {
+  const p = pos(e); S.mx = p.x; S.my = p.y;
+  if (S.over) { if (inRect(p, endBtn())) reset(); return; }
+  if (p.x >= PANEL) { S.drag = true; S.lastY = p.y; startIfNeeded(); }
+});
+window.addEventListener('mousemove', e => {
+  const p = pos(e); S.mx = p.x; S.my = p.y;
+  if (S.drag) { pay((p.y - S.lastY) * K.winch / 100); S.lastY = p.y; }
+});
+window.addEventListener('mouseup', () => { S.drag = false; });
+cv.addEventListener('wheel', e => { e.preventDefault(); pay(e.deltaY / 100 * K.winch * 0.25); }, { passive: false });
+window.addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') reset(); });
+
+function bandIndex() {
+  for (let k = N - 1; k >= 0; k--) if (S.depth >= roof(k) + 0.2 * K.sp) return S.depth < roof(k) + K.sp * 1.2 || k === N - 1 ? k : -2;
+  return -1;
+}
+
+function update(dt) {
+  S.clock += dt;
+  const F = floorD();
+  S.target = Math.max(0, Math.min(F, S.target));
+  const prev = S.depth;
+  let step = (S.target - S.depth) * Math.min(1, dt * 4);
+  const mx = 10 * dt; step = Math.max(-mx, Math.min(mx, step));
+  S.depth += step;
+  S.speed += ((S.depth - prev) / dt - S.speed) * Math.min(1, dt * 8);
+  if (S.over) return;
+  if (S.started) S.t += dt;
+  for (let k = 0; k < N; k++) {
+    if (!S.passed[k] && S.depth >= roof(k) + 0.2 * K.sp) {
+      S.passed[k] = true; S.flash = 4; S.flashN = k;
+    }
+  }
+  S.flash = Math.max(0, S.flash - dt);
+  const b = bandIndex();
+  if (b >= 0 && Math.abs(S.speed) < 0.4) {
+    S.dwell += dt;
+    if (S.dwell >= 2) S.read[b] = true;
+  } else S.dwell = Math.max(0, S.dwell - dt * 2);
+  // exceptional event
+  if (SW.big && S.started) {
+    if (!S.ev) {
+      if (S.depth > 15) S.evTimer -= dt;
+      if (S.evTimer <= 0) {
+        S.ev = { t: 0, dur: 10 }; S.fleeT = 25; S.bigSeen++;
+        for (const f of S.fish) f.flee = 1;
+      }
+    } else {
+      S.ev.t += dt; S.sway = 1;
+      if (S.ev.t >= S.ev.dur) { S.ev = null; S.evTimer = K.big * (0.7 + Math.random() * 0.6); }
+    }
+  }
+  if (!S.ev) S.sway = Math.max(0, S.sway - dt * 0.15);
+  S.fleeT = Math.max(0, S.fleeT - dt);
+  for (const f of S.fish) {
+    f.flee = Math.max(0, f.flee - dt * 0.5);
+    const away = f.x >= 0 ? 1 : -1;
+    f.x += (f.vx + away * 240 * f.flee) * dt;
+    if (f.x > 280) f.x = -280; if (f.x < -280) f.x = 280;
+    f.a += ((S.fleeT > 0 ? 0 : 1) - f.a) * Math.min(1, dt * 1.5);
+  }
+  if (S.started && S.depth >= F - 0.05) finish();
+}
+
+function finish() {
+  S.over = true;
+  const n = S.passed.filter(Boolean).length, r = S.read.filter(Boolean).length;
+  window.IGRUSHKA.poslednyaya = { ishod: 'sea floor', vremya: Math.round(S.t), rooftops: n, chitano: r, bolshoe: S.bigSeen,
+    stroka: 'reached the floor in ' + Math.round(S.t) + ' s · ' + n + '/' + N + ' rooftops · ' + r + ' details read · big shape ' + S.bigSeen + 'x' };
+}
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function darkness() { return SW.light ? Math.min(1, S.depth / K.light) : 0.25; }
+
+function drawCity(dark) {
+  const sp = K.sp;
+  for (let k = 0; k < N; k++) {
+    const topW = roof(k), botW = topW + sp + 6;
+    if (sy(botW) < CY - R - 20 || sy(topW - 1) > CY + R + 20) continue;
+    let x = CX - R - 20, i = 0;
+    const base = 22 + (k % 2) * 6;
+    while (x < CX + R + 20) {
+      const w = 50 + hash(k * 17 + i) * 50, off = (hash(k * 31 + i * 7) - 0.5) * 1.4;
+      const ty = sy(topW + off), by = sy(botW);
+      ctx.fillStyle = 'rgb(' + base + ',' + (base + 8) + ',' + (base + 18) + ')';
+      ctx.fillRect(x, ty, w - 3, by - ty);
+      ctx.fillStyle = 'rgba(255,255,255,0.06)'; ctx.fillRect(x, ty, w - 3, 3);
+      const r0 = Math.max(0, Math.floor((CY - R - 20 - ty) / 20));
+      for (let row = r0; ty + 14 + row * 20 < Math.min(by, CY + R + 20); row++) {
+        for (let col = 0; col * 14 + 8 < w - 12; col++) {
+          const h = hash(k * 1000 + i * 37 + col * 7 + row * 3);
+          ctx.fillStyle = h > 0.74 ? (h > 0.9 ? 'rgba(255,90,170,0.55)' : 'rgba(255,200,110,0.45)') : 'rgba(5,10,16,0.7)';
+          ctx.fillRect(x + 6 + col * 14, ty + 14 + row * 20, 8, 11);
+        }
+      }
+      x += w; i++;
+    }
+  }
+}
+
+function drawSigns() {
+  const sp = K.sp;
+  for (let k = 0; k < N; k++) {
+    const sgn = sy(roof(k) + 0.35 * sp), fy = sy(roof(k) + 0.58 * sp);
+    if (fy < CY - R - 40 || sgn > CY + R + 40) continue;
+    const B = BANDS[k], door = CX + (hash(k * 9 + 3) - 0.5) * 120;
+    ctx.fillStyle = B.col; ctx.globalAlpha = 0.18; ctx.fillRect(door - 130, sgn - 10, 260, fy - sgn + 40); ctx.globalAlpha = 1;
+    ctx.fillStyle = '#05090d'; ctx.fillRect(door - 112, sgn - 12, 224, 24);
+    ctx.strokeStyle = B.col; ctx.lineWidth = 2; ctx.strokeRect(door - 112, sgn - 12, 224, 24);
+    ctx.fillStyle = B.col; ctx.font = 'bold 10px monospace'; ctx.textAlign = 'center';
+    ctx.fillText(B.sign, door, sgn + 4);
+    ctx.fillStyle = 'rgba(255,240,220,0.9)'; ctx.fillRect(door - 14, fy - 8, 28, 40);
+    for (let i = 0; i < 12; i++) {
+      const sign = i % 2 ? 1 : -1, d = 200 - ((i * 37 + S.clock * 22) % 190);
+      const x = door + sign * (14 + d), y = fy + 22;
+      ctx.fillStyle = 'rgba(8,12,18,0.95)'; ctx.fillRect(x - 4, y - 18, 8, 18);
+      ctx.beginPath(); ctx.arc(x, y - 22, 4.5, 0, 6.3); ctx.fill();
+      ctx.fillStyle = B.col; ctx.globalAlpha = 0.5; ctx.fillRect(x - 4, y - 18, 8, 2); ctx.globalAlpha = 1;
+    }
+  }
+  ctx.textAlign = 'left';
+}
+
+function drawFish(dark) {
+  for (const f of S.fish) {
+    const y = sy(f.wy);
+    if (y < CY - R - 40 || y > CY + R + 40 || f.a < 0.02) continue;
+    const x = CX + f.x, dir = f.vx >= 0 ? 1 : -1, s = f.s * 14;
+    const type = SW.fish ? Math.min(3, Math.floor(f.wy / 28)) : 0;
+    const vis = f.a * (1 - 0.55 * dark);
+    ctx.save(); ctx.translate(x, y + Math.sin(S.clock * 2 + f.ph) * 3); ctx.scale(dir, 1);
+    ctx.globalAlpha = vis;
+    ctx.fillStyle = type === 0 ? '#9fb7a8' : type === 1 ? '#6f8f9a' : type === 2 ? '#3d4f66' : '#251d33';
+    if (type === 1) { ctx.fillRect(-s * 1.8, -s * 0.25, s * 3.2, s * 0.5); }
+    ctx.beginPath(); ctx.ellipse(0, 0, s, s * (type === 2 ? 0.75 : 0.5), 0, 0, 6.3); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-s, 0); ctx.lineTo(-s * 1.7, -s * 0.5); ctx.lineTo(-s * 1.7, s * 0.5); ctx.fill();
+    ctx.globalAlpha = f.a;
+    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(s * 0.55, -s * 0.1, 2, 0, 6.3); ctx.fill();
+    if (type >= 2) { ctx.fillStyle = '#8ff'; ctx.globalAlpha = f.a * 0.9; ctx.beginPath(); ctx.arc(s * 0.9, -s * 0.9, 3, 0, 6.3); ctx.fill();
+      ctx.strokeStyle = '#8ff'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(s * 0.3, -s * 0.5); ctx.quadraticCurveTo(s * 0.5, -s * 1.1, s * 0.9, -s * 0.9); ctx.stroke(); }
+    if (type === 3) { ctx.fillStyle = '#ff7'; for (let e = 0; e < 3; e++) { ctx.beginPath(); ctx.arc(s * (0.2 + e * 0.25), -s * 0.25, 1.8, 0, 6.3); ctx.fill(); } }
+    ctx.restore();
+  }
+}
+
+function drawFloor() {
+  const y = sy(floorD() + 2);
+  if (y > CY + R + 40) return;
+  ctx.fillStyle = '#0a0f12'; ctx.fillRect(CX - R - 20, y, 2 * R + 40, 400);
+  for (let i = 0; i < 9; i++) {
+    const x = CX - R + i * 46, h = 34 + hash(i) * 20;
+    ctx.fillStyle = '#10171c'; ctx.fillRect(x, y - h, 34, h);
+    for (let j = 0; j < 6; j++) {
+      ctx.fillStyle = Math.sin(S.clock * 3 + i * 2 + j * 5) > 0 ? '#5dff9a' : '#0d3a22';
+      ctx.fillRect(x + 4, y - h + 4 + j * 8, 4, 3);
+    }
+  }
+}
+
+function drawBig() {
+  if (!S.ev) return;
+  const p = S.ev.t / S.ev.dur, x = CX + lerp(-470, 470, p), y = CY + 10 + Math.sin(S.ev.t * 0.6) * 12;
+  ctx.fillStyle = '#02060a';
+  ctx.beginPath(); ctx.ellipse(x, y, 250, 85, 0, 0, 6.3); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x - 220, y); ctx.lineTo(x - 330, y - 70); ctx.lineTo(x - 320, y + 60); ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x + 20, y + 60); ctx.lineTo(x - 30, y + 150); ctx.lineTo(x + 90, y + 70); ctx.fill();
+  ctx.fillStyle = 'rgba(120,200,255,0.35)';
+  for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(x - 150 + i * 36, y + 45 + Math.sin(i) * 8, 2, 0, 6.3); ctx.fill(); }
+}
+
+function wrap(text, w) {
+  const words = text.split(' '), lines = []; let cur = '';
+  for (const wd of words) { if (ctx.measureText(cur + ' ' + wd).width > w && cur) { lines.push(cur); cur = wd; } else cur = cur ? cur + ' ' + wd : wd; }
+  if (cur) lines.push(cur); return lines;
+}
+
+function draw() {
+  ctx.clearRect(0, 0, 700, 500);
+  ctx.fillStyle = '#14181c'; ctx.fillRect(0, 0, PANEL, 500);
+  for (let i = 0; i < 28; i++) { const a = i / 28 * 6.283; ctx.fillStyle = '#2a3238';
+    ctx.beginPath(); ctx.arc(CX + Math.cos(a) * (R + 22), CY + Math.sin(a) * (R + 22), 2.5, 0, 6.3); ctx.fill(); }
+  const dark = darkness();
+  const sw = Math.sin(S.clock * 1.6) * 1.5 + S.sway * Math.sin(S.clock * 2.4) * 16;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(CX, CY, R, 0, 6.3); ctx.clip();
+  ctx.translate(sw, S.sway * Math.cos(S.clock * 3.1) * 5);
+  const t = Math.pow(dark, 0.8);
+  ctx.fillStyle = 'rgb(' + Math.round(lerp(46, 2, t)) + ',' + Math.round(lerp(120, 7, t)) + ',' + Math.round(lerp(150, 14, t)) + ')';
+  ctx.fillRect(-20, -20, PANEL + 40, 540);
+  drawCity(dark);
+  drawFloor();
+  ctx.fillStyle = 'rgba(0,4,9,' + (dark * 0.6) + ')'; ctx.fillRect(-20, -20, PANEL + 40, 540);
+  drawFish(dark);
+  drawSigns();
+  drawBig();
+  ctx.restore();
+  // lamp-vignette and glass
+  const g = ctx.createRadialGradient(CX, CY, R * (1 - 0.75 * dark), CX, CY, R);
+  g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,' + (0.25 + dark * 0.6) + ')');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(CX, CY, R, 0, 6.3); ctx.fill();
+  const fl = S.flash > 0 ? Math.min(1, S.flash / 1.5) * (0.6 + 0.4 * Math.sin(S.clock * 12)) : 0;
+  ctx.lineWidth = 12; ctx.strokeStyle = fl > 0 ? 'rgba(255,220,90,' + (0.35 + fl * 0.65) + ')' : '#39424a';
+  ctx.beginPath(); ctx.arc(CX, CY, R + 6, 0, 6.3); ctx.stroke();
+
+  // text on the wall
+  ctx.textAlign = 'left'; ctx.font = '11px monospace'; ctx.fillStyle = '#8a97a0';
+  ctx.fillText('Drag the cable on the right (or use the wheel) to lower the bell.', 12, 18);
+  const b = bandIndex();
+  let l1, l2, c1 = '#ff9fcf', c2 = '#9aa7b0';
+  if (S.flash > 0) { l1 = '● MOMENT ' + (S.flashN + 1) + '/' + N + ' — below the rooftops: ' + BANDS[S.flashN].title; c1 = '#ffe066'; l2 = ''; }
+  else if (b >= 0) { l1 = BANDS[b].title; l2 = ''; }
+  else if (b === -1) { l1 = 'The shallows. Light from above. Nothing yet.'; l2 = ''; c1 = '#7fb3c8'; }
+  else { l1 = 'Between the rooftops. Murky water.'; l2 = ''; c1 = '#7fb3c8'; }
+  if (b >= 0 && S.flash <= 0) {
+    if (!SW.details || S.read[b]) l2 = BANDS[b].detail;
+    else l2 = 'Hold still to look closer… ' + '▮'.repeat(Math.min(4, Math.floor(S.dwell / 2 * 4))) + '▯'.repeat(4 - Math.min(4, Math.floor(S.dwell / 2 * 4)));
+  } else if (b >= 0 && S.flash > 0) l2 = (!SW.details || S.read[b]) ? BANDS[b].detail : '';
+  ctx.font = 'bold 11px monospace'; ctx.fillStyle = c1;
+  let y = 466; for (const ln of wrap(l1, 500)) { ctx.fillText(ln, 12, y); y += 13; }
+  ctx.font = '11px monospace'; ctx.fillStyle = c2;
+  for (const ln of wrap(l2, 500)) { ctx.fillText(ln, 12, y); y += 13; }
+  if (S.ev) { ctx.fillStyle = '#9fd0ff'; ctx.font = 'bold 11px monospace'; ctx.textAlign = 'right'; ctx.fillText('SOMETHING VERY LARGE', CX + R - 4, 44); ctx.textAlign = 'left'; }
+
+  // winch deck
+  ctx.fillStyle = '#0b1218'; ctx.fillRect(PANEL, 0, 180, 500);
+  ctx.fillStyle = '#5c6a74'; ctx.font = 'bold 11px monospace'; ctx.fillText('WINCH DECK', PANEL + 12, 20);
+  const nP = S.passed.filter(Boolean).length, nR = S.read.filter(Boolean).length;
+  ctx.fillStyle = '#ffe066'; ctx.fillText('ROOFTOPS ' + nP + '/' + N, PANEL + 12, 40);
+  ctx.fillStyle = '#9aa7b0'; ctx.fillText('DETAILS  ' + nR + '/' + N, PANEL + 12, 56);
+  const dx = PANEL + 50, dy = 110, ang = S.depth * 0.7;
+  ctx.strokeStyle = '#4a5760'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(dx, dy, 28, 0, 6.3); ctx.stroke();
+  ctx.lineWidth = 3; for (let i = 0; i < 4; i++) { const a = ang + i * 1.571; ctx.beginPath(); ctx.moveTo(dx, dy); ctx.lineTo(dx + Math.cos(a) * 28, dy + Math.sin(a) * 28); ctx.stroke(); }
+  ctx.fillStyle = '#c9d3da'; ctx.beginPath(); ctx.arc(dx + Math.cos(ang) * 28, dy + Math.sin(ang) * 28, 5, 0, 6.3); ctx.fill();
+  ctx.strokeStyle = '#8b98a2'; ctx.lineWidth = 3; ctx.setLineDash([8, 6]); ctx.lineDashOffset = -S.depth * 10;
+  ctx.beginPath(); ctx.moveTo(dx, dy + 28); ctx.lineTo(dx, 470); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle = S.drag ? '#ffe066' : '#6b7882'; ctx.font = '11px monospace';
+  ctx.fillText('↕ drag', dx - 16, 300);
+  if (SW.gauge) {
+    const gx = PANEL + 140, g0 = 70, g1 = 440, F = floorD();
+    ctx.strokeStyle = '#3a4650'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(gx, g0); ctx.lineTo(gx, g1); ctx.stroke();
+    for (let k = 0; k < N; k++) if (S.passed[k]) { ctx.fillStyle = BANDS[k].col; ctx.fillRect(gx - 12, g0 + roof(k) / F * (g1 - g0) - 2, 10, 4); }
+    ctx.fillStyle = '#3a4650'; ctx.fillRect(gx - 8, g1, 16, 3);
+    const my = g0 + S.depth / F * (g1 - g0);
+    ctx.fillStyle = '#ffe066'; ctx.beginPath(); ctx.moveTo(gx + 4, my); ctx.lineTo(gx + 16, my - 6); ctx.lineTo(gx + 16, my + 6); ctx.fill();
+    ctx.textAlign = 'right'; ctx.fillStyle = '#c9d3da'; ctx.font = 'bold 12px monospace';
+    ctx.fillText(S.depth.toFixed(1) + ' m', PANEL + 172, 484); ctx.textAlign = 'left';
+    ctx.fillStyle = '#5c6a74'; ctx.font = '10px monospace'; ctx.fillText('floor ' + F.toFixed(0) + ' m', PANEL + 100, g1 + 16);
+  }
+
+  if (S.over) {
+    ctx.fillStyle = 'rgba(0,0,0,0.82)'; ctx.fillRect(0, 0, 700, 500);
+    ctx.textAlign = 'center'; ctx.fillStyle = '#e8eef2'; ctx.font = 'bold 16px monospace';
+    ctx.fillText('The bell touches the sea floor.', 350, 200);
+    ctx.font = '12px monospace'; ctx.fillStyle = '#9aa7b0';
+    ctx.fillText(nP + '/' + N + ' rooftops passed · ' + nR + ' details read · ' + Math.round(S.t) + ' s', 350, 230);
+    const bt = endBtn(); bt.x = 270;
+    ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 2; ctx.strokeRect(bt.x, bt.y, bt.w, bt.h);
+    ctx.fillStyle = '#ffe066'; ctx.fillText('Play again  [R]', bt.x + bt.w / 2, bt.y + 22);
+    ctx.textAlign = 'left';
+  }
+  const bt = endBtn(); bt.x = 270;
+  cv.style.cursor = S.over ? (inRect({ x: S.mx, y: S.my }, bt) ? 'pointer' : 'default') : (S.drag ? 'grabbing' : (S.mx >= PANEL ? 'grab' : 'default'));
+}
+
+window.IGRUSHKA = {
+  ruchki: [
+    { id: 'sp', nazv: 'roof spacing — metres between rooftops', min: 8, max: 30, shag: 2, znach: 14, tyazhelee: 'up' },
+    { id: 'winch', nazv: 'winch speed — metres per 100 px of drag', min: 3, max: 48, shag: 3, znach: 12, tyazhelee: 'down' },
+    { id: 'light', nazv: 'light fade — depth where the sea goes black', min: 40, max: 240, shag: 20, znach: 140, tyazhelee: 'down' },
+    { id: 'big', nazv: 'big shape — seconds between visits', min: 20, max: 120, shag: 10, znach: 50, tyazhelee: 'up' }
+  ],
+  vyklyuchateli: [
+    { id: 'gauge', nazv: 'the depth gauge — bar, depth number, marks', kirpich: 'Progress Indicators', vkl: true },
+    { id: 'big', nazv: 'the big shape drifting past', kirpich: 'Exceptional Events', vkl: true },
+    { id: 'fish', nazv: 'fish that get stranger with depth', kirpich: 'Thematic Consistency', vkl: true },
+    { id: 'light', nazv: 'the light that fades with depth', kirpich: 'Thematic Consistency', vkl: true },
+    { id: 'details', nazv: 'details that show only when you hold still', kirpich: 'Gain Information', vkl: true }
+  ],
+  upravlenie: [
+    { mysh: 'drag', chto: 'drag the cable (right panel) to pay it out or reel it in' },
+    { mysh: 'wheel', chto: 'turn the winch: down lowers the bell, up raises it' },
+    { klavishi: ['R'], chto: 'play again' }
+  ],
+  cel: 'Lower the bell to the sea floor and see what is under the drowned city.',
+  vvodnaya: 'You are a diver in a small bell, looking out of the porthole at a drowned city.',
+  veshchi: ['the diving bell', 'the cable', 'the winch', 'the porthole', 'the depth gauge', 'the drowned city', 'the people', 'the big shape', 'the fish'],
+  ustanovit(id, v) { K[id] = v; },
+  pereklyuchit(id, on) { SW[id] = on; },
+  sbros() { reset(); },
+  poslednyaya: null
+};
+
+reset();
+let last = performance.now();
+function loop(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script></body></html>

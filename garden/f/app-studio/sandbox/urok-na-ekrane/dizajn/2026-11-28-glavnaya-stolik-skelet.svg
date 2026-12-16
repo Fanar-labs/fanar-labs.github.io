@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1560" width="1280" height="1560">
+<defs><filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-opacity=".16"/></filter></defs>
+<rect x="0" y="0" width="1280" height="1560" rx="0" fill="#f4efe6" stroke="none" stroke-width="1" />
+<text x="40" y="46" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:24px;font-weight:800;fill:#16201c" text-anchor="start">Главная как журнальный столик — выбор на виду (скелет, 28.11)</text>
+<text x="40" y="74" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:500;fill:#55625c" text-anchor="start">Автор: «на журнальном столике несколько журналов… я могу видеть что-то на каждом из них. И мне приятно сделать выбор».</text>
+<text x="40" y="94" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:500;fill:#55625c" text-anchor="start">Сейчас доска показывает одну игру, а 75 других спрятаны за её названием. Ниже — два способа положить рядом ещё 3 «журнала».</text>
+<rect x="40" y="108" width="14" height="14" rx="3" fill="#1f6fb2"/>
+<text x="62" y="120" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#1f6fb2" text-anchor="start">синим — новое; остальное есть на главной v7.11 и не меняется</text>
+<text x="40" y="150" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:18px;font-weight:800;fill:#16201c" text-anchor="start">А. Обложки рядом с доской — совет</text>
+<text x="40" y="172" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:500;fill:#55625c" text-anchor="start">Доска как сейчас: игра уже идёт How to play. Справа — 3 обложки других игр под ваш класс и дверь ко всем. Щелчок по обложке — игра на доске.</text>
+<rect x="40" y="190" width="1200" height="560" rx="16" fill="#c9a574" stroke="none" stroke-width="1" />
+<rect x="52" y="202" width="900" height="496" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<text x="70" y="228" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:800;fill:#2c463e" text-anchor="start">funclass.games</text>
+<rect x="70" y="242" width="24" height="24" rx="5" fill="#fff" stroke="#9aa59f" stroke-width="1" />
+<text x="82" y="259" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#16201c" text-anchor="middle">⚄</text>
+<text x="102" y="262" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:22px;font-weight:800;fill:#16201c" text-anchor="start">Would you rather</text>
+<line x1="102" y1="268" x2="302.0" y2="268" stroke="#9aa59f" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="308.0" y="260" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:700;fill:#55625c" text-anchor="start">▾</text>
+<rect x="522" y="244" width="59.0" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="532" y="260" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">Grade ▾</text>
+<rect x="586.0" y="244" width="52.4" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="596.0" y="260" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">Time ▾</text>
+<rect x="643.4" y="244" width="78.8" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="653.4" y="260" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">What for ▾</text>
+<line x1="729.1999999999999" y1="247" x2="729.1999999999999" y2="265" stroke="#c9d2cb" stroke-width="2"/>
+<rect x="737.1999999999999" y="244" width="72.19999999999999" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="747.1999999999999" y="260" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">Holiday ▾</text>
+<rect x="814.3999999999999" y="244" width="72.19999999999999" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="824.3999999999999" y="260" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">Subject ▾</text>
+<circle cx="322.0" cy="433.2" r="11.200000000000001" fill="#16201c"/>
+<path d="M322.0 444.40000000000003V484.40000000000003M299.6 446.0L322.0 458.8L344.4 446.0M322.0 484.40000000000003L307.6 510.0M322.0 484.40000000000003L336.4 510.0" stroke="#16201c" stroke-width="3.84" fill="none" stroke-linecap="round"/>
+<circle cx="547.0" cy="410.32" r="9" fill="#d9692c"/>
+<text x="547.0" y="414.32" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10px;font-weight:800;fill:#fff" text-anchor="middle">1</text>
+<text x="563.0" y="415.32" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#16201c" text-anchor="start">Stand up for the first answer</text>
+<circle cx="547.0" cy="444.32" r="9" fill="#d9692c"/>
+<text x="547.0" y="448.32" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10px;font-weight:800;fill:#fff" text-anchor="middle">2</text>
+<text x="563.0" y="449.32" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#16201c" text-anchor="start">Do each move with the board</text>
+<circle cx="547.0" cy="478.32" r="9" fill="#d9692c"/>
+<text x="547.0" y="482.32" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10px;font-weight:800;fill:#fff" text-anchor="middle">3</text>
+<text x="563.0" y="483.32" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#16201c" text-anchor="start">The clock ends it — sit down</text>
+<rect x="802" y="652" width="134" height="30" rx="15" fill="#d9692c" stroke="none" stroke-width="1" />
+<text x="869" y="672" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:800;fill:#fff" text-anchor="middle">▶ Play the break</text>
+<rect x="962" y="196" width="270" height="502" rx="10" fill="none" stroke="#1f6fb2" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="972" y="220" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:800;fill:#4a3a22" text-anchor="start">Also for Grades 3–5 · 5 min</text>
+<g>
+<rect x="968" y="232" width="256" height="112" rx="8" fill="#fff" stroke="#cfd8d1" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="976" y="240" width="240" height="46" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<circle cx="1096.0" cy="251.4342857142857" r="4.6" fill="#2c463e"/>
+<path d="M1096.0 256.0342857142857V272.4628571428571M1086.8 256.69142857142856L1096.0 261.9485714285714L1105.2 256.69142857142856M1096.0 272.4628571428571L1090.0857142857142 282.97714285714284M1096.0 272.4628571428571L1101.9142857142858 282.97714285714284" stroke="#2c463e" stroke-width="1.5771428571428572" fill="none" stroke-linecap="round"/>
+<text x="978" y="304" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:800;fill:#16201c" text-anchor="start">Four corners</text>
+<text x="978" y="320" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:600;fill:#55625c" text-anchor="start">5–15 min · Grades K–8</text>
+<text x="978" y="335" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:500;fill:#55625c" text-anchor="start">Everyone picks a corner; the board rolls one</text>
+</g>
+<g>
+<rect x="968" y="354" width="256" height="112" rx="8" fill="#fff" stroke="#cfd8d1" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="976" y="362" width="240" height="46" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<circle cx="1096.0" cy="373.4342857142857" r="4.6" fill="#2c463e"/>
+<path d="M1096.0 378.0342857142857V394.4628571428571M1086.8 378.69142857142856L1096.0 383.9485714285714L1105.2 378.69142857142856M1096.0 394.4628571428571L1090.0857142857142 404.97714285714284M1096.0 394.4628571428571L1101.9142857142858 404.97714285714284" stroke="#2c463e" stroke-width="1.5771428571428572" fill="none" stroke-linecap="round"/>
+<text x="978" y="426" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:800;fill:#16201c" text-anchor="start">Hot seat</text>
+<text x="978" y="442" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:600;fill:#55625c" text-anchor="start">5–20 min · Grades 3–12</text>
+<text x="978" y="457" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:500;fill:#55625c" text-anchor="start">The class explains the word without saying it</text>
+</g>
+<g>
+<rect x="968" y="476" width="256" height="112" rx="8" fill="#fff" stroke="#cfd8d1" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="976" y="484" width="240" height="46" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<circle cx="1096.0" cy="495.4342857142857" r="4.6" fill="#2c463e"/>
+<path d="M1096.0 500.0342857142857V516.4628571428572M1086.8 500.69142857142856L1096.0 505.9485714285714L1105.2 500.69142857142856M1096.0 516.4628571428572L1090.0857142857142 526.9771428571429M1096.0 516.4628571428572L1101.9142857142858 526.9771428571429" stroke="#2c463e" stroke-width="1.5771428571428572" fill="none" stroke-linecap="round"/>
+<text x="978" y="548" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:800;fill:#16201c" text-anchor="start">Freeze dance</text>
+<text x="978" y="564" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:600;fill:#55625c" text-anchor="start">1–5 min · brain break · K–8</text>
+<text x="978" y="579" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:500;fill:#55625c" text-anchor="start">Dance; when the music stops — freeze</text>
+</g>
+<rect x="968" y="600" width="256" height="80" rx="8" fill="#fff7f0" stroke="#d9692c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1096.0" y="632.0" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:800;fill:#b04e16" text-anchor="middle">All 76 games →</text>
+<text x="1096.0" y="654.0" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:600;fill:#55625c" text-anchor="middle">15 games · 61 brain breaks</text>
+<rect x="52" y="706" width="1176" height="34" rx="8" fill="#e7d4b4" stroke="none" stroke-width="1" />
+<rect x="64" y="712" width="58" height="22" rx="6" fill="#fff" stroke="#9aa59f" stroke-width="1" />
+<text x="1216" y="728" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:700;fill:#55625c" text-anchor="end">How it works ↓</text>
+<text x="560" y="728" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:700;fill:#1f6fb2" text-anchor="middle">⚄ на доске — новая игра И новая раскладка обложек</text>
+<circle cx="1218" cy="220" r="12" fill="#1f6fb2"/>
+<text x="1218" y="225" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:800;fill:#fff" text-anchor="middle">1</text>
+<circle cx="1230" cy="290" r="12" fill="#1f6fb2"/>
+<text x="1230" y="295" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:800;fill:#fff" text-anchor="middle">2</text>
+<circle cx="1230" cy="640" r="12" fill="#1f6fb2"/>
+<text x="1230" y="645" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:800;fill:#fff" text-anchor="middle">3</text>
+<text x="52" y="780" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;fill:#16201c" text-anchor="start">1  Подпись стопки говорит, под что подобраны обложки: ваши Grade и Time. Сменили настройку — обложки сменились вместе с доской.</text>
+<text x="52" y="800" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;fill:#16201c" text-anchor="start">2  Обложка = маленькая доска: схема How to play этой игры (она уже есть у каждой), имя, минуты и классы, одна строка «что делают».</text>
+<text x="52" y="820" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:500;fill:#16201c" text-anchor="start">    Наведение — схема оживает. Щелчок — игра встаёт на доску, а игра с доски ложится на её место на столе (ничего не теряется).</text>
+<text x="52" y="840" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;fill:#16201c" text-anchor="start">3  Дверь с числом — счётчик, которого не хватает: «All 76 games», и честно, из чего: 15 игр и 61 пауза. Открывает тот же список,</text>
+<text x="52" y="860" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:500;fill:#16201c" text-anchor="start">    что и щелчок по названию игры. Внутри списка — то же число наверху.</text>
+<text x="52" y="880" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:500;fill:#16201c" text-anchor="start">    Какие 3 игры: rank() — тот же, что ставит игру на доску; паузы не забивают стол — не больше одной паузы из трёх.</text>
+<text x="52" y="900" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:500;fill:#16201c" text-anchor="start">    На проекторе (Play) стола нет: класс видит только доску.</text>
+<text x="40" y="940" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:800;fill:#16201c" text-anchor="start">А на телефоне</text>
+<text x="178" y="940" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:500;fill:#55625c" text-anchor="start">доска, под ней ряд обложек вбок</text>
+<rect x="40" y="956" width="300" height="360" rx="14" fill="#c9a574" stroke="none" stroke-width="1" />
+<rect x="50" y="966" width="280" height="200" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<text x="62" y="996" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:800;fill:#16201c" text-anchor="start">Would you rather ▾</text>
+<circle cx="190" cy="1060.0" r="7.0" fill="#16201c"/>
+<path d="M190 1067.0V1092.0M176.0 1068.0L190 1076.0L204.0 1068.0M190 1092.0L181.0 1108.0M190 1092.0L199.0 1108.0" stroke="#16201c" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<g>
+<rect x="50" y="1178" width="140" height="128" rx="8" fill="#fff" stroke="#cfd8d1" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="58" y="1186" width="124" height="62" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<circle cx="120.0" cy="1206.24" r="4.8999999999999995" fill="#2c463e"/>
+<path d="M120.0 1211.14V1228.64M110.2 1211.8400000000001L120.0 1217.44L129.8 1211.8400000000001M120.0 1228.64L113.7 1239.8400000000001M120.0 1228.64L126.3 1239.8400000000001" stroke="#2c463e" stroke-width="1.68" fill="none" stroke-linecap="round"/>
+<text x="60" y="1266" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:800;fill:#16201c" text-anchor="start">Four corners</text>
+<text x="60" y="1282" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:600;fill:#55625c" text-anchor="start">5–15 min</text>
+<text x="60" y="1297" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:500;fill:#55625c" text-anchor="start"></text>
+</g>
+<g>
+<rect x="200" y="1178" width="140" height="128" rx="8" fill="#fff" stroke="#cfd8d1" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="208" y="1186" width="124" height="62" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<circle cx="270.0" cy="1206.24" r="4.8999999999999995" fill="#2c463e"/>
+<path d="M270.0 1211.14V1228.64M260.2 1211.8400000000001L270.0 1217.44L279.8 1211.8400000000001M270.0 1228.64L263.7 1239.8400000000001M270.0 1228.64L276.3 1239.8400000000001" stroke="#2c463e" stroke-width="1.68" fill="none" stroke-linecap="round"/>
+<text x="210" y="1266" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:800;fill:#16201c" text-anchor="start">Hot seat</text>
+<text x="210" y="1282" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:600;fill:#55625c" text-anchor="start">5–20 min</text>
+<text x="210" y="1297" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:500;fill:#55625c" text-anchor="start"></text>
+</g>
+<rect x="44" y="1172" width="292" height="140" rx="10" fill="none" stroke="#1f6fb2" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="336" y="1246" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:18px;font-weight:800;fill:#1f6fb2" text-anchor="start">→</text>
+<text x="400" y="940" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:15px;font-weight:800;fill:#16201c" text-anchor="start">Б. Сначала стол, потом доска — сильнее метафора, но на шаг дальше от игры</text>
+<rect x="400" y="956" width="840" height="360" rx="14" fill="#c9a574" stroke="none" stroke-width="1" />
+<rect x="412" y="968" width="816" height="336" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<text x="430" y="1000" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:18px;font-weight:800;fill:#16201c" text-anchor="start">Pick a game for Grades 3–5 · 5 min</text>
+<rect x="820" y="984" width="59.0" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="830" y="1000" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">Grade ▾</text>
+<rect x="884.0" y="984" width="52.4" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="894.0" y="1000" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">Time ▾</text>
+<rect x="941.4" y="984" width="78.8" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="951.4" y="1000" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">What for ▾</text>
+<line x1="1027.2" y1="987" x2="1027.2" y2="1005" stroke="#c9d2cb" stroke-width="2"/>
+<rect x="1035.2" y="984" width="72.19999999999999" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="1045.2" y="1000" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">Holiday ▾</text>
+<rect x="1112.4" y="984" width="72.19999999999999" height="24" rx="12" fill="#e9eee9" stroke="#c9d2cb" stroke-width="1" />
+<text x="1122.4" y="1000" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:700;fill:#16201c" text-anchor="start">Subject ▾</text>
+<g transform="rotate(-3 531.0 1131.0)">
+<rect x="436" y="1036" width="190" height="190" rx="8" fill="#fff" stroke="#cfd8d1" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="444" y="1044" width="174" height="124" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<circle cx="531.0" cy="1102.68" r="4.8999999999999995" fill="#2c463e"/>
+<path d="M531.0 1107.5800000000002V1125.0800000000002M521.2 1108.2800000000002L531.0 1113.88L540.8 1108.2800000000002M531.0 1125.0800000000002L524.7 1136.2800000000002M531.0 1125.0800000000002L537.3 1136.2800000000002" stroke="#2c463e" stroke-width="1.68" fill="none" stroke-linecap="round"/>
+<text x="446" y="1186" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:800;fill:#16201c" text-anchor="start">Would you rather</text>
+<text x="446" y="1202" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:600;fill:#55625c" text-anchor="start">5–15 min · K–12</text>
+<text x="446" y="1217" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:500;fill:#55625c" text-anchor="start">Two choices; walk to your side</text>
+</g>
+<g transform="rotate(2 739.0 1121.0)">
+<rect x="644" y="1026" width="190" height="190" rx="8" fill="#fff" stroke="#cfd8d1" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="652" y="1034" width="174" height="124" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<circle cx="739.0" cy="1092.68" r="4.8999999999999995" fill="#2c463e"/>
+<path d="M739.0 1097.5800000000002V1115.0800000000002M729.2 1098.2800000000002L739.0 1103.88L748.8 1098.2800000000002M739.0 1115.0800000000002L732.7 1126.2800000000002M739.0 1115.0800000000002L745.3 1126.2800000000002" stroke="#2c463e" stroke-width="1.68" fill="none" stroke-linecap="round"/>
+<text x="654" y="1176" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:800;fill:#16201c" text-anchor="start">Four corners</text>
+<text x="654" y="1192" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:600;fill:#55625c" text-anchor="start">5–15 min · K–8</text>
+<text x="654" y="1207" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:500;fill:#55625c" text-anchor="start">The board rolls a corner</text>
+</g>
+<g transform="rotate(-1.5 947.0 1135.0)">
+<rect x="852" y="1040" width="190" height="190" rx="8" fill="#fff" stroke="#cfd8d1" stroke-width="1.5" filter="url(#sh)"/>
+<rect x="860" y="1048" width="174" height="124" rx="4" fill="#f2f7f4" stroke="#dfe5df" stroke-width="1" />
+<circle cx="947.0" cy="1106.68" r="4.8999999999999995" fill="#2c463e"/>
+<path d="M947.0 1111.5800000000002V1129.0800000000002M937.2 1112.2800000000002L947.0 1117.88L956.8 1112.2800000000002M947.0 1129.0800000000002L940.7 1140.2800000000002M947.0 1129.0800000000002L953.3 1140.2800000000002" stroke="#2c463e" stroke-width="1.68" fill="none" stroke-linecap="round"/>
+<text x="862" y="1190" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:800;fill:#16201c" text-anchor="start">Hot seat</text>
+<text x="862" y="1206" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:600;fill:#55625c" text-anchor="start">5–20 min · 3–12</text>
+<text x="862" y="1221" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:500;fill:#55625c" text-anchor="start">The class explains the word</text>
+</g>
+<rect x="1060" y="1066" width="156" height="130" rx="8" fill="#fff7f0" stroke="#d9692c" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="1138.0" y="1127.0" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:14px;font-weight:800;fill:#b04e16" text-anchor="middle">All 76 games →</text>
+<text x="1138.0" y="1143.0" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:10.5px;font-weight:600;fill:#55625c" text-anchor="middle">15 games · 61 brain breaks</text>
+<text x="430" y="1268" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:600;fill:#55625c" text-anchor="start">Щелчок по журналу — он раскрывается во всю доску (как сейчас), назад — «← all on the table».</text>
+<rect x="430" y="1022" width="776" height="216" rx="10" fill="none" stroke="#1f6fb2" stroke-width="2.5" stroke-dasharray="7 5"/>
+<text x="40" y="1356" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:16px;font-weight:800;fill:#16201c" text-anchor="start">Почему совет — А (по пяти проверкам сверхзадачи, OBSHCHIE-PRAVILA.md, пока «ждут слова»)</text>
+<text x="52" y="1386" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:800;fill:#55625c" text-anchor="start">Проверка</text>
+<text x="640" y="1386" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:800;fill:#55625c" text-anchor="start">А. Рядом с доской</text>
+<text x="940" y="1386" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12px;font-weight:800;fill:#55625c" text-anchor="start">Б. Стол первым</text>
+<text x="52" y="1410" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;fill:#16201c" text-anchor="start">Учитель видит работающую игру раньше, чем от него что-то нужно</text>
+<text x="640" y="1410" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#2f6a3a" text-anchor="start">да — How to play уже идёт</text>
+<text x="940" y="1410" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#b04e16" text-anchor="start">нет — сначала стол, игра после щелчка</text>
+<text x="52" y="1434" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;fill:#16201c" text-anchor="start">Выбор на виду: 2–5 вариантов, не один и не 76</text>
+<text x="640" y="1434" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#2f6a3a" text-anchor="start">да — 1 на доске + 3 на столе</text>
+<text x="940" y="1434" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#2f6a3a" text-anchor="start">да — 3 на столе</text>
+<text x="52" y="1458" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;fill:#16201c" text-anchor="start">Один следующий шаг, названный результатом</text>
+<text x="640" y="1458" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#2f6a3a" text-anchor="start">да — ▶ Play the break</text>
+<text x="940" y="1458" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#16201c" text-anchor="start">щелчок по журналу, потом ▶</text>
+<text x="52" y="1482" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;fill:#16201c" text-anchor="start">Своё — после того, как увидел, что работает</text>
+<text x="640" y="1482" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#16201c" text-anchor="start">как сейчас (✎ Make the game)</text>
+<text x="940" y="1482" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#16201c" text-anchor="start">как сейчас</text>
+<text x="52" y="1506" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:600;fill:#16201c" text-anchor="start">Видно, сколько всего готово</text>
+<text x="640" y="1506" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#2f6a3a" text-anchor="start">да — дверь «All 76 games»</text>
+<text x="940" y="1506" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:13px;font-weight:700;fill:#2f6a3a" text-anchor="start">да — та же дверь</text>
+<text x="52" y="1540" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12.5px;font-weight:500;fill:#55625c" text-anchor="start">Цена: А — колонка шириной ~260 px съедает часть доски (доска 900 вместо 1180 px на экране 1280; на проекторе — во весь экран, как сейчас).</text>
+<text x="52" y="1560" style="font-family:'Inter','Helvetica Neue',Arial,sans-serif;font-size:12.5px;font-weight:500;fill:#55625c" text-anchor="start">Б — правило 3 общего вида («первым экраном — How to play в движении») пришлось бы отменить.</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#FBF8F3"/>
+  <style>
+    .ink { fill:#1D2330; font-family:Arial,sans-serif; }
+    .muted { fill:#5A6272; font-family:Arial,sans-serif; }
+    .green { fill:#2F6F5E; font-family:Arial,sans-serif; }
+    .small { font-size:14px; }
+    .body { font-size:18px; }
+    .title { font-size:32px; font-weight:700; }
+    .label { font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+  </style>
+
+  <text x="54" y="48" class="green label">ГЛАВНЫЙ МОМЕНТ ПОДГОТОВКИ</text>
+  <text x="54" y="88" class="ink title">Урок английского для 6В: аудирование превращается в работу с маршрутом</text>
+
+  <!-- phone -->
+  <rect x="58" y="152" width="188" height="340" rx="28" fill="#18212B"/>
+  <rect x="70" y="166" width="164" height="312" rx="20" fill="#0C141D"/>
+  <text x="86" y="196" class="green small">Компаньон</text>
+  <ellipse cx="119" cy="298" rx="29" ry="38" fill="#F7F4EE"/>
+  <ellipse cx="184" cy="298" rx="29" ry="38" fill="#F7F4EE"/>
+  <circle cx="128" cy="312" r="12" fill="#0C141D"/>
+  <circle cx="193" cy="312" r="12" fill="#0C141D"/>
+  <circle cx="132" cy="307" r="3" fill="#FFFFFF"/>
+  <circle cx="197" cy="307" r="3" fill="#FFFFFF"/>
+  <path d="M128 374 Q151 390 175 374" fill="none" stroke="#8ED4C2" stroke-width="4" stroke-linecap="round"/>
+  <!-- camera frame and sight line -->
+  <rect x="91" y="410" width="106" height="42" rx="6" fill="none" stroke="#8ED4C2" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="144" cy="431" r="8" fill="none" stroke="#8ED4C2" stroke-width="2"/>
+  <path d="M197 431 C270 448 314 486 360 526" fill="none" stroke="#8ED4C2" stroke-width="2" stroke-dasharray="6 5"/>
+  <!-- voice wave -->
+  <path d="M252 222 q10 -18 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#8ED4C2" stroke-width="3"/>
+  <path d="M252 234 q10 -10 20 0 t20 0 t20 0 t20 0" fill="none" stroke="#8ED4C2" stroke-width="2" opacity=".7"/>
+  <text x="66" y="526" class="muted small">слышит · видит страницу · отвечает голосом</text>
+
+  <!-- dialogue -->
+  <rect x="270" y="164" width="280" height="184" rx="14" fill="#FFFFFF" stroke="#DDD5C8"/>
+  <text x="290" y="190" class="muted small">УЧИТЕЛЬ</text>
+  <text x="290" y="216" class="ink body">Как провести это</text>
+  <text x="290" y="240" class="ink body">аудирование?</text>
+  <line x1="290" y1="258" x2="520" y2="258" stroke="#E3DBCF"/>
+  <text x="290" y="286" class="muted small">КОМПАНЬОН</text>
+  <text x="290" y="312" class="ink body">Сначала отметить маршрут</text>
+  <text x="290" y="336" class="ink body">по аудио, затем разыграть</text>
+  <text x="290" y="360" class="ink body">похожий диалог по карте.</text>
+
+  <!-- book -->
+  <path d="M306 532 Q430 500 548 530 L548 674 Q430 648 306 674 Z" fill="#FFFDF7" stroke="#B8A98F" stroke-width="2"/>
+  <path d="M548 530 Q666 500 788 532 L788 674 Q666 648 548 674 Z" fill="#FFFDF7" stroke="#B8A98F" stroke-width="2"/>
+  <line x1="548" y1="530" x2="548" y2="674" stroke="#C8BBA6" stroke-width="3"/>
+  <text x="328" y="558" class="green small">Spotlight 6 · Module 3b</text>
+  <text x="328" y="579" class="muted small">Exercise 4 · listen and mark the route</text>
+  <!-- map -->
+  <rect x="330" y="594" width="190" height="62" rx="4" fill="#EDF4F0" stroke="#9EC2B4"/>
+  <path d="M344 644 L384 644 L384 626 L428 626 L428 606 L500 606" fill="none" stroke="#D9822B" stroke-width="4"/>
+  <circle cx="344" cy="644" r="5" fill="#2F6F5E"/>
+  <circle cx="500" cy="606" r="5" fill="#B8641C"/>
+  <text x="336" y="665" class="muted small">Driving School</text>
+  <text x="462" y="599" class="muted small">Hospital</text>
+  <text x="570" y="558" class="muted small">упр. 5–9: диалог,</text>
+  <text x="570" y="578" class="muted small">Can I turn ...?</text>
+  <text x="570" y="598" class="muted small">Go straight on.</text>
+  <text x="570" y="618" class="muted small">Turn left / right.</text>
+  <!-- hand -->
+  <path d="M476 705 Q496 650 525 620 Q545 599 559 610 Q569 618 558 633 L538 654 Q570 636 579 650 Q584 660 567 672 L535 694" fill="#D09B77" stroke="#B67D5D" stroke-width="2"/>
+  <text x="430" y="708" class="muted small">учитель показывает на упражнение</text>
+
+  <!-- laptop -->
+  <rect x="856" y="146" width="370" height="286" rx="14" fill="#18212B"/>
+  <rect x="869" y="159" width="344" height="258" rx="7" fill="#FFFFFF"/>
+  <rect x="869" y="159" width="344" height="30" rx="7" fill="#F1ECE4"/>
+  <text x="883" y="179" class="ink small">Урок английского · 6В · Module 3b</text>
+  <text x="888" y="218" class="ink body" font-weight="700">Exercise 4 → speaking</text>
+  <text x="888" y="242" class="muted small">1. Listen and mark the route</text>
+  <text x="888" y="262" class="muted small">2. Check the route in the dialogue</text>
+  <text x="888" y="282" class="muted small">3. Ask for and give directions</text>
+  <!-- laptop map -->
+  <rect x="888" y="300" width="150" height="88" rx="4" fill="#EDF4F0" stroke="#9EC2B4"/>
+  <path d="M900 373 L932 373 L932 349 L966 349 L966 323 L1018 323" fill="none" stroke="#D9822B" stroke-width="4"/>
+  <circle cx="900" cy="373" r="5" fill="#2F6F5E"/>
+  <circle cx="1018" cy="323" r="5" fill="#B8641C"/>
+  <rect x="1052" y="300" width="138" height="88" rx="6" fill="#E4F0EB"/>
+  <text x="1064" y="322" class="green small">для класса</text>
+  <text x="1064" y="343" class="muted small">карта без линии</text>
+  <text x="1064" y="362" class="muted small">фразы-опоры</text>
+  <text x="1064" y="381" class="muted small">пары задают маршрут</text>
+  <path d="M830 432 L1255 432 L1215 458 L870 458 Z" fill="#CFC6B8"/>
+  <text x="1040" y="492" class="muted small" text-anchor="middle">результат подготовки на ноутбуке</text>
+
+  <!-- small memory card -->
+  <rect x="856" y="532" width="370" height="118" rx="12" fill="#E4F0EB" stroke="#C5DDD3"/>
+  <text x="878" y="558" class="green small">ПАМЯТЬ 6В · ПРЕДЫДУЩИЙ УРОК</text>
+  <text x="878" y="586" class="ink body">аудио упражнения 4 уже слушали</text>
+  <text x="878" y="612" class="ink body">на следующем уроке — закрепить</text>
+  <text x="878" y="638" class="muted small">не повторять всё с нуля</text>
+</svg>

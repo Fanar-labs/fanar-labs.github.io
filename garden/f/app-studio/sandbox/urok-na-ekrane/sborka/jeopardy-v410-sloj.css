@@ -1,0 +1,36 @@
+/* ══ v4.10 — ★ Final is a switch; the holidays under their chip; «Your questions» takes anything ══ */
+/* ★ Final: filled = on, outlined and faded = off; ✎ beside it writes the question */
+.board .fined[aria-pressed="true"]{background:var(--c);color:var(--bg);box-shadow:none;opacity:1}
+.board .fined.off{opacity:.55;text-decoration:line-through;text-decoration-thickness:max(1px,calc(var(--u)*.2))}
+.board .fined.off:hover{opacity:.9}
+.board .finpen{flex:none;border:0;background:none;color:inherit;font:600 calc(var(--u)*3)/1 var(--f-text);padding:calc(var(--u)*.9) calc(var(--u)*1.1);border-radius:999px;opacity:.75;cursor:pointer}
+.board .finpen:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}
+.board .finpen[hidden]{display:none}
+/* the holidays beside their chip */
+.tbar .thols{display:inline-flex;gap:3px;margin-left:-2px}
+.tbar .thol{border:0;border-radius:999px;cursor:pointer;padding:calc(var(--u)*.55) calc(var(--u)*1);background:color-mix(in srgb,var(--c) 7%,transparent);font:400 max(13px,calc(var(--u)*2.3))/1.1 var(--f-text);opacity:.6}
+.tbar .thol[aria-pressed="true"]{opacity:1;box-shadow:inset 0 0 0 2px var(--c)}
+.tbar .thol:hover{opacity:1}
+.tbar #tPaste{font-weight:800;opacity:1;text-decoration:none;background:color-mix(in srgb,var(--c) 12%,transparent);border-radius:999px;padding:calc(var(--u)*.7) calc(var(--u)*1.7)}
+.tbar #tPaste:hover{background:color-mix(in srgb,var(--c) 22%,transparent)}
+/* «Your questions» */
+#paster.inwall{top:calc(var(--u)*16);left:auto;right:calc(var(--u)*3);width:min(680px,calc(100% - var(--u)*6));padding:14px 16px 12px}
+#paster .pzh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#paster .pzh b{font:800 16px/1.2 var(--f-text)}
+#paster .pzx{display:flex;gap:6px;align-items:center}
+#paster .pzb{border:0;border-radius:999px;background:#eef2ef;color:#16201c;font:700 13px/1 var(--f-text);padding:8px 12px;cursor:pointer}
+#paster .pzb:hover{background:#dfe7e2}
+#paster .pzq{border:0;background:none;font:700 15px/1 var(--f-text);color:#16201c;cursor:pointer;padding:6px 8px;border-radius:8px}
+#paster .pzq:hover{background:#eef2ef}
+#paster textarea{width:100%;box-sizing:border-box;min-height:190px;font:400 14px/1.45 var(--f-text);border:1.5px solid #c9d3cd;border-radius:8px;padding:10px;resize:vertical}
+#paster textarea:focus{outline:0;border-color:#1f4a40}
+#paster.drop textarea{border:2px dashed #cb5a00;background:#fff6ec}
+#paster.reading textarea{opacity:.6}
+#paster .pzf{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;min-height:22px;margin:8px 0 2px;font:600 13px/1.3 var(--f-text)}
+#paster .pzf .dim{opacity:.6;font-weight:500}
+#paster .pzc{display:flex;flex-wrap:wrap;gap:5px}
+#paster .pzc i{font-style:normal;font-weight:600;font-size:12px;background:#eef2ef;border-radius:999px;padding:3px 9px}
+#paster .row{display:flex;align-items:center;gap:12px;margin-top:8px}
+#paster #buildBtn:disabled{opacity:.45;cursor:default}
+#paster .msg{font:600 13px/1.3 var(--f-text)}
+#paster .msg.bad{color:#b3261e}

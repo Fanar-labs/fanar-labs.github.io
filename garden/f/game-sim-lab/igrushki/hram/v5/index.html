@@ -1,0 +1,1271 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Temple</title>
+<style>
+/* Храм автора из фресок Феофана Грека: четыре комнаты по кругу. Один экран, без ленты и счёта.
+   Подход к образу в два шага; если замереть у лица — встреча: мир стихает, свет идёт из образа,
+   камень становится фреской, на камне остаётся след. Тёмный мир — одна тема, выбрана намеренно.
+   v5: след ложится сам, когда встреча дошла до вершины; тихая подсказка ведёт к следующему шагу. */
+:root {
+  color-scheme: dark;
+  --bg: #050302;        /* темнота проёма */
+  --glyph: #e9d6bf;     /* известь в свете */
+  --glyph-dim: #e9d6bf59;
+}
+html, body { height: 100%; background: var(--bg); }
+body { margin: 0; overflow: hidden; }
+#okno {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  display: block; cursor: pointer; touch-action: manipulation; outline: none;
+}
+.znak {
+  position: fixed; width: 44px; height: 44px; padding: 10px;
+  border: 0; border-radius: 50%; background: transparent;
+  color: var(--glyph-dim); cursor: pointer;
+  opacity: 0; transition: opacity 1.2s ease, color .4s ease;
+}
+.znak.vidno, .znak:focus-visible { opacity: 1; }
+.znak:focus-visible { outline: 1px solid var(--glyph-dim); outline-offset: 2px; }
+.znak:hover { color: var(--glyph); }
+.znak svg { width: 100%; height: 100%; display: block; }
+#zvuk { right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+#zvuk[aria-pressed="true"] { color: var(--glyph); }
+#zvuk .volny { opacity: .25; transition: opacity .4s ease; }
+#zvuk[aria-pressed="true"] .volny { opacity: 1; }
+#nazad, #vpered { top: calc(50% - 22px); }
+#molitva { right: calc(62px + env(safe-area-inset-right, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+#molitva[aria-pressed="true"] { color: var(--glyph); }
+#sloj { left: calc(14px + env(safe-area-inset-left, 0px)); bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  width: auto; padding: 10px 8px; border-radius: 22px; font: 500 13px/24px Georgia, "Times New Roman", serif;
+  letter-spacing: .08em; font-variant-numeric: oldstyle-nums; }
+#sloj[aria-pressed="true"] { color: var(--glyph); text-decoration: underline; text-underline-offset: 4px; }
+#nazad { left: calc(10px + env(safe-area-inset-left, 0px)); }
+#vpered { right: calc(10px + env(safe-area-inset-right, 0px)); }
+#kak { position: fixed; left: 16px; right: 16px; top: calc(12px + env(safe-area-inset-top, 0px)); margin: 0;
+  font: 13px/1.4 system-ui, sans-serif; color: var(--glyph); text-align: center; text-wrap: balance;
+  opacity: .8; transition: opacity 2.5s ease; pointer-events: none; }
+#kak.ushla { opacity: 0; }
+#podskazka { position: fixed; left: 120px; right: 120px; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); margin: 0;
+  font: 14px/1.4 Georgia, "Times New Roman", serif; letter-spacing: .03em; color: var(--glyph); text-align: center;
+  text-shadow: 0 0 10px #000, 0 0 3px #000; opacity: 0; transition: opacity 1.6s ease; pointer-events: none; }
+#podskazka.vidno { opacity: .85; }
+</style>
+
+<canvas id="okno" role="img" tabindex="0" aria-label=""></canvas>
+<p id="podskazka" aria-live="polite"></p>
+<button id="nazad" class="znak" type="button" aria-label="Go to the room on the left">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7 20V10a5 5 0 0 1 10 0v10" /><path d="M13.5 12.5 11 15l2.5 2.5" />
+  </svg>
+</button>
+<button id="vpered" class="znak" type="button" aria-label="Go to the room on the right">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M7 20V10a5 5 0 0 1 10 0v10" /><path d="M10.5 12.5 13 15l-2.5 2.5" />
+  </svg>
+</button>
+<button id="sloj" class="znak tekst" type="button" aria-label="Travel to the year 1378: the temple on the day Theophanes the Greek finished the painting" aria-pressed="false">1378</button>
+<button id="molitva" class="znak" type="button" aria-label="Monk's prayer: «Kyrie eleison»" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="9.5" r="5.5" stroke-dasharray="0.1 2.7" stroke-width="2.4" /><path d="M12 15v3.5M10.4 18.5h3.2M12 18.5v3" />
+  </svg>
+</button>
+<button id="zvuk" class="znak" type="button" aria-label="Sound" aria-pressed="false">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 9.5h3l4-3.5v12l-4-3.5H4z" />
+    <g class="volny"><path d="M15 9.2a4 4 0 0 1 0 5.6" /><path d="M17.6 6.8a7.4 7.4 0 0 1 0 10.4" /></g>
+  </svg>
+</button>
+
+<script>
+(() => {
+"use strict";
+
+const KADRY = "../kadry/";          // где лежат кадры и карты (в артефакте — рядом со страницей)
+const POKAZ_KAK = true;             // строка «как управлять» (договор игрушки); в артефакте — нет
+const KLUCH = "igrushka-hram";      // память браузера: свечи и следы
+
+// ── Комнаты (доли кадра 1024×1536, y вниз) ────────────────────────────────────
+// Дальний кадр d и подходы: у каждого свой ближний кадр b — тот же участок стены крупнее (K раз),
+// центр участка на дальнем cV, на ближнем cL; lico — лицо на ближнем, K2 — второй шаг к нему,
+// sL — где лицо встаёт на экране. zona — по какой части дальнего кадра (x) выбирается подход.
+// svet: 0 колодец (солнце сверху), 1 окно слева после полудня, 2 щель, 3 окно справа утром.
+// svechi — фитиль на дальнем (v), если на ближнем свеча стоит иначе — b; h — высота пламени, r — свет.
+// zvuk — палитра места: тоника камня, голоса свечей (исон), эхо, ветер, кто снаружи днём.
+const IW = 1024, IH = 1536;
+const KOMNATY = [
+  { imya: "stolpy", d: "stolpy_d", svet: 0, pyl: [0.22, 0.02, 0.56, 0.78],
+    podhody: [
+      { b: "stolpy_b1", cV: [0.3271, 0.2132], cL: [0.5, 0.5], K: 3.3032, zona: [0, 0.42], lico: [0.53, 0.155], K2: 2.0, sL: [0.5, 0.36] },
+      { b: "stolpy_b2", cV: [0.5068, 0.2132], cL: [0.5, 0.5], K: 3.3032, zona: [0.42, 0.6], lico: [0.52, 0.16], K2: 2.0, sL: [0.5, 0.36] },
+      { b: "stolpy_b3", cV: [0.6904, 0.2132], cL: [0.5, 0.5], K: 3.3032, zona: [0.6, 1], lico: [0.53, 0.17], K2: 2.0, sL: [0.5, 0.36] },
+    ],
+    svechi: [{ v: [273, 1289], h: 24, r: 240 }, { v: [527, 1294], h: 24, r: 240 }, { v: [772, 1291], h: 24, r: 240 }],
+    zvuk: { tonika: 73.42, ison: [146.83, 220.0, 293.66], eho: 4.5, vlazh: 0.42, veter: 300, den: "strizhi", svist: 0 },
+    opis: "At the foot of the three pillar-sitters: Theophanes the Greek's fresco high on the wall, below it the painted pillars continue as real ones. Sun from the opening above." },
+  { imya: "daniil", d: "daniil_d", svet: 3, pyl: [0.15, 0.05, 0.7, 0.85],
+    podhody: [
+      { b: "daniil_b", cV: [0.5078, 0.2865], cL: [0.5, 0.5], K: 2.3273, zona: [0, 1], lico: [0.565, 0.32], K2: 1.6, sL: [0.5, 0.4] },
+    ],
+    svechi: [{ v: [672, 1272], h: 28, r: 220 }],
+    zvuk: { tonika: 82.41, ison: [164.81], eho: 3.2, vlazh: 0.38, veter: 360, den: "pticy", svist: 0 },
+    opis: "Daniel the Stylite: a real pillar, a stone platform on top that continues the painted one, so Daniel on the wall behind seems to stand in it. Morning sun from the window on the right." },
+  { imya: "troica", d: "troica_d", svet: 1, pyl: [0.05, 0.15, 0.75, 0.75],
+    podhody: [
+      { b: "troica_b", cV: [0.5142, 0.3257], cL: [0.5, 0.5], K: 2.1927, zona: [0, 1], lico: [0.59, 0.085], K2: 1.8, sL: [0.5, 0.15] },
+    ],
+    svechi: [{ v: [327, 904], h: 22, r: 190 }, { v: [641, 907], h: 22, r: 190 }],
+    zvuk: { tonika: 98.0, ison: [196.0, 293.66], eho: 1.6, vlazh: 0.28, veter: 420, den: "pticy", svist: 0 },
+    opis: "Theophanes the Greek's «Trinity» above a table: below it a real table of the same shape and a clay bowl under the painted one. Sun from the window on the left." },
+  { imya: "makarij", d: "makarij_d", svet: 2, pyl: [0.27, 0.20, 0.51, 0.70],
+    podhody: [
+      { b: "makarij_b", cV: [0.5205, 0.4534], cL: [0.5283, 0.4889], K: 0.3176 / 0.1181, zona: [0, 1], lico: [0.53, 0.37], K2: 2.0, sL: [0.5, 0.36] },
+    ],
+    // у ниш дальнего и ближнего кадров разная глубина — свеча на ближнем стоит на своём подоконнике (b)
+    svechi: [{ v: [525.6, 805], b: [521, 1094], h: 18, r: 110 }],
+    zvuk: { tonika: 65.41, ison: [130.81], eho: 1.1, vlazh: 0.22, veter: 340, den: "pticy", svist: 1 },
+    opis: "The side chapel of Macarius of Egypt: a fresco by Theophanes the Greek in a niche, light from a hidden slit." },
+];
+const KOLODEC = { shir: 5.3, vys: 12, verh: 0.5, pol: 0.88 };   // столпники: как глубоко заходит солнце
+const SHIROTA = 41.7;                        // Тбилиси; от неё — восход и закат по дате
+const POLDEN = 13.0;                         // солнечный полдень по местным часам (UTC+4, 44.8° в. д.)
+const SLEDOV = 40;                           // сколько мазков может оставить комната следами встреч
+
+// ── Ручки стенда (договор игрушки, game-sim-lab/igrushki/DOGOVOR.md) ─────────────
+const R = { chas: -1, skorost: 1, solnce: 1, svechi: 1, gorit: 4, zhdat: 3, razgor: 6 };
+const T0 = { real: Date.now(), igra: null };
+const ITOGI = { nachalo: Date.now(), zazhzheno: 0, zaduto: 0, vstrech: 0, komnaty: new Set() };
+const SDELANO = { shag: false, litso: false, svecha: false };   // что игрок уже пробовал — подсказки о сделанном молчат
+
+// ── Адрес: комната и время. #troica, #t1940 (замереть в 19:40), #sutki (сутки за 2 минуты);
+// можно вместе: #troica-t1500.
+const metki = () => (location.hash || "").slice(1).split("-");
+function chasy() {
+  if (R.chas >= 0) return R.chas;
+  if (R.skorost !== 1) {
+    const now = new Date(), h0 = now.getHours() + now.getMinutes() / 60;
+    if (T0.igra === null) { T0.igra = h0; T0.real = Date.now(); }
+    return (T0.igra + (Date.now() - T0.real) / 3.6e6 * R.skorost) % 24;
+  }
+  for (const m of metki()) {
+    const t = /^t(\d\d)(\d\d)$/.exec(m);
+    if (t) return +t[1] + +t[2] / 60;
+    if (m === "sutki") return (performance.now() / 1000 % 120) / 120 * 24;
+  }
+  const now = new Date();
+  return now.getHours() + now.getMinutes() / 60 + now.getSeconds() / 3600 + now.getMilliseconds() / 3.6e6;
+}
+const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp01 = x => Math.max(0, Math.min(1, x));
+
+function solnce() {
+  const now = new Date();
+  const n = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5);
+  const decl = 23.44 * Math.sin(2 * Math.PI * (284 + n) / 365) * Math.PI / 180;
+  const lat = SHIROTA * Math.PI / 180;
+  const half = Math.acos(Math.max(-1, Math.min(1, -Math.tan(lat) * Math.tan(decl)))) * 180 / Math.PI / 15;
+  const t = chasy();
+  const sinE = Math.sin(lat) * Math.sin(decl) + Math.cos(lat) * Math.cos(decl) * Math.cos((t - POLDEN) * 15 * Math.PI / 180);
+  return { p: (t - (POLDEN - half)) / (2 * half), sinE };
+}
+
+// Свет комнаты на данный час: общие части (небо, тон) и свои у каждой комнаты (p1…p4).
+function svet(k) {
+  const { p, sinE } = solnce();
+  const pc = clamp01(p);
+  const den = sstep(-0.02, 0.05, p) * (1 - sstep(0.95, 1.02, p));
+  const nebo = sstep(-0.07, 0.04, p) * (1 - sstep(0.96, 1.07, p));
+  const vys = Math.sin(Math.PI * pc);
+  const tepl = Math.pow(Math.abs(pc - 0.5) * 2, 2.2);
+  const luchTon = p < 0.5 ? mix([1, .97, .92], [1.18, .80, .55], tepl)
+                          : mix([1, .97, .92], [1.32, .60, .30], tepl);
+  let rasTon = mix([.55, .66, 1.0], [1, .96, .92], nebo);
+  rasTon = mix(rasTon, [.86, .70, .92], nebo * (1 - nebo) * 2);
+  const s = { nebo, ras: 0.035 + (0.40 - 0.035) * nebo * (0.6 + 0.4 * vys), luchTon, rasTon,
+              luch: 0, p1: 0, p2: 0, p3: 0, p4: 0, shchel: 0, naLikah: 0 };
+  if (k.svet === 0) {
+    // колодец: глубина пятна = ширина · tg(высоты солнца)
+    const elev = Math.asin(Math.max(-1, Math.min(1, sinE)));
+    const glubM = elev > 0 ? KOLODEC.shir * Math.tan(elev) : 0;
+    s.p1 = Math.max(-0.1, Math.min(1, (glubM - KOLODEC.verh) / (KOLODEC.vys - KOLODEC.verh))) * KOLODEC.pol;
+    s.p2 = 0.16 * (pc - 0.5) * 2;
+    s.luch = den * (0.45 + 0.55 * Math.min(1, Math.max(0, sinE) * 2));
+    s.naLikah = s.luch * sstep(0.06, 0.16, s.p1);
+  } else if (k.svet === 1) {
+    // окно слева смотрит на юго-запад: пятно идёт с ангелов (полдень) к столу и чаше (около трёх)
+    // и сползает на пол к закату
+    const a = sstep(0.30, 0.38, p) * (1 - sstep(0.95, 1.02, p));
+    const s1 = clamp01((p - 0.33) / 0.37), s2 = clamp01((p - 0.70) / 0.30);
+    const c = p < 0.70 ? [lerp(0.68, 0.42, s1), lerp(0.30, 0.62, s1)] : [lerp(0.42, 0.30, s2), lerp(0.62, 0.86, s2)];
+    s.p1 = c[0]; s.p2 = c[1]; s.p3 = 0.12 + 0.02 * vys; s.p4 = 0.17;
+    s.luch = a * (0.5 + 0.5 * vys);
+    s.naLikah = s.luch * (1 - sstep(0.12, 0.3, Math.hypot(s.p1 - 0.55, s.p2 - 0.32)));
+  } else if (k.svet === 2) {
+    // щель придела: луч идёт по дальней стене слева направо
+    s.p1 = 0.30 + 0.44 * pc; s.p2 = 0.075 + 0.035 * vys;
+    s.luch = den * (0.35 + 0.65 * Math.pow(vys, 0.6));
+    s.shchel = 0.22 * nebo + den * (0.45 + 0.8 * vys);
+    s.naLikah = s.luch * (1 - sstep(0.05, 0.18, Math.abs(s.p1 - 0.52)));
+  } else {
+    // окно справа на восток: солнце утром; низкое — пятно высоко на старце, выше — сползает по столпу на пол
+    const a = sstep(-0.02, 0.04, p) * (1 - sstep(0.40, 0.50, p));
+    const s1 = clamp01(p / 0.22), s2 = clamp01((p - 0.22) / 0.23);
+    const c = p < 0.22 ? [lerp(0.30, 0.46, s1), lerp(0.16, 0.36, s1)] : [lerp(0.46, 0.42, s2), lerp(0.36, 0.80, s2)];
+    s.p1 = c[0]; s.p2 = c[1]; s.p3 = 0.13 + 0.02 * vys; s.p4 = 0.16;
+    s.luch = a * (0.55 + 0.45 * Math.min(1, Math.max(0, sinE) * 2.5));
+    s.naLikah = s.luch * (1 - sstep(0.08, 0.22, Math.hypot(s.p1 - 0.5, s.p2 - 0.27)));
+  }
+  return s;
+}
+
+// ── Шейдеры ──────────────────────────────────────────────────────────────────
+// Свет считается в координатах дальнего кадра f; ближний переводится туда: f = cV + (uv − cL)/K.
+const OBSHCHEE = `
+uniform float uKomnata, uP1, uP2, uP3, uP4, uK;
+uniform vec2 uCv, uCl;
+float luchKolodec(vec2 f) {        // солнце в проёме наверху: сверху до края uP1, край с наклоном uP2
+  float bok = max(0.0, 0.21 - f.x) + max(0.0, f.x - 0.79);
+  float kraj = uP1 + uP2 * (f.x - 0.5) - 0.9 * bok;
+  return 1.0 - smoothstep(kraj - 0.04, kraj + 0.02, f.y);
+}
+float pyatno(vec2 f, mat2 r) {     // пятно окна: скруглённый прямоугольник, центр (uP1, uP2), полуоси uP3 × uP4
+  vec2 q = r * (f - vec2(uP1, uP2));
+  vec2 a = abs(q / vec2(uP3, uP4));
+  return 1.0 - smoothstep(0.8, 1.0, pow(pow(a.x, 4.0) + pow(a.y, 4.0), 0.25));
+}
+float luchShchel(vec2 f) {         // щель придела: полоса на дальней стене, скамье и полу
+  float pol = max(0.0, f.y - 0.645);
+  float bx = uP1 - 0.05 * (f.y - 0.46);
+  float hw = uP2 * (1.0 + pol * 3.0);
+  float band = 1.0 - smoothstep(0.55, 1.0, abs(f.x - bx) / hw);
+  float xl = 0.288 - pol * 0.9, xr = 0.762 + pol * 0.9;
+  float lim = smoothstep(xl - 0.004, xl + 0.012, f.x) * (1.0 - smoothstep(xr - 0.012, xr + 0.004, f.x));
+  float vz = smoothstep(0.17, 0.26, f.y) * (1.0 - smoothstep(0.80, 0.95, f.y));
+  return band * lim * vz;
+}
+float luch(vec2 f) {
+  if (uKomnata < 0.5) return luchKolodec(f);
+  if (uKomnata < 1.5) return pyatno(f, mat2(0.94, -0.34, 0.34, 0.94));
+  if (uKomnata < 2.5) return luchShchel(f);
+  return pyatno(f, mat2(0.94, 0.34, -0.34, 0.94));
+}
+vec2 vDaleko(vec2 uvB) { return uCv + (uvB - uCl) / uK; }`;
+
+const VS = `attribute vec2 aP; void main(){ gl_Position = vec4(aP, 0.0, 1.0); }`;
+const FS = `precision highp float;
+uniform sampler2D uV, uL, uMV, uML, uV78, uL78, uMV78, uML78;
+uniform float uSloj;                 // 0 — сейчас, 1 — 1378 год
+uniform vec4 uRect; uniform float uH, uMix, uZ, uLuch, uRas, uShchel, uSeed, uKraj, uNebo, uTemno, uPorog, uSled, uT;
+uniform vec3 uLuchTon, uRasTon; uniform vec2 uS, uA;
+uniform vec4 uSvV[3], uSvL[3];      // свечи на дальнем и ближнем кадре: x, y, радиус света, сила
+uniform vec3 uSvTon;
+${OBSHCHEE}
+float box(vec2 f, vec4 r, float s) {
+  return smoothstep(r.x - s, r.x + s, f.x) * (1.0 - smoothstep(r.z - s, r.z + s, f.x))
+       * smoothstep(r.y - s, r.y + s, f.y) * (1.0 - smoothstep(r.w - s, r.w + s, f.y));
+}
+// Свет, который генератор впечатал в кадр, — не цвет камня. Без своего источника его гасим.
+float zapech(vec2 f, float lu) {
+  float nebo = clamp(uNebo, 0.0, 1.0);
+  if (uKomnata < 0.5) return mix(1.0, 0.25 + 0.75 * nebo, 1.0 - smoothstep(0.0, 0.12, f.y));
+  if (uKomnata < 1.5) {
+    float okno = box(f, vec4(-0.1, 0.10, 0.035, 0.33), 0.012);
+    float p = max(1.0 - smoothstep(0.55, 1.0, length((f - vec2(0.42, 0.60)) / vec2(0.19, 0.13))),
+                  max(box(f, vec4(0.24, 0.66, 0.70, 0.74), 0.02), box(f, vec4(0.48, 0.88, 0.74, 1.05), 0.03)));
+    return mix(1.0, 0.25 + 0.75 * nebo, okno) * mix(1.0, 0.5, p * (1.0 - lu));
+  }
+  if (uKomnata < 2.5) {
+    float u = box(f, vec4(0.26, 0.31, 0.35, 0.62), 0.015);
+    float pol = box(f, vec4(0.17, 0.71, 0.54, 0.92), 0.04);
+    return mix(1.0, 0.25 + 0.75 * nebo, max(u, pol));
+  }
+  float okno = box(f, vec4(0.80, -0.1, 0.96, 0.2), 0.012);
+  float p = max(box(f, vec4(0.0, 0.40, 0.32, 0.98), 0.04), box(f, vec4(0.05, 0.85, 0.75, 1.05), 0.04));
+  return mix(1.0, 0.25 + 0.75 * nebo, okno) * mix(1.0, 0.55, p * (1.0 - lu));
+}
+float shchel(vec2 f) {
+  return (uKomnata > 1.5 && uKomnata < 2.5) ? box(f, vec4(0.275, 0.34, 0.298, 0.57), 0.005) : 0.0;
+}
+// Переход в 1378: старая поверхность сходит пятнами, как слой времени; первыми возвращаются белила.
+// gS — доля 1378 в этой точке, считается раз на точку в координатах дальнего кадра (вдали и вблизи одно и то же).
+float gS = 0.0;
+float hsh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vnz(vec2 p) {
+  vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f);
+  return mix(mix(hsh(i), hsh(i + vec2(1.0, 0.0)), u.x), mix(hsh(i + vec2(0.0, 1.0)), hsh(i + vec2(1.0, 1.0)), u.x), u.y);
+}
+float sloj78(float bl, vec2 uv, vec2 f) {
+  if (uSloj < 0.001) return 0.0;
+  if (uSloj > 0.999) return 1.0;
+  vec2 p = f * vec2(13.0, 19.5);
+  float n = 0.5 * vnz(p) + 0.3 * vnz(p * 2.3 + 7.1) + 0.2 * vnz(p * 5.7 + 3.3);
+  vec3 b = bl > 0.5 ? texture2D(uL78, uv).rgb : texture2D(uV78, uv).rgb;
+  n -= 0.4 * smoothstep(0.55, 0.9, dot(b, vec3(0.33)));          // белила — первыми
+  float por = mix(-0.5, 1.1, uSloj);
+  return smoothstep(n - 0.04, n + 0.04, por);
+}
+vec3 kadrC(float bl, vec2 q) {        // кадр: сейчас или 1378, по доле gS
+  vec3 a = bl > 0.5 ? texture2D(uL, q).rgb : texture2D(uV, q).rgb;
+  if (gS < 0.001) return a;
+  vec3 b = bl > 0.5 ? texture2D(uL78, q).rgb : texture2D(uV78, q).rgb;
+  return mix(a, b, gS);
+}
+vec4 kartaC(float bl, vec2 q) {
+  vec4 a = bl > 0.5 ? texture2D(uML, q) : texture2D(uMV, q);
+  if (gS < 0.001) return a;
+  vec4 b = bl > 0.5 ? texture2D(uML78, q) : texture2D(uMV78, q);
+  return mix(a, b, gS);
+}
+vec3 osvetit(float blizko, vec2 uv, vec2 f) {
+  if (uv.x < 0.0 || uv.x > 1.0 || uv.y < 0.0 || uv.y > 1.0) return vec3(0.0);
+  gS = sloj78(blizko, uv, f);
+  vec4 mp = kartaC(blizko, uv);      // r — фреска, g — её свечение, b — мазок на камне и его номер
+  vec3 s = kadrC(blizko, uv);
+  float lu = luch(f);
+  vec3 c = pow(s, vec3(2.2)) * zapech(f, lu);
+  vec3 l = uRas * uRasTon + lu * uLuch * uLuchTon * 1.1 + shchel(f) * uShchel * uLuchTon;
+  float sv = 0.0;
+  for (int i = 0; i < 3; i++) {
+    vec4 q = blizko > 0.5 ? uSvL[i] : uSvV[i];
+    vec2 d = (uv - q.xy) * vec2(1.0, 1.5);           // кадр 2:3 — расстояние в долях ширины
+    sv += q.w / (1.0 + dot(d, d) / (q.z * q.z));
+  }
+  l += uSvTon * sv;
+  // встреча: комната уходит в тёмную умбру, внешний свет гаснет; белое фрески разгорается само,
+  // с ореолом, и его свет ложится на известь вокруг; на камне проступают белые мазки
+  float P = uPorog;
+  float fr = mp.r;
+  float lum = dot(c, vec3(0.3, 0.5, 0.2));
+  c = mix(c, lum * vec3(1.1, 0.72, 0.48), P * 0.85 * (1.0 - fr));
+  l = l * (1.0 - P * mix(0.88, 0.62, fr)) + mp.g * P * 1.4 * vec3(1.0, 0.88, 0.7);
+  vec3 o = 1.0 - exp(-c * l * 1.6) + lu * uLuch * uLuchTon * 0.012;
+  if (P > 0.001) {
+    // светится мазок, а не светлый фон: белое, которое светлее своего окружения
+    // центр — среднее по крохотной окрестности: крапины износа (1–2 px) гаснут, мазки остаются
+    float b0 = 0.0;
+    for (int i = 0; i < 4; i++) {
+      float a = float(i) * 1.5708 + 0.785;
+      b0 += dot(kadrC(blizko, clamp(uv + vec2(cos(a), sin(a) * 0.667) * 0.0035, 0.0, 1.0)), vec3(0.33));
+    }
+    b0 = 0.4 * dot(s, vec3(0.33)) + 0.15 * b0;
+    float sr = 0.0, oreol = 0.0;
+    float r = 0.012 + 0.010 * P;
+    for (int i = 0; i < 8; i++) {
+      float a = float(i) * 0.785398;
+      vec2 q = clamp(uv + vec2(cos(a), sin(a) * 0.667) * r, 0.0, 1.0);
+      sr += dot(kadrC(blizko, q), vec3(0.33));
+      oreol += kartaC(blizko, q).g;
+    }
+    sr /= 8.0; oreol /= 8.0;
+    float bel = smoothstep(0.03, 0.14, b0 - sr) * smoothstep(0.3, 0.6, b0) * fr;
+    float dyh = 0.86 + 0.14 * sin(uT * 0.698);           // медленное дыхание, ~9 с
+    vec3 E = (bel * 1.3 + oreol * 0.5 + mp.g * 0.3) * P * dyh * vec3(1.0, 0.9, 0.74);
+    o += 1.0 - exp(-E * 1.4);
+  }
+  // белые мазки на камне: проступают по номеру, следы встреч остаются навсегда
+  float est = smoothstep(0.12, 0.33, mp.b);
+  float nom = clamp((mp.b - 0.35) / 0.65, 0.0, 1.0);
+  float otkr = smoothstep(nom * 0.7 + 0.12, nom * 0.7 + 0.28, P);
+  float sled = step(0.004, nom) * step(nom, uSled);
+  float sh = est * max(otkr, sled * 0.8);
+  float yark = clamp(dot(l, vec3(0.33)) * 1.4 + P * 0.75, 0.18, 1.0);
+  o = mix(o, vec3(1.0, 0.96, 0.88) * yark, sh * 0.9);
+  o += (1.0 - abs(gS * 2.0 - 1.0)) * vec3(1.0, 0.85, 0.6) * 0.12;   // край перехода чуть светится
+  return o;
+}
+void main() {
+  vec2 p = vec2((gl_FragCoord.x - uRect.x) / uRect.z, (uH - gl_FragCoord.y - uRect.y) / uRect.w);
+  vec2 uvL = uA + (p - uS) * uK / uZ;
+  vec2 uvV = vDaleko(uvL);
+  float vnutri = smoothstep(0.0, 0.03, uvL.x) * smoothstep(0.0, 0.03, 1.0 - uvL.x)
+               * smoothstep(0.0, 0.03, uvL.y) * smoothstep(0.0, 0.03, 1.0 - uvL.y);
+  float w = smoothstep(0.35, 0.85, uMix) * mix(vnutri, 1.0, smoothstep(0.8, 1.0, uMix));
+  vec3 v = w < 0.999 ? osvetit(0.0, uvV, uvV) : vec3(0.0);
+  vec3 l = w > 0.001 ? osvetit(1.0, uvL, uvV) : vec3(0.0);
+  vec3 o = mix(v, l, w) * (1.0 - uTemno);
+  o *= mix(1.0, smoothstep(0.0, 0.07, p.x) * smoothstep(0.0, 0.07, 1.0 - p.x), uKraj);
+  o = pow(max(o, 0.0), vec3(1.0 / 2.2));
+  float n = fract(sin(dot(gl_FragCoord.xy + uSeed, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
+  gl_FragColor = vec4(o + n * 0.018, 1.0);
+}`;
+
+// Пыль в солнце: точки живут в квадрате 0..1; на дальнем кадре квадрат — область uPyl, на ближнем — весь кадр.
+const VS_PYL = `precision highp float;
+attribute vec2 aU; attribute float aS; attribute float aA;
+uniform vec4 uRect, uPyl; uniform vec2 uCanvas, uS, uA; uniform float uKadr, uZ, uDpr, uVid;
+${OBSHCHEE}
+varying float vA;
+void main() {
+  vec2 uvL = uKadr < 0.5 ? uCl + (uPyl.xy + aU * uPyl.zw - uCv) * uK : aU;
+  float b = luch(vDaleko(uvL));
+  vec2 p = uS + (uvL - uA) * uZ / uK;
+  vec2 px = uRect.xy + p * uRect.zw;
+  gl_Position = vec4(px.x / uCanvas.x * 2.0 - 1.0, 1.0 - px.y / uCanvas.y * 2.0, 0.0, 1.0);
+  gl_PointSize = aS * uDpr;
+  vA = b * aA * uVid;
+}`;
+const FS_PYL = `precision mediump float;
+uniform vec3 uLuchTon; varying float vA;
+void main() {
+  float d = length(gl_PointCoord - 0.5) * 2.0;
+  float a = (1.0 - smoothstep(0.2, 1.0, d)) * vA;
+  gl_FragColor = vec4(uLuchTon * a * 0.55, a);
+}`;
+
+// Пламя свечи и дым. Каждая точка — спрайт: x, y (px), размер, рост пламени, уголёк, зерно мерцания, вес кадра.
+const VS_TOCHKA = `precision highp float;
+attribute vec2 aPx; attribute float aSz; attribute float aA; attribute float aU; attribute float aSd; attribute float aV;
+uniform vec2 uCanvas;
+varying float vA; varying float vU; varying float vSd; varying float vV;
+void main() {
+  gl_Position = vec4(aPx.x / uCanvas.x * 2.0 - 1.0, 1.0 - aPx.y / uCanvas.y * 2.0, 0.0, 1.0);
+  gl_PointSize = aSz; vA = aA; vU = aU; vSd = aSd; vV = aV;
+}`;
+const FS_OGON = `precision mediump float;
+uniform float uT;
+varying float vA; varying float vU; varying float vSd; varying float vV;
+void main() {
+  vec2 p = gl_PointCoord * 2.0 - 1.0; p.y = -p.y;           // y вверх; основание пламени на y = -0.25
+  float t = uT + vSd * 17.0;
+  float fl = 0.05 * sin(t * 9.1) + 0.035 * sin(t * 15.3 + 1.3) + 0.025 * sin(t * 23.7 + 2.1);
+  float rost = vA;
+  vec2 q = vec2(p.x, p.y + 0.25) / max(0.5 * rost * (1.0 + fl), 0.02);
+  q.x -= (sin(t * 5.3) * 0.06 + fl * 0.5) * q.y;            // кончик колышется
+  float hg = clamp(q.y, 0.0, 1.1);
+  float r = length(vec2(q.x / (0.2 * (1.2 - hg) + 0.02), (q.y - 0.32) / 0.62));
+  float yadro = 1.0 - smoothstep(0.15, 0.5, r);
+  float plamya = 1.0 - smoothstep(0.45, 1.0, r);
+  float sin_ = (1.0 - smoothstep(0.0, 0.22, q.y)) * plamya;  // синее у фитиля
+  float oreol = exp(-length(p) * 2.4) * 0.55;
+  vec3 c = (yadro * vec3(1.0, 0.94, 0.80) * 1.3 + plamya * vec3(1.0, 0.56, 0.17) * 0.9
+          + sin_ * vec3(0.25, 0.32, 0.9) * 0.35 + oreol * vec3(1.0, 0.52, 0.18) * (0.6 + fl)) * step(0.001, rost) * min(1.0, rost * 3.0);
+  vec2 u = p - vec2(0.0, -0.25);
+  c += vU * exp(-dot(u, u) * 900.0) * vec3(1.0, 0.25, 0.05) * 1.6;   // уголёк фитиля, когда задули
+  gl_FragColor = vec4(c * vV, 1.0);
+}`;
+const FS_DYM = `precision mediump float;
+uniform vec3 uDymTon;
+varying float vA; varying float vU; varying float vSd; varying float vV;
+void main() {
+  float a = (1.0 - smoothstep(0.1, 1.0, length(gl_PointCoord * 2.0 - 1.0))) * vA;
+  gl_FragColor = vec4(uDymTon * a, a);
+}`;
+
+// ── Сборка ───────────────────────────────────────────────────────────────────
+const cv = document.getElementById("okno");
+const knZvuk = document.getElementById("zvuk");
+const knNazad = document.getElementById("nazad"), knVpered = document.getElementById("vpered");
+const knSloj = document.getElementById("sloj");
+const elPod = document.getElementById("podskazka");
+const tiho = matchMedia("(prefers-reduced-motion: reduce)");
+const gl = cv.getContext("webgl", { antialias: false, alpha: false });
+
+function programma(vs, fs) {
+  const sh = (type, src) => {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    return s;
+  };
+  const p = gl.createProgram();
+  gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(p);
+  if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+  const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < n; i++) { const a = gl.getActiveUniform(p, i); u[a.name] = gl.getUniformLocation(p, a.name); }
+  return { p, u };
+}
+function zagruzit(src) {
+  return new Promise((ok, ne) => { const im = new Image(); im.onload = () => ok(im); im.onerror = ne; im.src = src; });
+}
+function tekstura(im) {
+  const t = gl.createTexture();
+  gl.bindTexture(gl.TEXTURE_2D, t);
+  const f = gl.RGB;
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+  gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+  gl.texImage2D(gl.TEXTURE_2D, 0, f, f, gl.UNSIGNED_BYTE, im);
+  for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+                        [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]])
+    gl.texParameteri(gl.TEXTURE_2D, k, v);
+  return t;
+}
+
+let W = 0, H = 0, dpr = 1, rect = [0, 0, 1, 1], kraj = 0;
+function razmer() {
+  dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = Math.round(cv.clientWidth * dpr); H = Math.round(cv.clientHeight * dpr);
+  cv.width = W; cv.height = H;
+  // Телефон стоймя — кадр заполняет экран; широкий экран — кадр целиком, края уходят в темноту.
+  const pokryt = W / H <= 0.8;
+  const s = pokryt ? Math.max(W / IW, H / IH) : Math.min(W / IW, H / IH);
+  const w = IW * s, h = IH * s;
+  rect = [(W - w) / 2, (H - h) / 2, w, h];
+  kraj = pokryt ? 0 : 1;
+}
+
+// ── Где ты: комната, подход (0 — вся комната, 1 — у стены, 2 — у лица), переход ─────
+let komnata = Math.max(0, KOMNATY.findIndex(k => metki().includes(k.imya)));
+let podhod = 0;                              // к какому образу подходим
+let cel = 0, mixV = 0;                       // шаг подхода: цель и где сейчас (0..2)
+let kuda = null, temno = 0;                  // переход в другую комнату
+let porog = 0, tishina = 0, vershina = 0;    // встреча: насколько открылась, сколько замер, сколько длится вершина
+let otmecheno = false;                       // след этой встречи уже лёг на камень
+let cel78 = 0, sloj = 0;                     // слой 1378: куда переходим и где сейчас
+try { cel78 = localStorage.getItem(KLUCH + "-sloj") === "1378" ? 1 : 0; sloj = cel78; } catch (_) {}
+const plavno = x => x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+function proiti(shag) {
+  if (kuda !== null) return;
+  kuda = (komnata + shag + KOMNATY.length) % KOMNATY.length;
+}
+function podpisat() {
+  ITOGI.komnaty.add(KOMNATY[komnata].imya);
+  cv.setAttribute("aria-label", KOMNATY[komnata].opis +
+    " Tap to step closer: to the wall, then to the face. Tap a candle to light or snuff it (keys 1–3)." +
+    (sloj > 0.5 ? " Layer of 1378: the frescoes are fresh, losses restored, the palette from before the fire of 1471, the walls fully painted — this is a reconstruction." : ""));
+}
+
+// ── Память: свечи (горят до 4 часов) и следы встреч ────────────────────────────
+let GORIT_CHASOV = 4;
+const SVECHI = KOMNATY.map(k => k.svechi.map(() => ({ gorit: false, rost: 0, ugol: 0, zazh: 0, sd: Math.random(), dym: [], dymDo: 0 })));
+const SLED = KOMNATY.map(() => 0);
+(function zagruzitPamyat() {
+  try {
+    const d = JSON.parse(localStorage.getItem(KLUCH) || "{}");
+    KOMNATY.forEach((k, ki) => {
+      ((d.svechi || {})[k.imya] || []).forEach((ts, i) => {
+        const sv = SVECHI[ki][i];
+        if (sv && ts && Date.now() - ts < GORIT_CHASOV * 3600e3) { sv.gorit = true; sv.rost = 1; sv.zazh = ts; }
+      });
+      SLED[ki] = Math.min(SLEDOV, +((d.sled || {})[k.imya] || 0));
+    });
+  } catch (_) {}
+  SDELANO.svecha = SVECHI.flat().some(sv => sv.gorit);      // свечи с прошлого захода — подсказка о них молчит
+})();
+function sohranit() {
+  try {
+    const d = { svechi: {}, sled: {} };
+    KOMNATY.forEach((k, ki) => { d.svechi[k.imya] = SVECHI[ki].map(sv => sv.gorit ? sv.zazh : 0); d.sled[k.imya] = SLED[ki]; });
+    localStorage.setItem(KLUCH, JSON.stringify(d));
+  } catch (_) {}
+}
+function mercanie(sv, t) {      // то же мерцание, что у пламени в шейдере: свет и голос дрожат с ним
+  t += sv.sd * 17;
+  return 0.05 * Math.sin(t * 9.1) + 0.035 * Math.sin(t * 15.3 + 1.3) + 0.025 * Math.sin(t * 23.7 + 2.1);
+}
+function zadut(sv) { sv.gorit = false; sv.ugol = 1; sv.dymDo = performance.now() + 1800; }
+function pereklSvechu(i) {
+  const sv = SVECHI[komnata][i];
+  if (!sv || kuda !== null) return;
+  SDELANO.svecha = true;
+  if (sv.gorit) { zadut(sv); Palitra.zadut(); ITOGI.zaduto++; }
+  else { sv.gorit = true; sv.zazh = Date.now(); Palitra.ognivo(); ITOGI.zazhzheno++; }
+  sohranit();
+}
+
+// ── Камера: экран ↔ кадры. uvL = A + (p − S)·K/z, дальний — vDaleko(uvL) ─────────
+let kam = { A: [0.5, 0.5], S: [0.5, 0.5], z: 1 };
+function kamera(k, ap, tS) {
+  const m1 = plavno(clamp01(mixV)), m2 = plavno(clamp01(mixV - 1));
+  let z = Math.pow(ap.K, m1) * Math.pow(ap.K2, m2);
+  const A = mix(ap.cL, ap.lico, m2);
+  let S = mix(mix(ap.cV, ap.cL, m1), ap.sL, m2);
+  if (!tiho.matches && porog > 0) {
+    // на пороге взгляд медленно поднимается и приближается — как дыхание
+    const d = plavno(porog);
+    z *= 1 + 0.06 * d + 0.006 * d * Math.sin(tS * 2 * Math.PI / 9);
+    S = [S[0], S[1] + 0.035 * d];
+  }
+  if (tiho.matches) { z = mixV < 0.5 ? 1 : (mixV < 1.5 ? ap.K : ap.K * ap.K2); }
+  if (mixV > 1) {
+    // у лица — только ближний кадр: держим его края за краями экрана (иначе сверху чёрная полоса)
+    const q = ap.K / z;                                    // доля кадра на единицу экрана
+    const px0 = -rect[0] / rect[2], px1 = (W - rect[0]) / rect[2];
+    const py0 = -rect[1] / rect[3], py1 = (H - rect[1]) / rect[3];
+    const ogr = (s, a, p0, p1) => {
+      const lo = p1 - (1 - a) / q, hi = p0 + a / q;          // a + (p0 − s)·q ≥ 0 и a + (p1 − s)·q ≤ 1
+      return lo > hi ? (lo + hi) / 2 : Math.max(lo, Math.min(hi, s));
+    };
+    S = [ogr(S[0], A[0], px0, px1), ogr(S[1], A[1], py0, py1)];
+  }
+  kam = { A, S, z };
+  return kam;
+}
+function svechaUV(k, ap, sd, blizko) {      // где свеча на кадре (доли кадра)
+  if (!blizko) return [sd.v[0] / IW, sd.v[1] / IH];
+  if (sd.b) return [sd.b[0] / IW, sd.b[1] / IH];
+  return [ap.cL[0] + (sd.v[0] / IW - ap.cV[0]) * ap.K, ap.cL[1] + (sd.v[1] / IH - ap.cV[1]) * ap.K];
+}
+function naEkran(ap, uv, blizko) {          // доли кадра → px экрана; ed — сколько px в ширине кадра
+  const uvL = blizko ? uv : [ap.cL[0] + (uv[0] - ap.cV[0]) * ap.K, ap.cL[1] + (uv[1] - ap.cV[1]) * ap.K];
+  const m = kam.z / ap.K;
+  const p = [kam.S[0] + (uvL[0] - kam.A[0]) * m, kam.S[1] + (uvL[1] - kam.A[1]) * m];
+  return [rect[0] + p[0] * rect[2], rect[1] + p[1] * rect[3], (blizko ? m : kam.z) * rect[2]];
+}
+function svechaPod(x, y) {
+  const k = KOMNATY[komnata], ap = k.podhody[podhod], blizko = mixV >= 0.5;
+  for (let i = 0; i < k.svechi.length; i++) {
+    const sd = k.svechi[i];
+    const [px, py, ed] = naEkran(ap, svechaUV(k, ap, sd, blizko), blizko);
+    const hf = (blizko ? sd.h * ap.K : sd.h) / IW * ed;
+    const cx = px, cy = py + 1.3 * hf;
+    const rx = Math.max(26 * dpr, 1.6 * hf), ry = Math.max(36 * dpr, 2.9 * hf);
+    if (((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1) return i;
+  }
+  return -1;
+}
+function atributy(pr, spisok, shag) {
+  const vkl = []; let off = 0;
+  for (const [imya, n] of spisok) {
+    const l = gl.getAttribLocation(pr.p, imya);
+    if (l >= 0) { gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, shag, off); vkl.push(l); }
+    off += n * 4;
+  }
+  return vkl;
+}
+
+// ── Подсказка: одна тихая строка внизу. Говорит, что сделать дальше, только если игрок затих
+// и ещё не пробовал; на пороге молчит, кроме весточки о следе. ─────────────────────────────────
+let poslDejstvie = performance.now();
+let vest = { tekst: "", dokogda: 0 };
+function soobshit(tekst, ms) { vest = { tekst, dokogda: performance.now() + ms }; }
+function podskazka(now) {
+  let t = "";
+  if (now < vest.dokogda) t = vest.tekst;
+  else if (porog < 0.02 && kuda === null) {
+    const bezDela = now - poslDejstvie > 3000;
+    if (cel === 0 && mixV < 0.05 && bezDela) t = !SDELANO.shag ? "Tap the wall to step closer." : (!SDELANO.svecha ? "Tap a candle to light it." : "");
+    else if (cel === 1 && mixV > 0.95 && bezDela) t = !SDELANO.litso ? "Tap again to come to the face." : "";
+    else if (cel === 2 && mixV > 1.95 && ITOGI.vstrech === 0) t = "Hold still. Touch nothing.";
+  }
+  if (t && t !== elPod.textContent) elPod.textContent = t;
+  elPod.classList.toggle("vidno", !!t);
+}
+
+// ── Касание: всё, что не свеча и не значок, — шаг подхода; любое касание прерывает встречу ─
+function prervat() {                          // любое действие прерывает неподвижность; true — шла встреча
+  tishina = 0; vershina = 0; otmecheno = false;
+  poslDejstvie = performance.now();
+  return porog > 0.08;
+}
+function kasanie(x, y) {
+  if (prervat()) return;                      // первое касание после встречи только возвращает мир
+  if (x !== undefined) {
+    const i = svechaPod(x, y);
+    if (i >= 0) return pereklSvechu(i);
+  }
+  if (kuda !== null) return;
+  if (cel === 0 && mixV < 0.05) {
+    const k = KOMNATY[komnata];
+    let u = 0.5;
+    if (x !== undefined) u = ((x - rect[0]) / rect[2]);
+    podhod = Math.max(0, k.podhody.findIndex(a => u >= a.zona[0] && u < a.zona[1]));
+    cel = 1; SDELANO.shag = true;
+  } else {
+    cel = cel >= 2 ? 0 : cel + 1;
+    if (cel === 2) SDELANO.litso = true;
+  }
+}
+
+async function start() {
+  if (!gl) return zapasnoi();
+  let P, D, O, Dm;
+  try {
+    P = programma(VS, FS); D = programma(VS_PYL, FS_PYL);
+    O = programma(VS_TOCHKA, FS_OGON); Dm = programma(VS_TOCHKA, FS_DYM);
+  } catch (e) { console.error(e); return zapasnoi(); }
+  const maxTochka = gl.getParameter(gl.ALIASED_POINT_SIZE_RANGE)[1];
+  const bufTochki = gl.createBuffer();
+  // текстуры: дальний кадр и его карта; у каждого подхода — ближний кадр и карта. Сначала своя комната.
+  const tex = KOMNATY.map(k => ({ d: null, md: null, b: k.podhody.map(() => null), mb: k.podhody.map(() => null),
+                                   d78: null, md78: null, b78: k.podhody.map(() => null), mb78: k.podhody.map(() => null) }));
+  async function gruzit78(i) {
+    const k = KOMNATY[i];
+    const [d, md] = await Promise.all([zagruzit(KADRY + k.d + "_1378.jpg"), zagruzit(KADRY + "karta_" + k.d + "_1378.png")]);
+    tex[i].d78 = tekstura(d); tex[i].md78 = tekstura(md);
+    await Promise.all(k.podhody.map(async (ap, j) => {
+      const [b, mb] = await Promise.all([zagruzit(KADRY + ap.b + "_1378.jpg"), zagruzit(KADRY + "karta_" + ap.b + "_1378.png")]);
+      tex[i].b78[j] = tekstura(b); tex[i].mb78[j] = tekstura(mb);
+    }));
+  }
+  async function gruzit(i) {
+    const k = KOMNATY[i];
+    const [d, md] = await Promise.all([zagruzit(KADRY + k.d + ".jpg"), zagruzit(KADRY + "karta_" + k.d + ".png")]);
+    tex[i].d = tekstura(d); tex[i].md = tekstura(md);
+    await Promise.all(k.podhody.map(async (ap, j) => {
+      const [b, mb] = await Promise.all([zagruzit(KADRY + ap.b + ".jpg"), zagruzit(KADRY + "karta_" + ap.b + ".png")]);
+      tex[i].b[j] = tekstura(b); tex[i].mb[j] = tekstura(mb);
+    }));
+  }
+  await gruzit(komnata);
+  KOMNATY.forEach((_, i) => { if (i !== komnata) gruzit(i).catch(console.error); });
+  podpisat();
+  (async () => {                     // слой 1378 — после всех комнат: сначала своя
+    await gruzit78(komnata).catch(console.error);
+    for (let i = 0; i < KOMNATY.length; i++) if (i !== komnata) await gruzit78(i).catch(console.error);
+  })();
+
+  const kvadrat = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, kvadrat);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+  const N = 260;
+  const pyl = new Float32Array(N * 4), skor = new Float32Array(N * 2);
+  for (let i = 0; i < N; i++) {
+    pyl[i * 4] = Math.random(); pyl[i * 4 + 1] = Math.random();
+    pyl[i * 4 + 2] = 1 + Math.random() * 1.8; pyl[i * 4 + 3] = 0.25 + Math.random() * 0.75;
+  }
+  const bufPyl = gl.createBuffer();
+  razmer(); addEventListener("resize", razmer);
+
+  let posl = performance.now(), kadrPosl = 0;
+  function kadr(now) {
+    requestAnimationFrame(kadr);
+    if (now - kadrPosl < 1000 / 30) return;
+    const dt = Math.min(0.1, (now - posl) / 1000); posl = now; kadrPosl = now;
+
+    // переход: темнеет, на пике меняем комнату (и отходим от стены), светлеет
+    if (kuda !== null) {
+      if (temno < 1 || !tex[kuda].d) temno = Math.min(1, temno + dt / 0.9);
+      if (temno >= 1 && tex[kuda].d && tex[kuda].b.every(Boolean)) {
+        komnata = kuda; kuda = null; cel = 0; mixV = 0; podhod = 0; porog = 0; tishina = 0; podpisat();
+      }
+    } else if (temno > 0) temno = Math.max(0, temno - dt / 1.1);
+
+    const k = KOMNATY[komnata], ap = k.podhody[podhod];
+    const dlit = tiho.matches ? 1.2 : 4.0;      // подход медленный: это встреча, не просмотр
+    mixV += Math.sign(cel - mixV) * Math.min(Math.abs(cel - mixV), dt / dlit);
+
+    // порог: подошёл и замер — через R.zhdat секунд мир начинает стихать, за R.razgor доходит до вершины
+    // считаем только когда камера встала: у стены или у лица
+    if (mixV >= 0.98 && Math.abs(cel - mixV) < 0.01 && kuda === null && !document.hidden) tishina += dt; else tishina = 0;
+    if (tishina > R.zhdat) porog = Math.min(1, porog + dt / R.razgor);
+    else porog = Math.max(0, porog - dt / 2.5);
+    if (porog > 0.97) vershina += dt;
+    else if (porog < 0.5) { vershina = 0; otmecheno = false; }
+    if (vershina > 4 && !otmecheno) {            // вершина продержалась — след ложится сам, не ждёт, пока игрок пошевелится
+      otmecheno = true;
+      SLED[komnata] = Math.min(SLEDOV, SLED[komnata] + 1); ITOGI.vstrech++; sohranit();
+      soobshit("A white mark stays on the stone.", 9000);
+    }
+    if (porog > 0.02) znaki.forEach(z => z.classList.remove("vidno"));
+    podskazka(now);
+
+    const tS = now / 1000;
+    kamera(k, ap, tS);
+    const s = svet(k);
+
+    // свечи во всех комнатах: разгораются, гаснут, догорают, дымят после того, как задули
+    SVECHI.forEach(ks => ks.forEach(sv => {
+      if (sv.gorit && Date.now() - sv.zazh > GORIT_CHASOV * 3600e3) { zadut(sv); sohranit(); }
+      sv.rost = sv.gorit ? Math.min(1, sv.rost + dt / 0.9) : Math.max(0, sv.rost - dt / 0.3);
+      sv.ugol *= Math.exp(-dt / 0.9);
+      if (now < sv.dymDo && !tiho.matches && Math.random() < dt * 16)
+        sv.dym.push({ x: (Math.random() - 0.5) * 0.1, y: -0.1, vy: -(1.2 + Math.random() * 0.6), vozr: 0,
+                      zhizn: 2.5 + Math.random(), faza: Math.random() * 6.28 });
+      sv.dym = sv.dym.filter(d => (d.vozr += dt) < d.zhizn);
+      for (const d of sv.dym) { d.y += d.vy * dt; d.vy *= 0.995; d.x += Math.sin(d.vozr * 2.5 + d.faza) * 0.35 * dt * d.vozr; }
+    }));
+    const kS = SVECHI[komnata];
+    const svV = new Float32Array(12), svL = new Float32Array(12);
+    let svetSvechej = 0;
+    for (let i = 0; i < 3; i++) {
+      svV[i * 4 + 2] = svL[i * 4 + 2] = 1;
+      if (i >= k.svechi.length) continue;
+      const sd = k.svechi[i], sila = kS[i].rost * (1 + 1.4 * mercanie(kS[i], tS)) * 0.9 * R.svechi;
+      const a = svechaUV(k, ap, sd, false), b = svechaUV(k, ap, sd, true);
+      svV.set([a[0], a[1], sd.r / IW, sila], i * 4);
+      svL.set([b[0], b[1], sd.r * ap.K / IW, sila], i * 4);
+      svetSvechej += kS[i].rost;
+    }
+    Palitra.tik({ temno, mixV, s, tS, seichas: now, porog });
+
+    gl.viewport(0, 0, W, H);
+    gl.useProgram(P.p);
+    const T = tex[komnata];
+    const est78 = T.d78 && T.b78[podhod];
+    sloj += Math.sign((est78 ? cel78 : 0) - sloj) * Math.min(Math.abs((est78 ? cel78 : 0) - sloj), dt / 4.5);
+    [[T.d, 0], [T.b[podhod] || T.d, 1], [T.md, 2], [T.mb[podhod] || T.md, 3],
+     [T.d78 || T.d, 4], [T.b78[podhod] || T.b[podhod] || T.d, 5], [T.md78 || T.md, 6], [T.mb78[podhod] || T.mb[podhod] || T.md, 7]].forEach(([t, n]) => {
+      gl.activeTexture(gl.TEXTURE0 + n); gl.bindTexture(gl.TEXTURE_2D, t);
+    });
+    gl.bindBuffer(gl.ARRAY_BUFFER, kvadrat);
+    const aP = gl.getAttribLocation(P.p, "aP");
+    gl.enableVertexAttribArray(aP); gl.vertexAttribPointer(aP, 2, gl.FLOAT, false, 0, 0);
+    const u = P.u;
+    const obshchie = (pr) => {
+      gl.uniform1f(pr.uKomnata, k.svet); gl.uniform1f(pr.uK, ap.K);
+      gl.uniform1f(pr.uP1, s.p1); gl.uniform1f(pr.uP2, s.p2); gl.uniform1f(pr.uP3, s.p3); gl.uniform1f(pr.uP4, s.p4);
+      gl.uniform2f(pr.uCv, ...ap.cV); gl.uniform2f(pr.uCl, ...ap.cL);
+      gl.uniform2f(pr.uS, ...kam.S); gl.uniform2f(pr.uA, ...kam.A); gl.uniform1f(pr.uZ, kam.z);
+    };
+    obshchie(u);
+    gl.uniform1i(u.uV, 0); gl.uniform1i(u.uL, 1); gl.uniform1i(u.uMV, 2); gl.uniform1i(u.uML, 3);
+    gl.uniform1i(u.uV78, 4); gl.uniform1i(u.uL78, 5); gl.uniform1i(u.uMV78, 6); gl.uniform1i(u.uML78, 7);
+    gl.uniform1f(u.uSloj, plavno(sloj));
+    gl.uniform4f(u.uRect, ...rect); gl.uniform1f(u.uH, H);
+    gl.uniform1f(u.uMix, Math.min(1, mixV));
+    gl.uniform1f(u.uLuch, s.luch * R.solnce); gl.uniform1f(u.uRas, s.ras); gl.uniform1f(u.uShchel, s.shchel); gl.uniform1f(u.uNebo, s.nebo);
+    gl.uniform3f(u.uLuchTon, ...s.luchTon); gl.uniform3f(u.uRasTon, ...s.rasTon);
+    gl.uniform1f(u.uSeed, Math.floor(now / 83) % 997); gl.uniform1f(u.uKraj, kraj); gl.uniform1f(u.uTemno, temno);
+    gl.uniform1f(u.uPorog, plavno(porog)); gl.uniform1f(u.uSled, SLED[komnata] / SLEDOV); gl.uniform1f(u.uT, tS % 900);
+    gl.uniform4fv(u["uSvV[0]"], svV); gl.uniform4fv(u["uSvL[0]"], svL); gl.uniform3f(u.uSvTon, 1.0, 0.58, 0.28);
+    gl.disable(gl.BLEND);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    gl.disableVertexAttribArray(aP);
+
+    // пыль: медленное блуждание, чуть оседает; видна только в солнце
+    if (!tiho.matches) {
+      for (let i = 0; i < N; i++) {
+        skor[i * 2] += (Math.random() - 0.5) * 0.004 * dt; skor[i * 2 + 1] += (Math.random() - 0.48) * 0.004 * dt;
+        skor[i * 2] *= 0.995; skor[i * 2 + 1] *= 0.995;
+        pyl[i * 4] = (pyl[i * 4] + skor[i * 2] * dt * 60 + 1) % 1;
+        pyl[i * 4 + 1] = (pyl[i * 4 + 1] + skor[i * 2 + 1] * dt * 60 + 1) % 1;
+      }
+      gl.useProgram(D.p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufPyl);
+      gl.bufferData(gl.ARRAY_BUFFER, pyl, gl.DYNAMIC_DRAW);
+      const vkl = atributy(D, [["aU", 2], ["aS", 1], ["aA", 1]], 16);
+      const d = D.u;
+      obshchie(d);
+      gl.uniform4f(d.uRect, ...rect); gl.uniform4f(d.uPyl, ...k.pyl); gl.uniform2f(d.uCanvas, W, H);
+      gl.uniform1f(d.uKadr, mixV >= 0.5 ? 1 : 0);
+      gl.uniform1f(d.uDpr, dpr);
+      gl.uniform1f(d.uVid, s.luch * R.solnce * Math.min(1, Math.abs(mixV - 0.5) * 2) * (1 - temno) * (1 - porog));
+      gl.uniform3f(d.uLuchTon, ...s.luchTon);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+      gl.drawArrays(gl.POINTS, 0, N);
+      vkl.forEach(l => gl.disableVertexAttribArray(l));
+    }
+
+    // пламя и дым — на дальнем и ближнем кадре, с той же долей, что и сами кадры
+    const wB = sstep(0.35, 0.85, Math.min(1, mixV)), ogon = [], dym = [];
+    for (const [blizko, ves] of [[false, 1 - wB], [true, wB]]) {
+      if (ves < 0.01) continue;
+      k.svechi.forEach((sd, i) => {
+        const sv = kS[i];
+        const [px, py, ed] = naEkran(ap, svechaUV(k, ap, sd, blizko), blizko);
+        if (px < -200 || px > W + 200 || py < -200 || py > H + 200) return;
+        const hf = (blizko ? sd.h * ap.K : sd.h) / IW * ed, S = Math.min(4 * hf, maxTochka);
+        const vid = ves * (1 - temno);
+        if (sv.rost > 0.001 || sv.ugol > 0.01) ogon.push(px, py - 0.125 * S, S, sv.rost, sv.ugol, sv.sd, vid);
+        for (const d of sv.dym)
+          dym.push(px + d.x * hf, py + d.y * hf, Math.min(hf * (0.6 + 1.3 * d.vozr), maxTochka),
+                   (1 - d.vozr / d.zhizn) * Math.min(1, d.vozr * 4) * 0.32 * vid, 0, 0, 1);
+      });
+    }
+    const TOCHKA = [["aPx", 2], ["aSz", 1], ["aA", 1], ["aU", 1], ["aSd", 1], ["aV", 1]];
+    if (ogon.length) {
+      gl.useProgram(O.p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufTochki); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(ogon), gl.DYNAMIC_DRAW);
+      const vkl = atributy(O, TOCHKA, 28);
+      gl.uniform2f(O.u.uCanvas, W, H); gl.uniform1f(O.u.uT, tS);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+      gl.drawArrays(gl.POINTS, 0, ogon.length / 7);
+      vkl.forEach(l => gl.disableVertexAttribArray(l));
+    }
+    if (dym.length) {
+      gl.useProgram(Dm.p);
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufTochki); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(dym), gl.DYNAMIC_DRAW);
+      const vkl = atributy(Dm, TOCHKA, 28);
+      const yark = 0.35 + 0.65 * Math.min(1, s.ras * 2 + svetSvechej * 0.3);
+      gl.uniform2f(Dm.u.uCanvas, W, H); gl.uniform3f(Dm.u.uDymTon, 0.62 * yark, 0.6 * yark, 0.57 * yark);
+      gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.drawArrays(gl.POINTS, 0, dym.length / 7);
+      vkl.forEach(l => gl.disableVertexAttribArray(l));
+    }
+  }
+  requestAnimationFrame(kadr);
+}
+
+// Без WebGL: просто кадр комнаты, притушенный по времени суток.
+let shagZapas = null;
+async function zapasnoi() {
+  const c2 = cv.getContext("2d");
+  const ims = await Promise.all(KOMNATY.map(k => zagruzit(KADRY + k.d + ".jpg")));
+  podpisat();
+  function ris() {
+    razmer();
+    const s = svet(KOMNATY[komnata]);
+    c2.fillStyle = "#050302"; c2.fillRect(0, 0, W, H);
+    c2.globalAlpha = Math.min(1, 0.25 + s.ras * 1.2 + s.luch * 0.5);
+    c2.drawImage(ims[komnata], ...rect); c2.globalAlpha = 1;
+  }
+  ris(); setInterval(ris, 60000); addEventListener("resize", ris);
+  shagZapas = (shag) => { komnata = (komnata + shag + KOMNATY.length) % KOMNATY.length; podpisat(); ris(); };
+}
+
+// ── Управление ───────────────────────────────────────────────────────────────
+cv.addEventListener("click", e => {
+  const r = cv.getBoundingClientRect();
+  kasanie((e.clientX - r.left) * dpr, (e.clientY - r.top) * dpr);
+});
+cv.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") { e.preventDefault(); kasanie(); }
+});
+function shagnut(shag) { prervat(); shagZapas ? shagZapas(shag) : proiti(shag); }
+knNazad.addEventListener("click", e => { e.stopPropagation(); shagnut(-1); pokazatZnaki(); });
+knVpered.addEventListener("click", e => { e.stopPropagation(); shagnut(1); pokazatZnaki(); });
+addEventListener("keydown", e => {
+  poslDejstvie = performance.now();
+  if (/^[1-3]$/.test(e.key)) { if (!prervat()) pereklSvechu(+e.key - 1); }
+  if (e.key === "ArrowLeft") shagnut(-1);
+  if (e.key === "ArrowRight") shagnut(1);
+  if (e.key === "Escape") { prervat(); cel = 0; }
+  if (e.key === "l" || e.key === "д") knSloj.click();
+  if (e.key === "f" || e.key === "а") {
+    try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (_) {}
+  }
+});
+
+// Значки появляются, когда двигаешь мышью или касаешься экрана, и уходят сами; на пороге — не появляются.
+const knMol = document.getElementById("molitva");
+const znaki = [knZvuk, knNazad, knVpered, knSloj, knMol];
+knSloj.setAttribute("aria-pressed", String(cel78 === 1));
+knSloj.addEventListener("click", e => {
+  e.stopPropagation(); prervat();
+  cel78 = cel78 ? 0 : 1;
+  knSloj.setAttribute("aria-pressed", String(cel78 === 1));
+  try { localStorage.setItem(KLUCH + "-sloj", cel78 ? "1378" : "seichas"); } catch (_) {}
+  pokazatZnaki();
+});
+let tZnak = 0;
+function pokazatZnaki() {
+  if (porog > 0.02) return;
+  znaki.forEach(z => z.classList.add("vidno")); clearTimeout(tZnak);
+  tZnak = setTimeout(() => znaki.forEach(z => z.classList.remove("vidno")), 3500);
+}
+addEventListener("pointermove", pokazatZnaki); addEventListener("pointerdown", pokazatZnaki);
+addEventListener("pointerdown", () => { poslDejstvie = performance.now(); });
+pokazatZnaki();
+
+// ── Звук — палитра места ──────────────────────────────────────────────────────
+// Слои рождаются из того, что происходит в комнате, и складываются в одно:
+// • камень — низкий гул и тоника комнаты; у каждой своё эхо (колодец долгий, придел тесный);
+// • свечи — у каждой свой голос, тянущаяся нота, как исон; громкость дрожит вместе с пламенем;
+// • свет — когда солнце на фигурах, звенят высокие обертоны тоники;
+// • стена — подходишь вплотную: внешнее глохнет, из стены дыхание, гласные медленно меняются;
+// • снаружи — ветер в проёме; днём стрижи над колодцем и птицы у окна, ночью сверчки;
+// • порог — внешнее уходит совсем, голоса свечей сходятся в одну ноту (тоника, квинта, октава),
+//   остаётся почти тишина и тихий звон.
+// • молитва (слой, кнопка с чётками) — монах тихо молится «Кирие элейсон» в приделе Макария: там он рядом,
+//   в других комнатах слышен глухо, через стены; голос идёт через эхо той комнаты, где ты. Голос синтезирован
+//   (gpt-4o-mini-tts, onyx), восемь дублей; между ними — паузы, как между зёрнами чёток.
+// Черновик: громкость и тембры судит ухо автора. Ветер тихий и медленный — первая версия окна
+// давала резкие наплывы (слово автора 10-13).
+const Palitra = (() => {
+  let ac = null, glav = null, perehod = null, komn = [], shumK = null, shumB = null, korotkij = null;
+  let poslTik = 0, sost = null;
+  const taimery = new Set();
+  const GLASNYE = [[730, 1090, 2440], [570, 840, 2410], [300, 870, 2240], [440, 1020, 2240]];   // а о у ы
+  const pozzhe = (fn, ms) => { const id = setTimeout(() => { taimery.delete(id); fn(); }, ms); taimery.add(id); };
+  const filtr = (type, f, q) => { const b = ac.createBiquadFilter(); b.type = type; b.frequency.value = f; if (q) b.Q.value = q; return b; };
+  const usil = g => { const x = ac.createGain(); x.gain.value = g; return x; };
+  function bufShum(sec, korich) {
+    const len = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(1, len, ac.sampleRate), d = b.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++) {
+      const w = Math.random() * 2 - 1;
+      if (korich) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w * 0.5;
+    }
+    if (korich) {   // петля без щелчка: конец сходится с началом
+      const d0 = d[0], d1 = d[len - 1];
+      for (let i = 0; i < len; i++) d[i] -= d0 + (d1 - d0) * i / (len - 1);
+    }
+    return b;
+  }
+  function petlya(buf) { const x = ac.createBufferSource(); x.buffer = buf; x.loop = true; x.start(); return x; }
+  function eho(sec) {             // отклик комнаты: тёплый шум, затухающий за sec
+    const len = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(2, len, ac.sampleRate);
+    for (let c = 0; c < 2; c++) {
+      const d = b.getChannelData(c); let lp = 0;
+      for (let i = 0; i < len; i++) {
+        lp = lp * 0.55 + (Math.random() * 2 - 1) * 0.45;
+        d[i] = lp * Math.pow(1 - i / len, 2.4) * Math.min(1, i / 96);
+      }
+    }
+    return b;
+  }
+  function komnataZvuk(k, idx) {
+    const z = k.zvuk;
+    const vyh = usil(idx === komnata ? 1 : 0);
+    const suho = usil(1 - z.vlazh), vlazh = usil(z.vlazh), conv = ac.createConvolver();
+    conv.buffer = eho(z.eho);
+    vyh.connect(suho); suho.connect(perehod);
+    vyh.connect(conv); conv.connect(vlazh); vlazh.connect(perehod);
+    const naruzhu = usil(1), lpNar = filtr("lowpass", 9000);
+    naruzhu.connect(lpNar); lpNar.connect(vyh);
+    const vnutri = usil(1); vnutri.connect(vyh);
+    // камень: низ шума и тоника, на которой «стоит» комната
+    const lp = filtr("lowpass", 160), gT = usil(0.07);
+    shumK.connect(lp); lp.connect(gT); gT.connect(vnutri);
+    const bpG = filtr("bandpass", z.tonika, 9), gG = usil(0.22);
+    shumK.connect(bpG); bpG.connect(gG); gG.connect(vnutri);
+    // ветер в проёме (и свист щели в приделе)
+    const lpv = filtr("lowpass", 700), bpv = filtr("bandpass", z.veter, 0.7), gv = usil(0.004);
+    shumB.connect(lpv); lpv.connect(bpv); bpv.connect(gv); gv.connect(naruzhu);
+    let gs = null;
+    if (z.svist) { const sf = filtr("bandpass", 1050, 14); gs = usil(0); shumB.connect(sf); sf.connect(gs); gs.connect(naruzhu); }
+    // свет звенит: обертоны тоники, каждый со своим медленным дрожанием
+    const gZvon = usil(0); gZvon.connect(vnutri);
+    for (const n of [12, 15, 18, 24]) {
+      const o = ac.createOscillator(); o.frequency.value = z.tonika * n * (1 + (Math.random() - 0.5) * 0.003);
+      const g = usil(0.22), lfo = ac.createOscillator(), lg = usil(0.2);
+      lfo.frequency.value = 0.12 + Math.random() * 0.35;
+      lfo.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(gZvon); o.start(); lfo.start();
+    }
+    // голоса свечей: две чуть расстроенные пилы через форманты «о», лёгкое вибрато
+    const golosa = k.svechi.map((_, i) => {
+      const g = usil(0), lp2 = filtr("lowpass", 1400), f1 = filtr("bandpass", 450, 4), f2 = filtr("bandpass", 800, 6);
+      const vib = ac.createOscillator(), vg = usil(3); vib.frequency.value = 4.2 + Math.random(); vib.connect(vg); vib.start();
+      for (const dt of [-4, 4]) {
+        const o = ac.createOscillator(); o.type = "sawtooth"; o.frequency.value = z.ison[i % z.ison.length]; o.detune.value = dt;
+        vg.connect(o.detune); o.connect(f1); o.connect(f2); o.start();
+      }
+      f1.connect(lp2); f2.connect(lp2); lp2.connect(g); g.connect(vnutri);
+      return g;
+    });
+    // порог: голоса сходятся в одну ноту — тоника, квинта, октава, чистые и медленно дышащие
+    const gEdin = usil(0); gEdin.connect(vnutri);
+    for (const [n, gr] of [[2, 1], [3, 0.5], [4, 0.35]]) {
+      const o = ac.createOscillator(); o.frequency.value = z.tonika * n;
+      const g = usil(gr), lfo = ac.createOscillator(), lg = usil(gr * 0.3);
+      lfo.frequency.value = 0.08 + n * 0.02; lfo.connect(lg); lg.connect(g.gain);
+      o.connect(g); g.connect(gEdin); o.start(); lfo.start();
+    }
+    // дыхание стены: шум через три форманты; гласные меняются сами
+    const gDyh = usil(0); gDyh.connect(vnutri);
+    const fd = [0, 1, 2].map(j => {
+      const b = filtr("bandpass", GLASNYE[1][j], 12 - j * 3), g = usil([1, 0.55, 0.22][j]);
+      shumB.connect(b); b.connect(g); g.connect(gDyh); return b;
+    });
+    // молитва: в приделе (svet 2) — рядом; в других комнатах — глухо, через камень
+    const ryadom = k.svet === 2;
+    const molVh = usil(ryadom ? 1 : 0.32), molLp = filtr("lowpass", ryadom ? 6500 : 650, 0.5);
+    molVh.connect(molLp); molLp.connect(vnutri);
+    return { z, vyh, naruzhu, lpNar, vnutri, gT, gG, bpv, gv, gs, gZvon, golosa, gEdin, gDyh, fd, molVh };
+  }
+  function poryv() {
+    if (!ac) return;
+    const t = ac.currentTime, dl = 9 + Math.random() * 7, pik = 0.012 + Math.random() * 0.02;
+    for (const r of komn) {
+      r.gv.gain.cancelScheduledValues(t); r.gv.gain.setTargetAtTime(pik, t, dl * 0.22); r.gv.gain.setTargetAtTime(0.004, t + dl * 0.5, dl * 0.22);
+      r.bpv.frequency.cancelScheduledValues(t); r.bpv.frequency.setTargetAtTime(r.z.veter * (1.25 + Math.random() * 0.35), t, dl * 0.3);
+      r.bpv.frequency.setTargetAtTime(r.z.veter, t + dl * 0.5, dl * 0.3);
+      if (r.gs) { r.gs.gain.cancelScheduledValues(t); r.gs.gain.setTargetAtTime(pik * 0.08, t, dl * 0.25); r.gs.gain.setTargetAtTime(0, t + dl * 0.5, dl * 0.2); }
+    }
+    pozzhe(poryv, (dl + 15 + Math.random() * 30) * 1000);
+  }
+  function nota(kuda, { f = 440, f2 = 0, shum = false, tip = "sine", dl = 0.1, gr = 0.01, ataka = 0.005, fl = null }, t0) {
+    const t = t0 ?? ac.currentTime;
+    const g = ac.createGain();
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(gr, t + ataka); g.gain.exponentialRampToValueAtTime(0.0001, t + dl);
+    let src;
+    if (shum) { src = ac.createBufferSource(); src.buffer = korotkij; src.loop = true; }
+    else { src = ac.createOscillator(); src.type = tip; src.frequency.setValueAtTime(f, t); if (f2) src.frequency.exponentialRampToValueAtTime(f2, t + dl); }
+    let x = src;
+    if (fl) { const b = filtr(fl[0], fl[1], fl[2]); if (fl[3]) b.frequency.exponentialRampToValueAtTime(fl[3], t + dl); x.connect(b); x = b; }
+    x.connect(g); g.connect(kuda);
+    src.start(t); src.stop(t + dl + 0.05);
+  }
+  function snaruzhi() {
+    if (!ac) return;
+    if (sost && sost.porog < 0.1) {
+      const r = komn[komnata], t = ac.currentTime, noch = sost.s.nebo < 0.25;
+      if (noch && Math.random() < 0.7) {
+        const f = 4200 + Math.random() * 500;
+        for (let j = 0, n = 2 + (Math.random() * 3 | 0); j < n; j++)
+          for (let q = 0; q < 3; q++) nota(r.naruzhu, { f, dl: 0.03, gr: 0.004, ataka: 0.004 }, t + j * 0.9 + q * 0.045);
+      } else if (!noch && Math.random() < 0.35) {
+        if (r.z.den === "strizhi") {
+          for (let j = 0, n = 2 + (Math.random() * 3 | 0); j < n; j++)
+            nota(r.naruzhu, { f: 7000 + Math.random() * 1500, f2: 3600, tip: "sawtooth", dl: 0.16, gr: 0.0025,
+                              fl: ["bandpass", 5200, 2] }, t + j * (0.08 + Math.random() * 0.15));
+        } else {
+          for (let j = 0, n = 2 + (Math.random() * 4 | 0); j < n; j++) {
+            const f = 2600 + Math.random() * 1400;
+            nota(r.naruzhu, { f, f2: f * (1.2 + Math.random() * 0.5), dl: 0.07 + Math.random() * 0.06, gr: 0.004 },
+                 t + j * (0.12 + Math.random() * 0.2));
+          }
+        }
+      }
+    }
+    pozzhe(snaruzhi, sost && sost.s.nebo < 0.25 ? 1500 + Math.random() * 3000 : 4000 + Math.random() * 12000);
+  }
+  function tresk() {
+    if (!ac) return;
+    const gor = SVECHI[komnata].filter(sv => sv.gorit).length;
+    if (gor && (!sost || sost.porog < 0.3) && Math.random() < 0.5 + 0.15 * gor)
+      nota(komn[komnata].vnutri, { shum: true, dl: 0.02 + Math.random() * 0.03, gr: 0.012, ataka: 0.001,
+                                   fl: ["bandpass", 2500 + Math.random() * 2500, 1.5] });
+    pozzhe(tresk, 700 + Math.random() * 4000);
+  }
+  // молитва: дубли грузятся один раз; играет случайный (не тот же, что только что), потом пауза
+  const MOL = ["1a", "1b", "1c", "2c", "2d", "3a", "3b", "3d"];
+  let molBuf = null, molGrom = null, molPosl = -1, molIdet = false;
+  async function molGruz() {
+    if (molBuf) return molBuf;
+    molBuf = await Promise.all(MOL.map(async n => {
+      const r = await fetch(KADRY + "molitva/m-" + n + ".wav");
+      return ac.decodeAudioData(await r.arrayBuffer());
+    }));
+    return molBuf;
+  }
+  async function molitvaShag() {
+    if (!ac || !molIdet) return;
+    let bufs;
+    try { bufs = await molGruz(); } catch (e) { console.error(e); return; }
+    if (!ac || !molIdet) return;
+    let i; do { i = Math.random() * bufs.length | 0; } while (i === molPosl && bufs.length > 1);
+    molPosl = i;
+    const src = ac.createBufferSource(); src.buffer = bufs[i];
+    src.playbackRate.value = 0.975 + Math.random() * 0.035;
+    src.connect(molGrom); src.start();
+    const pauza = Math.random() < 0.2 ? 22 + Math.random() * 18 : 5 + Math.random() * 9;
+    pozzhe(molitvaShag, (bufs[i].duration / src.playbackRate.value + pauza) * 1000);
+  }
+  function smenaGlasnoj() {
+    if (!ac) return;
+    const v = GLASNYE[Math.random() * GLASNYE.length | 0], t = ac.currentTime;
+    for (const r of komn) r.fd.forEach((b, j) => b.frequency.setTargetAtTime(v[j], t, 2.5));
+    pozzhe(smenaGlasnoj, 7000 + Math.random() * 7000);
+  }
+  return {
+    vkl() {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      const t0 = ac.currentTime;
+      const predohr = ac.createDynamicsCompressor();        // ничто не выскочит громче порога
+      predohr.threshold.value = -26; predohr.knee.value = 10; predohr.ratio.value = 8;
+      predohr.attack.value = 0.02; predohr.release.value = 0.8;
+      predohr.connect(ac.destination);
+      glav = usil(0); glav.gain.setValueAtTime(0, t0); glav.gain.setTargetAtTime(1, t0, 1.5); glav.connect(predohr);
+      perehod = filtr("lowpass", 18000); perehod.connect(glav);
+      shumK = petlya(bufShum(7, true)); shumB = petlya(bufShum(5, false)); korotkij = bufShum(0.6, false);
+      komn = KOMNATY.map(komnataZvuk);
+      molGrom = usil(0.5); komn.forEach(r => molGrom.connect(r.molVh));
+      if (molIdet) pozzhe(molitvaShag, 2500);
+      pozzhe(poryv, 6000); pozzhe(snaruzhi, 3000); pozzhe(tresk, 1500); pozzhe(smenaGlasnoj, 4000);
+    },
+    vykl() {
+      if (!ac) return;
+      taimery.forEach(clearTimeout); taimery.clear();
+      const a = ac; ac = null; komn = []; molBuf = null;
+      glav.gain.cancelScheduledValues(a.currentTime); glav.gain.setTargetAtTime(0, a.currentTime, 0.15);
+      setTimeout(() => a.close(), 900);
+    },
+    tik(st) {                     // раз в 100 мс: слои следуют за тем, что происходит
+      sost = st;
+      if (!ac || st.seichas - poslTik < 100) return;
+      poslTik = st.seichas;
+      const t = ac.currentTime, P = st.porog, tishe = 1 - P;
+      glav.gain.setTargetAtTime(1 - 0.55 * st.temno, t, 0.2);
+      perehod.frequency.setTargetAtTime(400 + 17600 * Math.pow(1 - st.temno, 2), t, 0.15);
+      komn.forEach((r, i) => {
+        r.vyh.gain.setTargetAtTime(i === komnata ? 1 : 0, t, 0.5);
+        SVECHI[i].forEach((sv, j) => r.golosa[j].gain.setTargetAtTime(
+          0.045 * sv.rost * (1 + 0.8 * mercanie(sv, st.tS)) * tishe, t, sv.gorit ? 0.9 : 0.6));
+      });
+      const r = komn[komnata], blizko = Math.min(1, st.mixV);
+      r.naruzhu.gain.setTargetAtTime(tishe * tishe, t, 1.2);
+      r.lpNar.frequency.setTargetAtTime(9000 * (1 - 0.92 * blizko), t, 0.4);
+      r.gT.gain.setTargetAtTime(0.07 * (1 - 0.6 * P), t, 1.5);
+      r.gG.gain.setTargetAtTime(0.22 * (1 - 0.5 * P), t, 1.5);
+      r.gDyh.gain.setTargetAtTime(0.05 * blizko * (0.55 + 0.45 * Math.sin(st.tS * 2 * Math.PI / 7)) * tishe, t, 0.4);
+      r.gZvon.gain.setTargetAtTime(0.012 * st.s.naLikah * (1 - 0.5 * blizko) * tishe + 0.006 * P, t, 1.5);
+      r.gEdin.gain.setTargetAtTime(0.022 * P * P, t, 2.0);
+    },
+    molitva(vkl) {                // слой молитвы: включить или выключить
+      molIdet = vkl;
+      if (!ac) return;
+      if (vkl) pozzhe(molitvaShag, 1500);
+      else if (molGrom) { molGrom.gain.setTargetAtTime(0, ac.currentTime, 0.6); const g = molGrom;
+        setTimeout(() => { if (ac) { g.gain.cancelScheduledValues(ac.currentTime); g.gain.value = 0.5; } }, 3000); }
+    },
+    ognivo() {                    // зажгли: короткое «ф-ф» и мягкий низ
+      if (!ac) return;
+      const r = komn[komnata];
+      nota(r.vnutri, { shum: true, dl: 0.28, gr: 0.05, ataka: 0.02, fl: ["bandpass", 1800, 1.2, 3600] });
+      nota(r.vnutri, { shum: true, dl: 0.35, gr: 0.05, ataka: 0.05, fl: ["lowpass", 300] });
+    },
+    zadut() {                     // задули: выдох, уходящий вниз
+      if (!ac) return;
+      nota(komn[komnata].vnutri, { shum: true, dl: 0.55, gr: 0.06, ataka: 0.03, fl: ["lowpass", 1200, 0.7, 250] });
+    },
+  };
+})();
+let molitvaVkl = false;
+try { molitvaVkl = localStorage.getItem(KLUCH + "-molitva") === "1"; } catch (_) {}
+knMol.setAttribute("aria-pressed", String(molitvaVkl));
+Palitra.molitva(molitvaVkl);
+knMol.addEventListener("click", e => {
+  e.stopPropagation();
+  molitvaVkl = !molitvaVkl;
+  knMol.setAttribute("aria-pressed", String(molitvaVkl));
+  try { localStorage.setItem(KLUCH + "-molitva", molitvaVkl ? "1" : "0"); } catch (_) {}
+  if (molitvaVkl && knZvuk.getAttribute("aria-pressed") !== "true") { knZvuk.setAttribute("aria-pressed", "true"); Palitra.vkl(); }
+  Palitra.molitva(molitvaVkl);
+  pokazatZnaki();
+});
+knZvuk.addEventListener("click", e => {
+  e.stopPropagation();
+  const vkl = knZvuk.getAttribute("aria-pressed") !== "true";
+  knZvuk.setAttribute("aria-pressed", String(vkl));
+  vkl ? Palitra.vkl() : Palitra.vykl();
+  pokazatZnaki();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden && knZvuk.getAttribute("aria-pressed") === "true") { Palitra.vykl(); knZvuk.setAttribute("aria-pressed", "false"); }
+});
+
+// Храм на стене не должен гаснуть: просим экран не засыпать, отказ — не беда.
+async function neGasnut() {
+  try { if (navigator.wakeLock && !document.hidden) await navigator.wakeLock.request("screen"); } catch (_) {}
+}
+neGasnut(); document.addEventListener("visibilitychange", neGasnut);
+
+window.IGRUSHKA = {
+  ruchki: [
+    { id: "chas", nazv: "hour of day (−1 — real time)", min: -1, max: 23.75, shag: 0.25, znach: -1 },
+    { id: "skorost", nazv: "time speed (1 — as in life)", min: 1, max: 1440, shag: 1, znach: 1 },
+    { id: "zhdat", nazv: "seconds of stillness before the threshold", min: 1, max: 60, shag: 1, znach: 3 },
+    { id: "razgor", nazv: "seconds for the encounter to build", min: 1, max: 60, shag: 1, znach: 6 },
+    { id: "solnce", nazv: "sun strength", min: 0.1, max: 4, shag: 0.1, znach: 1 },
+    { id: "svechi", nazv: "candle brightness", min: 0.1, max: 4, shag: 0.1, znach: 1 },
+    { id: "gorit", nazv: "hours a candle burns", min: 0.05, max: 24, shag: 0.05, znach: 4 },
+  ],
+  ustanovit(id, znach) {
+    R[id] = +znach;
+    if (id === "skorost") T0.igra = null;
+    if (id === "gorit") GORIT_CHASOV = R.gorit;
+  },
+  sbros() {
+    SVECHI.forEach(ks => ks.forEach(sv => { if (sv.gorit) zadut(sv); }));
+    SLED.fill(0);
+    sohranit();
+    if (komnata !== 0) proiti(-komnata);
+    cel = 0; porog = 0; tishina = 0; vershina = 0; otmecheno = false;
+    Object.assign(SDELANO, { shag: false, litso: false, svecha: false });
+    Object.assign(ITOGI, { nachalo: Date.now(), zazhzheno: 0, zaduto: 0, vstrech: 0, komnaty: new Set([KOMNATY[komnata].imya]) });
+  },
+  get poslednyaya() {
+    return { ishod: "no outcome — this is a place, not a task", vremya: Math.round((Date.now() - ITOGI.nachalo) / 1000),
+             shag: +mixV.toFixed(2), porog: +porog.toFixed(2), tishina: +tishina.toFixed(1),
+             vstrech: ITOGI.vstrech, sledov: SLED.reduce((a, b) => a + b, 0),
+             svechej_zazhzheno: ITOGI.zazhzheno, svechej_zaduto: ITOGI.zaduto,
+             goryat_seichas: SVECHI.flat().filter(sv => sv.gorit).length, komnaty: [...ITOGI.komnaty].join(", ") };
+  },
+};
+if (POKAZ_KAK) (function stroka() {   // договор: первая строка — как управлять; гаснет сама
+  const p = document.createElement("p");
+  p.id = "kak";
+  p.textContent = "tap — step closer · tap a candle — light or snuff it · doorways at the edges — next room · 1378 — as it was in Theophanes' day · beads — prayer · sound — bottom right";
+  document.body.appendChild(p);
+  setTimeout(() => p.classList.add("ushla"), 9000);
+})();
+
+start().catch(e => { console.error(e); zapasnoi(); });
+})();
+</script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>

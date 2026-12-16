@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>How it's made — keyframes</title>
+<!-- Ключевые кадры ролика «как сделано» (скелет — ../kak-sdelano-90s.md, узлы — ../uzly.md). Всё по-английски, читается без звука.
+     ?k=1…6 — кадр · ?cap=1 — без панели просмотра (съёмка: window.__t(k)). Корпус машины — слайд стора vypusk/grafika/slajd2.html
+     (Reading Corner — публичная графика продукта), его фон и крупная подпись здесь сняты. Числа и варианты — из кода продукта. -->
+<style>
+html,body{margin:0;background:#1d1c17;overflow:hidden;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;background:#ece7db;overflow:hidden;transform-origin:0 0;color:#1d1c17}
+.kf{position:absolute;inset:0;visibility:hidden}.kf.on{visibility:visible}   /* не display:none — слайд внутри меряет свою вёрстку */
+.cap{position:absolute;left:90px;right:90px;bottom:56px;font-size:44px;line-height:1.25;font-weight:600;letter-spacing:-.01em}
+.cap small{display:block;font-size:26px;font-weight:400;color:#6d6555;margin-top:10px;letter-spacing:0}
+/* 1 — учебник */
+.book{position:absolute;left:330px;top:190px;width:1260px;background:#fbf8f0;border:1px solid #d9d0bd;box-shadow:0 18px 40px rgba(0,0,0,.14);
+  padding:54px 70px 60px;box-sizing:border-box;font-family:Georgia,"Times New Roman",serif;color:#222}
+.book .ex{font:700 26px/1.2 Georgia,serif;margin-bottom:26px}.book .ex span{display:inline-block;background:#2f6b8f;color:#fff;border-radius:4px;padding:3px 10px;margin-right:12px}
+.book p{font-size:40px;line-height:1.5;margin:0 0 18px}.book .n{display:inline-block;width:46px;color:#777}
+.book .b{display:inline-block;width:190px;border-bottom:2px solid #222;height:.9em;vertical-align:-4px;margin:0 8px}
+/* 2, 5, 6 — корпус: слайд стора */
+.body{position:absolute;overflow:hidden;border-radius:6px}
+.body iframe{border:0;width:1280px;height:800px;transform-origin:0 0;display:block}
+/* 3 — один пропуск */
+.line{position:absolute;left:0;right:0;top:350px;text-align:center;font-family:Helvetica,Arial,sans-serif;font-size:56px;color:#111;white-space:nowrap}
+.line .num{font-size:28px;vertical-align:6px;margin-right:4px;color:#555}.line .bl{display:inline-block;width:170px;border-bottom:2.5px solid #111;height:1em;vertical-align:-6px;margin:0 8px}
+.opt{position:relative;display:inline-block;padding:0 4px;border-radius:6px}
+.opt.ok{background:#e4efd9}.opt.no{background:#f7e6db}
+.opt i{position:absolute;left:50%;top:78px;transform:translateX(-50%);font:600 24px -apple-system,Helvetica,sans-serif;font-style:normal;white-space:nowrap}
+.opt.ok i{color:#2f4a26}.opt.no i{color:#a4573a}
+.sheetcard{position:absolute;left:150px;top:260px;width:1620px;height:300px;background:#fff;box-shadow:0 3px 18px rgba(0,0,0,.12);border-radius:4px}
+/* 4 — каждое слово в ИИ */
+.chip{position:absolute;font-size:30px;line-height:1;padding:12px 18px 13px;border-radius:10px;background:linear-gradient(#fffdf7,#f1eadc);
+  border:1.5px solid #cbbfa7;box-shadow:0 2px 0 #c9bca3;white-space:nowrap}
+.model{position:absolute;border:2px solid #7a5ea8;background:#efe9f7;border-radius:14px;color:#3b2a5c;text-align:center;box-sizing:border-box;padding:22px}
+.model b{display:block;font-size:34px}.model span{font-size:22px}
+.meter{position:absolute;font-variant-numeric:tabular-nums;text-align:right}
+/* 6 — машина */
+.node{position:absolute;box-sizing:border-box;border-radius:12px;padding:12px 16px;background:rgba(246,242,233,.93);border:1.5px dashed #b1a78f;color:#8a806c}
+.node b{display:block;font-size:23px;line-height:1.2;font-weight:600}.node span{display:block;font-size:17px;line-height:1.3;margin-top:4px}
+.node code{font:15px Menlo,monospace;opacity:.8}
+.node.lit{border-style:solid;border-width:2px;color:#1d1c17;box-shadow:0 3px 0 rgba(0,0,0,.08)}
+.node.L{background:#e2edf4;border-color:#6f9bb8}.node.L b{color:#1f4a66}
+.node.D{background:#e4efd9;border-color:#8fb27d}.node.D b{color:#2f4a26}
+.node.C{background:#fbecc8;border-color:#c9962c}.node.C b{color:#6b4a0c}
+.ptag{position:absolute;font:600 16px -apple-system,Helvetica,sans-serif;letter-spacing:1.2px;color:#8a806c;text-transform:uppercase}
+.bound{position:absolute;top:70px;height:790px;border-left:2.5px dashed #a99c80}
+.zone{position:absolute;font:600 18px -apple-system,Helvetica,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#6d6555}
+.wire{position:absolute;height:0;border-top:2px dashed #b1a78f;transform-origin:0 50%}
+#ctl{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;padding:8px 12px;background:#111;font:14px -apple-system,sans-serif}
+#ctl button{background:#333;color:#ddd;border:0;border-radius:6px;padding:6px 12px;cursor:pointer}#ctl button.on{background:#c46f4c;color:#fff}
+body.cap #ctl{display:none}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="stage">
+  <!-- 1 -->
+  <div class="kf" id="k1">
+    <div class="book">
+      <div class="ex"><span>4</span>Put the verbs in brackets into the correct form.</div>
+      <p><span class="n">1</span>Yesterday I <span class="b"></span> (go) to the cinema.</p>
+      <p><span class="n">2</span>She <span class="b"></span> (not / like) coffee.</p>
+      <p><span class="n">3</span>We <span class="b"></span> (live) here since 2019.</p>
+    </div>
+    <div class="cap">A gap-fill exercise. Teachers often make them by hand.</div>
+  </div>
+  <!-- 2 -->
+  <div class="kf" id="k2">
+    <div class="body" id="b2"></div>
+    <div class="cap">Fill in the Blank is a Chrome extension.<small>Highlight a paragraph on any website — get a worksheet and an answer key.</small></div>
+  </div>
+  <!-- 3 -->
+  <div class="kf" id="k3">
+    <div class="sheetcard"></div>
+    <div class="line" id="l3"></div>
+    <div class="cap">In one exercise type every gap has three options:<small>the answer and two wrong ones.</small></div>
+  </div>
+  <!-- 4 -->
+  <div class="kf" id="k4"><div id="w4"></div>
+    <div class="cap">Where do the wrong options come from?<small>Asking an AI model for every word means a paid request per word.</small></div>
+  </div>
+  <!-- 5 -->
+  <div class="kf" id="k5">
+    <div class="body" id="b5"></div>
+    <div class="cap">Most words don't need a model.<small>Here is how the extension decides.</small></div>
+  </div>
+  <!-- 6 -->
+  <div class="kf" id="k6">
+    <div class="body" id="b6"></div><div id="w6"></div>
+    <div class="cap" style="font-size:36px">Inside the extension. Lit: the three parts that pick the wrong options.</div>
+  </div>
+</div>
+<div id="ctl"></div>
+
+<script src="../../extension/formy.js"></script>
+<script src="../../extension/core.js"></script>
+<script>
+(async function () {
+  var F = window.FIB, q = new URLSearchParams(location.search), CAP = q.get('cap') === '1';
+  if (CAP) document.body.classList.add('cap');
+  var $ = function (id) { return document.getElementById(id); };
+  var src = await (await fetch('../../extension/core.js')).text();
+  var CLOSED = Function('return ' + /var CLOSED = (\[[\s\S]*?\]\]);/.exec(src)[1])();
+  var NDICT = String(window.FIB_FORMS).split('\n').filter(Boolean).length;
+  var COST1 = 0.06;                                                   // ¢ за один запрос /opts — /stats 29.09 ✅ (rolik/sceny/dannye.js)
+  function el(tag, cls, css, html, parent) { var e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; if (parent) parent.appendChild(e); return e; }
+  // провод из точки в точку
+  function wire(parent, x1, y1, x2, y2, css) { var dx = x2 - x1, dy = y2 - y1;
+    return el('div', 'wire', 'left:' + x1 + 'px;top:' + y1 + 'px;width:' + Math.sqrt(dx * dx + dy * dy) + 'px;transform:rotate(' + Math.atan2(dy, dx) + 'rad);' + (css || ''), null, parent); }
+
+  /* корпус — слайд стора без фона и крупной подписи; o — прозрачность, k — масштаб, x/y — где на сцене, clip — какая часть слайда */
+  var SLIDE_PANES = { x: 36, y: 20, w: 1210, h: 640 };               // область трёх окон на слайде 1280×800 (с метками шагов)
+  function body(host, x, y, k, o, ghost) {
+    host.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + SLIDE_PANES.w * k + 'px;height:' + SLIDE_PANES.h * k + 'px;opacity:' + o;
+    var f = el('iframe', '', 'transform:scale(' + k + ') translate(' + (-SLIDE_PANES.x) + 'px,' + (-SLIDE_PANES.y) + 'px)', null, host);
+    f.src = '../../vypusk/grafika/slajd2.html?v=A';
+    return new Promise(function (res) {
+      f.onload = function () {
+        var d = f.contentDocument, s = d.createElement('style');
+        s.textContent = 'body{background:transparent!important;color:#1d1c17!important}body:before{display:none!important}.cap,.fmt{display:none!important}' +
+          (ghost ? '.card,.paper{box-shadow:none!important;outline:2px dashed #9c9179;outline-offset:0}' : '');
+        d.head.appendChild(s); setTimeout(res, 900);
+      };
+    });
+  }
+  var loads = [body($('b2'), 150, 70, 1.34, 1), body($('b5'), 150, 70, 1.34, .38, true), body($('b6'), 40, 70, 0.99, .12, true)];
+
+  /* 3 — один пропуск: варианты даёт ядро (choiceOf) */
+  var ch = F.choiceOf('bought', {});
+  $('l3').innerHTML = '…people <span class="num">(1)</span><span class="bl"></span> (' +
+    ch.map(function (w) { return '<span class="opt ' + (w === 'bought' ? 'ok' : 'no') + '">' + w + '<i>' + (w === 'bought' ? 'answer' : 'wrong') + '</i></span>'; }).join(' / ') +
+    ') food at the market.';
+
+  /* 4 — каждое слово листа отдельным запросом */
+  var GW = ['bought', 'at', 'market', 'buildings', 'the', 'disappeared', 'busier', 'better', 'faster'], w4 = $('w4');
+  var M = el('div', 'model', 'left:1330px;top:300px;width:420px;height:200px', '<b>AI model</b><span>one request per word</span>', w4);
+  GW.forEach(function (w, i) {                                        // слова столбцом, провода веером — ни один не режет плашку
+    var y = 96 + i * 76, c = el('div', 'chip', 'left:420px;top:' + y + 'px', w, w4);
+    var x1 = 420 + c.offsetWidth + 14, y1 = y + c.offsetHeight / 2, x2 = 1322, y2 = 330 + i * 17;
+    wire(w4, x1, y1, x2, y2, 'border-top:2px solid #b89fd6;opacity:.85');
+  });
+  el('div', 'meter', 'left:1330px;width:420px;top:540px;font-size:30px;color:#3b2a5c', GW.length + ' requests · ' + GW.length + ' × ' + COST1 + '¢ ≈ ' + (GW.length * COST1).toFixed(2) + '¢<br><span style="font-size:20px;color:#6d6555">per sheet, and again for every new gap</span>', w4);
+
+  /* 6 — машина: узлы поверх корпуса (корпус 0.99: окна слайда — страница · панель · лист+ключ) */
+  var k6 = 0.99, X0 = 40 - SLIDE_PANES.x * k6, Y0 = 70 - SLIDE_PANES.y * k6, w6 = $('w6');
+  function sx(v) { return X0 + v * k6; } function sy(v) { return Y0 + v * k6; }
+  el('div', 'ptag', 'left:' + sx(48) + 'px;top:' + sy(660) + 'px', 'Web page · <code>content.js</code>', w6);
+  el('div', 'ptag', 'left:' + sx(412) + 'px;top:' + sy(660) + 'px', 'Side panel · <code>panel.js</code>', w6);
+  el('div', 'ptag', 'left:' + sx(834) + 'px;top:' + sy(660) + 'px', 'Sheet + answer key', w6);
+  function node(cls, x, y, w, title, line, code) { return el('div', 'node ' + cls, 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px', '<b>' + title + '</b><span>' + line + (code ? ' <code>' + code + '</code>' : '') + '</span>', w6); }
+  node('', sx(60), sy(250), 300 * k6, 'Marker', 'you highlight a paragraph on any website');
+  node('', sx(420), sy(96), 372 * k6, 'Sheet core', 'builds the sheet and the key — one code path for screen, PDF, Word, Docs', 'core.js');
+  node('lit L', sx(420), sy(236), 372 * k6, 'Closed word lists', CLOSED.length + ' groups written by hand: in / on / at, a / an / the…', 'core.js');
+  node('lit D', sx(420), sy(364), 372 * k6, 'Forms dictionary', NDICT.toLocaleString('en-US') + ' words with their forms and parts of speech: go → went, gone', 'formy.js');
+  var nC = node('lit C', sx(420), sy(510), 372 * k6, 'Request collector', 'batches the words the lists and dictionary couldn\'t answer; remembers what it asked', 'panel.js');
+  node('', sx(842), sy(96), 380 * k6, 'Exports', 'PDF · Word · Google Docs · Moodle · Print');
+  el('div', 'bound', 'left:1300px', null, w6);
+  el('div', 'zone', 'left:' + sx(48) + 'px;top:26px', 'Teacher\'s browser · no network', w6);
+  el('div', 'zone', 'left:1330px;top:26px', 'Internet', w6);
+  var nS = node('', 1340, 566, 520, 'Own server', 'Cloudflare Worker · keeps the API key · daily spending limits in cents', 'worker.js');
+  var nM = node('', 1340, 776, 520, 'AI model', 'Claude Haiku');
+  // провода: сборщик → сервер → модель (ещё не горят — их час в следующих кадрах)
+  wire(w6, nC.offsetLeft + nC.offsetWidth, nC.offsetTop + nC.offsetHeight / 2, nS.offsetLeft - 4, nS.offsetTop + nS.offsetHeight / 2);
+  wire(w6, nS.offsetLeft + 260, nS.offsetTop + nS.offsetHeight, nS.offsetLeft + 260, nM.offsetTop - 4);
+
+  /* показ */
+  var stage = $('stage'), K = +q.get('k') || 1;
+  function fit() { var s = CAP ? 1 : Math.min(innerWidth / 1920, (innerHeight - 40) / 1080); stage.style.transform = 'scale(' + s + ')'; }
+  fit(); addEventListener('resize', fit);
+  function render(k) { K = k; [].forEach.call(document.querySelectorAll('.kf'), function (e, i) { e.classList.toggle('on', i + 1 === k); });
+    [].forEach.call(document.querySelectorAll('#ctl button'), function (b, i) { b.classList.toggle('on', i + 1 === k); }); }
+  for (var i = 1; i <= 6; i++) (function (i) { el('button', '', '', String(i), $('ctl')).onclick = function () { render(i); }; })(i);
+  addEventListener('keydown', function (e) { if (e.code === 'ArrowRight') render(Math.min(6, K + 1)); if (e.code === 'ArrowLeft') render(Math.max(1, K - 1)); });
+  await Promise.all(loads); if (document.fonts) await document.fonts.ready;
+  window.__t = function (k) { render(Math.round(k)); return true; }; window.__dur = 6; window.__ready = true;
+  render(K);
+})();
+</script>
+</body>
+</html>

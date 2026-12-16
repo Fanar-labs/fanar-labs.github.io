@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 372" role="img">
+<title>Анатомия Reachy Mini: 9 сервомоторов, чувства и мозг</title>
+<desc>Reachy Mini: голова с 6 степенями свободы на платформе Стюарта (6 моторов), поворот корпуса 360 градусов (1 мотор), две антенны (2 мотора) — всего 9 сервомоторов; камера и 4 микрофона; мозг Raspberry Pi с WiFi и батареей.</desc>
+<style>
+text{font-family:'Anthropic Sans',system-ui,sans-serif}
+.ss{font-size:12px;font-weight:400}
+</style>
+<rect x="298" y="248" width="84" height="64" rx="16" fill="#EDEBE4" stroke="#888780" stroke-width="1"/>
+<rect x="320" y="232" width="40" height="18" rx="4" fill="#E0DED6" stroke="#888780" stroke-width="1"/>
+<rect x="286" y="150" width="108" height="84" rx="26" fill="#EDEBE4" stroke="#888780" stroke-width="1"/>
+<circle cx="322" cy="190" r="9" fill="#2C2C2A"/>
+<circle cx="358" cy="190" r="9" fill="#2C2C2A"/>
+<line x1="312" y1="150" x2="302" y2="112" stroke="#888780" stroke-width="2"/>
+<circle cx="302" cy="110" r="4" fill="#888780"/>
+<line x1="368" y1="150" x2="378" y2="112" stroke="#888780" stroke-width="2"/>
+<circle cx="378" cy="110" r="4" fill="#888780"/>
+<line x1="210" y1="104" x2="300" y2="112" stroke="#888780" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="210" y1="278" x2="300" y2="286" stroke="#888780" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="466" y1="154" x2="356" y2="192" stroke="#888780" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="466" y1="210" x2="392" y2="196" stroke="#888780" stroke-width="0.5" stroke-dasharray="3 3"/>
+<line x1="466" y1="285" x2="382" y2="285" stroke="#888780" stroke-width="0.5" stroke-dasharray="3 3"/>
+<text class="ss" x="205" y="104" fill="#888780" text-anchor="end" dominant-baseline="central">2 антенны · 2 мотора</text>
+<text class="ss" x="205" y="278" fill="#888780" text-anchor="end" dominant-baseline="central">поворот 360° · 1 мотор</text>
+<text class="ss" x="470" y="150" fill="#888780" text-anchor="start" dominant-baseline="central">камера + 4 микрофона</text>
+<text class="ss" x="470" y="210" fill="#888780" text-anchor="start" dominant-baseline="central">голова: 6 DoF (Stewart)</text>
+<text class="ss" x="470" y="285" fill="#888780" text-anchor="start" dominant-baseline="central">мозг: Pi + WiFi/батарея</text>
+<text class="ss" x="340" y="350" fill="#888780" text-anchor="middle" dominant-baseline="central">9 сервомоторов = 6 (голова) + 1 (корпус) + 2 (антенны)</text>
+</svg>

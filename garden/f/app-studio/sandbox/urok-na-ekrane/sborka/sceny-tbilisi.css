@@ -1,0 +1,93 @@
+/* v1.15 — the scenes' own quiet life, from the probes (sborka/sceny_iz_prob.py) */
+@keyframes kittens-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,1.03)}}
+.tbv.s-kittens .breath{transform-box:fill-box;transform-origin:50% 100%;animation:kittens-breathe 5.2s ease-in-out infinite}
+@keyframes kittens-zz{0%{opacity:0;transform:translate(0,4px)}30%,70%{opacity:1}100%{opacity:0;transform:translate(4px,-6px)}}
+.tbv.s-kittens .z{animation:kittens-zz 6s ease-in-out infinite}
+.tbv.s-kittens .z2{animation-delay:2s}
+.tbv.s-kittens .z3{animation-delay:4s}
+@keyframes kittens-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+.tbv.s-kittens .new{transform-box:fill-box;transform-origin:center;animation:kittens-pop .6s ease-out both}
+@keyframes kittens-purr{0%,100%{opacity:.35}50%{opacity:.9}}
+.tbv.s-kittens .purr{animation:kittens-purr 2.6s ease-in-out infinite}
+@keyframes kittens-rub{0%,100%{transform:translate(-1.4px,1px) rotate(-4deg)}50%{transform:translate(1.4px,-1px) rotate(4deg)}}
+.tbv.s-kittens .rub{transform-box:fill-box;transform-origin:50% 100%;animation:kittens-rub .55s ease-in-out infinite}
+@keyframes kittens-blink{0%,100%{opacity:.2}50%{opacity:1}}
+.tbv.s-kittens .mot{animation:kittens-blink .55s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tbv.s-kittens .breath,.tbv.s-kittens .z,.tbv.s-kittens .new,.tbv.s-kittens .purr,.tbv.s-kittens .rub,.tbv.s-kittens .mot{animation:none}}
+@keyframes panda-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.025)}}
+.tbv.s-panda .breath{transform-box:fill-box;transform-origin:50% 100%;animation:panda-breathe 5.6s ease-in-out infinite}
+@keyframes panda-zz{0%{opacity:0;transform:translate(0,4px)}30%,70%{opacity:1}100%{opacity:0;transform:translate(4px,-6px)}}
+.tbv.s-panda .z{animation:panda-zz 6s ease-in-out infinite}
+.tbv.s-panda .z2{animation-delay:2s}
+.tbv.s-panda .z3{animation-delay:4s}
+@keyframes panda-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.tbv.s-panda .new{transform-box:fill-box;transform-origin:0 100%;animation:panda-pop .8s ease-out both}
+@keyframes panda-flap{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.35)}}
+.tbv.s-panda .wing{transform-box:fill-box;animation:panda-flap 2.4s ease-in-out infinite}
+.tbv.s-panda .wl{transform-origin:100% 50%}
+.tbv.s-panda .wr{transform-origin:0 50%}
+@keyframes panda-rock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.tbv.s-panda .rock{transform-box:fill-box;transform-origin:50% 100%;animation:panda-rock 2.2s ease-in-out infinite}
+@keyframes panda-flick{0%,100%{opacity:.15}50%{opacity:1}}
+.tbv.s-panda .mot{animation:panda-flick .5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tbv.s-panda .breath,.tbv.s-panda .z,.tbv.s-panda .new,.tbv.s-panda .wing,.tbv.s-panda .rock,.tbv.s-panda .mot{animation:none}}
+@keyframes dragon-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.012,1.024)}}
+.tbv.s-dragon .breath{transform-box:fill-box;transform-origin:50% 100%;animation:dragon-breathe 5.2s ease-in-out infinite}
+@keyframes dragon-zz{0%{opacity:0;transform:translate(0,4px)}30%,70%{opacity:1}100%{opacity:0;transform:translate(4px,-6px)}}
+.tbv.s-dragon .z{animation:dragon-zz 6s ease-in-out infinite}
+.tbv.s-dragon .z2{animation-delay:2s}
+.tbv.s-dragon .z3{animation-delay:4s}
+@keyframes dragon-tw{0%,80%,100%{opacity:.15;transform:scale(.6)}90%{opacity:1;transform:scale(1)}}
+.tbv.s-dragon .glint{transform-box:fill-box;transform-origin:center;animation:dragon-tw 9s ease-in-out infinite}
+.tbv.s-dragon .glint:nth-of-type(2n){animation-delay:3s}
+.tbv.s-dragon .glint:nth-of-type(3n){animation-delay:6s}
+@media (prefers-reduced-motion:reduce){.tbv.s-dragon .breath,.tbv.s-dragon .z,.tbv.s-dragon .glint{animation:none}}
+@keyframes forest-breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.015,1.03)}}
+.tbv.s-forest .breath{transform-box:fill-box;transform-origin:50% 100%;animation:forest-breathe 5.4s ease-in-out infinite}
+@keyframes forest-zz{0%{opacity:0;transform:translate(0,4px)}30%,70%{opacity:1}100%{opacity:0;transform:translate(4px,-6px)}}
+.tbv.s-forest .z{animation:forest-zz 6s ease-in-out infinite}
+.tbv.s-forest .z2{animation-delay:2s}
+.tbv.s-forest .z3{animation-delay:4s}
+@keyframes forest-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
+.tbv.s-forest .new{transform-box:fill-box;transform-origin:center;animation:forest-pop .8s ease-out both}
+@keyframes forest-glow{0%,100%{opacity:.45}50%{opacity:1}}
+.tbv.s-forest .glow{animation:forest-glow 2.6s ease-in-out infinite}
+.tbv.s-forest .glow:nth-of-type(2n){animation-delay:-1.3s}
+.tbv.s-forest .glow:nth-of-type(3n){animation-delay:-.7s}
+@keyframes forest-orbit{from{transform:rotate(0deg) translateX(30px) rotate(0deg)}to{transform:rotate(360deg) translateX(30px) rotate(-360deg)}}
+.tbv.s-forest .orbit{animation:forest-orbit 9s linear infinite}
+@keyframes forest-flick{0%,100%{opacity:.15}50%{opacity:1}}
+.tbv.s-forest .mot{animation:forest-flick .5s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tbv.s-forest .breath,.tbv.s-forest .z,.tbv.s-forest .new,.tbv.s-forest .glow,.tbv.s-forest .orbit,.tbv.s-forest .mot{animation:none}}
+@keyframes city-off{from{fill:var(--lit)}to{fill:var(--dark)}}
+.tbv.s-city .goes{animation:city-off 1.6s ease-in both}
+@keyframes city-on{from{opacity:0}to{opacity:1}}
+.tbv.s-city .comes{animation:city-on .5s ease-out both}
+@keyframes city-shoot{0%{transform:translate(0,0);opacity:0}6%{opacity:1}30%{transform:translate(-90px,40px);opacity:0}100%{transform:translate(-90px,40px);opacity:0}}
+.tbv.s-city .shoot{animation:city-shoot 6s ease-in infinite}
+.tbv.s-city .shoot2{animation-delay:3.2s}
+@keyframes city-tw{0%,100%{opacity:.4}50%{opacity:1}}
+.tbv.s-city .tw{animation:city-tw 3.4s ease-in-out infinite}
+.tbv.s-city .tw:nth-of-type(2n){animation-delay:-1.7s}
+@media (prefers-reduced-motion:reduce){.tbv.s-city .goes,.tbv.s-city .comes,.tbv.s-city .shoot,.tbv.s-city .tw{animation:none}}
+@keyframes lighthouse-off{from{fill:var(--lit)}to{fill:var(--dark)}}
+.tbv.s-lighthouse .goes{animation:lighthouse-off 1.6s ease-in both}
+@keyframes lighthouse-on{from{opacity:0}to{opacity:1}}
+.tbv.s-lighthouse .comes{animation:lighthouse-on .5s ease-out both}
+@keyframes lighthouse-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(1.2px)}}
+.tbv.s-lighthouse .bob{animation:lighthouse-bob 4.6s ease-in-out infinite}
+@keyframes lighthouse-rock{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg)}}
+@keyframes lighthouse-rock2{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}}
+.tbv.s-lighthouse .boat{transform-box:fill-box;transform-origin:50% 0;animation:lighthouse-rock 4.2s ease-in-out infinite}
+.tbv.s-lighthouse .boat.b2{animation-delay:-1.6s}
+.tbv.s-lighthouse .rough .boat{animation:lighthouse-rock2 1.6s ease-in-out infinite}
+.tbv.s-lighthouse .rough .bob{animation-duration:1.8s}
+@keyframes lighthouse-shine{0%,100%{opacity:.5}50%{opacity:.85}}
+.tbv.s-lighthouse .shine{animation:lighthouse-shine 4s ease-in-out infinite}
+@keyframes lighthouse-path{0%,100%{opacity:.35}50%{opacity:.9}}
+.tbv.s-lighthouse .mp{animation:lighthouse-path 3s ease-in-out infinite}
+.tbv.s-lighthouse .mp:nth-of-type(2n){animation-delay:-1.5s}
+@keyframes lighthouse-tw{0%,100%{opacity:.4}50%{opacity:1}}
+.tbv.s-lighthouse .tw{animation:lighthouse-tw 3.4s ease-in-out infinite}
+.tbv.s-lighthouse .tw:nth-of-type(2n){animation-delay:-1.7s}
+@media (prefers-reduced-motion:reduce){.tbv.s-lighthouse .goes,.tbv.s-lighthouse .comes,.tbv.s-lighthouse .bob,.tbv.s-lighthouse .boat,.tbv.s-lighthouse .shine,.tbv.s-lighthouse .mp,.tbv.s-lighthouse .tw{animation:none}}

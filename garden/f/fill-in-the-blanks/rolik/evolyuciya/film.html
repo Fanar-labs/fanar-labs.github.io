@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Design evolution · film</title>
+<style>
+  :root{--paper:#ECE6DA;--ink:#24221E;--red:#D3241B;--ai:#2E6B9E}
+  html{background:#151412;overflow:hidden}
+  body{margin:0;width:100%;height:100%}
+  #stage{position:absolute;left:0;top:0;width:1920px;height:1080px;background:var(--paper);overflow:hidden;transform-origin:0 0}
+  .cont{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:960px 540px}
+  .shot{position:absolute;box-shadow:0 6px 28px rgba(40,30,10,.22),0 0 0 1px rgba(0,0,0,.08);border-radius:4px;overflow:hidden}
+  .shot canvas{display:block}
+  #browser{position:absolute;left:0;top:0;width:1440px;height:900px;transform-origin:0 0}
+  #page{position:absolute;left:0;top:0;width:1000px;height:900px;overflow:hidden;background:#fff;box-shadow:0 6px 28px rgba(40,30,10,.22),0 0 0 1px rgba(0,0,0,.08)}
+  #page img{position:absolute;left:0;top:0;width:1440px;height:900px}
+  #page .mask{position:absolute;left:6px;top:850px;width:345px;height:46px;background:#fff}
+  #panelbox{position:absolute;left:1000px;top:0;width:440px;height:900px;background:#fffdf8;overflow:hidden;box-shadow:0 6px 28px rgba(40,30,10,.22),0 0 0 1px rgba(0,0,0,.08)}
+  #panelbox img{position:absolute;left:0;top:0;width:440px;height:900px}
+  #hl{position:absolute;left:0;top:0;width:1000px;height:900px;overflow:visible}
+  .hud{position:absolute;left:64px;top:36px;font:700 32px/1 Menlo,'SF Mono',monospace;letter-spacing:.04em;color:var(--ink)}
+  .hud i{font-style:normal;font-weight:400;color:#6b665c}
+  .hud b{display:block;margin-top:12px;font:400 22px/1 Menlo,'SF Mono',monospace;color:var(--ai);letter-spacing:.04em}
+  .brand{position:absolute;left:64px;top:40px;font:600 30px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink)}
+  /* строка контекста в углу (слово автора 16.10: «чтобы в любой момент понять, что вообще на экране происходит») */
+  .ugol{position:absolute;right:64px;top:40px;font:500 26px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:#5b564d;white-space:nowrap}
+  .ugol b{font-weight:700;color:var(--ink)}
+  .brand i{font-style:normal;font-weight:400;color:#6b665c}
+  .cap{position:absolute;left:0;right:0;text-align:center;font:600 46px/1.25 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--ink)}
+  .cap.small{font-weight:400;font-size:30px;color:#5b564d}
+  svg.ink{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+  .hand{font-family:'Bradley Hand',cursive;font-weight:700;fill:var(--red)}
+  .mono{font-family:Menlo,'SF Mono',monospace}
+  #ctl{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;padding:8px 12px;background:rgba(0,0,0,.6);color:#ddd;font:13px/1 Menlo,monospace;z-index:5}
+  #ctl input{flex:1}
+  body.cap #ctl{display:none}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<div id="stage"></div>
+<div id="ctl"><button id="pl">▶</button><input id="sc" type="range" min="0" max="70" step="0.01" value="0"><span id="tt">0.00</span></div>
+<audio id="au" src="zvuk/evolyuciya-zvuk.m4a" preload="auto"></audio>
+<script>
+/* Ролик «Эволюция дизайна» (rolik/evolyuciya/README.md). Кадр целиком задаётся временем: window.__t(t).
+   Снимает ../sceny/snyat.mjs (URL=http://localhost:8814/rolik/evolyuciya/film.html), склейка — enc.swift.
+   Всё, что видит зритель, — в списке SEG ниже: время, кадр, надписи ручкой и когда они рисуются. Поменял строку — переснял только этот кусок
+   (snyat.mjs <папка> 30 <с> <по>). Камера версий: syroe/kamera, kamera-empty, kamera-gal (kamera.mjs), хронология — syroe/sostoyaniya.json. */
+const K = '../../dizajn/kadry/', S = 'syroe/';
+const ST = []; // хронология состояний, грузится из sostoyaniya.json
+const MON = ['', 'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+/* ---------- позы «браузера» (страница 1000 + панель 440) ---------- */
+const POSE = {
+  C: { gx: 261.5, gy: 108, s: .97, po: 1, pp: 1 },   // страница и панель по центру
+  L: { gx: 60, gy: 108, s: .97, po: 1, pp: 1 },         // сдвинуто влево — справа поле для ручки
+  F: { gx: -570, gy: 70, s: 1.07, po: 0, pp: 1 },    // одна панель крупно, слева
+  G: { gx: -470, gy: 70, s: 1.07, po: 0, pp: 1 },
+  M: { gx: -330, gy: 70, s: 1.07, po: 0, pp: 1 },
+  K: { gx: -90, gy: 105, s: 1.5, po: 1, pp: 0 },     // страница крупно, без панели — такт маркера
+};
+const qp = (p) => (x, y) => [p.gx + (1000 + x) * p.s, p.gy + y * p.s];   // точка панели → кадр
+const qg = (p) => (x, y) => [p.gx + x * p.s, p.gy + y * p.s];            // точка страницы → кадр
+
+/* ---------- снимки журнала для тактов (как в аниматике) ---------- */
+const SHOT = {
+  gal1: { img: K + '2026-09-26-galereya.png', W: 1280, H: 820, crop: [16, 16, 400, 455], box: [300, 84, 860, 950] },
+  bylo: { img: K + '2026-09-26-vkladki-bylo.png', W: 1440, H: 900, crop: [0, 0, 1045, 900], box: [56, 150, 1000, 850], masks: [[8, 852, 272, 42, 300, 873]] },
+  stalo: { img: K + '2026-09-26-vkladki-stalo-odin-list.png', W: 1440, H: 900, crop: [0, 0, 1045, 900], box: [56, 150, 1000, 850], masks: [[8, 852, 276, 42, 300, 873]] },
+  plan: { img: K + '2026-09-26-vkladki-stalo-odin-list.png', W: 1440, H: 900, crop: [778, 46, 258, 420], box: [260, 96, 700, 930] },
+  optA: { img: S + 'now-choice-dots@2x.png', W: 1440, H: 900, crop: [96, 186, 446, 252], box: [64, 236, 1100, 560] },
+  optB: { img: S + 'ii/opt1@2x.png', W: 1440, H: 900, crop: [96, 186, 446, 252], box: [64, 236, 1100, 560] },
+  snimok: { img: '../../vypusk/grafika/foto/snimok-en.jpg', W: 1800, H: 2400, crop: [0, 0, 1800, 2400], box: [110, 140, 560, 840] },
+  foto0: { img: S + 'ii/foto0@2x.png', W: 1440, H: 900, crop: [1040, 0, 400, 900], box: [1180, 90, 420, 945] },
+  foto1: { img: S + 'ii/foto1@2x.png', W: 1440, H: 900, crop: [1040, 0, 400, 900], box: [1180, 90, 420, 945] },
+  gen0: { img: S + 'ii/gen0@2x.png', W: 1440, H: 900, crop: [1040, 0, 400, 900], box: [560, 90, 420, 945] },
+  gen1: { img: S + 'ii/gen1@2x.png', W: 1440, H: 900, crop: [1040, 0, 400, 900], box: [560, 90, 420, 945] },
+  pultA: { img: K + '2026-09-24-pult-prevju.png', W: 820, H: 700, crop: [0, 0, 820, 700], box: [56, 150, 1120, 860] },
+  pultB: { img: K + '2026-09-25-pult-klass.png', W: 820, H: 700, crop: [0, 0, 820, 700], box: [56, 150, 1120, 860] },
+  find: { img: K + '2026-10-03-poisk2-05-f1-vse.png', W: 1440, H: 900, crop: [0, 0, 1440, 900], box: [56, 150, 1224, 765], masks: [[8, 852, 340, 42, 420, 873]] },
+  fin: { img: S + 'now-ex@2x.png', W: 1440, H: 900, crop: [0, 0, 1440, 900], box: [312, 120, 1296, 810], masks: [[8, 852, 340, 42, 420, 873]] },
+};
+function lay(f) { const [, , cw, ch] = f.crop, [bx, by, bw, bh] = f.box, s = Math.min(bw / cw, bh / ch); return { s, ox: bx + (bw - cw * s) / 2, oy: by + (bh - ch * s) / 2, w: cw * s, h: ch * s }; }
+const sp = (k) => { const f = SHOT[k], L = lay(f); return (x, y) => [L.ox + (x - f.crop[0]) * L.s, L.oy + (y - f.crop[1]) * L.s]; };
+
+/* ---------- камеры версий ---------- */
+const camA = (n) => S + 'kamera/' + ST[n - 1].png, camE = (n) => S + 'kamera-empty/' + ST[n - 1].png, camG = (n) => S + 'kamera-gal/' + ST[n - 1].png,
+  camW = (n) => S + 'kamera-okno/' + ST[n - 1].png;   // окно листа во всю ширину (1040×900)
+const WX = 140, WY = 96, WK = 960 / 900, Wp = (x, y) => [WX + x * WK, WY + y * WK];   // где окно листа в кадре
+const PS = Math.min(1120 / 820, 860 / 700);   // масштаб снимков пульта 820×700
+// крупный план камеры панели (440×900): низ панели — лента листов и кнопка PDF
+const CC = [0, 600, 440, 300], CB = [160, 170, 1000, 700], CK = Math.min(CB[2] / CC[2], CB[3] / CC[3]),
+  CX = CB[0] + (CB[2] - CC[2] * CK) / 2, CY = CB[1] + (CB[3] - CC[3] * CK) / 2, Cp = (x, y) => [CX + (x - CC[0]) * CK, CY + (y - CC[1]) * CK];
+const X_EMPTY = S + 'kamera/x-pustaya-1.0.3.png', X_GAL060 = S + 'kamera/x-galereya-0.6.0.png', V21_PHOTO = S + 'ii/v21-photo.png';
+const V = (n) => ({ v: n });   // часы ролика — версия, не дата (слово автора 16.10); показывается номер сборки, как мы их вели
+const hudOf = (n) => V(n);
+// монтаж: номера состояний на отрезке, длительность каждого — убывающая или ровная
+function flip(list, t0, durs) { return (t) => { let a = t0; for (let i = 0; i < list.length; i++) { const d = Array.isArray(durs) ? durs[i] : durs; if (t < a + d || i === list.length - 1) return list[i]; a += d; } }; }
+const ease = (u) => u < 0 ? 0 : u > 1 ? 1 : u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+const range = (a, b) => Array.from({ length: Math.abs(b - a) + 1 }, (_, i) => a < b ? a + i : a - i);
+
+/* ---------- ТАКТЫ ---------- */
+// у отметки: тип, координаты кадра, [a, b] — когда она рисуется (секунды ролика)
+let SEG = [];
+// Музыка — Mountains (Andrew Ev, Mixkit 187): 122,0 уд/мин, первая доля трека 0,211 с, полный вход — 47,42 с (сильная доля).
+// Ролик начинается со 2-й доли трека; перед полным входом повторён кусок трека в 32 доли (zvuk/mix.py) — полный вход по-прежнему на монтаже 33–40.
+// Сетка ролика та же, что у трека: доля n ролика = 0,211 + n·P. Длина такта ролика — целые доли;
+// шаг монтажа — восьмая (P/2). Расчёт — zvuk/bit.py, сведение — zvuk/mix.py (те же числа).
+const BPM = 122.0, P = 60 / BPM, B0 = 0.211;
+const MK_SC = ['v2-zhyoltyj', 'v4-zelyonyj', 'v5', 'v6', 'v7', 'v8-povtor', 'v9-snimaetsya', 'v44-pokaz'], MK = {};
+function build() {
+  const F = qp(POSE.F), G = qp(POSE.G), Lp = qp(POSE.L), Lg = qg(POSE.L), Kg = qg(POSE.K);
+  const TICK = P / 2;   // внутренние часы ролика: одна версия — одна восьмая музыки (слово автора 16.10: «1 кадр — 1 условная единица»)
+  const flipR = (list, durs) => flip(list, 0, durs);
+  const flipQ = (list) => (u) => camW(list[Math.min(list.length - 1, Math.floor(u / (P / 4)))]);   // перемотка: четверть доли на версию
+  const b = (n) => n * P;   // длина в долях
+  SEG = [
+    { id: 'intro', d: B0 + b(5), kind: 'browser', pose: 'C', brand: true, keep: true,
+      panel: (u) => u < 1.45 ? X_EMPTY : camA(68), hl: [0.3, 1.35],
+      cap: [{ text: 'Highlight any text → get a fill-in-the-blank worksheet', y: 1000, a: 0.35 }] },
+    // перемотка: счётчик версий бежит назад 68 → 1
+    { id: 'rew', d: b(3), kind: 'browser', pose: 'C', hlOut: 0, cam: camA,
+      state: (u) => Math.round(68 - 67 * ease(u / (b(3) - 0.2))) },
+    // такт 2 · версия 1
+    { id: 'b2', d: b(8), kind: 'browser', pose: 'F', from: 'C', move: [0, 0.6], panel: () => camA(1), hud: V(1),
+      marks: [
+        { k: 'ring', c: F(297, 82), r: [59, 19], a: 0.7, b: 1.05 },
+        { k: 'note', at: [1110, 250], text: 'not obvious', size: 64, a: 1.05, b: 1.6 },
+        { k: 'arrow', from: [1100, 232], to: [880, 150], bend: 60, a: 1.6, b: 1.8 },
+        { k: 'bracket', top: F(428, 104), bot: F(428, 226), a: 2.0, b: 2.25 },
+        { k: 'note', at: [1110, 470], text: 'can’t edit\nthe text here', size: 58, a: 2.25, b: 2.85 },
+        { k: 'arrow', from: [1100, 470], to: [990, 247], bend: 30, a: 2.85, b: 3.0 }] },
+    { id: 'b2a', d: b(4), kind: 'browser', pose: 'F', panel: (u) => camA(u < TICK ? 1 : 2), hud: (u) => V(u < TICK ? 1 : 2),
+      marks: [{ k: 'ai', xy: F(16, 130), wh: [342 * 1.07, 322 * 1.07], label: 'one window = the sheet', at: [1060, 330], a: 0.35, b: 0.75 }] },
+    // такт «маркер» · версии 2 → 4: жёлтый → зелёный (автор 24.09: «цвет с жёлтого на зелёный — жёлтый ассоциируется с вниманием»)
+    { id: 'mk1', d: b(11), kind: 'browser', pose: 'K', from: 'F', move: [0, 0.45], panel: () => camA(2),
+      strip: (u) => u < 0.45 ? { sc: 'v2-zhyoltyj', i: 0 } : u < 1.3 ? { sc: 'v2-zhyoltyj', i: 1 + Math.min(16, Math.floor((u - 0.45) / 0.05)) }
+        : u < 1.55 ? { sc: 'v2-zhyoltyj', i: 18 } : u < 3.75 + TICK ? { sc: 'v2-zhyoltyj', i: 19 } : { sc: 'v4-zelyonyj', i: 19 },
+      hud: (u) => V(u < 3.75 ? 2 : u < 3.75 + TICK ? 3 : 4),
+      marks: [
+        { k: 'ai', xy: Kg(176, 142), wh: [700 * 1.5, 70 * 1.5], label: 'a marker on the page', at: [1250, 330], a: 1.45, b: 1.85, until: 2.0 },
+        { k: 'ring', c: Kg(523, 176), r: [540, 62], a: 2.05, b: 2.4, until: 3.75 },
+        { k: 'note', at: [1250, 480], text: 'yellow reads\nas a warning', size: 66, a: 2.4, b: 3.05, until: 3.75 },
+        { k: 'ai', xy: Kg(176, 142), wh: [700 * 1.5, 70 * 1.5], label: 'green', at: [1250, 330], a: 4.1, b: 4.45 }] },
+    // версия 5 — один шаг (маркер тот же зелёный)
+    { d: b(0.5), kind: 'browser', pose: 'K', panel: () => camA(5), state: () => 5, cam: camA, strip: () => ({ sc: 'v5', i: 19, hand: false }) },
+    // аналоговость, такт 1 · v0.4.0 edit 2 → edit 3: пульт 24.09 → палитра «спокойного класса» 25.09. Автор 25.09: «кнопочки и крутилки —
+    // такой кайф! давай чуть более стильно — учителя, какие они, что им понравится?» Основание палитры — блоги о трендах оформления
+    // классов 🔶 (DECISIONS 25.09): в кадре — вопрос и ответ ИИ-агента, без «исследование показало». Кадры — журнал того дня (у копии
+    // edit 2 panel.js перезаписан 25.09, её снимок показал бы уже новую палитру).
+    { d: b(3.5), kind: 'shot', shot: 'pultA', hud: V(6),
+      marks: (P_) => [
+        { k: 'ring', c: P_(692, 318), r: [135 * PS, 285 * PS], a: 0.15, b: 0.45 },
+        { k: 'note', at: [1180, 250], text: 'knobs and dials —\nsuch a joy!\na bit more style:\nwhat would teachers like?', size: 52, a: 0.45, b: 1.45 }] },
+    { d: b(3), kind: 'shot', shot: 'pultB', hud: V(7),
+      marks: (P_) => [
+        { k: 'ai', xy: P_(577, 47), wh: [230 * PS, 541 * PS], label: 'calm classroom palette', at: [1180, 330], a: 0.15, b: 0.55 },
+        { k: 'mono', at: [1194, 410], text: 'linen · sage · wood · terracotta', size: 24, gray: true, a: 0.5, b: 0.75 }] },
+    // версии 8 → 9: второй проход снимает подсветку (автор 25.09: «повторно выделяешь уже выделенное — пусть снимается»)
+    { id: 'mk2', d: b(11), kind: 'browser', pose: 'K', panel: () => camA(8),
+      strip: (u) => u < 0.3 ? { sc: 'v8-povtor', i: 19, hand: false } : u < 0.35 ? { sc: 'v8-povtor', i: 20 } : u < 1.2 ? { sc: 'v8-povtor', i: 21 + Math.min(16, Math.floor((u - 0.35) / 0.05)) }
+        : u < 1.45 ? { sc: 'v8-povtor', i: 38 } : u < 3.4 ? { sc: 'v8-povtor', i: 39 }
+        : u < 3.55 ? { sc: 'v9-snimaetsya', i: 19, hand: false } : u < 3.6 ? { sc: 'v9-snimaetsya', i: 20 } : u < 4.28 ? { sc: 'v9-snimaetsya', i: 21 + Math.min(16, Math.floor((u - 3.6) / 0.04)) }
+        : u < 4.5 ? { sc: 'v9-snimaetsya', i: 38 } : { sc: 'v9-snimaetsya', i: 39 },
+      hud: (u) => V(u < 3.4 ? 8 : 9),
+      marks: [
+        { k: 'ring', c: Kg(523, 176), r: [540, 62], a: 1.5, b: 1.85, until: 3.4 },
+        { k: 'note', at: [1250, 480], text: 'highlight it again —\nlet it come off', size: 58, a: 1.85, b: 2.65, until: 3.4 },
+        { k: 'ai', xy: Kg(176, 142), wh: [700 * 1.5, 70 * 1.5], label: 'a second stroke takes it off', at: [1250, 330], a: 4.45, b: 4.85 }] },
+    // такт 3 · перелом (стенд поверх версии 9). Автор 26.09: «find the word / change the word — ох как не нравится… классификация
+    // не по сложности — это когнитивный перегруз, я просто учитель». В кадре — только что не так (интерфейс сложен); «I'm just a teacher»
+    // убрано словом автора 16.10: «звучит унизительно после too complex».
+    { d: b(6), kind: 'shot', shot: 'gal1', hud: V(9),
+      marks: (P_) => [
+        { k: 'ring', c: P_(101, 86), r: [121, 35], a: 0.2, b: 0.5 },
+        { k: 'ring', c: P_(112, 184), r: [146, 35], a: 0.5, b: 0.8 },
+        { k: 'note', at: [1210, 400], text: 'too complex —\ncognitive overload.', size: 72, a: 0.9, b: 1.8 }] },
+    { d: b(3), kind: 'browser', pose: 'G', panel: () => X_GAL060, hud: V(10),
+      marks: [{ k: 'ai', xy: G(36, 446), wh: [380 * 1.07, 170 * 1.07], label: 'exercises by picture', at: [1150, 560], a: 0.2, b: 0.6 }] },
+    // такт 4 · вкладки окна
+    { d: b(7), kind: 'shot', shot: 'bylo', hud: V(10),
+      marks: (P_) => [
+        { k: 'ring', c: P_(874, 382), r: [157, 289], a: 0.15, b: 0.45 },
+        { k: 'note', at: [1120, 420], text: '2/3 of the screen —\nfor minor settings?', size: 60, a: 0.45, b: 1.15 },
+        { k: 'arrow', from: [1110, 440], to: P_(1040, 420), bend: -20, a: 1.15, b: 1.3 },
+        { k: 'tab', xy: P_(702, 6), wh: [170 * .944, 34 * .944], label: 'exercise', a: 1.5, b: 1.7 },
+        { k: 'tab', xy: P_(884, 6), wh: [140 * .944, 34 * .944], label: 'page', a: 1.65, b: 1.85 },
+        { k: 'note', at: [1120, 150], text: 'two tabs here?', size: 60, a: 1.85, b: 2.3 },
+        { k: 'arrow', from: [1110, 160], to: P_(1026, 24), bend: 30, a: 2.3, b: 2.45 }] },
+    { d: b(3), kind: 'shot', shot: 'stalo', hud: V(12),
+      marks: (P_) => [{ k: 'ai', xy: P_(776, 46), wh: [258 * .944, 40 * .944], label: 'tabs: Exercise · Page', at: [1110, 170], a: 0.2, b: 0.6 }] },
+    // аналоговость, такт 2 · 0.7.0 → 0.7.1: автор 26.09 «хочу кнопки сделать более аналоговыми — главная кнопка PDF, предложи её дизайн»,
+    // «по кнопке — вариант А терракота» → клавиша с ходом и светодиодом (дизайн-код). 0.7.2 → 0.7.3: «связь между кнопкой и настройками —
+    // как будто мы открываем нужную закладку… это добавляет тепла и аналоговости» → открытая закладка сливается со своей папкой.
+    { d: b(3.5), kind: 'cut', cut: () => camA(12), hud: V(12),
+      marks: [
+        { k: 'ring', c: Cp(372, 864), r: [80 * CK, 34 * CK], a: 0.15, b: 0.45 },
+        { k: 'note', at: [1250, 300], text: 'make the buttons\nmore analog', size: 62, a: 0.45, b: 1.2 }] },
+    { d: b(2.5), kind: 'cut', cut: () => camA(13), hud: V(13),
+      marks: [
+        { k: 'ai', xy: Cp(297, 842), wh: [91 * CK, 44 * CK], label: 'a key: travel + a light', at: [1250, 330], a: 0.15, b: 0.55 },
+        { k: 'mono', at: [1264, 410], text: 'option A, terracotta — the human’s pick', size: 24, gray: true, a: 0.5, b: 0.75 }] },
+    { d: b(3.5), kind: 'win', win: () => camW(14), hud: V(14),
+      marks: [
+        { k: 'ring', c: Wp(905, 66), r: [140 * WK, 34 * WK], a: 0.15, b: 0.45 },
+        { k: 'note', at: [1290, 280], text: 'like opening the right\nfolder tab — warmer,\nmore analog', size: 54, a: 0.45, b: 1.35 }] },
+    { d: b(2.5), kind: 'win', win: () => camW(15), hud: V(15),
+      marks: [{ k: 'ai', xy: Wp(781, 47), wh: [249 * WK, 498 * WK], label: 'tabs join their folder', at: [1290, 330], a: 0.15, b: 0.55 }] },
+    // ровный шаг: версии 16–19, камера «галерея»
+    { d: b(2), kind: 'browser', pose: 'M', state: flipR(range(16, 19), TICK), cam: camG },
+    // такт «вкладки входов» · версия 20: три кнопки → закладки, у каждой свой лист
+    { id: 'tabs', d: b(7), kind: 'browser', pose: 'F', panel: () => camA(20), hud: V(20),
+      marks: [
+        { k: 'ring', c: F(227, 80), r: [227, 30], a: 0.15, b: 0.45 },
+        { k: 'folder', xy: [1130, 470], wh: [300, 180], a: 0.45, b: 0.9 },
+        { k: 'note', at: [1110, 720], text: 'like cut-out tabs\nin a catalog', size: 52, a: 0.9, b: 1.45 },
+        { k: 'note', at: [1110, 240], text: 'work on the other tab —\nkept? I’d say yes', size: 54, a: 1.6, b: 2.3 },
+        { k: 'arrow', from: [1100, 222], to: [975, 150], bend: 30, a: 2.3, b: 2.45 }] },
+    // возврат на Marker — на нарастании музыки (доля 64 трека)
+    { d: b(7), kind: 'browser', pose: 'F', panel: (u) => u < TICK ? camA(20) : u < b(3) ? camA(21) : u < b(5) ? V21_PHOTO : camA(21),
+      hud: (u) => V(u < TICK ? 20 : 21),
+      marks: [
+        { k: 'ai', xy: F(28, 92), wh: [400 * 1.07, 40 * 1.07], label: 'each tab keeps its own sheet', at: [1060, 300], a: 0.3, b: 0.7 },
+        { k: 'mono', at: [1080, 410], text: 'Photo → a sheet of its own', size: 24, gray: true, a: b(3), b: b(3) + 0.15 },
+        { k: 'mono', at: [1080, 450], text: 'Marker → your sheet is still here', size: 24, gray: true, a: b(5), b: b(5) + 0.15 }] },
+    // ровный шаг: версии 22–31, камера «галерея»
+    { d: b(5), kind: 'browser', pose: 'M', state: flipR(range(22, 31), TICK), cam: camG },
+    // такт 5 · откуда варианты
+    { d: b(5), kind: 'shot', shot: 'plan', hud: V(31),
+      marks: (P_) => [
+        { k: 'ring', c: P_(845, 321), r: [154, 114], a: 0.15, b: 0.45 },
+        { k: 'note', at: [1060, 360], text: 'choose a, b or c —\nwhere will the\noptions come from?', size: 60, a: 0.45, b: 1.25 },
+        { k: 'arrow', from: [1080, 520], to: [520, 812], bend: -330, a: 1.25, b: 1.4 }] },
+    // где работает ИИ: три точки, настоящие ответы повтором (вне часов версий)
+    { id: 'ai1', d: b(6), kind: 'shot', shot: (u) => u < b(3) ? 'optA' : 'optB', pshot: 'optA', hud: { label: 'WHERE THE AI WORKS · 1 / 3' },
+      marks: (P_) => [
+        // галочки словаря: до ответа ИИ — по строкам листа с «…»; после — строки сдвинулись (варианты длиннее), галочки тоже
+        ...[[209, 246], [289, 268], [154, 336], [154, 357], [285, 383], [326, 404]].map(([x, y], i) => ({ k: 'tick', c: P_(x, y - 7), a: 0.1 + i * .1, b: 0.22 + i * .1, until: b(3) })),
+        ...[[209, 246], [289, 268], [258, 336], [209, 357], [285, 404], [326, 425]].map(([x, y]) => ({ k: 'tick', c: P_(x, y - 7), a: b(3), b: b(3) + 0.01 })),
+        { k: 'card', y: 250, color: '#3f9b37', t1: 'IN THE BROWSER · FREE', t2: 'dictionary: 38,160 words', t3: 'options for 6 of 8 gaps', a: 0.3, b: 0.6 },
+        ...[[154, 289], [268, 315]].map(([x, y], i) => ({ k: 'badge', c: P_(x, y - 7), a: 0.8 + i * .1, b: 0.92 + i * .1 })),
+        { k: 'card', y: 480, color: '#E07B1F', t1: 'ONLINE · ONE AI CALL', t2: 'AI model', t3: '2 of 8: market, buildings', a: 0.85, b: 1.15 },
+        { k: 'obox', xy: P_(189, 281), wh: [126 * 2.222, 16 * 2.222], a: b(3) + 0.05, b: b(3) + 0.3 },
+        { k: 'obox', xy: P_(302, 307), wh: [144 * 2.222, 16 * 2.222], a: b(3) + 0.15, b: b(3) + 0.4 }] },
+    { id: 'ai2', d: b(6), kind: 'shot', shot: (u) => ['snimok', u < b(3) ? 'foto0' : 'foto1'], hud: { label: 'WHERE THE AI WORKS · 2 / 3' },
+      marks: [
+        { k: 'scan', xy: [110, 187], wh: [560, 747], a: 0.35, b: b(3) - 0.05 },
+        { k: 'aiarrow', from: [690, 520], to: [1160, 520], label: 'reads the photo', at: [818, 560], a: 0.3, b: 0.6 }] },
+    { id: 'ai3', d: b(5), kind: 'shot', shot: (u) => u < b(2.5) ? 'gen0' : 'gen1', hud: { label: 'WHERE THE AI WORKS · 3 / 3' },
+      marks: [
+        { k: 'aitag', c: [1010, 791], label: 'writes the text', at: [1070, 640], a: 0.2, b: 0.5 },
+        { k: 'dots', c: [778, 860], a: 0.55, b: b(2.5) - 0.02 }] },
+    // итог ИИ — три доли перед полным входом музыки
+    { id: 'ai4', d: b(3), kind: 'blank', hud: { label: 'WHERE THE AI WORKS' },
+      marks: [
+        { k: 'mono', at: [960, 530], text: 'AI: 3 points. Everything else: code.', size: 52, anchor: 'middle', a: 0.05, b: 0.3 },
+        { k: 'mono', at: [960, 600], text: 'reads a photo · writes a text · finds options for 2 words', size: 26, anchor: 'middle', gray: true, a: 0.25, b: 0.5 }] },
+    // полный вход музыки: ровный шаг, версии 33–40, камера «пустой экран маркера»
+    { d: b(4), kind: 'browser', pose: 'L', state: flipR(range(33, 40), TICK), cam: camE },
+    // такт 6 · живой человек
+    { d: b(9), kind: 'browser', pose: 'L', panel: () => camE(40), hud: V(40),
+      marks: [
+        { k: 'ring', c: Lp(225, 335), r: [183, 60], a: 0.2, b: 0.55 },
+        { k: 'note', at: [1530, 560], text: 'he typed here —\ndidn’t get\nthe marker', size: 50, a: 0.55, b: 1.3 },
+        { k: 'arrow', from: [1540, 515], to: [Lp(225, 335)[0] + 192, Lp(225, 335)[1] + 6], bend: 20, a: 1.3, b: 1.45 },
+        { k: 'tri', p: [Lp(60, 116), Lp(60, 224), Lg(905, 170)], a: 1.9, b: 2.3 },
+        { k: 'note', at: [330, 640], text: 'one big arrow:\nwhere to look', size: 60, a: 2.3, b: 2.95 },
+        { k: 'arrow', from: [800, 600], to: [Lg(905, 170)[0] + 6, Lg(905, 170)[1] + 10], bend: -30, a: 2.95, b: 3.1 }] },
+    { d: b(9), kind: 'browser', pose: 'L', state: (u) => u < TICK ? 41 : u < 2 * TICK ? 43 : 44, cam: camE,
+      // маркер версии 44 сам один раз проводит жест по первому абзацу (кадры content.js, без руки — ручку рисует он сам)
+      strip: (u) => u < 2.35 ? null : { sc: 'v44-pokaz', i: Math.min(25, Math.floor((u - 2.35) / 0.075)), hand: false },
+      marks: [
+        { k: 'ai', xy: Lp(78, 112), wh: [300 * .97, 180 * .97], label: 'one big arrow', at: [1540, 260], a: 0.6, b: 1.0 },
+        { k: 'note', at: [150, 640], text: 'people may not even guess\nthey can highlight', size: 54, a: 1.45, b: 2.25 },
+        { k: 'ai', xy: Lg(176, 142), wh: [700 * .97, 70 * .97], label: 'the marker shows the gesture itself', at: [150, 800], a: 2.6, b: 3.0 }] },
+    // концовка (черновик 7, слово автора: «концовка слабая — крутится счётчик, но ничего не меняется» · «доведи до 1.0.3»):
+    // камера «окно листа» во всю ширину (kamera-okno, с 0.7 упражнения настраиваются там); версии без видимых перемен — перемотка
+    // (четверть доли на версию), на решениях — стоп. Штамп выпуска 1.0.0 — на сильной доле.
+    { d: b(1.5), kind: 'win', win: flipQ(range(45, 50)), hud: (u) => V(45 + Math.min(5, Math.floor(u / (P / 4)))) },
+    // 0.10.19 → 0.10.20: плитки → таблица (автор 28.09: «тайлы кнопок, по два на ряд. Выглядит это немного дезорганизовано»; макет C — его выбор)
+    { d: b(2.5), kind: 'win', win: () => camW(51), hud: V(51),
+      marks: [
+        { k: 'ring', c: Wp(910, 330), r: [139, 229], a: 0.15, b: 0.45 },
+        { k: 'note', at: [1290, 300], text: 'tiles in pairs —\nlooks a bit\ndisorganized', size: 56, a: 0.45, b: 1.2 }] },
+    { d: b(2.5), kind: 'win', win: () => camW(52), hud: V(52),
+      marks: [{ k: 'ai', xy: Wp(680, 113), wh: [332 * WK, 547 * WK], label: 'one row per type', at: [1290, 330], a: 0.15, b: 0.55 }] },
+    { d: b(1.5), kind: 'win', win: flipQ(range(53, 58)), hud: (u) => V(53 + Math.min(5, Math.floor(u / (P / 4)))) },
+    // 0.10.26-lite: мультяшная кожа — его идея («а я думал, у нас была идея интерфейс экста попробовать сделать в таком же духе?»);
+    // после пробы: «давай мультяшность пока уберём — всё-таки отвлекает» → 0.10.27 снова прежний вид
+    { d: b(3.5), kind: 'win', win: () => camW(59), hud: V(59),
+      marks: [
+        { k: 'ai', xy: Wp(680, 58), wh: [354 * WK, 604 * WK], label: 'cartoon skin — the human’s idea', at: [1290, 260], a: 0.15, b: 0.55 },
+        { k: 'note', at: [1290, 500], text: 'distracting —\nlet’s drop it', size: 64, a: 0.9, b: 1.6 }] },
+    { d: b(1.5), kind: 'win', win: () => camW(60), hud: V(60),
+      marks: [{ k: 'ai', xy: Wp(680, 58), wh: [354 * WK, 604 * WK], label: 'plain again', at: [1290, 330], a: 0.1, b: 0.4 }] },
+    { d: b(1), kind: 'win', win: flipQ(range(61, 64)), hud: (u) => V(61 + Math.min(3, Math.floor(u / (P / 4)))) },
+    // 1.0.0 — выпуск: штамп на сильной доле (доля 132 трека)
+    { d: b(2), kind: 'win', win: () => camW(65), hud: V(65), keep: true,
+      marks: [{ k: 'stamp', at: [1270, 640], l1: 'v1.0.0', l2: 'LIVE IN THE CHROME WEB STORE', a: 0, b: 0.18 }] },
+    { d: b(0.5), kind: 'win', win: () => camW(66), hud: V(66) },
+    // 1.0.2 — поиск статьи по теме, полка из семи сайтов (автор 02.10: «ввёл тему, нажал кнопку и вышел на конкретный текст»)
+    { d: b(4), kind: 'shot', shot: 'find', hud: V(67),
+      marks: (P_) => [
+        { k: 'note', at: [1300, 230], text: 'type a topic —\nget a real text', size: 56, a: 0.15, b: 0.85 },
+        { k: 'ai', xy: P_(1050, 470), wh: [382 * .85, 400 * .85], label: 'find: 7 open sites', at: [1300, 560], a: 1.1, b: 1.5 }] },
+    // 1.0.3 — сегодня
+    { id: 'fin', d: b(5.5), kind: 'shot', shot: 'fin', hud: V(68), keep: true,
+      cap: [{ text: 'Fill in the Blank', y: 952, a: 0.3 }, { text: 'An AI agent built every version. A human made the key decisions.', y: 1018, a: 0.75, small: true }] },
+  ];
+  DUR = normalize(SEG);
+  const b2 = SEG.find(s => s.id === 'b2'), b2a = SEG.find(s => s.id === 'b2a');
+  SEG.legend = { a: b2.t0 + 0.5, b: b2a.t1 };   // легенда «пунктир — ИИ, ручка — человек»: только в первом витке
+}
+// относительное время такта → абсолютное время ролика
+function normalize(list) {
+  let t = 0;
+  list.forEach(s => {
+    s.t0 = t; s.t1 = t + s.d; t = s.t1; const t0 = s.t0;
+    ['panel', 'state', 'hud', 'shot', 'strip', 'win', 'cut'].forEach(k => { if (typeof s[k] === 'function') { const f = s[k]; s[k] = (x) => f(x - t0); } });
+    if (s.move) s.move = s.move.map(v => v + t0);
+    if (s.hl) s.hl = s.hl.map(v => v + t0);
+    if (s.hlOut != null) s.hlOut += t0;
+    (s.cap || []).forEach(c => { c.a += t0; });
+    if (s.marks) { const mk = s.marks, sh = (m) => ({ ...m, a: m.a + t0, b: m.b + t0, ...(m.until != null ? { until: m.until + t0 } : {}) }); s.marks = typeof mk === 'function' ? (P) => mk(P).map(sh) : mk.map(sh); }
+  });
+  return t;
+}
+let DUR = 60;
+
+/* ---------- рукописные штрихи ---------- */
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function smooth(p) { let d = `M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`; for (let i = 1; i < p.length - 1; i++) { const m = [(p[i][0] + p[i + 1][0]) / 2, (p[i][1] + p[i + 1][1]) / 2]; d += ` Q${p[i][0].toFixed(1)},${p[i][1].toFixed(1)} ${m[0].toFixed(1)},${m[1].toFixed(1)}`; } const l = p[p.length - 1]; return d + ` L${l[0].toFixed(1)},${l[1].toFixed(1)}`; }
+function wob(a, b, r, amp = 2.2) { const n = Math.max(4, Math.round(Math.hypot(b[0] - a[0], b[1] - a[1]) / 40)), dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, p = []; for (let i = 0; i <= n; i++) { const t = i / n, o = (i === 0 || i === n) ? 0 : (r() - .5) * 2 * amp; p.push([a[0] + dx * t + nx * o, a[1] + dy * t + ny * o]); } return p; }
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+let uid = 0;
+// каждая отметка превращается в элементы SVG и функцию «нарисовано на долю p»
+function makeMark(m, svg, r) {
+  const g = el('g', {}, svg); m.__g = g;
+  const pen = (d, w = 6) => { const p = el('path', { d, fill: 'none', stroke: 'var(--red)', 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: .93 }, g); const L = p.getTotalLength(); p.style.strokeDasharray = L + ' ' + (L + 10); return (q) => { p.style.strokeDashoffset = L * (1 - q); }; };
+  if (m.k === 'ring') {
+    const [cx, cy] = m.c, [RX, RY] = m.r, a0 = -2.4 + r() * .4, p = [];
+    for (let i = 0; i <= 40; i++) { const t = a0 + i / 40 * (2 * Math.PI + .55), k = 1 + .035 * Math.sin(3 * t + r()) + i * .0012; p.push([cx + RX * k * Math.cos(t), cy + RY * k * Math.sin(t)]); }
+    const f = pen(smooth(p)); return (q) => f(q);
+  }
+  if (m.k === 'arrow') {
+    const a = m.from, b = m.to, mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, dx = b[0] - a[0], dy = b[1] - a[1], L2 = Math.hypot(dx, dy) || 1, c = [mx - dy / L2 * m.bend, my + dx / L2 * m.bend], pts = [];
+    for (let i = 0; i <= 16; i++) { const t = i / 16; pts.push([(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0] + (i && i < 16 ? (r() - .5) * 2 : 0), (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1] + (i && i < 16 ? (r() - .5) * 2 : 0)]); }
+    const ang = Math.atan2(b[1] - c[1], b[0] - c[0]), h = 26;
+    const f1 = pen(smooth(pts), 5), f2 = pen(`M${b[0] - h * Math.cos(ang - .45)},${b[1] - h * Math.sin(ang - .45)} L${b[0]},${b[1]} L${b[0] - h * Math.cos(ang + .45)},${b[1] - h * Math.sin(ang + .45)}`, 5);
+    return (q) => { f1(Math.min(1, q / .8)); f2(Math.max(0, (q - .8) / .2)); };
+  }
+  if (m.k === 'bracket') {
+    const a = m.top, b = m.bot, w = 16, mid = (a[1] + b[1]) / 2;
+    const f = pen(smooth([[a[0] - 4, a[1]], [a[0] + w, a[1] + 6], [a[0] + w, mid - 12], [a[0] + w + 12, mid], [a[0] + w, mid + 12], [b[0] + w, b[1] - 6], [b[0] - 4, b[1]]])); return f;
+  }
+  if (m.k === 'tri') {
+    const [A, B, C] = m.p; const f = pen(smooth([...wob(A, C, r, 3), ...wob(C, B, r, 3).slice(1), ...wob(B, A, r, 3).slice(1)]), 7); return f;
+  }
+  if (m.k === 'tab') {
+    const [x, y] = m.xy, [W, H] = m.wh, f = pen(smooth([[x, y + H], [x + 2, y + 6], [x + 10, y], [x + W - 10, y + 1], [x + W - 1, y + 7], [x + W, y + H]]), 5);
+    const t = el('text', { class: 'hand', x: x + W / 2, y: y + H * .76, 'font-size': H * .7, 'text-anchor': 'middle' }, g); t.textContent = m.label;
+    return (q) => { f(Math.min(1, q / .6)); t.style.opacity = Math.max(0, (q - .5) / .5); };
+  }
+  if (m.k === 'note') {
+    // строки проявляются слева направо одна за другой, как пишет рука
+    const [x, y] = m.at, lines = m.text.split('\n'), grp = el('g', { transform: `rotate(-3 ${x} ${y})` }, g), parts = [];
+    lines.forEach((ln, i) => {
+      const id = 'c' + (++uid), cp = el('clipPath', { id }, grp), rc = el('rect', { x: x - 10, y: y + i * m.size * 1.08 - m.size, width: 0, height: m.size * 1.4 }, cp);
+      const t = el('text', { class: 'hand', x, y: y + i * m.size * 1.08, 'font-size': m.size, 'clip-path': `url(#${id})` }, grp); t.textContent = ln;
+      parts.push({ rc, w: t.getComputedTextLength() + 20, n: ln.length });
+    });
+    const tot = parts.reduce((s, p) => s + p.n, 0);
+    return (q) => { let done = q * tot; parts.forEach(p => { const f = Math.max(0, Math.min(1, done / p.n)); p.rc.setAttribute('width', p.w * f); done -= p.n; }); };
+  }
+  if (m.k === 'ai') {
+    const [x, y] = m.xy, [W, H] = m.wh, [lx, ly] = m.at, lw = m.label.length * 14.5 + 28;
+    const box = el('rect', { x: x - 6, y: y - 6, width: W + 12, height: H + 12, rx: 8, fill: 'none', stroke: 'var(--ai)', 'stroke-width': 4, 'stroke-dasharray': '14 10' }, g);
+    const ax = lx, ay = ly + 20, cx = Math.max(x - 6, Math.min(ax, x + W + 6)), cy = Math.max(y - 6, Math.min(ay, y + H + 6));
+    const lead = el('path', { d: `M${cx},${cy} L${ax},${ay}`, stroke: 'var(--ai)', 'stroke-width': 3, 'stroke-dasharray': '6 6' }, g);
+    const lab = el('g', { class: 'mono' }, g); el('rect', { x: lx, y: ly, width: lw, height: 40, rx: 6, fill: 'var(--ai)' }, lab); const lt = el('text', { x: lx + 14, y: ly + 27, 'font-size': 24, fill: '#fff' }, lab); lt.textContent = m.label;
+    return (q) => { const a = Math.min(1, q / .55), s = 1.04 - .04 * a; box.style.opacity = a; box.setAttribute('transform', `translate(${x + W / 2} ${y + H / 2}) scale(${s}) translate(${-(x + W / 2)} ${-(y + H / 2)})`); const b = Math.max(0, (q - .5) / .5); lead.style.opacity = b; lab.style.opacity = b; lab.setAttribute('transform', `translate(0 ${8 * (1 - b)})`); };
+  }
+  if (m.k === 'tick' || m.k === 'badge') {
+    const [x, y] = m.c, grp = el('g', {}, g);
+    if (m.k === 'tick') { el('circle', { cx: 0, cy: 0, r: 16, fill: '#3f9b37' }, grp); el('path', { d: 'M-8,0 l6,6 l11,-12', stroke: '#fff', 'stroke-width': 4, fill: 'none', 'stroke-linecap': 'round' }, grp); }
+    else { el('rect', { x: -30, y: -18, width: 60, height: 36, rx: 8, fill: '#E07B1F' }, grp); const t = el('text', { class: 'mono', x: 0, y: 8, 'font-size': 22, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, grp); t.textContent = 'AI'; }
+    return (q) => { const s = q <= 0 ? 0 : .6 + .5 * Math.sin(Math.min(1, q) * Math.PI * .75) / Math.sin(Math.PI * .75) * 1; grp.setAttribute('transform', `translate(${x} ${y}) scale(${q <= 0 ? 0 : Math.min(1.12, .6 + .4 * q + .12 * Math.sin(q * Math.PI))})`); grp.style.opacity = Math.min(1, q * 2); };
+  }
+  if (m.k === 'card') {
+    const X = 1240, y = m.y, grp = el('g', { class: 'mono' }, g);
+    el('rect', { x: X, y, width: 620, height: 180, rx: 12, fill: '#fff', stroke: m.color, 'stroke-width': 4 }, grp);
+    const t1 = el('text', { x: X + 28, y: y + 48, 'font-size': 24, fill: '#6b665c' }, grp); t1.textContent = m.t1;
+    const t2 = el('text', { x: X + 28, y: y + 98, 'font-size': 34, 'font-weight': 700, fill: m.color }, grp); t2.textContent = m.t2;
+    const t3 = el('text', { x: X + 28, y: y + 146, 'font-size': 24, fill: '#24221E' }, grp); t3.textContent = m.t3;
+    return (q) => { grp.style.opacity = q; grp.setAttribute('transform', `translate(${24 * (1 - q)} 0)`); };
+  }
+  if (m.k === 'obox') {
+    const [x, y] = m.xy, [W, H] = m.wh, box = el('rect', { x: x - 6, y: y - 5, width: W + 12, height: H + 10, rx: 8, fill: 'rgba(224,123,31,.10)', stroke: '#E07B1F', 'stroke-width': 4 }, g);
+    return (q) => { box.style.opacity = q; box.setAttribute('transform', `translate(${x + W / 2} ${y + H / 2}) scale(${1.08 - .08 * q}) translate(${-(x + W / 2)} ${-(y + H / 2)})`); };
+  }
+  if (m.k === 'scan') {
+    // ИИ читает снимок: полоса идёт сверху вниз
+    const [x, y] = m.xy, [W, H] = m.wh, bar = el('g', {}, g);
+    el('rect', { x, y: 0, width: W, height: 70, fill: 'rgba(224,123,31,.22)' }, bar); el('rect', { x, y: 66, width: W, height: 4, fill: '#E07B1F' }, bar);
+    return (q) => { bar.style.opacity = q > 0 && q < 1 ? 1 : 0; bar.setAttribute('transform', `translate(0 ${y + (H - 70) * q})`); };
+  }
+  if (m.k === 'aitag' || m.k === 'aiarrow') {
+    // оранжевая метка ИИ в той точке, где он вызывается; у стрелки метка — посередине
+    let c = m.c, line = null, head = null;
+    if (m.k === 'aiarrow') {
+      const [a, b] = [m.from, m.to]; c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      line = el('path', { d: `M${a[0]},${a[1]} L${b[0]},${b[1]}`, stroke: '#E07B1F', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' }, g);
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]); line.style.strokeDasharray = L + ' ' + (L + 10);
+      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]), h = 22;
+      head = el('path', { d: `M${b[0] - h * Math.cos(ang - .5)},${b[1] - h * Math.sin(ang - .5)} L${b[0]},${b[1]} L${b[0] - h * Math.cos(ang + .5)},${b[1] - h * Math.sin(ang + .5)}`, stroke: '#E07B1F', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+      line.__L = L;
+    }
+    const badge = el('g', {}, g); el('circle', { cx: 0, cy: 0, r: 24, fill: '#E07B1F' }, badge);
+    const bt = el('text', { class: 'mono', x: 0, y: 8, 'font-size': 22, 'font-weight': 700, fill: '#fff', 'text-anchor': 'middle' }, badge); bt.textContent = 'AI';
+    const [lx, ly] = m.at, lw = m.label.length * 14.5 + 28, lab = el('g', { class: 'mono' }, g);
+    let lead = null; if (m.k === 'aitag') lead = el('path', { d: `M${c[0]},${c[1]} L${lx},${ly + 20}`, stroke: '#E07B1F', 'stroke-width': 3, 'stroke-dasharray': '6 6' }, g);
+    el('rect', { x: lx, y: ly, width: lw, height: 40, rx: 6, fill: '#E07B1F' }, lab); const lt = el('text', { x: lx + 14, y: ly + 27, 'font-size': 24, fill: '#fff' }, lab); lt.textContent = m.label;
+    g.appendChild(badge);
+    return (q) => {
+      if (line) { line.style.strokeDashoffset = line.__L * (1 - Math.min(1, q / .6)); head.style.opacity = q >= .6 ? 1 : 0; }
+      const p = Math.max(0, (q - (line ? .4 : 0)) / (line ? .3 : .5)); badge.style.opacity = Math.min(1, p * 2);
+      badge.setAttribute('transform', `translate(${c[0]} ${c[1]}) scale(${p <= 0 ? 0 : Math.min(1.12, .6 + .4 * Math.min(1, p) + .12 * Math.sin(Math.min(1, p) * Math.PI))})`);
+      const b = Math.max(0, (q - .6) / .4); lab.style.opacity = b; if (lead) lead.style.opacity = b; lab.setAttribute('transform', `translate(0 ${8 * (1 - b)})`);
+    };
+  }
+  if (m.k === 'dots') {
+    // ждём ответ ИИ: три точки, как в продукте
+    const [x, y] = m.c, ds = [-28, 0, 28].map(dx => el('circle', { cx: x + dx, cy: y, r: 9, fill: '#E07B1F' }, g));
+    return (q) => { ds.forEach((d, i) => { const ph = (q * 4 - i * .25) % 1; d.style.opacity = q > 0 && q < 1 ? .25 + .75 * Math.max(0, Math.sin(ph * Math.PI)) : 0; }); };
+  }
+  if (m.k === 'folder') {
+    // рисунок автора: папка с закладками, открытая сливается с листом
+    const [x, y] = m.xy, [w, h] = m.wh, segs = [
+      [[x, y + 30], [x + 6, y + 2], [x + w * .3, y], [x + w * .36, y + 30]],
+      [[x + w * .36, y + 30], [x + w, y + 30], [x + w, y + h], [x, y + h], [x, y + 30]],
+      [[x + w * .38, y + 30], [x + w * .42, y + 10], [x + w * .62, y + 10], [x + w * .66, y + 30]],
+      [[x + w * .68, y + 30], [x + w * .72, y + 10], [x + w * .92, y + 10], [x + w * .96, y + 30]],
+      [[x + 30, y + 75], [x + w * .7, y + 75]], [[x + 30, y + 110], [x + w * .55, y + 110]]];
+    const fs = segs.map(pts => { let all = [pts[0]]; for (let i = 1; i < pts.length; i++) all = all.concat(wob(pts[i - 1], pts[i], r, 1.6).slice(1)); return pen(smooth(all), 5); });
+    return (q) => { fs.forEach((f, i) => f(Math.max(0, Math.min(1, q * fs.length - i)))); };
+  }
+  if (m.k === 'mono') {
+    const t = el('text', { class: 'mono', x: m.at[0], y: m.at[1], 'font-size': m.size, fill: m.gray ? '#6b665c' : '#24221E', 'text-anchor': m.anchor || 'start' }, g); t.textContent = m.text;
+    return (q) => { t.style.opacity = q; };
+  }
+  if (m.k === 'stamp') {
+    const [x, y] = m.at, grp = el('g', { opacity: 0 }, g), inner = el('g', {}, grp);
+    el('rect', { x: 0, y: 0, width: 620, height: 150, rx: 10, fill: 'rgba(236,230,218,.55)', stroke: '#23663a', 'stroke-width': 7 }, inner);
+    el('rect', { x: 12, y: 12, width: 596, height: 126, rx: 6, fill: 'none', stroke: '#23663a', 'stroke-width': 2.5 }, inner);
+    const a = el('text', { class: 'mono', x: 310, y: 68, 'font-size': 44, 'font-weight': 700, fill: '#23663a', 'text-anchor': 'middle' }, inner); a.textContent = m.l1;
+    const b = el('text', { class: 'mono', x: 310, y: 114, 'font-size': 26, fill: '#23663a', 'text-anchor': 'middle' }, inner); b.textContent = m.l2;
+    return (q) => { const s = 1.35 - .35 * q; grp.style.opacity = q <= 0 ? 0 : .9 * Math.min(1, q * 1.5); grp.setAttribute('transform', `translate(${x + 310} ${y + 75}) rotate(-7) scale(${s}) translate(-310 -75)`); };
+  }
+  return () => {};
+}
+
+/* ---------- сцена ---------- */
+const stage = document.getElementById('stage');
+const imgs = {};
+function loadImg(src) { if (!imgs[src]) imgs[src] = new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error('нет файла: ' + src)); i.src = src; }); return imgs[src]; }
+const BIMG = {};   // готовые картинки панели (уже декодированные)
+let ccont, cutImg, ugol, wcont, winImg, stripImg, curImg, browser, page, panelbox, hlsvg, hlRects = [], hud, brand, legend, caps = [];
+async function init() {
+  const st = await (await fetch(S + 'sostoyaniya.json')).json(); ST.push(...st);
+  for (const sc of MK_SC) { MK[sc] = await (await fetch(S + 'marker/' + sc + '../../../put.json')).json();
+    const svg = await (await fetch(S + 'marker/' + sc + '../../../cursor.svg')).text(); MK[sc].cw = +((svg.match(/width='(\d+)'/) || [0, 24])[1]); }
+  build(); window.__dur = DUR; document.getElementById('sc').max = DUR;
+  // «браузер»: страница со статьёй + слот панели
+  browser = document.createElement('div'); browser.id = 'browser';
+  page = document.createElement('div'); page.id = 'page'; page.innerHTML = `<img src="${S}stranica@2x.png"><div class="mask"></div>`;
+  stripImg = document.createElement('img'); Object.assign(stripImg.style, { position: 'absolute', left: '0', top: '130px', width: '1040px', height: '170px', display: 'none' }); page.appendChild(stripImg);
+  curImg = document.createElement('img'); Object.assign(curImg.style, { position: 'absolute', display: 'none', zIndex: 2 }); page.appendChild(curImg);
+  panelbox = document.createElement('div'); panelbox.id = 'panelbox';
+  browser.append(page, panelbox);
+  hlsvg = el('svg', { id: 'hl', viewBox: '0 0 1000 900' }); page.appendChild(hlsvg);
+  // зелёный маркер: P1 целиком и первое предложение P2 — ровно тот текст, что в панели (33 слова)
+  hlRects = [[180, 148, 678, 28], [180, 176, 62, 28], [180, 221, 623, 28]].map(([x, y, w, h]) => ({ w, r: el('rect', { x, y, width: 0, height: h, rx: 3, fill: 'rgba(118,214,86,.42)', style: 'mix-blend-mode:multiply' }, hlsvg) }));
+  const bc = document.createElement('div'); bc.className = 'cont'; bc.id = 'bcont'; bc.appendChild(browser); stage.appendChild(bc);
+  ccont = document.createElement('div'); ccont.className = 'cont'; ccont.style.display = 'none';
+  const cbox = document.createElement('div'); cbox.className = 'shot'; Object.assign(cbox.style, { left: CX + 'px', top: CY + 'px', width: CC[2] * CK + 'px', height: CC[3] * CK + 'px' });
+  cutImg = document.createElement('img'); Object.assign(cutImg.style, { position: 'absolute', left: -CC[0] * CK + 'px', top: -CC[1] * CK + 'px', width: 440 * CK + 'px', height: 900 * CK + 'px' });
+  cbox.appendChild(cutImg); ccont.appendChild(cbox); stage.appendChild(ccont);
+  wcont = document.createElement('div'); wcont.className = 'cont'; wcont.style.display = 'none';
+  const wbox = document.createElement('div'); wbox.className = 'shot'; Object.assign(wbox.style, { left: WX + 'px', top: WY + 'px', width: 1040 * WK + 'px', height: 900 * WK + 'px' });
+  winImg = document.createElement('img'); Object.assign(winImg.style, { width: '100%', height: '100%', display: 'block' }); wbox.appendChild(winImg); wcont.appendChild(wbox); stage.appendChild(wcont);
+  // снимки журнала
+  for (const k in SHOT) {
+    const f = SHOT[k], L = lay(f), img = await loadImg(f.img), kx = img.naturalWidth / f.W;
+    const cont = document.createElement('div'); cont.className = 'cont'; cont.style.display = 'none'; cont.id = 'shot-' + k;
+    const box = document.createElement('div'); box.className = 'shot'; Object.assign(box.style, { left: L.ox + 'px', top: L.oy + 'px', width: L.w + 'px', height: L.h + 'px' });
+    const cv = document.createElement('canvas'); cv.width = Math.round(L.w * 1.5); cv.height = Math.round(L.h * 1.5); cv.style.width = L.w + 'px'; cv.style.height = L.h + 'px';
+    const src = document.createElement('canvas'); src.width = img.naturalWidth; src.height = img.naturalHeight; const sg = src.getContext('2d'); sg.drawImage(img, 0, 0);
+    (f.masks || []).forEach(([x, y, w, h, sx, sy]) => { const d = sg.getImageData(sx * kx, sy * kx, 1, 1).data; sg.fillStyle = `rgb(${d[0]},${d[1]},${d[2]})`; sg.fillRect(x * kx, y * kx, w * kx, h * kx); });
+    const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high'; const [cx, cy, cw, ch] = f.crop; g.drawImage(src, cx * kx, cy * kx, cw * kx, ch * kx, 0, 0, cv.width, cv.height);
+    box.appendChild(cv); cont.appendChild(box); stage.appendChild(cont); f.cont = cont;
+  }
+  // картинки панели, которые встретятся в ролике
+  const need = new Set();   // всё, что панель покажет хоть в одном кадре ролика (обход по времени)
+  SEG.filter(x => x.kind === 'browser').forEach(x => { for (let t = x.t0; t < x.t1; t += 1 / 60) { const n = x.state ? x.state(t) : null; need.add(n != null ? x.cam(n) : x.panel(t));
+    const sk = x.strip ? x.strip(t) : null; if (sk) need.add(S + 'marker/' + sk.sc + '/' + String(sk.i).padStart(3, '0') + '.png'); } });
+  SEG.filter(x => x.kind === 'win').forEach(x => { for (let t = x.t0; t < x.t1; t += 1 / 60) need.add(x.win(t)); });
+  SEG.filter(x => x.kind === 'cut').forEach(x => { for (let t = x.t0; t < x.t1; t += 1 / 60) need.add(x.cut(t)); });
+  await Promise.all([...need].map(async s => { BIMG[s] = await loadImg(s); }));
+  // отметки каждого такта — свой слой SVG
+  SEG.forEach((s, i) => {
+    s.svg = el('svg', { class: 'ink', viewBox: '0 0 1920 1080' });
+    const holder = s.kind === 'shot' && typeof s.shot === 'string' ? SHOT[s.shot].cont : stage; holder.appendChild(s.svg);
+    const was = holder.style.display; holder.style.display = '';   // ширину строк меряем на видимом слое, иначе она 0
+    const list = typeof s.marks === 'function' ? s.marks(sp(s.pshot || s.shot)) : (s.marks || []);
+    const r = rng(1000 + i * 7919);
+    s.draw = list.map(m => ({ m, f: makeMark(m, s.svg, r) }));
+    holder.style.display = was; s.svg.style.display = 'none';
+  });
+  // легенда первого витка
+  legend = el('svg', { class: 'ink', viewBox: '0 0 1920 1080' }); stage.appendChild(legend);
+  const lg = el('g', { transform: 'translate(1180 930)' }, legend);
+  el('rect', { x: 0, y: -22, width: 48, height: 34, rx: 6, fill: 'none', stroke: 'var(--ai)', 'stroke-width': 3, 'stroke-dasharray': '9 6' }, lg);
+  el('text', { class: 'mono', x: 66, y: 4, 'font-size': 24, fill: 'var(--ai)' }, lg).textContent = 'AI agent builds a version';
+  el('path', { d: 'M0,62 q12,-14 24,0 t24,0', fill: 'none', stroke: 'var(--red)', 'stroke-width': 5, 'stroke-linecap': 'round' }, lg);
+  el('text', { class: 'hand', x: 66, y: 72, 'font-size': 34 }, lg).textContent = 'the human decides';
+  hud = document.createElement('div'); hud.className = 'hud'; stage.appendChild(hud);
+  brand = document.createElement('div'); brand.className = 'brand'; brand.innerHTML = 'Fill in the Blank <i>· a Chrome extension for English teachers</i>'; stage.appendChild(brand);
+  ugol = document.createElement('div'); ugol.className = 'ugol'; ugol.innerHTML = '<b>Fill in the Blank</b> · highlight any text → get a fill-in-the-blank worksheet'; stage.appendChild(ugol);
+  // подписи
+  SEG.forEach(s => (s.cap || []).forEach(c => { const d = document.createElement('div'); d.className = 'cap' + (c.small ? ' small' : ''); d.style.top = c.y + 'px'; d.textContent = c.text; d.style.opacity = 0; stage.appendChild(d); caps.push({ d, s, c }); }));
+}
+
+const cl = (u) => u < 0 ? 0 : u > 1 ? 1 : u;
+let curPanel = null;
+function setPanel(src) { if (curPanel === src) return; panelbox.innerHTML = ''; const i = BIMG[src]; if (i) panelbox.appendChild(i); curPanel = src; }
+function poseAt(s, t) {
+  const p1 = POSE[s.pose]; if (!s.from) return p1;
+  const p0 = POSE[s.from], u = ease((t - s.move[0]) / (s.move[1] - s.move[0]));
+  const o = {}; for (const k in p1) o[k] = p0[k] + (p1[k] - p0[k]) * u; return o;
+}
+function render(t) {
+  const s = SEG.find(x => t >= x.t0 && t < x.t1) || SEG[SEG.length - 1];
+  // слои
+  const isB = s.kind === 'browser';
+  document.getElementById('bcont').style.display = isB ? '' : 'none';
+  wcont.style.display = s.kind === 'win' ? '' : 'none';
+  ccont.style.display = s.kind === 'cut' ? '' : 'none';
+  if (s.kind === 'cut') { const src = s.cut(t); if (cutImg.__src !== src) { cutImg.src = BIMG[src] ? BIMG[src].src : src; cutImg.__src = src; } }
+  if (s.kind === 'win') { const src = s.win(t); if (winImg.__src !== src) { winImg.src = BIMG[src] ? BIMG[src].src : src; winImg.__src = src; } }
+  let shl = s.kind === 'shot' ? (typeof s.shot === 'function' ? s.shot(t) : s.shot) : []; shl = Array.isArray(shl) ? shl : [shl];
+  for (const k in SHOT) SHOT[k].cont.style.display = shl.includes(k) ? '' : 'none';
+  if (s.kind === 'shot') { const u = cl((t - s.t0) / (s.t1 - s.t0)), kb = typeof s.shot === 'string' ? 1 + .02 * u : 1; shl.forEach(k => { const c = SHOT[k].cont; c.style.transform = `scale(${kb})`; c.style.opacity = cl((t - s.t0) / .12); }); }
+  if (isB) {
+    const p = poseAt(s, t);
+    browser.style.transform = `translate(${p.gx}px,${p.gy}px) scale(${p.s})`; page.style.opacity = p.po; panelbox.style.opacity = p.pp;
+    // маркер на странице: настоящие кадры content.js нужной версии (syroe/marker/, marker-kamera.mjs) поверх полосы страницы y 130–300
+    const sk = s.strip ? s.strip(t) : null;
+    if (sk) { const src = S + 'marker/' + sk.sc + '/' + String(sk.i).padStart(3, '0') + '.png'; if (stripImg.__src !== src) { stripImg.src = BIMG[src] ? BIMG[src].src : src; stripImg.__src = src; } stripImg.style.display = '';
+      const m = MK[sk.sc], h = sk.hand === false ? null : m.shots[sk.i].hand;
+      if (h && m.cursor) { curImg.src = S + 'marker/' + sk.sc + '../../../cursor.svg'; Object.assign(curImg.style, { display: '', left: (h[0] - m.cursor.hx) + 'px', top: (h[1] - m.cursor.hy) + 'px', width: m.cw + 'px', height: m.cw + 'px' }); }
+      else curImg.style.display = 'none'; }
+    else { stripImg.style.display = 'none'; curImg.style.display = 'none'; }
+    const n = s.state ? s.state(t) : null;
+    setPanel(n != null ? s.cam(n) : s.panel(t));
+    // маркер на странице
+    let hp = 0, ho = 1;
+    if (s.hl) hp = cl((t - s.hl[0]) / (s.hl[1] - s.hl[0]));
+    else if (s.hlOut != null) { hp = 1; ho = 1 - cl((t - s.hlOut) / .25); }
+    const tot = hlRects.reduce((a, r) => a + r.w, 0); let done = hp * tot;
+    hlRects.forEach(r => { r.r.setAttribute('width', Math.max(0, Math.min(r.w, done))); done -= r.w; });
+    hlsvg.style.opacity = ho;
+  }
+  // HUD
+  let h = s.hud; if (typeof h === 'function') h = h(t);
+  if (!h && s.state) h = hudOf(s.state(t));
+  hud.style.display = h && !s.brand ? '' : 'none';
+  if (h) { const z = ST[h.v - 1]; hud.innerHTML = h.label ? `<div>${h.label}</div>` : `<div>v${z.m}${z.edit ? ` <i>· edit ${z.edit}</i>` : ''}</div>`; }
+  brand.style.opacity = s.brand ? 1 - cl((t - (s.t1 - .2)) / .2) : 0;
+  { const i0 = SEG[0].t1, f0 = SEG[SEG.length - 1].t0; ugol.style.opacity = t < i0 - .3 ? 0 : t < i0 ? cl((t - (i0 - .3)) / .3) : t < f0 ? 1 : 1 - cl((t - f0) / .3); }
+  // отметки
+  SEG.forEach(x => { x.svg.style.display = x === s ? '' : 'none'; });
+  const fo = s.keep ? 0 : .12, fade = fo ? 1 - cl((t - (s.t1 - fo)) / fo) : 1;
+  s.svg.style.opacity = fade;
+  s.draw.forEach(({ m, f }) => { f(cl((t - m.a) / (m.b - m.a))); if (m.until != null) m.__g.style.display = t >= m.until ? 'none' : ''; });
+  // легенда
+  const L = SEG.legend; legend.style.opacity = t < L.a || t >= L.b ? 0 : Math.min(cl((t - L.a) / .3), 1 - cl((t - (L.b - .15)) / .15));
+  // подписи
+  caps.forEach(({ d, s: cs, c }) => { d.style.opacity = (t >= cs.t0 && t < cs.t1) ? cl((t - c.a) / .35) * (cs === SEG[0] ? 1 - cl((t - (cs.t1 - .15)) / .15) : 1) : 0; });
+}
+
+/* ---------- API съёмки и просмотр ---------- */
+const CAP = /[?&]cap=1/.test(location.search);
+if (CAP) document.body.classList.add('cap');
+function fit() { if (CAP) return; const k = Math.min(innerWidth / 1920, (innerHeight - 40) / 1080); stage.style.transform = `scale(${k})`; }
+addEventListener('resize', fit); fit();
+window.__t = (t) => render(t);
+init().then(() => {
+  render(0); window.__ready = true;
+  // просмотр со звуком (16.10): часы просмотра — сама музыка (au.currentTime), так картинка не уходит от звука; без звука — свои часы
+  const sc = document.getElementById('sc'), tt = document.getElementById('tt'), pl = document.getElementById('pl'), au = document.getElementById('au');
+  let playing = false, t0 = 0, base = 0, withAu = false;
+  const show = (t) => { render(t); sc.value = t; tt.textContent = t.toFixed(2); };
+  const stop = () => { playing = false; pl.textContent = '▶'; au.pause(); };
+  sc.oninput = () => { stop(); show(+sc.value); };
+  const loop = (now) => { if (!playing) return; const t = withAu && !au.paused ? au.currentTime : base + (now - t0) / 1000; if (t >= DUR) { stop(); return; } show(t); requestAnimationFrame(loop); };
+  pl.onclick = () => { if (playing) { stop(); return; } playing = true; pl.textContent = '❚❚'; base = +sc.value >= DUR - .05 ? 0 : +sc.value; t0 = performance.now();
+    withAu = false; try { au.currentTime = base; au.play().then(() => { withAu = true; }).catch(() => {}); } catch (e) { /* без звука */ } requestAnimationFrame(loop); };
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); pl.click(); } });
+}).catch(e => { document.body.insertAdjacentHTML('beforeend', `<pre style="color:#f88;position:fixed;top:0;left:0">${e.message}</pre>`); });
+</script>
+</body>
+</html>

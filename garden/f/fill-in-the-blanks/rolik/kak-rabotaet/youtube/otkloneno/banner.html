@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>banner</title>
+<!-- Шапка канала YouTube 2560×1440 (05.10). Всё важное — в безопасной зоне 1546×423 по центру (видна на телефоне, компьютере и ТВ);
+     снаружи — только фон: тетрадные линейки. Цвета и знак — как у FIB (vypusk/grafika/ikonka.html). ?safe=1 — показать рамку зоны. -->
+<style>
+@font-face{font-family:Andika;src:url(../../../extension/fonts/Andika-Regular.ttf)}
+html,body{margin:0;width:2560px;height:1440px;overflow:hidden}
+body{position:relative;background:#2f6b8f;font-family:-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif}
+.lines{position:absolute;inset:0;background:repeating-linear-gradient(to bottom,transparent 0 70px,rgba(255,255,255,.07) 70px 72px)}
+.safe{position:absolute;left:507px;top:508px;width:1546px;height:424px;display:flex;align-items:center;justify-content:center;gap:64px}
+.safe.show{outline:4px dashed #ff4d4d}
+.mark{flex:none;width:300px;height:300px}
+.txt{display:flex;flex-direction:column;gap:30px}
+h1{margin:0;color:#fff;font-size:76px;font-weight:700;letter-spacing:-1px;line-height:1}
+.strip{background:#fff;border-radius:18px;padding:22px 34px;font-family:Andika,serif;font-size:46px;color:#1f2d36;display:flex;align-items:center;
+  gap:16px;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.gap{display:inline-block;width:150px;height:40px;border-radius:12px;background:#76d662}
+.sub{color:#d3e5ef;font-size:42px;font-weight:500}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><div class="lines"></div>
+<div class="safe" id="s">
+  <svg class="mark" viewBox="16 16 96 96"><rect x="16" y="16" width="96" height="96" rx="22" fill="#fff" fill-opacity=".12"/>
+    <rect x="34" y="33" width="14" height="62" rx="4" fill="#fff"/><rect x="34" y="33" width="60" height="13" rx="5" fill="#fff"/>
+    <rect x="53" y="56" width="36" height="13" rx="5" fill="#76d662"/></svg>
+  <div class="txt">
+    <h1>Turn any text into a worksheet</h1>
+    <div class="strip">My city has <span class="gap"></span> a lot since I was a <span><span class="gap"></span>.</span></div>
+    <div class="sub">Tools for teachers of English</div>
+  </div>
+</div>
+<script>if (new URLSearchParams(location.search).get('safe') === '1') document.getElementById('s').classList.add('show');</script>
+</body></html>

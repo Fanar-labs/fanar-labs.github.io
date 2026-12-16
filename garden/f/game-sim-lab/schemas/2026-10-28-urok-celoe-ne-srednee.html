@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="ru">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Целое не равно среднему</title>
+<!-- урок по агентным моделям, 28.10: как устроена агентная модель и три урока на толпе Грановеттера (1978); честно — что модель доказывает и чего нет. Прежний лист — _superseded/2026-10-28-tolpa-granovettera.html -->
+<style>
+:root{--ink:#111;--g:#555;--g2:#8a8a8a;--hair:#e2e2e2;--red:#e30613}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:14px/1.42 'Helvetica Neue',Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+.cap{font-size:10.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase}
+header{margin:0 28px;padding:12px 0 10px;border-bottom:4px solid var(--ink)}
+h1{font-size:32px;line-height:1.05;margin:4px 0 6px;font-weight:700;letter-spacing:-.6px}
+.for{font-size:15px;color:var(--g);max-width:1060px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:280px minmax(0,1fr) 320px;gap:0 30px;margin:12px 28px 0}
+.col{display:flex;flex-direction:column;min-height:0}
+.col>.cap{border-top:2px solid var(--ink);padding-top:6px;margin-bottom:6px}
+.part{margin:0 0 9px;font-size:13.5px;color:var(--g)}
+.part b{color:var(--ink)}
+.part i{font-style:normal;color:var(--red);font-weight:700;margin-right:5px}
+#loop{width:100%;height:auto;display:block;margin:0 0 6px}
+#loop .nd{fill:#fff;stroke:#111;stroke-width:1.5;transition:fill .15s}
+#loop .lit .nd{fill:#111}
+#loop .lit text{fill:#fff}
+#loop text.l{font-size:13px;font-weight:700;fill:#111;text-anchor:middle}
+#loop text.s{font-size:11px;fill:#555;text-anchor:middle}
+.bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;font-size:13.5px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:5px 11px;cursor:pointer;border-radius:0}
+button:hover{background:#f2f2f2}
+button.on{background:var(--ink);color:#fff}
+.res{font-size:18px;font-weight:700;min-height:26px;margin:8px 0 0}
+.res .c{color:var(--red);font-variant-numeric:tabular-nums}
+.hint{color:var(--g);font-size:12.5px;margin:2px 0 0}
+#crowd{flex:1;min-height:0;width:100%;display:block}
+.les{margin:0 0 10px;padding-left:10px;border-left:3px solid transparent;transition:border-color .25s}
+.les.on{border-color:var(--red)}
+.les h3{margin:0 0 2px;font-size:15.5px}
+.les h3 b{color:var(--red);margin-right:6px}
+.les p{margin:0;font-size:13.5px;color:var(--g)}
+footer{margin:8px 28px 12px;border-top:4px solid var(--ink);padding-top:7px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 270px;gap:0 26px;margin-top:5px}
+.cols p{margin:0;font-size:13px;color:var(--g)}
+.cols p b{color:var(--ink)}
+.src{font-size:12px;color:var(--g)}
+.p .hd,.p .bd{fill:#fff;stroke:#111;stroke-width:1.6}
+.p .arm{stroke:#111;stroke-width:2.2;stroke-linecap:round;display:none}
+.p.out .hd,.p.out .bd{fill:#111}
+.p.out .arm{display:inline}
+.p.new .hd,.p.new .bd{fill:#e30613;stroke:#e30613}
+.p.new .arm{display:inline;stroke:#e30613}
+.p .th{font-size:12px;text-anchor:middle;fill:#555;font-variant-numeric:tabular-nums}
+.p.ed .th{fill:#e30613;font-weight:700}
+.p{cursor:pointer}
+.p:hover .hd,.p:hover .bd{stroke-width:2.6}
+#tip{position:fixed;z-index:9;max-width:320px;background:#fff;border:1px solid var(--ink);padding:6px 9px;font-size:13px;line-height:1.4;pointer-events:none;display:none}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header>
+  <div class="cap">Урок по агентным моделям (agent-based models)</div>
+  <h1>Целое не равно среднему</h1>
+  <div class="for">Агентная модель — мир, где много существ, у каждого своё маленькое правило, и никто не управляет целым. На самом коротком примере — толпе социолога Марка Грановеттера, 1978 — видно три вещи, которые нужно знать каждому, кто строит такие миры.</div>
+</header>
+
+<main>
+  <div class="col">
+    <div class="cap">Как устроена агентная модель</div>
+    <svg id="loop" viewBox="0 0 280 216" role="img" aria-label="Круг: видит, решает, делает, мир складывает">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#111" stroke-width="1.5"/></marker></defs>
+      <g fill="none" stroke="#111" stroke-width="1.3">
+        <path d="M192 30 C216 36 230 56 232 84" marker-end="url(#ah)"/>
+        <path d="M232 132 C230 160 216 178 194 186" marker-end="url(#ah)"/>
+        <path d="M88 188 C64 178 50 160 48 132" marker-end="url(#ah)"/>
+        <path d="M48 84 C50 56 64 36 86 30" marker-end="url(#ah)"/>
+      </g>
+      <g id="L1"><rect class="nd" x="90" y="6" width="100" height="40"/><text class="l" x="140" y="23">видит</text><text class="s" x="140" y="38">сколько вышло</text></g>
+      <g id="L2"><rect class="nd" x="176" y="88" width="100" height="40"/><text class="l" x="226" y="105">решает</text><text class="s" x="226" y="120">хватает ли?</text></g>
+      <g id="L3"><rect class="nd" x="90" y="170" width="100" height="40"/><text class="l" x="140" y="187">делает</text><text class="s" x="140" y="202">выходит</text></g>
+      <g id="L4"><rect class="nd" x="4" y="88" width="100" height="40"/><text class="l" x="54" y="105">мир</text><text class="s" x="54" y="120">складывает</text></g>
+    </svg>
+    <p class="part"><i>1</i><b>Существа.</b> У каждого своё маленькое правило. Здесь: «выйду, если уже вышли N», и у каждого своё N — порог.</p>
+    <p class="part"><i>2</i><b>Окно.</b> Каждый видит не весь мир, а свой кусочек. Здесь — сколько людей уже вышло.</p>
+    <p class="part"><i>3</i><b>Шаг мира.</b> Все решают, мир складывает поступки, и круг повторяется. Целым не управляет никто.</p>
+  </div>
+
+  <div class="col">
+    <div class="cap">Попробуй: сто человек на площади</div>
+    <div class="bar">
+      <button id="bA">▶ А: пороги разные, 0…99</button>
+      <button id="bB">▶ Б: то же, у одного 1 → 2</button>
+      <button id="bC">▶ В: у всех порог 50</button>
+      <button id="bD">▶ Своя</button>
+    </div>
+    <div class="res" id="res">Вышли: <span class="c">0</span> из 100</div>
+    <p class="hint">Число под человеком — его порог. Слева вверху самые смелые, справа внизу самые осторожные. Щёлкни человека — поменяешь порог, потом «▶ Своя».</p>
+    <svg id="crowd" viewBox="0 0 880 360" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Сто человек с порогами"></svg>
+  </div>
+
+  <div class="col">
+    <div class="cap">Три урока</div>
+    <div class="les" id="u1"><h3><b>1</b>Разнообразие делает события</h3><p>В толпе В у всех один порог — никто не начинает, ничего не случается. Цепочка в толпе А есть потому, что люди разные. Давай существам разные характеры.</p></div>
+    <div class="les" id="u2"><h3><b>2</b>Целое не равно среднему</h3><p>В толпах А и Б средний порог почти одинаковый — 49,5, а итог противоположный. Поэтому мир существ не считают по «среднему существу» — его прогоняют, всех по очереди.</p></div>
+    <div class="les" id="u3"><h3><b>3</b>Ищи переломную точку</h3><p>Один человек из ста перевернул исход. Прогоняй мир много раз с разными числами и ищи, где он переламывается: один прогон ничего не доказывает.</p></div>
+  </div>
+</main>
+
+<footer>
+  <div class="cap">Честно: модель — не реальность</div>
+  <div class="cols">
+    <p><b>Никто не считает «15» или «16».</b> Порог — условное число: сколько людей должно начать, чтобы мне стало выгоднее присоединиться, чем стоять в стороне. Так его и определил Грановеттер.</p>
+    <p><b>Модель не предсказывает бунт.</b> Она проверяет, может ли такой механизм дать такое событие. Объяснить механизм, а не угадать будущее — одна из семи целей моделей.</p>
+    <p><b>В жизни переломы ищут опытами.</b> В онлайн-опыте 2018 года группы по 20 человек меняли общее слово, когда упорное меньшинство дорастало примерно до четверти. На другие дела это число не переносится.</p>
+    <div class="src">Granovetter, «Threshold Models of Collective Behavior», American Journal of Sociology, 1978 · Edmonds et al., «Different Modelling Purposes», JASSS, 2019 · Centola et al., «Experimental evidence for tipping points in social convention», Science, 2018</div>
+  </div>
+</footer>
+
+<div id="tip"></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg', svg = document.getElementById('crowd');
+const people = [];
+const pos = i => [22 + (i % 20) * 44, 52 + Math.floor(i / 20) * 70];
+for (let i = 0; i < 100; i++) {
+  const [x, y] = pos(i);
+  const g = document.createElementNS(NS, 'g');
+  g.setAttribute('class', 'p'); g.setAttribute('transform', `translate(${x} ${y})`); g.dataset.i = i;
+  g.innerHTML = '<rect x="-21" y="-34" width="42" height="68" fill="transparent"/><line class="arm" x1="9" y1="-6" x2="15" y2="-26"/><circle class="hd" cx="0" cy="-16" r="7"/><path class="bd" d="M-11 10 Q-11 -6 0 -6 Q11 -6 11 10 Z"/><text class="th" x="0" y="27"></text>';
+  svg.appendChild(g); people.push(g);
+}
+const note = document.createElementNS(NS, 'text');
+note.setAttribute('font-size', '13'); note.setAttribute('font-weight', '700'); note.setAttribute('fill', '#e30613');
+svg.appendChild(note);
+
+let th = [], edited = new Set(), out = [], N = 0, timer = null, crowd = 'A';
+const res = document.getElementById('res');
+function preset(kind){
+  th = Array.from({length: 100}, (_, i) => kind === 'C' ? 50 : i); edited = new Set();
+  if (kind === 'B') { th[1] = 2; edited.add(1); }
+}
+function clear(){ stop(); out = Array(100).fill(false); N = 0; note.textContent = ''; lit(0); res.innerHTML = 'Вышли: <span class="c">0</span> из 100'; draw(); }
+function draw(){
+  people.forEach((g, i) => {
+    g.querySelector('.th').textContent = th[i];
+    g.setAttribute('class', 'p' + (out[i] ? ' out' : '') + (edited.has(i) ? ' ed' : ''));
+  });
+  ['A', 'B', 'C', 'D'].forEach(k => document.getElementById('b' + k).classList.toggle('on', crowd === k));
+}
+function lit(k){ for (let j = 1; j <= 4; j++) document.getElementById('L' + j).classList.toggle('lit', j === k); }
+function stop(){ if (timer) clearTimeout(timer); timer = null; }
+function count(){ res.innerHTML = 'Вышли: <span class="c">' + N + '</span> из 100'; }
+function finish(){
+  stop(); lit(0);
+  let t;
+  if (N === 100) t = 'бунт, вышли все.';
+  else if (N === 0) t = 'ничего не случилось — никто не решился начать.';
+  else if (N === 1) t = 'тишина — вышел один зачинщик, следом никто.';
+  else t = 'цепочка остановилась.';
+  res.innerHTML = 'Вышли: <span class="c">' + N + '</span> из 100 — ' + t;
+  if (N < 100) {
+    const k = th.map((v, i) => [v, i]).filter(([v, i]) => !out[i]).sort((a, b) => a[0] - b[0] || a[1] - b[1])[0];
+    if (k) { const [x, y] = pos(k[1]); note.setAttribute('x', x - 6); note.setAttribute('y', y - 34); note.textContent = '↓ ему нужно ' + k[0] + ', а вышло ' + N; }
+  }
+  document.getElementById('u1').classList.toggle('on', crowd === 'C');
+  document.getElementById('u2').classList.toggle('on', crowd === 'A' || crowd === 'B');
+  document.getElementById('u3').classList.toggle('on', crowd === 'B' || crowd === 'D');
+}
+function step(k){
+  const slow = k < 4, d = slow ? 380 : 45;
+  lit(slow ? 1 : 0);
+  timer = setTimeout(() => {
+    const fresh = [];
+    for (let i = 0; i < 100; i++) if (!out[i] && th[i] <= N) fresh.push(i);
+    if (!fresh.length) { finish(); return; }
+    if (slow) lit(2);
+    fresh.forEach(i => people[i].classList.add('new'));
+    timer = setTimeout(() => {
+      if (slow) lit(3);
+      fresh.forEach(i => out[i] = true); draw();
+      timer = setTimeout(() => {
+        if (slow) lit(4);
+        N += fresh.length; count();
+        if (N >= 100) { finish(); return; }
+        timer = setTimeout(() => step(k + 1), d);
+      }, d);
+    }, d);
+  }, d);
+}
+function run(kind){
+  crowd = kind;
+  if (kind !== 'D') preset(kind);
+  clear();
+  ['u1', 'u2', 'u3'].forEach(id => document.getElementById(id).classList.remove('on'));
+  timer = setTimeout(() => step(0), 250);
+}
+['A', 'B', 'C', 'D'].forEach(k => document.getElementById('b' + k).onclick = () => run(k));
+svg.addEventListener('click', e => {
+  const g = e.target.closest('.p'); if (!g) return;
+  const i = +g.dataset.i;
+  th[i] = Math.max(0, Math.min(99, th[i] + (e.shiftKey ? -1 : 1)));
+  edited.add(i); crowd = 'D'; clear(); showTip(e, i);
+});
+const tip = document.getElementById('tip');
+function showTip(e, i){
+  tip.innerHTML = '<b>Порог ' + th[i] + '</b>: ' + (th[i] === 0 ? 'зачинщик — выходит сам.' : 'выйдет, когда выйдут ' + th[i] + '.') + '<br><span style="color:#555">Щёлкни — порог +1, с Shift — −1. Потом «▶ Своя».</span>';
+  tip.style.display = 'block';
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  let x = e.clientX + 14, y = e.clientY + 16;
+  if (x + w > innerWidth - 8) x = e.clientX - w - 14;
+  if (y + h > innerHeight - 8) y = e.clientY - h - 14;
+  tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+}
+svg.addEventListener('mousemove', e => { const g = e.target.closest && e.target.closest('.p'); if (g) showTip(e, +g.dataset.i); else tip.style.display = 'none'; });
+svg.addEventListener('mouseleave', () => tip.style.display = 'none');
+preset('A'); crowd = 'A'; clear();
+</script>
+</body>
+</html>

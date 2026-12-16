@@ -1,0 +1,286 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1080" viewBox="0 0 1600 1080" font-family="-apple-system, 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <radialGradient id="vign" cx="50%" cy="45%" r="70%">
+      <stop offset="0" stop-color="#2a2026"/><stop offset="1" stop-color="#0d0a0e"/>
+    </radialGradient>
+    <linearGradient id="night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a1430"/><stop offset="1" stop-color="#1f3158"/>
+    </linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6e4f35"/><stop offset="1" stop-color="#a47b55"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ecc08c"/><stop offset="1" stop-color="#b8804c"/>
+    </linearGradient>
+    <linearGradient id="mahog" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6a2f1d"/><stop offset="1" stop-color="#3b1910"/>
+    </linearGradient>
+    <linearGradient id="varnish" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c8742e"/><stop offset="1" stop-color="#7a3a14"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffd58a" stop-opacity="0.55"/>
+      <stop offset="0.45" stop-color="#ffb860" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff9a40" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fire" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ff9a3c" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#ff6a20" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lamp" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffe08a" stop-opacity="0.8"/>
+      <stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="stripes" width="44" height="10" patternUnits="userSpaceOnUse">
+      <rect width="22" height="10" fill="#d4d8b9"/><rect x="22" width="22" height="10" fill="#c6cca8"/>
+      <rect x="21" width="2" height="10" fill="#b9bf98"/>
+    </pattern>
+    <pattern id="tiles" width="28" height="28" patternUnits="userSpaceOnUse">
+      <rect width="28" height="28" fill="#efe8d8"/><rect width="28" height="28" fill="none" stroke="#cfc4ae" stroke-width="2"/>
+      <circle cx="14" cy="14" r="4" fill="none" stroke="#9fb4c8" stroke-width="1.5"/>
+    </pattern>
+  </defs>
+
+  <!-- the dark room the toy stands in -->
+  <rect width="1600" height="1080" fill="#0d0a0e"/>
+  <rect width="1600" height="900" fill="url(#vign)"/>
+  <!-- the table under the dollhouse -->
+  <rect x="30" y="812" width="1540" height="88" fill="#4a2f1f"/>
+  <rect x="30" y="812" width="1540" height="6" fill="#74503a"/>
+
+  <!-- roof and attic, cut open -->
+  <polygon points="80,178 800,40 1520,178" fill="#5b2b22"/>
+  <polygon points="128,172 800,68 1472,172" fill="#211a1d"/>
+  <g stroke="#3a2a2c" stroke-width="3"><line x1="300" y1="146" x2="1300" y2="146"/><line x1="800" y1="70" x2="800" y2="172"/><line x1="520" y1="112" x2="560" y2="172"/><line x1="1080" y1="112" x2="1040" y2="172"/></g>
+  <circle cx="800" cy="122" r="20" fill="#132041" stroke="#6b4a3a" stroke-width="5"/>
+  <!-- outer walls: the cut shows plaster and wood -->
+  <rect x="100" y="172" width="1400" height="640" fill="#d9ccb2"/>
+  <rect x="100" y="172" width="1400" height="26" fill="#b99c74"/>
+  <g fill="#8f7452"><rect x="150" y="178" width="22" height="14"/><rect x="330" y="178" width="22" height="14"/><rect x="510" y="178" width="22" height="14"/><rect x="690" y="178" width="22" height="14"/><rect x="870" y="178" width="22" height="14"/><rect x="1050" y="178" width="22" height="14"/><rect x="1230" y="178" width="22" height="14"/><rect x="1410" y="178" width="22" height="14"/></g>
+
+  <!-- the room -->
+  <rect x="128" y="198" width="1344" height="18" fill="#efe6d2"/>
+  <rect x="128" y="216" width="1344" height="388" fill="url(#stripes)"/>
+  <rect x="128" y="216" width="1344" height="16" fill="#a99a6e" opacity="0.55"/>
+  <rect x="128" y="540" width="1344" height="64" fill="#86653f"/>
+  <g fill="none" stroke="#6e5232" stroke-width="2"><rect x="140" y="550" width="150" height="44"/><rect x="460" y="550" width="150" height="44"/><rect x="780" y="550" width="150" height="44"/><rect x="1100" y="550" width="150" height="44"/><rect x="1300" y="550" width="150" height="44"/></g>
+  <polygon points="128,604 1472,604 1472,790 128,790" fill="url(#floor)"/>
+  <g stroke="#5a3f28" stroke-width="2" opacity="0.6">
+    <line x1="230" y1="604" x2="200" y2="790"/><line x1="340" y1="604" x2="320" y2="790"/><line x1="450" y1="604" x2="440" y2="790"/><line x1="560" y1="604" x2="560" y2="790"/><line x1="670" y1="604" x2="680" y2="790"/><line x1="780" y1="604" x2="800" y2="790"/><line x1="890" y1="604" x2="920" y2="790"/><line x1="1000" y1="604" x2="1040" y2="790"/><line x1="1110" y1="604" x2="1160" y2="790"/><line x1="1220" y1="604" x2="1280" y2="790"/><line x1="1330" y1="604" x2="1400" y2="790"/>
+  </g>
+  <rect x="100" y="790" width="1400" height="22" fill="#7a5638"/>
+  <g fill="#5e412a"><rect x="140" y="795" width="26" height="12"/><rect x="420" y="795" width="26" height="12"/><rect x="700" y="795" width="26" height="12"/><rect x="980" y="795" width="26" height="12"/><rect x="1260" y="795" width="26" height="12"/></g>
+
+  <!-- tile stove in the corner -->
+  <rect x="146" y="298" width="128" height="24" fill="#e9e2d4" stroke="#bfb39b" stroke-width="2"/>
+  <rect x="156" y="322" width="108" height="270" fill="url(#tiles)"/>
+  <rect x="150" y="584" width="120" height="18" fill="#cfc6b6"/>
+  <rect x="186" y="540" width="48" height="36" fill="#3a2a22"/>
+  <rect x="192" y="546" width="36" height="24" fill="#ff8a3a" opacity="0.9"/>
+  <ellipse cx="210" cy="600" rx="140" ry="70" fill="url(#fire)"/>
+
+  <!-- the door they come in by -->
+  <rect x="300" y="300" width="124" height="304" fill="none" stroke="#efe8d6" stroke-width="8"/>
+  <rect x="304" y="304" width="116" height="300" fill="#a17a50"/>
+  <line x1="362" y1="304" x2="362" y2="604" stroke="#6e5032" stroke-width="3"/>
+  <g fill="none" stroke="#7d5a38" stroke-width="2.5"><rect x="314" y="320" width="38" height="110"/><rect x="372" y="320" width="38" height="110"/><rect x="314" y="452" width="38" height="132"/><rect x="372" y="452" width="38" height="132"/></g>
+  <circle cx="354" cy="448" r="4" fill="#d9b25a"/><circle cx="370" cy="448" r="4" fill="#d9b25a"/>
+
+  <!-- portrait -->
+  <ellipse cx="600" cy="318" rx="44" ry="56" fill="#3a2b2b" stroke="#b7923f" stroke-width="7"/>
+  <ellipse cx="600" cy="306" rx="15" ry="19" fill="#7a685e"/>
+  <path d="M574,360 Q600,326 626,360 Z" fill="#4e3f3c"/>
+
+  <!-- the window: Vienna, a January night -->
+  <rect x="990" y="246" width="200" height="294" fill="url(#night)"/>
+  <polygon points="1060,330 1070,258 1080,330" fill="#08101f"/>
+  <rect x="1056" y="330" width="28" height="80" fill="#08101f"/>
+  <polygon points="990,420 1030,394 1068,420 1108,398 1150,420 1190,404 1190,540 990,540" fill="#2b3a58"/>
+  <g fill="#ffd77a"><rect x="1004" y="436" width="9" height="12"/><rect x="1040" y="440" width="9" height="12"/><rect x="1120" y="434" width="9" height="12"/><rect x="1162" y="444" width="9" height="12"/><rect x="1080" y="470" width="9" height="12"/></g>
+  <g fill="#1a2440"><rect x="1022" y="468" width="9" height="12"/><rect x="1140" y="472" width="9" height="12"/><rect x="1004" y="476" width="9" height="12"/></g>
+  <rect x="990" y="524" width="200" height="16" fill="#cfd6e4"/>
+  <line x1="1158" y1="524" x2="1158" y2="456" stroke="#141a26" stroke-width="3"/>
+  <rect x="1152" y="446" width="12" height="12" fill="#ffd56e"/>
+  <circle cx="1158" cy="452" r="32" fill="url(#lamp)"/>
+  <g fill="#ffffff" opacity="0.85"><circle cx="1006" cy="270" r="2"/><circle cx="1030" cy="300" r="1.6"/><circle cx="1098" cy="262" r="2.2"/><circle cx="1120" cy="292" r="1.5"/><circle cx="1150" cy="276" r="2"/><circle cx="1176" cy="310" r="1.7"/><circle cx="1012" cy="342" r="1.8"/><circle cx="1046" cy="368" r="2.1"/><circle cx="1130" cy="350" r="1.6"/><circle cx="1168" cy="372" r="2"/><circle cx="1100" cy="388" r="1.5"/><circle cx="1018" cy="400" r="1.7"/><circle cx="1180" cy="420" r="1.6"/><circle cx="1060" cy="440" r="1.8"/><circle cx="1110" cy="500" r="2"/><circle cx="1036" cy="506" r="1.6"/></g>
+  <rect x="990" y="246" width="200" height="294" fill="none" stroke="#f3eee4" stroke-width="12"/>
+  <line x1="1090" y1="250" x2="1090" y2="536" stroke="#f3eee4" stroke-width="8"/>
+  <line x1="994" y1="346" x2="1186" y2="346" stroke="#f3eee4" stroke-width="6"/>
+  <line x1="994" y1="444" x2="1186" y2="444" stroke="#f3eee4" stroke-width="6"/>
+  <rect x="978" y="538" width="224" height="14" fill="#e9e1d0"/>
+  <path d="M950,240 L1000,240 Q986,330 996,420 Q984,510 992,604 L950,604 Z" fill="#7b2632"/>
+  <path d="M1230,240 L1180,240 Q1194,330 1184,420 Q1196,510 1188,604 L1230,604 Z" fill="#7b2632"/>
+  <g stroke="#5c1a24" stroke-width="2" fill="none"><path d="M968,250 Q960,420 970,600"/><path d="M1212,250 Q1220,420 1210,600"/></g>
+  <rect x="946" y="226" width="288" height="24" fill="#661d28"/>
+  <path d="M946,250 Q970,266 994,250 Q1018,266 1042,250 Q1066,266 1090,250 Q1114,266 1138,250 Q1162,266 1186,250 Q1210,266 1234,250" fill="#661d28"/>
+  <polygon points="990,552 1190,552 1240,700 940,700" fill="#9db4e0" opacity="0.08"/>
+
+  <!-- Viennese wall clock -->
+  <polygon points="1316,262 1351,234 1386,262" fill="#6a3f22"/>
+  <rect x="1322" y="262" width="58" height="252" fill="#6a3f22" stroke="#4a2a16" stroke-width="2"/>
+  <circle cx="1351" cy="300" r="22" fill="#f4efe2" stroke="#b48a3a" stroke-width="3"/>
+  <line x1="1351" y1="300" x2="1351" y2="284" stroke="#222" stroke-width="2.5"/><line x1="1351" y1="300" x2="1363" y2="306" stroke="#222" stroke-width="2"/>
+  <rect x="1334" y="330" width="34" height="170" fill="#2a1a12"/>
+  <line x1="1351" y1="332" x2="1351" y2="468" stroke="#c9a24a" stroke-width="2"/>
+  <circle cx="1351" cy="472" r="12" fill="#d9b25a"/>
+
+  <!-- sideboard: coffee for the guests who will come later -->
+  <rect x="1290" y="514" width="172" height="10" fill="#8d6038"/>
+  <rect x="1296" y="524" width="160" height="78" fill="#7a4f2e" stroke="#5a3820" stroke-width="2"/>
+  <line x1="1376" y1="528" x2="1376" y2="598" stroke="#5a3820" stroke-width="2"/>
+  <path d="M1318,514 L1318,488 Q1330,478 1342,488 L1342,514 Z" fill="#f2eee6" stroke="#c9c0b0"/>
+  <path d="M1342,494 Q1352,494 1350,504" fill="none" stroke="#c9c0b0" stroke-width="2"/>
+  <g fill="#f2eee6" stroke="#c9c0b0"><ellipse cx="1376" cy="512" rx="12" ry="3"/><rect x="1369" y="500" width="14" height="11" rx="3"/><ellipse cx="1408" cy="512" rx="12" ry="3"/><rect x="1401" y="500" width="14" height="11" rx="3"/><ellipse cx="1440" cy="512" rx="12" ry="3"/><rect x="1433" y="500" width="14" height="11" rx="3"/></g>
+
+  <!-- rug -->
+  <ellipse cx="1000" cy="722" rx="290" ry="46" fill="#6e2a2c"/>
+  <ellipse cx="1000" cy="722" rx="270" ry="38" fill="none" stroke="#c9a253" stroke-width="3" stroke-dasharray="10 6"/>
+
+  <!-- side table with the candelabra -->
+  <ellipse cx="700" cy="664" rx="44" ry="10" fill="#6a4026"/>
+  <rect x="696" y="664" width="8" height="84" fill="#5a361f"/>
+  <ellipse cx="700" cy="752" rx="26" ry="6" fill="#4a2c18"/>
+  <rect x="697" y="610" width="6" height="54" fill="#c9a24a"/>
+  <path d="M670,612 Q700,640 730,612" fill="none" stroke="#c9a24a" stroke-width="5"/>
+  <g fill="#f4ecd8"><rect x="664" y="584" width="10" height="30"/><rect x="695" y="572" width="10" height="40"/><rect x="726" y="584" width="10" height="30"/></g>
+  <g fill="#ffcf5a"><ellipse cx="669" cy="577" rx="4" ry="8"/><ellipse cx="700" cy="565" rx="4" ry="8"/><ellipse cx="731" cy="577" rx="4" ry="8"/></g>
+
+  <!-- the fortepiano, lid open -->
+  <polygon points="236,606 420,590 470,470 330,436" fill="#2a120b"/>
+  <polygon points="250,604 410,590 452,486 344,456" fill="#b88a52"/>
+  <g stroke="#e7c27a" stroke-width="1.2"><line x1="262" y1="602" x2="352" y2="462"/><line x1="282" y1="600" x2="372" y2="466"/><line x1="302" y1="598" x2="390" y2="470"/><line x1="322" y1="597" x2="406" y2="474"/><line x1="342" y1="595" x2="420" y2="478"/><line x1="362" y1="594" x2="432" y2="482"/><line x1="382" y1="592" x2="442" y2="486"/></g>
+  <polygon points="236,606 330,436 300,330 214,520" fill="url(#mahog)"/>
+  <line x1="300" y1="560" x2="262" y2="430" stroke="#2a120b" stroke-width="4"/>
+  <polygon points="214,606 432,588 436,610 214,630" fill="url(#mahog)"/>
+  <polygon points="218,628 430,610 432,622 220,640" fill="#f3efe4"/>
+  <g fill="#1e1712"><rect x="232" y="624" width="5" height="6"/><rect x="248" y="622" width="5" height="6"/><rect x="270" y="620" width="5" height="6"/><rect x="286" y="619" width="5" height="6"/><rect x="302" y="618" width="5" height="6"/><rect x="324" y="616" width="5" height="6"/><rect x="340" y="615" width="5" height="6"/><rect x="362" y="613" width="5" height="6"/><rect x="378" y="612" width="5" height="6"/><rect x="394" y="611" width="5" height="6"/><rect x="416" y="609" width="5" height="6"/></g>
+  <polygon points="214,640 432,622 432,650 214,668" fill="#4a2015"/>
+  <g fill="#3b1910"><rect x="226" y="664" width="12" height="96"/><rect x="408" y="648" width="12" height="96"/><rect x="452" y="560" width="10" height="70"/></g>
+  <rect x="300" y="584" width="70" height="28" fill="#f4efe4" transform="rotate(-5 335 598)"/>
+  <g stroke="#555" stroke-width="1"><line x1="306" y1="592" x2="364" y2="587"/><line x1="306" y1="598" x2="364" y2="593"/><line x1="306" y1="604" x2="364" y2="599"/></g>
+
+  <!-- floor shadows -->
+  <g fill="#000" opacity="0.28"><ellipse cx="330" cy="776" rx="70" ry="10"/><ellipse cx="880" cy="742" rx="60" ry="9"/><ellipse cx="1130" cy="784" rx="90" ry="10"/></g>
+
+  <!-- NELL: from behind, three quarters; the head turned to the others -->
+  <ellipse cx="330" cy="728" rx="38" ry="9" fill="#5a361f"/>
+  <rect x="302" y="728" width="8" height="44" fill="#4a2c18"/><rect x="350" y="728" width="8" height="44" fill="#4a2c18"/>
+  <path d="M296,728 Q294,694 312,686 L350,686 Q368,694 366,728 Z" fill="#b8892f"/>
+  <rect x="303" y="614" width="56" height="80" rx="17" fill="#d8a648"/>
+  <line x1="331" y1="622" x2="331" y2="690" stroke="#a87c2c" stroke-width="2"/>
+  <path d="M305,676 Q331,684 357,676" fill="none" stroke="#a87c2c" stroke-width="2"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M308,630 L288,658" stroke="#d8a648" stroke-width="13"/>
+    <path d="M354,630 L376,654" stroke="#d8a648" stroke-width="13"/>
+  </g>
+  <g stroke="url(#wood)" stroke-linecap="round" stroke-width="9" fill="none"><path d="M288,658 L270,630"/><path d="M376,654 L396,628"/></g>
+  <circle cx="288" cy="658" r="5.5" fill="#9a6a3c"/><circle cx="376" cy="654" r="5.5" fill="#9a6a3c"/>
+  <ellipse cx="268" cy="626" rx="9" ry="6" fill="url(#wood)"/><ellipse cx="398" cy="624" rx="9" ry="6" fill="url(#wood)"/>
+  <rect x="324" y="596" width="15" height="22" fill="url(#wood)"/>
+  <circle cx="334" cy="584" r="21" fill="url(#wood)"/>
+  <path d="M313,590 Q311,562 336,562 Q354,564 356,576 Q346,574 342,580 Q337,596 340,606 Q321,606 313,590 Z" fill="#4a2a18"/>
+  <circle cx="318" cy="572" r="8" fill="#4a2a18"/>
+  <circle cx="349" cy="583" r="2.6" fill="#1b120c"/>
+  <circle cx="347" cy="594" r="4" fill="#e08a6e" opacity="0.7"/>
+  <path d="M354,584 L358,589 L353,590" fill="none" stroke="#9a6a3c" stroke-width="1.5"/>
+
+  <!-- OTTO: standing, the violin on the shoulder, turned towards Nell -->
+  <g stroke-linecap="round" fill="none">
+    <path d="M868,602 L862,664 L860,728" stroke="#3a6f7a" stroke-width="15"/>
+    <path d="M892,602 L900,664 L904,728" stroke="#3a6f7a" stroke-width="15"/>
+  </g>
+  <circle cx="862" cy="664" r="5" fill="#9a6a3c"/><circle cx="900" cy="664" r="5" fill="#9a6a3c"/>
+  <ellipse cx="856" cy="734" rx="14" ry="6" fill="#1e1712"/><ellipse cx="908" cy="734" rx="14" ry="6" fill="#1e1712"/>
+  <rect x="854" y="500" width="54" height="108" rx="16" fill="#4f98a8"/>
+  <path d="M858,520 L880,560 L904,520" fill="none" stroke="#2f6d7a" stroke-width="3"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M862,512 L836,550 L814,520" stroke="#4f98a8" stroke-width="13"/>
+    <path d="M904,512 L934,546 L932,520" stroke="#4f98a8" stroke-width="13"/>
+  </g>
+  <circle cx="836" cy="550" r="5" fill="#9a6a3c"/><circle cx="934" cy="546" r="5" fill="#9a6a3c"/>
+  <g transform="rotate(28 852 498)">
+    <path d="M820,498 Q818,486 830,486 Q836,490 842,486 Q856,484 860,494 Q862,498 860,502 Q856,512 842,510 Q836,506 830,510 Q818,510 820,498 Z" fill="url(#varnish)" stroke="#4a200c" stroke-width="1"/>
+    <rect x="782" y="495" width="38" height="6" fill="#1e1712"/>
+    <circle cx="778" cy="498" r="5" fill="#5a2a10"/>
+    <line x1="790" y1="497" x2="856" y2="497" stroke="#e8d9b0" stroke-width="0.8"/>
+  </g>
+  <ellipse cx="812" cy="518" rx="8" ry="6" fill="url(#wood)"/>
+  <line x1="790" y1="450" x2="940" y2="526" stroke="#5a3a1a" stroke-width="3"/>
+  <line x1="792" y1="455" x2="934" y2="527" stroke="#efe6cf" stroke-width="1.2"/>
+  <ellipse cx="932" cy="520" rx="8" ry="6" fill="url(#wood)"/>
+  <rect x="872" y="478" width="14" height="24" fill="url(#wood)"/>
+  <circle cx="874" cy="462" r="22" fill="url(#wood)" transform="rotate(-14 874 462)"/>
+  <path d="M854,458 Q856,436 880,438 Q896,442 896,456 Q888,450 876,452 Q866,454 862,470 Q854,468 854,458 Z" fill="#2a1a12"/>
+  <circle cx="862" cy="466" r="2.6" fill="#1b120c"/><circle cx="876" cy="468" r="2.6" fill="#1b120c"/>
+  <circle cx="860" cy="476" r="4" fill="#e08a6e" opacity="0.7"/>
+  <path d="M864,482 Q869,485 874,482" fill="none" stroke="#9a4a3a" stroke-width="1.6"/>
+
+  <!-- BO: seated, the cello between the knees, turned towards Nell -->
+  <path d="M1150,560 Q1186,560 1184,620 L1180,690 L1170,690 L1172,620 Q1172,576 1150,572 Z" fill="#6a3f22"/>
+  <rect x="1112" y="684" width="78" height="12" rx="4" fill="#7a4a28"/>
+  <g fill="#5a361f"><rect x="1116" y="696" width="8" height="78"/><rect x="1178" y="696" width="8" height="78"/></g>
+  <g stroke-linecap="round" fill="none">
+    <path d="M1132,690 L1090,700 L1082,772" stroke="#6d5aa0" stroke-width="16"/>
+    <path d="M1150,692 L1112,712 L1108,778" stroke="#6d5aa0" stroke-width="16"/>
+  </g>
+  <circle cx="1090" cy="700" r="5" fill="#9a6a3c"/><circle cx="1112" cy="712" r="5" fill="#9a6a3c"/>
+  <ellipse cx="1078" cy="778" rx="14" ry="6" fill="#1e1712"/><ellipse cx="1112" cy="784" rx="14" ry="6" fill="#1e1712"/>
+  <rect x="1116" y="596" width="58" height="100" rx="18" fill="#8a76c0"/>
+  <path d="M1124,612 L1146,640 L1166,612" fill="none" stroke="#6d5aa0" stroke-width="3"/>
+  <line x1="1082" y1="790" x2="1086" y2="760" stroke="#9a9a9a" stroke-width="2"/>
+  <path d="M1058,700 Q1054,676 1072,668 Q1082,676 1092,668 Q1114,672 1114,700 Q1116,720 1104,734 Q1112,752 1104,764 Q1086,772 1070,764 Q1060,752 1066,734 Q1056,720 1058,700 Z" fill="url(#varnish)" stroke="#4a200c" stroke-width="1.2"/>
+  <rect x="1083" y="560" width="9" height="112" fill="#1e1712" transform="rotate(4 1088 616)"/>
+  <circle cx="1086" cy="554" r="7" fill="#5a2a10"/>
+  <line x1="1086" y1="572" x2="1090" y2="740" stroke="#e8d9b0" stroke-width="0.8"/>
+  <g stroke-linecap="round" fill="none">
+    <path d="M1124,608 L1104,636 L1094,612" stroke="#8a76c0" stroke-width="13"/>
+    <path d="M1168,610 L1186,664 L1160,724" stroke="#8a76c0" stroke-width="13"/>
+  </g>
+  <circle cx="1104" cy="636" r="5" fill="#9a6a3c"/><circle cx="1186" cy="664" r="5" fill="#9a6a3c"/>
+  <ellipse cx="1092" cy="610" rx="8" ry="6" fill="url(#wood)"/>
+  <line x1="1022" y1="708" x2="1170" y2="728" stroke="#5a3a1a" stroke-width="3"/>
+  <line x1="1024" y1="713" x2="1166" y2="732" stroke="#efe6cf" stroke-width="1.2"/>
+  <ellipse cx="1160" cy="726" rx="8" ry="6" fill="url(#wood)"/>
+  <rect x="1134" y="576" width="16" height="24" fill="url(#wood)"/>
+  <circle cx="1140" cy="558" r="24" fill="url(#wood)"/>
+  <path d="M1118,552 Q1120,528 1144,530 Q1164,532 1164,552 Q1156,544 1146,546 Q1134,548 1128,566 Q1118,564 1118,552 Z" fill="#5a3a22"/>
+  <circle cx="1128" cy="562" r="2.6" fill="#1b120c"/><circle cx="1142" cy="564" r="2.6" fill="#1b120c"/>
+  <circle cx="1126" cy="572" r="4" fill="#e08a6e" opacity="0.7"/>
+  <path d="M1130,578 Q1135,581 1140,578" fill="none" stroke="#9a4a3a" stroke-width="1.6"/>
+
+  <!-- candlelight over everything -->
+  <circle cx="700" cy="575" r="330" fill="url(#glow)"/>
+
+  <!-- callouts -->
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <g transform="translate(232,600)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">1</text></g>
+    <g transform="translate(960,452)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">2</text></g>
+    <g transform="translate(1058,592)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">3</text></g>
+    <g transform="translate(378,576)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">4</text></g>
+    <g transform="translate(756,548)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">5</text></g>
+    <g transform="translate(1212,290)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">6</text></g>
+    <g transform="translate(1404,296)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">7</text></g>
+    <g transform="translate(290,354)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">8</text></g>
+    <g transform="translate(440,326)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">9</text></g>
+    <g transform="translate(1448,478)"><circle r="14" fill="#f1d27a" stroke="#2a1d0c" stroke-width="2"/><text y="5" fill="#2a1d0c">10</text></g>
+  </g>
+
+  <!-- the frame of the stream -->
+  <rect x="1" y="1" width="1598" height="898" fill="none" stroke="#6a6070" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="16" y="26" font-size="14" fill="#8a8090">кадр эфира 16:9</text>
+
+  <!-- legend -->
+  <text x="40" y="938" font-size="20" font-weight="700" fill="#efe6d2">Кукольный дом · Вена, январь 1828 · трио до прихода гостей — эскиз композиции, не финальная графика</text>
+  <g font-size="15.5" fill="#d8cfbf">
+    <text x="40" y="972">1  Руки Нелл: место на клавиатуре = высота ноты; удар ровно со звуком, замах заранее</text>
+    <text x="40" y="996">2  Смычок Отто: новая нота — новое направление; громче — шире и ближе к подставке</text>
+    <text x="40" y="1020">3  Левая рука на грифе ползёт вверх с высотой ноты (у Отто и у Бо)</text>
+    <text x="40" y="1044">4  Взгляд: голова к тому, кто ведёт; лицо Нелл видно, когда Нелл оборачивается слушать</text>
+    <text x="40" y="1068">5  Свечи: пламя дрожит от громких нот и сгорает за вечер — часы вечера</text>
+    <text x="840" y="972">6  Окно: снег и фонарь; окна напротив гаснут к ночи</text>
+    <text x="840" y="996">7  Часы на стене — время вечера</text>
+    <text x="840" y="1020">8  Печь: жар тускнеет к ночи</text>
+    <text x="840" y="1044">9  Дверь: в начале вечера входят по одному</text>
+    <text x="840" y="1068">10  Кофе на буфете ждёт гостей — они придут в следующих версиях</text>
+  </g>
+</svg>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>Fog Over the Meadow — v1</title>
+<style>html,body{margin:0;background:#222;}canvas{display:block;margin:0 auto;background:#8fae7a;}</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body><canvas id="c" width="700" height="500"></canvas>
+<script>
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+const W = 700, H = 500, TOP = 30;
+const P = { fog: 5, rad: 150, cd: 0.8, stray: 1, n: 8 };           // knobs
+const S = { fog: true, river: true, fence: true, stubborn: true }; // switches
+const RX0 = 225, RX1 = 285, STONES = [{x:255,y:120},{x:255,y:250},{x:255,y:380}], SR = 30;
+const FX0 = 444, FX1 = 456, GAPS = [[150,196],[304,350]];
+const BX = 612, BY0 = 180, BY1 = 320;
+const CALL_LIFE = 2.5;
+
+let sheep, calls, fogX, t, done, delivered, lost, cool, mouse = {x:-9,y:-9,in:false}, flash = 0, last = 0;
+
+function reset() {
+  sheep = []; calls = []; fogX = -50; t = 0; done = false; delivered = 0; lost = 0; cool = 0; flash = 0;
+  for (let i = 0; i < P.n; i++) {
+    sheep.push({
+      x: 105 + Math.random() * 80,
+      y: TOP + 50 + (H - TOP - 100) * (i + Math.random() * 0.6) / P.n,
+      wa: Math.random() * 6.28, ob: 0.35 + Math.random() * 0.6, alive: true
+    });
+  }
+}
+
+function walk(x, y) {
+  if (x < 6 || x > W - 6 || y < TOP + 6 || y > H - 6) return false;
+  if (S.river && x > RX0 && x < RX1) {
+    let on = false;
+    for (const s of STONES) if (Math.hypot(x - s.x, y - s.y) < SR) on = true;
+    if (!on) return false;
+  }
+  if (S.fence && x > FX0 - 3 && x < FX1 + 3) {
+    let gap = false;
+    for (const g of GAPS) if (y > g[0] && y < g[1]) gap = true;
+    if (!gap) return false;
+  }
+  if (x >= BX && (y < BY0 || y > BY1)) return false;
+  return true;
+}
+function fogEdge(y) { return fogX + 14 * Math.sin(y / 38 + t * 0.6); }
+
+function update(dt) {
+  if (done) return;
+  t += dt; cool -= dt; flash -= dt;
+  if (S.fog) fogX += P.fog * dt;
+  for (const c of calls) c.age += dt;
+  calls = calls.filter(c => c.age < CALL_LIFE);
+  for (const s of sheep) {
+    if (!s.alive) continue;
+    s.wa += (Math.random() - 0.5) * 5 * dt;
+    let vx = Math.cos(s.wa) * P.stray * 16, vy = Math.sin(s.wa) * P.stray * 16;
+    const ob = S.stubborn ? s.ob : 0.9;
+    for (const c of calls) {
+      const d = Math.hypot(c.x - s.x, c.y - s.y);
+      if (d < P.rad && d > 6) {
+        const k = 46 * ob;
+        vx += (c.x - s.x) / d * k; vy += (c.y - s.y) / d * k;
+      }
+    }
+    for (const o of sheep) {
+      if (o === s || !o.alive) continue;
+      const d = Math.hypot(o.x - s.x, o.y - s.y);
+      if (d < 15 && d > 0.1) { vx += (s.x - o.x) / d * 18; vy += (s.y - o.y) / d * 18; }
+    }
+    const nx = s.x + vx * dt, ny = s.y + vy * dt;
+    if (walk(nx, ny)) { s.x = nx; s.y = ny; }
+    else if (walk(nx, s.y)) s.x = nx;
+    else if (walk(s.x, ny)) s.y = ny;
+    else s.wa += 2.5;   // bumped: turn the wander heading
+    if (s.x >= BX + 4 && s.y > BY0 && s.y < BY1) { s.alive = false; delivered++; }
+    else if (S.fog && s.x < fogEdge(s.y)) { s.alive = false; lost++; }
+  }
+  if (delivered + lost >= sheep.length) endRound();
+}
+
+function endRound() {
+  done = true;
+  const secs = Math.round(t);
+  const ishod = delivered === sheep.length ? 'all home' : delivered === 0 ? 'none home' : 'some home';
+  window.IGRUSHKA.poslednyaya = {
+    ishod, vremya: secs, v_ambare: delivered, poteryano: lost,
+    stroka: delivered + ' of ' + sheep.length + ' sheep in the barn · ' + lost + ' lost · ' + secs + ' s'
+  };
+}
+
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#8fae7a'; ctx.fillRect(0, TOP, W, H - TOP);
+  // river and stones
+  if (S.river) {
+    ctx.fillStyle = '#5b86b0'; ctx.fillRect(RX0, TOP, RX1 - RX0, H - TOP);
+    ctx.fillStyle = '#9a9a9a';
+    for (const s of STONES) { ctx.beginPath(); ctx.arc(s.x, s.y, SR, 0, 6.29); ctx.fill(); }
+  }
+  // fence with gates
+  if (S.fence) {
+    ctx.fillStyle = '#7a5a3a';
+    let y0 = TOP;
+    for (const g of GAPS) { ctx.fillRect(FX0, y0, FX1 - FX0, g[0] - y0); y0 = g[1]; }
+    ctx.fillRect(FX0, y0, FX1 - FX0, H - y0);
+    ctx.fillStyle = '#c9a36b';
+    for (const g of GAPS) { ctx.fillRect(FX0 - 3, g[0] - 3, 18, 6); ctx.fillRect(FX0 - 3, g[1] - 3, 18, 6); }
+  }
+  // barn
+  ctx.fillStyle = '#a0402f'; ctx.fillRect(BX, BY0 - 20, W - BX, BY1 - BY0 + 40);
+  ctx.fillStyle = '#3a1a14'; ctx.fillRect(BX, BY0, W - BX, BY1 - BY0);
+  ctx.fillStyle = '#fff'; ctx.font = '12px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('BARN', (BX + W) / 2, BY0 - 26);
+  // calls
+  for (const c of calls) {
+    const a = 1 - c.age / CALL_LIFE;
+    ctx.strokeStyle = 'rgba(255,255,255,' + (0.15 + 0.5 * a) + ')'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(c.x, c.y, P.rad * (0.5 + 0.5 * Math.min(1, c.age * 4)), 0, 6.29); ctx.stroke();
+    ctx.fillStyle = 'rgba(255,255,255,' + a + ')'; ctx.beginPath(); ctx.arc(c.x, c.y, 5, 0, 6.29); ctx.fill();
+  }
+  // sheep (darker wool = stubborn)
+  for (const s of sheep) {
+    if (!s.alive) continue;
+    const g = S.stubborn ? Math.round(250 - (1 - s.ob) * 110) : 240;
+    ctx.fillStyle = 'rgb(' + g + ',' + g + ',' + g + ')';
+    ctx.beginPath(); ctx.ellipse(s.x, s.y, 9, 7, 0, 0, 6.29); ctx.fill();
+    ctx.fillStyle = '#333'; ctx.beginPath(); ctx.arc(s.x + 8, s.y - 1, 3.5, 0, 6.29); ctx.fill();
+  }
+  // fog (permanently erases the ground)
+  const fogOn = S.fog || fogX > -49;
+  if (fogOn) {
+    for (const [off, al] of [[34, 0.25], [20, 0.5], [8, 0.8], [0, 0.97]]) {
+      ctx.fillStyle = 'rgba(232,236,240,' + al + ')';
+      ctx.beginPath(); ctx.moveTo(0, TOP);
+      for (let y = TOP; y <= H; y += 8) ctx.lineTo(fogEdge(y) + off, y);
+      ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+    }
+  }
+  // HUD
+  ctx.fillStyle = '#222'; ctx.fillRect(0, 0, W, TOP);
+  ctx.fillStyle = '#eee'; ctx.font = '13px sans-serif'; ctx.textAlign = 'left';
+  ctx.fillText('Click to call the sheep near that spot. Lead them over the stones, through the gates, into the barn.', 8, 19);
+  ctx.textAlign = 'right'; ctx.fillStyle = '#ffd36b';
+  const field = sheep.filter(s => s.alive).length;
+  ctx.fillText('barn ' + delivered + ' · field ' + field + ' · lost ' + lost, W - 8, 19);
+  // cursor: call ring or cooldown
+  if (mouse.in && !done) {
+    if (cool <= 0) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.5)'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.arc(mouse.x, mouse.y, P.rad, 0, 6.29); ctx.stroke(); ctx.setLineDash([]);
+    } else {
+      ctx.strokeStyle = '#333'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 12, -1.57, -1.57 + 6.28 * (1 - cool / P.cd)); ctx.stroke();
+    }
+  }
+  if (flash > 0) {
+    ctx.fillStyle = '#222'; ctx.font = '12px sans-serif'; ctx.textAlign = 'left';
+    ctx.fillText('wait…', mouse.x + 16, mouse.y - 10);
+  }
+  if (done) {
+    ctx.fillStyle = 'rgba(20,20,20,0.7)'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = '26px sans-serif';
+    ctx.fillText(window.IGRUSHKA.poslednyaya.stroka, W / 2, H / 2 - 10);
+    ctx.font = '15px sans-serif'; ctx.fillText('Click or press R to go again', W / 2, H / 2 + 24);
+  }
+  cv.style.cursor = (mouse.in && (done || cool <= 0)) ? 'pointer' : 'default';
+}
+
+function loop(ts) {
+  const dt = Math.min(0.05, (ts - last) / 1000 || 0); last = ts;
+  update(dt); draw(); requestAnimationFrame(loop);
+}
+
+function pos(e) {
+  const r = cv.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height };
+}
+cv.addEventListener('mousemove', e => { const p = pos(e); mouse.x = p.x; mouse.y = p.y; mouse.in = true; });
+cv.addEventListener('mouseleave', () => { mouse.in = false; });
+cv.addEventListener('mousedown', e => {
+  const p = pos(e); mouse.x = p.x; mouse.y = p.y; mouse.in = true;
+  if (done) { reset(); return; }
+  if (p.y < TOP) return;
+  if (cool > 0) { flash = 0.6; return; }
+  calls.push({ x: p.x, y: p.y, age: 0 }); cool = P.cd;
+});
+addEventListener('keydown', e => { if (e.key === 'r' || e.key === 'R') reset(); });
+
+window.IGRUSHKA = {
+  ruchki: [
+    { id: 'fog', nazv: 'fog speed — how fast the fog rolls in', min: 2, max: 14, shag: 0.5, znach: 5, tyazhelee: 'up' },
+    { id: 'rad', nazv: 'call reach — how far around a click the sheep hear it', min: 50, max: 300, shag: 10, znach: 150, tyazhelee: 'down' },
+    { id: 'cd', nazv: 'call wait — seconds before the next call', min: 0.2, max: 3.2, shag: 0.1, znach: 0.8, tyazhelee: 'up' },
+    { id: 'stray', nazv: 'stray — how much the sheep wander on their own', min: 0, max: 3, shag: 0.25, znach: 1, tyazhelee: 'up' },
+    { id: 'n', nazv: 'flock size — how many sheep', min: 4, max: 16, shag: 1, znach: 8, tyazhelee: 'up' }
+  ],
+  vyklyuchateli: [
+    { id: 'fog', nazv: 'the fog — the wall that rolls in', kirpich: 'Shrinking Game Worlds', vkl: true },
+    { id: 'river', nazv: 'the river — only the stones can be crossed', kirpich: 'Obstacles', vkl: true },
+    { id: 'fence', nazv: 'the fence — only the gates let sheep through', kirpich: 'Obstacles', vkl: true },
+    { id: 'stubborn', nazv: 'stubborn sheep — some hear the call less', kirpich: 'Herd', vkl: true }
+  ],
+  upravlenie: [
+    { mysh: 'click', chto: 'call the sheep near that spot' },
+    { klavishi: ['R'], chto: 'play again' }
+  ],
+  cel: 'Bring the sheep to the barn before the fog swallows them.',
+  vvodnaya: 'You are a shepherd; a wall of fog rolls over the meadow from the left.',
+  veshchi: ['sheep', 'the call', 'the fog', 'the river', 'the stones', 'the fence', 'the gates', 'the barn'],
+  ustanovit(id, v) { P[id] = v; if (id === 'n') reset(); },
+  pereklyuchit(id, vkl) {
+    S[id] = vkl;
+    if (id === 'fog' && vkl && fogX < -49) fogX = -50;
+  },
+  sbros() { reset(); },
+  poslednyaya: null
+};
+reset(); requestAnimationFrame(loop);
+</script></body></html>

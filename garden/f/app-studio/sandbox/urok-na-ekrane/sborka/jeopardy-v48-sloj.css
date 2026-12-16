@@ -1,0 +1,21 @@
+/* ══ v4.8 — a category's own tools under its name; no big dice; numbers, not sentences ══ */
+#dice{display:none!important}
+.board.pv .ch.edh{flex-direction:column;justify-content:space-between;align-items:center;gap:calc(var(--u)*.6);text-decoration:none!important}
+.board.pv .ch.edh:hover .chn,.board.pv .ch.sel .chn{text-decoration:underline dashed;text-underline-offset:calc(var(--u)*.9);text-decoration-thickness:max(1px,calc(var(--u)*.25))}
+.board.pv .ch.edh.empty{opacity:1;font-style:normal}
+.board.pv .ch.edh.empty .chn{opacity:.4;font-style:italic}
+.board .cht{display:flex;gap:calc(var(--u)*.6);font-style:normal}
+.board .chb{display:grid;place-items:center;width:max(28px,calc(var(--u)*6));height:max(28px,calc(var(--u)*6));border:0;border-radius:calc(var(--u)*1.2);
+  background:color-mix(in srgb,var(--c) 9%,transparent);color:inherit;font:400 max(15px,calc(var(--u)*3.4))/1 var(--f-text);padding:0;cursor:pointer;opacity:.85}
+.board .chb:hover,.board .chb:focus-visible{opacity:1;background:color-mix(in srgb,var(--c) 18%,transparent)}
+.board .chb:focus-visible{outline:2px solid var(--marker);outline-offset:1px}
+.board .chb svg{width:62%;height:62%}
+.board .chb.roll svg{animation:roll .45s ease}
+.board .chb:disabled{cursor:progress}
+.board .chb.ai.busy{opacity:1;animation:spkp 1s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.board .chb.ai.busy,.board .chb.roll svg{animation:none}}
+.nrow .emp{font-weight:800;font-size:15px;opacity:1}
+.cellpop .cph .cpx{display:flex;gap:6px;align-items:center}
+.cellpop .cph .cpb{border:0;background:color-mix(in srgb,#16201c 7%,transparent);border-radius:999px;padding:4px 10px;font:700 12px/1.2 var(--f-text);letter-spacing:0;text-transform:none;color:#16201c;cursor:pointer}
+.cellpop .cph .cpb:hover{background:color-mix(in srgb,#16201c 14%,transparent)}
+@media (max-width:700px){.board .chb{width:max(22px,calc(var(--u)*6));height:max(22px,calc(var(--u)*6));font-size:13px}.board .chb.ed{display:none}.board .cht{gap:2px}}

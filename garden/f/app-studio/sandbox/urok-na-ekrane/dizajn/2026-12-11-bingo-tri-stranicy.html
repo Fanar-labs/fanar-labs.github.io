@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru"><head><meta name="robots" content="noindex"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бинго: три страницы</title>
+<style>
+:root{color-scheme:light;--bg:#eceadf;--paper:#fcfbf7;--ink:#1c2722;--ink2:#58665f;--wire:#35564b;--green:#1f4a3f;--yes:#2f8f5b;--new:#d9692c;--ring:#f2b01e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+main{width:1440px;margin:0 auto;padding:22px 26px 26px}
+h1{font-size:30px;line-height:1.15;margin:0 0 4px;letter-spacing:-.015em}
+.lead{font-size:20px;margin:0 0 18px;color:var(--ink2)}
+.cols{display:grid;grid-template-columns:repeat(3,448px);gap:22px}
+.col{display:flex;flex-direction:column;align-items:center}
+.who{font-size:20px;font-weight:700;margin-bottom:8px}
+.g{width:100%;height:54px;border-radius:27px;background:#fff;border:1.5px solid #cfcfc2;display:flex;align-items:center;gap:12px;padding:0 20px;font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.g svg{flex:none}
+.pipe{position:relative;height:50px;background:var(--wire)}
+.pipe b{line-height:1.2;position:absolute;left:calc(100% + 14px);top:50%;transform:translateY(-50%);white-space:nowrap;font-size:18px;font-weight:700}
+.pipe b i{font-style:normal;font-weight:400;color:var(--ink2);font-size:16px}
+.scr{width:100%;border-radius:14px;overflow:hidden;background:var(--green);border:3px solid var(--c);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.bar{display:flex;align-items:center;justify-content:space-between;background:#fff;padding:7px 12px;font:700 16px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace}
+.bar span{font:800 14px/1 -apple-system,BlinkMacSystemFont,sans-serif;color:#fff;background:var(--c);border-radius:12px;padding:6px 12px}
+.in{padding:9px 12px 12px;display:flex;flex-direction:column;gap:9px}
+.in h2{margin:0;color:#fff;font-size:24px;line-height:1.15;letter-spacing:-.01em}
+.bd{position:relative;height:236px;border-radius:7px;overflow:hidden;background:#fff6e3}
+.bd img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.ring{position:absolute;border:4px solid var(--ring);border-radius:12px;box-shadow:0 0 0 3px rgba(242,176,30,.28)}
+.pan{height:46px;border-radius:9px;background:#eaf0eb;display:flex;align-items:center;gap:8px;padding:0 9px;font-size:14px;font-weight:650}
+.pan.on{outline:4px solid var(--ring);box-shadow:0 0 0 7px rgba(242,176,30,.28)}
+.pan u{text-decoration:none;display:flex;background:#d7dfd9;border-radius:15px;overflow:hidden}.pan u s{text-decoration:none;padding:5px 9px;white-space:nowrap}.pan u s.x{background:#10382c;color:#fff;border-radius:15px}
+.mk{display:grid;grid-template-columns:186px 1fr;gap:18px;padding:14px 14px 12px;height:100%}
+.ta{position:relative;background:#fff;border:2px solid #d9692c;border-radius:9px;padding:9px 12px;font-size:17px;line-height:1.5;height:100%}
+.ta em{font-style:normal;color:#9aa39d}
+.ta:after{content:"";display:inline-block;width:2px;height:18px;background:var(--ink);vertical-align:-3px;margin-left:1px}
+.tabs{display:flex;border:1px solid #cdd6cf;border-radius:9px;overflow:hidden;font-size:14px;font-weight:700;width:max-content;margin:0 auto 8px}.tabs i{font-style:normal;padding:4px 13px;background:#fff}.tabs i.x{background:#10382c;color:#fff}
+.kd{width:184px;margin:0 auto;background:#fff;border:6px solid #3a7bd9;border-radius:9px;padding:5px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.kd b{height:37px;border:1.3px solid #2a3a35;border-radius:4px;display:grid;place-items:center;font-size:12.5px}
+.do{height:34px;border-radius:9px;background:#e8743b;color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;margin-top:9px;box-shadow:0 3px 0 #bd5319}
+.cap{text-align:center;margin:12px 0 10px;font-size:20px;font-weight:700;line-height:1.25}.cap small{display:block;font-size:17px;font-weight:400;color:var(--ink2)}
+.low{height:26px;background:var(--wire)}
+.join{height:14px;background:var(--wire);width:952px;margin:0 auto;border-radius:0 0 8px 8px}
+.one{margin:0 auto;width:1388px;background:var(--green);color:#fff;border-radius:16px;padding:16px 30px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.one h3{margin:0;font-size:23px;line-height:1.2}.one h3 small{display:block;font-size:17px;font-weight:400;opacity:.82}
+.st{display:flex;align-items:center;gap:18px;font-size:20px;font-weight:700}.st span{display:flex;align-items:center;gap:11px}.st i{font-style:normal;opacity:.6;font-size:24px}
+.ln{display:block;width:40px;height:16px;background:var(--wire);margin:0 auto}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body><main>
+<h1>Бинго: три страницы</h1>
+<p class="lead">Сейчас на всех троих одна страница — первая. А с тремя каждый сразу видит своё.</p>
+<div class="cols">
+
+ <div class="col" style="--c:var(--yes)">
+  <div class="who">Нужна игра к уроку</div>
+  <div class="g"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#7b857f" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9" r="6.4"/><path d="M14 14l5.5 5.5"/></svg>classroom bingo games</div>
+  <div class="pipe" style="width:12px"><b>44 070 <i>в месяц</i></b></div>
+  <div class="scr"><div class="bar">/classroom-bingo-games/ <span>уже есть</span></div>
+   <div class="in"><h2>Classroom Bingo Games</h2>
+    <div class="bd"><img src="kadry/2026-12-11-bingo-tri-stranicy/urok.jpg" alt=""></div>
+    <div class="pan on"><u><s>K–2</s><s>3–5</s><s class="x">6–12</s></u><u><s class="x">Math</s><s>Reading</s><s>Science</s></u></div>
+   </div></div>
+  <div class="cap">Выбирает класс и тему<small>слова готовы</small></div>
+  <div class="low" style="width:12px"></div>
+ </div>
+
+ <div class="col" style="--c:var(--new)">
+  <div class="who">Слова уже свои</div>
+  <div class="g"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#7b857f" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9" r="6.4"/><path d="M14 14l5.5 5.5"/></svg>bingo card generator</div>
+  <div class="pipe" style="width:26px"><b>100 270 <i>в месяц</i></b></div>
+  <div class="scr"><div class="bar">…/bingo-card-generator/ <span>новая</span></div>
+   <div class="in"><h2>Bingo Card Generator</h2>
+    <div class="bd" style="height:291px"><div class="mk">
+      <div class="ta">volcano<br>lava<br>crater<br>magma<br>ash<br></div>
+      <div><div class="tabs"><i class="x">Filled</i><i>Blank</i></div>
+       <div class="kd"><b>lava</b><b>ash</b><b></b><b>crater</b><b></b><b>magma</b><b></b><b>volcano</b><b></b></div>
+       <div class="do">Make the cards →</div></div>
+     </div><div class="ring" style="left:7px;top:7px;width:200px;height:277px"></div></div>
+   </div></div>
+  <div class="cap">Вписывает свои слова<small>или печатает пустые карточки</small></div>
+  <div class="low" style="width:26px"></div>
+ </div>
+
+ <div class="col" style="--c:var(--new)">
+  <div class="who">Скоро праздник</div>
+  <div class="g"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#7b857f" stroke-width="2.4" stroke-linecap="round"><circle cx="9" cy="9" r="6.4"/><path d="M14 14l5.5 5.5"/></svg>christmas bingo</div>
+  <div class="pipe" style="width:13px"><b>49 320 <i>в месяц</i><br>260 990 <i>в декабре</i></b></div>
+  <div class="scr"><div class="bar">…/christmas-bingo/ <span>новая</span></div>
+   <div class="in"><h2>Christmas Bingo</h2>
+    <div class="bd" style="height:236px"><img src="kadry/2026-12-11-bingo-tri-stranicy/rozhdestvo.jpg" alt=""><div class="ring" style="left:6%;top:3%;width:38%;height:94%"></div></div>
+    <div class="pan"><u><s class="x">K–2</s><s>3–5</s><s>6–12</s></u><u><s class="x">Pictures</s><s>Words</s></u></div>
+   </div></div>
+  <div class="cap">Ничего не выбирает<small>картинки уже на карточках</small></div>
+  <div class="low" style="width:13px"></div>
+ </div>
+</div>
+<div class="join"></div><i class="ln"></i>
+<div class="one"><h3>Дальше у всех одно и то же<small>одна игра, внизу каждой страницы — ссылки на две другие</small></h3>
+ <div class="st">
+  <span><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="9" y="6" width="22" height="27" rx="3" transform="rotate(8 20 20)" fill="#1f4a3f"/><rect x="5" y="5" width="22" height="27" rx="3" fill="#1f4a3f"/><path d="M5 14h22M5 23h22M12.3 5v27M19.6 5v27"/></svg>Карточки</span><i>→</i>
+  <span><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M11 14V5h16v9M11 28H6V14h26v14h-5"/><rect x="11" y="23" width="16" height="10"/></svg>Печать</span><i>→</i>
+  <span><svg width="42" height="38" viewBox="0 0 42 38" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="4" width="36" height="24" rx="2.5"/><path d="M14 35l7-7 7 7"/><path d="M18 11l8 5-8 5z" fill="#fff"/></svg>Игра на доске</span>
+ </div></div>
+</main></body></html>

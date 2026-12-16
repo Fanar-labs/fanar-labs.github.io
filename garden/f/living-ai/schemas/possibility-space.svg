@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 680 332" role="img">
+<title>Пространство возможностей Reachy Mini для LivingAI</title>
+<desc>ИИ, который присутствует (глаза, уши, голос, движение — без рук), раскрывается в пять полей: присутствие и связь, второй мозг вслух, артист и характер (про отношения); глаза и уши для тебя, связной-телеприсутствие (про восприятие и связь).</desc>
+<style>
+text{font-family:'Anthropic Sans',system-ui,sans-serif}
+.tt{font-size:14px;font-weight:500}
+.ss{font-size:12px;font-weight:400}
+</style>
+<rect x="140" y="30" width="400" height="60" rx="12" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+<text class="tt" x="340" y="54" fill="#26215C" text-anchor="middle" dominant-baseline="central">ИИ, который присутствует</text>
+<text class="ss" x="340" y="74" fill="#534AB7" text-anchor="middle" dominant-baseline="central">глаза, уши, голос, движение — без рук</text>
+<rect x="42" y="120" width="188" height="64" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text class="tt" x="136" y="142" fill="#4A1B0C" text-anchor="middle" dominant-baseline="central">Присутствие</text>
+<text class="ss" x="136" y="162" fill="#993C1D" text-anchor="middle" dominant-baseline="central">быть кем-то рядом</text>
+<rect x="246" y="120" width="188" height="64" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text class="tt" x="340" y="142" fill="#4A1B0C" text-anchor="middle" dominant-baseline="central">Второй мозг вслух</text>
+<text class="ss" x="340" y="162" fill="#993C1D" text-anchor="middle" dominant-baseline="central">думать вслух вместе</text>
+<rect x="450" y="120" width="188" height="64" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text class="tt" x="544" y="142" fill="#4A1B0C" text-anchor="middle" dominant-baseline="central">Артист</text>
+<text class="ss" x="544" y="162" fill="#993C1D" text-anchor="middle" dominant-baseline="central">тайминг, взгляд, подача</text>
+<rect x="110" y="214" width="220" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="tt" x="220" y="236" fill="#04342C" text-anchor="middle" dominant-baseline="central">Глаза и уши для тебя</text>
+<text class="ss" x="220" y="256" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">видит и слышит за тебя</text>
+<rect x="350" y="214" width="220" height="64" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="tt" x="460" y="236" fill="#04342C" text-anchor="middle" dominant-baseline="central">Связной</text>
+<text class="ss" x="460" y="256" fill="#0F6E56" text-anchor="middle" dominant-baseline="central">мост: люди и ИИ</text>
+<rect x="140" y="298" width="14" height="14" rx="3" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+<text class="ss" x="160" y="305" fill="#888780" text-anchor="start" dominant-baseline="central">про отношения и характер</text>
+<rect x="360" y="298" width="14" height="14" rx="3" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+<text class="ss" x="380" y="305" fill="#888780" text-anchor="start" dominant-baseline="central">про восприятие и связь</text>
+</svg>

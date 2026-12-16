@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1240" width="1400" height="1240" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#4A6FA5"/></marker></defs>
+<rect width="1400" height="1240" fill="#FBF9F4"/>
+<text x="30" y="40" font-size="24" fill="#222" font-weight="700" text-anchor="start" >Два главных экрана: Constructor и Stand (скелет, до сборки)</text>
+<text x="30" y="66" font-size="13.5" fill="#555" font-weight="400" text-anchor="start" >Слово автора 14.10: «я вижу два главных экрана — конструктор и стенд с игрой; когда игра создаётся, главный — конструктор, и там должно быть наглядно и визуально». Данные — настоящие.</text>
+<rect x="30" y="84" width="1340" height="640" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1.5" />
+<rect x="30" y="84" width="1340" height="44" rx="12" fill="#F3EFE6"/>
+<text x="48" y="104" font-size="14" fill="#222" font-weight="700" text-anchor="start" >Game Designer</text>
+<text x="48" y="119" font-size="10" fill="#999" font-weight="400" text-anchor="start" >v1.0</text>
+<rect x="160" y="95" width="150" height="24" rx="7" fill="#fff" stroke="#4A6FA5" stroke-width="1" />
+<text x="172" y="112" font-size="12" fill="#222" font-weight="600" text-anchor="start" >Random — Evolution ×</text>
+<rect x="316" y="95" width="26" height="24" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="324" y="112" font-size="14" fill="#555" font-weight="400" text-anchor="start" >+</text>
+<text x="380" y="112" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Constructor</text>
+<rect x="378" y="117" width="76" height="2" fill="#4A6FA5"/>
+<text x="476" y="112" font-size="13" fill="#888" font-weight="400" text-anchor="start" >Stand</text>
+<text x="528" y="112" font-size="13" fill="#888" font-weight="400" text-anchor="start" >Versions</text>
+<text x="1352" y="112" font-size="11" fill="#999" font-weight="400" text-anchor="end" >Map — внутри конструктора: библиотека слева, связи на рецепте</text>
+<rect x="42" y="140" width="250" height="572" rx="9" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="54" y="162" font-size="11" fill="#888" font-weight="700" text-anchor="start" letter-spacing="1">LIBRARY</text>
+<rect x="52" y="172" width="75" height="22" rx="6" fill="#4A6FA5" stroke="#4A6FA5" stroke-width="1" />
+<text x="89" y="187" font-size="10.5" fill="#fff" font-weight="600" text-anchor="middle" >patterns · 623</text>
+<rect x="131" y="172" width="75" height="22" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="168" y="187" font-size="10.5" fill="#555" font-weight="400" text-anchor="middle" >games · 609</text>
+<rect x="210" y="172" width="75" height="22" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="247" y="187" font-size="10.5" fill="#555" font-weight="400" text-anchor="middle" >themes · 62</text>
+<rect x="52" y="202" width="230" height="24" rx="6" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="62" y="218" font-size="11" fill="#aaa" font-weight="400" text-anchor="start" >search</text>
+<circle cx="60" cy="244" r="4.5" fill="#7A5BA6"/>
+<text x="70" y="248" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Feelings and experience</text>
+<circle cx="60" cy="268" r="4.5" fill="#4d6b3c"/>
+<text x="70" y="272" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Goals and outcome</text>
+<circle cx="60" cy="292" r="4.5" fill="#4d6b3c"/>
+<text x="70" y="296" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ Dynamics</text>
+<circle cx="60" cy="316" r="4.5" fill="#4A6FA5"/>
+<text x="70" y="320" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▸ World and its inhabitants</text>
+<circle cx="60" cy="336" r="4.5" fill="#4A6FA5"/>
+<text x="70" y="340" font-size="12" fill="#222" font-weight="600" text-anchor="start" >▾ Mechanics and rules</text>
+<text x="82" y="364" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Lives</text>
+<text x="278" y="364" font-size="12" fill="#4A6FA5" font-weight="700" text-anchor="end" >+</text>
+<text x="82" y="384" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Resources</text>
+<text x="278" y="384" font-size="12" fill="#4A6FA5" font-weight="700" text-anchor="end" >+</text>
+<text x="82" y="404" font-size="11.5" fill="#222" font-weight="600" text-anchor="start" >Weapons</text>
+<text x="278" y="404" font-size="12" fill="#C98A1E" font-weight="700" text-anchor="end" >✓</text>
+<text x="82" y="424" font-size="11.5" fill="#222" font-weight="400" text-anchor="start" >Health</text>
+<text x="278" y="424" font-size="12" fill="#4A6FA5" font-weight="700" text-anchor="end" >+</text>
+<text x="54" y="454" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >перетащить или «+» — карточка</text>
+<text x="54" y="469" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >ложится в рецепт; щелчок по имени —</text>
+<text x="54" y="484" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >карточка рядом: что вызывает,</text>
+<text x="54" y="499" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >с чем ссорится, где встречается</text>
+<rect x="306" y="140" width="760" height="572" rx="9" fill="#FCFBF8" stroke="#E2DCCF" stroke-width="1" />
+<text x="322" y="166" font-size="13" fill="#222" font-weight="700" text-anchor="start" >RECIPE — «Random — Evolution»</text>
+<rect x="726" y="150" width="96" height="28" rx="7" fill="#C98A1E" stroke="#C98A1E" stroke-width="1" />
+<text x="774" y="169" font-size="13" fill="#fff" font-weight="700" text-anchor="middle" >🎲 Reroll</text>
+<rect x="828" y="150" width="64" height="28" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="860" y="169" font-size="12" fill="#555" font-weight="400" text-anchor="middle" >↶ undo</text>
+<rect x="900" y="150" width="152" height="28" rx="7" fill="#C98A1E" stroke="#8a5d10" stroke-width="1.5" />
+<text x="976" y="169" font-size="13.5" fill="#fff" font-weight="700" text-anchor="middle" >⚡ Generate v1</text>
+<text x="322" y="202" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" >THEME</text>
+<text x="566" y="202" font-size="10.5" fill="#7A5BA6" font-weight="700" text-anchor="start" >WHAT TO FEEL · MDA</text>
+<rect x="322" y="210" width="230" height="52" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="322" y="210" width="5" height="52" rx="2" fill="#8a8273"/>
+<text x="336" y="230" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Keep it alive (LD 46)</text>
+<text x="542" y="230" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="336" y="247" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Keep it going while it fades</text>
+<rect x="566" y="210" width="200" height="52" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="566" y="210" width="5" height="52" rx="2" fill="#7A5BA6"/>
+<text x="580" y="230" font-size="13" fill="#222" font-weight="700" text-anchor="start" >narrative</text>
+<text x="756" y="230" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="580" y="247" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >game as drama</text>
+<rect x="776" y="210" width="200" height="52" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="776" y="210" width="5" height="52" rx="2" fill="#7A5BA6"/>
+<text x="790" y="230" font-size="13" fill="#222" font-weight="700" text-anchor="start" >fellowship</text>
+<text x="966" y="230" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="790" y="247" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >game as social framework</text>
+<rect x="986" y="210" width="64" height="52" rx="8" fill="#fff" stroke="#7A5BA6" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1018" y="241" font-size="11" fill="#7A5BA6" font-weight="400" text-anchor="middle" >+ feel</text>
+<text x="322" y="290" font-size="10.5" fill="#7A5BA6" font-weight="700" text-anchor="start" letter-spacing=".3">WHAT THE PLAYER FEELS · aesthetic patterns</text>
+<rect x="322" y="298" width="222" height="60" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="322" y="298" width="5" height="60" rx="2" fill="#7A5BA6"/>
+<text x="336" y="318" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Tension</text>
+<text x="534" y="318" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="336" y="335" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Worry about the outcome when</text>
+<text x="336" y="348" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >you cannot fully control it.</text>
+<rect x="558" y="298" width="90" height="60" rx="8" fill="#fff" stroke="#7A5BA6" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="603" y="333" font-size="11" fill="#7A5BA6" font-weight="400" text-anchor="middle" >+ pattern</text>
+<text x="322" y="390" font-size="10.5" fill="#4d6b3c" font-weight="700" text-anchor="start" letter-spacing=".3">WHAT HAPPENS IN PLAY · dynamics</text>
+<rect x="322" y="398" width="90" height="60" rx="8" fill="#fff" stroke="#4d6b3c" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="367" y="433" font-size="11" fill="#4d6b3c" font-weight="400" text-anchor="middle" >+ pattern</text>
+<text x="322" y="490" font-size="10.5" fill="#4A6FA5" font-weight="700" text-anchor="start" letter-spacing=".3">WHAT YOU PUT IN BY HAND · mechanics</text>
+<rect x="322" y="498" width="222" height="60" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="322" y="498" width="5" height="60" rx="2" fill="#4A6FA5"/>
+<text x="336" y="518" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Combat</text>
+<text x="534" y="518" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="336" y="535" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Actions aimed at killing or</text>
+<text x="336" y="548" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >defeating opponents.</text>
+<rect x="558" y="498" width="222" height="60" rx="8" fill="#FFF8E6" stroke="#CFC8BA" stroke-width="1" />
+<rect x="558" y="498" width="5" height="60" rx="2" fill="#4A6FA5"/>
+<text x="572" y="518" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Weapons</text>
+<text x="770" y="518" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔒 🎲 ✕</text>
+<text x="572" y="535" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Items used to cause death and</text>
+<text x="572" y="548" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >destruction in the game world.</text>
+<rect x="794" y="498" width="222" height="60" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<rect x="794" y="498" width="5" height="60" rx="2" fill="#4A6FA5"/>
+<text x="808" y="518" font-size="13" fill="#222" font-weight="700" text-anchor="start" >Avatars</text>
+<text x="1006" y="518" font-size="11" fill="#888" font-weight="400" text-anchor="end" >🔓 🎲 ✕</text>
+<text x="808" y="535" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >Figures in the game world</text>
+<text x="808" y="548" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >through which the player acts;</text>
+<text x="808" y="561" font-size="10.5" fill="#666" font-weight="400" text-anchor="start" >their fate depends on the</text>
+<rect x="1030" y="498" width="90" height="60" rx="8" fill="#fff" stroke="#4A6FA5" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1075" y="533" font-size="11" fill="#4A6FA5" font-weight="400" text-anchor="middle" >+ pattern</text>
+<path d="M433 498 C 433 428.0, 433 428.0, 433 358" stroke="#4A6FA5" stroke-width="1.5" fill="none" marker-end="url(#ar)" opacity=".7"/>
+<path d="M905 498 C 905 480, 433 480, 433 498" stroke="#4A6FA5" stroke-width="1.5" fill="none" marker-end="url(#ar)" opacity=".7"/>
+<text x="322" y="588" font-size="10.5" fill="#888" font-weight="400" text-anchor="start" >links from the catalog: стрелка — «может вызвать»; красный пунктир — плохо уживаются</text>
+<text x="322" y="618" font-size="10.5" fill="#8a8273" font-weight="700" text-anchor="start" >CORE MECHANIC · what the hands do</text>
+<rect x="322" y="626" width="728" height="44" rx="8" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="334" y="652" font-size="11.5" fill="#999" font-weight="400" text-anchor="start" >empty — the assistant will suggest one when you press ⚡ (or write it here)</text>
+<text x="322" y="696" font-size="11.5" fill="#4A6FA5" font-weight="400" text-anchor="start" >▸ detailed design — 9 steps (для глубокой работы)</text>
+<rect x="1080" y="140" width="278" height="572" rx="9" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="1092" y="162" font-size="11" fill="#888" font-weight="700" text-anchor="start" letter-spacing="1">CHAT · DESIGN ASSISTANT</text>
+<rect x="1090" y="174" width="258" height="120" rx="8" fill="#fff" stroke="#E2DCCF" stroke-width="1" />
+<text x="1100" y="194" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >assistant: three of these are</text>
+<text x="1100" y="212" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >mechanics; nothing yet makes</text>
+<text x="1100" y="230" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >you feel fellowship. Try</text>
+<text x="1100" y="248" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >[[Cooperation]] + or</text>
+<text x="1100" y="266" font-size="11.5" fill="#333" font-weight="400" text-anchor="start" >[[Trade-Offs]] +</text>
+<rect x="1090" y="592" width="70" height="24" rx="12" fill="#fff" stroke="#C98A1E" stroke-width="1" />
+<text x="1125.0" y="609" font-size="11" fill="#8a5d10" font-weight="600" text-anchor="middle" >💡 Ideas</text>
+<rect x="1166" y="592" width="78" height="24" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="1205.0" y="609" font-size="11" fill="#555" font-weight="400" text-anchor="middle" >What next?</text>
+<rect x="1250" y="592" width="60" height="24" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="1280.0" y="609" font-size="11" fill="#555" font-weight="400" text-anchor="middle" >Review</text>
+<rect x="1090" y="626" width="258" height="46" rx="7" fill="#fff" stroke="#CFC8BA" stroke-width="1" />
+<text x="1100" y="652" font-size="11" fill="#aaa" font-weight="400" text-anchor="start" >message the assistant…</text>
+<rect x="1090" y="680" width="60" height="24" rx="6" fill="#4A6FA5" stroke="#4A6FA5" stroke-width="1" />
+<text x="1120" y="697" font-size="11.5" fill="#fff" font-weight="600" text-anchor="middle" >Send</text>
+<text x="30" y="754" font-size="15" fill="#222" font-weight="700" text-anchor="start" >Stand — после ⚡ экран сам переходит сюда; назад — «Constructor» или «✎ recipe»</text>
+<rect x="30" y="768" width="900" height="330" rx="12" fill="#fff" stroke="#CFC8BA" stroke-width="1.5" />
+<rect x="30" y="768" width="900" height="36" rx="12" fill="#151b2b"/>
+<text x="44" y="791" font-size="12" fill="#dfe3ea" font-weight="400" text-anchor="start" >v1 ▾   ↻ restart   ● Start test   ⛶ full screen   |  recipe:</text>
+<rect x="460" y="776" width="86" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="503" y="790" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >Keep it alive</text>
+<rect x="552" y="776" width="86" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="595" y="790" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >Combat</text>
+<rect x="644" y="776" width="86" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="687" y="790" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >Weapons</text>
+<rect x="736" y="776" width="86" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="779" y="790" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >Avatars</text>
+<rect x="828" y="776" width="86" height="20" rx="5" fill="#243049" stroke="#3b4a6b" stroke-width="1" />
+<text x="871" y="790" font-size="10.5" fill="#dfe3ea" font-weight="400" text-anchor="middle" >✎ recipe</text>
+<rect x="30" y="804" width="600" height="294" fill="#0b1020"/>
+<text x="330.0" y="948" font-size="15" fill="#5b6478" font-weight="400" text-anchor="middle" >прототип — крупно, по размеру окна</text>
+<text x="330.0" y="970" font-size="12" fill="#5b6478" font-weight="400" text-anchor="middle" >ручки — под ним, свёрнуты</text>
+<rect x="640" y="812" width="280" height="276" rx="9" fill="#F7F4EE" stroke="#E2DCCF" stroke-width="1" />
+<text x="650" y="834" font-size="11" fill="#888" font-weight="700" text-anchor="start" >CHAT · тот же ассистент</text>
+<text x="650" y="858" font-size="11" fill="#555" font-weight="400" text-anchor="start" >впечатления, вопросы, «сделай…»,</text>
+<text x="650" y="874" font-size="11" fill="#555" font-weight="400" text-anchor="start" >отчёты теста</text>
+<text x="960" y="778" font-size="15" fill="#222" font-weight="700" text-anchor="start" >Как это живёт</text>
+<text x="960" y="804" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >1. Открыл игру → Constructor: рецепт крупно — тема,</text>
+<text x="960" y="824" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >   чувства, pattern по слоям MDA, стрелки связей,</text>
+<text x="960" y="844" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >   главное действие. Всё видно, ничего не в тексте.</text>
+<text x="960" y="864" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >2. 🎲 Reroll — перебор незакреплённого; 🔒 держит;</text>
+<text x="960" y="884" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >   ↶ undo — назад. Каждую карточку — 🎲 / ✕ отдельно.</text>
+<text x="960" y="904" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >3. Добавить — из библиотеки слева (pattern, игры</text>
+<text x="960" y="924" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >   каталога как готовые рецепты, темы джемов).</text>
+<text x="960" y="944" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >4. Щелчок по карточке — что она вызывает и с чем</text>
+<text x="960" y="964" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >   ссорится (бывшая «прогулка» по карте).</text>
+<text x="960" y="984" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >5. ⚡ Generate → строится → экран сам переходит</text>
+<text x="960" y="1004" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >   на Stand: играешь, тестируешь, говоришь с ассистентом.</text>
+<text x="960" y="1024" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >6. Вкладка «Map» исчезает: её части — в библиотеке</text>
+<text x="960" y="1044" font-size="12.5" fill="#333" font-weight="400" text-anchor="start" >   и на самом рецепте.</text>
+<text x="30" y="1222" font-size="11" fill="#999" font-weight="400" text-anchor="start" >Рецепт — так звалась «Recipe card» в первом комбинаторе (12.10); потом «скелет игры», «комбинация». Вкладки: Constructor · Stand · Versions.</text>
+</svg>

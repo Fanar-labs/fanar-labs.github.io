@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<title>Плитка 440×280 — коротко (08.10)</title>
+<style>
+  /* plitka-korotko (08.10, автор: «small promo тоже надо поменять — там куча текста; в ExportGPT написано Export ChatGPT — всё»).
+     Канон 3.1 (knowledge-base/module-3/3.1-graphics-cws.md:17–33): контрастный фон, тематический значок по центру, подпись — суть в двух-трёх
+     словах («не должно быть много слов: поставит не носитель языка»). Значок — лист с пропуском (зелёная пустая строка), не логотип: у ExportGPT
+     на плитке тоже значок действия (стрелка загрузки), а не знак. ?t=name — «Fill in the Blank» · ?t=gap — «Gap-fill worksheets»;
+     ?bg=blue — нынешний синий · ?bg=warm — терракота «спокойного класса». Снять: PORT=8811 bash snyat.sh "plitka-korotko.html?t=name&bg=blue" <файл> 440 280 */
+  :root{ --green:#76d662 }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{width:440px;height:280px;overflow:hidden;position:relative;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:#fff}
+  body.blue{background:linear-gradient(135deg,#3a7aa0 0%,#1d4a63 100%)}
+  body.warm{background:linear-gradient(135deg,#d9825c 0%,#a4573a 100%)}
+  body:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 70% at 20% 15%,rgba(255,255,255,.16),transparent 60%)}
+  .t{position:absolute;left:30px;top:50%;transform:translateY(-50%);font-size:46px;line-height:1.02;font-weight:800;letter-spacing:-.02em}
+  .ic{position:absolute;right:30px;top:50%;transform:translateY(-50%)}
+</style>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), T = q.get('t') || 'name', BG = q.get('bg') || 'blue';
+  document.body.className = BG;
+  var TXT = { name: 'Fill in<br>the Blank', gap: 'Gap-fill<br>worksheets' }[T];
+  document.body.insertAdjacentHTML('beforeend', '<div class="t"' + (T === 'gap' ? ' style="font-size:40px;left:26px"' : '') + '>' + TXT + '</div>');   // «worksheets» длиннее — мельче, чтобы не наезжать на значок
+  // значок: лист с загнутым углом, строки текста, в средней строке — пустой пропуск (зелёная линия и рамка)
+  var ink = '#fff', g = '#76d662';
+  document.body.insertAdjacentHTML('beforeend', '<svg class="ic"' + (T === 'gap' ? ' style="right:22px"' : '') + ' width="' + (T === 'gap' ? 128 : 150) + '" height="' + (T === 'gap' ? 150 : 176) + '" viewBox="0 0 150 176" fill="none">' +
+    '<path d="M14 8h86l36 36v116a8 8 0 0 1-8 8H14a8 8 0 0 1-8-8V16a8 8 0 0 1 8-8z" stroke="' + ink + '" stroke-width="9" stroke-linejoin="round"/>' +
+    '<path d="M100 8v28a8 8 0 0 0 8 8h28" stroke="' + ink + '" stroke-width="9" stroke-linejoin="round"/>' +
+    '<path d="M30 62h56M30 88h18M100 88h14M30 114h84M30 140h60" stroke="' + ink + '" stroke-width="9" stroke-linecap="round" opacity=".9"/>' +
+    '<rect x="54" y="74" width="40" height="28" rx="6" fill="' + g + '"/>' +
+    '</svg>');
+  window.__t = function () {}; window.__dur = 1; window.__ready = true;
+})();
+</script>
+</body>
+</html>

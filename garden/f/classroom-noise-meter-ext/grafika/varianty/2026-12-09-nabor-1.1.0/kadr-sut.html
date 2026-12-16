@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- kadr-sut — суть шумомера: тихо и шумно, вариант А автора 2.12 — крупный план двух котят (настоящий рисунок, увеличен; канон 3.1
+     разрешает увеличить элемент интерфейса), под ним маленькая вся сцена со шкалой и рамкой «вот откуда».
+     Предыдущий шаг (вся сцена, рамки и метки) — varianty/2026-12-02-sut-vsya-scena/.
+     Сырые кадры: syroe/5-{tiho,shumno}-kotyata.png (1740×750) и syroe/5-{tiho,shumno}-ves-ekran.png (1800×1800). 1280×800 -->
+<html><head><meta name="robots" content="noindex"><meta charset="utf-8"><link rel="stylesheet" href="obshchee.css">
+<style>
+  body{width:1280px;height:800px;position:relative}
+  .cap{position:absolute;left:0;right:0;top:34px;text-align:center;font-size:50px}
+  .half{position:absolute;top:156px;width:580px;height:472px;border-radius:20px;background:#f2f7f4;box-sizing:border-box;overflow:visible}
+  .l{left:45px}.r{left:655px}
+  .tag{position:absolute;top:-24px;left:50%;transform:translateX(-50%);padding:8px 26px;border-radius:99px;font-size:28px;font-weight:800;color:#fff;white-space:nowrap}
+  .l .tag{background:var(--ok)}.r .tag{background:var(--d)}
+  .box{position:absolute;overflow:hidden}
+  /* крупно: исходник 1740×750, без обрывков звёзд сверху (y 60…750) — в 0,32 */
+  .zoom{left:12px;top:40px;width:556px;height:221px}.zoom img{position:absolute;width:557px;height:240px;left:0;top:-19px}
+  /* вся сцена: исходник x 240…1800, y 365…1300 — в 0,1795 */
+  .mini{left:150px;top:288px;width:280px;height:168px;border-radius:8px;box-shadow:0 0 0 1px rgba(15,56,45,.15)}
+  .mini img{position:absolute;width:323px;height:323px;left:-43px;top:-66px}
+  .mark{position:absolute;left:160px;top:373px;width:104px;height:46px;border:3px solid;border-radius:8px}
+  .l .mark{border-color:var(--ok)}.r .mark{border-color:var(--d)}
+  .lab{position:absolute;top:664px;width:580px;text-align:center;font-size:34px;font-weight:700}
+  .lab{font-family:'Bricolage Grotesque',system-ui,sans-serif}.lab.l{color:var(--ok)}.lab.r{color:var(--d)}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+  <div class="cap">A quiet class <em>keeps the kittens asleep</em></div>
+  <div class="half l shot"><div class="tag">Quiet</div>
+    <div class="box zoom"><img src="syroe/5-tiho-kotyata.png"></div>
+    <div class="box mini"><img src="syroe/5-tiho-ves-ekran.png"></div><div class="mark"></div></div>
+  <div class="half r shot"><div class="tag">Too loud</div>
+    <div class="box zoom"><img src="syroe/5-shumno-kotyata.png"></div>
+    <div class="box mini"><img src="syroe/5-shumno-ves-ekran.png"></div><div class="mark"></div></div>
+  <div class="lab l">The kittens sleep, stars come</div>
+  <div class="lab r">The kittens wake up</div>
+</body></html>

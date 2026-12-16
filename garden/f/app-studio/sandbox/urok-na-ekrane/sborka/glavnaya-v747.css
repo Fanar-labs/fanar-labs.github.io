@@ -1,0 +1,31 @@
+/* v7.47 — the facts as flip cards: the finding and its scheme in front, the study on the back (author 03.12: «перевернуть эту карточку») */
+.hon43-facts li.fl47{background:none;box-shadow:none;padding:0;perspective:1200px;display:block}
+.fl47-in{display:grid;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d}
+.fl47.flip .fl47-in{transform:rotateY(180deg)}
+.fl47-f,.fl47-b{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--panel);border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:14px 16px;display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:14.5px;line-height:1.45}
+.fl47-b{transform:rotateY(180deg);background:#fffdf7}
+.fl47-b p{margin:0;color:var(--ink,#16201c)}
+.fl47-dl{display:grid;grid-template-columns:auto 1fr;gap:5px 10px;margin:0}
+.fl47-dl dt{font:700 12px/1.45 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#9a4a1c;padding-top:1px}
+.fl47-dl dd{margin:0;color:var(--ink,#16201c)}
+.fl47-b b{font-weight:800}
+.fl47-say{color:var(--ink,#16201c);font-weight:600}
+.fl47-go{align-self:flex-end;margin-top:auto;font:600 13px/1.2 Inter,system-ui,sans-serif;color:#9a4a1c;background:none;border:0;border-bottom:1.5px dashed rgba(154,74,28,.45);padding:2px 0;cursor:pointer}
+.fl47-go:hover{color:#16201c;border-color:#16201c}
+.fl47-src{font-size:13.5px}
+.w47-split{display:flex;gap:0;height:30px;transition:gap .5s}
+.w47-split i{flex:1;background:#d9692c;display:flex;align-items:center;justify-content:center;font:700 12.5px/1 Inter,system-ui,sans-serif;font-style:normal;color:#fff;transition:background .4s,border-radius .4s}
+.w47-split i:first-child{border-radius:7px 0 0 7px}.w47-split i:last-child{border-radius:0 7px 7px 0}
+.w47-split i b{opacity:0;transition:opacity .3s}
+.w47-split.cut{gap:8px}
+.w47-split.cut i{background:#1f7a4d;border-radius:7px}
+.w47-split.cut i b{opacity:1}
+.w47-split{position:relative}.w47-split::after{content:"30 min";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 12.5px/1 Inter,system-ui,sans-serif;color:#fff;transition:opacity .3s}.w47-split.cut::after{opacity:0}
+.w47-chain{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.w47-chain li{position:relative;display:block;box-shadow:none;gap:0;width:fit-content;background:#efe9dd;color:var(--ink,#16201c);border-radius:8px;padding:5px 9px;font:600 13px/1.2 Inter,system-ui,sans-serif;opacity:.45;transition:opacity .35s,background .35s,color .35s}
+.w47-chain li:nth-child(2){margin-left:22px}.w47-chain li:nth-child(3){margin-left:44px}.w47-chain li:nth-child(4){margin-left:66px}
+.w47-chain li+li::before{content:"↳";position:absolute;left:-17px;top:50%;transform:translateY(-55%);color:#9a8f7c;font-weight:700}
+.w47-chain li.y{opacity:1}
+.w47-chain li.y:last-child{background:#1f7a4d;color:#fff}
+@media (min-width:1000px){.hon43-facts:has(.fl47){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion: reduce){.fl47-in,.w47-split,.w47-split i,.w47-split i b,.w47-chain li{transition:none}}

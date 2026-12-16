@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta name="robots" content="noindex"><meta charset="utf-8"><title>From Warcraft v2</title>
+<style>
+html,body{margin:0;background:#16181a;color:#ddd;font:13px sans-serif}
+#wrap{width:700px;height:500px;position:relative;overflow:hidden}
+canvas{display:block;width:700px;height:500px}
+#snd{position:absolute;right:6px;bottom:6px;font:11px sans-serif;background:#333;color:#ccc;border:1px solid #555;padding:2px 6px;cursor:pointer}
+</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
+<div id="wrap"><canvas id="c" width="700" height="500"></canvas><button id="snd">sound: off</button></div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const W=700,H=500,WALLX=350,SEC=180;
+// two gaps in the wall (v2); gap B can be closed by a switch
+const GAPS=[{y0:100,y1:170,cy:135,on:true,name:'A'},{y0:330,y1:400,cy:365,on:true,name:'B'}];
+const HALL={x:50,y:250,w:56,h:70}, BAR={x:150,y:226,w:56,h:46};
+const MINES=[{x:560,y:135,r:70,owner:'none',on:true},{x:560,y:365,r:70,owner:'none',on:true}];
+const P={spawnEvery:14,cost:50,mineIncome:4,trainTime:4,gruntHp:50};
+const SW={wall:true,gap2:true,mine2:true,widgets:true,props:true};
+let S;
+const props=[];
+(function(){let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+const free=y=>GAPS.every(q=>y<q.y0-12||y>q.y1+12);
+for(let i=0;i<30;i++){const y=r()*H;if(free(y))props.push({x:325+r()*50,y,k:r()<.7?'tree':'stump'});}
+for(let i=0;i<12;i++)props.push({x:420+r()*250,y:r()<.5?10+r()*50:440+r()*50,k:r()<.6?'tree':'bones'});
+for(let i=0;i<5;i++)props.push({x:20+r()*300,y:r()<.5?10+r()*50:440+r()*50,k:'tree'});
+for(let i=0;i<3;i++)props.push({x:430+r()*200,y:235+r()*30,k:'bones'});})();
+
+function activeGaps(){return GAPS.filter(q=>q.on)}
+function reset(){
+ S={t:0,gold:150,hall:200,units:[],foes:[],queue:[],qprog:0,sel:new Set(),fx:[],msg:'',msgT:0,
+  nextWave:6,wave:0,over:null,lost:0,spent:0,killed:0,cross:[0,0],drag:null,mouse:{x:0,y:0},last:performance.now()};
+ for(const m of MINES)m.owner='none';
+ window.IGRUSHKA.poslednyaya=null;
+}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+function say(m){S.msg=m;S.msgT=1.6}
+function ripple(x,y,col){S.fx.push({x,y,col,t:0})}
+let ac=null,sndOn=false;
+function blip(f,d){if(!sndOn)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.frequency.value=f;v.gain.value=.05;o.connect(v);v.connect(ac.destination);o.start();v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+document.getElementById('snd').onclick=e=>{sndOn=!sndOn;e.target.textContent='sound: '+(sndOn?'on':'off');if(!sndOn&&ac){ac.close();ac=null}};
+addEventListener('pagehide',()=>{if(ac){ac.close();ac=null}});
+
+function inWall(x,y){return SW.wall&&x>WALLX-16&&x<WALLX+16&&activeGaps().every(q=>y<q.y0||y>q.y1)}
+// the gap with the shortest trip from a point to a target on the other side
+function pickGap(from,tx,ty){
+ let b=null,bd=1e9;
+ for(const q of activeGaps()){const d=Math.hypot(from.x-WALLX,from.y-q.cy)+Math.hypot(tx-WALLX,ty-q.cy);if(d<bd){bd=d;b=q}}
+ return b;
+}
+// next point to walk to, going through the nearest useful gap if a wall is between
+function route(u,tx,ty){
+ if(!SW.wall)return{x:tx,y:ty};
+ const a=u.x<WALLX,b=tx<WALLX;
+ if(a===b)return{x:tx,y:ty};
+ const q=pickGap(u,tx,ty);
+ if(Math.abs(u.y-q.cy)>12&&Math.abs(u.x-WALLX)>=16)return{x:WALLX+(a?-22:22),y:q.cy};
+ return{x:WALLX+(a?24:-24),y:q.cy};
+}
+function walk(u,tx,ty,dt){
+ const r=route(u,tx,ty);const d=Math.hypot(r.x-u.x,r.y-u.y);
+ if(d>1){const s=Math.min(u.sp*dt,d);u.x+=(r.x-u.x)/d*s;u.y+=(r.y-u.y)/d*s}
+ if(inWall(u.x,u.y)){u.x=u.x<WALLX?WALLX-16:WALLX+16}
+ u.x=Math.max(8,Math.min(W-8,u.x));u.y=Math.max(8,Math.min(H-8,u.y));
+}
+function nearest(from,list,range){let b=null,bd=range;for(const o of list){const d=dist(from,o);if(d<bd){bd=d;b=o}}return b}
+const hallPt=()=>({x:HALL.x+HALL.w/2+30,y:HALL.y});
+
+function train(){
+ if(S.queue.length>=5){say('Queue full (5)');blip(160,.1);return}
+ if(S.gold<P.cost){say('Need '+P.cost+' gold');blip(160,.1);return}
+ S.gold-=P.cost;S.spent+=P.cost;S.queue.push(1);blip(520,.08);S.flash=.15;
+}
+function spawnWave(){
+ const n=2+Math.floor(S.wave*0.7);S.wave++;
+ for(let i=0;i<n;i++)S.foes.push({x:W-15-Math.random()*20,y:80+Math.random()*340,hp:P.gruntHp,mx:P.gruntHp,sp:42,cd:0});
+ S.nextWave=S.t+P.spawnEvery;
+}
+
+function update(dt){
+ if(S.over)return;
+ S.t+=dt;S.msgT-=dt;
+ if(S.flash)S.flash-=dt;
+ S.gold+=dt*1;
+ // territory: each mine changes owner when the other side stands there alone
+ for(const m of MINES){
+  if(!m.on){m.owner='none';continue}
+  let pn=0,en=0;for(const u of S.units)if(dist(u,m)<m.r)pn++;for(const e of S.foes)if(dist(e,m)<m.r)en++;
+  if(pn>0&&en===0)m.owner='you';else if(en>0&&pn===0)m.owner='enemy';
+  if(m.owner==='you')S.gold+=dt*P.mineIncome;
+ }
+ // training
+ if(S.queue.length){S.qprog+=dt;if(S.qprog>=P.trainTime){S.qprog=0;S.queue.shift();
+  const u={x:BAR.x+BAR.w/2+10,y:BAR.y+BAR.h+14,hp:60,mx:60,sp:75,cd:0,dest:{x:300,y:250},ax:300,ay:250};S.units.push(u);ripple(u.x,u.y,'#7cf');blip(660,.08)}}
+ if(S.t>=S.nextWave)spawnWave();
+ // footmen
+ for(const u of S.units){
+  u.cd-=dt;
+  const e=nearest(u,S.foes,24);
+  if(u.dest){walk(u,u.dest.x,u.dest.y,dt);if(dist(u,u.dest)<5){u.ax=u.dest.x;u.ay=u.dest.y;u.dest=null}}
+  else if(e){if(u.cd<=0){e.hp-=9;u.cd=.8;S.fx.push({x:e.x,y:e.y,col:'#fc6',t:0,hit:1});blip(300,.04)}}
+  else{const c=nearest({x:u.x,y:u.y},S.foes,60);if(c&&dist(c,{x:u.ax,y:u.ay})<90)walk(u,c.x,c.y,dt);else if(Math.hypot(u.ax-u.x,u.ay-u.y)>6)walk(u,u.ax,u.ay,dt)}
+ }
+ // grunts
+ for(const e of S.foes){
+  e.cd-=dt;
+  const t=nearest(e,S.units,22);
+  if(t){if(e.cd<=0){t.hp-=7;e.cd=.9;S.fx.push({x:t.x,y:t.y,col:'#f66',t:0,hit:1})}continue}
+  const hd=Math.hypot(e.x-(HALL.x+HALL.w/2),e.y-HALL.y);
+  if(hd<48){if(e.cd<=0){S.hall-=7;e.cd=.9;S.fx.push({x:HALL.x+HALL.w/2,y:HALL.y,col:'#f66',t:0,hit:1})}continue}
+  const px=e.x;
+  const c=nearest(e,S.units,45);
+  const hp=hallPt();
+  if(c)walk(e,c.x,c.y,dt);else walk(e,hp.x,hp.y,dt);
+  if(SW.wall&&px>=WALLX&&e.x<WALLX){let bi=0,bd=1e9;GAPS.forEach((q,i)=>{const d=Math.abs(e.y-q.cy);if(d<bd){bd=d;bi=i}});S.cross[bi]++}
+ }
+ // push apart
+ const all=S.units.concat(S.foes);
+ for(let i=0;i<all.length;i++)for(let j=i+1;j<all.length;j++){const a=all[i],b=all[j],d=dist(a,b);if(d<14&&d>.01){const p=(14-d)/2;a.x+=(a.x-b.x)/d*p;a.y+=(a.y-b.y)/d*p;b.x-=(a.x-b.x)/d*p;b.y-=(a.y-b.y)/d*p}}
+ const nu=S.units.length;
+ S.units=S.units.filter(u=>u.hp>0);S.lost+=nu-S.units.length;
+ const nf=S.foes.length;S.foes=S.foes.filter(e=>e.hp>0);S.killed+=nf-S.foes.length;
+ for(const u of [...S.sel])if(!S.units.includes(u))S.sel.delete(u);
+ for(const f of S.fx)f.t+=dt;S.fx=S.fx.filter(f=>f.t<(f.hit?.2:.5));
+ if(S.hall<=0){S.hall=0;end('lost')}else if(S.t>=SEC)end('won');
+}
+function end(r){S.over=r;window.IGRUSHKA.poslednyaya={ishod:r,vremya:Math.round(S.t),wave:S.wave,footmenLost:S.lost,gruntsKilled:S.killed,goldSpent:S.spent,hallHp:Math.max(0,Math.round(S.hall)),gruntsThroughGapA:S.cross[0],gruntsThroughGapB:S.cross[1]}}
+
+// ---------- input ----------
+function pos(e){const r=cv.getBoundingClientRect();return{x:(e.clientX-r.left)*cv.width/r.width,y:(e.clientY-r.top)*cv.height/r.height}}
+const inBar=p=>p.x>BAR.x&&p.x<BAR.x+BAR.w&&p.y>BAR.y&&p.y<BAR.y+BAR.h;
+const unitAt=p=>nearest(p,S.units,12);
+cv.addEventListener('mousedown',e=>{const p=pos(e);S.drag={x:p.x,y:p.y,moved:false}});
+cv.addEventListener('mousemove',e=>{const p=pos(e);S.mouse=p;if(S.drag&&Math.hypot(p.x-S.drag.x,p.y-S.drag.y)>6)S.drag.moved=true});
+cv.addEventListener('mouseup',e=>{
+ const p=pos(e);const d=S.drag;S.drag=null;if(!d||S.over)return;
+ if(d.moved){const x0=Math.min(d.x,p.x),x1=Math.max(d.x,p.x),y0=Math.min(d.y,p.y),y1=Math.max(d.y,p.y);
+  S.sel=new Set(S.units.filter(u=>u.x>=x0&&u.x<=x1&&u.y>=y0&&u.y<=y1));ripple(p.x,p.y,'#8f8');blip(440,.05);if(!S.sel.size)say('No footmen in the box');return}
+ if(inBar(p)){train();ripple(p.x,p.y,'#fd6');return}
+ const u=unitAt(p);
+ if(u){S.sel=new Set([u]);ripple(u.x,u.y,'#8f8');blip(440,.05);return}
+ if(!S.sel.size){say('Select footmen first (click or drag a box)');ripple(p.x,p.y,'#888');blip(160,.08);return}
+ if(inWall(p.x,p.y)||p.x<4){say('Cannot go there');ripple(p.x,p.y,'#f66');blip(160,.08);return}
+ let i=0;const n=S.sel.size;
+ for(const s of S.sel){const a=i++/n*Math.PI*2;const rr=n>1?10+n*2:0;s.dest={x:p.x+Math.cos(a)*rr,y:p.y+Math.sin(a)*rr}}
+ ripple(p.x,p.y,'#7cf');blip(380,.05);
+});
+addEventListener('keydown',e=>{
+ if(e.code==='Space'){e.preventDefault();S.sel=new Set(S.units);blip(440,.05)}
+ if(e.key==='r'||e.key==='R')reset();
+ if(e.key==='t'||e.key==='T')train();
+});
+
+// ---------- drawing ----------
+function hoverKind(){
+ if(S.over)return 'default';const p=S.mouse;
+ if(inBar(p)||unitAt(p))return 'pointer';
+ if(S.sel.size&&!inWall(p.x,p.y))return 'crosshair';
+ return 'default';
+}
+function bar(x,y,w,f,col){g.fillStyle='#000';g.fillRect(x-w/2,y,w,4);g.fillStyle=col;g.fillRect(x-w/2,y,w*Math.max(0,f),4)}
+function label(t,x,y){g.font='11px sans-serif';g.textAlign='center';const w=g.measureText(t).width+8;g.fillStyle='rgba(0,0,0,.7)';g.fillRect(x-w/2,y-11,w,15);g.fillStyle='#fff';g.fillText(t,x,y)}
+function draw(){
+ g.fillStyle='#2d3b2a';g.fillRect(0,0,W,H);
+ g.fillStyle='#34452f';g.fillRect(0,0,WALLX,H);
+ // territory tint
+ for(const m of MINES){if(!m.on)continue;
+  g.fillStyle=m.owner==='you'?'rgba(80,140,255,.22)':m.owner==='enemy'?'rgba(255,70,70,.22)':'rgba(200,200,200,.10)';
+  g.beginPath();g.arc(m.x,m.y,m.r,0,7);g.fill();
+  g.strokeStyle=m.owner==='you'?'#58f':m.owner==='enemy'?'#f55':'#999';g.setLineDash([6,5]);g.beginPath();g.arc(m.x,m.y,m.r,0,7);g.stroke();g.setLineDash([])}
+ // wall with its gaps
+ if(SW.wall){g.fillStyle='#555';let y=0;for(const q of activeGaps()){g.fillRect(WALLX-16,y,32,q.y0-y);y=q.y1}g.fillRect(WALLX-16,y,32,H-y)}
+ // props
+ if(SW.props)for(const p of props){
+  if(SW.wall===false&&p.x>325&&p.x<375)continue;
+  if(p.k==='tree'){g.fillStyle='#4a3524';g.fillRect(p.x-1.5,p.y,3,7);g.fillStyle='#1d4a22';g.beginPath();g.arc(p.x,p.y-2,7,0,7);g.fill()}
+  else if(p.k==='stump'){g.fillStyle='#5a4630';g.fillRect(p.x-4,p.y,8,5)}
+  else{g.strokeStyle='#bbb';g.lineWidth=2;g.beginPath();g.moveTo(p.x-5,p.y);g.lineTo(p.x+5,p.y+3);g.moveTo(p.x-3,p.y+4);g.lineTo(p.x+4,p.y-2);g.stroke();g.lineWidth=1}}
+ // mines
+ for(const m of MINES){if(!m.on)continue;g.fillStyle='#c9a23a';g.beginPath();g.moveTo(m.x-16,m.y+12);g.lineTo(m.x,m.y-14);g.lineTo(m.x+16,m.y+12);g.fill()}
+ // hall
+ g.fillStyle='#4a6fb5';g.fillRect(HALL.x,HALL.y-HALL.h/2,HALL.w,HALL.h);g.fillStyle='#fff';g.font='10px sans-serif';g.textAlign='center';g.fillText('HALL',HALL.x+HALL.w/2,HALL.y+3);
+ bar(HALL.x+HALL.w/2,HALL.y-HALL.h/2-8,HALL.w,S.hall/200,'#6c6');
+ // barracks
+ g.fillStyle=S.flash>0?'#e8c86a':'#8a6a3a';g.fillRect(BAR.x,BAR.y,BAR.w,BAR.h);g.fillStyle='#fff';g.font='10px sans-serif';g.textAlign='center';g.fillText('BARRACKS',BAR.x+BAR.w/2,BAR.y+BAR.h/2+3);
+ if(S.queue.length)bar(BAR.x+BAR.w/2,BAR.y-8,BAR.w,S.qprog/P.trainTime,'#fc4');
+ // units
+ for(const u of S.units){
+  if(S.sel.has(u)){g.strokeStyle='#8f8';g.lineWidth=2;g.beginPath();g.arc(u.x,u.y,10,0,7);g.stroke();g.lineWidth=1}
+  g.fillStyle='#6aa0ff';g.fillRect(u.x-6,u.y-6,12,12);if(u.hp<u.mx)bar(u.x,u.y-12,14,u.hp/u.mx,'#6c6')}
+ for(const e of S.foes){g.fillStyle='#c0443a';g.beginPath();g.arc(e.x,e.y,7,0,7);g.fill();if(e.hp<e.mx)bar(e.x,e.y-13,14,e.hp/e.mx,'#e55')}
+ // fx
+ for(const f of S.fx){if(f.hit){g.fillStyle=f.col;g.beginPath();g.arc(f.x,f.y,5,0,7);g.fill()}else{g.strokeStyle=f.col;g.globalAlpha=1-f.t*2;g.beginPath();g.arc(f.x,f.y,4+f.t*40,0,7);g.stroke();g.globalAlpha=1}}
+ // geospatial widgets: placed at the thing, say something to decide with
+ if(SW.widgets){
+  const left=Math.max(0,S.nextWave-S.t),n=2+Math.floor(S.wave*0.7);
+  label('wave '+(S.wave+1)+' in '+Math.ceil(left)+'s · '+n+' grunts',WALLX,250);
+  for(const m of MINES)if(m.on)label(m.owner==='you'?'mine yours: +'+P.mineIncome+'/s':m.owner==='enemy'?'mine lost: send footmen':'mine free: +'+P.mineIncome+'/s if held',m.x,m.y-m.r-6);
+  label(S.queue.length?'training '+S.queue.length+' · click +1 ('+P.cost+'g)':'click: footman '+P.cost+'g',BAR.x+BAR.w/2,BAR.y+BAR.h+16);
+  if(SW.wall)for(const q of activeGaps()){
+   const here=S.units.filter(u=>Math.abs(u.x-WALLX)<45&&Math.abs(u.y-q.cy)<60).length;
+   const inc=S.foes.filter(e=>e.x>WALLX&&pickGap(e,HALL.x,HALL.y)===q).length;
+   label('gap '+q.name+': '+here+' footmen · '+inc+' grunts heading here',WALLX,q.name==='A'?q.y0-10:q.y1+22)}
+ }
+ // box drag
+ if(S.drag&&S.drag.moved){g.strokeStyle='#8f8';g.strokeRect(S.drag.x,S.drag.y,S.mouse.x-S.drag.x,S.mouse.y-S.drag.y)}
+ // hud
+ g.fillStyle='rgba(0,0,0,.65)';g.fillRect(0,0,W,34);g.fillStyle='#fff';g.font='12px sans-serif';g.textAlign='left';
+ g.fillText('Click barracks: train · click/drag footmen: select · click ground: move · Space: all · T: train · R: restart',8,13);
+ g.fillStyle='#fd6';g.fillText('Gold '+Math.floor(S.gold),8,28);g.fillStyle='#fff';
+ g.fillText('Hall '+Math.ceil(S.hall)+'/200',90,28);g.fillText('Survive: '+Math.max(0,Math.ceil(SEC-S.t))+'s',180,28);
+ g.fillText('Footmen '+S.units.length,270,28);
+ if(S.msgT>0){g.fillStyle='#f96';g.fillText(S.msg,350,28)}
+ if(S.over){g.fillStyle='rgba(0,0,0,.7)';g.fillRect(0,0,W,H);g.fillStyle='#fff';g.font='28px sans-serif';g.textAlign='center';
+  g.fillText(S.over==='won'?'The hall held!':'The hall fell',W/2,220);g.font='14px sans-serif';
+  g.fillText('Time '+Math.round(S.t)+'s · waves '+S.wave+' · grunts killed '+S.killed+' · footmen lost '+S.lost,W/2,255);g.fillText('Press R to play again',W/2,285)}
+ cv.style.cursor=hoverKind();
+}
+function loop(now){const dt=Math.min(.05,(now-S.last)/1000);S.last=now;update(dt);draw();requestAnimationFrame(loop)}
+
+window.IGRUSHKA={
+ ruchki:[
+  {id:'spawn',nazv:'seconds between waves',min:6,max:30,shag:1,znach:14},
+  {id:'cost',nazv:'footman cost (gold)',min:20,max:100,shag:5,znach:50},
+  {id:'income',nazv:'mine income per second (each mine)',min:0,max:10,shag:0.5,znach:4},
+  {id:'train',nazv:'footman training time (s)',min:1,max:10,shag:0.5,znach:4},
+  {id:'gruntHp',nazv:'grunt health',min:20,max:120,shag:5,znach:50}],
+ vyklyuchateli:[
+  {id:'wall',nazv:'the Wall — grunts must use the gaps',kirpich:'Choke Points',vkl:true},
+  {id:'gap2',nazv:'the second gap (B) — waves can split',kirpich:'Choke Points',vkl:true},
+  {id:'mine2',nazv:'the second mine — more ground to hold',kirpich:'Territories',vkl:true},
+  {id:'widgets',nazv:'labels on the map (wave, mines, gaps)',kirpich:'Geospatial Game Widgets',vkl:true},
+  {id:'props',nazv:'trees, stumps and bones',kirpich:'Props',vkl:true}],
+ upravlenie:[
+  {mysh:'click',chto:'barracks: train a footman'},
+  {mysh:'click',chto:'footman: select · ground: send selected'},
+  {mysh:'drag',chto:'box-select several footmen'},
+  {klavishi:['Space'],chto:'select all footmen'},
+  {klavishi:['T'],chto:'train a footman'},
+  {klavishi:['R'],chto:'restart'}],
+ cel:'Keep the hall alive for 180 seconds; hold the gaps, or push out to the mines for gold.',
+ vvodnaya:'You command a small garrison behind a wall with two gaps; grunt waves come from the right.',
+ ustanovit(id,v){const m={spawn:'spawnEvery',cost:'cost',income:'mineIncome',train:'trainTime',gruntHp:'gruntHp'};P[m[id]]=v;
+  if(id==='gruntHp')for(const e of S.foes){e.hp=Math.min(e.hp,v);e.mx=v}},
+ pereklyuchit(id,v){
+  if(id==='gap2')GAPS[1].on=v;else if(id==='mine2')MINES[1].on=v;else SW[id]=v;
+  if(id==='wall'||id==='gap2')for(const u of S.units.concat(S.foes))if(inWall(u.x,u.y))u.x=WALLX+20;
+  if(id==='wall'&&!v)for(const u of S.units.concat(S.foes))if(inWall(u.x,u.y))u.x=WALLX+20},
+ sbros(){reset()},
+ poslednyaya:null};
+reset();requestAnimationFrame(loop);
+</script></body></html>
