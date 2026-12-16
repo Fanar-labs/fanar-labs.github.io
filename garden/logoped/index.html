@@ -192,7 +192,7 @@ html[data-publ="1"] body{background:var(--paper)}
 
 <div class="site"><div class="wrap">
  <div class="k-top">
-  <a class="nazad" id="nazad" href="../">← Map of the projects</a>
+  <a class="nazad" id="nazad" href="/">← Map of the projects</a>
   <h1 class="plashka" id="plashka">Speech-therapy worksheet generator</h1>
   <a class="k-art" id="k-art" href="artifacts/" hidden></a>
   <div class="rezhim" role="group" aria-label="Что показать"><button data-rezhim="graf" aria-pressed="true">Граф вещей</button><button data-rezhim="art" aria-pressed="false">Артефакты <span id="n-art"></span></button></div>
@@ -570,7 +570,7 @@ $('fon').onclick=()=>{if(vybor){vybor=null;risuj();panel()}};
 document.addEventListener('keydown',e=>{if(e.key=='Escape'){if(!$('chit').hidden)$('chit').hidden=true;else if(vybor){vybor=null;risuj();panel()}}});
 const Q=new URLSearchParams(location.search),PID=PUBL?document.documentElement.dataset.dom:Q.get('p')||'lab';
  
-if(PUBL){$('nazad').href='../';$('nazad').textContent='← Map of the projects';$('drugoj-t').textContent='Other project:';
+if(PUBL){$('nazad').href='/';$('nazad').textContent='← Map of the projects';$('drugoj-t').textContent='Other project:';
  $('graf').setAttribute('aria-label','Map of the project: things by section, lines are links between them');$('igry').setAttribute('aria-label','Filter by section');
  fetch('../data/sklady.json',{cache:'no-store'}).then(r=>r.json()).then(s=>{const im=s.imena||{};
   $('drugoj').replaceChildren(...s.doma.map(m=>{const o=h('option','',im[m]||m);o.value=m;o.selected=m==PID;return o}))}).catch(()=>{$('drugoj').closest('label').hidden=true});
