@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-publ="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-publ="1"><head><meta charset="utf-8"><script>if(/\/garden\/(index\.html)?$/.test(location.pathname))location.replace('/'+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1">
 <base href="garden/">
 <title>The Fanar Labs Digital Garden</title>
 <meta name="description" content="My digital garden: a map of my software and game projects, built from the logs of my work, with the decisions behind each one and the work you can open.">
@@ -268,6 +268,8 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 #fc-window a{display:inline-block;color:#624316;text-underline-offset:3px;padding:7px 0;font:700 12px system-ui}
 #fc-window :focus-visible,.fc-window-button:focus-visible{outline:3px solid #853712;outline-offset:2px}
 </style><style>
+.k-grid>.gid{grid-column:1/-1}
+@container (max-width:1100px){.k-grid>.panel{order:1}}
 .gid{max-width:980px;margin:clamp(28px,5vw,56px) 0 0;font-size:clamp(15px,1.9vw,17px);line-height:1.55}
 .gid>p,.gid>ul{max-width:64ch}
 .gid h2{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.03em;margin:34px 0 12px}.gid p{margin:0 0 12px}
@@ -377,7 +379,8 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
    </div>
    <figcaption id="kl"><span><i class="kl-tolsh"></i>Thicker line: more often</span><span><i class="kl-tsvet"></i>Redder: more recent</span><span><i class="kl-dom"></i>House: project · size shows activity</span><span><i class="kl-les"></i><b class="grove-hint">Trees: older work</b></span></figcaption>
   </figure>
-  <section class="gid" style="grid-column:1/-1" aria-labelledby="gid-kak">
+  <aside class="panel" aria-live="polite"><div class="panel-in" id="panel"></div></aside>
+<section class="gid" style="grid-column:1/-1" aria-labelledby="gid-kak">
 <p class="aktual" id="aktual" aria-live="polite"></p>
 <h2 id="gid-kak">How to use the map</h2>
 <ol class="shagi">
@@ -439,7 +442,6 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 <li><a href="/dekonstrukcii/">Game deconstructions <small>RU</small></a> · analysis · 08.2026<span>Papers, Please and Beholder taken apart layer by layer.</span></li>
 </ul>
 </section>
-<aside class="panel" aria-live="polite"><div class="panel-in" id="panel"></div></aside>
  </div>
 
  <div class="mob">
