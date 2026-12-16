@@ -534,8 +534,6 @@ function proekt(m){
  const ul=h('ul','let');let net=0;
  for(const z of dd.letopis){ul.append(zapis(z));if(z.vid!='versiya'&&!z.href)net++}
  fr.append(ul);
- const esche=Math.max(0,(dd.vsego||0)-net);
- if(esche)fr.append(h('p','mute',`${FMT.format(esche)} more pages and diagrams in the project are not published.`));
  return fr;
 }
  
