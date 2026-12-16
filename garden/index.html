@@ -205,7 +205,7 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 .les.grove-ready .tree-mark{fill:#AFCAA4;stroke:#27472B;stroke-width:1.9}
 .les.grove-ready:is(:hover,:focus-visible) .tree-mark{fill:#DFEDBD;stroke:#27472B;stroke-width:3}
 .les:not(.grove-ready) .tree-hit{pointer-events:none}
-.grove-hint{color:#28492c;font-weight:800}
+.les.grove-ready .tree-hit{pointer-events:none}.les.grove-ready .tree-mark{stroke:#245838;stroke-width:3;fill:#98c886;cursor:pointer;pointer-events:visiblePainted}.les.grove-ready:focus-visible .tree-mark{stroke:#143c2b;stroke-width:5}.grove-actions{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 5px}.grove-actions a,.grove-actions button,#grove-close{min-height:44px;box-sizing:border-box;padding:8px 12px;font:700 14px/1.2 system-ui}.grove-actions a{display:inline-flex;align-items:center;color:#fff;background:#254d35;border-radius:5px;text-decoration:none}.grove [hidden]{display:none!important}.grove :focus-visible{outline:3px solid #24623a;outline-offset:3px}.grove-hint{color:#28492c;font-weight:800}
 .grove-btn{background:#E3ECD8;border:1.5px solid #365039;color:#233e27;min-height:42px;border-radius:4px;padding:6px 10px;margin:4px 0;text-align:left;font-weight:700}
 .grove-btn:hover{background:#D0E4C3}
 .grove{width:min(520px,calc(100% - 28px));max-height:85dvh;border:2px solid var(--ink);background:var(--paper);color:var(--ink);box-shadow:7px 7px 0 var(--ink);padding:18px;overscroll-behavior:contain}
@@ -222,7 +222,44 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 #grove-list a:hover strong{text-decoration:underline}
 #grove-list time{display:block;color:var(--mute);font-size:13px;margin-top:3px}
 </style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</head>
+<style>
+.garden-view-nav{display:flex;align-items:center;gap:4px;font:700 13px/1.2 system-ui}
+.garden-view-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:8px 11px;border-radius:6px;color:var(--ink);text-underline-offset:3px}
+.garden-view-nav a[aria-current=page]{background:#ece2cd;text-decoration:none}
+.garden-view-nav a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style><style>
+#grove .grove-head #grove-close{flex:none;font:600 13px/1.2 system-ui;white-space:nowrap;min-height:44px;padding:7px 9px}
+@media(max-width:355px){#grove .grove-head>div{min-width:0}#grove #grove-title{overflow-wrap:anywhere}}
+#grove-results{position:relative;margin-top:16px;padding:14px 13px 10px;border:1px solid #a5ba9b;border-radius:9px;background:#e8f0e1;color:#253b2b}
+#grove-list-title{font-size:16px;margin:0 0 9px;padding-right:130px;line-height:1.3}
+#grove-canopy{position:absolute;right:12px;top:8px;width:112px;height:26px;color:#72926c;pointer-events:none}
+#grove-canopy path{fill:#b9d2ae;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+#grove-list{display:grid;gap:6px}
+#grove-list a{padding:8px 9px;border:1px solid #bdcdb4;background:#f6f9f2;border-radius:6px;color:#23402c}
+#grove-list time{color:#445b46}
+@media(max-width:355px){#grove-canopy{width:72px}#grove-list-title{padding-right:80px}}
+</style><style>
+.fc-window-button{display:inline-flex;align-items:center;gap:5px;min-height:38px;border:1px solid #684629;border-radius:18px;color:#3f2b14;background:#f8e9bd;padding:6px 9px;font:700 12px/1.1 system-ui;cursor:pointer;white-space:nowrap}
+.fc-window-button[hidden],#fc-window[hidden],#fc-window-next[hidden]{display:none!important}
+.fc-window-button:hover,.fc-window-button[aria-expanded=true]{background:#f3d999}
+.fc-window-button svg{display:block;width:17px;height:17px;flex:none}
+#fc-map-window{position:absolute;z-index:2;min-height:34px}
+#fc-window{box-sizing:border-box;width:min(235px,100%);padding:6px;background:#fff5dd;box-shadow:0 3px 12px #41280f45;color:#302314;border:1px solid #93673b;border-radius:7px}
+.map>#fc-window{position:absolute;z-index:3}
+.mob #fc-window{margin:8px 0;width:min(290px,100%);box-shadow:none}
+.mob .fc-window-button{min-height:44px}
+#fc-window header{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:4px}
+#fc-window h2{margin:0;font:750 13px/1.2 system-ui;overflow-wrap:anywhere}
+#fc-window-close{min-height:32px;white-space:nowrap;border:0;background:transparent;color:#674522;cursor:pointer;padding:3px 6px;font:700 12px system-ui}
+#fc-window .fc-view{overflow:hidden;border:6px solid #91633c;border-bottom:8px solid #714721;border-radius:29px 29px 4px 4px;box-shadow:0 3px 0 #624221;background:#eee4c7}
+#fc-window img{display:block;width:100%;height:auto}
+#fc-window figure{margin:0;padding:0}
+#fc-window figcaption{border:0;padding:6px 0 2px;font:600 12px/1.25 system-ui;letter-spacing:normal;text-transform:none;color:#503a22}
+#fc-window .fc-window-actions{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap}
+#fc-window-next{min-height:34px;border:1px solid #755427;border-radius:4px;background:#f8e9bd;color:inherit;cursor:pointer;padding:5px 7px;font:700 12px system-ui}
+#fc-window a{display:inline-block;color:#624316;text-underline-offset:3px;padding:7px 0;font:700 12px system-ui}
+#fc-window :focus-visible,.fc-window-button:focus-visible{outline:3px solid #853712;outline-offset:2px}
+</style></head>
 <body>
 <div class="bench" hidden><span id="karta-gr" hidden></span><button id="zanovo" hidden></button><span id="sostav"></span><label id="prizrak-l"><input type="checkbox" id="prizrak"></label><span id="bylo-data"></span></div>
 
@@ -250,14 +287,20 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
    <svg id="karta" viewBox="0 0 1200 620" role="group" aria-label="Map of the projects: each house is a project, lines show how often work moved between two projects">
     <g id="sledy"></g><g id="tropy"></g><g id="les"></g><g id="doma"></g>
    </svg>
-   <button class="kak" id="kak" aria-expanded="false" aria-controls="ustr">? How to read</button>
+   <button id="fc-map-window" class="fc-window-button" type="button" aria-controls="fc-window" aria-expanded="false" aria-label="Look through the project window" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 17V9a7 7 0 0 1 14 0v8ZM10 3v14M3 10h14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>Window</button>
+   <section id="fc-window" aria-labelledby="fc-window-title" hidden>
+    <header><h2 id="fc-window-title" tabindex="-1">Through the FunClass window</h2><button id="fc-window-close" type="button">Close</button></header>
+    <figure><div class="fc-view"><img id="fc-window-image" width="720" height="560" alt="Dandy demonstrates shaking his right arm in Shake It Out."></div><figcaption id="fc-window-caption">Dandy shakes each arm and leg 8 times, then 4, 2 and 1. The class copies him and counts out loud.</figcaption></figure>
+    <div class="fc-window-actions"><button id="fc-window-next" type="button">Show left arm</button><a id="fc-window-link" href="https://funclass.games/brain-breaks/?b=shake-it-out">Open Shake It Out →</a></div>
+   </section>
+   <button class="kak"  id="kak" aria-expanded="false" aria-controls="ustr">? How to read</button>
    <div class="ustr" id="ustr" hidden role="dialog" aria-label="How the map works">
     <button class="zakr" id="zakr" aria-label="Close">×</button>
     <p class="sut">Each house is a project. Lines show how work moves between projects.</p>
     <dl id="ustr-dl"></dl>
     <p class="ist" id="ist"></p>
    </div>
-   <figcaption id="kl"><span><i class="kl-tolsh"></i>Thicker line: more often</span><span><i class="kl-tsvet"></i>Redder: more recent</span><span><i class="kl-dom"></i>Bigger house: more messages</span><span><i class="kl-les"></i><b class="grove-hint">Explore the trees for older work</b></span></figcaption>
+   <figcaption id="kl"><span><i class="kl-tolsh"></i>Thicker line: more often</span><span><i class="kl-tsvet"></i>Redder: more recent</span><span><i class="kl-dom"></i>House: project · size shows activity</span><span><i class="kl-les"></i><b class="grove-hint">Trees: older work</b></span></figcaption>
   </figure>
   <aside class="panel" aria-live="polite"><div class="panel-in" id="panel"></div></aside>
  </div>
@@ -269,10 +312,13 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 
  <p class="snimok" id="snimok"></p>
 </section>
+
 <dialog id="grove" class="grove" aria-labelledby="grove-title">
- <div class="grove-head"><div><p class="grove-kicker">Among the trees</p><h2 id="grove-title">Older work</h2></div><button id="grove-close" type="button" aria-label="Close older work" autofocus>×</button></div>
- <p id="grove-note"></p><ul id="grove-list"></ul>
- <button id="grove-more" class="grove-btn" type="button" hidden>Show more</button>
+ <div class="grove-head"><div><p class="grove-kicker">The grove</p><h2 id="grove-title" tabindex="-1">Older work</h2></div><button id="grove-close" type="button">Back to map</button></div>
+ <p id="grove-note"></p>
+ <div class="grove-actions"><a id="grove-enter" href="./">Enter project</a></div>
+ <section id="grove-results" aria-labelledby="grove-list-title"><svg id="grove-canopy" viewBox="0 0 112 26" aria-hidden="true" focusable="false"></svg><h3 id="grove-list-title" tabindex="-1">Published work</h3><ul id="grove-list"></ul>
+ <button id="grove-more" class="grove-btn" type="button" hidden>Show more</button></section>
 </dialog>
 
 </div>
@@ -442,7 +488,7 @@ function primenitKartu(){
  $('k-zag').textContent=k=='sad'?'Весь сад · видишь только ты':'Map of the projects';
  $('karta').setAttribute('aria-label',k=='sad'?'Весь сад: каждый дом — проект, линии — как часто работа переходила между ними':'Map of the projects: each house is a project, lines show how often work moved between two projects');
  $('kl').innerHTML=k=='sad'?'<span><i class="kl-tolsh"></i>Толще линия — чаще ходили</span><span><i class="kl-tsvet"></i>Краснее — недавно</span><span><i class="kl-dom"></i>Больше дом — больше сообщений</span><span><i class="kl-les"></i>Лес — не трогали 45 дней</span>'
-  :'<span><i class="kl-tolsh"></i>Thicker line: more often</span><span><i class="kl-tsvet"></i>Redder: more recent</span><span><i class="kl-dom"></i>Bigger house: more messages</span><span><i class="kl-les"></i><b class="grove-hint">Explore the trees for older work</b></span>';
+  :'<span><i class="kl-tolsh"></i>Thicker line: more often</span><span><i class="kl-tsvet"></i>Redder: more recent</span><span><i class="kl-dom"></i>House: project · size shows activity</span><span><i class="kl-les"></i><b class="grove-hint">Trees: older work</b></span>';
 }
 const para=(a,b)=>a<b?a+'|'+b:b+'|'+a;
  
@@ -505,7 +551,8 @@ function risuj(ov){
   sl.push(el('path',{class:'prizrak-sled',d:`M${b[0]} ${b[1]}L${XY[m][0]} ${XY[m][1]}`}),el('circle',{class:'prizrak',cx:b[0],cy:b[1],r:13}))}
  $('sledy').replaceChildren(...sl);
  podsvetit();
- if(!ov){panel();spisok();snimok()}
+ if(!ov){if(fcWindowFrom&&fcWindowFrom!==fcMapButton&&!fcPane.hidden)closeFcWindow(false);panel();spisok();snimok()}
+ positionFcWindow();
 }
  
 function podsvetit(){
@@ -531,8 +578,8 @@ function proekt(m){
  const d1=h('span');d1.append(h('b','',FMT.format(dd.dni)),dd.dni==1?'day of work':'days of work');
  c.append(d1);if(dd.s)c.append(h('span','','since '+POLNO(dd.s)));fr.append(c);
  fr.append(h('h4','','Timeline'));
- const ul=h('ul','let');let net=0;
- for(const z of dd.letopis){ul.append(zapis(z));if(z.vid!='versiya'&&!z.href)net++}
+ const ul=h('ul','let');
+ for(const z of dd.letopis)ul.append(zapis(z));
  fr.append(ul);
  return fr;
 }
@@ -546,16 +593,72 @@ VNUTRI['app-studio']='2026-12-16-vnutri.html?p=studio';VNUTRI.mosty='2026-12-16-
 function vnutr(m){const a=h('a','vnutr',sad()?'Внутрь проекта →':'Inside the project →');a.href=VNUTRI[m];a.title=sad()?'Склад вещей, артефакты, связи и решения проекта':'Things, artifacts, links and decisions of the project';return a}
 const kuda=m=>{const d=D.doma[m];if(!d)return null;return d.zhivet||(d.stranica?{t:'Project page',href:d.stranica}:null)};
  
-let FOREST={}, PUBLIC_COUNTS={}, groveHouse=null, groveLimit=6;
+let FOREST={}, PUBLIC_COUNTS={}, groveHouse=null, groveLimit=3, groveFrom=null;
 function groveItems(m){return FOREST[RID(m)]||[]}
+let fcWindowFrom=null,fcWindowArm='right',fcWindowHouse=null,WINDOWS={};
+const windowAvailable=m=>m==='funclass'||Boolean(WINDOWS[m]?.image&&WINDOWS[m]?.href);
+if(PUBL)fetch('data/windows.json').then(r=>r.ok?r.json():{}).then(d=>{WINDOWS=d;if(D){positionFcWindow();if(!fcWindowFrom)spisok()}}).catch(()=>{});
+
+function showWindowArm(arm){
+ fcWindowArm=arm;
+ const i=$('fc-window-image');i.src='funclass/kadry/window-shake-'+arm+'.jpg';
+ i.alt='Dandy shows how to shake his '+arm+' arm in Shake It Out.';
+ $('fc-window-next').textContent='Show '+(arm==='right'?'left':'right')+' arm';
+}
+$('fc-window-next').onclick=()=>showWindowArm(fcWindowArm==='right'?'left':'right');
+const fcMapButton=$('fc-map-window'),fcPane=$('fc-window'),fcMap=fcMapButton.parentElement;
+function positionFcWindow(){
+ const m=vybor,house=PUBL&&m&&windowAvailable(m)?[...document.querySelectorAll('#doma .dom')].find(e=>e.dataset.h===m):null,svg=$('karta');
+ if(fcWindowFrom===fcMapButton&&fcWindowHouse!==m)closeFcWindow(false);
+ if(!house||!svg.getBoundingClientRect().width){fcMapButton.hidden=true;return}
+ fcMapButton.hidden=false;fcMapButton.setAttribute('aria-label','Look through the '+imya(m)+' window');
+ const h=house.getBoundingClientRect(),box=fcMap.getBoundingClientRect(),stage=svg.getBoundingClientRect(),clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
+ const left=clamp(h.right-box.left+5,5,stage.width-fcMapButton.offsetWidth-5);
+ const top=clamp(h.top-box.top+9,5,stage.height-fcMapButton.offsetHeight-5);
+ Object.assign(fcMapButton.style,{left:left+'px',top:top+'px'});
+ if(!fcPane.hidden&&fcWindowFrom===fcMapButton){
+  const w=fcPane.offsetWidth,ht=fcPane.offsetHeight,below=top+fcMapButton.offsetHeight+6;
+  const x=clamp(left,5,stage.width-w-5),y=below+ht<stage.height?below:clamp(top-ht-6,5,stage.height-ht-5);
+  Object.assign(fcPane.style,{left:x+'px',top:y+'px'});
+ }
+}
+function closeFcWindow(restore=true){
+ if(fcPane.hidden)return;
+ const from=fcWindowFrom;fcPane.hidden=true;from?.setAttribute('aria-expanded','false');fcWindowFrom=null;fcWindowHouse=null;
+ if(fcPane.parentElement!==fcMap)fcMap.append(fcPane);
+ if(restore&&from?.isConnected)from.focus();
+}
+function toggleFcWindow(b,m){
+ if(!m||!windowAvailable(m))return;
+ if(!fcPane.hidden&&fcWindowFrom===b&&fcWindowHouse===m){closeFcWindow();return}
+ closeFcWindow(false);
+ fcWindowFrom=b;fcWindowHouse=m;b.setAttribute('aria-expanded','true');
+ if(b===fcMapButton)fcMap.append(fcPane);else{b.after(fcPane);fcPane.style.left='';fcPane.style.top=''}
+ const title=$('fc-window-title'),caption=$('fc-window-caption'),link=$('fc-window-link'),i=$('fc-window-image'),d=WINDOWS[m];
+ $('fc-window-next').hidden=m!=='funclass';
+ if(m==='funclass'){
+  title.textContent='Through the FunClass window';caption.textContent='Dandy shakes each arm and leg 8 times, then 4, 2 and 1. The class copies him and counts out loud.';
+  link.href='https://funclass.games/brain-breaks/?b=shake-it-out';link.textContent='Open Shake It Out →';showWindowArm('right');
+ }else{
+  title.textContent=d.title;caption.textContent=d.caption;link.href=d.href;link.textContent='Open artifact →';i.src=d.image;i.alt=d.alt||'';
+ }
+ fcPane.hidden=false;positionFcWindow();title.focus({preventScroll:true});
+}
+function fcWindowButton(m){
+ const b=h('button','fc-window-button','Look through the window');
+ b.type='button';b.setAttribute('aria-controls','fc-window');b.setAttribute('aria-expanded','false');b.onclick=()=>toggleFcWindow(b,m);
+ b.prepend(fcMapButton.querySelector('svg').cloneNode(true));return b;
+}
+fcMapButton.onclick=()=>toggleFcWindow(fcMapButton,vybor);
+$('fc-window-close').onclick=()=>closeFcWindow();
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!fcPane.hidden&&!document.querySelector('dialog[open]'))closeFcWindow()});
+window.addEventListener('resize',()=>{if(fcWindowFrom&&(fcWindowFrom===fcMapButton)!==Boolean($('karta').getBoundingClientRect().width))closeFcWindow(false);positionFcWindow()});
 function groveButton(m){
  const b=h('button','grove-btn','Older work · '+groveItems(m).length);
- b.type='button';b.onclick=()=>openGrove(m);return b;
+ b.type='button';b.onclick=()=>openGrove(m,b);return b;
 }
 function renderGrove(){
  const m=groveHouse, items=groveItems(m), ul=$('grove-list');
- $('grove-title').textContent=imya(m)+' · older work';
- $('grove-note').textContent=items.length+' published '+(items.length===1?'work':'works')+' last updated more than 45 days before this map’s snapshot.';
  ul.replaceChildren(...items.slice(0,groveLimit).map(a=>{
   const li=h('li'),link=h('a');link.href=VNUTRI[m]+'artifacts/#'+encodeURIComponent(a.id);
   const t=h('time','','Last updated '+POLNO(a.changed));t.dateTime=a.changed;
@@ -565,11 +668,22 @@ function renderGrove(){
  }));
  $('grove-more').hidden=groveLimit>=items.length;
 }
-function openGrove(m){
+function openGrove(m,from){
  if(!VNUTRI[m]||!groveItems(m).length)return;
- groveHouse=m;groveLimit=6;renderGrove();
+ groveHouse=m;groveFrom=from;groveLimit=3;
+ const name=imya(m),n=groveItems(m).length;
+ $('grove-title').textContent='Older work from '+name;
+ $('grove-note').textContent='You’re in the trees beside '+name+'. This grove holds '+n+' published '+(n===1?'piece':'pieces')+' last updated more than 45 days before this map’s snapshot.';
+ $('grove-enter').textContent='Enter '+name;$('grove-enter').href=VNUTRI[m];
+ const trees=derevev({zar:n,vsego:PUBLIC_COUNTS[RID(m)]||n});
+ $('grove-canopy').replaceChildren(...Array.from({length:trees},(_,i)=>el('path',{d:DEREVO,transform:'translate('+(102-(trees-1-i)*15)+' 11) scale(.7)'})));
+ renderGrove();
  if(!$('grove').open)$('grove').showModal();
+ $('grove-title').focus();
 }
+$('grove').addEventListener('close',()=>{
+ (groveFrom?.isConnected?groveFrom:document.querySelector('.grove-ready[data-h="'+groveHouse+'"]'))?.focus();
+});
 $('grove-close').onclick=()=>$('grove').close();
 $('grove-more').onclick=()=>{const i=groveLimit;groveLimit+=12;renderGrove();$('grove-list').children[i]?.querySelector('a')?.focus()};
 if(PUBL)fetch('data/forest.json').then(r=>r.json()).then(f=>{FOREST=f;if(D)risuj()}).catch(()=>{});
@@ -616,7 +730,7 @@ function lesDoma(m,p,sc){
  g.append(el('title',{},uses?`Explore ${older} older published works from ${imya(m)}`:sad()?`${kr(m)}: заросло ${l.zar} из ${l.vsego} вещей — не трогали больше ${LES_DNEJ} дней`:`${kr(m)}: ${l.zar} of ${l.vsego} things untouched for ${LES_DNEJ}+ days`));
  if(uses){
   g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label','Explore older work: '+imya(m));g.setAttribute('aria-haspopup','dialog');
-  g.onclick=()=>openGrove(m);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGrove(m)}};
+  g.onclick=()=>openGrove(m,g);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGrove(m,g)}};
  }else if(!PUBL)g.onclick=()=>vybrat(m);
  return g;
 }
@@ -776,7 +890,7 @@ function ustrojstvo(){
  $('ustr-dl').innerHTML=ryady.map(([k,t,d])=>`<div style="display:contents"><span><svg viewBox="0 0 84 38" aria-hidden="true">${k}</svg></span><dt>${t}</dt><dd>${d}</dd></div>`).join('');
  const s=S();
  $('ist').innerHTML=`<b>Data</b> · agent session logs · ${DATA(D.nachalo)} – ${GOD(D.sobrano)} · ${FMT.format(s.soobshch)} messages<br>`+
-  `<b>Counted</b> · Claude Code · <b>not yet</b> · Codex`;
+  `<b>Not counted yet</b> · sessions of a second AI agent`;
 }
 const kak=v=>{$('ustr').hidden=!v;$('kak').setAttribute('aria-expanded',v)};
 $('kak').onclick=()=>kak($('ustr').hidden);
@@ -790,9 +904,9 @@ function spisok(){
   for(const p of DOM_IK)ik.append(el('path',{d:p,fill:smes(DOM_F,DOM_G,zhar(z.tep)),stroke:z.n?'#14110E':'#B3AA9C','stroke-width':4,'stroke-linejoin':'round'}));
   sm.append(ik,h('b','',sad()?kr(m):imya(m)),h('span','n',FMT.format(z.n)));
   const v=h('div','vnutri');
-  if(VNUTRI[m])v.append(vnutr(m));if(PUBL&&groveItems(m).length)v.append(groveButton(m));for(const u of naruzhu(m))v.append(knopka(u));
+  if(VNUTRI[m])v.append(vnutr(m));if(PUBL&&windowAvailable(m))v.append(fcWindowButton(m));if(PUBL&&groveItems(m).length)v.append(groveButton(m));for(const u of naruzhu(m))v.append(knopka(u));
   if(D.doma[m]&&!sad())v.append(proekt(m));d.append(sm,v);
-  d.ontoggle=()=>{if(d.open)vybor=m};
+  d.ontoggle=()=>{if(!d.isConnected||!$('spisok').getBoundingClientRect().width)return;if(d.open)vybor=m;if(fcWindowFrom&&fcWindowFrom!==fcMapButton&&((d.open&&fcWindowHouse!==m)||(!d.open&&fcWindowHouse===m)))closeFcWindow(false)};
   li.append(d);return li}));
 }
 function snimok(){

@@ -1,0 +1,86 @@
+{
+ "fib": {
+  "title": "The teacher picks the gaps",
+  "caption": "Only the words the teacher chose become gaps, and the sheet is checked so it does not give the answers away.",
+  "image": "fib/kadry/window-sheet.jpg",
+  "href": "fib/artifacts/#stend%2Fsheet-test",
+  "alt": "A printed gap-fill worksheet with a word box and blanks."
+ },
+ "noise": {
+  "title": "Sound for a quiet work session",
+  "caption": "The Brown Noise Generator puts the sound and timer in a small browser panel.",
+  "image": "noise/kadry/121797ac1a26.jpg",
+  "href": "noise/artifacts/#extension%2Fhearth",
+  "alt": "The Brown Noise Generator’s dark panel and Start button."
+ },
+ "exportgpt": {
+  "title": "A clerk gathers a conversation",
+  "caption": "This design study makes the progress of an export visible: a small clerk gathers the messages.",
+  "image": "exportgpt/kadry/54cf11b5af2a.jpg",
+  "href": "exportgpt/artifacts/#dizajn%2Fanimaciya%2Fmaket-c%2Fkrupno",
+  "alt": "A drawing of the ExportGPT clerk beside messages and a stack."
+ },
+ "logoped": {
+  "title": "A path for practicing a sound",
+  "caption": "A worksheet and a screen use paths to guide speech practice.",
+  "image": "logoped/kadry/8e724df9c359.jpg",
+  "href": "logoped/artifacts/#schemas%2F2026-08-26-zvukovaya-dorozhka-polosy",
+  "alt": "A design sheet comparing printed and on-screen sound paths."
+ },
+ "companion": {
+  "title": "A textbook exercise becomes pair work",
+  "caption": "Two pupils get different route cards and ask one another for directions.",
+  "image": "companion/kadry/168376b1b105.jpg",
+  "href": "companion/artifacts/#kivo-prezentatsiya%2Fuprazhnenie-8-ekran",
+  "alt": "A map and two route cards for a classroom pair exercise."
+ },
+ "lab": {
+  "title": "Who dances first?",
+  "caption": "Try changing when each person is willing to join. See how a group starts to move.",
+  "image": "lab/kadry/2a7e956ec09d.jpg",
+  "href": "lab/artifacts/#igrushki%2Fwho-dances-first",
+  "alt": "The threshold model experiment, with a floor and numbered participants."
+ },
+ "musicians": {
+  "title": "Meet the café’s wooden trio",
+  "caption": "A character sheet shows how the musicians were designed as jointed wooden puppets.",
+  "image": "musicians/kadry/d7cc1b8af533.jpg",
+  "href": "musicians/artifacts/#kukolnyj-dom%2F2026-10-29-kukly-list",
+  "alt": "Three wooden puppet designs displayed next to one another."
+ },
+ "foton": {
+  "title": "A small figure with a flame for a head",
+  "caption": "One real character study for Foton: the light is part of the figure, not a lamp they carry.",
+  "image": "foton/kadry/8da43ee405fb.jpg",
+  "href": "foton/artifacts/#dizajn%2Fraskadrovka%2Fvariants%2Fgolova-ogonek--s11--r1.png",
+  "alt": "A character in a red coat with a glowing flame for a head."
+ },
+ "posters": {
+  "title": "Posters side by side",
+  "caption": "The stand brings together recruitment posters from the Vietnam War era so the viewer can compare them.",
+  "image": "posters/kadry/18b14c566dc2.jpg",
+  "href": "posters/artifacts/#sbor%2Fvietnam-prizyv%2Fvitrina",
+  "alt": "A grid of historic recruitment posters."
+ },
+ "site": {
+  "title": "Catch the same train, three ways",
+  "caption": "The departure time stays the same. Three interfaces ask you to do different amounts of the calculation.",
+  "image": "site/kadry/6ee3faecaeda.jpg",
+  "href": "site/artifacts/#vitrina%2Fmaket%2F2026-12-15-uspej-na-poezd",
+  "alt": "A train-planning experiment with routes, a timeline, and a timeline with hints."
+ },
+ "nmeter": {
+  "title": "Don’t wake the kittens",
+  "caption": "In this Classroom Noise Meter scene, the class tries to keep the kittens asleep by speaking quietly.",
+  "image": "nmeter/kadry/b33374a9729b.jpg",
+  "href": "nmeter/artifacts/#0d359b4ea3",
+  "alt": "Two sleeping kittens in a basket on the classroom noise meter."
+ },
+ "funclass": {
+  "title": "Through the FunClass window",
+  "caption": "Dandy shakes each arm and leg 8 times, then 4, 2 and 1. The class copies him and counts out loud.",
+  "image": "funclass/kadry/window-shake-right.jpg",
+  "href": "https://funclass.games/brain-breaks/?b=shake-it-out",
+  "alt": "Dandy shows how to shake his right arm in Shake It Out."
+ }
+}
