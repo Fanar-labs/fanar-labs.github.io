@@ -1,6 +1,7 @@
 <title>Review Games v4</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Fraunces:opsz,wght,SOFT@9..144,400..700,0..100&family=Inter:ital,wght@0,400..700;1,400..600&family=Lexend:wght@400..700&family=Playpen+Sans:wght@400..800&display=swap">
@@ -1970,7 +1971,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
 .h60 .railmark .tile{display:none}
 .h60 .allg{display:none}
 .h60n{flex:1 1 320px;min-width:0;border-left:1px solid #819c8c55;padding-left:14px;color:#253b32}
-.h60t{display:flex;align-items:center;gap:4px 12px;min-width:0}
+.h60t{display:flex;align-items:center;gap:4px 12px;min-width:0}.h60t .h62g{flex:none;white-space:nowrap}.sci .fact .fact-teacher-line{font-size:clamp(17px,2vw,25px);line-height:1.12}.sci .fact .teacher-move{font-size:.92em;line-height:1.35}
 .h60t h1{margin:0;min-width:0;font:800 clamp(18px,2.05vw,26px)/1.1 "Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.01em;color:#253b32;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .h60 #flipBtn,.h60 .h60l{flex:none;display:inline-flex;align-items:center;min-height:30px;padding:0 2px;border:0;background:none;box-shadow:none;opacity:1;font:500 12.3px/1.5 Inter,system-ui,sans-serif;color:#253b32;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .h60 #flipBtn .ico{display:none}
@@ -2116,6 +2117,215 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
 .film64 .k6card{transition:transform .22s ease-in,opacity .3s}
 .film64 .k6qs{transition:transform 1.3s ease-in-out}
 @media (prefers-reduced-motion:reduce){.film64 .k6card,.film64 .k6qs{transition:none}}
+
+/* Bingo-family maker: one deck on the left; rules and preview on the right. */
+#mk26:not(.rgm-on) .rgm-playlead,#mk26:not(.rgm-on) .rgm-left,#mk26:not(.rgm-on) .rgm-right {display:none}
+#mk26.rgm-on {gap:9px}
+#mk26.rgm-on .rgm-cols{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;overflow:visible}
+#mk26.rgm-on #jl26,#mk26.rgm-on .f26 .bid,#mk26.rgm-on .f26 #rules26{display:none!important}
+.rgm-left,.rgm-right{display:flex;flex-direction:column;min-height:0;min-width:0;gap:8px}
+.rgm-right{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--c) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 19%,transparent)}
+#mk26.rgm-on .rgm-right .rs30{width:100%;flex:1 1 auto;order:0;min-height:0}
+#mk26.rgm-on .rgm-left .grid26{min-height:92px}
+#mk26.rgm-on .rgm-left #n26:empty{display:none}
+#mk26.rgm-on .rgm-left #n26:not(:has(#mixNote:not(:empty))){display:none}
+.rgm-listhead,.rgm-stage-head{display:flex;align-items:center;gap:6px;min-width:0;flex-wrap:wrap}
+.rgm-head{display:flex;align-items:center;gap:7px;font:800 clamp(14px,1.4vw,19px)/1.15 var(--f-text);margin:0;color:var(--c)}
+.rgm-num{display:grid;place-items:center;width:1.55em;height:1.55em;border:1px solid color-mix(in srgb,var(--c) 42%,transparent);border-radius:50%;background:var(--bg);flex:none}
+.rgm-count{font:600 12px/1.2 var(--f-text);opacity:.72;white-space:nowrap}
+#mk26.rgm-on #t26d{margin-left:auto}
+#mk26.rgm-on #mixBtn{min-height:38px;width:38px;height:38px}
+#mk26.rgm-on #save26{position:static;min-height:38px}
+.rgm-sources{display:grid;grid-template-columns:minmax(130px,.8fr) minmax(0,1.2fr);gap:7px;align-items:start}
+.rgm-source{position:relative;min-width:0;padding:7px;border:1px solid color-mix(in srgb,var(--c) 21%,transparent);background:color-mix(in srgb,var(--c) 7%,var(--bg));border-radius:9px}
+.rgm-own{background:color-mix(in srgb,#f4a065 11%,var(--bg))}
+.rgm-cap,.rgm-field span{display:block;margin-bottom:4px;font:700 11px/1.1 var(--f-text);letter-spacing:.035em;color:var(--c)}
+#mk26.rgm-on .rgm-own .t26{display:flex;flex-wrap:wrap;gap:3px;margin:0;padding:0;background:none;border:0;align-items:center}
+#mk26.rgm-on .rgm-own .t26 .tmore{margin:0;display:flex;flex-wrap:wrap;gap:2px}
+#mk26.rgm-on .rgm-own .t26 .tin{flex:1 1 100%;min-width:0}
+#mk26.rgm-on .rgm-own .t26 #t26ai,#mk26.rgm-on .rgm-own .t26 .tlink{padding:3px 6px;min-height:32px;max-width:100%;white-space:normal;font-size:12px}
+.rgm-button,.rgm-field select{min-height:38px;border:1px solid color-mix(in srgb,var(--c) 31%,transparent);border-radius:8px;background:var(--bg);color:var(--c);padding:4px 8px;font:700 12px/1.2 var(--f-text);cursor:pointer}
+.rgm-button:hover,.rgm-button[aria-pressed="true"]{background:color-mix(in srgb,var(--c) 13%,var(--bg))}
+.rgm-button[aria-pressed="true"]{border-color:var(--c)}
+#rgm-topic{width:100%;text-align:left}#rgm-choose-game{margin-left:auto;font-size:12px;opacity:.7}.rgm-names[open]{flex:1 0 100%}.rgm-namefields{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}.rgm-namefields input{min-width:0;width:9em;max-width:100%;min-height:32px;padding:3px 7px;border:1px solid color-mix(in srgb,var(--c) 31%,transparent);border-radius:6px;color:var(--c);background:var(--bg)}
+.rgm-topics{position:absolute;inset:100% auto auto 0;width:min(360px,83vw);z-index:12;max-height:min(345px,60vh);overflow:auto;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;border:1px solid var(--c);border-radius:9px;color:var(--c);background:var(--bg);box-shadow:0 5px 19px #121d2140}
+.rgm-topics[hidden]{display:none}.rgm-topicgroup{display:grid;align-content:start;gap:4px;min-width:0}.rgm-topicgroup>b{font-size:12px}.rgm-topicgroup .rgm-button{text-align:left;white-space:normal}.rgm-notice{grid-column:1/-1;margin:0;font-size:13px}
+.rgm-scope,.rgm-rules{display:flex;align-items:end;gap:6px;flex-wrap:wrap;min-width:0}
+.rgm-field{display:block;min-width:0;max-width:100%}.rgm-field select{max-width:100%;font-size:12px}
+.rgm-playlead{flex:1 1 auto;min-width:0}.rgm-playnote{margin:4px 0 0;font-size:12px;line-height:1.25}
+#mk26.rgm-on .f26{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;border-top:1px solid color-mix(in srgb,var(--c) 24%,transparent);padding-top:8px;align-items:end}
+#mk26:not(.rgm-on) .rgm-game-area{display:contents}
+.rgm-game-area{display:grid;min-width:0;gap:6px}
+.rgm-game-area .bbtns{justify-content:flex-end}
+#mk26.rgm-on .rgm-right{background:none;padding:0;border:0}
+#mk26.rgm-on .rgm-right .dp55{width:100%;aspect-ratio:16/9;flex:none}
+#mk26.rgm-on .rgm-right .rf30:empty{display:none}
+#mk26.rgm-on .rgm-source.rgm-ready{background:color-mix(in srgb,#92bc9a 12%,var(--bg))}
+#mk26.rgm-on .rgm-source .rgm-generate{display:block;margin-top:4px;background:transparent;border-color:transparent;text-align:left;min-height:30px;padding-left:1px;text-decoration:underline;text-underline-offset:3px}
+#rgm-topic{display:flex;gap:7px;align-items:center;padding:4px 8px}
+.rgm-set-name{min-width:0;flex:1 1 auto;text-wrap:pretty;overflow-wrap:anywhere}
+.rgm-set-icon,.rgm-set-caret{flex:none}
+.rgm-downloads{position:relative;color:var(--c)}
+.rgm-downloads[hidden],.rgm-scope[hidden],.rgm-rules[hidden]{display:none}
+.rgm-downloads summary{display:flex;list-style:none;align-items:center}
+.rgm-downloads summary::-webkit-details-marker{display:none}
+.rgm-download-items{position:absolute;right:0;bottom:calc(100% + 5px);width:max-content;max-width:min(290px,80vw);z-index:30;padding:7px;border:1px solid color-mix(in srgb,var(--c) 32%,transparent);border-radius:9px;background:var(--bg);box-shadow:0 4px 14px #141f2833}
+.rgm-download-items button.sbtn{display:flex;width:100%;margin:0;min-height:38px;max-width:100%;border-radius:6px;background:transparent;box-shadow:none}
+.rgm-download-items button.sbtn:hover{background:color-mix(in srgb,var(--c) 9%,var(--bg))}
+.rgm-download-items button.sbtn[hidden]{display:none}
+@media(min-width:901px){
+ #mk26.rgm-on .rgm-right .demo55{width:100%;flex:none}
+ body.cv58 .mk26 .rs30{flex:1.65 1 0}
+}
+@media(max-width:900px){
+ #mk26.rgm-on .f26{grid-template-columns:minmax(0,1fr);gap:10px}
+ #mk26.rgm-on .rgm-right .rs30{max-width:none}
+}
+#mk26.rgm-on .f26 .bact{flex:0 1 auto;min-width:0}
+@media(min-width:901px){#mk26.rgm-on .rgm-left .grid26{grid-template-columns:repeat(min(var(--cols,5),3),minmax(0,1fr));}}
+@media(max-width:900px){
+ body:has(#mk26.rgm-on) #proj:not(.live){position:relative;inset:auto;height:auto;min-height:0;aspect-ratio:auto}
+ #mk26.rgm-on{position:relative;inset:auto;padding:12px 10px 14px}
+ #mk26.rgm-on .rgm-cols{grid-template-columns:minmax(0,1fr)}
+ #mk26.rgm-on .rgm-left .grid26{max-height:420px}
+ #mk26.rgm-on .rgm-right .rs30{max-width:none;align-self:center}
+ #mk26.rgm-on .rgm-right #rs30v{min-height:175px}
+ .rgm-button,.rgm-field select{min-height:42px}
+}
+@media(max-width:550px){.rgm-sources{grid-template-columns:minmax(0,1fr)}#mk26.rgm-on .f26{flex-wrap:wrap}#mk26.rgm-on .f26 .bact{align-items:flex-end}.rgm-scope,.rgm-rules{gap:7px}}
+
+.rg-casebook-grid{display:grid;grid-template-columns:minmax(180px,.75fr) minmax(0,1.25fr);gap:12px;margin-top:12px}
+.rg-case-picker{display:grid;align-content:start;gap:7px}.rg-case-picker button{display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:center;text-align:left;min-width:0;padding:8px 10px;border:1px solid #acb9ae;border-radius:9px;background:#f6faf4;color:#22372e;cursor:pointer;font:500 14px/1.3 var(--f-text)}
+.rg-case-picker button[aria-pressed=true]{background:#e1f1e7;border:2px solid #3a6651;padding:7px 9px}.rg-case-picker button>span:last-child{grid-column:2;color:#405d4c;font-size:12px}
+.rg-case-time{padding:3px 5px;background:#fff6df;border-radius:6px;border:1px solid #ccb37d;font-size:12px;font-weight:800;white-space:nowrap}
+.rg-case-panel{min-width:0}.rg-case-panel article{height:100%;box-sizing:border-box;padding:16px;border:1px solid #9caf9e;border-radius:12px;background:#fffdf5;color:#1f3429}
+.rg-case-panel article[hidden]{display:none}.rg-case-panel h3{margin:0}.rg-case-panel .rg-case-game,.rg-case-panel .rg-case-meta,.rg-case-panel .rg-case-credit{margin:6px 0;color:#3c5b49;font-size:13px}
+.rg-case-prompt{margin:12px 0;padding:10px;border:1px solid #a3bbae;border-radius:8px;background:#eaf4ec}.rg-case-prompt summary{cursor:pointer;padding:6px 0;font-weight:700}
+.rg-case-panel dl{display:grid;gap:6px}.rg-case-panel dl>div{display:grid;grid-template-columns:85px minmax(0,1fr);gap:7px}.rg-case-panel dt{font-weight:800}.rg-case-panel dd{margin:0}
+@media(max-width:620px){.rg-casebook-grid{grid-template-columns:minmax(0,1fr)}.rg-case-picker button{min-height:44px}.rg-case-panel dl>div{grid-template-columns:74px minmax(0,1fr)}}
+@media(min-width:901px){
+ body:has(#mk26.rgm-on) #proj:not(.live){position:relative;inset:auto;height:auto;min-height:0;max-height:none;aspect-ratio:auto}
+ #mk26.rgm-on{position:relative;inset:auto;padding:14px;min-height:0}
+ #mk26.rgm-on .rgm-left .grid26{max-height:clamp(180px,33vw,460px)}
+}#frame.mkf:has(#mk26.rgm-on){height:auto;max-height:none;min-height:0;aspect-ratio:auto;overflow:visible}
+#proj.board:has(#mk26.rgm-on):not(.live){container-type:inline-size;overflow:visible;--u:clamp(3.5px,.52vw,6px)}
+
+/* Keep the maker within its own first-screen frame. Growing lists/settings scroll locally. */
+#tool:has(#mk26.rgm-on){height:auto;min-height:0}
+#mk26.rgm-on .rgm-left .grid26{overflow:auto;overscroll-behavior:contain}
+#mk26.rgm-on .f26 .go{min-height:44px}
+@media(min-width:761px) and (min-height:520px){
+ #tool:has(#mk26.rgm-on){height:100svh;min-height:0}
+ #tool:has(#mk26.rgm-on) .lcol,#tool:has(#mk26.rgm-on) #frame{min-height:0;height:100%}
+ #tool:has(#mk26.rgm-on) #proj:not(.live){position:absolute;inset:0;height:100%}
+ #mk26.rgm-on{position:absolute;inset:0;min-height:0;padding:10px 12px;box-sizing:border-box}
+ #mk26.rgm-on .rgm-cols{flex:1 1 0;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-rows:minmax(0,1fr);min-height:0}
+ #mk26.rgm-on .rgm-left{position:relative;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 4px}
+ #mk26.rgm-on .rgm-left .grid26{flex:none;min-height:92px;max-height:none;overflow:visible;grid-template-columns:repeat(min(var(--cols,5),3),minmax(0,1fr))}
+ #mk26.rgm-on .rgm-topics:not([hidden]){position:static;width:auto;max-height:none;margin-top:5px;overflow:visible;box-shadow:none;padding:5px;grid-template-columns:minmax(0,1fr)}
+ #mk26.rgm-on .rgm-left .m59w:has(.m59pop){position:relative}
+ #mk26.rgm-on .rgm-left .m59pop{position:relative;inset:auto;margin-top:5px;box-shadow:none}
+ #mk26.rgm-on .rgm-sources,#mk26.rgm-on .rgm-listhead{flex:none}
+ #mk26.rgm-on .rgm-own .t26 .tin{display:flex;align-items:baseline;gap:6px}
+ #mk26.rgm-on .rgm-own .t26 .tin input{min-width:0}
+ #mk26.rgm-on .rgm-own .t26 #t26ai,#mk26.rgm-on .rgm-own .t26 .tlink{min-height:28px}
+ #mk26.rgm-on .rgm-right .rs30{flex:1 1 0;min-height:0}
+ #mk26.rgm-on .rgm-right .rh30{flex:none}
+ #mk26.rgm-on .rgm-right .demo55:not([hidden]){flex:1 1 0;display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;container-type:inline-size;gap:4px}
+ #mk26.rgm-on .rgm-right .dp55:not(.big58){aspect-ratio:16/9;width:auto;max-width:100%;height:100%;max-height:56.25cqw;min-height:0;justify-self:center}
+ #mk26.rgm-on .rgm-right .ds55{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ #mk26.rgm-on .rgm-right .ds55 button{font-size:12px;gap:4px}
+ #mk26.rgm-on .rgm-right #rs30v:not([hidden]){min-height:0;overflow:auto;overscroll-behavior:contain}
+ #mk26.rgm-on .rgm-right .sum32{display:none}
+ #mk26.rgm-on .f26{grid-template-columns:auto minmax(0,1fr);gap:14px}
+ #mk26.rgm-on .rgm-game-area{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+ #mk26.rgm-on .rgm-playlead{grid-column:1 / -1;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+ #mk26.rgm-on .rgm-playnote{margin:0}
+ #mk26.rgm-on .f26 .bact{display:grid;justify-items:end;gap:2px}
+ #mk26.rgm-on .rgm-names{position:relative}
+ #mk26.rgm-on .rgm-names[open]{flex:0 0 auto}
+ #mk26.rgm-on .rgm-namefields{position:absolute;z-index:30;right:0;bottom:calc(100% + 4px);width:min(220px,65vw);padding:7px;box-sizing:border-box;background:var(--bg);border:1px solid var(--c);border-radius:8px;box-shadow:0 4px 14px #141f2833;max-height:32svh;overflow:auto}
+}
+@media(min-width:761px) and (max-width:1100px) and (min-height:520px){
+ #mk26.rgm-on .rgm-game-area{grid-template-columns:minmax(0,1fr)}
+ #mk26.rgm-on .f26 .bact{grid-template-columns:minmax(0,1fr) auto;align-items:center}
+ #mk26.rgm-on .f26 .bbtns{grid-column:2;grid-row:1 / span 2}
+ #mk26.rgm-on .rgm-game-area .rgm-field select{min-height:32px;padding-block:2px}
+}
+@media(max-width:760px){
+ #mk26.rgm-on .rgm-left .grid26{max-height:clamp(180px,48svh,350px)}
+}
+
+/* ══ fix v468 (Claude, on the port of Dot's preview) ══ */
+/* Confirm answer: the button's style from Dot's math-guide preview (<style id="rg-math-style">, lost with #how-math in his page preview) */
+.rg-math-note{margin:.4rem 0;font-size:.86rem}.rg-check-math.pb{width:auto;min-height:38px;padding:.35rem .6rem}.rg-check-math[hidden],.rg-math-note[hidden]{display:none!important}
+/* one control, one place (as Classroom Bingo): on the edit screen the grade is Grade under the list; the 6–8 · 9–12 switch stays on the cover */
+#mk26.rgm-on .hset{display:none}
+#mk26.rgm-on .rgm-source .rgm-generate[hidden]{display:none}
+/* a tablet upright: the maker as tall as its parts, not the whole screen — the preview sets the height of the two columns, the list scrolls
+   beside it; the two plates over both columns (sloj.js moves them) */
+@media(min-width:761px) and (max-width:1100px) and (min-height:520px) and (orientation:portrait){
+ #tool:has(#mk26.rgm-on){height:auto}
+ #tool:has(#mk26.rgm-on) .lcol,#tool:has(#mk26.rgm-on) #frame{height:auto}
+ #tool:has(#mk26.rgm-on) #proj:not(.live){position:relative;inset:auto;height:auto}
+ #mk26.rgm-on{position:relative;inset:auto}
+ #mk26.rgm-on>.rgm-sources{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:16px;flex:none}
+ #mk26.rgm-on .rgm-cols{flex:none;grid-template-rows:auto}
+ #mk26.rgm-on .rgm-left{contain:size;overflow:hidden;padding:2px 4px}
+ #mk26.rgm-on .rgm-left .grid26{flex:1 1 0;min-height:0;overflow:auto;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #mk26.rgm-on .rgm-right .rs30,#mk26.rgm-on .rgm-right .demo55:not([hidden]){flex:none}
+ #mk26.rgm-on .rgm-right .demo55:not([hidden]){grid-template-rows:auto auto}
+ #mk26.rgm-on .rgm-right .dp55:not(.big58){height:auto;width:100%;max-height:none}
+ #mk26.rgm-on>.rgm-sources .rgm-topics:not([hidden]){position:absolute;inset:100% auto auto 0;width:min(360px,83vw);max-height:min(345px,60vh);overflow:auto;padding:10px;box-shadow:0 5px 19px #121d2140;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* «Saved: question 2 of 13 and the scores · Start over» has its own row under ③ Game — the old limit beside the buttons squeezed it to 117 px */
+#mk26.rgm-on .f26 .resume{max-width:none}
+/* the selects of ③ Game and Grade · Subject: under 16 px an iPad zooms the page on a tap (Classroom Bingo keeps its selects at 16 px) */
+@media (max-width:1100px),(pointer:coarse){#mk26.rgm-on .rgm-field select{font-size:16px}}
+
+/* ══ v4.69: sets and math — the list says what it is made of; Keep / Replace say «Mixes» / «Replaces» ══ */
+#mk26.rgm-on .rgm-count{white-space:normal;flex:1 1 6em;min-width:0}
+.rgm-choice small{display:block;margin-top:2px;font-weight:500;font-size:11px;line-height:1.25;opacity:.82}
+.rgm-topics .rgm-choice{text-align:left;white-space:normal}
+
+/* ══ v4.70: the time slider in ③ Game, the game clock on the class screen ══ */
+/* the slider takes the place of the two lines «✓ 20 — each of 4 teams answers 5» and «Ends with question 20 · ≈ 25 min» */
+#next26,#t66{display:none!important}
+.gm70{position:relative;width:min(360px,100%);text-align:left;font:500 12.5px/1.3 var(--f-text);color:var(--c)}
+.sl70{display:flex;align-items:center;gap:8px}
+.sl70 label{font:700 11px/1.1 var(--f-text);letter-spacing:.035em;white-space:nowrap}
+.sl70 input{flex:1 1 auto;min-width:90px;margin:0;accent-color:#e0642a;height:26px}
+.sl70 output{font:800 15px/1 var(--f-text);white-space:nowrap;min-width:3.6em;text-align:right}
+.gm70 p{margin:1px 0 0}
+.res70{font-size:13.5px}.res70 b{font-weight:800}
+.cv70{display:none;font-weight:800}
+.have70.ok{color:#1d7a4f}.have70.no{color:#a2560f}
+.add70{font:700 12px/1 var(--f-text);margin-left:7px;padding:5px 9px;min-height:30px;border:1.5px solid #22232a;border-radius:8px;background:#fff9e9;color:#22232a;box-shadow:2px 2px 0 #22232a;cursor:pointer}
+.add70:hover{background:#fff}
+.est70{opacity:.78;font-size:12px}
+.dep70{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline dotted;text-underline-offset:3px;cursor:help}
+.why70{position:absolute;right:0;bottom:calc(100% + 6px);z-index:31;width:min(340px,86vw);padding:8px 10px;box-sizing:border-box;font-size:12.5px;line-height:1.35;color:var(--c);background:var(--bg);border:1px solid var(--c);border-radius:9px;box-shadow:0 4px 14px #141f2833}
+.why70[hidden]{display:none}
+.prep70{font:600 12px/1.25 var(--f-text);opacity:.78;cursor:help;text-decoration:underline dotted;text-underline-offset:3px}
+/* the cover (How to play, not the edit screen): no slider — the result line carries the minutes */
+#mk26:not(.rgm-on) .gm70 .sl70,#mk26:not(.rgm-on) .gm70 .est70,#mk26:not(.rgm-on) .gm70 .why70{display:none}
+#mk26:not(.rgm-on) .gm70 .cv70{display:inline}
+#mk26:not(.rgm-on) .gm70{text-align:right;width:auto;max-width:100%}
+@media(max-width:760px){.gm70{width:100%}.sl70 input{height:34px}.add70{min-height:36px}}
+@media (pointer:coarse){.sl70 input{height:36px}}
+/* the class screen: the game clock beside «Question 3 of 20»; «Last question» when the minutes are up */
+.board .gclk70{font:700 calc(var(--u)*3.4)/1 var(--f-text);font-variant-numeric:tabular-nums;white-space:nowrap}
+.board .gclk70[hidden]{display:none}
+.board .gclk70.last{padding:.28em .6em;border-radius:calc(var(--u)*1.2);background:#e0642a;color:#fff;border:calc(var(--u)*.3) solid #22232a}
+/* a wide screen: the slider beside ▶ Play, not over it — the footer keeps its height; «Saved: question …» gets the row under both */
+@media(min-width:1101px) and (min-height:520px){
+ #mk26.rgm-on .f26 .bact{grid-template-columns:minmax(0,auto) auto;column-gap:16px;align-items:end}
+ #mk26.rgm-on .f26 .bact>.gm70{grid-column:1;grid-row:1;width:min(330px,100%)}
+ #mk26.rgm-on .f26 .bact>.bbtns{grid-column:2;grid-row:1}
+ #mk26.rgm-on .f26 .bact>.resume{grid-column:1 / -1;grid-row:2;justify-self:end}
+}
+/* «depends on…» under a finger: a wider field around the words, the line keeps its height */
+.dep70{padding:8px 4px;margin:-8px -4px}
 </style>
 
 <section class="tool first" aria-label="The game" id="tool">
@@ -2209,21 +2419,24 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
 <div id="about"></div>
 <div class="wrap">
   <header class="top"><meta name="robots" content="noindex">
-    <span class="mock" title="A design mockup for choosing a site idea. Nothing here is a released product.">Mockup v4.67 · Review games</span>
+    <span class="mock" title="A design mockup for choosing a site idea. Nothing here is a released product.">Mockup v4.70 · Review games</span>
     <h1>Trashketball, Grudgeball and more review games</h1>
-    <p class="ver" title="The version of this mockup">v4.67 · 17.12.2026</p>
-    <p class="lede">Your review questions on the class screen, one at a time. The screen keeps the score, the clock and whose turn it is. The trash can, the paper ball and the mini whiteboards stay in the room.
-      <button class="linkbtn" type="button" id="howBtn" title="How it goes, in three steps — at the bottom of the page">How it works ↓</button> · <a class="linkbtn" href="#science" title="What studies found about review games, and how sure each finding is">What the research says ↓</a></p>
+    <p class="ver" title="The version of this mockup">v4.70 · 17.12.2026</p>
+    <p class="lede">Help students practice what they’ve learned with classroom review games. Use ready-made questions or bring your own.
+      <button class="linkbtn" type="button" id="howBtn" title="How it goes, in three steps — at the bottom of the page">How it works ↓</button></p>
   </header>
 
 
   <section class="sec rules" id="how" aria-label="How this game goes"><div class="instr" id="instr"></div></section>
 
+<section class="sec rg-casebook" id="teacher-book" aria-labelledby="teacher-book-title"><h2 id="teacher-book-title">Pick a review game for your lesson</h2><p>Pick by the time you have in class. Prep is separate; these are suggested time slots.</p><div class="rg-casebook-grid"><div class="rg-case-picker" role="group" aria-label="Choose a classroom situation"><button type="button" aria-pressed="true" aria-controls="rg-case-0" data-rg-case="0"><span class="rg-case-time">5 min</span><b>Before lunch</b><span>Recall words in pairs</span></button><button type="button" aria-pressed="false" aria-controls="rg-case-1" data-rg-case="1"><span class="rg-case-time">12 min</span><b>Before the bell</b><span>Spot a shared mistake</span></button><button type="button" aria-pressed="false" aria-controls="rg-case-3" data-rg-case="3"><span class="rg-case-time">20 min</span><b>After a reading</b><span>Recall key details from a story</span></button></div><div class="rg-case-panel"><article id="rg-case-0"  aria-labelledby="rg-case-h0"><p class="rg-case-game">Quiz Quiz Trade</p><h3 id="rg-case-h0">Recall words in pairs</h3><p class="rg-case-meta">Vocabulary · one printed card per student</p><div class="rg-case-prompt"><b>What does “reluctant” mean?</b><details><summary>Show answer</summary>Unwilling or hesitant.</details></div><dl><div><dt>Get ready</dt><dd>Use this five-minute slot only if the cards are printed and the class already knows how to switch partners.</dd></div><div><dt>One round</dt><dd>Partners answer both cards, trade, then find one new partner.</dd></div><div><dt>Stop</dt><dd>Stop after two pairings. Ask for one word that needed a hint.</dd></div></dl><p class="rg-case-credit">Classroom practice: <a href="https://www.kaganonline.com/catalog/look_whats_inside/BQQV_inside.php" target="_blank" rel="noopener">Kagan · vocabulary cards</a></p></article><article id="rg-case-1" hidden aria-labelledby="rg-case-h1"><p class="rg-case-game">Zap</p><h3 id="rg-case-h1">Spot a shared mistake</h3><p class="rg-case-meta">Grade 7 math · paper or a small whiteboard per team</p><div class="rg-case-prompt"><b>What is 15% of 80?</b><details><summary>Show answer</summary>12.</details></div><dl><div><dt>Get ready</dt><dd>Pick three or four short questions from today’s lesson before class.</dd></div><div><dt>One round</dt><dd>All teams show their answers together. Mark the correct teams; one of them gets to draw a card.</dd></div><div><dt>Stop</dt><dd>Save the last minute to redo a question several teams missed.</dd></div></dl><p class="rg-case-credit">Classroom practice: <a href="https://mathequalslove.net/zap-review-game/" target="_blank" rel="noopener">Sarah Carter · Zap</a></p></article><article id="rg-case-3" hidden aria-labelledby="rg-case-h3"><p class="rg-case-game">Trashketball</p><h3 id="rg-case-h3">Recall key details from a story</h3><p class="rg-case-meta">Grade 7 English · familiar class reading · bin, paper ball and tape</p><div class="rg-case-prompt"><b>Why did Mia go back to the station?</b><details><summary>Show answer</summary>Example answer: to return the lost bag.</details></div><dl><div><dt>Get ready</dt><dd>Before class, write short questions, tape a throwing line and clear the space around the bin.</dd></div><div><dt>One round</dt><dd>One team answers. A right answer earns one point and a shot; rotate the shooter.</dd></div><div><dt>Stop</dt><dd>Call the final question with two minutes left. Revisit one detail the class missed.</dd></div></dl><p class="rg-case-credit">Classroom practice: <a href="https://comprehensibleclassroom.com/2022/03/14/trashketball-game-for-reviewing-content" target="_blank" rel="noopener">Martina Bex · reviewing a familiar text</a></p></article></div></div></section>
+<script>(()=>{const book=document.querySelector('#teacher-book');book.querySelectorAll('[data-rg-case]').forEach(b=>b.addEventListener('click',()=>{const target=b.getAttribute('aria-controls');book.querySelectorAll('article').forEach(p=>p.hidden=p.id!==target);book.querySelectorAll('[data-rg-case]').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));}));})();</script>
   <section class="how" aria-label="How the page works">
-    <div><span class="n">1</span><h3>Get the questions in</h3><p>Take a ready set for your grade and subject — or a holiday set — then change what you like: pin a line to keep it, roll the dice for another. Or type your own — or the ones your students wrote. For math there is <b>Math problems</b>: new numbers every game, every answer worked out; pick the grades and the kinds of problems.</p></div>
+    <div><span class="n">1</span><h3>Get the questions in</h3><p>Pick a ready set or add your own questions.</p></div>
     <div><span class="n">2</span><h3>Pick a game</h3><p>Trashketball and Grudgeball need a trash can and a paper ball. Zap and Connect Four need nothing. Quiz Quiz Trade needs printed cards — one per student.</p></div>
     <div><span class="n">3</span><h3>Play on the projector</h3><p>The class sees the question, the clock and the scores. You press what happened: right or wrong, the shot, the card. Your buttons hide until you move the mouse.</p></div>
   </section>
+
 
   <section class="sec" aria-labelledby="h-why">
     <h2 id="h-why">Made for review day</h2>
@@ -2367,10 +2580,10 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
           </div>
           <div class="fact" data-lv="2">
             <div class="hd"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="15" cy="13" r="5"/><circle cx="33" cy="13" r="5"/><path d="M6 38c0-8 4-14 9-14s9 6 9 14M24 38c0-8 4-14 9-14s9 6 9 14"/><path class="a" d="M19 30h10"/></svg></span>
-              <div class="big">d = 0.67</div></div>
-            <p class="say">Students who worked together learned more than students who competed against each other — 0.88 in the better studies.</p>
-            <p class="who">The Johnsons’ synthesis, ages 3 to adult · <a href="https://clixplatform.tiss.edu/softwares/Reseach_data/Reseach_data_backup_HDD_20170601/Research%20data/miz_std_baseline/readings/social%20interdependence%20theory%20and%20cooperative%20learning.pdf" target="_blank" rel="noopener">Johnson and Johnson, 2009 ↗</a></p>
-            <details class="catch"><summary><span class="ev" data-lv="2"><i></i><i></i><i></i></span>Older synthesis by its authors</summary><p>“Competing” there is mostly one against one, not teams. The numbers are from the authors’ own 1989 review.</p></details>
+              <div class="big fact-teacher-line">Working together helped students learn</div></div>
+            <p class="say">Students did better when they worked together than when they competed individually.</p><p class="teacher-move"><b>In a review game:</b> let teammates agree on an answer before they give it.</p>
+            <p class="who">The Johnsons’ synthesis, ages 3 to adult · <a href="https://journals.sagepub.com/doi/full/10.3102/0013189X09339057" target="_blank" rel="noopener">Johnson and Johnson, 2009 ↗</a></p>
+            <details class="catch"><summary><span class="ev" data-lv="2"><i></i><i></i><i></i></span>What the studies compared</summary><p>This is about cooperation versus individual competition. It did not test FunClass or whether teams should compete against each other. Standardized difference in achievement: 0.67 overall; 0.88 in studies with stronger methods.</p></details>
           </div>
           <div class="fact" data-lv="2">
             <div class="hd"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22h22l-3 20H15z"/><path d="M10 22h26"/><path class="a" d="M36 6a5 5 0 1 0 .1 0zM31 11Q22 4 18 16"/></svg></span>
@@ -2418,7 +2631,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
       <li><a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2019.03087/full" target="_blank" rel="noopener">Wisniewski, Zierer and Hattie (2020). The power of feedback revisited</a></li>
       <li><a href="https://api.semanticscholar.org/graph/v1/paper/DOI:10.1007/s10648-019-09498-w" target="_blank" rel="noopener">Sailer and Homner (2020). The gamification of learning: a meta-analysis</a> — abstract</li>
       <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4748544/" target="_blank" rel="noopener">Clark, Tanner-Smith and Killingsworth (2016). Digital games, design, and learning</a></li>
-      <li><a href="https://clixplatform.tiss.edu/softwares/Reseach_data/Reseach_data_backup_HDD_20170601/Research%20data/miz_std_baseline/readings/social%20interdependence%20theory%20and%20cooperative%20learning.pdf" target="_blank" rel="noopener">Johnson and Johnson (2009). Social interdependence theory and cooperative learning</a></li>
+      <li><a href="https://journals.sagepub.com/doi/full/10.3102/0013189X09339057" target="_blank" rel="noopener">Johnson and Johnson (2009). Social interdependence theory and cooperative learning</a></li>
       <li><a href="https://europepmc.org/abstract/MED/18298270" target="_blank" rel="noopener">Roseth, Johnson and Johnson (2008). Cooperative, competitive and individualistic goal structures in early adolescence</a> — abstract</li>
       <li><a href="https://europepmc.org/abstract/MED/31619381" target="_blank" rel="noopener">Norris and others (2020). Physically active lessons in schools</a> — abstract</li>
       <li><a href="https://www.kaganonline.com/free_articles/research_and_rationale/311/C" target="_blank" rel="noopener">Dotson (2001). Cooperative learning structures can increase student achievement</a> — on the maker’s site</li>
@@ -2716,7 +2929,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     const out = []; for (let i = 0; lists.some(l => i < l.length); i++) lists.forEach(l => { if (l[i]) out.push(l[i]); }); return out;   // mixed: one of each in turn
   }
   function deal() {   /* a ready set: pinned lines and the teacher’s own lines stay where they are, the rest comes from the bank */
-    const kept = r => r && (r.pin || (r.own && r.q.trim()));
+    const kept = r => r && (r.pin || (r.own && r.q.trim()) || (deal.ai69 && r.ai && r.q.trim()));
     /* v4.19 (author: «смысла рандомизировать просто набор нет совершенно никакого»): questions not on the list yet come first, the ones already there last */
     const keep = S.qs.filter(kept), have = new Set(keep.map(r => r.q)), now = new Set(S.qs.map(r => r.q)), p0 = pool().filter(r => !have.has(r.q)),
       p = p0.filter(r => !now.has(r.q)).concat(p0.filter(r => now.has(r.q)));
@@ -3493,7 +3706,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
   const gradeName = k => (AIG[k] || AIG.g68)[1];
   const today = () => { try { return new Date().toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); } catch (e) { return ''; } };
   const cap1 = t => t.charAt(0).toUpperCase() + t.slice(1);
-  const autoName = () => (aiTopic() ? cap1(aiTopic()) : subjName(S.subj)) + ' · ' + gradeName(S.who) + ' · ' + today();
+  let autoName = () => (aiTopic() ? cap1(aiTopic()) : subjName(S.subj)) + ' · ' + gradeName(S.who) + ' · ' + today();
   const curSet = () => S.setId ? getSets().find(x => x.id === S.setId) || null : null;
   const ago = t => { const m = Math.round((Date.now() - t) / 60000); if (m < 1) return 'just now'; if (m < 60) return m + ' min ago'; const h = Math.round(m / 60); if (h < 24) return h + ' h ago';
     try { return new Date(t).toLocaleDateString('en-US', {month: 'short', day: 'numeric'}); } catch (e) { return ''; } };
@@ -3510,11 +3723,15 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     box.append(el('b', '', nm + ' questions — where?'), el('p', 'pnote', 'This set has ' + mine + ' about ' + (aiTopic() || subjName(S.subj)) + '.'));
     const opt = (t, line, fn) => { const b = el('button', 'popt'); b.type = 'button'; b.append(el('b', '', t), el('span', '', line)); b.addEventListener('click', e => { e.stopPropagation(); fn(); }); return b; };
     const n = Math.max(S.qs.length, 1);
-    box.append(opt('New set: ' + nm + ' · ' + gradeName(S.who), n + ' ready ' + nmL + ' questions. “' + (c ? c.name : autoName()) + '” stays in My sets, as it is.', () => {
+    box.append(opt('New set: ' + nm + ' · ' + gradeName(S.who), 'Replaces the list: ' + n + ' ready ' + nmL + ' questions. “' + (c ? c.name : autoName()) + '” stays in My sets, as it is.', () => {
       keepUrl(); const kept = storeCur(); S.setId = ''; S.subj = v; S.count = n; S.qs = []; deal(); pendingSubj = ''; openP = '';
       mixSay(kept ? '“' + kept.name + '” is in My sets.' : ''); newGame(); }));
-    if (ready) box.append(opt('This set: swap only the ' + ready + ' ready question' + (ready === 1 ? '' : 's'), 'They become ' + nmL + '; ' + mine + stay, () => {
-      keepUrl(); S.subj = v; S.count = S.qs.length || 20; deal(); pendingSubj = ''; openP = ''; S.qi = Math.min(S.qi, list().length); afterChange(); }));
+    if (ready) box.append(opt('This set: swap only the ' + ready + ' ready question' + (ready === 1 ? '' : 's'), 'Mixes: they become ' + nmL + '; ' + mine + stay, () => {
+      keepUrl(); S.subj = v; S.count = S.qs.length || 20; deal.ai69 = true; try { deal(); } finally { deal.ai69 = false; } pendingSubj = ''; openP = ''; S.qi = Math.min(S.qi, list().length); afterChange(); }));
+    else { const mineT = m.own + m.ai, room = Math.min(30, Math.max(S.count, 20)) - mineT;
+      if (room > 0) box.append(opt('This set: add ' + room + ' ready ' + nmL + ' question' + (room === 1 ? '' : 's'), 'Mixes: ' + mine + ' first, then ' + room + ' ready ' + nmL + ' questions.', () => {
+        const u = snap26(); keepUrl(); S.subj = v; S.count = mineT + room; deal.ai69 = true; try { deal(); } finally { deal.ai69 = false; } pendingSubj = ''; openP = ''; S.qi = Math.min(S.qi, list().length); afterChange();
+        say26(room + ' ready ' + nmL + ' questions come after yours.', '', u); })); }
     const k = el('button', 'pill small', 'Keep ' + subjName(S.subj)); k.type = 'button'; k.addEventListener('click', e => { e.stopPropagation(); pendingSubj = ''; openP = ''; render(); });
     box.append(k); P.append(box);
   }
@@ -4349,7 +4566,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     const ready = S.qs.some(r => r.q.trim() && !r.own && !r.ai && !r.pin);
     ['math', 'ela', 'science', 'history', 'mixed', 'xmas', 'halloween', 'val', 'thanks'].forEach(k => {
       const s = SUBJ().find(x => x[0] === k); if (!s) return; if (k === 'xmas') box.append(el('i', 'jsep'));
-      const b = el('button', 'tch'); b.type = 'button'; b.append(el('i', '', ICO26[k] || '•'), document.createTextNode(k === 'val' ? 'Valentine’s' : s[1]));
+      const b = el('button', 'tch'); b.type = 'button'; b.dataset.subj = k; b.append(el('i', '', ICO26[k] || '•'), document.createTextNode(k === 'val' ? 'Valentine’s' : s[1]));
       b.setAttribute('aria-pressed', String(ready && S.subj === k)); b.title = (s[2] || s[1] + ' questions') + ' — ' + gradeName(S.who).toLowerCase();
       b.addEventListener('click', e => { e.stopPropagation(); pop26 = null; adopt(); aiDrop();
         if (k === S.subj) { if (ready) return; const u = snap26(); deal(); S.qi = 0; afterChange(); say26(subjName(k) + ' questions are back in the free squares.', '', u); return; }
@@ -4368,7 +4585,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     S.qs.forEach((r, i) => {
       const t = el('button', 'sq26' + (r.q.trim() ? '' : ' empty') + (r.pin ? ' pin' : '') + (pop26 === r ? ' open' : '')); t.type = 'button'; t.dataset.i = i;
       const top = el('span', 'sqt'); top.append(el('b', '', String(i + 1))); if (r.pin) top.append(el('i', 'sqpin', '📌')); if (r.ai) top.append(el('i', 'sqai', '✨'));
-      t.append(top, el('span', 'sqq', r.q.trim() || 'Click to write a question'), el('span', 'sqa', r.q.trim() ? r.a || '— no answer yet' : ''));
+      t.append(top, el('span', 'sqq', r.q.trim() || 'Click to write a question'), el('span', 'sqa', r.q.trim() ? (r.checkMath ? 'Check answer' : r.a || '— no answer yet') : ''));
       t.title = r.ai ? 'Written for you on “' + r.ai + '” — check the answer. Click to change it' : r.own ? 'Yours — click to change it' : 'A ready question — click to change it, pin it or roll another';
       t.addEventListener('click', e => { e.stopPropagation(); $('paste26').hidden = true; pop26 = pop26 === r ? null : r; grid26(); renderPop26(true); });
       G26.append(t);
@@ -4400,11 +4617,20 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     const sq = () => $('grid26').querySelector('.sq26[data-i="' + S.qs.indexOf(r) + '"]');
     const q = el('textarea', 'pq'); q.rows = 3; q.maxLength = 160; q.value = r.q; q.placeholder = 'The question the class sees'; q.setAttribute('aria-label', 'Question');
     const a = el('input', 'pa'); a.type = 'text'; a.maxLength = 90; a.value = r.a; a.placeholder = 'The answer — only you see it, until you show it'; a.setAttribute('aria-label', 'Answer');
-    q.addEventListener('input', () => { r.q = q.value; own(); saveSoon(); const s = sq(); if (s) { s.querySelector('.sqq').textContent = r.q.trim() || 'Click to write a question'; s.classList.toggle('empty', !r.q.trim()); const ai = s.querySelector('.sqai'); if (ai) ai.remove(); } });
-    a.addEventListener('input', () => { r.a = a.value; own(); saveSoon(); const s = sq(); if (s) s.querySelector('.sqa').textContent = r.q.trim() ? r.a || '— no answer yet' : ''; });
+    const ckMath = el('button', 'pb rg-check-math', 'Confirm answer'); ckMath.type = 'button';
+    const mathNote = el('p', 'rg-math-note', 'Check answer: changing the question does not recalculate it.');
+    mathNote.setAttribute('role', 'status');
+    const mathRefresh = () => {
+      ckMath.hidden = mathNote.hidden = !r.checkMath; ckMath.disabled = !a.value.trim();
+      const card = sq(); if (card) { const ans = card.querySelector('.sqa');
+        ans.textContent = r.q.trim() ? (r.checkMath ? 'Check answer' : r.a || '— no answer yet') : ''; }
+    };
+    ckMath.addEventListener('click', e => { e.stopPropagation(); if (!a.value.trim()) return; r.mq = r.q; delete r.checkMath; mathRefresh(); saveSoon(); });
+    q.addEventListener('input', () => { if (r.math) { if (r.mq == null) r.mq = r.q; if (q.value.trim() === r.mq.trim()) delete r.checkMath; else r.checkMath = true; } r.q = q.value; own(); mathRefresh(); saveSoon(); const s = sq(); if (s) { s.querySelector('.sqq').textContent = r.q.trim() || 'Click to write a question'; s.classList.toggle('empty', !r.q.trim()); const ai = s.querySelector('.sqai'); if (ai) ai.remove(); } });
+    a.addEventListener('input', () => { const changed = r.a.trim() !== a.value.trim(); r.a = a.value; own(); if (changed && r.a.trim()) { delete r.checkMath; r.mq = r.q; } mathRefresh(); saveSoon(); });
     q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); a.focus(); } });
     a.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const k = S.qs.indexOf(r) + 1; pop26 = S.qs[k] || null; save(); grid26(); renderPop26(true); } });
-    P.append(el('label', 'pl', 'Question'), q, el('label', 'pl', 'Answer'), a);
+    P.append(el('label', 'pl', 'Question'), q, el('label', 'pl', 'Answer'), a, mathNote, ckMath); mathRefresh();
     if (!AIOFF) {
       const w = el('div', 'pw'), t = el('input', 'pt'), go = el('button', 'tbb ai small', '✨ Write'); t.type = 'text'; t.maxLength = 60;
       t.placeholder = 'About what? ' + (AIW.topic || aiTopics((AIG[S.who] || AIG.g68)[0])[0] || ''); t.setAttribute('aria-label', 'About what — ✨ writes one question on it');
@@ -5056,7 +5282,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     adopt(); aiDrop(); pop26 = null; const u = snap26(); const m = m35(); m.on = true;
     while (S.qs.length < S.count) S.qs.push({q: '', a: '', pin: false, own: false});
     const n = fill35(); S.qi = 0; afterChange();
-    say26(msg || (n + ' math problems · grades ' + bandName35(m.band) + ' — new numbers every time, the code works out every answer.'), '', u);
+    say26(msg || ('Generate math questions · ' + n + ' questions · grades ' + bandName35(m.band) + ' · roll for new numbers.'), '', u);
   }
 
   /* ── Ready sets: «🔢 Math problems» first; any other set turns it off ── */
@@ -5064,8 +5290,8 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
   sets26 = function () {
     sets434(); if (!FM35()) return;
     const box = $('jl26'), act = on35();
-    const b = el('button', 'tch m35'); b.type = 'button'; b.append(el('i', '', '🔢'), document.createTextNode('Math problems'));
-    b.setAttribute('aria-pressed', String(act)); b.title = 'Math problems made by a rule: new numbers every time, the code works out every answer';
+    const b = el('button', 'tch m35'); b.type = 'button'; b.append(el('i', '', '🔢'), document.createTextNode('Generate math questions'));
+    b.setAttribute('aria-pressed', String(act)); b.title = 'Choose the skills. Get new problems with answers.';
     b.addEventListener('click', e => { e.stopPropagation(); if (act) return; go35(); });
     const lab = box.querySelector('.tlab'); lab.after(b, el('i', 'jsep'));
     if (act) box.querySelectorAll('.tch:not(.m35)').forEach(x => x.setAttribute('aria-pressed', 'false'));
@@ -5074,7 +5300,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
 
   /* ── over the squares: the grade band, the kinds, the dress of word problems — one line of buttons, as Jeopardy's «▾ change» ── */
   function bar35() {
-    const M = FM35(), m = m35(), w = el('div', 'm35bar'); w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Math problems');
+    const M = FM35(), m = m35(), w = el('div', 'm35bar'); w.setAttribute('role', 'group'); w.setAttribute('aria-label', 'Generate math questions');
     const seg = el('span', 'm35seg'); seg.append(el('b', '', 'Grades'));
     M.bands.forEach(([id, l, t]) => { const b = el('button', '', l); b.type = 'button'; b.title = t; b.setAttribute('aria-pressed', String(m.band === id));
       b.addEventListener('click', e => { e.stopPropagation(); if (m.band === id) return; m.band = id; m.kinds = stars35(id); go35(); }); seg.append(b); });
@@ -5920,13 +6146,13 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
      Opening a set brings them back; a set saved before (no settings) opens as a fixed set, as it was. ══ */
   const clean53 = qs => qs.map(r => {
     const o = {q: r.q, a: r.a, pin: !!r.pin, own: !!r.own}; if (r.ai) o.ai = r.ai;
-    if (r.math) { o.math = r.math; if (r.skill) o.skill = r.skill; if (r.pk != null) o.pk = r.pk; if (r.pn != null) o.pn = r.pn; }
+    if (r.rgmPack) o.rgmPack = r.rgmPack; if (r.math) { o.math = r.math; if (r.checkMath) o.checkMath = true; if (r.mq != null) o.mq = r.mq; if (r.skill) o.skill = r.skill; if (r.pk != null) o.pk = r.pk; if (r.pn != null) o.pn = r.pn; }
     return o; });
   /* A set is the generator's while it has free generated lines (not pinned, not edited by hand) and the generator has its mix.
      Not by S.m35.on: a click on another subject turns «on» off before the teacher answers «where?» (v4.35), and «New set: English»
      stores the math set at that moment — with «on» the stored set lost its settings (caught in Dot's acceptance, 04.12). */
   const free53 = () => S.qs.some(r => r.math && !r.pin && !r.own);
-  const mset53 = () => (S.m35 && S.m35.parts && S.m35.parts.length && free53()) ? Object.assign(JSON.parse(JSON.stringify(S.m35)), {on: true}) : null;
+  const mset53 = () => (S.m35 && ((S.m35.parts && S.m35.parts.length) || (S.m35.kinds && S.m35.kinds.length)) && free53()) ? Object.assign(JSON.parse(JSON.stringify(S.m35)), {on: true}) : null;
   /* «Keep Math» (or ×) after that click: the generator comes back on, as it was before the click */
   let was53 = false;
   const back53 = () => { if (!was53 || pendingSubj) return false; was53 = false; if (S.m35 && !S.m35.on && free53()) { S.m35.on = true; return true; } return false; };
@@ -6311,7 +6537,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
       b.type = 'button'; b.title = src.title;
       b.setAttribute('aria-pressed', src.getAttribute('aria-pressed') === 'true' ? 'true' : 'false');
       b.textContent = src.textContent.trim();
-      if (src.classList.contains('m35')) b.append(el('small', '', 'new numbers every time'));
+      if (src.classList.contains('m35')) b.append(el('small', '', 'New problems with answers'));
       b.addEventListener('click', e => { e.stopPropagation(); src.click(); setTimeout(() => { if (cover58) fill58(); }, 60); });
       row.append(b);
     });
@@ -6413,7 +6639,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     const m = m35(), wrap = el('div', 'm59w'), sum = el('button', 'm59s');
     sum.type = 'button'; sum.setAttribute('aria-expanded', String(m59)); sum.title = 'The grades, the kinds of problems and how many of each';
     const kinds = mixOn41() ? 'your mix' : m.kinds.length + (m.kinds.length === 1 ? ' kind' : ' kinds');
-    sum.append(el('b', '', '🔢 Math problems'), el('span', '', 'grades ' + bandName35(m.band) + ' · ' + kinds + ' · new numbers every game'), el('span', 'car', m59 ? '▴' : '▾'));
+    sum.append(el('b', '', '🔢 Generate math questions'), el('span', '', 'grades ' + bandName35(m.band) + ' · ' + kinds + ' · roll for new numbers'), el('span', 'car', m59 ? '▴' : '▾'));
     sum.addEventListener('click', e => { e.stopPropagation(); m59 = !m59; grid26(); });
     bar.replaceWith(wrap); wrap.append(sum);
     if (m59) { bar.classList.add('m59pop'); wrap.append(bar); }
@@ -6556,9 +6782,8 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
   /* the header: «Teacher guide ↓» — the game's own instruction under the game (How it works led to the same place and was not found) */
   (function () {
     const fb = $('flipBtn'), how = $('how'); if (!fb || !how) return;
-    const a = el('a', 'h60l h62g', 'Teacher guide ↓'); a.href = '#how'; a.title = 'How to run this game in class, step by step — under the game';
-    a.addEventListener('click', e => { e.preventDefault(); how.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    fb.before(a); fb.hidden = true;
+    const a = el('a', 'h60l h62g', 'Teacher guide ↓'); a.href = '#how'; a.title = 'How to run this game in class';
+    document.querySelector('.h60t').append(a); fb.hidden = true;
   })();
   /* ══ v4.63 (16.12): the game screen plays smoothly — the author («Да, строй v4.63») on the run of the five games
      (dizajn/2026-12-16-review-games-progon-logiki.md): «эта кнопка как будто должна иметь возможность остановить часы»; «почему answer
@@ -7763,6 +7988,650 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
   film64 = function (kind) { return kind === 'zap' ? film67z() : kind === 'qqt' ? film67q() : film465(kind); };
   F64.zap = film64('zap'); F64.qqt = film64('qqt');
   ['zap', 'qqt'].forEach(k => F64[k].onStep(n => { lit64[k] = n; if (S.game === k) light64(k); }));
+
+  /* Review Games maker: the same three-stage layout as Bingo, with Review Games controls. */
+  (() => {
+    const maker=$('mk26'), cols=maker.querySelector('.s26'), oldSources=$('jl26'), deck=$('grid26');
+    const preview=$('rs30'), footer=maker.querySelector('.f26'), actions=footer.querySelector('.bact');
+    if(!preview||!deck||!actions) return;
+    const left=el('section','rgm-left'), right=el('section','rgm-right'), sourceRow=el('div','rgm-sources');
+    const sectionHead=(n,t)=>{const h=el('h2','rgm-head'); h.append(el('span','rgm-num',n),el('span','',t));return h;};
+    const listHead=el('div','rgm-listhead'), listTitle=sectionHead('1','Question list'), count=el('span','rgm-count');
+    const saveSet=$('save26'); saveSet.textContent='☆ Save set'; saveSet.title='Save these questions to My sets in this browser';
+    listHead.append(listTitle,count,$('t26d'),saveSet);
+    function button(t, f, cls='rgm-button') {
+      const b=el('button',cls,t); b.type='button'; b.addEventListener('click',e=>{e.stopPropagation(); f(b);});return b;
+    }
+    const ready=el('div','rgm-source rgm-ready'), own=el('div','rgm-source rgm-own'), itemBox=el('div','rgm-topics');
+    itemBox.id='rgm-topic-options'; itemBox.hidden=true;
+    const anchor=button('',()=>toggleTopics(itemBox.hidden)); anchor.id='rgm-topic';
+    const comb=el('span','rgm-set-icon','≡'), choice=el('span','rgm-set-name'), caret=el('span','rgm-set-caret','▾');
+    comb.setAttribute('aria-hidden','true');caret.setAttribute('aria-hidden','true');anchor.append(comb,choice,caret);
+    anchor.setAttribute('aria-controls',itemBox.id); anchor.setAttribute('aria-expanded','false');
+    itemBox.addEventListener('click',e=>e.stopPropagation());
+    ready.append(el('span','rgm-cap','Ready sets'),anchor,itemBox);
+    own.append(el('span','rgm-cap','Your own questions'),maker.querySelector('.t26'));
+    sourceRow.append(ready,own);
+    const scope=el('div','rgm-scope');
+    const setupHead=sectionHead('2','Preview'), rules=el('div','rgm-rules'), rightLabel=el('div','rgm-stage-head');
+    rightLabel.append(setupHead);
+    const game=el('span','rgm-current-game');game.id='rgm-choose-game';rightLabel.append(game);
+    left.append(sourceRow,listHead,$('n26'),deck); right.append(rightLabel,preview);
+    left.setAttribute('aria-label','Question list'); right.setAttribute('aria-label','Preview');
+    cols.append(left,right); cols.classList.add('rgm-cols');
+    const playHead=sectionHead('3','Game'), playLead=el('div','rgm-playlead'), playNote=el('p','rgm-playnote'), gameArea=el('section','rgm-game-area');
+    playLead.append(playHead,playNote); gameArea.append(playLead,rules,actions);
+    gameArea.setAttribute('aria-label','Game settings and launch'); footer.append(scope,gameArea);
+    const bottom=actions.querySelector('.bbtns'), dl=$('dl26'), pp=$('rs30d'), ppStatus=$('rs30m');
+    const downloads=el('details','rgm-downloads'), downloadLabel=el('summary','rgm-button','Download ▾'), downloadItems=el('div','rgm-download-items');
+    downloadLabel.addEventListener('click',e=>e.stopPropagation()); downloadItems.addEventListener('click',e=>e.stopPropagation());
+    downloads.append(downloadLabel,downloadItems); downloads.hidden=true; bottom.prepend(downloads);
+    document.addEventListener('click',e=>{if(downloads.open&&!downloads.contains(e.target))downloads.open=false;});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&downloads.open){downloads.open=false;downloadLabel.focus();}});
+    function dockDownloads(on){
+      const show=on&&S.game!=='qqt';downloads.hidden=!show;if(!show)downloads.open=false;
+      if(show){
+        if(dl.parentNode!==downloadItems)downloadItems.append(dl,pp,ppStatus);
+      }else{
+        if(dl.parentNode!==bottom)bottom.insertBefore(dl,$('go26'));
+        if(pp.parentNode===downloadItems) $('rs30').querySelector('.rf30').append(pp);
+        if(ppStatus.parentNode===downloadItems) $('rs30').append(ppStatus);
+      }
+    }
+    const packs={
+    equivalent: {name:'Equivalent fractions', lines:[
+      'Fill the blank: 1/2 = ?/8|4','Fill the blank: 1/3 = ?/12|4','Fill the blank: 2/3 = ?/15|10',
+      'Fill the blank: 3/4 = ?/20|15','Fill the blank: 2/5 = ?/25|10','Fill the blank: 5/6 = ?/24|20',
+      'Fill the blank: 3/8 = ?/32|12','Fill the blank: 4/7 = ?/21|12','Fill the blank: 5/9 = ?/27|15',
+      'Fill the blank: 7/10 = ?/40|28','Fill the blank: 3/5 = ?/35|21','Fill the blank: 7/8 = ?/56|49']},
+    compare: {name:'Compare fractions', lines:[
+      'Fill the blank with <, > or =: 3/8 ___ 5/8|<','Fill the blank with <, > or =: 2/3 ___ 2/5|>',
+      'Fill the blank with <, > or =: 3/4 ___ 5/6|<','Fill the blank with <, > or =: 2/3 ___ 4/6|=',
+      'Fill the blank with <, > or =: 5/8 ___ 3/4|<','Fill the blank with <, > or =: 7/10 ___ 2/3|>',
+      'Fill the blank with <, > or =: 4/5 ___ 7/10|>','Fill the blank with <, > or =: 2/5 ___ 3/7|<',
+      'Fill the blank with <, > or =: 4/9 ___ 1/2|<','Fill the blank with <, > or =: 6/8 ___ 9/12|=',
+      'Fill the blank with <, > or =: 5/6 ___ 7/9|>','Fill the blank with <, > or =: 11/12 ___ 9/10|>']}
+  };
+    const rows=Object.fromEntries(Object.entries(packs).map(([k,v])=>[k,v.lines.map(row)]));
+    let suppress=false;
+    function activePack() {
+      if(suppress || S.who!=='g68' || S.subj!=='math' || on35()) return '';
+      return S.qs.findLast(r=>!r.pin&&!r.own&&r.rgmPack)?.rgmPack || Object.keys(rows).find(k=>S.qs.some(r=>!r.pin&&!r.own&&rows[k].some(z=>z.q===r.q))) || '';
+    }
+    const oldPool=pool; pool=function(){const k=activePack();return k?shuffle(rows[k].slice()):oldPool();};
+    const originalName=autoName; autoName=function(){const k=activePack();return k?packs[k].name:originalName();};
+    const pickPack=(k,keep)=>{
+      const before=snap26();openP='';pendingSubj='';pop26=null;
+      adopt();aiDrop();S.subj='math';S.who='g68';S.setId='';S.qi=0;
+      if(S.m35){S.m35.on=false;S.m35.parts=null;}
+      const held=keep?S.qs.filter(r=>r.q.trim()&&(r.own||r.ai||r.pin)):[];
+      const strings=new Set(held.map(r=>r.q));
+      const fresh=rows[k].filter(r=>!strings.has(r.q)).map(r=>({q:r.q,a:r.a,pin:false,own:false,rgmPack:k}));
+      S.qs=held.concat(fresh).slice(0,30);S.count=S.qs.length;
+      toggleTopics(false);afterChange();say26(packs[k].name+' · '+list().length+' questions'+(held.length?' · '+held.length+' kept':''),'',before);
+      anchor.focus({preventScroll:true});
+    };
+    const mine69=()=>S.qs.filter(r=>r.q.trim()&&(r.own||r.ai||r.pin));
+    function ask69(mix,only,run,back){
+      const n=mine69().length, opt=(t,line,f)=>{const b=button(t,f);b.classList.add('rgm-choice');b.append(el('small','',line));return b;};
+      itemBox.hidden=false;anchor.setAttribute('aria-expanded','true');
+      itemBox.replaceChildren(el('p','rgm-notice',n+' edited, pinned or AI question'+(n===1?'':'s')+' already in this list.'));
+      itemBox.append(opt('Keep those questions','Mixes: '+n+' of yours + '+mix+'.',()=>run(true)),
+        opt('Replace the list','Replaces: only '+only+'. Undo brings yours back.',()=>run(false)),button('Go back',back));
+      itemBox.querySelector('button').focus();
+    }
+    function choosePack(k){
+      if(activePack()===k){toggleTopics(false);anchor.focus();return;}
+      const n=mine69().length;
+      if(!n){pickPack(k,false);return;}
+      const fresh=rows[k].filter(r=>!mine69().some(z=>z.q===r.q)).length;
+      ask69(fresh+' '+packs[k].name,rows[k].length+' '+packs[k].name,keep=>pickPack(k,keep),()=>drawTopics());
+    }
+    /* Generate math questions with the teacher's lines on the list: the same step. Keep — yours stay (✨ lines too: fill35 writes only into
+       free squares, so they are held for the moment), the generator fills the rest, at least 20; Replace — only generated, Undo brings yours back */
+    const pickGen69=keep=>{
+      const before=snap26(), mine=mine69(), ai=mine.filter(r=>r.ai&&!r.own&&!r.pin);toggleTopics(false);
+      if(keep){S.count=Math.min(30,Math.max(S.count,20,mine.length+8));ai.forEach(r=>r.pin=true);}
+      else{S.qs=S.qs.filter(r=>!mine.includes(r));S.count=Math.max(S.count,20);}
+      go35();ai.forEach(r=>r.pin=false);
+      const g=S.qs.filter(r=>r.math&&!r.own&&r.q.trim()).length;save();render();
+      say26('Generate math questions · '+g+' new'+(keep?' + '+mine.length+' of yours kept':' · yours left the list')+' · roll for new numbers.','',before);
+      anchor.focus({preventScroll:true});
+    };
+    function chooseGen69(){
+      if(on35()){toggleTopics(false);return;}
+      const n=mine69().length;
+      if(!n){oldSources.querySelector('.m35')?.click();return;}
+      const room=Math.min(30,Math.max(S.count,20,n+8))-n;
+      ask69(room+' generated',Math.max(S.count,20)+' generated',keep=>pickGen69(keep),()=>toggleTopics(false));
+    }
+    const oldSubj=()=>Array.from(oldSources.querySelectorAll('button.tch:not(.m35)'));
+    function clickSource(node){
+      if(!node)return;const was=activePack();
+      toggleTopics(false);suppress=true;
+      try {
+        if(was&&node.dataset.subj==='math'){
+          const b=snap26();adopt();aiDrop();S.qs.forEach(r=>delete r.rgmPack);deal();S.qi=0;afterChange();say26('Math · ready questions.','',b);
+        } else node.click();
+      } finally {suppress=false;}
+      updateMaker(true);anchor.focus({preventScroll:true});
+    }
+    /* fix v468 — one control, one place, as Classroom Bingo: the subject is chosen only in Subject under the list (Bingo: Topic at the
+       bottom); Ready sets lists the sets of that subject, not the subjects again */
+    const bankName=()=>subjName(S.subj)+' questions', subjNode=()=>oldSubj().find(b=>b.dataset.subj===S.subj);
+    function activeLabel(){
+      const k=activePack();if(k)return packs[k].name;
+      if(on35())return 'Generated math questions';
+      return oldSources.querySelector('.tch:not(.m35)[aria-pressed="true"]') ? bankName() : 'Choose a set';
+    }
+    function drawTopics(){
+      itemBox.textContent='';
+      const hit=activePack(), subject=S.subj;
+      if(S.who==='g68'&&(subject==='math'||hit)){
+        const group=el('div','rgm-topicgroup');group.append(el('b','','Fractions'));
+        Object.entries(packs).forEach(([k,v])=>{const b=button(v.name,()=>choosePack(k));b.dataset.rgmPack=k;b.setAttribute('aria-pressed',String(hit===k));group.append(b);});
+        itemBox.append(group);
+      }
+      const bank=el('div','rgm-topicgroup');bank.append(el('b','','Ready questions'));
+      if(subjNode()){const b=button(bankName(),()=>clickSource(subjNode()));b.setAttribute('aria-pressed',String(!hit&&activeLabel()===bankName()));bank.append(b);}
+      itemBox.append(bank);
+    }
+    function toggleTopics(on){
+      itemBox.hidden=!on; anchor.setAttribute('aria-expanded',String(on)); if(on)drawTopics();
+    }
+    document.addEventListener('click',e=>{if(!itemBox.hidden&&!ready.contains(e.target))toggleTopics(false);});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!itemBox.hidden){toggleTopics(false);anchor.focus();}});
+    const field=(label,id)=>{const l=el('label','rgm-field'), sel=el('select');sel.id=id;l.append(el('span','',label),sel);return[l,sel];};
+    const [grade,gradeSel]=field('Grade','rgm-grade'), [subject,subjectSel]=field('Subject','rgm-subject');
+    const gen=button('Generate math questions',()=>chooseGen69(),'rgm-button rgm-generate');
+    const more=button('Question count',()=>{pop26=null;openP=openP==='count'?'':'count';render();},'rgm-button');
+    gradeSel.addEventListener('change',()=>{suppress=true;try{ROWS().who.pick(gradeSel.value);}finally{suppress=false;}updateMaker(true);});
+    subjectSel.addEventListener('change',()=>{
+      const v=subjectSel.value, node=oldSubj().find(b=>b.dataset.subj===v);   /* fix v468: by the key — «Valentine’s Day» is «Valentine’s» on its button */
+      if(node)clickSource(node);else{adopt();ROWS().subj.pick(v);updateMaker(true);}
+    });
+    scope.append(grade,subject);ready.insertBefore(gen,itemBox);listHead.insertBefore(more,$('t26d'));
+    const opFill=(sel,list,val)=>{
+      const key=JSON.stringify(list.map(r=>[r[0],r[1]]));
+      if(sel.dataset.key!==key){sel.dataset.key=key;sel.replaceChildren(...list.map(([v,t])=>{const o=el('option','',t);o.value=v;return o;}));}
+      sel.value=String(val);
+    };
+    let rulesKey='';
+    function drawRules(){
+      const R=ROWS(), vis=VIS(), isPairs=S.game==='qqt';
+      const specs=RULE_IDS.filter(k=>vis[k]).map(k=>[k,R[k].cur]);
+      const key=JSON.stringify([S.game,S.students,S.teamsN,specs]);
+      if(key===rulesKey)return;rulesKey=key;rules.textContent='';
+      const [num,number]=field(isPairs?'Students':'Teams','rgm-size');
+      number.setAttribute('data-p','rgm');
+      if(isPairs){
+        opFill(number,Array.from({length:59},(_,i)=>[i+2,''+(i+2)]),S.students);
+        number.addEventListener('change',()=>{adopt();S.students=+number.value;save();render();});
+      }else{
+        opFill(number,R.teams.list.filter(([n])=>S.game!=='feet'||n<=4),S.teamsN);
+        number.addEventListener('change',()=>{adopt();R.teams.pick(+number.value);});
+      }
+      rules.append(num);
+      for(const [k] of specs){
+        const d=R[k], [f,s]=field(k==='time'?(isPairs?'Step timer':'Answer timer'):d.name,'rgm-rule-'+k);
+        opFill(s,d.list,d.cur);s.setAttribute('data-p','rgm');
+        s.addEventListener('change',()=>{const now=ROWS()[k];const z=now.list.find(([v])=>String(v)===s.value);if(z){adopt();now.pick(z[0]);}});
+        rules.append(f);
+      }
+      if(!isPairs){
+        const details=el('details','rgm-names'), label=el('summary','rgm-button','Team names'), entries=el('div','rgm-namefields');
+        label.addEventListener('click',e=>e.stopPropagation());
+        S.teams.forEach((t,i)=>{const x=el('input');x.value=t.name;x.maxLength=18;x.setAttribute('aria-label','Team '+(i+1)+' name');x.addEventListener('change',()=>{adopt();t.name=x.value.trim()||'Team '+(i+1);x.value=t.name;save();renderScores();});entries.append(x);});
+        details.append(label,entries);rules.append(details);
+      }
+    }
+    /* fix v468 — a tablet upright (768×1024): the two plates go over both columns, and the columns are as tall as the preview, so no empty
+       strip under the film and «Your own questions» has its width (sloj.css, the same media query) */
+    const upright=matchMedia('(min-width:761px) and (max-width:1100px) and (min-height:520px) and (orientation:portrait)');
+    upright.addEventListener('change',()=>updateMaker(true));
+    function updateMaker(force=false){
+      const on=isMk()&&!cover58&&!maker.hidden;if(on)$('sets26l').textContent='📂 My sets';
+      if(on&&upright.matches){if(sourceRow.parentNode!==maker)cols.before(sourceRow);}else if(sourceRow.parentNode!==left)left.prepend(sourceRow);
+      maker.classList.toggle('rgm-on',on); left.hidden=right.hidden=!on;
+      dockDownloads(on);scope.hidden=rules.hidden=!on;
+      if(!on){if(preview.parentNode===right)cols.append(preview);toggleTopics(false);return;}
+      if(preview.parentNode!==right)right.append(preview);
+      if(saveSet.parentNode!==listHead)listHead.append(saveSet);
+      if($('t26d').parentNode!==listHead)listHead.insertBefore($('t26d'),saveSet);
+      const n=list().length;
+      count.textContent=made69(n);
+      game.textContent=G().name;
+      const lbl=activeLabel();choice.textContent=lbl;
+      anchor.setAttribute('aria-label','Ready sets: '+lbl);
+      const R=ROWS();
+      opFill(gradeSel,R.who.list,S.who);opFill(subjectSel,R.subj.list,S.subj);
+      gen.hidden=!(S.subj==='math'||on35());   /* fix v468: Generate math questions is a set of Math, not a way to another subject */
+      more.textContent='Question count';
+      drawRules();
+      playNote.textContent=S.game==='qqt'?'Print one card per student. Use the board to show each step.':(S.game==='trash'||S.game==='grudge')?'No printing. Set out a bin and a paper ball.':S.game==='feet'?'No printing. Give each team a mini whiteboard or paper.':'No printing. Use mini whiteboards or paper for team answers.';
+    }
+    const foot=foot26;foot26=function(){foot();updateMaker();};
+    const realRender=render;render=function(){realRender.apply(this,arguments);updateMaker();};
+    const m=mark58; mark58=function(){m.apply(this,arguments);updateMaker();};
+  })();
+  // Caption belongs to the classroom view, not to the rules shown to pupils.
+  for (const [key, shown, range] of [['trash',4,'2–8'],['grudge',4,'2–8'],['zap',4,'2–8'],['feet',2,'2–4']]) {
+    const scene = F64[key]?.el.querySelector('#k6sTop');
+    if (!scene) continue;
+    const ns = 'http://www.w3.org/2000/svg';
+    const g = document.createElementNS(ns, 'g'); g.classList.add('rg-team-example'); g.setAttribute('aria-label', 'Example: '+shown+' teams. Set '+range+' teams in setup.');
+    const rect = document.createElementNS(ns, 'rect');
+    Object.entries({x:22,y:19,width:255,height:56,rx:10,fill:'#fff9e9',stroke:'#22232a','stroke-width':2}).forEach(([k,v])=>rect.setAttribute(k,v));
+    g.append(rect);
+    [[41,'Example: '+shown+' teams',19,800],[63,'Choose '+range+' in setup',16,650]].forEach(([y,line,size,weight])=>{
+      const t=document.createElementNS(ns,'text');
+      Object.entries({x:35,y,fill:'#22232a','font-size':size,'font-weight':weight}).forEach(([k,v])=>t.setAttribute(k,v));
+      t.textContent=line;g.append(t);
+    });
+    scene.append(g);
+  }
+
+  /* ══ v4.69 (17.12, item 2 of Dot's handover: sets and math): what the Question list is made of — the header under «① Question list»
+     says it after every choice: «20 questions · 12 Compare fractions + 8 your own», «20 questions · 15 generated + 5 your own».
+     A function declaration with no consts of this layer: Dot's updateMaker calls it while the page starts (v468 trap: TDZ). ══ */
+  function made69(n) {
+    const parts = new Map(), add = k => parts.set(k, (parts.get(k) || 0) + 1), PACK = {equivalent: 'Equivalent fractions', compare: 'Compare fractions'};
+    list().forEach(r => add(r.own ? 'your own' : r.ai ? 'from ✨' : r.pin ? 'pinned' : r.rgmPack ? (PACK[r.rgmPack] || 'fractions') : r.math ? 'generated' : subjName(S.subj) + ' ready'));
+    const head = n + (n === 1 ? ' question' : ' questions');
+    if (!parts.size) return head;
+    if (parts.size === 1) return head + ' · ' + [...parts.keys()][0];
+    return head + ' · ' + [...parts].map(([k, c]) => c + ' ' + k).join(' + ');
+  }
+  /* ══ v4.70 (17.12): the time slider counts by the rules of the board — the games of v466/vremya-sim.mjs (trash, grudge, zap, c4, answer,
+     nextTurn), carried here as they are, played with the page's own settings. Trashketball and Zap play one game to the end and note the
+     question at which each goal was reached first: the run does not depend on the goal, only where it stops (the same numbers as one run
+     per goal, a fraction of the work). A fixed seed for each setting: the same settings always give the same answer.
+     The rule (the skeleton dizajn/2026-12-17-review-games-polzunok.html, sborka/polzunok/polzunok-sim.mjs, the author «Хорошо работают
+     параметры»): the goal is the highest that 3 games in 4 reach by themselves within the minutes; the questions — enough for 9 games in 10;
+     at most 30 (the page holds 1–30). About 7 answers in 10 right, the shots and the class's choices — our estimates. ══ */
+  const SIM70 = (() => {
+    const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    let R = rng(1712);
+    const pick = a => a[Math.floor(R() * a.length)];
+    const SEC = {read: 5, mark1: 5, markT: 3, steal: 30, throw: 30, wipe: 15, card: 10, drop: 10};
+    const MAKE = {1: .7, 2: .5, 3: .3};
+    const P = .7, GAMES = 1000, MAXQ = 30;
+    const GOALS = {trash: [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 25], zap: [50, 100, 150, 200, 250, 300, 400, 500]};
+
+    function answer(st, n, p, mode, steal, alive) {
+      let s = SEC.read + st.clock;
+      if (mode === 'all') { s += SEC.markT * n; const Rt = []; for (let i = 0; i < n; i++) if (alive(i) && R() < p) Rt.push(i); return {Rt, s}; }
+      s += SEC.mark1; const t = st.turn;
+      if (R() < p) return {Rt: [t], s};
+      if (steal && n > 1) { s += SEC.steal; let j = (t + 1) % n; while (!alive(j) && j !== t) j = (j + 1) % n; if (j !== t && R() < p) return {Rt: [j], s}; }
+      return {Rt: [], s};
+    }
+    const nextTurn = (st, n, mode, alive) => { if (mode !== 'one') return; let j = st.turn; do { j = (j + 1) % n; } while (!alive(j) && j !== st.turn); st.turn = j; };
+    /* the first question at which the best team has each goal: [{q, secs}] in the order of the goals; q null — not within 200 questions */
+    function firsts(sc, goals, hit, q, secs) { const top = Math.max(...sc); while (hit.length < goals.length && top >= goals[hit.length]) hit.push({q, secs}); }
+    function trash(n, p, mode, steal, clock, goals) {
+      const st = {turn: 0, clock}, sc = Array(n).fill(0), all = () => true, hit = []; let secs = 0;
+      for (let q = 1; q <= 200 && hit.length < goals.length; q++) {
+        const {Rt, s} = answer(st, n, p, mode, steal, all); secs += s;
+        if (Rt.length) { Rt.forEach(i => sc[i]++); const a = pick(Rt), l = 1 + Math.floor(R() * 3); if (R() < MAKE[l]) sc[a] += l; secs += SEC.throw; }
+        nextTurn(st, n, mode, all); firsts(sc, goals, hit, q, secs);
+      }
+      while (hit.length < goals.length) hit.push({q: null, secs, full: 200});
+      return hit;
+    }
+    const DECK = ['+10', '+10', '+20', '+20', '+30', '+50', '−10', '−20', '×2', 'Swap', 'ZAP', 'ZAP'];
+    function zap(n, p, mode, steal, clock, goals) {
+      const st = {turn: 0, clock}, sc = Array(n).fill(0), all = () => true, hit = []; let secs = 0, deck = [];
+      for (let q = 1; q <= 300 && hit.length < goals.length; q++) {
+        const {Rt, s} = answer(st, n, p, mode, steal, all); secs += s;
+        if (Rt.length) {
+          Rt.forEach(i => { sc[i] += 10; }); const a = pick(Rt); secs += SEC.card;
+          if (!deck.length) deck = DECK.slice().sort(() => R() - .5);
+          const c = deck.splice(Math.floor(R() * deck.length), 1)[0];
+          if (c[0] === '+') sc[a] += +c.slice(1); else if (c[0] === '−') sc[a] = Math.max(0, sc[a] - +c.slice(1));
+          else if (c === '×2') sc[a] *= 2; else if (c === 'ZAP') sc[a] = 0;
+          else { let b = -1; sc.forEach((x, i) => { if (i !== a && (b < 0 || x > sc[b])) b = i; }); [sc[a], sc[b]] = [sc[b], sc[a]]; }
+        }
+        nextTurn(st, n, mode, all); firsts(sc, goals, hit, q, secs);
+      }
+      while (hit.length < goals.length) hit.push({q: null, secs, full: 300});
+      return hit;
+    }
+    /* Grudgeball as the page plays it: 10 X's each, a team at zero comes back with a made shot; the original end — one team has X's left */
+    function grudge(n, p, mode, steal, clock) {
+      const st = {turn: 0, clock}, xs = Array(n).fill(10), all = () => true; let secs = 0;
+      for (let q = 1; q <= 300; q++) {
+        const {Rt, s} = answer(st, n, p, mode, steal, all); secs += s;
+        if (Rt.length) {
+          const a = pick(Rt), l = R() < .5 ? 2 : 3, made = R() < MAKE[l]; secs += SEC.throw;
+          if (xs[a] === 0) { if (made) xs[a] += l === 2 ? 4 : 5; }
+          else { let k = made ? (l === 2 ? 4 : 5) : 2; secs += SEC.wipe;
+            while (k-- > 0) { const tg = xs.map((x, i) => i).filter(i => i !== a && xs[i] > 0); if (!tg.length) break; xs[pick(tg)]--; } }
+        }
+        nextTurn(st, n, mode, all);
+        if (xs.filter(x => x > 0).length <= 1) return {q, secs};
+      }
+      return {q: null, secs, full: 300};
+    }
+    /* Connect Four: four in a row; a team takes its winning column 9 times in 10 and blocks another team's 6 in 10 (the maker's model, loosened) */
+    function c4(n, p, mode, steal, clock) {
+      const g = Array(42).fill(-1), st = {turn: 0, clock}, all = () => true; let secs = 0, pri = 0;
+      const open = c => { for (let r = 5; r >= 0; r--) if (g[r * 7 + c] < 0) return r; return -1; };
+      const line = (r, c, k) => [[1, 0], [0, 1], [1, 1], [1, -1]].some(([dr, dc]) => { let m = 1;
+        for (const s of [-1, 1]) { let rr = r + s * dr, cc = c + s * dc; while (rr >= 0 && rr < 6 && cc >= 0 && cc < 7 && g[rr * 7 + cc] === k) { m++; rr += s * dr; cc += s * dc; } }
+        return m >= 4; });
+      const wins = (c, k) => { const r = open(c); if (r < 0) return false; g[r * 7 + c] = k; const w = line(r, c, k); g[r * 7 + c] = -1; return w; };
+      for (let q = 1; q <= 200; q++) {
+        const {Rt, s} = answer(st, n, p, mode, steal, all); secs += s;
+        if (Rt.length) {
+          let a = Rt[0];
+          if (Rt.length > 1) { for (let k = 0; k < n; k++) { const i = (pri + k) % n; if (Rt.includes(i)) { a = i; break; } } pri = (a + 1) % n; }
+          const cols = [0, 1, 2, 3, 4, 5, 6].filter(c => open(c) >= 0);
+          let c = R() < .9 ? cols.find(c => wins(c, a)) : undefined;
+          if (c == null && R() < .6) c = cols.find(c => [...Array(n).keys()].some(o => o !== a && wins(c, o)));
+          if (c == null) c = pick(cols);
+          const r = open(c); g[r * 7 + c] = a; secs += SEC.drop;
+          if (line(r, c, a)) return {q, secs};
+          if (g.every(x => x >= 0)) return {q: null, secs, full: q};
+        }
+        nextTurn(st, n, mode, all);
+      }
+      return {q: null, secs, full: 200};
+    }
+
+    const qt = (a, x) => a[Math.min(a.length - 1, Math.floor(x * a.length))];
+    /* games that end by themselves within the minutes; the questions a game uses — at its end, or ≈ by its pace when the clock ends it
+       (full — the questions a game with no end ran: 200 or 300, or the question that filled the Connect Four board) */
+    function within(gs, mins) {
+      const cap = mins * 60; let nat = 0; const used = [];
+      for (const g of gs) {
+        if (g.q != null && g.secs <= cap) { nat++; used.push(g.q); }
+        else { const base = g.q == null ? g.full : g.q; used.push(Math.max(1, g.secs <= cap ? base : Math.ceil(base * cap / g.secs))); }
+      }
+      used.sort((a, b) => a - b);
+      const ends = gs.map(g => g.q != null ? g.secs / 60 : Infinity).sort((a, b) => a - b);
+      return {nat: nat / gs.length, prep: qt(used, .9), med: qt(ends, .5)};
+    }
+    const hash = t => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h | 0; };
+    const CACHE = new Map();
+    /* the games of one setting, played once: trash/zap — per goal; grudge/c4 — one list */
+    function games(g, n, mode, steal, clock) {
+      const key = [g, n, mode, steal ? 1 : 0, clock].join('|'); if (CACHE.has(key)) return CACHE.get(key);
+      R = rng(hash(key)); let out;
+      if (g === 'trash' || g === 'zap') {
+        const goals = GOALS[g], per = goals.map(() => []), f = g === 'trash' ? trash : zap;
+        for (let i = 0; i < GAMES; i++) f(n, P, mode, steal, clock, goals).forEach((h, k) => per[k].push(h));
+        out = {goals, per};
+      } else { const f = g === 'grudge' ? grudge : c4, gs = []; for (let i = 0; i < GAMES; i++) gs.push(f(n, P, mode, steal, clock)); out = {gs}; }
+      CACHE.set(key, out); return out;
+    }
+    /* the answer for the slider: {goal, prep, nat, med, low} — low: no goal fits these minutes, the clock ends the game */
+    function calc(g, n, mode, steal, clock, mins) {
+      const G = games(g, n, mode, steal, clock);
+      if (G.gs) { const w = within(G.gs, mins); return {goal: null, prep: Math.min(MAXQ, w.prep), nat: w.nat, med: w.med, low: false}; }
+      let best = null;
+      G.goals.forEach((goal, k) => { const w = within(G.per[k], mins); if (w.nat >= .75 && w.prep <= MAXQ) best = Object.assign({goal}, w); });
+      if (best) return Object.assign(best, {low: false});
+      const w = within(G.per[0], mins);
+      return {goal: null, prep: Math.min(MAXQ, w.prep), nat: w.nat, med: w.med, low: true};
+    }
+    return {calc, GAMES, P};
+  })();
+  /* ══ v4.70 (17.12): the time for the game sets the game — the slider in ③ Game, the game clock on the class screen, the end of the game.
+     The brief dizajn/2026-12-17-review-games-v470-zadanie.md; the skeleton dizajn/2026-12-17-review-games-polzunok.html (the author:
+     «Хорошо работают параметры, да, мне нравится»); his two words: too few questions → «Строка и редактор»; the time is up → «Объявляет
+     победителя». Dot's handover, item 3: «Соедини калькулятор с реальными настройками и коротко покажи, от чего зависит оценка. Время
+     подготовки, время игры и оценка модели должны быть различимы».
+     · Three numbers: Prep — before class, beside Dot's line of things (our estimate) · Game — the minutes on the slider = the clock on the
+       class screen · Estimate — what the count says, «usually over in ≈ 14 min»; «depends on…» names the settings it is counted from.
+     · The slider has its own key S.gmin (S.secs is the answer timer): 20 by default, 5–45 by 5. The question count stays the size of the
+       list (one control, one place); the slider says if the list is enough — «4 more needed · Add 4 →» opens empty squares in the list;
+       a quick set of Generate math questions tops itself up to the number.
+     · The end: Trashketball and Zap — the first team to the goal wins at once; Grudgeball — its original end, one team with X's left
+       (10 X's each, as before); Connect Four — four in a row, as before; every game — the game clock: «Last question», the question is
+       played to its end, then the team ahead wins (a tie names the tied teams). Connect Four and Quiz Quiz Trade name no winner at the
+       clock, as when the questions run out. Not built — the author's to decide: Grudgeball's other ends, X's by minutes, three in a row,
+       a tie-break question. ══ */
+  S.gmin = Math.max(5, Math.min(45, Math.round((+S.gmin || 20) / 5) * 5));
+  if (urlOver) { S.gt70 = null; S.end70 = null; }
+  const gx70 = (() => { try { const v = +new URLSearchParams(location.search).get('gx'); return v > 0 && v <= 600 ? v : 1; } catch (e) { return 1; } })();   /* a test: the game clock ×N, never in the page */
+  const end70 = () => !!(S.end70 && S.end70.g === S.game);
+  const gt70 = () => (S.gt70 && S.gt70.g === S.game ? +S.gt70.s || 0 : 0);
+  const left70 = () => S.gmin * 60 - gt70();
+  const mmss70 = s => { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  if (end70() && list().length) V.phase = 'over';
+
+  /* ── the count, from the page's own settings ── */
+  const PREP70 = {trash: [3, 'tape three lines on the floor, set out the can, crumple a paper ball'], grudge: [3, 'tape a 2-point and a 3-point line, set out the can, crumple a paper ball'],
+    zap: [2, 'a mini whiteboard or a sheet of paper and a pen for each team'], feet: [2, 'a mini whiteboard or a sheet of paper and a pen for each team'],
+    qqt: [10, 'print the cards, cut them apart and fold each in half']};
+  function res70() {
+    const g = S.game, M = S.gmin;
+    if (g === 'qqt') { const c = S.qsecs || 30, round = T66.pair + 2 * c + T66.trade; return {g, M, round, c, rounds: Math.max(1, Math.floor(M * 60 / round))}; }
+    const n = S.teamsN, mode = ansMode(), steal = mode === 'one' && S.miss === 'steal' && n > 1, clock = S.secs || 30;
+    return Object.assign({g, M, n, mode, steal, clock}, SIM70.calc({trash: 'trash', zap: 'zap', grudge: 'grudge', feet: 'c4'}[g], n, mode, steal, clock, M));
+  }
+  const of10 = v => { const k = Math.round(v * 10); return k >= 10 ? 'almost every game' : k <= 0 ? 'hardly any game' : k + ' game' + (k === 1 ? '' : 's') + ' of 10'; };
+  const about70 = m => '≈ ' + Math.max(1, Math.round(m)) + ' min';
+  /* the words of the three lines and of the hover */
+  function words70(r) {
+    if (r.g === 'qqt') return {res: '<b>' + r.rounds + ' rounds</b> of ' + r.round + ' seconds · a card for each student', short: r.rounds + ' rounds of ' + r.round + ' s',
+      est: 'No winner: the clock ends it', dep: 'A round: ' + T66.pair + ' s to pair up, ' + r.c + ' for A to ask, ' + r.c + ' for B, ' + T66.trade + ' to trade cards — '
+        + (S.qsecs ? 'your step clock' : 'no step clock: 30 a step, our guess') + '. The game clock ends the game; nobody wins Quiz Quiz Trade.'};
+    const dep = 'Counted from your settings: ' + r.n + ' teams · ' + (r.mode === 'all' ? 'every team answers' : 'one team answers' + (r.steal ? ', the next team steals' : ', nobody steals'))
+      + ' · ' + (S.secs ? S.secs + ' s to answer' : 'no answer timer (30 s, our guess)') + ' · about 7 answers in 10 right (our guess). '
+      + SIM70.GAMES.toLocaleString('en-US') + ' games played by the rules of the board; no game has been timed in a class yet.';
+    const prep = ' · prepare <b>' + r.prep + ' questions</b>', med = isFinite(r.med) && r.med <= r.M ? 'Usually over in ' + about70(r.med) : 'Usually the clock ends it';
+    if (r.g === 'trash' || r.g === 'zap') {
+      if (!r.goal) return {res: 'No goal fits ' + r.M + ' min: the clock ends the game' + prep, short: 'the clock ends it', est: 'The team ahead at ' + r.M + ' min wins',
+        dep: dep + ' Even the smallest goal is not reached in 3 games of 4 within ' + r.M + ' minutes.'};
+      return {res: 'Play to <b>' + r.goal + ' points</b>' + prep, short: 'to ' + r.goal + ' points', est: med,
+        dep: dep + ' The goal is the highest that 3 games in 4 reach within ' + r.M + ' minutes; the game clock ends the 4th — the team ahead wins. '
+          + r.prep + ' questions are enough in 9 games of 10.'};
+    }
+    if (r.g === 'grudge') return {res: 'Prepare <b>' + r.prep + ' questions</b>', short: '10 X’s each',
+      est: 'One team left before the clock in ' + of10(r.nat), dep: dep + ' Grudgeball ends when one team has X’s left (10 X’s each); otherwise the game clock ends it and the most X’s wins. '
+        + r.prep + ' questions are enough in 9 games of 10.'};
+    return {res: 'Four in a row wins' + prep, short: 'four in a row', est: 'Four in a row before the clock in ' + of10(r.nat),
+      dep: dep + ' The rest end with the game clock: no four in a row, no winner. ' + r.prep + ' questions are enough in 9 games of 10.'};
+  }
+
+  /* ── ③ Game: the slider in the place of «✓ 20 — each of 4 teams answers 5» and «Ends with question 20» (v466) ── */
+  const gm70 = el('div', 'gm70'); gm70.id = 'gm70';
+  gm70.innerHTML = '<div class="sl70"><label for="gmin70">Time for the game</label><input type="range" id="gmin70" min="5" max="45" step="5" aria-describedby="res70">'
+    + '<output id="gmo70" for="gmin70"></output></div><p class="res70" id="res70"></p><p class="have70" id="have70"></p>'
+    + '<p class="est70" id="est70"><span id="estt70"></span> · <button type="button" class="dep70" id="dep70" aria-expanded="false" aria-controls="why70">depends on…</button></p>'
+    + '<p class="why70" id="why70" hidden></p>';
+  $('next26').before(gm70);
+  const prep70 = el('span', 'prep70'); prep70.id = 'prep70';
+  let topBusy70 = false;
+  function draw70() {
+    const pl = document.querySelector('.rgm-playlead'); if (pl && prep70.parentNode !== pl) pl.append(prep70);
+    const P = PREP70[S.game] || PREP70.trash; prep70.textContent = 'Prep ≈ ' + P[0] + ' min, before class';
+    prep70.title = 'Before class: ' + P[1] + '. Not part of the game time. Our estimate, not measured.';
+    const r = res70(), w = words70(r), n = list().length, sl = $('gmin70');
+    if (document.activeElement !== sl || sl.value !== String(S.gmin)) sl.value = String(S.gmin);
+    $('gmo70').textContent = S.gmin + ' min';
+    sl.title = 'The minutes the game has. The class screen counts them down; when they run out, the board finishes the question and '
+      + (S.game === 'feet' || S.game === 'qqt' ? 'the game ends.' : 'the team ahead wins.');
+    $('res70').innerHTML = '<span class="cv70">' + S.gmin + ' min · </span>' + w.res;
+    $('estt70').textContent = w.est; $('est70').title = w.dep; $('dep70').title = w.dep; $('why70').textContent = w.dep;
+    const hv = $('have70'), gen = typeof on35 === 'function' && on35() && !mixOn41();
+    const need = r.g === 'qqt' ? Math.min(30, S.students) : r.prep, lack = need - n;
+    hv.textContent = ''; hv.className = 'have70 ' + (lack > 0 ? 'no' : 'ok');
+    if (gen && !live) {
+      hv.textContent = '✓ ' + Math.max(n, need) + ' problems — new numbers every time';
+      if (lack > 0 && !topBusy70 && S.qs.length < 30) { topBusy70 = true; setTimeout(() => { topBusy70 = false; top70(); }, 0); }
+    } else if (lack > 0) {
+      hv.append(document.createTextNode((n ? 'You have ' + n : 'No questions yet') + ' — ' + lack + ' more needed'));
+      const a = el('button', 'add70', 'Add ' + lack + ' →'); a.type = 'button';
+      a.title = 'Opens ' + lack + ' empty square' + (lack === 1 ? '' : 's') + ' at the end of your list: type a question, or take a ready one with 🎲';
+      a.addEventListener('click', e => { e.stopPropagation(); add70(lack); }); hv.append(a);
+      if (r.g === 'qqt' && S.students > n) hv.title = S.students + ' students: with ' + n + ' questions, ' + (S.students - n) + ' cards repeat';
+    } else {
+      hv.textContent = 'You have ' + n + ' ✓' + (r.g === 'qqt' ? (S.students > n ? ' · ' + (S.students - n) + ' cards repeat' : ' — a card for each student') : '');
+      hv.title = r.g === 'qqt' ? 'One card for each of ' + S.students + ' students' : need + ' are enough in 9 games of 10';
+    }
+  }
+  $('gmin70').addEventListener('input', e => { S.gmin = +e.target.value; draw70(); });
+  $('gmin70').addEventListener('change', e => { S.gmin = +e.target.value; adopt(); save(); render(); });
+  $('gmin70').addEventListener('click', e => e.stopPropagation());
+  let raf70 = 0;   /* a question typed in a square: «You have 21 — 3 more needed» at once, as the slide follows the typing (v430) */
+  $('pop26').addEventListener('input', () => { cancelAnimationFrame(raf70); raf70 = requestAnimationFrame(draw70); });
+  $('dep70').addEventListener('click', e => { e.stopPropagation(); const w = $('why70'); w.hidden = !w.hidden; $('dep70').setAttribute('aria-expanded', String(!w.hidden)); });
+  document.addEventListener('click', e => { const w = $('why70'); if (w && !w.hidden && !gm70.contains(e.target)) { w.hidden = true; $('dep70').setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('keydown', e => { const w = $('why70'); if (e.key === 'Escape' && w && !w.hidden) { w.hidden = true; $('dep70').setAttribute('aria-expanded', 'false'); } });
+
+  /* «Add N →» (the author's «Строка и редактор»): empty squares at the end of the list, the first one open for typing */
+  function add70(k) {
+    if (cover58) { cover58 = false; mark58(); }
+    adopt(); aiDrop(); const u = snap26();
+    const empty = S.qs.filter(r => !r.q.trim()).length, add = Math.min(30 - S.qs.length, Math.max(0, k - empty));
+    for (let i = 0; i < add; i++) S.qs.push({q: '', a: '', pin: false, own: true});
+    S.count = S.qs.length; const first = S.qs.find(r => !r.q.trim()) || null; pop26 = first; save(); render();
+    const i = first ? S.qs.indexOf(first) : -1, sq = i >= 0 && $('grid26').querySelector('.sq26[data-i="' + i + '"]');
+    if (sq) sq.scrollIntoView({block: 'nearest'});   /* the square first, then its window beside it */
+    renderPop26(true);
+    say26(k + ' empty square' + (k === 1 ? '' : 's') + ' at the end of the list — type your questions, or 🎲 in a square takes a ready one.', '', u);
+  }
+  /* Generate math questions tops itself up to the number the slider asks for (≤ 30): new problems in the new squares */
+  function top70() {
+    if (live || !(on35() && !mixOn41())) return;
+    const need = Math.min(30, res70().prep), n = list().length; if (n >= need) return;
+    const idx = S.qs.map((r, i) => r.q.trim() ? -1 : i).filter(i => i >= 0).slice(0, need - n);
+    while (idx.length < need - n && S.qs.length < 30) { S.qs.push({q: '', a: '', pin: false, own: false}); idx.push(S.qs.length - 1); }
+    fill35(idx); S.count = S.qs.length; save(); render();
+    say26(idx.length + ' more problem' + (idx.length === 1 ? '' : 's') + ' for ' + S.gmin + ' minutes — new numbers, the code works out every answer.');
+  }
+
+  /* ── the game clock on the class screen: it runs from the first question, stops while the board is closed, keeps with the game ── */
+  let last70 = performance.now(), saved70 = 0, was70 = left70() <= 0;
+  const runs70 = () => live && !how && !end70() && V.phase !== 'over' && !(S.game === 'feet' && /^c4(win|full)$/.test(V.phase)) && (S.game === 'qqt' || list().length > 0);
+  function show70() {
+    let c = $('gclk70'); if (!c) { const pi = $('pInfo'); if (!pi) return; c = el('span', 'gclk70'); c.id = 'gclk70'; pi.before(c); }
+    const on = runs70(); c.hidden = !on; if (!on) return;
+    const L = left70(), last = L <= 0, t = last ? (S.game === 'qqt' ? 'Last round' : 'Last question') : '⏱ ' + mmss70(L);
+    if (c.textContent !== t) c.textContent = t; c.classList.toggle('last', last);
+    c.title = last ? 'The ' + S.gmin + ' minutes are up: ' + (S.game === 'qqt' ? 'this round is the last.' : 'this question is played to its end, then ' + (S.game === 'feet' ? 'the game ends.' : 'the team ahead wins.'))
+      : 'The game clock: ' + S.gmin + ' minutes, set under ③ Game. It stops while the board is closed.';
+  }
+  function tick70() {
+    const now = performance.now(), dt = Math.min(120, (now - last70) / 1000); last70 = now;
+    if (!runs70()) { show70(); return; }
+    S.gt70 = {g: S.game, s: gt70() + dt * gx70};
+    const last = left70() <= 0;
+    if (last && !was70) { was70 = true; save(); saved70 = now; }
+    else if (!last) was70 = false;
+    if (now - saved70 > 5000) { saved70 = now; save(); }
+    show70();
+  }
+  setInterval(tick70, 250);
+  addEventListener('pagehide', () => { if (live) { tick70(); save(); } });
+
+  /* ── the end of the game ── */
+  const goal70 = () => { if (S.game !== 'trash' && S.game !== 'zap') return 0; const r = res70(); return r.goal || 0; };
+  const reached70 = () => { const g = goal70(); return !!g && S.teams.some(t => t.score >= g); };
+  const oneLeft70 = () => S.game === 'grudge' && S.teams.length > 1 && S.teams.filter(t => t.xs > 0).length <= 1;
+  function finish70(why) {
+    stopClock(); $('clk').textContent = ''; V.shown40 = false; V.miss63 = false;
+    S.end70 = {g: S.game, why, goal: goal70(), round: S.qq.round}; V.phase = 'over'; save(); render();
+  }
+  const nextQ470 = nextQ;
+  nextQ = function () {
+    if (S.game !== 'qqt' && list().length && V.phase !== 'over') {
+      const why = reached70() ? 'goal' : oneLeft70() ? 'last' : left70() <= 0 ? 'time' : '';
+      if (why) { finish70(why); return; }
+    }
+    nextQ470.apply(this, arguments);
+  };
+  /* Zap: a card that takes a team to the goal ends the game at once, no «Next question» between */
+  const card470 = pickCard;
+  pickCard = function () { card470.apply(this, arguments); if (S.game === 'zap' && V.phase === 'next' && reached70()) finish70('goal'); };
+  const swap470 = swapWith;
+  swapWith = function () { swap470.apply(this, arguments); if (S.game === 'zap' && V.phase === 'next' && reached70()) finish70('goal'); };
+  /* Quiz Quiz Trade: the round that is on when the time is up is the last one */
+  const qq470 = qqNext;
+  qqNext = function () {
+    if (S.game === 'qqt' && S.qq.step === 3 && left70() <= 0 && !end70()) { stopClock(); $('clk').textContent = ''; S.end70 = {g: 'qqt', why: 'time', round: S.qq.round}; save(); render(); return; }
+    if (end70()) return;
+    qq470.apply(this, arguments);
+  };
+  const qqt470 = renderQQT;
+  renderQQT = function (st, L) {
+    if (!end70()) { qqt470(st, L); return; }
+    const qc = el('div', 'qcol over'), ctl = el('div', 'ctl'), rd = S.end70.round || S.qq.round;
+    qc.append(el('p', 'whoq', rd + (rd === 1 ? ' round' : ' rounds') + ' · ' + S.gmin + ' minutes'), el('p', 'big', 'Time is up'));
+    ctl.append(tb('Play again', 'Back to round 1 — the cards stay', newGame, 'main'), tb('↶ Back', 'Back to the last step of round ' + rd, () => { S.end70 = null; save(); render(); }));
+    qc.append(ctl); st.append(qc);
+  };
+  window.addEventListener('keydown', e => { if (live && !how && S.game === 'qqt' && end70() && (e.code === 'Space' || e.key === 'Enter')) { const t = e.target; if (t && t.tagName === 'BUTTON') return; e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
+  const undo470 = undo;
+  undo = function () {
+    if (end70()) { S.end70 = null; if (!S.log.length) { freshV(); save(); render(); return; } }
+    undo470.apply(this, arguments);
+  };
+  const new470 = newGame;
+  newGame = function () { S.end70 = null; S.gt70 = null; was70 = false; new470.apply(this, arguments); };
+  /* ▶ Play on a game that never started: its clock starts at zero; a Quiz Quiz Trade that ended — a new one */
+  const open470 = openProj;
+  openProj = function () {
+    if (S.game === 'qqt' ? end70() : false) newGame();
+    else if (S.game === 'qqt' ? !(S.qq.step || S.qq.round > 1) : !progress()) { S.gt70 = null; was70 = false; }
+    last70 = performance.now(); open470.apply(this, arguments);
+  };
+  const close470 = closeProj;
+  closeProj = function () { const was = live; if (was) tick70(); close470.apply(this, arguments); if (was) save(); };
+
+  /* the screens: the end says why it ended; the board's top carries the game clock */
+  const stage470 = renderStage;
+  renderStage = function () {
+    if (end70() && S.game !== 'qqt' && list().length && V.phase !== 'over') V.phase = 'over';
+    stage470.apply(this, arguments); show70();
+    if (!end70() || V.phase !== 'over' || S.game === 'qqt') return;
+    const w = document.querySelector('#stage .qcol.over > .whoq'); if (!w) return;
+    const e = S.end70, nm = (S.teams.find(t => t.xs > 0) || {}).name;
+    const big = document.querySelector('#stage .qcol.over > .big'), tie = big && /^A tie: /.test(big.textContent) && big.textContent.slice(7).split(' and ');
+    if (tie && tie.length > 2) big.textContent = 'A tie: ' + tie.slice(0, -1).join(', ') + ' and ' + tie[tie.length - 1];
+    w.textContent = e.why === 'goal' ? 'First to ' + e.goal + ' points' : e.why === 'last' ? 'Only ' + nm + ' has X’s left'
+      : 'Time is up · ' + (S.game === 'feet' ? 'no four in a row' : S.gmin + ' minutes');
+  };
+  const top470 = renderTop;
+  renderTop = function () { top470.apply(this, arguments); if (end70() && S.game === 'feet' && list().length) $('pInfo').textContent = 'Question ' + Math.min(S.qi + 1, list().length) + ' of ' + list().length; };
+  const render470 = render;
+  render = function () {
+    if (end70() && S.game !== 'qqt' && list().length && V.phase !== 'over') V.phase = 'over';
+    render470.apply(this, arguments); draw70(); show70();
+    const t = $('resumeTxt'), rs = $('resume');   /* the saved line by ▶ Go on: the clock keeps with the game */
+    if (t && rs && !rs.hidden && gt70() > 0 && !/ left ·|time is up/.test(t.textContent)) {
+      const L = left70(), c = L > 0 ? mmss70(L) + ' left' : 'time is up';
+      t.textContent = / and the scores/.test(t.textContent) ? t.textContent.replace(' and the scores', ', the scores, ' + c) : t.textContent.replace(/^(Saved: round \d+)/, '$1, ' + c);
+      rs.title = 'The game clock keeps with the game: ' + (L > 0 ? mmss70(L) + ' of ' + S.gmin + ':00 left' : 'the time is up, the next question is the last') + '. ' + (rs.title || '');
+    }
+  };
+  const foot470 = foot26;
+  foot26 = function () { foot470.apply(this, arguments); draw70(); };
+  const mark470 = mark58;
+  mark58 = function () { mark470.apply(this, arguments); draw70(); };
+
+  /* How … goes: the last rule says how the game ends now; the line under it — the slider's numbers (it said «A game of 20 questions takes…») */
+  const instr470 = renderInstr;
+  renderInstr = function () {
+    instr470.apply(this, arguments);
+    const box = $('instr'); if (!box) return;
+    const li = box.querySelectorAll('ol li'), lastLi = li[li.length - 1], r = res70(), w = words70(r);
+    if (lastLi) {
+      const end = {trash: r.goal ? 'The first team to ' + r.goal + ' points wins; when the game clock runs out first, the board finishes the question and the team ahead wins.'
+          : 'When the game clock runs out, the board finishes the question and the team ahead wins.',
+        zap: r.goal ? 'The first team to ' + r.goal + ' points wins; when the game clock runs out first, the board finishes the question and the team ahead wins.'
+          : 'When the game clock runs out, the board finishes the question and the team ahead wins.',
+        grudge: 'When only one team has X’s left, it wins; when the game clock runs out first, the board finishes the question and the most X’s wins.',
+        feet: 'If the game clock or the questions run out first, nobody wins.'}[S.game];
+      if (end) lastLi.textContent = lastLi.textContent.replace(/ (The most (points|X’s) (after the last question|at the end) wins|If the questions run out first, nobody wins)\.$/, ' ' + end);
+    }
+    const g = box.querySelector('p.t66g');
+    if (g) { g.textContent = S.gmin + ' minutes on the game clock: ' + (r.g === 'qqt' ? w.short + '.' : (w.short ? w.short + ', ' : '') + r.prep + ' questions. ' + w.est + '.'); g.title = w.dep; }
+  };
   window.__rev = {S, V: () => V, urlOver: () => urlOver, how: () => how, openP: () => openP, fromHome: () => fromHome, list, build: {key: buildKey, cards: buildCards, word: () => new Blob(docx()), slides: buildSlides, copy: () => copyHtml(list())}, newGame, isLive: () => live};   /* mockup check */
   render();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitJ(); renderStage(); });

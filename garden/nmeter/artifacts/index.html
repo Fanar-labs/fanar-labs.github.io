@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Classroom Noise Meter · artifacts · Fanarlabs</title>
-<meta name="description" content="Classroom Noise Meter: images, prototypes, games from the project, newest first.">
+<meta name="description" content="Classroom Noise Meter: images, prototypes, write-ups from the project, newest first.">
 <link rel="canonical" href="https://fanarlabs.com/garden/nmeter/artifacts/">
 <style>
 :root{--paper:#F7F4EE;--ink:#14110E;--mute:#6B635A;--accent:#D93A00;--hair:#DBD4C7;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -32,6 +32,14 @@ h1{font-size:clamp(30px,4.4vw,52px);font-weight:800;letter-spacing:-.035em;line-
 .chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .chip i{font-style:normal;opacity:.6;margin-left:5px}
 .poisk{margin-left:auto;border:1.5px solid var(--ink);background:#fff;padding:6px 10px;min-width:220px}
+.polka{margin:0 0 22px}
+.polka h2{font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px}
+.polka p{margin:0 0 10px;color:var(--mute);font-size:14px;max-width:90ch}
+.polka nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.polka a{border:1.5px solid var(--ink);background:#fff;padding:10px 12px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.polka a:hover{background:var(--ink);color:var(--paper)}
+.polka a b{font-size:15px}.polka a span{font:600 11px/1.3 var(--mono);opacity:.75}
+@media(max-width:700px){.polka nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stol{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
 .stol.bez{grid-template-columns:minmax(0,1fr)}
 .stena{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
@@ -75,6 +83,7 @@ h1{font-size:clamp(30px,4.4vw,52px);font-weight:800;letter-spacing:-.035em;line-
 <p class="sut" id="sut"></p>
 <div class="naruzhu" id="naruzhu"></div>
 <p class="mute" id="schet"></p>
+<section class="polka" id="polka" hidden></section>
 <div class="instr" id="instr"></div>
 <div class="stol bez" id="stol"><div class="stena" id="stena"></div><aside class="opis" id="opis" hidden aria-live="polite"></aside></div>
 </main>
@@ -130,6 +139,8 @@ function vybrat(id){
  if(getComputedStyle(p).position=='static')p.scrollIntoView({block:'nearest',behavior:'smooth'});
 }
 document.addEventListener('keydown',e=>{if(e.key=='Escape'&&vybor)vybrat(null)});
+if(S.polka){const p=$('polka');p.hidden=false;p.append(h('h2','','Editorial collections'),h('p','','Material for writing the pages: quotes from teachers, research findings, teacher accounts and lesson scenarios, each linked to its source.'));
+ const n=h('nav');n.setAttribute('aria-label','Editorial collections');for(const [k,t] of [['quotes','Quotes'],['facts','Facts and research'],['voices','Teacher voices'],['scenarios','Lesson scenarios']]){const a=h('a');a.href=S.polka.u+(k=='quotes'?'':'?k='+k);a.append(h('b','',t),h('span','',String(S.polka[k])));n.append(a)}p.append(n)}
 instr();stena();
 if(location.hash)vybrat(decodeURIComponent(location.hash.slice(1)));
 </script>
