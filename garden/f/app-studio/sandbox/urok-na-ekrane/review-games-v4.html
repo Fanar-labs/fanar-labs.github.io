@@ -2051,6 +2051,71 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
 #proj.board,.big59 .board{--f-display:Inter,system-ui,sans-serif;--f-hand:Inter,system-ui,sans-serif}
 #proj.board.ahs,.big59 .board.ahs{--ff:Inter,system-ui,sans-serif;--fw:800}
 @media(max-width:560px){.sv62 .sv62x{display:none}.cv59h .sv62{min-height:30px;padding:0 12px}}
+.h26{position:relative}
+.conf63{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:30;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:8px 0 6px;padding:8px 12px;border:2px solid #22232a;border-radius:10px;background:#fff8e8;box-shadow:3px 3px 0 #22232a;font:600 14px/1.3 Inter,system-ui,sans-serif;color:#253b32}
+.conf63[hidden]{display:none}
+.conf63 span{flex:1 1 240px}
+.conf63 .pill{min-height:32px}
+.bact .resume.resume{position:static;inset:auto;width:auto;align-self:stretch;flex-basis:auto;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 8px;margin:0 0 6px;padding:0;background:none;border:0;box-shadow:none;font:500 12.5px/1.35 Inter,system-ui,sans-serif;color:#40564b;text-align:right}
+.bact .resume[hidden]{display:none}
+.bact .resume .rlink{font-weight:700;min-height:30px}
+#clk.pz63{opacity:.45}
+.board .qcol.top2{padding-top:calc(var(--u)*1.5)}
+.bact #resumeTxt{max-width:none;width:auto;flex:0 1 auto}
+/* v4.64 (17.12): the round film for the teacher — Grudgeball's plates of X's; both films big over the page */
+.film64 .k6x{transition:opacity .3s}
+.film64 .k6x.k6xo{opacity:.12}
+.film64 .k6pl{transition:opacity .3s}
+.film64 .k6pk{transition:opacity .3s}
+.dp55.big58.g64 .film56.film64{display:block}
+.dp55.big58.g64>img{display:none}
+@media (prefers-reduced-motion:reduce){.film64 .k6x,.film64 .k6pl,.film64 .k6pk{transition:none}}
+/* v4.65 (17.12): Connect Four in Stinky Feet's place — the board on the class screen, the counters on the team plates, the film's moves */
+.board.g-feet .art{flex-basis:42%}
+.board .art.c4art{flex-direction:column}
+.board .c4b{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}
+.board .c4b svg{width:100%;height:100%;max-height:100%;overflow:visible}
+.board .c4b text{font-family:Inter,system-ui,sans-serif;font-weight:800;text-anchor:middle}
+.board .c4b .c4p text{font-size:34px;fill:#22232a}
+.board .c4b .c4n rect{fill:#fff9e9;stroke:#22232a;stroke-width:4}
+.board .c4b .c4n text{font-size:34px;fill:#22232a}
+.board .c4b.on .c4col:not(.full){cursor:pointer;outline:none}
+.board .c4b.on .c4col:not(.full) .c4n rect{fill:#f07a43;animation:c4nudge 1.6s ease-in-out infinite}
+.board .c4b.on .c4col:not(.full):is(:hover,:focus-visible) .c4n rect{fill:#ffb27f}
+.board .c4b.on .c4col:focus-visible .c4n rect{stroke-width:7}
+.board .c4b .ghost{opacity:0;transition:opacity .15s;pointer-events:none}
+.board .c4b.on .c4col:not(.full):is(:hover,:focus-visible) .ghost{opacity:.5}
+.board .c4b.on .c4col.full .c4n{opacity:.35}
+@keyframes c4nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.board .c4b.won .c4p:not(.w){opacity:.35}
+.board .c4b .c4p.w circle{stroke:#fff9e9;stroke-width:9}
+.board .c4b .c4p.w{transform-box:fill-box;transform-origin:center;animation:c4win 1.2s ease-in-out infinite}
+@keyframes c4win{50%{transform:scale(1.08)}}
+.board .sb .t .c4d{display:inline-flex;align-items:center;justify-content:center;width:calc(var(--u)*5.2);height:calc(var(--u)*5.2);border-radius:50%;
+  background:var(--c4);border:calc(var(--u)*.3) solid #22232a;color:#22232a;font:800 calc(var(--u)*2.7)/1 Inter,system-ui,sans-serif}
+.board.g-feet .sb .t.win{background:#f07a43}
+.board .qcol .c4tie{margin:0;font:600 calc(var(--u)*2.5)/1.3 Inter,system-ui,sans-serif;opacity:.75}
+.pic55 svg,.pic52 svg{display:block;width:100%;height:100%}
+.film64 .k6wb{transition:transform .6s cubic-bezier(.3,.7,.4,1)}
+.film64 #k6w1t,.film64 #k6w2t{transition:opacity .3s}
+.film64 .k6c4p{transition:transform .45s cubic-bezier(.55,0,1,.45),opacity .3s}
+@media (prefers-reduced-motion:reduce){.board .c4b.on .c4col .c4n rect,.board .c4b .c4p.w{animation:none}.film64 .k6wb,.film64 .k6c4p{transition:none}}
+/* a screen standing up (a tablet or a phone held upright): the question above, the board under it — side by side the board squeezed the words */
+@container (max-aspect-ratio: 1/1) {
+  .board.g-feet .stage{flex-direction:column;gap:calc(var(--u)*2)}
+  .board.g-feet .stage .qcol{flex:none;justify-content:flex-start;margin-top:max(26px,calc(var(--u)*5))}
+  .board.g-feet .stage .art{flex:1 1 auto;min-height:0}
+}
+/* v4.66: how long a game lasts — under the question count, quieter than it; the minutes bold (as Bingo's v59time) */
+.f26 .t66{margin:0;font:500 max(12px,calc(var(--u)*1.9))/1.25 var(--f-text);text-align:right;max-width:36em;opacity:.85;cursor:help}
+.f26 .t66 b{font-weight:800}
+.f26 .t66[hidden]{display:none}
+#instr .t66g{cursor:help}
+@media (max-width:760px){.f26 .t66{text-align:left;order:1}}   /* a phone: under the buttons, so ▶ Play stays on the first screen */
+/* v4.67 (17.12): the round films of Zap and Quiz Quiz Trade — a card turns; students and cards walk to a partner */
+.film64 .k6card{transition:transform .22s ease-in,opacity .3s}
+.film64 .k6qs{transition:transform 1.3s ease-in-out}
+@media (prefers-reduced-motion:reduce){.film64 .k6card,.film64 .k6qs{transition:none}}
 </style>
 
 <section class="tool first" aria-label="The game" id="tool">
@@ -2144,9 +2209,9 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
 <div id="about"></div>
 <div class="wrap">
   <header class="top"><meta name="robots" content="noindex">
-    <span class="mock" title="A design mockup for choosing a site idea. Nothing here is a released product.">Mockup v4.62 · Review games</span>
+    <span class="mock" title="A design mockup for choosing a site idea. Nothing here is a released product.">Mockup v4.67 · Review games</span>
     <h1>Trashketball, Grudgeball and more review games</h1>
-    <p class="ver" title="The version of this mockup">v4.62 · 16.12.2026</p>
+    <p class="ver" title="The version of this mockup">v4.67 · 17.12.2026</p>
     <p class="lede">Your review questions on the class screen, one at a time. The screen keeps the score, the clock and whose turn it is. The trash can, the paper ball and the mini whiteboards stay in the room.
       <button class="linkbtn" type="button" id="howBtn" title="How it goes, in three steps — at the bottom of the page">How it works ↓</button> · <a class="linkbtn" href="#science" title="What studies found about review games, and how sure each finding is">What the research says ↓</a></p>
   </header>
@@ -2156,7 +2221,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
 
   <section class="how" aria-label="How the page works">
     <div><span class="n">1</span><h3>Get the questions in</h3><p>Take a ready set for your grade and subject — or a holiday set — then change what you like: pin a line to keep it, roll the dice for another. Or type your own — or the ones your students wrote. For math there is <b>Math problems</b>: new numbers every game, every answer worked out; pick the grades and the kinds of problems.</p></div>
-    <div><span class="n">2</span><h3>Pick a game</h3><p>Trashketball and Grudgeball need a trash can and a paper ball. Zap and Stinky Feet need nothing. Quiz Quiz Trade needs printed cards — one per student.</p></div>
+    <div><span class="n">2</span><h3>Pick a game</h3><p>Trashketball and Grudgeball need a trash can and a paper ball. Zap and Connect Four need nothing. Quiz Quiz Trade needs printed cards — one per student.</p></div>
     <div><span class="n">3</span><h3>Play on the projector</h3><p>The class sees the question, the clock and the scores. You press what happened: right or wrong, the shot, the card. Your buttons hide until you move the mouse.</p></div>
   </section>
 
@@ -2164,10 +2229,10 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     <h2 id="h-why">Made for review day</h2>
     <div class="pains">
       <div><span class="q">“I keep score on the whiteboard and lose track.”</span><h3>Points and X’s count themselves</h3><p>Press Right, then the line the ball went in from. In Grudgeball, tap a team to wipe its X’s. Undo takes back the last question.</p></div>
-      <div><span class="q">“The team at zero gives up.”</span><h3>Nobody is out for good</h3><p>In Grudgeball a team with no X’s wins them back with a right answer and a shot. In Zap and Stinky Feet one card or sock can turn the game around.</p></div>
+      <div><span class="q">“The team at zero gives up.”</span><h3>Nobody is out for good</h3><p>In Grudgeball a team with no X’s wins them back with a right answer and a shot. In Zap one card can turn the game around; in Connect Four one counter can block a row.</p></div>
       <div><span class="q">“The same kid shoots every time.”</span><h3>The screen says who shoots</h3><p>Number off in each team. The board names the player — #1, then #2, then #3 — so everyone gets a turn. Anyone can shoot for a classmate who can’t.</p></div>
-      <div><span class="q">“The smartest team always wins.”</span><h3>A right answer is a chance, not a win</h3><p>The points come from the shot, the card or the sock. When several teams are right, the screen picks which one draws, so nobody argues about the dice.</p></div>
-      <div><span class="q">“Making cards takes my whole evening.”</span><h3>No cards to cut for the games</h3><p>Zap cards and Stinky Feet socks live on the board. For Quiz Quiz Trade, print the cards from the same questions: question on one half, answer on the other.</p></div>
+      <div><span class="q">“The smartest team always wins.”</span><h3>A right answer is a chance, not a win</h3><p>The points come from the shot, the card or the column the counter drops in. When several teams are right, the screen picks which one draws, so nobody argues about the dice.</p></div>
+      <div><span class="q">“Making cards takes my whole evening.”</span><h3>No cards to cut for the games</h3><p>Zap cards and the Connect Four grid live on the board. For Quiz Quiz Trade, print the cards from the same questions: question on one half, answer on the other.</p></div>
     </div>
   </section>
 
@@ -2179,7 +2244,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
         <tr><th scope="row">Trashketball</th><td>The team gets a point and a shot at the trash can: 1, 2 or 3 more from the tape lines</td><td>A trash can, a paper ball, tape on the floor</td><td>Any class that needs to move</td></tr>
         <tr><th scope="row">Grudgeball</th><td>The team wipes 2 X’s off other teams — 4 or 5 with a made shot</td><td>A trash can, a paper ball, tape</td><td>Middle and high school; loud and fun</td></tr>
         <tr><th scope="row">Zap</th><td>Every right team scores 10; one of them turns a card: more points, double, swap — or ZAP, back to zero</td><td>Mini whiteboards or paper</td><td>Big classes; when strong teams always win</td></tr>
-        <tr><th scope="row">Stinky Feet</th><td>Every right team picks a sock: most hide points, the stinky ones take points away</td><td>Mini whiteboards or paper</td><td>Test prep; a calm room</td></tr>
+        <tr><th scope="row">Connect Four</th><td>A right team drops a counter in a column; four in a row wins</td><td>Mini whiteboards or paper</td><td>Two teams; a calm room</td></tr>
         <tr><th scope="row">Quiz Quiz Trade</th><td>No teams: partners quiz each other with cards, trade them and find a new partner</td><td>Printed cards, one per student</td><td>Getting everyone out of their seats</td></tr>
       </tbody>
     </table></div>
@@ -2324,7 +2389,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
           <div class="fact" data-lv="0">
             <div class="hd"><span class="ic" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="13"/><path d="M30.5 30.5L43 43"/><path class="a" d="M15 21h12"/></svg></span>
               <div class="big">0 <small>studies</small></div></div>
-            <p class="say">of Trashketball, Grudgeball or Stinky Feet in ERIC, the U.S. index of education research.</p>
+            <p class="say">of Trashketball or Grudgeball in ERIC, the U.S. index of education research.</p>
             <p class="who"><a href="https://eric.ed.gov/?q=trashketball" target="_blank" rel="noopener">Search on 27 November 2026 ↗</a></p>
             <details class="catch"><summary><span class="ev" data-lv="0"><i></i><i></i><i></i></span>Not tested</summary><p>The games are teacher folk practice. What is tested is what happens inside them: recall, then the right answer.</p></details>
           </div>
@@ -2368,7 +2433,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     <details><summary>Is the trash can real?</summary><p>Yes. Students crumple a sheet of paper and throw it at a real trash can from tape lines on the floor. The screen does not throw — it tells you who shoots and keeps the points you press.</p></details>
     <details><summary>How does Quiz Quiz Trade work? Does anyone keep score?</summary><p>Every student holds one card: the question on the front, its answer on the back. Partners ask each other, the holder checks with the back and helps or praises, then they trade cards and find someone new. Nobody keeps score — in every round each student asks one question and answers one, and wrong answers get fixed on the spot.</p></details>
     <details><summary>Can my students write the questions?</summary><p>Yes, and it is good review in itself. Collect a question and its answer from each team, type them under ✎ Questions, and play the class’s own set.</p></details>
-    <details><summary>What if a student can’t throw?</summary><p>Anyone in the team can shoot for them, or switch “Who shoots” to “The team chooses”. Zap and Stinky Feet have no throwing at all.</p></details>
+    <details><summary>What if a student can’t throw?</summary><p>Anyone in the team can shoot for them, or switch “Who shoots” to “The team chooses”. Zap and Connect Four have no throwing at all.</p></details>
     <details><summary>Is it free? Do I need an account?</summary><p>Free, no account. Your questions are saved in this browser as you type.</p></details>
   </section>
 
@@ -3148,9 +3213,9 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     time: S.game === 'qqt'
       ? {name: 'Clock a step', list: CLOCKS.map(([v, l]) => [v, l, v ? 'For each step' : 'You move the steps on']), cur: S.qsecs, pick: v => { S.qsecs = v; afterChange(); }}
       : {name: 'Time to answer', list: CLOCKS.map(([v, l]) => [v, l, v ? 'A chime at zero' : 'You show the answer when they are ready']), cur: S.secs, pick: v => { S.secs = v; afterChange(); }},
-    neg: {name: 'Below zero', list: [[0, 'No', 'A card or a sock stops at zero'], [1, 'Yes', 'A score can go below zero']], cur: S.neg ? 1 : 0, pick: v => { S.neg = !!v; afterChange(); }}
+    neg: {name: 'Below zero', list: [[0, 'No', 'A card stops at zero'], [1, 'Yes', 'A score can go below zero']], cur: S.neg ? 1 : 0, pick: v => { S.neg = !!v; afterChange(); }}
   });
-  const VIS = () => ({who: true, subj: true, count: true, teams: S.game !== 'qqt', ans: S.game !== 'qqt', miss: S.game !== 'qqt' && ansMode() === 'one', shoot: shooting(), time: true, neg: S.game === 'zap' || S.game === 'feet'});
+  const VIS = () => ({who: true, subj: true, count: true, teams: S.game !== 'qqt', ans: S.game !== 'qqt', miss: S.game !== 'qqt' && ansMode() === 'one', shoot: shooting(), time: true, neg: S.game === 'zap'});
   const RULE_IDS = ['ans', 'miss', 'shoot', 'time', 'neg'];
   /* v4.16 (author 27.11: «название плюс пиктограммка… вместо подписи») — each rule value: its name and a small picture; the old line moves to the hover */
   const T3 = (a, b, c) => '<text x="' + a + '" y="' + b + '" font-size="7.5" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">' + c + '</text>';
@@ -4491,7 +4556,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
       '<text x="16" y="30" fill="#55625c" font-family="Arial" font-weight="700" font-size="11" letter-spacing="1">FRONT · READ IT</text><text x="170" y="30" fill="#55625c" font-family="Arial" font-weight="700" font-size="11" letter-spacing="1">BACK · ONLY YOU</text>' +
       '<text x="16" y="64" fill="#16201c" font-family="Arial" font-weight="700" font-size="17">The question</text><text x="170" y="64" fill="#16201c" font-family="Arial" font-weight="700" font-size="17">Its answer</text>' +
       '<text x="170" y="184" fill="#8a948f" font-family="Arial" font-size="11">Fold in the middle</text></svg>';
-    const ART = {trash: c => artBin(c, false), grudge: c => artBin(c, true), zap: artCards, feet: artSocks};
+    const ART = {trash: c => artBin(c, false), grudge: c => artBin(c, true), zap: artCards, feet: c => art65(c)};
     const artBox = (c, g, y, h) => ART[g] ? {x: 6.55, y, w: h * .88, h, svg: ART[g](c)} : null;   /* 220 × 250 — the right side of the slide */
 
     /* the game as slides: [{boxes}, …]; a box: {x, y, w, h, t, pt, b, c, al, va, fill, line, lw, link, url, tip, fit, m, sp, fade} */
@@ -4503,7 +4568,7 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
       const out = [];
       if (H) out.push([T(.5, .3, 9, .85, G().name, 40, {b: 1}), T(.5, 1.1, 9, .45, G().line, 16, {c: c.mut}),
         T(.5, 1.65, 9, 2.75, ppRules(g).map((r, i) => (i + 1) + '   ' + r), 15, {va: 'top', sp: 6, fit: 1}),
-        T(.5, 4.45, 9, .6, NEED[g] + (g === 'qqt' ? '' : ' Keep the score on the whiteboard: ' + S.teams.map(t => ppPlain(t.name)).join(' · ') + '.'), 13, {c: c.mut, va: 'top', fit: 1}), foot()]);
+        T(.5, 4.45, 9, .6, NEED[g] + (g === 'qqt' ? '' : g === 'feet' ? ' Draw a grid on the whiteboard: 7 columns, 6 rows.' : ' Keep the score on the whiteboard: ' + S.teams.map(t => ppPlain(t.name)).join(' · ') + '.'), 13, {c: c.mut, va: 'top', fit: 1}), foot()]);
       if (g === 'qqt') {   /* the round on the board: four steps; the last one sends you back to step 1 */
         STEPS.forEach(([s, sub], i) => out.push([T(.5, .3, 9, .5, 'Step ' + (i + 1) + ' of 4 · every student holds one card', 16, {b: 1, c: c.mut}),
           T(.5, 1.2, 1.6, 1.6, String(i + 1), 80, {b: 1, c: c.mark, al: 'center'}), T(2.3, 1.2, 4.3, 1.6, s, 36, {b: 1, fit: 1}),
@@ -4531,13 +4596,13 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
           T(.6, 1.0, qw, 3.5, ppPlain(q.q), q.q.length > 90 ? 30 : art ? 34 : 38, {b: 1, fit: 1}), btn('Show the answer', Q0 + 2 * i + 1, 'The answer')].concat(art ? [art] : []));
         const step = g === 'trash' ? (one ? 'Right? ' + ppPlain(t.name) + ' gets 1 point — then one player shoots: 1, 2 or 3 more' : 'Right teams get 1 point — then one of them shoots: 1, 2 or 3 more')
           : g === 'grudge' ? (one ? 'Right? ' + ppPlain(t.name) + ' wipes 2 X’s off other teams — or makes a shot for 4 or 5' : 'Right teams wipe 2 X’s off other teams — or make a shot for 4 or 5')
-          : g === 'zap' ? 'Right teams get 10 points — then one calls a card' : 'Right teams pick a sock';
+          : g === 'zap' ? 'Right teams get 10 points — then one calls a card' : one ? 'Right? ' + ppPlain(t.name) + ' drops a counter — mark it in the grid on the whiteboard' : 'One right team drops a counter — mark it in the grid on the whiteboard';
         out.push([T(.5, .3, 9, .5, 'Question ' + (i + 1) + ' · answer', 16, {b: 1, c: c.mut}), T(.6, .85, qw, 1.2, ppPlain(q.q), 18, {c: c.mut, va: 'top', fit: 1}),
           T(.6, 2.0, qw, 1.9, ppPlain(q.a) || '—', 44, {b: 1, c: c.mark, fit: 1}), T(.5, 4.0, art ? 5.9 : W0 ? 6.2 : 9, .55, step, 16, {b: 1, fit: 1})]
           .concat(art ? [art] : []).concat(W0 ? [btn(g === 'zap' ? 'To the cards →' : 'To the socks →', W0, g === 'zap' ? 'The wall of cards' : 'The wall of socks')] : []));
       });
       out.push([T(.5, 1.2, 9, .6, 'All ' + n + ' questions played', 22, {c: c.mut, al: 'center'}),   /* the end, as on the board */
-        T(.5, 1.9, 9, 1.2, g === 'grudge' ? 'The most X’s left wins!' : 'The most points wins!', 48, {b: 1, al: 'center'}), foot()]);
+        T(.5, 1.9, 9, 1.2, g === 'grudge' ? 'The most X’s left wins!' : g === 'feet' ? 'Four in a row wins!' : 'The most points wins!', 48, {b: 1, al: 'center'}), foot()]);
       wall.forEach((v, k) => {   /* what each card or sock hides — and back to the wall */
         const neg = typeof v === 'number' ? v < 0 : /^−/.test(v);
         const big = g === 'feet' ? (v > 0 ? '+' + v : 'Stinky! −' + Math.abs(v)) : v === 'ZAP' ? 'ZAP!' : v === 'Swap' ? 'Swap!' : v;
@@ -6495,6 +6560,1209 @@ body.cv58 .mk26 .cv59{display:flex;flex-direction:column;gap:clamp(8px,.9vw,14px
     a.addEventListener('click', e => { e.preventDefault(); how.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     fb.before(a); fb.hidden = true;
   })();
+  /* ══ v4.63 (16.12): the game screen plays smoothly — the author («Да, строй v4.63») on the run of the five games
+     (dizajn/2026-12-16-review-games-progon-logiki.md): «эта кнопка как будто должна иметь возможность остановить часы»; «почему answer
+     hidden?»; «интерфейс переусложнён… логика экрана, логика игры».
+     · The clock stops: ❚❚ Stop the clock while it runs, ▶ Resume the clock goes on from the same second; Space does the same (rule 37).
+     · One team answers: Right and Wrong stand on the question at once, they stop the clock; no «Right or wrong?» step between.
+       Show the answer stays beside them. A wrong answer with nobody to steal shows the answer, then Next question.
+     · No line about the hidden answer on the class screen; after Show the answer nobody steals (it was asked anyway — a bug).
+     · A game in progress: a tile of another game asks «Switch to …?» under the strip (it was asked in a closed panel — the tiles
+       were silently dead); the saved line with Start over stands by ▶ Go on (it lived in a hidden box). ══ */
+  let paused63 = false;
+  function run63() {
+    const c = $('clk'), show = () => { c.textContent = String(left); c.classList.toggle('low', left <= 5); };
+    c.classList.remove('pz63'); show();
+    tick = setInterval(() => { left -= 1; show(); if (left <= 0) { stopClock(); c.textContent = 'Time!'; chime(); renderStage(); } }, 1000);
+    renderStage();
+  }
+  function pause63() { if (!tick) return; clearInterval(tick); tick = null; paused63 = true; const c = $('clk'); c.classList.remove('low'); c.classList.add('pz63'); renderStage(); }
+  const start463 = startClock;
+  startClock = function () { if (paused63 && !tick && left > 0) { paused63 = false; run63(); return; } paused63 = false; const c = $('clk'); if (c) c.classList.remove('pz63'); start463(); };
+  const stop463 = stopClock;
+  stopClock = function () { paused63 = false; const c = $('clk'); if (c) c.classList.remove('pz63'); stop463(); };
+
+  function rw63(ok) { if (V.phase !== 'ask') return; showAnswer(); markOne(ok); }
+  const markOne463 = markOne;
+  markOne = function (ok) {
+    if (!ok && !(S.miss === 'steal' && S.teams.length > 1 && !V.stolen && !V.shown40)) {
+      if (V.shown40) { nextQ(); return; }                      /* the class has seen the answer already */
+      V.phase = 'ans40'; V.miss63 = true; save(); render(); return;   /* the answer, then the next question */
+    }
+    markOne463(ok);
+  };
+  const nextQ463 = nextQ;
+  nextQ = function () { V.miss63 = false; nextQ463(); };
+
+  const stage463 = renderStage;
+  renderStage = function () {
+    stage463(); const st = $('stage'); if (!st) return;
+    const ctl = st.querySelector('.qcol .ctl'), btn = t => ctl && [...ctl.querySelectorAll('button')].find(b => b.textContent === t);
+    const cb = btn('Clock running') || (paused63 && btn('Start the clock'));
+    if (cb && tick) cb.replaceWith(tb('❚❚ Stop the clock', 'Pause the clock (Space) — press again to go on', pause63));
+    else if (cb && paused63) cb.replaceWith(tb('▶ Resume the clock', 'The clock goes on from ' + left + ' s (Space)', startClock));
+    if (S.game === 'qqt') return;
+    if (V.phase === 'ask' && ansMode() === 'one' && ctl) {
+      const sh = btn('Right or wrong?') || btn('Show the answer');
+      if (sh) {
+        const cur = team(S.turn);
+        sh.replaceWith(tb('Right', cur.name + ' got it right — the clock stops', () => rw63(true), 'main'),
+          tb('Wrong', cur.name + ' got it wrong — the clock stops', () => rw63(false)),
+          tb('Show the answer', 'Open the answer on the screen' + (hid40() ? ' — nobody can steal it then' : ''), () => { V.shown40 = true; showAnswer(); }));
+      }
+    }
+    const h = st.querySelector('.qa.hid40');
+    if (h) { if (V.phase === 'steal') h.remove(); else { const s = h.querySelector('span'); if (s) s.remove(); } }
+    if (V.phase === 'steal') { const nb = btn('Nobody'); if (nb) nb.textContent = 'Nobody — show the answer'; }
+    if (V.phase === 'ans40' && V.miss63) { const w = st.querySelector('.qcol > .whoq'); if (w) w.textContent = team(S.turn).name + ' missed — the answer:'; }
+  };
+  window.addEventListener('keydown', e => {   /* Space stops the running clock and starts it again */
+    if (!live || how || e.code !== 'Space' || S.game === 'qqt' || V.phase !== 'ask' || !tick) return;
+    const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    if (document.activeElement && document.activeElement.tagName === 'BUTTON') return;
+    e.preventDefault(); e.stopImmediatePropagation(); tlShow(); pause63();
+  }, true);
+
+  /* a game in progress: another game's tile asks here, under the strip */
+  let conf63 = null;
+  function confDraw63() {
+    const strip = document.querySelector('.strip55'); if (!strip) return;
+    if (!conf63) { conf63 = el('div', 'conf63'); conf63.setAttribute('role', 'alert'); strip.after(conf63); }
+    const on = !!pendingGame && !live && !how && !openP; conf63.hidden = !on; if (!on) return;
+    conf63.textContent = '';
+    const y = el('button', 'pill small main', 'Switch to ' + GAMES[pendingGame].name); y.type = 'button';
+    y.addEventListener('click', e => { e.stopPropagation(); switchGame(pendingGame); });
+    const n = el('button', 'pill small', 'Keep playing'); n.type = 'button';
+    n.addEventListener('click', e => { e.stopPropagation(); pendingGame = ''; confDraw63(); });
+    conf63.append(el('span', '', G().name + ' is on: the scores start over in a new game; your questions stay.'), y, n);
+  }
+  const ask463 = askGame;
+  askGame = function (g) { ask463(g); confDraw63(); };
+  const render463 = render;
+  render = function () {
+    render463.apply(this, arguments); confDraw63();
+    const r = $('resume'), b = document.querySelector('.bact');
+    if (r && b && !live && !how && r.parentNode !== b) b.insertBefore(r, b.querySelector('.bbtns'));
+    const t = $('resumeTxt');   /* one short line by ▶ Go on; the promise «next lesson ▶ Go on picks up here» goes to its hover */
+    if (r && t && r.parentNode === b && / — close the page/.test(t.textContent)) { r.title = t.textContent.replace(/^.* — /, '') + ' ' + r.title; t.textContent = t.textContent.replace(/ — close the page.*$/, ' ·'); }
+  };
+  /* ══ v4.64 (17.12): How a round goes is the teacher's — a concrete film of one round, for Grudgeball too. The author (17.12):
+     «трэш-кикбол… там понятна вся механика игры, и там нет каких-то стильных картинок… это так и должно быть»; «В трэш-кикболе это
+     видео явно для учителя. Вот учитель взглянул и сразу видит, как это работает»; «эти красивые метафоры хорошо подходят для учеников,
+     но не для учителя»; «Давай сделай GarageBall таким же понятным, как трэш-кикбол». So: the page (How a round goes) = the teacher —
+     the class from above, the class screen up close with the real buttons, the shot from the side; the projector (▶ Play → How to play)
+     = the students — the graffiti pictures stay there untouched. Zap and Stinky Feet keep their pictures until his word.
+     · One film maker, film64(kind), draws both films from the drawing of v4.56 and paints them as v4.61 did (paint64) — one family.
+     · Trashketball: the question has Start the clock · Right · Wrong · Show the answer, as the game has since v4.63 (the «Right or
+       wrong?» step is gone); the teacher starts the clock, it runs, Right stops it; the shot screen shows the answer, as the game does.
+     · Grudgeball: every team has 10 X's on the class screen. Team 1 answers — the clock, Right; «Team 1 wipes 2 X's — or shoots for
+       more»; player #1 goes behind the 3-point line, the ball goes in; the teacher taps «3-point line wipe 5», then taps Team 2 three
+       times and Team 3 twice — their X's fade; Team 2 answers next; a few turns fast; the team with the most X's left wins.
+     · The three steps under the film light in turn; Grudgeball's say what its film shows (STEPS64). The film56 of v4.56 stays in the
+       build but is never put on the page now. ══ */
+  const STEPS64 = {trash: KSTEPS.trash,
+    grudge: ['Right answer — wipe 2 X’s or shoot', 'Shoot from the 2- or 3-point line', 'In — wipe 4 or 5 X’s off other teams']};
+
+  /* the graffiti paint of v4.61 (mint floor, the outline #22232a, cream, orange, shadows, the can with a face, score plates) — as a function */
+  function paint64(svg) {
+    const D = '#22232a', NS = 'http://www.w3.org/2000/svg';
+    const mk = (tag, a) => { const e = document.createElementNS(NS, tag); Object.entries(a).forEach(([k, v]) => e.setAttribute(k, v)); return e; };
+    const shadow = (e, dx, dy) => { const s = e.cloneNode(false); s.removeAttribute('id'); s.removeAttribute('stroke'); s.setAttribute('fill', D);
+      s.setAttribute('transform', `translate(${dx} ${dy})`); e.before(s); };
+    const FILL = {'#f4efe3': '#bce3d1', '#e6e9e4': '#bce3d1', '#eadcc3': '#9ccfb7', '#e8913f': '#f07a43', '#d9692c': '#f07a43', '#fff': '#fff9e9'};
+    svg.querySelectorAll('rect, circle, ellipse, path').forEach(e => {
+      if (e.id === 'k6tap' || e.classList.contains('k6lb') || e.classList.contains('k6own') || /^k6u/.test(e.id)) return;
+      const f = (e.getAttribute('fill') || '').toLowerCase(), s = (e.getAttribute('stroke') || '').toLowerCase();
+      if (FILL[f]) e.setAttribute('fill', FILL[f]);
+      const wide = e.tagName === 'rect' && +e.getAttribute('width') >= 900, thin = e.tagName === 'rect' && +e.getAttribute('height') <= 6;
+      if (s === '#16201c' || s === '#b7c2bc') { e.setAttribute('stroke', D); e.setAttribute('stroke-width', Math.max(3, +(e.getAttribute('stroke-width') || 3)) + (wide ? 2 : 1)); }
+      else if ((!s || s === 'none') && f && f !== 'none' && !wide && !thin) { e.setAttribute('stroke', D); e.setAttribute('stroke-width', e.tagName === 'circle' && +e.getAttribute('r') < 12 ? 2.5 : 3); e.setAttribute('stroke-linejoin', 'round'); }
+    });
+    svg.querySelectorAll('text').forEach(t => { const f = (t.getAttribute('fill') || '').toLowerCase();
+      if (f === '#d9692c') t.setAttribute('fill', '#e65c35'); else if (f === '#fff' && !t.closest('#k6win')) t.setAttribute('fill', D); });
+    svg.querySelectorAll('rect').forEach(r => { const w = +r.getAttribute('width'), h = +r.getAttribute('height');
+      if ((w === 912 && h === 508) || (w === 360 && h === 112)) shadow(r, 6, 7);
+      else if (h === 44 && +r.getAttribute('rx') === 22) shadow(r, 3, 4); });
+    svg.querySelectorAll('[id^="k6L"] path').forEach(p => { p.removeAttribute('stroke-dasharray'); p.setAttribute('stroke', '#f07a43'); p.setAttribute('stroke-width', 8);
+      p.setAttribute('stroke-linecap', 'butt'); p.setAttribute('transform', 'translate(0 7)'); });
+    const fl = svg.querySelector('#k6sSide > rect[y="470"]'); if (fl) fl.after(mk('rect', {x: 0, y: 468, width: 960, height: 4, fill: D}));
+    svg.querySelectorAll('path[d^="M-30 -40"]').forEach(p => { const g = p.parentNode;
+      p.setAttribute('fill', '#8d9196'); p.setAttribute('stroke-width', 4.5);
+      const el2 = g.querySelector('ellipse'); if (el2) { el2.setAttribute('fill', '#5f6368'); el2.setAttribute('stroke-width', 4.5); }
+      const rib = g.querySelector('path[d^="M-12 -30"]'); if (rib) { rib.setAttribute('d', 'M-12 8 l1.5 26 M0 8 v28 M12 8 l-1.5 26'); rib.setAttribute('stroke-width', 3); }
+      g.append(mk('circle', {cx: -9, cy: -18, r: 7, fill: '#fff', stroke: D, 'stroke-width': 2.5}), mk('circle', {cx: 9, cy: -18, r: 7, fill: '#fff', stroke: D, 'stroke-width': 2.5}),
+        mk('circle', {cx: -7.5, cy: -17, r: 3, fill: D}), mk('circle', {cx: 10.5, cy: -17, r: 3, fill: D}),
+        mk('path', {d: 'M-11 -4 q11 10 22 0', fill: 'none', stroke: D, 'stroke-width': 3.5, 'stroke-linecap': 'round'})); });
+    const top = svg.querySelector('#k6sTop circle[r="36"]'); if (top) { top.setAttribute('fill', '#8d9196'); const inn = top.nextElementSibling; if (inn) inn.setAttribute('fill', '#6c7075'); }
+    for (let n = 0; n < 4; n++) {
+      const u = svg.querySelector('#k6u' + n); if (!u) continue;
+      const pl = mk('rect', {x: 290 + 100 * n, y: 442, width: 80, height: 70, rx: 10, fill: '#fff9e9', stroke: D, 'stroke-width': 3.5,
+        transform: `rotate(${n % 2 ? 1 : -1.2} ${330 + 100 * n} 477)`});
+      u.parentNode.prepend(pl); shadow(pl, 4, 5); pl.previousElementSibling.setAttribute('transform', `translate(4 5) rotate(${n % 2 ? 1 : -1.2} ${330 + 100 * n} 477)`);
+      u.setAttribute('visibility', 'hidden'); const pp = svg.querySelector('#k6p' + n); if (pp) pp.setAttribute('y', 428);
+      const tn = svg.querySelector('#k6tn' + n), sc = svg.querySelector('#k6s' + n); if (tn) tn.setAttribute('y', 466); if (sc) sc.setAttribute('y', 503);
+      const sync = () => pl.setAttribute('fill', u.getAttribute('opacity') === '1' ? '#f07a43' : '#fff9e9');
+      sync(); new MutationObserver(sync).observe(u, { attributes: true, attributeFilter: ['opacity'] });
+    }
+  }
+
+  function film64(kind) {
+    const GB = kind === 'grudge';
+    const INK = '#16201c', GR = '#1f4a40', MUT = '#5d6b64', OR = '#d9692c', TAPE = '#e8913f',
+      FLOOR = '#f4efe3', SCR = '#f2f7f4', DESK = '#e2c79f', TCH = '#7486c2', D = '#22232a', ORG = '#f07a43', CRM = '#fff9e9';
+    const TEAM = [['#f0a48c', '#b94f33'], ['#a9dbb2', '#2f7f47'], ['#b9c4ee', '#4a5aa8'], ['#f3d98b', '#9a7514']];
+    const hair = ['#3b2a20', '#8a5a2b', '#d9a441', '#1f1a17', '#b5653a', '#5b3d2e'], skin = ['#f1c6a3', '#c68e62', '#8d5a3b', '#f4d2b5', '#e0ac85', '#a8714d'];
+    const tx = (x, y, s, t, a = 'start', w = 700, c = INK, id = '') => `<text${id ? ' id="' + id + '"' : ''} x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${c}" text-anchor="${a}" font-family="inherit">${t}</text>`;
+    const pill = (x, y, w, t, f, c = INK) => `<rect x="${x - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16" fill="${f}"/>` + tx(x, y + 7, 18, t, 'middle', 800, c);
+    const can = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="M-30 -40 h60 l-8 80 h-44z" fill="#fff" stroke="${INK}" stroke-width="3.5" stroke-linejoin="round"/>
+      <ellipse cx="0" cy="-40" rx="30" ry="7" fill="#fff" stroke="${INK}" stroke-width="3.5"/><path d="M-12 -30 l3 62 M0 -32 v64 M12 -30 l-3 62" stroke="${INK}" stroke-width="2.5"/></g>`;
+    /* ── the class from above: four teams at their tables, the teacher, the class screen, the tape lines, the can ── */
+    const topStu = (x, y, col, i, up) => `<g><ellipse cx="${x}" cy="${y}" rx="21" ry="13" fill="${col}"/><circle cx="${x}" cy="${y + (up ? 3 : -3)}" r="10.5" fill="${hair[i % 6]}"/></g>`;
+    const table = (x0, y0, n) => { const [c, d] = TEAM[n];
+      let s = `<g id="k6t${n}" class="k6fade"><rect x="${x0}" y="${y0}" width="176" height="70" rx="14" fill="${DESK}"/>`;
+      [0, 1].forEach(k => { s += (n === 0 && k === 1 ? '' : topStu(x0 + 52 + 72 * k, y0 - 12, c, k + n, false)) + topStu(x0 + 52 + 72 * k, y0 + 82, c, k + n + 2, true); });
+      return s + pill(x0 + 88, y0 + 122, 98, 'Team ' + (n + 1), c, d) + '</g>'; };
+    const LT = GB ? [[760, '2'], [660, '3']] : [[790, '1'], [700, '2'], [610, '3']];
+    let lines = '';
+    LT.forEach(([x, t]) => { lines += `<rect x="${x - 5}" y="188" width="10" height="250" rx="3" fill="${TAPE}"/>` + tx(x, 470, 26, t, 'middle', 800, OR); });
+    const WALK0 = 'translate(274px,208px)', WALK1 = GB ? 'translate(632px,300px)' : 'translate(684px,300px)';
+    const sTop = `<g id="k6sTop" class="k6sc"><rect width="960" height="540" fill="${FLOOR}"/>
+      <rect x="300" y="16" width="360" height="112" rx="10" fill="${SCR}" stroke="${INK}" stroke-width="3"/>${tx(318, 44, 14, 'Team 1 answers', 'start', 700, MUT, 'k6tw')}
+      ${tx(318, 92, 30, GB ? '−4 × −6 = ?' : 'y = 2x + 3', 'start', 800, INK)}${can(612, 70, .55)}${tx(480, 150, 15, 'the class screen', 'middle', 600, MUT)}
+      <rect x="40" y="96" width="96" height="52" rx="8" fill="${DESK}"/><rect x="62" y="102" width="52" height="34" rx="4" fill="#8f9996"/><rect x="66" y="106" width="44" height="26" rx="2" fill="#dfe6f3"/>
+      <ellipse cx="88" cy="176" rx="28" ry="17" fill="${TCH}"/><circle cx="88" cy="172" r="13" fill="#2b211c"/>${pill(88, 218, 100, 'Teacher', '#dfe3f3')}
+      ${table(150, 220, 0)}${table(370, 220, 1)}${table(150, 380, 2)}${table(370, 380, 3)}
+      ${lines}${tx((LT[0][0] + LT[LT.length - 1][0]) / 2, 512, 17, 'tape lines on the floor', 'middle', 600, MUT)}
+      <g transform="translate(880 312)"><circle r="36" fill="#fff" stroke="${INK}" stroke-width="3.5"/><circle r="26" fill="none" stroke="${INK}" stroke-width="2"/><path d="M-26 0 h52 M0 -26 v52" stroke="${INK}" stroke-width="1.6"/></g>
+      ${tx(880, 376, 17, 'the can', 'middle', 600, MUT)}
+      <g id="k6walk" class="k6walk" style="transform:${WALK0}"><ellipse cx="0" cy="0" rx="21" ry="13" fill="${TEAM[0][0]}" stroke="${TEAM[0][1]}" stroke-width="2.5"/><circle cx="0" cy="-3" r="10.5" fill="${hair[1]}"/>
+        ${tx(0, -24, 16, '#1', 'middle', 800, TEAM[0][1])}</g>
+      <g id="k6bub" class="k6fade k6off"><rect x="196" y="120" width="96" height="46" rx="23" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M222 165 l-6 26 l26 -26" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><rect x="216" y="160" width="28" height="6" fill="#fff"/>${tx(244, 151, 22, GB ? '24!' : '3!', 'middle', 800)}</g></g>`;
+    /* ── the class from the side: the shot ── */
+    const sideStu = (x, col, i, s = 1) => `<g transform="translate(${x} 0)"><rect x="${-24 * s}" y="${470 - 150 * s}" width="${48 * s}" height="${86 * s}" rx="${20 * s}" fill="${col}"/>
+      <rect x="${-18 * s}" y="${470 - 70 * s}" width="${14 * s}" height="${70 * s}" rx="5" fill="#3d4470"/><rect x="${4 * s}" y="${470 - 70 * s}" width="${14 * s}" height="${70 * s}" rx="5" fill="#3d4470"/>
+      <circle cx="0" cy="${470 - 172 * s}" r="${22 * s}" fill="${skin[i % 6]}"/><path d="M${-22 * s} ${470 - 176 * s} a${22 * s} ${22 * s} 0 0 1 ${44 * s} 0 q${-10 * s} ${-9 * s} ${-22 * s} ${-7 * s} q${-13 * s} ${-2 * s} ${-22 * s} ${7 * s}z" fill="${hair[i % 6]}"/></g>`;
+    let sl = '';
+    (GB ? [[640, '2-point line'], [500, '3-point line']] : [[690, '1 point'], [560, '2 points'], [430, '3 points']])
+      .forEach(([x, t]) => { sl += `<rect x="${x - 26}" y="466" width="52" height="9" rx="3" fill="${TAPE}"/>` + tx(x, 506, 19, t, 'middle', 700, OR); });
+    const SH = GB ? -100 : -50, BX0 = 604 + SH;   /* the shooter stands behind the line: 3-point (Grudgeball) · 2 points (Trashketball) */
+    const sSide = `<g id="k6sSide" class="k6sc"><rect width="960" height="470" fill="${FLOOR}"/><rect y="470" width="960" height="70" fill="#eadcc3"/>${sl}
+      ${sideStu(110, TEAM[0][0], 3, .9)}${sideStu(180, TEAM[0][0], 4, .9)}${sideStu(250, TEAM[0][0], 0, .9)}${pill(180, 140, 98, 'Team 1', TEAM[0][0], TEAM[0][1])}
+      <g id="k6shoot" transform="translate(${SH} 0)"><rect x="508" y="320" width="48" height="86" rx="20" fill="${TEAM[0][0]}"/><rect x="514" y="400" width="14" height="70" rx="5" fill="#3d4470"/><rect x="536" y="400" width="14" height="70" rx="5" fill="#3d4470"/>
+        <circle cx="532" cy="298" r="22" fill="${skin[1]}"/><path d="M510 294 a22 22 0 0 1 44 0 q-10 -9 -22 -7 q-13 -2 -22 7z" fill="${hair[1]}"/>
+        <g id="k6arm" class="k6arm"><rect x="548" y="326" width="56" height="13" rx="6.5" fill="${TEAM[0][0]}"/></g>${tx(532, 262, 20, '#1', 'middle', 800, TEAM[0][1])}</g>
+      ${can(820, 422, 1.2)}<g id="k6ball" style="transform:translate(${BX0}px,322px)"><circle r="13" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M-6 -6 l9 4 l-4 8 M3 -9 l3 7" stroke="${INK}" stroke-width="1.6" fill="none"/></g>
+      <g id="k6in" class="k6fade k6off">${tx(820, 330, GB ? 40 : 44, GB ? 'wipe 5' : '+2', 'middle', 800, OR)}</g></g>`;
+    /* ── the class screen up close: the game as the class sees it, with the buttons the teacher presses ── */
+    const btn = (id, x, y, w, t, fill, c, st = '', fs = 18) => `<g id="${id}" class="k6fade${st}"><rect x="${x}" y="${y}" width="${w}" height="44" rx="22" fill="${fill}" stroke="${fill === '#fff' ? '#b7c2bc' : 'none'}" stroke-width="2"/>${tx(x + w / 2, y + 28.5, fs, t, 'middle', 700, c)}</g>`;
+    /* the four buttons on the question (v4.63): their x and width — the taps go to their middles */
+    const BQ = {clock: [60, 168], right: [240, 84], wrong: [336, 94], show: [442, 158]}, BY = 296, mid = k => BQ[k][0] + BQ[k][1] / 2;
+    const askRow = btn('k6bClock', BQ.clock[0], BY, BQ.clock[1], 'Start the clock', '#fff', GR, '', 16) + btn('k6bR', BQ.right[0], BY, BQ.right[1], 'Right', OR, '#fff', '', 16) +
+      btn('k6bW', BQ.wrong[0], BY, BQ.wrong[1], 'Wrong', '#fff', GR, '', 16) + btn('k6bShow', BQ.show[0], BY, BQ.show[1], 'Show the answer', '#fff', GR, '', 16);
+    let lineBtns = '';
+    if (GB) [['2-point line', 'wipe 4', 262, 2], ['3-point line', 'wipe 5', 332, 3]].forEach(([t, w, y, v]) => {
+      lineBtns += `<g id="k6L${v}"><rect class="k6lb" x="612" y="${y - 28}" width="250" height="46" rx="10" fill="none" stroke="none" stroke-width="2.5"/>
+      <path d="M630 ${y} h214" stroke="${OR}" stroke-width="4" stroke-linecap="round"/><text x="737" y="${y - 7}" font-size="19" font-weight="800" fill="${GR}" text-anchor="middle" font-family="inherit">${t} <tspan font-size="15" font-weight="700" fill="${MUT}">${w}</tspan></text></g>`; });
+    else [['1 point', 244], ['2 points', 300], ['3 points', 356]].forEach(([t, y], i) => { lineBtns += `<g id="k6L${i + 1}"><rect class="k6lb" x="612" y="${y - 26}" width="250" height="40" rx="10" fill="none" stroke="none" stroke-width="2.5"/>
+      <path d="M630 ${y} h214" stroke="${OR}" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>${tx(737, y - 6, 19, t, 'middle', 800, GR)}</g>`; });
+    let scores = '';
+    if (GB) for (let n = 0; n < 4; n++) {   /* Grudgeball: a plate of 10 X's a team, as on the class screen */
+      const x = 150 + 170 * n, cx = x + 75, rot = `rotate(${n % 2 ? 1 : -1.2} ${cx} 463)`;
+      let xs = '';
+      for (let k = 0; k < 10; k++) { const r = k < 5 ? 0 : 1, c = k % 5; xs += `<path class="k6x" d="M${cx - 44 + 22 * c - 7} ${466 + 24 * r - 7} l14 14 m0 -14 l-14 14" fill="none" stroke="${ORG}" stroke-width="3.6" stroke-linecap="round"/>`; }
+      scores += `<g id="k6g${n}" class="k6pl" transform="${rot}"><rect class="k6own" x="${x + 4}" y="423" width="150" height="90" rx="10" fill="${D}"/>
+        <rect class="k6own k6pr" x="${x}" y="418" width="150" height="90" rx="10" fill="${CRM}" stroke="${D}" stroke-width="3.5"/>
+        <rect class="k6own k6pk" x="${x + 5}" y="423" width="140" height="80" rx="7" fill="none" stroke="${ORG}" stroke-width="3.5" opacity="0"/>
+        <text class="k6pn" x="${cx}" y="443" font-size="18" font-weight="700" fill="${GR}" text-anchor="middle" font-family="inherit">Team ${n + 1}</text>${xs}</g>
+        ${tx(cx, 406, 24, '', 'middle', 800, OR, 'k6p' + n)}`;
+    }
+    else for (let n = 0; n < 4; n++) scores += `<g>${tx(330 + 100 * n, 470, 18, 'Team ' + (n + 1), 'middle', 700, GR, 'k6tn' + n)}${tx(330 + 100 * n, 510, 30, '0', 'middle', 800, GR, 'k6s' + n)}
+      <rect id="k6u${n}" x="${300 + 100 * n}" y="478" width="60" height="4" rx="2" fill="${OR}" opacity="${n ? 0 : 1}"/>${tx(330 + 100 * n, 446, 24, '', 'middle', 800, OR, 'k6p' + n)}</g>`;
+    const Q1 = GB ? ['What is −4 × −6?', ''] : ['The y-intercept of', 'y = 2x + 3.'];
+    const sScr = `<g id="k6sScr" class="k6sc"><rect width="960" height="540" fill="#e6e9e4"/><rect x="24" y="16" width="912" height="508" rx="18" fill="${SCR}" stroke="${INK}" stroke-width="3"/>
+      ${tx(60, 62, 20, (GB ? 'Grudgeball' : 'Trashketball') + ' · Math, grades 6–8', 'start', 700, GR)}${tx(900, 62, 20, 'Question 1 of 20', 'end', 700, GR, 'k6qn')}${tx(900, 66, 34, '', 'end', 800, GR, 'k6clk')}
+      ${tx(60, 168, GB ? 20 : 22, 'Team 1 answers', 'start', 700, GR, 'k6who')}
+      ${tx(60, 222, 40, Q1[0], 'start', 800, GR, 'k6q1')}${tx(60, 268, 40, Q1[1], 'start', 800, GR, 'k6q2')}
+      ${tx(60, 214, 32, '', 'start', 800, OR, 'k6ans')}${tx(60, 256, 18, '', 'start', 600, MUT, 'k6hint')}
+      ${askRow}${btn('k6bMiss', 60, 274, GB ? 172 : 112, GB ? 'Missed — wipe 2' : 'Missed', '#fff', GR, ' k6off', 17)}${GB ? btn('k6bDone', 60, 274, 140, 'Done wiping', '#fff', GR, ' k6off', 17) : ''}
+      ${can(737, 150, 1)}${lineBtns}${scores}
+      <g id="k6win" class="k6fade k6off"><rect x="330" y="96" width="300" height="54" rx="27" fill="${GR}"/>${tx(480, 132, 26, 'Team 3 wins!', 'middle', 800, '#fff')}</g>
+      <circle id="k6tap" cx="0" cy="0" r="26" fill="rgba(217,105,44,.22)" stroke="${OR}" stroke-width="3"/></g>`;
+    const fig = el('figure', 'film56 film64 f64' + (GB ? 'g' : 't'));
+    fig.innerHTML = `<svg viewBox="0 0 960 540" role="img" aria-label="${GB
+      ? 'A round of Grudgeball in class: every team has 10 X’s on the class screen; Team 1 answers, the teacher starts the clock and presses Right; player 1 shoots from the 3-point line, the ball goes in; the teacher taps the 3-point line and wipes 5 X’s off Team 2 and Team 3'
+      : 'A round of Trashketball in class: Team 1 answers, the teacher starts the clock and presses Right, player 1 shoots from tape line 2, the ball goes in, the teacher taps 2 points'}">${sTop}${sSide}${sScr}</svg>
+      <span class="k6ctl"><button type="button" class="k6play" title="Pause the film">❚❚</button><button type="button" class="k6again" title="Start the film again">↺</button><button type="button" class="k6big" title="Watch it big (Esc to close)">⤢</button></span>`;
+    paint64(fig.querySelector('svg'));
+    const q = s => fig.querySelector(s), on = (s, v = true) => q(s).classList.toggle('k6off', !v);
+    const scene = id => fig.querySelectorAll('.k6sc').forEach(g => g.classList.toggle('k6show', g.id === id));
+    let stepCb = () => {};
+    const tap = (x, y) => { const c = q('#k6tap'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.classList.remove('go'); void c.getBoundingClientRect(); c.classList.add('go'); };
+    const pop = (n, t) => { const p = q('#k6p' + n); p.textContent = t || ''; p.classList.remove('k6pop'); void p.getBoundingClientRect(); if (t) p.classList.add('k6pop'); };
+    const score = (n, v, plus) => { q('#k6s' + n).textContent = v; pop(n, plus); };
+    const team = n => { for (let k = 0; k < 4; k++) q('#k6u' + k).setAttribute('opacity', k === n ? 1 : 0); };
+    const say = (who, a, b) => { q('#k6who').textContent = who; q('#k6q1').textContent = a; q('#k6q2').textContent = b; };
+    const ask = v => { ['#k6bClock', '#k6bR', '#k6bW', '#k6bShow'].forEach(s => on(s, v)); if (v) q('#k6bClock text').textContent = 'Start the clock'; };
+    const clock = v => { q('#k6clk').textContent = v ? String(v) : ''; q('#k6qn').setAttribute('x', v ? 846 : 900); if (v) q('#k6bClock text').textContent = '❚❚ Stop the clock'; };
+    const lit = v => fig.querySelectorAll('.k6lb').forEach(r => r.setAttribute('stroke', v ? OR : 'none'));
+    const lineTx = (n, c) => { const t = q('#k6L' + n + ' text'); if (t) t.setAttribute('fill', c); };
+    /* Grudgeball's plates: how many X's are left, whose turn it is (orange), who wipes (faded) and who can be tapped (an orange ring) */
+    const xs = [10, 10, 10, 10];
+    const drawX = n => fig.querySelectorAll('#k6g' + n + ' .k6x').forEach((p, k) => p.classList.toggle('k6xo', k >= xs[n]));
+    const plates = (turn, me) => { for (let n = 0; n < 4; n++) { const g = q('#k6g' + n); if (!g) return;
+      g.querySelector('.k6pr').setAttribute('fill', n === turn ? ORG : CRM); g.querySelectorAll('.k6x').forEach(p => p.setAttribute('stroke', n === turn ? D : ORG));
+      g.style.opacity = n === me ? .45 : 1; g.querySelector('.k6pk').setAttribute('opacity', me != null && n !== me && xs[n] > 0 ? 1 : 0); } };
+    const plateX = n => 225 + 170 * n;
+    const QS = [['A car goes 180 miles', 'in 3 hours. Its speed?'], ['What is 15% of 80?', ''], ['Solve: 2x − 7 = 11', ''], ['Write 3/8 as a decimal.', ''], ['What is −4 × −6?', '']];
+    const QG = [['What is 15% of 80?', ''], ['Solve: 2x − 7 = 11', ''], ['Write 3/8 as a decimal.', ''], ['A car goes 180 miles', 'in 3 hours. Its speed?']];
+    function reset() {
+      ['#k6bub', '#k6in', '#k6bMiss', '#k6win'].concat(GB ? ['#k6bDone'] : []).forEach(s => on(s, false)); ask(true); clock(0);
+      say('Team 1 answers', Q1[0], Q1[1]); q('#k6hint').textContent = ''; q('#k6ans').textContent = ''; q('#k6qn').textContent = 'Question 1 of 20';
+      if (GB) { for (let n = 0; n < 4; n++) { xs[n] = 10; drawX(n); pop(n, ''); } plates(0, null); }
+      else { for (let n = 0; n < 4; n++) score(n, 0); team(0); }
+      lit(false); [1, 2, 3].forEach(i => lineTx(i, GR));
+      q('#k6walk').style.transform = WALK0; fig.querySelectorAll('[id^="k6t"].k6fade').forEach(g => g.style.opacity = 1);
+      q('#k6ball').style.transition = 'none'; q('#k6ball').style.opacity = 1; q('#k6ball').style.transform = `translate(${BX0}px,322px)`; q('#k6arm').classList.remove('up', 'throw');
+    }
+    let run = 0, paused = true, playing = false;
+    const W = (ms, tok) => new Promise(res => { let left = ms, last = performance.now();
+      const tick = now => { if (tok !== run) return; if (!paused) left -= now - last; last = now; left <= 0 ? res() : requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    /* the ball: a curve from the hand over to the can, frame by frame (pausable) */
+    const fly = tok => new Promise(res => { const b = q('#k6ball'); b.style.transition = 'none'; let t0 = 0, last = performance.now(), d = 1100;
+      const tick = now => { if (tok !== run) return; if (!paused) t0 += now - last; last = now; const t = Math.min(1, t0 / d), x = BX0 + (820 - BX0) * t, y = 322 - 260 * t + (392 - 322 + 260) * t * t;
+        b.style.transform = `translate(${x}px,${y}px) rotate(${t * 540}deg)`; b.style.opacity = t > .9 ? (1 - t) * 10 : 1; t < 1 ? requestAnimationFrame(tick) : res(); }; requestAnimationFrame(tick); });
+    /* the shot screen, as the game shows it after Right (v4.29: the line is tapped by the can; «Missed» stays a button) */
+    const shotScreen = () => {
+      say(GB ? 'Team 1 wipes 2 X’s — or shoots for more (player #1)' : 'Team 1 shoots — player #1', '', '');
+      q('#k6ans').textContent = GB ? '24' : '3'; q('#k6hint').textContent = 'In? Tap the line by the can it went in from.'; on('#k6bMiss'); lit(true);
+    };
+    /* step 1: the class from above, Team 1 answers; the screen: the clock, Right */
+    async function answer(t) {
+      scene('k6sTop'); stepCb(1); await W(2200, t); on('#k6bub'); await W(1800, t);
+      scene('k6sScr'); await W(1000, t);
+      tap(mid('clock'), BY + 22); await W(350, t); clock(30); await W(1000, t); if (t !== run) return; clock(29); await W(700, t);
+      tap(mid('right'), BY + 22); await W(350, t); if (t !== run) return; clock(0); if (!GB) score(0, 1, '+1'); ask(false); await W(700, t);
+    }
+    /* step 2: the shot screen; the class from above — player #1 walks to the line; from the side — the throw */
+    async function shoot(t) {
+      stepCb(2); shotScreen(); await W(GB ? 2300 : 1700, t);
+      scene('k6sTop'); fig.querySelectorAll('[id^="k6t"].k6fade').forEach((g, i) => { if (i) g.style.opacity = .4; }); await W(500, t);
+      q('#k6walk').style.transform = WALK1; await W(2000, t);
+      scene('k6sSide'); await W(900, t); q('#k6arm').classList.add('up'); await W(600, t); q('#k6arm').classList.add('throw'); await fly(t);
+    }
+    async function filmT(from) {
+      const t = ++run; playing = true; reset();
+      if (from <= 1) { await answer(t); if (t !== run) return; }
+      if (from <= 2) {
+        if (from === 2) { score(0, 1); scene('k6sScr'); ask(false); }
+        await shoot(t); if (t !== run) return;
+      }
+      if (from === 3) { score(0, 1); ask(false); scene('k6sSide'); q('#k6ball').style.opacity = 0; q('#k6walk').style.transform = WALK1; }
+      stepCb(3); on('#k6in'); await W(1500, t);
+      scene('k6sScr'); shotScreen(); await W(900, t);
+      tap(737, 290); lineTx(2, OR); await W(300, t); score(0, 3, '+2'); await W(1200, t);
+      lit(false); on('#k6bMiss', false); q('#k6hint').textContent = ''; q('#k6ans').textContent = ''; lineTx(2, GR); ask(true);
+      /* next question, next team — a few turns, then the end */
+      const RUN = [[1, 2, '+2', 2], [2, 1, '+1', 3], [3, 4, '+4', 4], [2, 5, '+4', 5], [0, 5, '+2', 6]];
+      for (let i = 0; i < RUN.length; i++) { const [n, v, p, k] = RUN[i]; team(n); say('Team ' + (n + 1) + ' answers', QS[i][0], QS[i][1]); q('#k6qn').textContent = 'Question ' + k + ' of 20';
+        await W(i ? 650 : 1400, t); score(n, v, p); await W(500, t); }
+      if (t !== run) return;
+      q('#k6qn').textContent = 'Question 20 of 20'; say('All 20 questions played', '', ''); ask(false); score(0, 9); score(1, 7); score(2, 11); score(3, 8); team(2); on('#k6win'); stepCb(0); await W(3200, t);
+      if (t === run) film();
+    }
+    async function filmG(from) {
+      const t = ++run; playing = true; reset();
+      if (from <= 1) { await answer(t); if (t !== run) return; }
+      if (from <= 2) {
+        if (from === 2) { scene('k6sScr'); ask(false); }
+        plates(null, null); await shoot(t); if (t !== run) return;
+      }
+      if (from === 3) { ask(false); plates(null, null); scene('k6sSide'); q('#k6ball').style.opacity = 0; q('#k6walk').style.transform = WALK1; }
+      stepCb(3); on('#k6in'); await W(1500, t);
+      /* the screen: the teacher taps the 3-point line — wipe off 5, tapping the other teams */
+      scene('k6sScr'); shotScreen(); plates(null, null); await W(900, t);
+      tap(737, 324); lineTx(3, OR); await W(450, t); if (t !== run) return;
+      lit(false); on('#k6bMiss', false); lineTx(3, GR); q('#k6hint').textContent = ''; on('#k6bDone');
+      let left = 5;
+      const wipeSay = () => say('Team 1: wipe off ' + left + ' X' + (left > 1 ? '’s' : '') + ' — tap the other teams below', '', '');
+      wipeSay(); plates(null, 0); await W(1300, t);
+      for (const n of [1, 1, 1, 2, 2]) {
+        if (t !== run) return;
+        tap(plateX(n), 466); await W(220, t); xs[n]--; drawX(n); left--; if (left) { wipeSay(); plates(null, 0); }
+        await W(left ? 520 : 700, t);
+      }
+      if (t !== run) return;
+      /* the next question: Team 2 answers */
+      on('#k6bDone', false); q('#k6ans').textContent = ''; ask(true); plates(1, null);
+      say('Team 2 answers', QG[0][0], QG[0][1]); q('#k6qn').textContent = 'Question 2 of 20'; await W(1500, t);
+      /* a few turns fast: the X's go down */
+      const RUN = [[1, 2, {0: 6}], [2, 3, {1: 5, 3: 7}], [3, 4, {2: 6}], [0, 5, {1: 1}]];
+      for (let i = 0; i < RUN.length; i++) { const [n, k, ch] = RUN[i];
+        if (i) { plates(n, null); say('Team ' + (n + 1) + ' answers', QG[i][0], QG[i][1]); q('#k6qn').textContent = 'Question ' + k + ' of 20'; await W(650, t); }
+        Object.entries(ch).forEach(([m, v]) => { pop(+m, '−' + (xs[m] - v)); xs[m] = v; drawX(+m); }); await W(600, t); }
+      if (t !== run) return;
+      q('#k6qn').textContent = 'Question 20 of 20'; say('All 20 questions played', '', ''); ask(false); [3, 1, 6, 4].forEach((v, n) => { xs[n] = v; drawX(n); pop(n, ''); }); plates(2, null); on('#k6win'); stepCb(0); await W(3200, t);
+      if (t === run) film();
+    }
+    const film = (from = 1) => (GB ? filmG : filmT)(from);
+    const btnP = q('.k6play');
+    const play = () => { paused = false; btnP.textContent = '❚❚'; btnP.title = 'Pause the film'; if (!playing) film(); };
+    const pause = () => { paused = true; btnP.textContent = '▶'; btnP.title = 'Play the film'; };
+    let user = false, held = false, seen = false;
+    btnP.addEventListener('click', e => { e.stopPropagation(); user = true; paused ? play() : pause(); held = paused; });
+    q('.k6again').addEventListener('click', e => { e.stopPropagation(); held = false; paused = false; btnP.textContent = '❚❚'; film(); });
+    /* ⤢ — the film big over the page; Esc, a click outside or ⤢ again close it */
+    const shade = el('div', 'k6shade'); shade.hidden = true; document.body.append(shade);
+    let home = null;
+    const big = v => { if (v) { home = fig.parentNode; document.body.append(fig); } else if (home) home.append(fig); fig.classList.toggle('k6isbig', v); shade.hidden = !v; q('.k6big').textContent = v ? '✕' : '⤢'; q('.k6big').title = v ? 'Back to the page (Esc)' : 'Watch it big (Esc to close)'; };
+    q('.k6big').addEventListener('click', e => { e.stopPropagation(); big(!fig.classList.contains('k6isbig')); });
+    shade.addEventListener('click', () => big(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && fig.classList.contains('k6isbig')) { e.stopPropagation(); big(false); } }, true);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    reset(); scene('k6sTop');
+    new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; api.sync(); }), {threshold: .45}).observe(fig);
+    const api = {
+      el: fig,
+      want: false,
+      onStep(f) { stepCb = f; },
+      from(n) { held = false; paused = false; btnP.textContent = '❚❚'; film(n); },
+      sync() { const go = api.want && seen && !document.hidden && !held && !(still && !user); if (go && paused) play(); else if (!go && !paused) pause(); },
+      big(v) { if (fig.classList.contains('k6isbig') !== v) big(v); },
+    };
+    if (still) btnP.textContent = '▶';
+    document.addEventListener('visibilitychange', () => api.sync());
+    return api;
+  }
+
+  /* the films take the place of the pictures for Trashketball and Grudgeball; Zap, Stinky Feet and QQT keep their turning pictures */
+  const F64 = {trash: film64('trash'), grudge: film64('grudge')};
+  const dp64 = demo55.querySelector('.dp55');
+  const lit64 = {};   /* the step each film is on — lit again when the list is built anew after a game switch */
+  const light64 = k => dol55.querySelectorAll('li').forEach((li, j) => li.classList.toggle('on', j === (lit64[k] || 0) - 1));
+  Object.keys(F64).forEach(k => F64[k].onStep(n => { lit64[k] = n; if (S.game === k) light64(k); }));
+  const dd464 = demo55draw;
+  demo55draw = function () {
+    const k = S.game, f = F64[k];
+    Object.keys(F64).forEach(n => { if (n === k) return; const o = F64[n]; o.want = false; o.sync(); o.big(false); if (o.el.isConnected) o.el.remove(); });
+    if (film56.el.isConnected) { film56.want = false; film56.sync(); film56.el.remove(); }
+    if (dp64) dp64.classList.toggle('g64', !!f);
+    if (!f) { dd464(); return; }   /* the v4.56 path: the pictures */
+    demo55.classList.add('f56');
+    clearTimeout(dt55); dt55 = null;
+    if (!f.el.isConnected && dp64) dp64.append(f.el);
+    if (dg55 !== k + '@film64') {
+      dg55 = k + '@film64';
+      dol55.innerHTML = STEPS64[k].map((t, i) => '<li><button type="button" title="Show this step"><span class="k">' + (i + 1) + '</span><span>' + t + '</span></button></li>').join('');
+      dol55.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', e => { e.stopPropagation(); f.from(i + 1); }));
+      light64(k);
+    }
+    f.want = true; f.sync();
+  };
+  const run464 = run55;
+  run55 = function () { if (F64[S.game]) { clearTimeout(dt55); dt55 = null; return; } run464(); };
+  document.addEventListener('visibilitychange', () => { if (F64[S.game]) { clearTimeout(dt55); dt55 = null; } });   /* v4.55's own listener holds the first run55 */
+  const off464 = () => Object.keys(F64).forEach(n => { F64[n].want = false; F64[n].sync(); });
+  const d464 = draw30;
+  draw30 = function () { d464(); if (demo55.hidden || !isMk()) off464(); };
+  const go464 = renderGo;
+  renderGo = function () { go464(); if (live || how) off464(); else if (F64[S.game] && !demo55.hidden) { F64[S.game].want = true; F64[S.game].sync(); } };
+  /* ══ v4.65 (17.12): Connect Four takes the place of Stinky Feet. The author (17.12): «почему мы вообще у нас Stinky Feet? Мы же заменяли
+     игру, мы даже там разрабатывали» — then «Да, вместо Stinky Feet». The fifth game in the strip, the cover, the rules, How … goes and the
+     files is Connect Four. It keeps the slot 'feet', so ?g=feet and a game saved in the browser open it; the socks stay in the engine, unreached.
+     · The game as Dot's probe plays it (review-games-connect-four-setup-preview.html, 16.12): two teams (three or four work too), every team
+       writes an answer, the teacher taps the right ones; a right team picks a column and its counter drops to the lowest open space; four in a
+       row — across, up and down or on a slant — wins. Several teams right: one drops, ties take turns (Dot's priority, Team 1 first). The
+       questions run out first: no winner.
+     · Our class screen: Inter, the graffiti plates, the clock with Stop, Right · Wrong at once when one team answers, Undo.
+     · How a round goes (the page, the teacher): the film of one round, film64('c4'). How to play (the projector, the students): no picture
+       was drawn for it — the board drawn in code in the graffiti colours, its three steps turn as the pictures of the other games do. ══ */
+  Object.assign(GAMES.feet, {name: 'Connect Four', hint: 'counters on the board', line: 'A right team drops a counter in a column; four in a row wins'});
+  KSTEPS.feet = ['Every team writes an answer', 'Right answer — drop a counter', 'Four in a row wins'];
+  RULES.feet = ['Split the class into two teams (three or four work too). Every team writes its answer on a mini whiteboard while the clock runs.',
+    'Show the answer and tap every team that got it right.',
+    'A right team picks a column; its counter drops to the lowest open space. When several teams are right, only one drops: ties take turns, Team 1 first.',
+    'Four counters in a row — across, up and down or on a slant — win. If the questions run out first, nobody wins.'];
+  NEED.feet = 'You need: a mini whiteboard or a sheet of paper for each team.';
+  STEPS64.feet = ['Both teams write an answer', 'Tap the teams that got it right', 'The right team drops a counter — four in a row wins'];
+  WALL.length = 0;   /* no socks: no wall of socks in the PowerPoint either */
+
+  const C65 = ['#f07a43', '#f7cf4a', '#d8508a', '#8fd6b8'], D65 = '#22232a', BOARD65 = '#3b6fd6', HOLE65 = '#fff9e9';
+  const blank65 = () => ({g: Array(42).fill(-1), pri: 0, win: [], last: -1});
+  const cell65 = (r, c) => r * 7 + c;
+  const open65 = c => { for (let r = 5; r >= 0; r--) if (S.c4.g[cell65(r, c)] < 0) return r; return -1; };
+  function line65(g, r, c) {   /* Dot's cfLine: four ways through the counter just dropped */
+    const k = g[cell65(r, c)];
+    for (const [dr, dc] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+      const run = [[r, c]];
+      for (const s of [1, -1]) { let rr = r + dr * s, cc = c + dc * s; while (rr >= 0 && rr < 6 && cc >= 0 && cc < 7 && g[cell65(rr, cc)] === k) { run.push([rr, cc]); rr += dr * s; cc += dc * s; } }
+      if (run.length >= 4) return run.map(([a, b]) => cell65(a, b));
+    }
+    return null;
+  }
+
+  /* the teams: Connect Four keeps its own number (2 by default, up to 4); the other games keep theirs; the names stay with the places */
+  const keepNames65 = () => { S.nm65 = S.nm65 || []; S.teams.forEach((t, i) => { S.nm65[i] = t.name; }); };
+  const putNames65 = () => (S.nm65 || []).forEach((n, i) => { const t = S.teams[i]; if (t && n && /^Team \d+$/.test(t.name)) t.name = n; });
+  function fix65() {
+    const f = S.game === 'feet';
+    if (f && S.tnFor !== 'feet') { keepNames65(); S.tn64 = S.teamsN; S.teamsN = Math.min(4, Math.max(2, S.c4n || 2)); S.tnFor = 'feet'; teamsFix(); putNames65(); }
+    else if (!f && S.tnFor === 'feet') { keepNames65(); S.c4n = S.teamsN; S.teamsN = S.tn64 || 4; S.tnFor = ''; teamsFix(); putNames65(); }
+    if (!f) return;
+    if (S.teamsN > 4) { S.teamsN = 4; teamsFix(); }
+    if (!S.c4 || !Array.isArray(S.c4.g) || S.c4.g.length !== 42 || S.c4.g.some(x => x >= S.teams.length)) S.c4 = blank65();
+    S.c4.pri %= S.teams.length;
+  }
+  /* a Stinky Feet game saved in this browser, or a visit by ?g=feet: a fresh Connect Four */
+  if (S.game === 'feet' && (!S.c4 || urlOver)) { S.qi = 0; S.turn = 0; S.log = []; S.teams.forEach(t => { t.score = 0; t.xs = 10; }); S.c4 = blank65(); freshV(); }
+  fix65(); if (S.game === 'feet') save();
+
+  /* the game */
+  snap = function () { S.log.push(JSON.stringify({teams: S.teams, qi: S.qi, turn: S.turn, shots: S.shots, deck: S.deck, wall: S.wall, c4: S.c4})); if (S.log.length > 60) S.log.shift(); };
+  let fall65 = -1;
+  const newGame465 = newGame;
+  newGame = function () { S.c4 = blank65(); fall65 = -1; newGame465(); };
+  const begin465 = begin;
+  begin = function (R) {
+    if (S.game !== 'feet') { begin465(R); return; }
+    const n = S.teams.length, tie = R.length > 1;
+    let a = R[0];
+    if (tie) { for (let k = 0; k < n; k++) { const i = (S.c4.pri + k) % n; if (R.includes(i)) { a = i; break; } } S.c4.pri = (a + 1) % n; }
+    V.actors = [a]; V.ai = 0; V.spin = -1; V.tie65 = tie; V.phase = 'drop'; save(); render();
+  };
+  function drop65(c) {
+    if (S.game !== 'feet' || V.phase !== 'drop') return;
+    const r = open65(c); if (r < 0) return;
+    const a = actor(), k = cell65(r, c); S.c4.g[k] = a; S.c4.last = k; fall65 = k; team(a).score += 1;
+    const w = line65(S.c4.g, r, c);
+    if (w) { S.c4.win = w; V.phase = 'c4win'; stopClock(); save(); render(); return; }
+    if (S.c4.g.every(x => x >= 0)) { V.phase = 'c4full'; stopClock(); save(); render(); return; }
+    V.res = team(a).name + ' dropped a counter in column ' + (c + 1);
+    nextQ();
+  }
+
+  /* the board on the class screen: the column numbers (the class calls «Column 4!»), the holes, the counters with the team's number */
+  function board65(active) {
+    const g = S.c4.g, win = new Set(S.c4.win), me = active ? actor() : -1;
+    const box = el('div', 'c4b' + (active ? ' on' : '') + (win.size ? ' won' : ''));
+    const per = S.teams.map((t, i) => t.name + ' ' + g.filter(x => x === i).length).join(', ');
+    let s = '<svg viewBox="0 0 750 740" role="group" aria-label="The board, 7 columns and 6 rows. Counters: ' + per + '">' +
+      '<rect x="22" y="112" width="720" height="620" rx="36" fill="' + D65 + '"/><rect x="10" y="100" width="720" height="620" rx="36" fill="' + BOARD65 + '" stroke="' + D65 + '" stroke-width="6"/>';
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) {
+      const k = cell65(r, c), x = 70 + 100 * c, y = 170 + 100 * r, t = g[k];
+      s += '<circle cx="' + x + '" cy="' + y + '" r="38" fill="' + HOLE65 + '" stroke="' + D65 + '" stroke-width="4"/>';
+      if (t >= 0) s += '<g class="c4p' + (win.has(k) ? ' w' : '') + '" data-k="' + k + '"><circle cx="' + x + '" cy="' + y + '" r="38" fill="' + C65[t % 4] + '" stroke="' + D65 + '" stroke-width="5"/>' +
+        '<text x="' + x + '" y="' + (y + 12) + '">' + (t + 1) + '</text></g>';
+    }
+    for (let c = 0; c < 7; c++) {
+      const x = 70 + 100 * c, r = open65(c), full = r < 0, can = active && !full;
+      s += '<g class="c4col' + (full ? ' full' : '') + '" data-c="' + c + '"' + (can ? ' role="button" tabindex="0" aria-label="Column ' + (c + 1) + '"' : '') + '>' +
+        '<rect class="hit" x="' + (x - 50) + '" y="0" width="100" height="730" fill="transparent"/>' +
+        (can ? '<circle class="ghost" cx="' + x + '" cy="' + (170 + 100 * r) + '" r="38" fill="' + C65[me % 4] + '" stroke="' + D65 + '" stroke-width="5"/>' : '') +
+        '<g class="c4n"><rect x="' + (x - 34) + '" y="16" width="68" height="62" rx="18"/><text x="' + x + '" y="60">' + (c + 1) + '</text></g></g>';
+    }
+    box.innerHTML = s + '</svg>';
+    if (active) {
+      const go = e => { const col = e.target.closest('.c4col'); if (!col || col.classList.contains('full')) return; e.stopPropagation(); drop65(+col.dataset.c); };
+      box.addEventListener('click', go);
+      box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(e); } });
+    }
+    return box;
+  }
+  const still65 = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function fallNow65(box) {   /* the counter just dropped falls into its place, once */
+    if (fall65 < 0) return; const k = fall65; fall65 = -1;
+    const p = box.querySelector('.c4p[data-k="' + k + '"]'); if (!p || still65() || !p.animate) return;
+    const dy = 70 + 100 * Math.floor(k / 7);
+    p.animate([{transform: 'translateY(' + -dy + 'px)', easing: 'cubic-bezier(.55,0,1,.45)'}, {transform: 'translateY(0)', offset: .78, easing: 'ease-out'},
+      {transform: 'translateY(-16px)', offset: .89, easing: 'ease-in'}, {transform: 'translateY(0)'}], {duration: 380 + 45 * Math.floor(k / 7)});
+  }
+
+  /* the screen: the board in the picture's place; the drop, the win and the end are drawn here */
+  const stage465 = renderStage;
+  renderStage = function () {
+    stage465();
+    if (S.game !== 'feet') return;
+    const st = $('stage'), L = list(); if (!st || !L.length) return;
+    let qc = st.querySelector('.qcol'), art = st.querySelector('.art');
+    if (!art) { art = el('div', 'art'); st.append(art); }
+    art.textContent = ''; art.classList.add('c4art');
+    const ph = V.phase, box = board65(ph === 'drop'); art.append(box); fallNow65(box);
+    if (['drop', 'c4win', 'c4full', 'over'].includes(ph)) { const n = el('div', 'qcol' + (ph === 'drop' ? ' c4q' : ' over')); fill65(n, ph, L); if (qc) qc.replaceWith(n); else st.prepend(n); }
+    else if (ph === 'mark' && ansMode() === 'all' && S.teams.length > 1) {
+      const lab = qc && qc.querySelector('.ctl .lab');
+      if (lab) lab.textContent = 'Tap every team that got it right · a tie goes to ' + team(S.c4.pri).name + (S.teams.length > 2 ? ' or the next in line:' : ':');
+    }
+  };
+  function fill65(qc, ph, L) {
+    const ctl = el('div', 'ctl');
+    if (ph === 'drop') {
+      const a = team(actor()), q = L[S.qi];
+      qc.append(whoLine([B(a.name), ' drops a counter — tap a column']));
+      if (V.tie65) qc.append(el('p', 'c4tie', 'A tie: ' + a.name + ' drops this time · the next tie goes to ' + team(S.c4.pri).name));
+      if (q) { const an = el('p', 'qa', q.a || '—'); an.style.opacity = '.8'; an.style.fontSize = 'calc(var(--u)*4.2)'; qc.append(an); }
+      ctl.append(tb('↶ Undo', 'Back to the question — no counter dropped', undo));
+    } else {
+      const w = ph === 'c4win' && S.c4.win.length ? team(S.c4.g[S.c4.win[0]]) : null;
+      qc.append(el('p', 'whoq', w ? 'Four in a row' : ph === 'c4full' ? 'The board is full · no four in a row' : 'All ' + L.length + ' questions played · no four in a row'),
+        el('p', 'big', w ? w.name + ' wins!' : 'No winner this time'));
+      const s2 = el('span', 'sure2'); s2.hidden = true;
+      const ng = tb('Play again', 'A clean board, back to question 1 — the questions stay', () => { ng.hidden = true; s2.hidden = false; }, 'main');
+      s2.append(document.createTextNode('The board starts over.'), tb('Start over', 'A clean board', newGame, 'main'), tb('Not yet', 'Keep the board on the screen', () => { s2.hidden = true; ng.hidden = false; }));
+      ctl.append(ng, s2, tb('↶ Undo', 'Take back the last counter', undo));
+    }
+    qc.append(ctl);
+  }
+  /* the team plates: a counter of the team's colour instead of a score; whose drop it is — orange; the winner — orange */
+  const scores465 = renderScores;
+  renderScores = function () {
+    scores465(); if (S.game !== 'feet') return;
+    const won = V.phase === 'c4win' && S.c4.win.length ? S.c4.g[S.c4.win[0]] : -1;
+    [...$('sb').children].forEach((d, i) => {
+      const ts = d.querySelector('.ts'); if (ts) { const s = el('span', 'c4d', String(i + 1)); s.style.setProperty('--c4', C65[i % 4]); s.setAttribute('aria-hidden', 'true'); ts.replaceWith(s); }
+      d.classList.toggle('win', i === won);
+      if (V.phase === 'drop' && i === actor()) d.classList.add('turn');
+      d.title = S.teams[i].name + ': ' + S.c4.g.filter(x => x === i).length + ' counters on the board';
+    });
+  };
+  const top465 = renderTop;   /* the end without a winner: no «Final score» — Connect Four keeps none */
+  renderTop = function () { top465(); if (S.game === 'feet' && V.phase === 'over' && list().length) $('pInfo').textContent = 'Question ' + list().length + ' of ' + list().length; };
+  const costume465 = costume;
+  costume = function () { costume465(); const pj = $('proj'); pj.classList.toggle('c4drop', S.game === 'feet' && V.phase === 'drop'); };
+  /* 1–7 on the keyboard drop in that column */
+  window.addEventListener('keydown', e => {
+    if (!live || how || S.game !== 'feet' || V.phase !== 'drop' || !/^[1-7]$/.test(e.key)) return;
+    const t = e.target; if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); tlShow(); drop65(+e.key - 1);
+  }, true);
+  /* Teams and rules: two to four teams */
+  const panel465 = renderPanel;
+  renderPanel = function () {
+    panel465();
+    const P = $('spanel'); if (S.game !== 'feet' || P.hidden || openP !== 'rules') return;
+    const old = P.querySelector('.teams26 .stepr'); if (!old) return;
+    old.replaceWith(stepper('Teams', S.teamsN, 2, 4, x => { adopt(); S.teamsN = x; teamsFix(); afterChange(); }, 'team'));
+  };
+
+  /* pictures: the strip tile, the slide (Arial, the slide's colours), the cover on the projector */
+  function mini65() {
+    const NS = 'http://www.w3.org/2000/svg', s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 62 40'); s.setAttribute('aria-hidden', 'true');
+    const P = {'4,3': 0, '3,3': 1, '5,3': 0, '3,2': 1, '4,2': 0, '2,3': 1, '5,2': 1};
+    let h = '<rect x="2.5" y="2.5" width="57" height="35" rx="5" fill="' + BOARD65 + '" stroke="' + D65 + '" stroke-width="1.6"/>';
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) { const t = P[c + ',' + r]; h += '<circle cx="' + (8.5 + 7.5 * c) + '" cy="' + (8.5 + 7.6 * r) + '" r="2.9" fill="' + (t == null ? HOLE65 : C65[t]) + '" stroke="' + D65 + '" stroke-width=".7"/>'; }
+    s.innerHTML = h; return s;
+  }
+  function art65(c) {   /* the board for the PowerPoint and its window (v4.30 ART.feet, swapped in build.py); its own colours — it can be
+                            called while the page starts, before this layer's constants exist */
+    const BOARD65 = '#3b6fd6', C65 = ['#f07a43', '#f7cf4a'];
+    const P = {'5,0': 1, '5,1': 0, '5,2': 0, '5,3': 0, '4,2': 1, '4,3': 1, '3,3': 0};
+    let s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 250"><rect x="7" y="34" width="206" height="180" rx="14" fill="' + BOARD65 + '" stroke="#' + c.ink + '" stroke-width="2"/>';
+    for (let r = 0; r < 6; r++) for (let k = 0; k < 7; k++) { const t = P[r + ',' + k];
+      s += '<circle cx="' + (26 + 28 * k) + '" cy="' + (54 + 28 * r) + '" r="11" fill="' + (t == null ? '#' + c.bg : C65[t]) + '" stroke="#' + c.ink + '" stroke-width="1.4"/>'; }
+    for (let k = 0; k < 7; k++) s += '<text x="' + (26 + 28 * k) + '" y="24" fill="#' + c.ink + '" font-family="Arial" font-weight="700" font-size="13" text-anchor="middle">' + (k + 1) + '</text>';
+    return s + '<text x="110" y="240" fill="#' + c.mut + '" font-family="Arial" font-size="13" text-anchor="middle">A right team drops a counter</text></svg>';
+  }
+  function cover65() {   /* How to play on the projector: two mini whiteboards, the board; the steps turn by data-s (extra.css .pop/.on1…/.m2) */
+    const T = (x, y, s, t, f, a = 'middle') => '<text x="' + x + '" y="' + y + '" text-anchor="' + a + '" style="fill:' + f + ';font-size:' + s + 'px;font-weight:800">' + t + '</text>';
+    const P = {'5,0': 1, '5,1': 0, '5,2': 0, '5,3': 0, '4,2': 1, '4,3': 1};   /* Team 1 has three in the bottom row; the drop in column 5 makes four */
+    let s = '<svg viewBox="0 0 800 470" role="img" aria-label="Connect Four: two teams hold up mini whiteboards, 12 and 15; Team 1 is right and drops its counter in column 5 — four in a row">';
+    s += '<rect x="418" y="118" width="370" height="320" rx="26" fill="' + D65 + '"/><rect x="410" y="110" width="370" height="320" rx="26" fill="' + BOARD65 + '" stroke="' + D65 + '" stroke-width="5"/>';
+    for (let r = 0; r < 6; r++) for (let k = 0; k < 7; k++) { const x = 445 + 50 * k, y = 145 + 50 * r, t = P[r + ',' + k];
+      s += '<circle cx="' + x + '" cy="' + y + '" r="19" fill="' + HOLE65 + '" stroke="' + D65 + '" stroke-width="3"/>';
+      if (t != null) s += '<circle cx="' + x + '" cy="' + y + '" r="19" fill="' + C65[t] + '" stroke="' + D65 + '" stroke-width="3.5"/>'; }
+    for (let k = 0; k < 7; k++) s += T(445 + 50 * k, 92, 22, k + 1, D65);
+    s += '<g class="pop on2 mv m2" style="--x:0px;--y:325px;transition:transform .75s cubic-bezier(.55,0,1,.45),opacity .2s"><circle cx="645" cy="70" r="19" fill="' + C65[0] + '" stroke="' + D65 + '" stroke-width="3.5"/></g>';
+    [1, 2, 3, 4].forEach(k => { s += '<circle class="pop on3" cx="' + (445 + 50 * k) + '" cy="395" r="24" fill="none" stroke="' + HOLE65 + '" stroke-width="6"/>'; });
+    s += '<g class="pop on3">' + T(595, 34, 30, 'Four in a row!', D65) + '</g>';
+    const wb = (x, n, a, ok) => '<g class="pop on1"><rect x="' + (x + 7) + '" y="167" width="150" height="104" rx="12" fill="' + D65 + '"/><rect x="' + x + '" y="160" width="150" height="104" rx="12" fill="#fff" stroke="' + D65 + '" stroke-width="5"/>' +
+      T(x + 75, 233, 58, a, D65) + '</g><g class="pop on2">' + (ok ? '<circle cx="' + (x + 140) + '" cy="160" r="22" fill="' + C65[0] + '" stroke="' + D65 + '" stroke-width="4"/><path d="M' + (x + 129) + ' 160 l8 8 l14 -16" fill="none" stroke="' + D65 + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+        : '<circle cx="' + (x + 140) + '" cy="160" r="22" fill="#fff9e9" stroke="' + D65 + '" stroke-width="4"/><path d="M' + (x + 132) + ' 152 l16 16 m0 -16 l-16 16" stroke="' + D65 + '" stroke-width="4.5" stroke-linecap="round"/>') + '</g>';
+    s += wb(40, 0, '12', true) + wb(220, 1, '15', false);
+    [[40, 0], [220, 1]].forEach(([x, n]) => { s += '<rect x="' + (x + 6) + '" y="316" width="150" height="62" rx="10" fill="' + D65 + '"/><rect x="' + x + '" y="310" width="150" height="62" rx="10" fill="#fff9e9" stroke="' + D65 + '" stroke-width="4"/>' +
+      '<circle cx="' + (x + 34) + '" cy="341" r="15" fill="' + C65[n] + '" stroke="' + D65 + '" stroke-width="3.5"/>' + T(x + 95, 349, 24, 'Team ' + (n + 1), D65); });
+    return s + '</svg>';
+  }
+  let t65 = null, on65 = false;
+  const drawHow465 = drawHow;
+  drawHow = function () {
+    if (!(how && S.game === 'feet')) { if (on65) { clearTimeout(t65); t65 = null; on65 = false; } drawHow465(); return; }
+    if (on65) return;
+    on65 = true; clearTimeout(t50); t50 = null; key50 = ''; clearTimeout(schT); schT = null; schKey = '';
+    $('sch').innerHTML = cover65();
+    const ol = $('kSteps'); ol.innerHTML = KSTEPS.feet.map((t, i) => '<li class="k49" title="Show this step"><span class="k">' + (i + 1) + '</span><span>' + t + '</span></li>').join('');
+    const lis = [...ol.querySelectorAll('li')]; let at = 0;
+    const show = i => { at = i; $('sch').dataset.s = i; lis.forEach((li, j) => li.classList.toggle('on', j === i - 1)); };
+    const tick = () => { t65 = setTimeout(() => { if (!how || S.game !== 'feet') return; show((at + 1) % 4); tick(); }, DWELL50[at] || 3000); };
+    lis.forEach((li, i) => li.addEventListener('click', () => { clearTimeout(t65); show(i + 1); tick(); }));
+    if (!ol.dataset.k50) { ol.dataset.k50 = 1; ol.addEventListener('click', e => e.stopPropagation()); }
+    if (still65()) show(3); else { show(0); tick(); }
+  };
+  /* the name and the picture of the fifth tile (the strip was built before this layer), and any later sock picture of the tile strips */
+  function tiles65() {
+    document.querySelectorAll('.tile55[data-g="feet"], .tile52[data-g="feet"]').forEach(b => {
+      const nm = b.querySelector('.nm55, .nm52'); if (nm && nm.textContent !== GAMES.feet.name) nm.textContent = GAMES.feet.name;
+      if (b.classList.contains('tile55')) b.title = GAMES.feet.line + ' — the same questions'; else b.title = GAMES.feet.line;
+    });
+    document.querySelectorAll('img[src$="../../../feet.webp"]').forEach(im => im.replaceWith(mini65()));
+  }
+  const render465 = render;
+  render = function () {
+    fix65();
+    if (S.game === 'feet' && V.phase === 'ask' && S.c4.win.length) V.phase = 'c4win';   /* a won board, after Undo or a reload */
+    render465(); tiles65();
+  };
+
+  /* ── How a round goes: the film of one Connect Four round, from the film master of v4.64 ── */
+  function film65() {
+    const INK = '#16201c', GR = '#1f4a40', MUT = '#5d6b64', OR = '#d9692c', FLOOR = '#f4efe3', SCR = '#f2f7f4', DESK = '#e2c79f', TCH = '#7486c2',
+      D = D65, ORG = '#f07a43', CRM = '#fff9e9';
+    const TEAM = [['#f0a48c', '#b94f33'], ['#f3d98b', '#9a7514']];
+    const hair = ['#3b2a20', '#8a5a2b', '#d9a441', '#1f1a17', '#b5653a', '#5b3d2e'], skin = ['#f1c6a3', '#c68e62', '#8d5a3b', '#f4d2b5', '#e0ac85', '#a8714d'];
+    const tx = (x, y, s, t, a = 'start', w = 700, c = INK, id = '') => `<text${id ? ' id="' + id + '"' : ''} x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${c}" text-anchor="${a}" font-family="inherit">${t}</text>`;
+    const pill = (x, y, w, t, f, c = INK) => `<rect x="${x - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16" fill="${f}"/>` + tx(x, y + 7, 18, t, 'middle', 800, c);
+    /* the class from above: two teams at their tables, a mini whiteboard on each; the teacher at the computer; the class screen */
+    const topStu = (x, y, col, i, up) => `<g><ellipse cx="${x}" cy="${y}" rx="21" ry="13" fill="${col}"/><circle cx="${x}" cy="${y + (up ? 3 : -3)}" r="10.5" fill="${hair[i % 6]}"/></g>`;
+    const desk = (x0, y0, n) => { const [c, d] = TEAM[n];
+      let s = `<g id="k6t${n}" class="k6fade"><rect x="${x0}" y="${y0}" width="300" height="80" rx="14" fill="${DESK}"/>`;
+      [0, 1, 2].forEach(k => { s += topStu(x0 + 60 + 90 * k, y0 - 12, c, k + 3 * n, false) + topStu(x0 + 60 + 90 * k, y0 + 92, c, k + 3 * n + 1, true); });
+      s += `<rect x="${x0 + 116}" y="${y0 + 18}" width="68" height="44" rx="5" fill="#fff"/>`;
+      return s + pill(x0 + 150, y0 + 150, 98, 'Team ' + (n + 1), c, d) + '</g>'; };
+    let mini = `<rect class="k6own" x="568" y="34" width="78" height="68" rx="6" fill="${BOARD65}" stroke="${D}" stroke-width="2.5"/>`;
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) mini += `<circle class="k6own" cx="${577 + 10 * c}" cy="${43 + 10 * r}" r="3.6" fill="${CRM}"/>`;
+    const sTop = `<g id="k6sTop" class="k6sc"><rect width="960" height="540" fill="${FLOOR}"/>
+      <rect x="300" y="16" width="360" height="112" rx="10" fill="${SCR}" stroke="${INK}" stroke-width="3"/>${tx(318, 44, 14, 'Every team writes an answer', 'start', 700, MUT)}
+      ${tx(318, 90, 22, 'What is 15% of 80?', 'start', 800, INK)}${mini}${tx(480, 150, 15, 'the class screen', 'middle', 600, MUT)}
+      <rect x="40" y="96" width="96" height="52" rx="8" fill="${DESK}"/><rect x="62" y="102" width="52" height="34" rx="4" fill="#8f9996"/><rect x="66" y="106" width="44" height="26" rx="2" fill="#dfe6f3"/>
+      <ellipse cx="88" cy="176" rx="28" ry="17" fill="${TCH}"/><circle cx="88" cy="172" r="13" fill="#2b211c"/>${pill(88, 218, 100, 'Teacher', '#dfe3f3')}
+      ${desk(120, 250, 0)}${desk(540, 250, 1)}
+      <g id="k6bub" class="k6fade k6off"><rect x="250" y="160" width="160" height="46" rx="23" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M296 205 l-8 24 l30 -24" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><rect x="290" y="200" width="30" height="6" fill="#fff"/>${tx(330, 191, 22, 'Column 4!', 'middle', 800)}</g></g>`;
+    /* the class from the side: write, then «Boards up!» */
+    const sideStu = (x, col, i) => `<g><rect x="${x - 30}" y="298" width="60" height="78" rx="24" fill="${col}"/><circle cx="${x}" cy="270" r="25" fill="${skin[i % 6]}"/>
+      <path d="M${x - 25} 266 a25 25 0 0 1 50 0 q-12 -10 -25 -8 q-14 -2 -25 8z" fill="${hair[i % 6]}"/><circle class="k6own" cx="${x - 8}" cy="274" r="2.6" fill="${INK}"/><circle class="k6own" cx="${x + 8}" cy="274" r="2.6" fill="${INK}"/></g>`;
+    const wb = (id, x, ans, i) => `<g id="${id}" class="k6wb" style="transform:translate(${x}px,340px)"><circle cx="-38" cy="26" r="9" fill="${skin[i]}"/><circle cx="38" cy="26" r="9" fill="${skin[i]}"/>
+      <rect x="-48" y="-33" width="96" height="64" rx="6" fill="#fff" stroke="#16201c" stroke-width="3"/>${tx(0, 15, 44, ans, 'middle', 800, INK, id + 't')}</g>`;
+    const deskS = x => `<rect x="${x}" y="352" width="270" height="24" rx="6" fill="${DESK}"/><rect x="${x + 16}" y="376" width="12" height="94" fill="#c9a979"/><rect x="${x + 242}" y="376" width="12" height="94" fill="#c9a979"/>`;
+    const sSide = `<g id="k6sSide" class="k6sc"><rect width="960" height="470" fill="${FLOOR}"/><rect y="470" width="960" height="70" fill="#eadcc3"/>
+      <rect x="62" y="228" width="62" height="130" rx="26" fill="${TCH}"/><rect x="72" y="350" width="16" height="120" rx="6" fill="#3d4470"/><rect x="98" y="350" width="16" height="120" rx="6" fill="#3d4470"/>
+      <circle cx="93" cy="200" r="27" fill="${skin[4]}"/><path d="M66 196 a27 27 0 0 1 54 0 q-14 -12 -27 -9 q-15 -2 -27 9z" fill="#2b211c"/>
+      <g id="k6say" class="k6fade k6off"><rect x="128" y="116" width="170" height="50" rx="25" fill="#fff" stroke="${INK}" stroke-width="2.5"/><path d="M146 165 l-10 18 l26 -16" fill="#fff" stroke="${INK}" stroke-width="2.5" stroke-linejoin="round"/><rect x="140" y="160" width="26" height="6" fill="#fff"/>${tx(213, 149, 21, 'Boards up!', 'middle', 800)}</g>
+      ${sideStu(250, TEAM[0][0], 0)}${sideStu(330, TEAM[0][0], 1)}${sideStu(410, TEAM[0][0], 2)}${sideStu(590, TEAM[1][0], 3)}${sideStu(670, TEAM[1][0], 5)}${sideStu(750, TEAM[1][0], 0)}
+      ${deskS(195)}${deskS(535)}${wb('k6w1', 330, '12', 1)}${wb('k6w2', 670, '15', 5)}
+      ${pill(330, 505, 98, 'Team 1', TEAM[0][0], TEAM[0][1])}${pill(670, 505, 98, 'Team 2', TEAM[1][0], TEAM[1][1])}</g>`;
+    /* the class screen up close: the question, the buttons, the board, the two plates */
+    const btn = (id, x, y, w, t, fill, c, st = '', fs = 17) => `<g id="${id}" class="k6fade${st}"><rect x="${x}" y="${y}" width="${w}" height="44" rx="22" fill="${fill}" stroke="${fill === '#fff' ? '#b7c2bc' : 'none'}" stroke-width="2"/>${tx(x + w / 2, y + 28.5, fs, t, 'middle', 700, c)}</g>`;
+    const BY = 304, BQ = {clock: [60, 168], show: [240, 170], t1: [60, 100], t2: [172, 100], go: [284, 180], again: [60, 150], undo: [222, 110]}, mid = k => BQ[k][0] + BQ[k][1] / 2;
+    const CX = c => 598 + 44 * c, CY = r => 140 + 44 * r;
+    let board = `<rect class="k6own" x="579" y="119" width="320" height="280" rx="20" fill="${D}"/><rect class="k6own" x="572" y="112" width="320" height="280" rx="20" fill="${BOARD65}" stroke="${D}" stroke-width="4"/>`;
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 7; c++) board += `<circle class="k6own" cx="${CX(c)}" cy="${CY(r)}" r="17" fill="${CRM}" stroke="${D}" stroke-width="2.5"/>`;
+    for (let c = 0; c < 7; c++) board += `<g id="k6c${c}"><rect class="k6own" x="${CX(c) - 17}" y="76" width="34" height="28" rx="9" fill="${CRM}" stroke="${D}" stroke-width="2.5"/>${tx(CX(c), 96, 17, c + 1, 'middle', 800, D)}</g>`;
+    let plates = '';
+    [0, 1].forEach(n => { const x = 300 + 180 * n, cx = x + 75, rot = `rotate(${n ? 1 : -1.2} ${cx} 463)`;
+      plates += `<g transform="${rot}"><rect class="k6own" x="${x + 4}" y="425" width="150" height="84" rx="10" fill="${D}"/><rect class="k6own" id="k6pl${n}" x="${x}" y="420" width="150" height="84" rx="10" fill="${CRM}" stroke="${D}" stroke-width="3.5"/>
+        ${tx(cx, 447, 18, 'Team ' + (n + 1), 'middle', 700, GR)}<circle class="k6own" cx="${cx}" cy="480" r="15" fill="${C65[n]}" stroke="${D}" stroke-width="3"/>${tx(cx, 486, 16, n + 1, 'middle', 800, D)}</g>`; });
+    const sScr = `<g id="k6sScr" class="k6sc"><rect width="960" height="540" fill="#e6e9e4"/><rect x="24" y="16" width="912" height="508" rx="18" fill="${SCR}" stroke="${INK}" stroke-width="3"/>
+      ${tx(60, 62, 20, 'Connect Four · Math, grades 6–8', 'start', 700, GR)}${tx(900, 62, 20, 'Question 1 of 20', 'end', 700, GR, 'k6qn')}${tx(900, 66, 34, '', 'end', 800, GR, 'k6clk')}
+      ${tx(60, 150, 21, 'Every team writes an answer', 'start', 700, GR, 'k6who')}${tx(60, 204, 38, 'What is 15% of 80?', 'start', 800, GR, 'k6q1')}
+      ${tx(60, 250, 32, '', 'start', 800, OR, 'k6ans')}${tx(60, 290, 15, '', 'start', 600, MUT, 'k6lab')}
+      ${btn('k6bClock', BQ.clock[0], BY, BQ.clock[1], 'Start the clock', '#fff', GR)}${btn('k6bShow', BQ.show[0], BY, BQ.show[1], 'Show the answer', OR, '#fff')}
+      ${btn('k6bT1', BQ.t1[0], BY, BQ.t1[1], 'Team 1', '#fff', GR, ' k6off')}${btn('k6bT2', BQ.t2[0], BY, BQ.t2[1], 'Team 2', '#fff', GR, ' k6off')}${btn('k6bGo', BQ.go[0], BY, BQ.go[1], 'Nobody got it', OR, '#fff', ' k6off')}
+      ${btn('k6bAgain', BQ.again[0], BY, BQ.again[1], 'Play again', OR, '#fff', ' k6off')}${btn('k6bUndo', BQ.undo[0], BY, BQ.undo[1], '↶ Undo', '#fff', GR, ' k6off')}
+      ${board}<g id="k6pcs"></g>${plates}
+      <circle id="k6tap" cx="0" cy="0" r="26" fill="rgba(217,105,44,.22)" stroke="${OR}" stroke-width="3"/></g>`;
+    const fig = el('figure', 'film56 film64 f64c');
+    fig.innerHTML = `<svg viewBox="0 0 960 540" role="img" aria-label="A round of Connect Four in class: two teams write an answer on mini whiteboards and hold them up; the teacher shows the answer and taps Team 1, which got it right; Team 1 calls column 4, the teacher taps it, the counter drops; a few questions later Team 1 has four in a row">${sTop}${sSide}${sScr}</svg>
+      <span class="k6ctl"><button type="button" class="k6play" title="Pause the film">❚❚</button><button type="button" class="k6again" title="Start the film again">↺</button><button type="button" class="k6big" title="Watch it big (Esc to close)">⤢</button></span>`;
+    paint64(fig.querySelector('svg'));
+    const q = s => fig.querySelector(s), on = (s, v = true) => q(s).classList.toggle('k6off', !v);
+    const scene = id => fig.querySelectorAll('.k6sc').forEach(g => g.classList.toggle('k6show', g.id === id));
+    let stepCb = () => {};
+    const tap = (x, y) => { const c = q('#k6tap'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.classList.remove('go'); void c.getBoundingClientRect(); c.classList.add('go'); };
+    const say = (who, a, ans = '', lab = '') => { q('#k6who').textContent = who; q('#k6q1').textContent = a; q('#k6ans').textContent = ans; q('#k6lab').textContent = lab; };
+    const ask = v => { ['#k6bClock', '#k6bShow'].forEach(s => on(s, v)); if (v) q('#k6bClock text').textContent = 'Start the clock'; };
+    const clock = v => { q('#k6clk').textContent = v ? String(v) : ''; q('#k6qn').setAttribute('x', v ? 846 : 900); if (v) q('#k6bClock text').textContent = '❚❚ Stop the clock'; };
+    const press = (id, v) => { const g = q(id); [...g.querySelectorAll('rect')].pop().setAttribute('fill', v ? GR : CRM); g.querySelector('text').setAttribute('fill', v ? CRM : GR); };
+    const mark = v => { ['#k6bT1', '#k6bT2', '#k6bGo'].forEach(s => on(s, v)); if (v) { press('#k6bT1', false); press('#k6bT2', false); q('#k6bGo text').textContent = 'Nobody got it'; } };
+    const end = v => ['#k6bAgain', '#k6bUndo'].forEach(s => on(s, v));
+    const chips = v => { for (let c = 0; c < 7; c++) { const g = q('#k6c' + c); g.querySelector('rect').setAttribute('fill', v ? ORG : CRM); g.querySelector('text').textContent = v ? (c + 1) + '↓' : String(c + 1); } };
+    const plate = (n, v) => q('#k6pl' + n).setAttribute('fill', v ? ORG : CRM);
+    const fb = Array(42).fill(-1);
+    const NS = 'http://www.w3.org/2000/svg';
+    const drop = (n, c) => { let r = 5; while (r >= 0 && fb[r * 7 + c] >= 0) r--; if (r < 0) return; fb[r * 7 + c] = n;
+      const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'k6c4p'); g.dataset.k = r * 7 + c; g.style.transform = `translateY(${-(CY(r) - 90)}px)`;
+      g.innerHTML = `<circle cx="${CX(c)}" cy="${CY(r)}" r="17" fill="${C65[n]}" stroke="${D}" stroke-width="3"/>` + tx(CX(c), CY(r) + 6, 15, n + 1, 'middle', 800, D);
+      q('#k6pcs').append(g); void g.getBoundingClientRect(); g.style.transform = 'translateY(0)'; };
+    const win = cells => q('#k6pcs').querySelectorAll('.k6c4p').forEach(g => { const w = cells.includes(+g.dataset.k); g.style.opacity = w ? 1 : .35;
+      if (w) g.querySelector('circle').setAttribute('stroke', CRM), g.querySelector('circle').setAttribute('stroke-width', 5); });
+    const QS = ['Solve: 2x − 7 = 11', 'Write 3/8 as a decimal.', 'What is −4 × −6?', 'Round 3.46 to one decimal.', 'What is 2³?', 'Simplify 12/18.'], AS66 = ['9', '0.375', '24', '3.5', '8', '2/3'];
+    function reset() {
+      ['#k6bub', '#k6say'].forEach(s => on(s, false)); ask(true); mark(false); end(false); clock(0); chips(false); plate(0, false); plate(1, false);
+      say('Every team writes an answer', 'What is 15% of 80?'); q('#k6qn').textContent = 'Question 1 of 20'; q('#k6ans').setAttribute('y', 250);
+      q('#k6pcs').textContent = ''; fb.fill(-1);
+      ['#k6w1', '#k6w2'].forEach((s, i) => { q(s).style.transform = `translate(${i ? 670 : 330}px,340px)`; q(s + 't').style.opacity = 0; });
+      fig.querySelectorAll('[id^="k6t"].k6fade').forEach(g => g.style.opacity = 1);
+    }
+    let run = 0, paused = true, playing = false;
+    const W = (ms, tok) => new Promise(res => { let left = ms, last = performance.now();
+      const tick = now => { if (tok !== run) return; if (!paused) left -= now - last; last = now; left <= 0 ? res() : requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    const markScreen = () => { ask(false); say('Which teams got it right?', 'What is 15% of 80?', '12', 'Tap every team that got it right · a tie goes to Team 1:'); mark(true); };
+    const dropScreen = (n, a = '12') => { mark(false); ask(false); say('Team ' + (n + 1) + ' drops a counter — tap a column', '', a); q('#k6ans').setAttribute('y', 204); chips(true); plate(n, true); plate(1 - n, false); };
+    async function film(from = 1) {
+      const t = ++run; playing = true; reset();
+      if (from <= 1) {   /* step 1: the class from above; the screen — the clock; from the side — write, «Boards up!» */
+        scene('k6sTop'); stepCb(1); await W(2600, t);
+        scene('k6sScr'); await W(1000, t); tap(mid('clock'), BY + 22); await W(350, t); clock(30); await W(1000, t); if (t !== run) return; clock(29); await W(600, t);
+        scene('k6sSide'); await W(700, t); q('#k6w1t').style.opacity = 1; await W(450, t); q('#k6w2t').style.opacity = 1; await W(600, t);
+        on('#k6say'); await W(600, t); q('#k6w1').style.transform = 'translate(330px,196px) scale(1.2)'; q('#k6w2').style.transform = 'translate(670px,196px) scale(1.2)'; await W(2000, t);
+      }
+      if (t !== run) return;
+      if (from <= 2) {   /* step 2: the screen — Show the answer, Team 1, Go on */
+        scene('k6sScr'); stepCb(2); if (from === 2) clock(26); else clock(27); await W(800, t);
+        tap(mid('show'), BY + 22); await W(350, t); if (t !== run) return; clock(0); markScreen(); await W(1500, t);
+        tap(mid('t1'), BY + 22); await W(250, t); press('#k6bT1', true); q('#k6bGo text').textContent = 'Go on — 1 right'; await W(1000, t);
+        tap(mid('go'), BY + 22); await W(400, t);
+      }
+      if (t !== run) return;
+      /* step 3: Team 1 calls the column; the teacher taps it; the counter drops */
+      stepCb(3); mark(false); ask(false); scene('k6sTop'); fig.querySelectorAll('[id^="k6t"].k6fade').forEach((g, i) => { if (i) g.style.opacity = .4; }); await W(500, t);
+      on('#k6bub'); await W(1900, t);
+      scene('k6sScr'); dropScreen(0); await W(1200, t); tap(CX(3), 90); await W(250, t); if (t !== run) return; drop(0, 3); await W(1000, t);
+      /* next questions, fast: the teams take the drops; Team 1 makes four in a row */
+      const RUN = [[1, 3], [0, 2], [1, 2], [0, 4], [1, 5], [0, 1]];
+      for (let i = 0; i < RUN.length; i++) { const [n, c] = RUN[i];
+        if (t !== run) return; chips(false); plate(0, false); plate(1, false); q('#k6ans').setAttribute('y', 250); say('Every team writes an answer', QS[i]); q('#k6qn').textContent = 'Question ' + (i + 2) + ' of 20'; ask(true);
+        await W(i ? 520 : 1100, t); dropScreen(n, AS66[i]); await W(380, t); tap(CX(c), 90); drop(n, c); await W(520, t); }
+      if (t !== run) return;
+      chips(false); plate(1, false); plate(0, true); say('Four in a row', 'Team 1 wins!'); end(true); win([36, 37, 38, 39]); stepCb(0); await W(3600, t);
+      if (t === run) film();
+    }
+    const btnP = q('.k6play');
+    const play = () => { paused = false; btnP.textContent = '❚❚'; btnP.title = 'Pause the film'; if (!playing) film(); };
+    const pause = () => { paused = true; btnP.textContent = '▶'; btnP.title = 'Play the film'; };
+    let user = false, held = false, seen = false;
+    btnP.addEventListener('click', e => { e.stopPropagation(); user = true; paused ? play() : pause(); held = paused; });
+    q('.k6again').addEventListener('click', e => { e.stopPropagation(); held = false; paused = false; btnP.textContent = '❚❚'; film(); });
+    const shade = el('div', 'k6shade'); shade.hidden = true; document.body.append(shade);
+    let home = null;
+    const big = v => { if (v) { home = fig.parentNode; document.body.append(fig); } else if (home) home.append(fig); fig.classList.toggle('k6isbig', v); shade.hidden = !v; q('.k6big').textContent = v ? '✕' : '⤢'; q('.k6big').title = v ? 'Back to the page (Esc)' : 'Watch it big (Esc to close)'; };
+    q('.k6big').addEventListener('click', e => { e.stopPropagation(); big(!fig.classList.contains('k6isbig')); });
+    shade.addEventListener('click', () => big(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && fig.classList.contains('k6isbig')) { e.stopPropagation(); big(false); } }, true);
+    const still = still65();
+    reset(); scene('k6sTop');
+    new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; api.sync(); }), {threshold: .45}).observe(fig);
+    const api = {
+      el: fig,
+      want: false,
+      onStep(f) { stepCb = f; },
+      from(n) { held = false; paused = false; btnP.textContent = '❚❚'; film(n); },
+      sync() { const go = api.want && seen && !document.hidden && !held && !(still && !user); if (go && paused) play(); else if (!go && !paused) pause(); },
+      big(v) { if (fig.classList.contains('k6isbig') !== v) big(v); },
+    };
+    if (still) btnP.textContent = '▶';
+    document.addEventListener('visibilitychange', () => api.sync());
+    return api;
+  }
+  const film464 = film64;
+  film64 = function (kind) { return kind === 'c4' ? film65() : film464(kind); };
+  F64.feet = film64('c4');
+  F64.feet.onStep(n => { lit64.feet = n; if (S.game === 'feet') light64('feet'); });
+  tiles65();
+  /* ══ v4.66 (17.12): how long a game lasts — one line by the question count, as Classroom Bingo has (v59Time). The author: «как в Bingo
+     у нас есть расчёт того, сколько будет длиться игра… на сколько минут нужно подготовить сколько вопросов»; «такие игры… бесконечная
+     игра… сразу переведём в предполагаемое количество времени до первого выигрыша, то это будет ценной цифрой».
+     · Seconds a question = read it + the clock + mark it + (a steal) + the game's own action; the parts and their sources —
+       dizajn/2026-12-17-review-games-vremya.md. About 7 answers in 10 right (🔶).
+     · Connect Four ends at four in a row: the questions to a winner come from a simulation by the engine's rules (v466/vremya-sim.mjs page).
+       Trashketball, Grudgeball and Zap have no early winner — they end with the last question; Quiz Quiz Trade has rounds, no winner.
+     · The line stands under «✓ 20 — each of 4 teams answers 5»; How … goes gets one sentence from the same numbers. ══ */
+  const T66 = {read: 5, mark1: 5, markT: 3, steal: 30, shot: 30, wipe: 15, card: 10, drop: 10, pair: 15, trade: 15, p: .7};
+  /* Connect Four, 7 answers in 10 right, a class that sees its own win 9 times in 10 and blocks 6 in 10: % of games with four in a row
+     by question 1…30 (6,000 games each; every team answers · one team, the next steals · one team, nobody steals) */
+  const C466 = {
+    all2: [0,0,0,0,2,6,10,14,19,23,28,32,37,42,46,51,55,60,64,69,74,77,81,84,86,89,91,93,94,95],
+    all3: [0,0,0,0,0,1,1,2,3,4,6,7,8,10,11,13,15,17,20,23,26,28,31,34,37,40,44,47,50,53],
+    all4: [0,0,0,0,0,0,0,0,1,1,1,1,2,2,3,3,4,5,6,7,8,9,10,12,13,14,16,18,19,21],
+    oneS2: [0,0,0,1,4,8,13,17,22,27,32,36,41,46,51,56,60,65,70,74,77,81,84,87,89,91,92,94,95,96],
+    oneS3: [0,0,0,0,0,1,2,3,4,6,7,9,11,12,14,17,18,21,24,27,29,32,35,38,41,44,47,49,52,55],
+    oneS4: [0,0,0,0,0,0,0,0,1,2,2,3,3,4,4,5,6,7,8,9,11,12,13,14,16,18,20,21,23,25],
+    oneN2: [0,0,0,0,0,0,2,3,7,9,12,15,19,21,25,28,31,35,38,42,45,49,52,56,60,63,67,70,73,76],
+    oneN3: [0,0,0,0,0,0,0,0,0,1,1,1,2,3,4,5,5,6,7,8,9,11,12,14,15,17,19,21,23,24],
+    oneN4: [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,2,2,2,3,3,4,4,5,5,6,7]
+  };
+  function min66(sec, words) {   /* the minutes as Bingo writes them: under a minute · halves below 6 · whole minutes */
+    const m = sec / 60; if (m < .75) return 'under a minute';
+    let t; if (m >= 6) t = String(Math.round(m)); else { const h = Math.round(m * 2) / 2, w = Math.floor(h); t = w + (h - w ? '½' : ''); }
+    return words ? 'about ' + t + (t === '1' ? ' minute' : ' minutes') : '≈ ' + t + ' min';
+  }
+  function secs66() {   /* the seconds of one question and the words of its parts */
+    const g = S.game, p = T66.p;
+    if (g === 'qqt') { const c = S.qsecs || 30;
+      return {s: T66.pair + 2 * c + T66.trade, why: 'A round: ' + T66.pair + ' seconds to pair up, ' + c + ' for A to ask and B to answer, ' + c + ' to switch, ' + T66.trade + ' to trade cards and find a new partner'
+        + (S.qsecs ? '' : ' (no step clock: 30 a step, our guess)') + '.'}; }
+    const n = S.teamsN, all = ansMode() === 'all', steal = !all && S.miss === 'steal' && n > 1, clk = S.secs || 30;
+    const pAct = all ? 1 - Math.pow(1 - p, n) : p + (steal ? (1 - p) * p : 0), mark = all ? T66.markT * n : T66.mark1;
+    const act = {trash: [T66.shot, 'a throw, ' + T66.shot + ' (the limit of Comprehensible Classroom)'],
+      grudge: [T66.shot + T66.wipe, 'a throw, ' + T66.shot + ' (Comprehensible Classroom), and wiping X’s, ' + T66.wipe],
+      zap: [T66.card, 'a card, ' + T66.card], feet: [T66.drop, 'a counter dropped, ' + T66.drop]}[g] || [0, ''];
+    const s = T66.read + clk + mark + (steal ? (1 - p) * T66.steal : 0) + pAct * act[0];
+    const why = 'About ' + Math.round(s) + ' seconds a question: ' + T66.read + ' to read it, ' + clk + (S.secs ? ' on the clock' : ' to answer (no clock — our guess)') + ', '
+      + mark + ' to ' + (all ? 'check ' + n + ' teams’ boards' : 'mark the answer') + '; after a right answer ' + act[1]
+      + (steal ? '; after a wrong one the next team steals, ' + T66.steal + ' (a teacher under the Grudgeball original)' : '') + '. If about 7 answers in 10 are right. Our estimates, except where a source is named.';
+    return {s, why};
+  }
+  function time66() {   /* {line, title, guide} for the foot and for How … goes; null with no questions */
+    const n = list().length; if (!n) return null;
+    const {s, why} = secs66(), g = S.game, NM = G().name;
+    if (g === 'qqt') return {line: '<b>' + min66(s) + '</b> a round · 10 rounds ' + min66(10 * s), title: why + ' Quiz Quiz Trade has no winner: you stop it when the time is up.',
+      guide: 'A round takes ' + min66(s, true) + '; 10 rounds take ' + min66(10 * s, true) + '.'};
+    if (g !== 'feet') return {line: 'Ends with question ' + n + ' · <b>' + min66(n * s) + '</b>',
+      title: why + ' ' + NM + ' has no early winner: ' + (g === 'grudge' ? 'a team at zero comes back, and the most X’s' : 'the most points') + ' after the last question wins.',
+      guide: 'A game of ' + n + (n === 1 ? ' question' : ' questions') + ' takes ' + min66(n * s, true) + '.'};
+    const T = Math.max(2, Math.min(4, S.teamsN)), all = ansMode() === 'all', k = all ? 'all' + T : (S.miss === 'steal' ? 'oneS' : 'oneN') + T, cdf = C466[k];
+    const at = v => { const i = cdf.findIndex(x => x >= v); return i < 0 ? 0 : i + 1; }, k50 = at(50), k90 = at(90), by = q => cdf[Math.min(30, q) - 1];
+    const of10 = v => v >= 95 ? 'almost every game' : v < 5 ? 'hardly any game' : Math.round(v / 10) + ' games of 10';
+    const sim = 'A simulation of 6,000 games, ' + T + ' teams, ' + (all ? 'every team answers' : 'one team answers') + ': a team gets four in a row by question ' + n + ' in '
+      + of10(by(n)) + (n < 30 ? ', by question 30 in ' + of10(by(30)) : '') + '.';
+    if (!k50) return {line: T + ' teams rarely make four in a row in ' + n + ' questions · <b>' + min66(n * s) + '</b>',
+      title: why + ' ' + sim + ' Many teams’ counters block each other; two teams get four in a row after about 16 questions.',
+      guide: 'With ' + T + ' teams four in a row rarely comes within 30 questions — the counters block each other; two teams get it after about 16. '
+        + 'A game of ' + n + ' questions takes ' + min66(n * s, true) + '.'};
+    const tail = k90 && n >= k90 ? '' : n < k50 ? ' · ' + n + ' are too few' : ' · ' + n + ' may run out first';
+    return {line: 'A winner after ≈ ' + k50 + ' questions · <b>' + min66(k50 * s) + '</b>' + tail, title: why + ' ' + sim + (k90 ? ' ' + k90 + ' questions give a winner 9 games in 10.' : ''),
+      guide: ('A game takes ' + min66(k50 * s, true) + ': four in a row comes after about ' + k50 + ' questions. '
+        + (k90 ? (n >= k90 ? '' : 'Prepare ' + k90 + ' so the game almost always has a winner.') : 'Even with 30 questions, ' + Math.round((100 - by(30)) / 10) + ' games in 10 end with no winner.')).trim()};
+  }
+  const foot466 = foot26;
+  foot26 = function () {
+    foot466.apply(this, arguments);
+    const nx = $('next26'); if (!nx) return;
+    let p = $('t66'); if (!p) { p = el('p', 't66'); p.id = 't66'; nx.after(p); }
+    const t = time66(); p.hidden = !t; if (!t) return;
+    p.innerHTML = t.line; p.title = t.title;
+  };
+  const instr466 = renderInstr;
+  renderInstr = function () {
+    instr466.apply(this, arguments);
+    const box = $('instr'), t = time66(); if (!box || !t) return;
+    const note = box.querySelector('p.note'), p = el('p', 'note t66g', t.guide); p.title = t.title;
+    if (note) note.after(p); else box.append(p);
+  };
+  /* ══ v4.67 (17.12): How a round goes — round films for Zap and Quiz Quiz Trade, from the film master of v4.64 (paint64, the scenes,
+     the controls). The author: «по такому же образцу, как How a round goes, как Trashketball, Grudgeball. Connect Four понятен.
+     Осталось Quiz Quiz Trade сделать и Zap»; on QQT earlier: «виды сверху… чтобы учителю было понятно, как проводить».
+     The page (How a round goes) = the teacher: the films; the projector (▶ Play → How to play) = the students: the pictures stay there.
+     · Zap, as the game plays it: every team writes an answer (the clock) → «Boards up!» → Show the answer → the teacher taps the teams
+       that got it right → Go on: 10 points each → several right: the board picks who draws → that team calls a card number → the card
+       turns (+20 · ZAP! back to 0 · Swap · ×2, the deck's own cards) → the result line and the plates change → Next question → the end.
+     · Quiz Quiz Trade, the class from above: every student holds a card; stand up, hand up, pair up; A asks, B answers; switch; trade
+       cards, hands up, a new partner — three pair-ups; the class screen shows the step and its clock (Start the clock · Next step).
+     · The three steps under each film say what the film shows (STEPS64). ══ */
+  STEPS64.zap = ['Every team writes an answer', 'Tap the teams that got it right — 10 points each', 'One right team calls a card — it turns'];
+  STEPS64.qqt = ['Stand up, hand up, pair up', 'A asks, B answers — then switch', 'Trade cards, find a new partner'];
+
+  const INK67 = '#16201c', GR67 = '#1f4a40', MUT67 = '#5d6b64', OR67 = '#d9692c', FLOOR67 = '#f4efe3', SCR67 = '#f2f7f4', DESK67 = '#e2c79f',
+    TCH67 = '#7486c2', D67 = '#22232a', ORG67 = '#f07a43', CRM67 = '#fff9e9';
+  const HAIR67 = ['#3b2a20', '#8a5a2b', '#d9a441', '#1f1a17', '#b5653a', '#5b3d2e'], SKIN67 = ['#f1c6a3', '#c68e62', '#8d5a3b', '#f4d2b5', '#e0ac85', '#a8714d'];
+  const tx67 = (x, y, s, t, a = 'start', w = 700, c = INK67, id = '') => `<text${id ? ' id="' + id + '"' : ''} x="${x}" y="${y}" font-size="${s}" font-weight="${w}" fill="${c}" text-anchor="${a}" font-family="inherit">${t}</text>`;
+  const pill67 = (x, y, w, t, f, c = INK67) => `<rect x="${x - w / 2}" y="${y - 16}" width="${w}" height="32" rx="16" fill="${f}"/>` + tx67(x, y + 7, 18, t, 'middle', 800, c);
+  const btn67 = (id, x, y, w, t, fill, c, st = '', fs = 17) => `<g id="${id}" class="k6fade${st}"><rect x="${x}" y="${y}" width="${w}" height="44" rx="22" fill="${fill}" stroke="${fill === '#fff' ? '#b7c2bc' : 'none'}" stroke-width="2"/>${tx67(x + w / 2, y + 28.5, fs, t, 'middle', 700, c)}</g>`;
+  const teacher67 = `<rect x="40" y="96" width="96" height="52" rx="8" fill="${DESK67}"/><rect x="62" y="102" width="52" height="34" rx="4" fill="#8f9996"/><rect x="66" y="106" width="44" height="26" rx="2" fill="#dfe6f3"/>
+      <ellipse cx="88" cy="176" rx="28" ry="17" fill="${TCH67}"/><circle cx="88" cy="172" r="13" fill="#2b211c"/>${pill67(88, 218, 100, 'Teacher', '#dfe3f3')}`;
+  const bubble67 = (id, x, y, w, t, tail = 'left', fs = 21) => { const tl = tail === 'left' ? `M${x + 26} ${y + 45} l-8 22 l28 -22` : `M${x + w - 26} ${y + 45} l8 22 l-28 -22`;
+    return `<g id="${id}" class="k6fade k6off"><rect x="${x}" y="${y}" width="${w}" height="46" rx="23" fill="#fff" stroke="${INK67}" stroke-width="2.5"/><path d="${tl}" fill="#fff" stroke="${INK67}" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="${tail === 'left' ? x + 22 : x + w - 52}" y="${y + 40}" width="30" height="6" fill="#fff"/>${tx67(x + w / 2, y + 31, fs, t, 'middle', 800, INK67, id + 't')}</g>`; };
+  const ctl67 = `<span class="k6ctl"><button type="button" class="k6play" title="Pause the film">❚❚</button><button type="button" class="k6again" title="Start the film again">↺</button><button type="button" class="k6big" title="Watch it big (Esc to close)">⤢</button></span>`;
+
+  /* what both films share: the clock of the film that pauses, play · pause · ↺ · ⤢, playing only when seen (as film64 and film65) */
+  function shell67(fig, K) {
+    const q = s => fig.querySelector(s), btnP = q('.k6play');
+    K.W = (ms, tok) => new Promise(res => { let left = ms, last = performance.now();
+      const tick = now => { if (tok !== K.run) return; if (!K.paused) left -= now - last; last = now; left <= 0 ? res() : requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+    K.tap = (x, y) => { const c = q('#k6tap'); c.setAttribute('cx', x); c.setAttribute('cy', y); c.classList.remove('go'); void c.getBoundingClientRect(); c.classList.add('go'); };
+    const play = () => { K.paused = false; btnP.textContent = '❚❚'; btnP.title = 'Pause the film'; if (!K.playing) K.film(); };
+    const pause = () => { K.paused = true; btnP.textContent = '▶'; btnP.title = 'Play the film'; };
+    let user = false, held = false, seen = false;
+    btnP.addEventListener('click', e => { e.stopPropagation(); user = true; K.paused ? play() : pause(); held = K.paused; });
+    q('.k6again').addEventListener('click', e => { e.stopPropagation(); held = false; K.paused = false; btnP.textContent = '❚❚'; K.film(); });
+    const shade = el('div', 'k6shade'); shade.hidden = true; document.body.append(shade);
+    let home = null;
+    const big = v => { if (v) { home = fig.parentNode; document.body.append(fig); } else if (home) home.append(fig); fig.classList.toggle('k6isbig', v); shade.hidden = !v; q('.k6big').textContent = v ? '✕' : '⤢'; q('.k6big').title = v ? 'Back to the page (Esc)' : 'Watch it big (Esc to close)'; };
+    q('.k6big').addEventListener('click', e => { e.stopPropagation(); big(!fig.classList.contains('k6isbig')); });
+    shade.addEventListener('click', () => big(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && fig.classList.contains('k6isbig')) { e.stopPropagation(); big(false); } }, true);
+    const still = still65();
+    new IntersectionObserver(es => es.forEach(e => { seen = e.isIntersecting; api.sync(); }), {threshold: .45}).observe(fig);
+    const api = {
+      el: fig,
+      want: false,
+      onStep(f) { K.stepCb = f; },
+      from(n) { held = false; K.paused = false; btnP.textContent = '❚❚'; K.film(n); },
+      sync() { const go = api.want && seen && !document.hidden && !held && !(still && !user); if (go && K.paused) play(); else if (!go && !K.paused) pause(); },
+      big(v) { if (fig.classList.contains('k6isbig') !== v) big(v); },
+    };
+    if (still) btnP.textContent = '▶';
+    document.addEventListener('visibilitychange', () => api.sync());
+    return api;
+  }
+
+  /* ── Zap: four teams, mini whiteboards, the deck of 12 cards on the class screen ── */
+  function film67z() {
+    const TEAM = [['#f0a48c', '#b94f33'], ['#a9dbb2', '#2f7f47'], ['#b9c4ee', '#4a5aa8'], ['#f3d98b', '#9a7514']];
+    const topStu = (x, y, col, i, up) => `<g><ellipse cx="${x}" cy="${y}" rx="21" ry="13" fill="${col}"/><circle cx="${x}" cy="${y + (up ? 3 : -3)}" r="10.5" fill="${HAIR67[i % 6]}"/></g>`;
+    const table = (x0, y0, n) => { const [c, d] = TEAM[n];
+      let s = `<g id="k6t${n}" class="k6fade"><rect x="${x0}" y="${y0}" width="176" height="70" rx="14" fill="${DESK67}"/><rect x="${x0 + 62}" y="${y0 + 16}" width="52" height="38" rx="4" fill="#fff"/>`;
+      [0, 1].forEach(k => { s += topStu(x0 + 52 + 72 * k, y0 - 12, c, k + n, false) + topStu(x0 + 52 + 72 * k, y0 + 82, c, k + n + 2, true); });
+      return s + pill67(x0 + 88, y0 + 122, 98, 'Team ' + (n + 1), c, d) + '</g>'; };
+    let mini = '';
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) mini += `<rect class="k6own" x="${572 + 18 * c}" y="${30 + 26 * r}" width="14" height="22" rx="2" fill="#dbe4ec" stroke="${D67}" stroke-width="1.5"/>`;
+    const sTop = `<g id="k6sTop" class="k6sc"><rect width="960" height="540" fill="${FLOOR67}"/>
+      <rect x="300" y="16" width="360" height="112" rx="10" fill="${SCR67}" stroke="${INK67}" stroke-width="3"/>${tx67(318, 44, 14, 'Every team writes an answer', 'start', 700, MUT67)}
+      ${tx67(318, 90, 22, 'What is 15% of 80?', 'start', 800, INK67)}${mini}${tx67(480, 150, 15, 'the class screen', 'middle', 600, MUT67)}
+      ${teacher67}${table(220, 230, 0)}${table(600, 230, 1)}${table(220, 400, 2)}${table(600, 400, 3)}
+      ${bubble67('k6bub', 412, 396, 132, 'Card 4!', 'left')}</g>`;
+    /* from the side: one student of each team holds up the team's board */
+    const sideStu = (x, col, i) => `<g><rect x="${x - 30}" y="298" width="60" height="78" rx="24" fill="${col}"/><circle cx="${x}" cy="270" r="25" fill="${SKIN67[i % 6]}"/>
+      <path d="M${x - 25} 266 a25 25 0 0 1 50 0 q-12 -10 -25 -8 q-14 -2 -25 8z" fill="${HAIR67[i % 6]}"/><circle class="k6own" cx="${x - 8}" cy="274" r="2.6" fill="${INK67}"/><circle class="k6own" cx="${x + 8}" cy="274" r="2.6" fill="${INK67}"/></g>`;
+    const wb = (n, x, ans, i) => `<g id="k6w${n}" class="k6wb" style="transform:translate(${x}px,340px)"><circle cx="-38" cy="26" r="9" fill="${SKIN67[i]}"/><circle cx="38" cy="26" r="9" fill="${SKIN67[i]}"/>
+      <rect x="-48" y="-33" width="96" height="64" rx="6" fill="#fff" stroke="#16201c" stroke-width="3"/>${tx67(0, 15, 44, ans, 'middle', 800, INK67, 'k6w' + n + 't')}</g>`;
+    const SX = [250, 430, 610, 790], ANS = ['12', '15', '12', '8'];
+    let side = '';
+    SX.forEach((x, n) => { side += sideStu(x, TEAM[n][0], [1, 5, 0, 3][n]) + `<rect x="${x - 70}" y="352" width="140" height="22" rx="6" fill="${DESK67}"/><rect x="${x - 58}" y="374" width="10" height="96" fill="#c9a979"/><rect x="${x + 48}" y="374" width="10" height="96" fill="#c9a979"/>`; });
+    SX.forEach((x, n) => { side += wb(n, x, ANS[n], [1, 5, 0, 3][n]) + pill67(x, 505, 98, 'Team ' + (n + 1), TEAM[n][0], TEAM[n][1]); });
+    const sSide = `<g id="k6sSide" class="k6sc"><rect width="960" height="470" fill="${FLOOR67}"/><rect y="470" width="960" height="70" fill="#eadcc3"/>
+      <rect x="62" y="228" width="62" height="130" rx="26" fill="${TCH67}"/><rect x="72" y="350" width="16" height="120" rx="6" fill="#3d4470"/><rect x="98" y="350" width="16" height="120" rx="6" fill="#3d4470"/>
+      <circle cx="93" cy="200" r="27" fill="${SKIN67[4]}"/><path d="M66 196 a27 27 0 0 1 54 0 q-14 -12 -27 -9 q-15 -2 -27 9z" fill="#2b211c"/>
+      ${bubble67('k6say', 128, 100, 170, 'Boards up!', 'left')}${side}</g>`;
+    /* the class screen up close: the question, the buttons, the deck, the four plates (painted by paint64 as Trashketball's) */
+    const BY = 304, BQ = {clock: [60, 168], show: [240, 170], t0: [60, 84], t1: [152, 84], t2: [244, 84], t3: [336, 84], go: [428, 172], next: [60, 170], again: [60, 150], undo: [222, 110]}, mid = k => BQ[k][0] + BQ[k][1] / 2;
+    const CXd = c => 636 + 66 * c, CYd = r => 96 + 92 * r;
+    let deck = '';
+    for (let i = 0; i < 12; i++) { const c = i % 4, r = Math.floor(i / 4), x = CXd(c), y = CYd(r);
+      deck += `<g id="k6d${i}" class="k6card" style="transform-box:fill-box;transform-origin:center"><rect class="k6own k6dr" x="${x}" y="${y}" width="58" height="80" rx="8" fill="#dbe4ec" stroke="${D67}" stroke-width="2.5"/>
+        <text class="k6dn" x="${x + 22}" y="${y + 47}" font-size="20" font-weight="800" fill="${GR67}" text-anchor="middle" font-family="inherit">${i + 1}</text>
+        <path class="k6own k6db" d="M24 3 L7 34 H20 L15 57 L34 24 H21 Z" transform="translate(${x + 36} ${y + 28}) scale(.42)" fill="#e0a47e"/>
+        <text class="k6dv" x="${x + 29}" y="${y + 44}" font-size="20" font-weight="800" fill="${D67}" text-anchor="middle" font-family="inherit"></text>
+        <text class="k6dl" x="${x + 29}" y="${y + 64}" font-size="8.5" font-weight="700" fill="${D67}" text-anchor="middle" font-family="inherit"></text></g>`; }
+    let scores = '';
+    for (let n = 0; n < 4; n++) scores += `<g>${tx67(330 + 100 * n, 470, 18, 'Team ' + (n + 1), 'middle', 700, GR67, 'k6tn' + n)}${tx67(330 + 100 * n, 510, 30, '0', 'middle', 800, GR67, 'k6s' + n)}
+      <rect id="k6u${n}" x="${300 + 100 * n}" y="478" width="60" height="4" rx="2" fill="${OR67}" opacity="0"/>${tx67(330 + 100 * n, 446, 24, '', 'middle', 800, OR67, 'k6p' + n)}</g>`;
+    const sScr = `<g id="k6sScr" class="k6sc"><rect width="960" height="540" fill="#e6e9e4"/><rect x="24" y="16" width="912" height="508" rx="18" fill="${SCR67}" stroke="${INK67}" stroke-width="3"/>
+      ${tx67(60, 62, 20, 'Zap · Math, grades 6–8', 'start', 700, GR67)}${tx67(900, 62, 20, 'Question 1 of 20', 'end', 700, GR67, 'k6qn')}${tx67(900, 66, 34, '', 'end', 800, GR67, 'k6clk')}
+      ${tx67(60, 150, 20, 'Every team writes an answer', 'start', 700, GR67, 'k6who')}${tx67(60, 204, 38, 'What is 15% of 80?', 'start', 800, GR67, 'k6q1')}
+      ${tx67(60, 250, 32, '', 'start', 800, OR67, 'k6ans')}${tx67(60, 290, 15, '', 'start', 600, MUT67, 'k6lab')}
+      ${btn67('k6bClock', BQ.clock[0], BY, BQ.clock[1], 'Start the clock', '#fff', GR67)}${btn67('k6bShow', BQ.show[0], BY, BQ.show[1], 'Show the answer', OR67, '#fff')}
+      ${[0, 1, 2, 3].map(n => btn67('k6bT' + n, BQ['t' + n][0], BY, BQ['t' + n][1], 'Team ' + (n + 1), '#fff', GR67, ' k6off', 16)).join('')}${btn67('k6bGo', BQ.go[0], BY, BQ.go[1], 'Nobody got it', OR67, '#fff', ' k6off')}
+      ${btn67('k6bNext', BQ.next[0], 176, BQ.next[1], 'Next question', OR67, '#fff', ' k6off')}
+      ${btn67('k6bAgain', BQ.again[0], BY, BQ.again[1], 'Play again', OR67, '#fff', ' k6off')}${btn67('k6bUndo', BQ.undo[0], BY, BQ.undo[1], '↶ Undo', '#fff', GR67, ' k6off')}
+      ${deck}${scores}
+      <circle id="k6tap" cx="0" cy="0" r="26" fill="rgba(217,105,44,.22)" stroke="${OR67}" stroke-width="3"/></g>`;
+    const fig = el('figure', 'film56 film64 f64z');
+    fig.innerHTML = `<svg viewBox="0 0 960 540" role="img" aria-label="A round of Zap in class: four teams write an answer on mini whiteboards and hold them up; the teacher shows the answer and taps Team 1 and Team 3, who got it right — 10 points each; the board picks Team 3, it calls card 4, the card turns: +20; next questions: a ZAP takes a team back to 0, a Swap trades scores, ×2 doubles; the most points wins">${sTop}${sSide}${sScr}</svg>${ctl67}`;
+    paint64(fig.querySelector('svg'));
+    const q = s => fig.querySelector(s), on = (s, v = true) => q(s).classList.toggle('k6off', !v);
+    const scene = id => fig.querySelectorAll('.k6sc').forEach(g => g.classList.toggle('k6show', g.id === id));
+    const K = {run: 0, paused: true, playing: false, stepCb: () => {}};
+    const api = shell67(fig, K), W = K.W, tap = K.tap;
+    const say = (who, a = '', ans = '', lab = '') => { q('#k6who').textContent = who; q('#k6q1').textContent = a; q('#k6ans').textContent = ans; q('#k6lab').textContent = lab; };
+    const ask = v => { ['#k6bClock', '#k6bShow'].forEach(s => on(s, v)); if (v) q('#k6bClock text').textContent = 'Start the clock'; };
+    const clock = v => { q('#k6clk').textContent = v ? String(v) : ''; q('#k6qn').setAttribute('x', v ? 846 : 900); if (v) q('#k6bClock text').textContent = '❚❚ Stop the clock'; };
+    const press = (id, v) => { const g = q(id); [...g.querySelectorAll('rect')].pop().setAttribute('fill', v ? GR67 : CRM67); g.querySelector('text').setAttribute('fill', v ? CRM67 : GR67); };
+    const mark = v => { ['#k6bT0', '#k6bT1', '#k6bT2', '#k6bT3', '#k6bGo'].forEach(s => on(s, v)); if (v) { [0, 1, 2, 3].forEach(n => press('#k6bT' + n, false)); q('#k6bGo text').textContent = 'Nobody got it'; } };
+    const end = v => ['#k6bAgain', '#k6bUndo'].forEach(s => on(s, v));
+    const sc = [0, 0, 0, 0];
+    const pop = (n, t) => { const p = q('#k6p' + n); p.textContent = t || ''; p.classList.remove('k6pop'); void p.getBoundingClientRect(); if (t) p.classList.add('k6pop'); };
+    const score = (n, v, plus) => { sc[n] = v; q('#k6s' + n).textContent = v; pop(n, plus); };
+    const lead = n => { for (let k = 0; k < 4; k++) q('#k6u' + k).setAttribute('opacity', k === n ? 1 : 0); };
+    const LAB = {'+': 'more points', '−': 'lose points', '×': 'double', S: 'swap scores', Z: 'back to 0'};
+    const card = (i, v) => { const g = q('#k6d' + i), bad = v === 'ZAP!' || v[0] === '−', r = g.querySelector('.k6dr');
+      const face = () => { r.setAttribute('fill', v ? (bad ? D67 : ORG67) : '#dbe4ec'); g.querySelector('.k6dn').textContent = v ? '' : String(i + 1); g.querySelector('.k6db').style.display = v ? 'none' : '';
+        g.querySelector('.k6dv').textContent = v; g.querySelector('.k6dl').textContent = v ? LAB[v === 'ZAP!' ? 'Z' : v === 'Swap' ? 'S' : v[0]] : '';
+        [g.querySelector('.k6dv'), g.querySelector('.k6dl')].forEach(t => t.setAttribute('fill', bad ? CRM67 : D67)); g.style.opacity = 1; };
+      if (!v) { face(); g.style.transform = ''; return Promise.resolve(); }
+      g.style.transform = 'scaleX(0)'; return new Promise(res => setTimeout(() => { face(); g.style.transform = 'scaleX(1)'; setTimeout(res, 220); }, 220)); };
+    const used = i => { const g = q('#k6d' + i); card(i, ''); g.querySelector('.k6dn').textContent = ''; g.querySelector('.k6db').style.display = 'none'; g.style.opacity = .3; };   /* as the game: a used card is blank */
+    const QS = [['Solve: 2x − 7 = 11', '9'], ['Write 3/8 as a decimal.', '0.375'], ['What is −4 × −6?', '24']];
+    function reset() {
+      ['#k6bub', '#k6say', '#k6bNext'].forEach(s => on(s, false)); ask(true); mark(false); end(false); clock(0); lead(-1);
+      say('Every team writes an answer', 'What is 15% of 80?'); q('#k6qn').textContent = 'Question 1 of 20';
+      for (let n = 0; n < 4; n++) { score(n, 0); q('#k6w' + n).style.transform = `translate(${[250, 430, 610, 790][n]}px,340px)`; q('#k6w' + n + 't').style.opacity = 0; }
+      for (let i = 0; i < 12; i++) card(i, '');
+      fig.querySelectorAll('[id^="k6t"].k6fade').forEach(g => g.style.opacity = 1);
+    }
+    /* one card: the team calls it, the teacher taps it, it turns, the line and the plate change */
+    async function turn(t, n, i, v, res, after) {
+      lead(n); say('Team ' + (n + 1) + ' — call a card!'); await W(900, t); if (t !== K.run) return;
+      tap(CXd(i % 4) + 29, CYd(Math.floor(i / 4)) + 40); await W(250, t); await card(i, v); if (t !== K.run) return;
+      after(); say(res); on('#k6bNext'); await W(1500, t);
+    }
+    async function film(from = 1) {
+      const t = ++K.run; K.playing = true; reset();
+      if (from <= 1) {   /* step 1: the class from above; the screen — the clock; from the side — write, «Boards up!» */
+        scene('k6sTop'); K.stepCb(1); await W(2400, t);
+        scene('k6sScr'); await W(900, t); tap(mid('clock'), BY + 22); await W(350, t); clock(30); await W(900, t); if (t !== K.run) return; clock(29); await W(500, t);
+        scene('k6sSide'); await W(600, t); for (let n = 0; n < 4; n++) { q('#k6w' + n + 't').style.opacity = 1; await W(300, t); }
+        on('#k6say'); await W(600, t); for (let n = 0; n < 4; n++) q('#k6w' + n).style.transform = `translate(${[250, 430, 610, 790][n]}px,196px) scale(1.15)`; await W(2000, t);
+      }
+      if (t !== K.run) return;
+      if (from <= 2) {   /* step 2: the screen — Show the answer, Team 1 and Team 3, Go on: 10 points each */
+        scene('k6sScr'); K.stepCb(2); clock(from === 2 ? 26 : 25); await W(800, t);
+        tap(mid('show'), BY + 22); await W(350, t); if (t !== K.run) return; clock(0); ask(false);
+        say('Which teams got it right?', 'What is 15% of 80?', '12', 'Tap every team that got it right:'); mark(true); await W(1500, t);
+        tap(mid('t0'), BY + 22); await W(250, t); press('#k6bT0', true); q('#k6bGo text').textContent = 'Go on — 1 right'; await W(700, t);
+        tap(mid('t2'), BY + 22); await W(250, t); press('#k6bT2', true); q('#k6bGo text').textContent = 'Go on — 2 right'; await W(900, t);
+        tap(mid('go'), BY + 22); await W(350, t); if (t !== K.run) return; mark(false); say('Several teams were right — the board picks who draws…');
+        score(0, 10, '+10'); score(2, 10, '+10');
+        for (let k = 0; k < 6; k++) { lead(k % 2 ? 2 : 0); await W(160, t); } lead(2); await W(500, t);
+      }
+      if (t !== K.run) return;
+      /* step 3: Team 3 calls card 4; the teacher taps it; +20 */
+      K.stepCb(3); mark(false); ask(false); if (from === 3) { score(0, 10); score(2, 10); }
+      scene('k6sTop'); fig.querySelectorAll('[id^="k6t"].k6fade').forEach((g, i) => { if (i !== 2) g.style.opacity = .4; }); await W(500, t);
+      on('#k6bub'); await W(1700, t);
+      scene('k6sScr'); await turn(t, 2, 3, '+20', 'Team 3: +20 → 30', () => score(2, 30, '+20')); if (t !== K.run) return;
+      /* next questions, fast: a ZAP, a Swap, a double */
+      const RUN = [[[1, 3], 1, 8, 'ZAP!', 'Team 2: ZAP! back to 0', () => score(1, 0)],
+        [[0], 0, 6, 'Swap', '', null], [[3], 3, 1, '×2', 'Team 4: ×2 → 40', () => score(3, 40, '×2')]];
+      for (let i = 0; i < RUN.length; i++) { const [right, n, ci, v, res, after] = RUN[i];
+        if (t !== K.run) return; tap(mid('next'), 198); await W(250, t); on('#k6bNext', false); lead(-1); used(i ? RUN[i - 1][2] : 3);
+        say('Every team writes an answer', QS[i][0]); q('#k6qn').textContent = 'Question ' + (i + 2) + ' of 20'; ask(true); await W(800, t);
+        ask(false); say('Which teams got it right?', QS[i][0], QS[i][1], 'Tap every team that got it right:'); mark(true); right.forEach(m => press('#k6bT' + m, true));
+        q('#k6bGo text').textContent = 'Go on — ' + right.length + ' right'; await W(700, t); mark(false);
+        right.forEach(m => score(m, sc[m] + 10, '+10')); await W(500, t); if (t !== K.run) return;
+        if (v !== 'Swap') { await turn(t, n, ci, v, res, after); continue; }
+        lead(n); say('Team 1 — call a card!'); await W(800, t); tap(CXd(ci % 4) + 29, CYd(Math.floor(ci / 4)) + 40); await W(250, t); await card(ci, v); if (t !== K.run) return;
+        say('Swap! Team 1 swaps scores with a team of its choice.', '', '', 'Tap that team below.'); await W(1300, t);
+        tap(530, 477); await W(300, t); const a = sc[0], b = sc[2]; score(0, b, '⇄'); score(2, a, '⇄'); say('Team 1 and Team 3 swapped: ' + b + ' · ' + a); on('#k6bNext'); await W(1500, t);
+      }
+      if (t !== K.run) return;
+      /* the end: the most points wins */
+      on('#k6bNext', false); used(1); q('#k6qn').textContent = 'Question 20 of 20'; [90, 70, 80, 110].forEach((v, n) => score(n, v)); lead(3);
+      say('All 20 questions played', 'Team 4 wins!'); end(true); K.stepCb(0); await W(3400, t);
+      if (t === K.run) film();
+    }
+    K.film = film;
+    reset(); scene('k6sTop');
+    return api;
+  }
+
+  /* ── Quiz Quiz Trade: the class from above — eight students, a card each, three pair-ups; A and B from the side; the steps on the screen ── */
+  function film67q() {
+    const SHIRT = ['#f0a48c', '#a9dbb2', '#b9c4ee', '#f3d98b', '#d8b4e2', '#9fd3d8', '#f2b8c6', '#c9d79c'];
+    const STRIPE = ['#f07a43', '#f7cf4a', '#d8508a', '#8fd6b8', '#6f8fe0', '#b07ad8', '#e0503a', '#5cb85c'];
+    const SEAT = [[205, 408], [275, 408], [405, 408], [475, 408], [605, 408], [675, 408], [805, 408], [875, 408]];
+    const SPOT = [[250, 236], [450, 300], [650, 236], [850, 300]];
+    const PAIRS = [[[0, 5], [1, 4], [2, 7], [3, 6]], [[0, 2], [1, 6], [3, 5], [4, 7]], [[0, 6], [1, 3], [2, 4], [5, 7]]];
+    let desks = '';
+    [170, 370, 570, 770].forEach(x => { desks += `<rect x="${x}" y="428" width="140" height="44" rx="10" fill="${DESK67}"/>`; });
+    let studs = '', cards = '';
+    for (let i = 0; i < 8; i++) {
+      studs += `<g id="k6q${i}" class="k6qs" style="transform:translate(${SEAT[i][0]}px,${SEAT[i][1]}px)"><g transform="scale(1.3)"><g class="k6hand k6fade k6off"><circle cx="13" cy="-25" r="6.5" fill="${SKIN67[i % 6]}"/><rect x="11" y="-20" width="4" height="10" rx="2" fill="${SKIN67[i % 6]}"/></g>
+        <ellipse cx="0" cy="0" rx="21" ry="13" fill="${SHIRT[i]}"/><circle cx="0" cy="-3" r="10.5" fill="${HAIR67[i % 6]}"/></g></g>`;
+      cards += `<g id="k6k${i}" class="k6qs" style="transform:translate(${SEAT[i][0]}px,${SEAT[i][1]}px)"><g transform="translate(8 7) scale(1.3)"><rect class="k6own" width="20" height="14" rx="2" fill="#fff" stroke="${D67}" stroke-width="2"/><rect class="k6own" x="2" y="2" width="5" height="10" fill="${STRIPE[i]}"/></g></g>`;
+    }
+    let markG = '';
+    SPOT.forEach(([x, y], k) => { markG += `<g id="k6m${k}" class="k6fade k6off">${tx67(x - 30, y - 36, 26, '?', 'middle', 800, OR67)}${tx67(x + 30, y - 36, 26, '!', 'middle', 800, GR67)}</g>
+      <g id="k6h${k}" class="k6fade k6off">${tx67(x, y - 34, 20, '✋✋', 'middle', 800, INK67)}</g>`; });
+    const sTop = `<g id="k6sTop" class="k6sc"><rect width="960" height="540" fill="${FLOOR67}"/>
+      <rect x="300" y="16" width="360" height="112" rx="10" fill="${SCR67}" stroke="${INK67}" stroke-width="3"/>${tx67(318, 44, 14, 'Round 1', 'start', 700, MUT67, 'k6trn')}
+      ${tx67(318, 88, 22, 'Stand up, hand up, pair up', 'start', 800, INK67, 'k6tst')}${tx67(642, 44, 18, '', 'end', 800, GR67, 'k6tclk')}${tx67(480, 150, 15, 'the class screen', 'middle', 600, MUT67)}
+      ${teacher67}${desks}${markG}${studs}${cards}</g>`;
+    /* from the side: partner A and partner B with their cards */
+    const big = (x, col, i, face) => `<g><rect x="${x - 34}" y="290" width="68" height="120" rx="26" fill="${col}"/><rect x="${x - 24}" y="400" width="18" height="70" rx="6" fill="#3d4470"/><rect x="${x + 6}" y="400" width="18" height="70" rx="6" fill="#3d4470"/>
+      <circle cx="${x}" cy="258" r="29" fill="${SKIN67[i]}"/><path d="M${x - 29} 254 a29 29 0 0 1 58 0 q-14 -12 -29 -9 q-16 -2 -29 9z" fill="${HAIR67[i]}"/>
+      <circle class="k6own" cx="${x + face * 10}" cy="262" r="3" fill="${INK67}"/></g>`;
+    const hcard = (id, x, l1, l2, c) => `<g id="${id}" class="k6qs" style="transform:translate(${x}px,300px)"><rect x="-62" y="-36" width="124" height="74" rx="6" fill="#fff" stroke="${INK67}" stroke-width="3"/>
+      <rect class="k6own" x="-58" y="-32" width="6" height="66" fill="${c}"/>${tx67(4, -6, 15, l1, 'middle', 800, INK67)}${tx67(4, 16, 15, l2, 'middle', 800, INK67)}</g>`;
+    const sSide = `<g id="k6sSide" class="k6sc"><rect width="960" height="470" fill="${FLOOR67}"/><rect y="470" width="960" height="70" fill="#eadcc3"/>
+      ${big(300, SHIRT[0], 1, 1)}${big(660, SHIRT[5], 4, -1)}
+      ${hcard('k6ca', 400, 'What is 15%', 'of 80?', STRIPE[0])}${hcard('k6cb', 560, 'Solve:', '2x − 7 = 11', STRIPE[5])}
+      ${bubble67('k6sa', 90, 120, 250, '', 'right', 20)}${bubble67('k6sb', 620, 120, 250, '', 'left', 20)}
+      ${pill67(300, 505, 120, 'Partner A', SHIRT[0])}${pill67(660, 505, 120, 'Partner B', SHIRT[5])}</g>`;
+    /* the class screen up close: the round, the four steps, Start the clock · Next step, the student's card */
+    const ST = [['Stand up, hand up, pair up', 'Stand, raise a hand, high-five the nearest free hand'], ['A asks, B answers', 'A reads the front. B answers. A checks the back'],
+      ['Switch: B asks, A answers', 'The same with B’s card'], ['Trade cards, find a new partner', 'Swap cards, say thanks, hand up again']];
+    let steps = '';
+    ST.forEach(([s, sub], i) => { const y = 196 + 46 * i;
+      steps += `<g id="k6st${i}"><circle class="k6own k6stc" cx="76" cy="${y - 8}" r="14" fill="none" stroke="${MUT67}" stroke-width="2.5"/>${tx67(76, y - 2, 16, i + 1, 'middle', 800, MUT67)}
+        <text class="k6s1" x="102" y="${y}" font-size="21" font-weight="700" fill="${MUT67}" font-family="inherit">${s}</text><text class="k6s2" x="102" y="${y + 18}" font-size="12" font-weight="600" fill="${MUT67}" font-family="inherit"></text></g>`; });
+    const BY = 400, BQ = {clock: [60, 168], next: [240, 140]}, mid = k => BQ[k][0] + BQ[k][1] / 2;
+    const sScr = `<g id="k6sScr" class="k6sc"><rect width="960" height="540" fill="#e6e9e4"/><rect x="24" y="16" width="912" height="508" rx="18" fill="${SCR67}" stroke="${INK67}" stroke-width="3"/>
+      ${tx67(60, 62, 20, 'Quiz Quiz Trade · Math, grades 6–8', 'start', 700, GR67)}${tx67(900, 62, 20, 'Round 1', 'end', 700, GR67, 'k6qn')}${tx67(900, 66, 34, '', 'end', 800, GR67, 'k6clk')}
+      ${tx67(60, 146, 18, 'Round 1 · every student holds one card', 'start', 700, GR67, 'k6who')}${steps}
+      ${btn67('k6bClock', BQ.clock[0], BY, BQ.clock[1], 'Start the clock', '#fff', GR67)}${btn67('k6bNext', BQ.next[0], BY, BQ.next[1], 'Next step', OR67, '#fff')}
+      <g transform="rotate(-2 730 280)"><rect class="k6own" x="604" y="184" width="260" height="190" rx="8" fill="${D67}"/><rect class="k6own" x="598" y="178" width="260" height="190" rx="8" fill="#fff" stroke="${D67}" stroke-width="3"/>
+        <path class="k6own" d="M728 184 v178" stroke="#b7c2bc" stroke-width="2" stroke-dasharray="4 5"/>
+        ${tx67(610, 198, 9, 'FRONT · READ IT', 'start', 800, MUT67)}${tx67(610, 209, 9, 'TO YOUR PARTNER', 'start', 800, MUT67)}${tx67(740, 198, 9, 'BACK · ONLY', 'start', 800, MUT67)}${tx67(740, 209, 9, 'YOU SEE IT', 'start', 800, MUT67)}
+        ${tx67(610, 238, 16, 'What is 15%', 'start', 700, INK67)}${tx67(610, 260, 16, 'of 80?', 'start', 700, INK67)}${tx67(740, 238, 13, 'The answer —', 'start', 500, MUT67)}${tx67(740, 256, 13, 'on your own', 'start', 500, MUT67)}${tx67(740, 274, 13, 'card, behind', 'start', 500, MUT67)}${tx67(740, 292, 13, 'the fold', 'start', 500, MUT67)}</g>
+      <circle id="k6tap" cx="0" cy="0" r="26" fill="rgba(217,105,44,.22)" stroke="${OR67}" stroke-width="3"/></g>`;
+    const fig = el('figure', 'film56 film64 f64q');
+    fig.innerHTML = `<svg viewBox="0 0 960 540" role="img" aria-label="A round of Quiz Quiz Trade, the class from above: every student holds a card; the teacher starts the clock; they stand up, hands up, pair up; partner A asks the question on the card, B answers, then they switch; they trade cards, hands up again and find a new partner — three pair-ups; the class screen shows the step and its clock">${sTop}${sSide}${sScr}</svg>${ctl67}`;
+    paint64(fig.querySelector('svg'));
+    const q = s => fig.querySelector(s), on = (s, v = true) => q(s).classList.toggle('k6off', !v);
+    const scene = id => fig.querySelectorAll('.k6sc').forEach(g => g.classList.toggle('k6show', g.id === id));
+    const K = {run: 0, paused: true, playing: false, stepCb: () => {}};
+    const api = shell67(fig, K), W = K.W, tap = K.tap;
+    const holder = [0, 1, 2, 3, 4, 5, 6, 7], at = SEAT.map(p => p.slice());   /* who holds card i; where student i stands */
+    const move = (i, x, y) => { at[i] = [x, y]; q('#k6q' + i).style.transform = `translate(${x}px,${y}px)`; };
+    const follow = () => holder.forEach((h, c) => { q('#k6k' + c).style.transform = `translate(${at[h][0]}px,${at[h][1]}px)`; });
+    const hands = v => fig.querySelectorAll('.k6hand').forEach(h => h.classList.toggle('k6off', !v));
+    const pairUp = P => { P.forEach(([a, b], k) => { move(a, SPOT[k][0] - 30, SPOT[k][1]); move(b, SPOT[k][0] + 30, SPOT[k][1]); }); follow(); };
+    const trade = P => { P.forEach(([a, b]) => { const ca = holder.indexOf(a), cb = holder.indexOf(b); holder[ca] = b; holder[cb] = a; }); follow(); };
+    const marks = v => [0, 1, 2, 3].forEach(k => on('#k6m' + k, v));
+    const fives = v => [0, 1, 2, 3].forEach(k => on('#k6h' + k, v));
+    const clock = v => { q('#k6clk').textContent = v ? String(v) : ''; q('#k6qn').setAttribute('x', v ? 846 : 900); q('#k6tclk').textContent = v ? String(v) : '';
+      q('#k6bClock text').textContent = v ? '❚❚ Stop the clock' : 'Start the clock'; };
+    const stepOn = (i, round) => { ST.forEach(([s, sub], k) => { const g = q('#k6st' + k), now = k === i;
+        g.querySelector('.k6s1').setAttribute('font-size', now ? 26 : 21); g.querySelector('.k6s1').setAttribute('fill', now ? GR67 : k < i ? '#9aa8a1' : MUT67);
+        g.querySelector('.k6s1').setAttribute('font-weight', now ? 800 : 700); g.querySelector('.k6s2').textContent = now ? sub : '';
+        g.querySelector('.k6stc').setAttribute('fill', now ? ORG67 : 'none'); g.querySelector('.k6stc').setAttribute('stroke', now ? D67 : MUT67); });
+      q('#k6qn').textContent = 'Round ' + round; q('#k6who').textContent = 'Round ' + round + ' · every student holds one card'; q('#k6trn').textContent = 'Round ' + round; q('#k6tst').textContent = ST[i][0]; };
+    const bub = (id, t) => { q('#' + id + 't').textContent = t; on('#' + id, !!t); };
+    function reset() {
+      for (let i = 0; i < 8; i++) { holder[i] = i; move(i, SEAT[i][0], SEAT[i][1]); } follow(); hands(false); marks(false); fives(false);
+      clock(0); stepOn(0, 1); bub('k6sa', ''); bub('k6sb', ''); q('#k6ca').style.transform = 'translate(400px,300px)'; q('#k6cb').style.transform = 'translate(560px,300px)';
+    }
+    const next = async (t, i, round) => { tap(mid('next'), BY + 22); await W(300, t); clock(0); stepOn(i, round); await W(700, t); };
+    const clk = async t => { tap(mid('clock'), BY + 22); await W(300, t); clock(30); await W(800, t); clock(29); await W(400, t); };
+    async function film(from = 1) {
+      const t = ++K.run; K.playing = true; reset();
+      if (from <= 1) {   /* step 1: the cards at the desks; the screen — the clock; stand up, hand up, pair up */
+        scene('k6sTop'); K.stepCb(1); await W(1900, t);
+        scene('k6sScr'); await W(900, t); await clk(t); if (t !== K.run) return;
+        scene('k6sTop'); await W(400, t); hands(true); await W(700, t); pairUp(PAIRS[0]); await W(1500, t); hands(false); fives(true); await W(1100, t); fives(false);
+      } else { pairUp(PAIRS[0]); }
+      if (t !== K.run) return;
+      if (from <= 2) {   /* step 2: A asks, B answers; switch */
+        K.stepCb(2); scene('k6sScr'); await W(500, t); await next(t, 1, 1); await clk(t); if (t !== K.run) return;
+        scene('k6sSide'); await W(500, t); bub('k6sa', 'What is 15% of 80?'); await W(1500, t); bub('k6sb', '12!'); await W(1000, t); bub('k6sa', 'Yes! ✓'); await W(1100, t);
+        bub('k6sa', ''); bub('k6sb', ''); scene('k6sScr'); await W(400, t); await next(t, 2, 1); if (t !== K.run) return;
+        scene('k6sSide'); await W(400, t); bub('k6sb', 'Solve: 2x − 7 = 11'); await W(1500, t); bub('k6sa', 'x = 9!'); await W(1000, t); bub('k6sb', 'Right!'); await W(1100, t);
+      }
+      if (t !== K.run) return;
+      /* step 3: trade cards, hands up, a new partner — the next rounds, faster */
+      K.stepCb(3); bub('k6sa', ''); bub('k6sb', ''); scene('k6sScr'); await W(400, t); await next(t, 3, 1); if (t !== K.run) return;
+      scene('k6sSide'); await W(400, t); q('#k6ca').style.transform = 'translate(480px,226px)'; q('#k6cb').style.transform = 'translate(480px,374px)'; await W(700, t);
+      q('#k6ca').style.transform = 'translate(560px,300px)'; q('#k6cb').style.transform = 'translate(400px,300px)'; await W(1100, t);
+      bub('k6sa', 'Thanks!'); bub('k6sb', 'Thanks!'); await W(1000, t); if (t !== K.run) return;
+      scene('k6sTop'); await W(400, t); trade(PAIRS[0]); await W(1400, t); hands(true); await W(600, t); pairUp(PAIRS[1]); await W(1500, t); hands(false); fives(true); await W(900, t); fives(false);
+      for (let r = 2; r <= 3; r++) {
+        if (t !== K.run) return; scene('k6sScr'); await W(300, t); await next(t, 0, r); if (t !== K.run) return;
+        scene('k6sTop'); q('#k6tst').textContent = ST[1][0]; await W(300, t); marks(true); await W(1300, t); marks(false); q('#k6tst').textContent = ST[3][0];
+        trade(PAIRS[r - 1]); await W(1300, t); if (r === 3) break;
+        hands(true); await W(500, t); pairUp(PAIRS[2]); await W(1500, t); hands(false); fives(true); await W(800, t); fives(false);
+      }
+      if (t !== K.run) return;
+      K.stepCb(0); hands(true); await W(2600, t);
+      if (t === K.run) film();
+    }
+    K.film = film;
+    reset(); scene('k6sTop');
+    return api;
+  }
+
+  const film465 = film64;
+  film64 = function (kind) { return kind === 'zap' ? film67z() : kind === 'qqt' ? film67q() : film465(kind); };
+  F64.zap = film64('zap'); F64.qqt = film64('qqt');
+  ['zap', 'qqt'].forEach(k => F64[k].onStep(n => { lit64[k] = n; if (S.game === k) light64(k); }));
   window.__rev = {S, V: () => V, urlOver: () => urlOver, how: () => how, openP: () => openP, fromHome: () => fromHome, list, build: {key: buildKey, cards: buildCards, word: () => new Blob(docx()), slides: buildSlides, copy: () => copyHtml(list())}, newGame, isLive: () => live};   /* mockup check */
   render();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { fitJ(); renderStage(); });
