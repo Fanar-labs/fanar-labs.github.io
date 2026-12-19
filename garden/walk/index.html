@@ -63,7 +63,7 @@ html.ramka body{background:#F2F1EC}html.ramka .polosa{position:absolute;z-index:
   <dt>Sheet by a road</dt><dd>a decision from the house it stands next to.</dd>
   <dt>Lantern</dt><dd>the AI agent. It repeats the last real trip along each road. By night you see its light, by day its fresh footprints. Click a lantern to follow it.</dd>
   <dt>Inside a house</dt><dd>the works I have published. The newest hang by the door. On a computer, walk up to a picture and the work itself opens in the frame.</dd>
-  <dt>Music</dt><dd>the Musicians play in their house. Come closer to hear them.</dd>
+  <dt>Music</dt><dd>the Musicians play in their house. Come closer to hear them. Inside, a lamp lights up with each musician's notes. When one picks up another's phrase, a light flies between the lamps and leaves a thread.</dd>
   <dt>Map</dt><dd>the same houses and roads from above. Press M or the button. Click a house to see its roads, then go down to it. From above the houses are drawn larger and FunClass is spread out, or they would be too small to see.</dd>
   <dt>Sky</dt><dd>the hour on your clock.</dd>
   <dt>Your footprints</dt><dd>stay in this browser for three days.</dd>
@@ -73,6 +73,6 @@ const DOROGI={IMYA:{},VHOD:{"fib": "../fib/", "noise": "../noise/", "exportgpt":
 window.NARUZHU={dannye:'data.json',soder:async u=>{NARUZHU.d??=await fetch('data.json').then(r=>r.json());const d=NARUZHU.d,V=(d.v[u.id]||[]).map(a=>({vid:'v',...a})),p=Math.min(...V.map(a=>a.d)),S=(d.s[u.id]||[]).filter(a=>a.d>p-432000).map(a=>({vid:'s',o:'',...a}));return{V,S,pust:!V.length}}};
 </script>
 <script>if(parent!=window&&new URLSearchParams(location.search).has('map')){document.documentElement.classList.add('ramka');document.getElementById('pro').onclick=()=>parent.postMessage({sad:1,pro:KRT.vyb||(TUT||'').split('/')[0]},location.origin)}</script>
-<script src="walk.js"></script><script src="inside.js"></script><script src="map.js"></script>
+<script src="walk.js"></script><script src="inside.js"></script><script src="round.js"></script><script src="map.js"></script>
 <script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
