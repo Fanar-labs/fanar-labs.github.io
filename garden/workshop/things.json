@@ -250,6 +250,22 @@
    "t": "Worlds to walk into",
    "g": [
     {
+     "t": "Dead Souls: a visit to Plyushkin",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "gogol",
+       "t": "Dead Souls: a visit to Plyushkin",
+       "d": "2026-12-19",
+       "sut": "You are Chichikov, and you need the old miser's list of dead peasants. Walk his village, enter the house and bargain. He answers only in Gogol's words. In Russian.",
+       "status": "works",
+       "mini": "pics/gogol.jpg",
+       "otkryt": "garden/dead-souls/"
+      }
+     ]
+    },
+    {
      "t": "A boy with a lamp",
      "v": [
       {
