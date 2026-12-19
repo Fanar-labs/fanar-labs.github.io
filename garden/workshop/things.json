@@ -1,0 +1,561 @@
+{
+ "polya": [
+  {
+   "t": "Experiments with you inside",
+   "g": [
+    {
+     "t": "When do you light your window?",
+     "v": [
+      {
+       "put": "site",
+       "ideya": true,
+       "id": "kto-pervym",
+       "t": "When do you light your window?",
+       "d": "2026-10-28",
+       "sut": "Evening in a small town. Say how many lit windows it takes before you light yours, then watch what the street does.",
+       "status": "works",
+       "mini": "pics/kto-pervym.jpg",
+       "otkryt": "experiments/light-your-window/"
+      }
+     ]
+    },
+    {
+     "t": "Who goes first",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "kp-tanec",
+       "t": "Who Dances First: Granovetter’s threshold model",
+       "d": "2026-10-28",
+       "sut": "An interactive lesson on Mark Granovetter’s 1978 threshold model, set at a party: each guest dances once enough others do. Encourage a few guests and watch whether the floor fills up.",
+       "status": "begun",
+       "mini": "pics/kp-tanec.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/who-dances-first/v3/index.html"
+      },
+      {
+       "put": "site",
+       "ideya": true,
+       "id": "kp-tanec2",
+       "t": "Who dances first?",
+       "d": "2026-12-16",
+       "sut": "First version of the threshold experiment: two parties of ten guests, each guest with a threshold for joining the dance floor. Later replaced by six stories.",
+       "status": "begun",
+       "mini": "pics/kp-tanec2.jpg",
+       "otkryt": "garden/f/mosty/vitrina/maket/2026-12-16-kto-tancuet-pervym.html"
+      },
+      {
+       "put": "site",
+       "ideya": true,
+       "id": "kp-pervym",
+       "t": "Who goes first?",
+       "d": "2026-12-16",
+       "sut": "Threshold experiment on Granovetter's model: one rule told as six stories, from an airport and a party to a class chat and a video call. Answers stay in this browser.",
+       "status": "begun",
+       "mini": "pics/kp-pervym.jpg",
+       "otkryt": "garden/f/mosty/vitrina/maket/2026-12-16-kto-pervym.html"
+      },
+      {
+       "put": "site",
+       "ideya": true,
+       "id": "kp-ochered",
+       "t": "When do you get in line?",
+       "d": "2026-12-16",
+       "sut": "Threshold experiment v3.1: you are a passenger at a gate, with a clock, a live hall and a price, and no numbers until you have chosen. A/B test on the type of bag.",
+       "status": "begun",
+       "mini": "pics/kp-ochered.jpg",
+       "otkryt": "garden/f/mosty/vitrina/maket/2026-12-16-v-ochered.html"
+      }
+     ]
+    },
+    {
+     "t": "Attention budget",
+     "v": [
+      {
+       "put": "site",
+       "ideya": true,
+       "id": "bv-aeroport",
+       "t": "Attention budget",
+       "d": "2026-12-15",
+       "sut": "Workshop probe: you are at an airport with a flight to Lisbon at 10:40 on your phone. Choose what to do, then the screen changes and you choose again. Counted only in this browser.",
+       "status": "begun",
+       "mini": "pics/bv-aeroport.jpg",
+       "otkryt": "garden/f/mosty/vitrina/maket/2026-12-15-byudzhet-vnimaniya.html"
+      },
+      {
+       "put": "site",
+       "ideya": true,
+       "id": "bv-uchitel",
+       "t": "Attention budget, teacher version",
+       "d": "2026-12-15",
+       "sut": "Workshop probe, first version: you are the teacher, a classroom screen is in front of you, and you choose what to say. Nothing is saved.",
+       "status": "begun",
+       "mini": "pics/bv-uchitel.jpg",
+       "otkryt": "garden/f/mosty/vitrina/maket/2026-12-15-byudzhet-vnimaniya-uchitel.html"
+      }
+     ]
+    },
+    {
+     "t": "Catch the train",
+     "v": [
+      {
+       "put": "site",
+       "ideya": true,
+       "id": "poezd",
+       "t": "Catch the train: three designs of one task",
+       "d": "2026-12-15",
+       "sut": "Probe made by the AI agent, in Russian. Pick a route that reaches the station five minutes before an 18:00 train, using a list, a time scale or a scale with hints.",
+       "status": "begun",
+       "mini": "pics/poezd.jpg",
+       "otkryt": "garden/f/mosty/vitrina/maket/2026-12-15-uspej-na-poezd.html"
+      }
+     ]
+    },
+    {
+     "t": "Language and borders",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "yazyk-i-granitsy",
+       "t": "Language and borders",
+       "d": "2026-09-22",
+       "sut": "A simulation of five words across a row of villages over the centuries: with a state border the forms split into Polish-like and Czech-like, without one they mix.",
+       "status": "works",
+       "mini": "pics/yazyk-i-granitsy.jpg",
+       "otkryt": "garden/f/game-sim-lab/yazyk-i-granitsy/index.html"
+      }
+     ]
+    },
+    {
+     "t": "After the Machines",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "antiutopiya-posle-mashin",
+       "t": "After the Machines",
+       "d": "2026-10-21",
+       "sut": "A grey prototype of a small city that lives on its own. Click a person or a building to see how they get by; a button jumps the city a few years ahead and cannot be undone.",
+       "status": "begun",
+       "mini": "pics/antiutopiya-posle-mashin.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/antiutopiya-o-nedalekom/v1/index.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Creatures",
+   "g": [
+    {
+     "t": "Creatures that decide",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "odno-derevo",
+       "t": "One Tree",
+       "d": "2026-10-26",
+       "sut": "A simulation on a tiny planet with one old tree: two creatures depend on the tree and on each other through days and seasons. The player drops fruit and builds shelters.",
+       "status": "begun",
+       "mini": "pics/odno-derevo.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/one-tree/v3/index.html"
+      },
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-odno",
+       "t": "One Being",
+       "d": "2026-10-25",
+       "sut": "A simulation of one creature on a small meadow: it gets hungry, sees only what is near and remembers places. The player can drop a berry, look inside its head or startle it.",
+       "status": "begun",
+       "mini": "pics/igr-odno.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/one-being/v1/index.html"
+      }
+     ]
+    },
+    {
+     "t": "Ladder of a being",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "sobrat-pushkina",
+       "t": "Ladder of a being: six layers from body to consciousness",
+       "d": "2026-10-28",
+       "sut": "An interactive table: six layers from body to consciousness, what science knows about each, and which of my simulated beings have it, a rudiment of it or nothing.",
+       "status": "begun",
+       "mini": "pics/sobrat-pushkina.jpg",
+       "otkryt": "garden/f/game-sim-lab/schemas/2026-10-28-lestnica-sushchestva.html"
+      }
+     ]
+    },
+    {
+     "t": "Chicken Coop",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-kuryatnik",
+       "t": "Chicken Coop",
+       "d": "2026-10-19",
+       "sut": "A simulation of a pecking order: hens remember the fights they won and lost, and a hierarchy forms. The player scatters grain, inspects hens and gives them names.",
+       "status": "begun",
+       "mini": "pics/igr-kuryatnik.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/kuryatnik/v5/index.html"
+      }
+     ]
+    },
+    {
+     "t": "How Life Starts from the Non-Living",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-zhizn",
+       "t": "How Life Starts from the Non-Living",
+       "d": "2026-10-21",
+       "sut": "A simulation on a grid: loose parts drift and join under random sparks of energy. A chain with A-B-C in a row copies itself, mutates and splits into kinds.",
+       "status": "begun",
+       "mini": "pics/igr-zhizn.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/new2/v1/index.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Music",
+   "g": [
+    {
+     "t": "Musicians",
+     "v": [
+      {
+       "put": "musicians",
+       "ideya": true,
+       "id": "kukolnyj-dom",
+       "t": "Musicians",
+       "d": "2026-10-29",
+       "sut": "Three musicians improvise at night in a café in Buenos Aires, 1917. They hear each other and answer.",
+       "status": "works",
+       "mini": "pics/kukolnyj-dom.jpg",
+       "otkryt": "play/muzykanty/v45/index.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Worlds to walk into",
+   "g": [
+    {
+     "t": "A boy with a lamp",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-lampa",
+       "t": "Lamp Beside Him",
+       "d": "2026-10-20",
+       "sut": "A small browser game: a boy walks through a winter night, and the player aims a small light at things to keep him warm. Warmth is limited, and the boy chooses where to go himself.",
+       "status": "begun",
+       "mini": "pics/igr-lampa.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/a-boy-of-about-eight-leaves/v3/index.html"
+      },
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-fitil",
+       "t": "Wick",
+       "d": "2026-10-14",
+       "sut": "A small game: turn the lamp wick with the mouse wheel to keep a boy warm until dawn. Gusts of wind call for more light; a Beast sees the light from far away.",
+       "status": "begun",
+       "mini": "pics/igr-fitil.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/fitil/v1/index.html"
+      }
+     ]
+    },
+    {
+     "t": "My Temple",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-hram",
+       "t": "My Temple",
+       "d": "2026-10-13",
+       "sut": "A first-person walk through rooms with frescoes after Theophanes the Greek: step closer to a wall, then to a face, light or snuff candles, and stay still for a while.",
+       "status": "begun",
+       "mini": "pics/igr-hram.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/hram/v5/index.html"
+      }
+     ]
+    },
+    {
+     "t": "The Ruler Who Is Always Lucky",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "bezumnyj-pravitel",
+       "t": "The Ruler Who Is Always Lucky",
+       "d": "2026-09-06",
+       "sut": "A comic made by AI: the ruler is an AI, and the world is an AI that decides what happened and draws the frame. Speech bubbles are decrees. The only rule in the code: he is always lucky. In Russian.",
+       "status": "begun",
+       "mini": "pics/bezumnyj-pravitel.jpg",
+       "otkryt": "garden/f/game-sim-lab/sosedi/pravitel.html"
+      }
+     ]
+    },
+    {
+     "t": "Monster Under the Bed",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-chudovishche",
+       "t": "Monster Under the Bed",
+       "d": "2026-10-21",
+       "sut": "A grey prototype: as the monster under a child’s bed, creep around the room tidying up and mending broken toys, and freeze when the child stirs.",
+       "status": "begun",
+       "mini": "pics/igr-chudovishche.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/you-are-the-monster-under-a/v3/index.html"
+      }
+     ]
+    },
+    {
+     "t": "Bell in the Deep",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-kolokol",
+       "t": "Bell in the Deep",
+       "d": "2026-10-21",
+       "sut": "A grey prototype: lower a diving bell metre by metre by dragging the cable or turning a winch, and watch through the round window what lives deeper down.",
+       "status": "begun",
+       "mini": "pics/igr-kolokol.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/lower-a-small-diving-bell-into/v1/index.html"
+      }
+     ]
+    },
+    {
+     "t": "Fog Over the Meadow",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-tuman",
+       "t": "Fog Over the Meadow",
+       "d": "2026-10-21",
+       "sut": "A grey prototype: a wall of fog rolls across a meadow, and the player calls sheep over stepping stones and through gates into the barn before the fog reaches them.",
+       "status": "begun",
+       "mini": "pics/igr-tuman.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/a-wall-of-fog-slowly-rolls/v1/index.html"
+      }
+     ]
+    },
+    {
+     "t": "How a Fact Becomes a Legend",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-legenda",
+       "t": "How a Fact Becomes a Legend",
+       "d": "2026-10-19",
+       "sut": "A simulation: one wolf is driven off in front of a few witnesses, and 24 townsfolk retell the story when they meet. Colours show who has not heard it, who has the true version and who a distorted one.",
+       "status": "begun",
+       "mini": "pics/igr-legenda.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/new/v1/index.html"
+      }
+     ]
+    },
+    {
+     "t": "Small World",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-mirok",
+       "t": "Small World",
+       "d": "2026-10-15",
+       "sut": "A grey prototype: walk a tiny world and plant food for its creatures, call them or scare them. They remember how they were treated and tell each other.",
+       "status": "begun",
+       "mini": "pics/igr-mirok.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/random-entire-game-on-one-screen/v1/index.html"
+      }
+     ]
+    },
+    {
+     "t": "Exploration: bells in the fog",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-razvedka",
+       "t": "Exploration: bells in the fog",
+       "d": "2026-10-17",
+       "sut": "A grey prototype: at dusk the player strikes and hangs bells on the hills to call lost lanterns home through the fog, against a rival bronze bell.",
+       "status": "begun",
+       "mini": "pics/igr-razvedka.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/exploration/v2/index.html"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": "Small games",
+   "g": [
+    {
+     "t": "After games I took apart",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-budka",
+       "t": "Booth, after Papers, Please",
+       "d": "2026-10-13",
+       "sut": "A small game: the player is a border inspector who checks passports against the day’s rules and stamps pass or deny. Right calls bring money for the family, mistakes bring a fine.",
+       "status": "begun",
+       "mini": "pics/igr-budka.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/primer-papers-please/v1/index.html"
+      },
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-beholder",
+       "t": "Beholder deconstruction, v2",
+       "d": "2026-10-15",
+       "sut": "A grey prototype after my deconstruction of Beholder (2016): as a landlord the player enters tenants’ flats, finds forbidden items, and reports, blackmails, helps or stays silent while bills come due.",
+       "status": "begun",
+       "mini": "pics/igr-beholder.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/deconstruction-beholder/v2/index.html"
+      },
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-caesar",
+       "t": "City builder after Caesar III",
+       "d": "2026-10-20",
+       "sut": "A grey prototype after Caesar III: place roads, houses, markets and temples so that walkers reach every house, within a budget and a workforce.",
+       "status": "begun",
+       "mini": "pics/igr-caesar.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/from-caesar-3/v3/index.html"
+      },
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-warcraft",
+       "t": "Hold the gap, after Warcraft",
+       "d": "2026-10-21",
+       "sut": "A grey prototype: train footmen at the barracks, then send them to hold a gap in the wall against waves, or out to take the gold mine.",
+       "status": "begun",
+       "mini": "pics/igr-warcraft.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/from-warcraft/v2/index.html"
+      },
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-half",
+       "t": "Half-Life sketch",
+       "d": "2026-10-15",
+       "sut": "A grey prototype after Half-Life: walk through dark rooms to the exit on the right with limited ammo, and choose in each room whether to fight or sneak past.",
+       "status": "begun",
+       "mini": "pics/igr-half.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/example-half-life/v1/index.html"
+      },
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-vedushchij",
+       "t": "Dungeon Master",
+       "d": "2026-10-14",
+       "sut": "A grey prototype after Dungeons & Dragons: with ten points the player places walls, traps, monsters and treasure on a grid, then sends a party of heroes through it.",
+       "status": "begun",
+       "mini": "pics/igr-vedushchij.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/example-dungeons-dragons/v1/index.html"
+      },
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-okopy",
+       "t": "Attrition",
+       "d": "2026-10-21",
+       "sut": "A grey prototype after Dunnigan’s World War I board game: spend a limited pool of points on attacks, absorbing losses and forts, and drain the enemy’s pool before yours runs dry.",
+       "status": "begun",
+       "mini": "pics/igr-okopy.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/from-world-war-i-dannigana/v1/index.html"
+      }
+     ]
+    },
+    {
+     "t": "Seaside Suitcase",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-chemodan",
+       "t": "Seaside Suitcase",
+       "d": "2026-10-24",
+       "sut": "A grey puzzle prototype: drag clothes and things into a suitcase, turn them and fold or roll them until everything fits, then pull the zip.",
+       "status": "begun",
+       "mini": "pics/igr-chemodan.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/pack-a-suitcase-for-a-seaside/v1/index.html"
+      }
+     ]
+    },
+    {
+     "t": "Dam",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-plotina",
+       "t": "Dam",
+       "d": "2026-10-13",
+       "sut": "A small game on the jam theme Delay the Inevitable: click cracks in a dam to patch them. Cracks come faster and grow if missed. It cannot be won, only held longer.",
+       "status": "begun",
+       "mini": "pics/igr-plotina.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/progon-delay-the-inevitable/v2/index.html"
+      }
+     ]
+    },
+    {
+     "t": "Spin the Bottle",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "igr-butylochka",
+       "t": "Spin the Bottle",
+       "d": "2026-10-14",
+       "sut": "A grey prototype of the party game for four players: call a target, hold Space to spin, release to stop. A hit scores two; on a miss, the player it points at scores one.",
+       "status": "begun",
+       "mini": "pics/igr-butylochka.jpg",
+       "otkryt": "garden/f/game-sim-lab/igrushki/example-spin-the-bottle/v1/index.html"
+      }
+     ]
+    },
+    {
+     "t": "Patterns as a periodic table",
+     "v": [
+      {
+       "put": "lab",
+       "ideya": true,
+       "id": "tablica-elementov-igr",
+       "t": "Patterns as a periodic table: sketch",
+       "d": "2026-10-16",
+       "sut": "All 623 patterns in fixed places, columns by catalog family and rows by MDA layer; clicking one pattern lights up only its links. Real catalog data.",
+       "status": "works",
+       "mini": "pics/tablica-elementov-igr.jpg",
+       "otkryt": "garden/f/game-sim-lab/schemas/2026-10-16-tablica-elementov.svg"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

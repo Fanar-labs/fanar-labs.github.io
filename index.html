@@ -1360,12 +1360,13 @@ let n=0;const t=setInterval(()=>{n++;if(typeof D==='undefined'||!D||typeof S!=='
  const v0=vybrat;let molchu=false;/* окно в настоящую вещь: раньше висело у дома на плоской карте, теперь в панели */
  const okno=()=>{const a=P.querySelector('.naruzhu');if(vybor&&a&&!uz()&&windowAvailable(vybor)&&!P.querySelector('.fc-window-button')){const b=fcWindowButton(vybor);b.style.margin='0 0 10px';a.before(b)}};
  vybrat=function(m,s){v0(m,s);okno();if(!molchu)ej({dom:vybor||null})};
+ const est=id=>doma().includes(id.split('/')[0]);
  const dom=id=>{const m=id&&id.split('/')[0];molchu=true;if(vybor!==m){v0(m||null);okno()}molchu=false};
  addEventListener('message',e=>{if(e.source!==r.contentWindow||e.origin!==location.origin||!e.data||!e.data.sad)return;const d=e.data;
   if('noch' in d)o.classList.toggle('noch',!!d.noch);
   if('karta' in d){if(d.karta)zag();o.classList.toggle('vnizu',!d.karta);if(!d.karta)otkr(false)}
-  if('dom' in d&&!uz()){if(d.dom){dom(d.dom);if(shir())otkr(true)}else if(vybor){dom(null);otkr(false)}}
-  if(d.pro){if(uz())v0(d.pro.split('/')[0],true);else{dom(d.pro);otkr(true)}}});
+  if('dom' in d&&!uz()){if(d.dom&&!est(d.dom)){if(vybor)dom(null);otkr(false)}else if(d.dom){dom(d.dom);if(shir())otkr(true)}else if(vybor){dom(null);otkr(false)}}
+  if(d.pro&&est(d.pro)){if(uz())v0(d.pro.split('/')[0],true);else{dom(d.pro);otkr(true)}}});
  new IntersectionObserver(q=>ej({spi:q[0].isIntersecting?0:1})).observe(o);
  let n=0;const t=setInterval(()=>{n++;if(typeof R!=='undefined'&&R&&typeof D!=='undefined'&&D){clearInterval(t);kn.textContent='Decisions · '+R.zapisi.filter(z=>doma().includes(z.dom)).length}else if(n>100)clearInterval(t)},200)})();
 </script>

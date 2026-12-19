@@ -44,7 +44,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:gra
 .svysoka,.svysoka canvas{touch-action:pan-y}#pro{text-decoration:underline;text-underline-offset:4px;font-weight:650;white-space:nowrap}
 #mir.svysoka:has(#dom:not([hidden])) #stroka{display:none}@media(min-width:701px){.svysoka #dom{left:calc(50% - var(--pr,0px)/2)}}
 html.ramka body{background:#F2F1EC}html.ramka .polosa{position:absolute;z-index:4;right:16px;bottom:14px;padding:0;background:none;border:0;gap:16px;font-size:13px}html.ramka .polosa>a,html.ramka .polosa h1{display:none}html.ramka .polosa button{background:rgba(255,253,246,.9);padding:5px 10px 6px}html.ramka #znaki{top:auto;bottom:54px;max-height:calc(100% - 130px);z-index:5}
-@media(max-width:1100px){html.ramka #pro{display:inline!important}}
+@media(max-width:1100px){html.ramka #pro{display:inline!important}html.ramka .bez-pro #pro,html.ramka #mir:has(#zal:not([hidden])) #pro{display:none!important}}
 @media(max-width:700px){#rezhim{right:10px;top:10px}#rezhim button{padding:6px 13px 7px;font-size:15px}#stroka{left:10px;right:10px;bottom:10px;font-size:13px;justify-content:center}#mir:has(#zal:not([hidden])) #rezhim{display:none}html.ramka .polosa{bottom:auto;top:56px;left:10px;right:10px;gap:6px;justify-content:flex-end}html.ramka:has(#zal:not([hidden])) .polosa{display:none}html.ramka:has(.svysoka) .polosa{display:none}}</style></head><body>
 <div class="polosa"><a href="/">← Fanar Labs</a><h1>Walk through my garden</h1><button id="kn-znaki">What the snow, lights and roads mean</button><button id="kn-zvuk" aria-pressed="true">Sound is on</button></div>
 <main id="mir"><canvas id="h" tabindex="0" role="application" aria-label="The garden at eye level. Arrow keys walk and turn, M opens the map. The signpost by a house leads to its neighbours."></canvas>
@@ -63,6 +63,7 @@ html.ramka body{background:#F2F1EC}html.ramka .polosa{position:absolute;z-index:
   <dt>Sheet by a road</dt><dd>a decision from the house it stands next to.</dd>
   <dt>Lantern</dt><dd>the AI agent. It repeats the last real trip along each road. By night you see its light, by day its fresh footprints. Click a lantern to follow it.</dd>
   <dt>Inside a house</dt><dd>the works I have published. The newest hang by the door. On a computer, walk up to a picture and the work itself opens in the frame.</dd>
+  <dt>Workshop</dt><dd>things in work from all the houses, 37 of them already on this site. No road leads to it: the records show no trips there.</dd>
   <dt>Music</dt><dd>the Musicians play in their house. Come closer to hear them. Inside, a lamp lights up with each musician's notes. When one picks up another's phrase, a light flies between the lamps and leaves a thread.</dd>
   <dt>Map</dt><dd>the same houses and roads from above. Press M or the button. Click a house to see its roads, then go down to it. From above the houses are drawn larger and FunClass is spread out, or they would be too small to see.</dd>
   <dt>Sky</dt><dd>the hour on your clock.</dd>
@@ -72,7 +73,7 @@ html.ramka body{background:#F2F1EC}html.ramka .polosa{position:absolute;z-index:
 const DOROGI={IMYA:{},VHOD:{"fib": "../fib/", "noise": "../noise/", "exportgpt": "../exportgpt/", "logoped": "../logoped/", "companion": "../companion/", "lab": "../lab/", "musicians": "../musicians/", "foton": "../foton/", "posters": "../posters/", "site": "../site/", "funclass": "../funclass/", "nmeter": "../nmeter/"},imena:async()=>{}};
 window.NARUZHU={dannye:'data.json',soder:async u=>{NARUZHU.d??=await fetch('data.json').then(r=>r.json());const d=NARUZHU.d,V=(d.v[u.id]||[]).map(a=>({vid:'v',...a})),p=Math.min(...V.map(a=>a.d)),S=(d.s[u.id]||[]).filter(a=>a.d>p-432000).map(a=>({vid:'s',o:'',...a}));return{V,S,pust:!V.length}}};
 </script>
-<script>if(parent!=window&&new URLSearchParams(location.search).has('map')){document.documentElement.classList.add('ramka');document.getElementById('pro').onclick=()=>parent.postMessage({sad:1,pro:KRT.vyb||(TUT||'').split('/')[0]},location.origin)}</script>
-<script src="walk.js"></script><script src="inside.js"></script><script src="round.js"></script><script src="map.js"></script>
+<script>if(parent!=window&&/[?&](map|frame)\b/.test(location.search)){document.documentElement.classList.add('ramka');document.getElementById('pro').onclick=()=>parent.postMessage({sad:1,pro:KRT.vyb||(TUT||'').split('/')[0]},location.origin)}</script>
+<script src="shed.js"></script><script src="walk.js"></script><script src="inside.js"></script><script src="round.js"></script><script src="map.js"></script>
 <script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

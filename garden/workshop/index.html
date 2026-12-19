@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Workshop · Fanar Labs</title>
+<meta name="description" content="Things in work: experiments, creatures, small worlds and games. Each one opens and can be tried.">
+<link rel="canonical" href="https://fanarlabs.com/garden/workshop/">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+:root{--ch:#1d1a15;--bum:#fffdf7;--fon:#efe7d6;--med:#a8641a}
+body{margin:0;background:#efe7d6;color:#1d1a15;font:16px/1.45 Georgia,"Iowan Old Style",serif}
+.polosa{background:#fdf3c8;border-bottom:1px dashed #b9a24a;font:13px/1.4 system-ui,sans-serif;padding:6px 18px}
+header{padding:20px 18px 8px;display:flex;gap:6px 26px;align-items:baseline;flex-wrap:wrap}
+h1{font-size:32px;line-height:1.1;margin:0}header p{margin:0;max-width:720px;flex:1 1 320px}
+#polya{display:flex;flex-wrap:wrap;gap:20px 22px;padding:10px 18px 24px}
+.pole{flex:var(--c) 1 calc(var(--c)*128px);min-width:0}
+.pole h2{font-size:17px;margin:0 0 7px;padding-bottom:4px;border-bottom:1px solid #1d1a15}
+.setka{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.k{position:relative;display:flex;flex-direction:column;height:132px;padding:0;background:#fffdf7;border:1px solid #bfb294;color:#1d1a15;font:600 14px/1.2 Georgia,serif;text-align:left;cursor:pointer;transition:transform .12s}
+.k img{display:block;width:100%;flex:1 1 0;min-height:0;object-fit:cover;object-position:50% 20%;background:#222}
+.k b{font-weight:600;padding:6px 8px 7px;hyphens:auto;hyphenate-limit-chars:10 5 4;overflow-wrap:break-word}.k.pusto.mnogo b{padding-right:32px}
+.k.slovo{background:#f8efcf;border-color:#cfbd84}.k.pusto b{font-size:16px;line-height:1.25;padding:11px 10px;font-weight:400}
+.k.mnogo{box-shadow:3px 3px 0 -1px #fffdf7,3px 3px 0 0 #bfb294,6px 6px 0 -1px #fffdf7,6px 6px 0 0 #bfb294}
+.k i{position:absolute;right:5px;top:5px;min-width:22px;padding:4px 6px;background:#1d1a15;color:#fffdf7;font:600 12px/1 system-ui,sans-serif;text-align:center;border-radius:11px}
+.k b small{display:block;font:12px/1.2 system-ui,sans-serif;color:#6b6250;margin-top:4px}#polya.vremya .pole{flex:1 1 100%}
+.k:hover{transform:translateY(-3px);border-color:#1d1a15}
+:focus-visible{outline:3px solid #a8641a;outline-offset:2px}
+footer{padding:4px 18px 60px;max-width:760px}footer label{display:block;margin-bottom:6px}
+textarea{width:100%;min-height:76px;font:16px/1.5 Georgia,serif;padding:10px;border:1px solid #a99d82;background:#fffdf7;color:#1d1a15;display:block;margin-bottom:8px}
+.kn{font:600 14px/1 system-ui,sans-serif;padding:11px 14px;border:1px solid #1d1a15;background:transparent;color:#1d1a15;cursor:pointer;border-radius:3px;text-decoration:none;display:inline-block}
+.kn:hover{background:#f1e6c6}.kn[aria-pressed=true]{background:#1d1a15;color:#fffdf7}
+dialog{width:min(1280px,96vw);height:min(880px,94vh);max-width:none;max-height:none;padding:0;border:1px solid #1d1a15;background:#fffdf7;color:#1d1a15}
+dialog::backdrop{background:rgba(29,26,21,.55)}
+.vn{display:grid;grid-template-columns:232px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100%}.vn.odin{grid-template-columns:minmax(0,1fr)}
+.verh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid #d9d0ba}.verh h2{font-size:23px;line-height:1.15;margin:0}
+#var{overflow:auto;border-right:1px solid #d9d0ba;padding:10px;display:flex;flex-direction:column;gap:8px}.odin #var{display:none}
+#var button{display:grid;grid-template-columns:62px 1fr;gap:9px;align-items:center;text-align:left;padding:5px;border:1px solid transparent;background:none;color:inherit;font:15px/1.25 Georgia,serif;cursor:pointer;flex:none}
+#var button:hover{background:#f6efdc}#var button[aria-current=true]{border-color:#1d1a15;background:#f6efdc}
+#var img,#var span.pust{width:62px;height:44px;object-fit:cover;object-position:50% 20%;background:#f8efcf;border:1px solid #cfbd84;display:block}
+.sc{display:flex;flex-direction:column;min-height:0}
+#vid{flex:1 1 0;min-height:0;background:#e4dac3;position:relative}#vid iframe,#vid img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain}
+#vid p{margin:0;padding:8vh 10%;font-size:clamp(22px,3vw,34px);line-height:1.35;max-width:22em}
+.pod{padding:11px 16px 14px;display:flex;gap:10px 22px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;border-top:1px solid #d9d0ba}.pod>div:first-child{flex:1 1 360px;max-width:760px}
+.pod h3{margin:0 0 3px;font-size:18px}.pod p{margin:0 0 4px}.pod .c{color:#6b4a12}.pod small{font:13px/1.4 system-ui,sans-serif;color:#6b6250}.ryad{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.pole{flex-basis:100%}.setka{grid-template-columns:repeat(3,1fr)}.k{height:126px;font-size:13px}.k.pusto b{font-size:14px;padding:9px 8px}.vn{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}#var{flex-direction:row;border-right:0;border-bottom:1px solid #d9d0ba;padding:7px}#var button{grid-template-columns:44px 100px;font-size:13px}#var img,#var span.pust{width:44px;height:40px}.verh h2{font-size:19px}.pod{max-height:31vh;overflow:auto}}
+@media(prefers-reduced-motion:reduce){.k{transition:none}}
+</style></head><body>
+<header><h1>Workshop</h1><p id="vvod"></p><div class="ryad" id="poryadok" role="group" aria-label="Order"><button class="kn" data-v="temy">By theme</button><button class="kn" data-v="vremya">By date</button></div><a class="kn" id="vyh" href="../walk/?dom=workshop">Back to the garden</a></header>
+<main id="polya"></main>
+<dialog id="dlg" aria-labelledby="dz"><div class="vn" id="vn"><div class="verh"><h2 id="dz"></h2><button class="kn" id="zakr">Close</button></div><nav id="var" aria-label="Variations"></nav>
+<div class="sc"><div id="vid"></div><div class="pod"><div id="pro"></div><div class="ryad"><a class="kn" id="otkr" target="_blank" rel="noopener">Open full size</a></div></div></div></div></dialog>
+<script>
+const KL='workshop-1',O=Object.assign({net:{},e:'',bylo:{},vid:'temy'},JSON.parse(localStorage.getItem(KL)||'{}')),$=i=>document.getElementById(i);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},img=s=>{const i=el('img');i.src=s;i.alt='';i.loading='lazy';return i};
+const MES='January February March April May June July August September October November December'.split(' '),den=d=>d?MES[d.slice(5,7)-1]+' '+ +d.slice(8):'';
+const ST={begun:'Begun',works:'Works'},hran=()=>localStorage.setItem(KL,JSON.stringify(O));
+let P=[],X=null;
+
+function kart(t,v,g,data){const m=v.find(x=>x.mini),b=el('button','k'+(m?'':' pusto')+(v.every(x=>false)?' slovo':'')+(v.length>1?' mnogo':''));if(m)b.append(img(m.mini));const n=el('b','',t);if(data)n.append(el('small','',den(data)));b.append(n);if(v.length>1)b.append(el('i','',v.length));b.onclick=()=>otkryt(g,v[0]);return b}
+function pole(t,K_){const s=el('section','pole'),z=el('div','setka');s.style.setProperty('--c',Math.ceil(K_.length/2));z.append(...K_);s.append(el('h2','',t),z);return s}
+
+const SROK=d=>{if(!d)return 'No date';const s=new Date();s.setHours(12,0,0,0);const t=new Date(d+'T12:00'),n=Math.round((s-t)/864e5),M='January February March April May June July August September October November December'.split(' '),m=M[t.getMonth()]+(t.getFullYear()==s.getFullYear()?'':' '+t.getFullYear());return n<1?'Today':n<2?'Yesterday':n<8?'This week':t.getMonth()==s.getMonth()&&t.getFullYear()==s.getFullYear()?'Earlier this month':m};
+function poVremeni(){const S=new Map(),V=P.flatMap(p=>p.g).flatMap(g=>g.v.map(x=>({g,x}))).sort((a,b)=>a.x.d<b.x.d?1:a.x.d>b.x.d?-1:0);
+  for(const {g,x} of V){const s=SROK(x.d);if(!S.has(s))S.set(s,[]);const Z=S.get(s),k=!x.ideya&&Z.find(k=>k.g==g&&!k.v[0].ideya);k?k.v.push(x):Z.push({g,v:[x]})}
+  return [...S].map(([s,Z])=>pole(s,Z.map(k=>kart(k.v.length>1?k.g.t:k.v[0].t,k.v,k.g,k.v[0].d))))}
+function ris(){const v=O.vid=='vremya';$('polya').className=v?'vremya':'';$('polya').replaceChildren(...(v?poVremeni():P.map(p=>pole(p.t,p.g.map(g=>kart(g.t,g.v,g))))));for(const b of $('poryadok').children)b.setAttribute('aria-pressed',b.dataset.v==O.vid)}
+$('poryadok').onclick=e=>{const v=e.target.dataset.v;if(v){O.vid=v;hran();ris()}};
+function otkryt(g,x=g.v[0]){$('dz').textContent=g.t;$('vn').classList.toggle('odin',g.v.length<2);$('var').replaceChildren(...g.v.map(x=>{const b=el('button');b.append(x.mini?img(x.mini):el('span','pust'),el('span','',x.t));b.onclick=()=>pokaz(g,x);b.x=x;return b}));
+  if(!$('dlg').open)$('dlg').showModal();pokaz(g,x)}
+function pokaz(g,x){X=x;O.bylo[x.id]=Date.now();hran();for(const b of $('var').children)b.setAttribute('aria-current',b.x==x);
+  const V=$('vid'),vne=/^https?:/.test(x.otkryt||''),str=!vne&&/(\.html|\/)$/.test(x.otkryt||'');if(str){const f=el('iframe');f.onload=()=>{try{const s=f.contentDocument.createElement('style');s.textContent='.bench[lang=ru]{display:none!important}';f.contentDocument.head.append(s)}catch(e){}};f.src='../../'+x.otkryt;f.title=x.t;f.allow='autoplay';V.replaceChildren(f)}else V.replaceChildren(x.mini?img(/\.(png|jpe?g|svg|webp)$/i.test(x.otkryt||'')?'../../'+x.otkryt:x.mini):el('p','',x.sut));
+  const p=$('pro');p.replaceChildren();if(g.v.length>1)p.append(el('h3','',x.t));if(x.sut&&(str||x.mini))p.append(el('p','',x.sut));
+  p.append(el('small','',[ST[x.status],den(x.d)].filter(Boolean).join(' · ')));
+  $('otkr').hidden=!x.otkryt;if(x.otkryt){$('otkr').href='../../'+x.otkryt;$('otkr').textContent='Open full size'}}
+$('zakr').onclick=()=>$('dlg').close();$('dlg').onclose=()=>$('vid').replaceChildren();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
+fetch('things.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{P=d.polya;const n=P.flatMap(p=>p.g).reduce((s,g)=>s+g.v.length,0);
+  $('vvod').textContent=`${n} things in work. Each one opens and can be tried. The number on a card says how many variations are inside.`;
+  ris();
+  const v=new URLSearchParams(location.search).get('v'),g=v&&P.flatMap(p=>p.g).find(g=>g.v.some(x=>x.id==v));if(g){otkryt(g,g.v.find(x=>x.id==v));history.replaceState(null,'',location.pathname)}});
+if(parent!=window)$('vyh').href+='&frame';
+</script><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
