@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When do you light your window? · Fanar Labs</title>
+<meta name="description" content="Lights are forbidden, but your street has agreed to light every window. Choose when to light yours, then see your neighbours’ numbers and the rule behind them.">
+<link rel="canonical" href="https://fanarlabs.com/experiments/light-your-window/">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://fanarlabs.com/experiments/light-your-window/">
+<meta property="og:title" content="When do you light your window?">
+<meta property="og:description" content="Lights are forbidden, but your street has agreed to light every window. Choose when to light yours, then see your neighbours’ numbers and the rule behind them.">
+<meta property="og:image" content="https://fanarlabs.com/experiments/light-your-window/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root{--paper:#F7F4EE;--ink:#14110E;--mute:#6B635A;--accent:#D93A00;--hair:#DBD4C7;--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--noch:#0E1330;--okno:#1C2340;--svet:#FFCF5A}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:is(a,button):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.domoj{width:min(760px,100% - 28px);margin:0 auto;padding:14px 0 0;font-size:15px}
+.domoj a{color:var(--ink)}
+main{width:min(760px,100% - 28px);margin:0 auto;padding:clamp(16px,3vw,28px) 0 60px}
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;background:var(--ink);color:var(--paper);display:inline-block;padding:7px 10px 6px}
+h1{font-size:clamp(32px,6.6vw,52px);line-height:1.02;letter-spacing:-.035em;margin:14px 0 12px;font-weight:800}
+.vvod{font-size:clamp(16.5px,3vw,19px);margin:0 0 6px;max-width:660px}
+.vvod.pravilo{font-weight:650}
+h2{font:600 11px/1 var(--mono);letter-spacing:.13em;text-transform:uppercase;margin:36px 0 12px;padding-top:12px;border-top:2px solid var(--ink)}
+p{margin:0 0 .8em}
+
+/* scene */
+.scena{border:2px solid var(--ink);background:var(--noch);box-shadow:6px 6px 0 var(--ink);margin:16px 0 0;position:relative}
+.scena svg{display:block;width:100%;height:auto}
+.obyavlenie{margin:0;background:var(--ink);color:var(--svet);font:700 14px/1.35 var(--mono);padding:9px 12px;animation:vhod .4s ease-out}
+@keyframes vhod{from{opacity:0;transform:translateY(6px)}}
+.okno .st{fill:var(--okno);stroke:#0A0D1C;stroke-width:1.5;transition:fill .5s}
+.okno .glow{fill:#FFB23E;opacity:0;transition:opacity .7s}
+.okno .silh{fill:#0A0D1C;opacity:0;transition:opacity .4s}
+.okno .rama{stroke:#0A0D1C;stroke-width:1.5;fill:none}
+.okno.gorit .st{fill:var(--svet)}
+.okno.gorit .glow{opacity:.55}
+.okno.gorit .silh{opacity:.85}
+.okno.ya .st{stroke:var(--accent);stroke-width:2.5}
+.okno.ya:not(.tam) .st{stroke-dasharray:4 3}
+.okno.ya.tam:not(.gorit) .silh{opacity:1;fill:#4A5688}
+.okno.mig .glow{animation:mig 1s ease-out}
+@keyframes mig{25%{opacity:.5}100%{opacity:0}}
+.ya-metka{font:700 11px/1 var(--mono);fill:#FF9B6E;text-anchor:middle;letter-spacing:.06em}
+.luna{animation:luna 42s linear forwards;animation-play-state:paused}
+@keyframes luna{to{transform:translateX(520px)}}
+.idet .luna{animation-play-state:running}
+.strazh{animation:patrul 17s ease-in-out infinite alternate;animation-play-state:paused;transition:opacity 1.5s}
+@keyframes patrul{from{transform:translateX(0)}to{transform:translateX(540px)}}
+.idet .strazh{animation-play-state:running}
+.ushli .strazh{opacity:0}
+.rassvet{opacity:0;transition:opacity 3s}
+.utro .rassvet{opacity:1}
+.utro .luna{opacity:0;transition:opacity 2s}
+
+.knopka{display:block;margin:22px 0 0;border:2px solid var(--ink);background:var(--accent);color:#fff;font-weight:800;font-size:18px;padding:12px 22px;box-shadow:4px 4px 0 var(--ink)}
+.knopka:hover:not(:disabled){background:var(--ink)}
+.knopka:disabled{background:var(--paper);color:var(--mute);box-shadow:none;cursor:default}
+.tiho{font-size:14px;color:var(--mute);margin:10px 0 0;min-height:1.5em}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{border:2px solid var(--ink);background:var(--paper);padding:8px 14px;font-size:15px;font-weight:650;line-height:1.25}
+.seg button:hover{background:#fff}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+
+/* after the scene */
+.itog{display:flex;gap:16px;align-items:center;margin:4px 0 14px}
+.bolshoe{flex:none;font:800 40px/1 var(--mono);background:var(--svet);color:var(--ink);border:2px solid var(--ink);padding:10px 14px 8px;min-width:76px;text-align:center;box-shadow:4px 4px 0 var(--ink)}
+.itog p{margin:0;font-size:18px}
+.sravn{display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;margin:0 0 14px;background:#fff;border:2px solid var(--ink);padding:10px 12px}
+.sravn dt{font:600 11px/1.9 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.sravn dd{margin:0;font-weight:600}
+.sravn a{color:var(--ink)}
+.rule{margin:0 0 12px;padding:0;list-style:none;display:grid;gap:6px}
+.rule li{padding-left:14px;border-left:3px solid var(--ink)}
+.rule b{font-weight:750}
+.doma{display:flex;align-items:flex-end;justify-content:center;gap:10px;background:var(--noch);border:2px solid var(--ink);padding:16px 10px 0;margin:10px 0 0}
+.dom{display:grid;gap:9px 7px;padding:12px 9px 14px;background:#2A2238;border-radius:3px 3px 0 0}
+.dom:nth-child(2){background:#241D31}.dom:nth-child(3){background:#2E2536}.dom:nth-child(4){background:#221B2E;padding-top:46px}
+.ok{width:28px;height:36px;display:grid;place-items:center;font:700 12.5px/1 var(--mono);background:var(--okno);color:#C9CEE4;border:1.5px solid #0A0D1C;transition:background .3s,color .3s,box-shadow .3s}
+.ok.gorit{background:var(--svet);color:var(--ink);box-shadow:0 0 14px 3px rgba(255,178,62,.55)}
+.ok.ya{outline:2px solid var(--accent);outline-offset:2px}
+.ok.net{color:#6A7090}
+.ok.zhdet{background:#4A2F3C;color:#FFC2A8}
+.ok.izm{outline:2px dashed #FF9B6E;outline-offset:2px}
+.takt{font:600 12.5px/1.5 var(--mono);color:var(--ink);margin:10px 0 0;min-height:1.5em}
+.razbor{margin:18px 0 0;padding:12px 14px 4px;background:#fff;border:2px dashed var(--ink)}
+.razbor-q{font-size:18px;font-weight:750;margin:0 0 8px}
+.razbor .seg{margin:0 0 12px}
+.tolpa{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:340px;margin:10px 0 0}
+.tolpa i{font:600 11px/1 var(--mono);font-style:normal;aspect-ratio:1;display:grid;place-items:center;background:#fff;border:1.5px solid var(--ink);transition:background .15s,color .15s}
+.tolpa i.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tolpa i.izm{outline:2px dashed var(--accent);outline-offset:1px}
+.ist{font-size:14px;color:var(--mute)}
+.ist a,.dalshe a{color:var(--ink)}
+.dalshe{margin:0;padding-left:18px}
+.dalshe li{margin-bottom:6px}
+.chestno{color:var(--mute);font-size:13.5px;margin-top:10px}
+.zanovo{border:2px solid var(--ink);background:var(--paper);font-weight:750;padding:9px 16px;box-shadow:3px 3px 0 var(--ink);margin-top:14px}
+.zanovo:hover{background:#fff}
+.board{--sb-line:var(--ink);--sb-radius:0;--sb-bg:#fff;--sb-accent:var(--accent);--sb-mute:var(--mute);--sb-mono:var(--mono);--sb-track:#ece6da}
+.board .sb{border-width:2px;margin-top:12px}
+@media(max-width:560px){
+ .scena{box-shadow:3px 3px 0 var(--ink)}
+ .obyavlenie{font-size:12.5px;padding:7px 8px}
+ .doma{gap:6px;padding:12px 6px 0}.dom{gap:7px 5px;padding:9px 6px 10px}.dom:nth-child(4){padding-top:36px}
+ .ok{width:22px;height:30px;font-size:11px}
+ .bolshoe{font-size:32px;min-width:64px;padding:8px 10px 6px}.itog p{font-size:16.5px}
+ .tolpa i{font-size:9.5px}
+}
+@media(prefers-reduced-motion:reduce){.obyavlenie{animation:none}.luna,.strazh{animation:none}.okno .st,.okno .glow,.ok{transition:none}.okno.mig .glow{animation:none}}
+</style></head>
+<body>
+<p class="domoj"><a href="/">← Fanar Labs</a></p>
+<main>
+<span class="kicker">Workshop · Fanar Labs</span>
+<h1>When do you light your window?</h1>
+<p class="vvod">For a hundred nights the city has been dark. Lights are forbidden, and the night watch walks the streets.</p>
+<p class="vvod">Tonight your street has agreed to light every window. The watch can take a few people, but not a whole street.</p>
+<p class="vvod pravilo">Go to your window. When your neighbours start to light their lamps, press “Light the lamp” at the moment you would light yours. Or keep it dark.</p>
+
+<section class="scena" id="scena" aria-label="A dark street at night: four houses with twenty windows, one of them yours">
+ <svg viewBox="0 0 700 340" id="ulica" aria-hidden="true"></svg>
+ <p class="obyavlenie" id="obyavlenie" hidden></p>
+</section>
+<button type="button" class="knopka" id="knopka">Go to the window</button>
+<p class="tiho" id="tiho" aria-live="polite"></p>
+
+<div id="posle" hidden>
+ <h2>Your number</h2>
+ <div class="itog"><span class="bolshoe" id="bolshoe"></span><p id="itog"></p></div>
+ <dl class="sravn">
+  <dt>Then</dt><dd id="cena"></dd>
+  <dt>You at the airport</dt><dd id="aeroport"></dd>
+ </dl>
+ <p>In sociology this number is called a threshold: how many people have to do something before you do it too.</p>
+
+ <h2>The numbers I hid</h2>
+ <p>Your 19 neighbours had numbers too. Each one lit a lamp when that many windows were already lit.</p>
+ <ul class="rule">
+  <li><b>Without you:</b> 0 lights first, then the two 1s, then the 2, and so on up to 11. That makes 14 windows. Everyone still dark waits for 15 or more, so the street stops at 14.</li>
+  <li><b>With you:</b> 14 windows plus yours make 15. The two neighbours who wait for 15 light up, and the street is at 17. Then the 16 lights up, then the 17, then the 18.</li>
+ </ul>
+ <div class="seg" id="rezhim" role="group" aria-label="Replay the street">
+  <button type="button" data-r="bez" aria-pressed="false">Play without you</button>
+  <button type="button" data-r="s" aria-pressed="false">Play with you</button>
+ </div>
+ <div class="doma" id="doma" aria-label="The same street with each neighbour’s number"></div>
+ <p class="takt" id="taktM" aria-live="polite"></p>
+ <p>I set these numbers so that the street stops one window short. That one window was yours.</p>
+ <div class="razbor">
+  <p class="razbor-q">So without me, the last five stay dark?</p>
+  <ul class="rule">
+   <li><b>On this street, yes.</b> They wait for 15, 16, 17 and 18 lit windows, and without yours there are only 14.</li>
+   <li><b>Not because of you in particular.</b> They need one more lit window, anyone’s. Yours was the last one that could light before theirs.</li>
+   <li><b>When you light it does not change this.</b> After 4 windows or after 14, the street reaches 15 either way.</li>
+  </ul>
+  <div class="seg"><button type="button" data-r="drugoj" aria-pressed="false">Play: one neighbour waits for 14, not 15</button></div>
+  <p>A real street has more than one reason to act: news, rumours, a knock on the door. The model counts one thing only: how many windows are already lit.</p>
+ </div>
+
+ <h2>Where the rule comes from</h2>
+ <p>The sociologist Mark Granovetter described this rule in 1978. His example is 100 people in a square, deciding whether to join a riot. Their numbers go from 0 to 99, one person each.</p>
+ <div class="seg" id="bunt" role="group" aria-label="Play Granovetter’s crowd">
+  <button type="button" data-b="a" aria-pressed="false">Play his crowd</button>
+  <button type="button" data-b="b" aria-pressed="false">Make the 1 a 2, and play</button>
+ </div>
+ <div class="tolpa" id="tolpa" role="img" aria-label="100 people with numbers from 0 to 99"></div>
+ <p class="takt" id="taktB" aria-live="polite"></p>
+ <p>The two crowds differ in one person. A newspaper would call the first crowd rioters, and the second a quiet crowd with one troublemaker.</p>
+ <p class="ist">Mark Granovetter, <a href="https://doi.org/10.1086/226707">“Threshold Models of Collective Behavior”</a>, American Journal of Sociology, 1978.</p>
+
+ <h2>Other visitors</h2>
+ <div class="board" id="board"></div>
+
+ <h2>Try next</h2>
+ <ul class="dalshe">
+  <li><a href="/garden/f/mosty/vitrina/maket/2026-12-16-v-ochered.html">When do you get in line?</a> <small>draft</small> The same neighbours’ numbers at an airport gate, where the only risk is standing alone at the desk.</li>
+  <li><a href="/garden/f/mosty/vitrina/maket/2026-12-16-kto-pervym.html">Who goes first?</a> <small>draft</small> Two crowds with their numbers shown, in six everyday situations. You guess which crowd moves.</li>
+  <li><a href="/garden/f/mosty/vitrina/maket/2026-12-15-byudzhet-vnimaniya.html">Attention budget</a> <small>draft</small> Two edits to one airport screen, and how people chose after each.</li>
+ </ul>
+ <p class="chestno">Only your first try counts. It is kept in this browser and is not sent anywhere. A page is not a real street. Your neighbours light their lamps at a pace I set, so your number here is a rough one.</p>
+ <button type="button" class="zanovo" id="zanovo">Start over</button>
+</div>
+</main>
+
+<script src="../social-board.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const REDUCE=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 20 windows, numbered house by house, row by row; yours is 11. The 19 numbers: 0,1,1,2...11 carry the street to 14, the rest wait for 15 or more */
+const DOMA=[{x:24,w:140,top:130,cols:2,rows:3,c:'#2B2338',krysha:'tri'},{x:184,w:150,top:70,cols:2,rows:4,c:'#241D31',krysha:'plosk'},
+ {x:354,w:150,top:170,cols:2,rows:2,c:'#2E2536',krysha:'tri'},{x:524,w:96,top:120,cols:1,rows:2,c:'#221B2E',krysha:'stup'}];
+const OW=24,OH=32;
+const OKNA=[];DOMA.forEach((d,k)=>{const gx=(d.w-d.cols*OW)/(d.cols+1);for(let r=0;r<d.rows;r++)for(let c=0;c<d.cols;c++)OKNA.push({dom:k,x:d.x+gx+c*(OW+gx),y:d.top+(k===3?60:28)+r*(OH+18)})});
+const MEST=OKNA.length,YA=11;
+const CHISLA=[0,1,1,2,3,4,4,5,6,7,8,9,10,11,15,15,16,17,18];
+const RASSADKA=[3,14,8,17,0,12,5,19,9,15,1,7,16,4,18,2,13,10,6];
+const T=Array(MEST).fill(null);RASSADKA.forEach((m,i)=>T[m]=CHISLA[i]);
+const BEZ=(()=>{const s=CHISLA.slice().sort((a,b)=>a-b);let n=0;while(n<s.length&&s[n]<=n)n++;return{stop:n,next:s[n],ost:s.length-n}})();
+
+/* pace: the first lamp after about 2.4 s, then faster, down to 0.7 s */
+const RITM=[1,.85,1.2,.9,1.1,.8,1.25,.95,1.05,.9,1.15,.85,1,1.1,.9,1.05,.95,1.1,.9];
+const zaderzhka=k=>Math.round(Math.max(700,2400*Math.pow(.86,k))*RITM[k%RITM.length]);
+const ZATISHE=5000;
+
+/* the street: sky, moon, stars, houses, windows, tower, watchman */
+function ulica(){
+ const zv=[[90,30],[150,70],[230,24],[300,52],[410,34],[470,80],[560,28],[620,64],[30,90],[380,96],[680,40],[510,58]];
+ let h=`<defs><linearGradient id="noch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070A1C"/><stop offset="1" stop-color="#1B2347"/></linearGradient>
+  <linearGradient id="utro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4A4A72"/><stop offset=".7" stop-color="#C98A86"/><stop offset="1" stop-color="#F0B08A"/></linearGradient>
+  <filter id="razmyt" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter></defs>
+  <rect width="700" height="340" fill="url(#noch)"/><rect class="rassvet" width="700" height="340" fill="url(#utro)"/>
+  ${zv.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.3" fill="#E8E6F5" opacity=".7"/>`).join('')}
+  <g class="luna"><circle cx="70" cy="46" r="17" fill="#F3EBD2"/><circle cx="77" cy="41" r="15" fill="#070A1C" opacity=".18"/></g>
+  <g><rect x="640" y="56" width="48" height="244" fill="#1A1526"/><path d="M634 58 L664 8 L694 58Z" fill="#1A1526"/><circle cx="664" cy="96" r="13" fill="#2C2640" stroke="#0A0D1C" stroke-width="2"/><path d="M664 96V87M664 96l6 4" stroke="#0A0D1C" stroke-width="2"/></g>`;
+ DOMA.forEach(d=>{
+  const kr=d.krysha==='tri'?`<path d="M${d.x-8} ${d.top} L${d.x+d.w/2} ${d.top-34} L${d.x+d.w+8} ${d.top}Z" fill="${d.c}"/>`
+   :d.krysha==='plosk'?`<rect x="${d.x-4}" y="${d.top-8}" width="${d.w+8}" height="8" fill="${d.c}"/><rect x="${d.x+d.w-34}" y="${d.top-30}" width="14" height="24" fill="${d.c}"/>`
+   :`<rect x="${d.x+14}" y="${d.top-22}" width="${d.w-28}" height="22" fill="${d.c}"/>`;
+  h+=kr+`<rect x="${d.x}" y="${d.top}" width="${d.w}" height="${300-d.top}" fill="${d.c}"/>`;
+ });
+ h+=OKNA.map((o,i)=>`<g class="okno${i===YA?' ya':''}" transform="translate(${o.x} ${o.y})"><rect class="glow" x="-10" y="-10" width="${OW+20}" height="${OH+20}" rx="8" filter="url(#razmyt)"/><rect class="st" width="${OW}" height="${OH}" rx="2"/><path class="silh" d="M7.5 14a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0M4 ${OH}c0-9 16-9 16 0z"/><path class="rama" d="M${OW/2} 0V${OH}M0 ${OH/2}H${OW}"/></g>`).join('');
+ const ya=OKNA[YA];h+=`<text class="ya-metka" x="${ya.x+OW/2}" y="${ya.y+OH+13}">you</text>`;
+ h+=`<rect y="300" width="700" height="40" fill="#0B0E1A"/><path d="M0 300H700" stroke="#232A45" stroke-width="2"/>
+  <g class="strazh"><g transform="translate(36 332)"><circle cx="20" cy="-18" r="16" fill="#FFB23E" opacity=".35" filter="url(#razmyt)"/><path d="M-7 0L-5-24Q0-29 5-24L7 0Z" fill="#05070F"/><circle cx="0" cy="-31" r="5" fill="#05070F"/><path d="M12 0V-46" stroke="#05070F" stroke-width="2.5"/><path d="M5-18H20" stroke="#05070F" stroke-width="2"/><rect x="16" y="-22" width="8" height="9" rx="1.5" fill="#FFB23E"/></g></g>`;
+ $('ulica').innerHTML=h;
+}
+const okno=i=>$('ulica').querySelectorAll('.okno')[i];
+
+const VYBOR={first:'Lit first',few:'After 1–3 windows',some:'After 4–8 windows',many:'After 9 or more windows',never:'Kept it dark'};
+const board=SocialBoard.create({exp:'city-lights',lang:'en',variants:['city'],choices:VYBOR,
+ text:{others:'Others · first tries',none:'No first tries from other people yet.',
+  sec:s=>s+' s at the window',median:(m,k)=>'Median time at the window: '+m+' s, from '+k+(k===1?' try.':' tries.')}});
+/* first try of the airport experiment, if it was played in this browser */
+const VYBOR_GATE={first:'Got up first',few:'Got up after 1–3 people',some:'Got up after 4–8 people',many:'Got up after 9 or more people',call:'Waited for the boarding call'};
+
+const knopka=$('knopka');
+let sost,n,ushli,ya,yaZheg,sek,t0,taimer,pauza,konecUlicy,shevT,shevK;
+const temno=new Set();
+
+function snachala(){
+ clearTimeout(taimer);clearInterval(shevT);clearInterval(mTaimer);clearInterval(bTaimer);
+ sost='zhdu';n=0;ushli=0;ya=null;yaZheg=false;sek=null;pauza=false;konecUlicy=false;shevK=0;mPokazan=false;
+ ulica();$('scena').className='scena';
+ temno.clear();T.forEach((t,i)=>{if(t!==null)temno.add(i)});
+ $('obyavlenie').hidden=true;$('tiho').textContent='';
+ knopka.disabled=false;knopka.textContent='Go to the window';
+ $('posle').hidden=true;$('board').replaceChildren();
+}
+function zazhech(i){temno.delete(i);ushli++;n++;okno(i).classList.add('gorit')}
+function shevelenie(){
+ if(REDUCE)return;
+ const pochti=[...temno].filter(i=>T[i]>n&&T[i]<=n+2);
+ if(!pochti.length)return;
+ const el=okno(pochti[shevK++%pochti.length]);
+ el.classList.remove('mig');void el.getBoundingClientRect();el.classList.add('mig');
+}
+const dalshe=ms=>{clearTimeout(taimer);taimer=setTimeout(shag,ms)};
+function shag(){
+ const kand=[...temno].filter(i=>T[i]<=n).sort((a,b)=>T[a]-T[b]||RASSADKA.indexOf(a)-RASSADKA.indexOf(b));
+ if(kand.length){zazhech(kand[0]);dalshe(zaderzhka(ushli));return}
+ if(!temno.size){taimer=setTimeout(final,1200);return}
+ pauza=true;taimer=setTimeout(final,ZATISHE);
+}
+/* ending: the whole street is lit and the watch leaves, or the street stops and the watch knocks at dawn */
+function final(){
+ pauza=false;clearInterval(shevT);konecUlicy=true;
+ if(ya===null)sek=(performance.now()-t0)/1000;
+ knopka.disabled=true;
+ if(!temno.size){
+  $('scena').classList.add('ushli');
+  $('obyavlenie').textContent='Every window on the street is lit. The watch walks past and turns back.';
+  knopka.textContent='Your lamp is lit';
+ }else{
+  $('scena').classList.add('utro');
+  $('obyavlenie').textContent=`Dawn. ${n} windows burned all night. The watch knocks on those ${n} doors.`;
+  knopka.textContent='Dawn';$('tiho').textContent='Your window stayed dark.';
+ }
+ $('obyavlenie').hidden=false;
+ taimer=setTimeout(konec,2200);
+}
+knopka.onclick=()=>{
+ if(sost==='zhdu'){
+  sost='idu';okno(YA).classList.add('tam');$('scena').classList.add('idet');t0=performance.now();
+  knopka.textContent='Light the lamp';knopka.disabled=true;
+  setTimeout(()=>{if(sost==='idu'&&!konecUlicy&&ya===null)knopka.disabled=false},700);
+  shevT=setInterval(shevelenie,1100);
+  dalshe(zaderzhka(0));return;
+ }
+ if(sost!=='idu'||ya!==null||konecUlicy)return;
+ ya=n;sek=(performance.now()-t0)/1000;yaZheg=true;n++;okno(YA).classList.add('gorit');
+ knopka.disabled=true;knopka.textContent='Your lamp is lit';$('tiho').textContent='Your lamp is lit.';
+ if(pauza){pauza=false;dalshe(900)}
+};
+
+const okon=x=>`${x} ${x===1?'window':'windows'}`;
+function konec(){
+ sost='konec';
+ const choice=ya===null?'never':ya===0?'first':ya<=3?'few':ya<=8?'some':'many';
+ const you=ya===null?VYBOR.never:ya===0?VYBOR.first:`After ${okon(ya)}`;
+ $('bolshoe').textContent=ya===null?`${BEZ.stop+1}+`:String(ya);
+ $('itog').innerHTML=ya===null
+  ?`You kept your window dark. By dawn ${okon(BEZ.stop)} were lit, so your number is <b>more than ${BEZ.stop}</b>.`
+  :ya===0?'You lit your lamp first, before anyone else. Your number is <b>0</b>.'
+  :`You lit your lamp when <b>${okon(ya)}</b> ${ya===1?'was':'were'} already lit. That count is your number.`;
+ $('cena').textContent=ya===null
+  ?`Your window stayed dark. At dawn the watch knocked on the ${BEZ.stop} lit doors.`
+  :'The whole street was lit. The watch walked past and did nothing.'+(ya<=2?' For a while, yours was one of the only bright windows on the street.':'');
+ let gate=null;try{gate=JSON.parse(localStorage.getItem('socialboard:gate-line:mine'))}catch(e){}
+ $('aeroport').innerHTML=(gate&&VYBOR_GATE[gate.choice]?VYBOR_GATE[gate.choice]+'.':'Not played yet.')+' <a href="/garden/f/mosty/vitrina/maket/2026-12-16-v-ochered.html">The airport page</a> has the same neighbours’ numbers, with nothing at stake but a place in the line.';
+ board.answer($('board'),{variant:'city',choice,seconds:sek,you});
+ postroitModel(ya===null?'bez':'s');
+ $('posle').hidden=false;
+ setTimeout(()=>$('posle').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'start'}),500);
+}
+
+/* the same street with numbers: without you, with you, one neighbour waits for 14 */
+let mTaimer=null,mPokazan=false,mRezhim='s';
+const yaChislo=()=>ya===null?BEZ.stop:ya;
+const IZM=T.indexOf(BEZ.next);
+const needFor=r=>T.map((t,i)=>i===YA?(r==='s'?yaChislo():null):(r==='drugoj'&&i===IZM?BEZ.stop:t));
+function postroitModel(r){
+ mRezhim=r;clearInterval(mTaimer);
+ document.querySelectorAll('[data-r]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r===r));
+ $('taktM').textContent='';
+ const need=needFor(r);let i=0;
+ $('doma').innerHTML=DOMA.map(d=>{
+  let h=`<div class="dom" style="grid-template-columns:repeat(${d.cols},auto)">`;
+  for(let k=0;k<d.cols*d.rows;k++,i++){
+   const c=i===YA?(r==='s'?' ya':' ya net'):(r==='drugoj'&&i===IZM?' izm':'');
+   h+=`<span class="ok${c}" role="img" aria-label="${i===YA?'Your window':'Neighbour who waits for '+need[i]}">${need[i]===null?'–':need[i]}</span>`;
+  }
+  return h+'</div>';
+ }).join('');
+}
+function igratModel(r){
+ postroitModel(r);
+ const need=needFor(r),ok=$('doma').querySelectorAll('.ok'),on=new Set();let m=0;
+ mTaimer=setInterval(()=>{
+  ok.forEach(e=>e.classList.remove('zhdet'));
+  const kand=need.map((t,i)=>[t,i]).filter(([t,i])=>t!==null&&!on.has(i)&&t<=m).sort((a,b)=>a[0]-b[0]||(a[1]===YA)-(b[1]===YA));
+  if(!kand.length){
+   clearInterval(mTaimer);
+   if(need.some((t,i)=>t!==null&&!on.has(i))){
+    need.forEach((t,i)=>{if(t===BEZ.next&&!on.has(i))ok[i].classList.add('zhdet')});
+    $('taktM').textContent=`Lit: ${m}. The next neighbour waits for ${BEZ.next}. Nobody moves.`;
+   }else $('taktM').textContent=r==='drugoj'?`Lit: ${m}. Every window but yours.`:`Lit: ${m}. The whole street.`;
+   return;
+  }
+  const i=kand[0][1];on.add(i);m++;ok[i].classList.add('gorit');
+  $('taktM').textContent=`Lit: ${m}`;
+ },REDUCE?120:320);
+}
+$('rezhim').querySelectorAll('button').forEach(b=>b.onclick=()=>{mPokazan=true;igratModel(b.dataset.r)});
+document.querySelector('.razbor [data-r=drugoj]').onclick=()=>{mPokazan=true;$('doma').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'});igratModel('drugoj')};
+new IntersectionObserver(z=>{if(z[0].isIntersecting&&sost==='konec'&&!mPokazan){mPokazan=true;igratModel(mRezhim)}},{threshold:.6}).observe($('doma'));
+
+/* Granovetter’s crowd: 100 people, numbers 0 to 99; in the second crowd the 1 becomes a 2 */
+let bTaimer=null;
+function tolpa(v){
+ const need=[...Array(100).keys()];if(v==='b')need[1]=2;
+ $('tolpa').innerHTML=need.map((x,i)=>`<i${v==='b'&&i===1?' class="izm"':''}>${x}</i>`).join('');
+ return need;
+}
+function bunt(v){
+ clearInterval(bTaimer);
+ $('bunt').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===v));
+ const need=tolpa(v),kl=$('tolpa').children,on=new Set();let m=0;
+ bTaimer=setInterval(()=>{
+  const novye=need.map((x,i)=>i).filter(i=>!on.has(i)&&need[i]<=m);
+  if(!novye.length){
+   clearInterval(bTaimer);
+   $('taktB').textContent=m===100?'Joined: 100 of 100.':`Joined: ${m} of 100. Nobody waits for exactly ${m}.`;
+   return;
+  }
+  novye.forEach(i=>{on.add(i);kl[i].classList.add('on')});m+=novye.length;
+  $('taktB').textContent=`Joined: ${m}`;
+ },REDUCE?20:45);
+}
+$('bunt').querySelectorAll('button').forEach(b=>b.onclick=()=>bunt(b.dataset.b));
+tolpa('a');
+
+$('zanovo').onclick=()=>{snachala();tolpa('a');$('taktB').textContent='';scrollTo({top:0,behavior:REDUCE?'auto':'smooth'})};
+snachala();
+</script>
+</body></html>
