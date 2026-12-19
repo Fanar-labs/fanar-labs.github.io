@@ -45,7 +45,7 @@ function kadrKarty(dt){const u=VYS(),sn=kameraK(u);POPAL=[];SVET=[];ZEM=[];X.set
  strokaF();shtora(dt)}
 function podpisF(f){const r=f.put.r;return `AI agent · ${NAR.dannye?kogda(r.t):kogda(r.t).toLowerCase()} · ${UZ[r.a].imya} → ${UZ[r.b].imya}`}
 function strokaF(){const s=$('stroka');if(!s)return;const f=FON[0];if(!f||!f.put)return;if(s.r!=f.put.r){s.r=f.put.r;s.querySelector('span').textContent=podpisF(f);s.querySelector('button').onclick=()=>zaFonaryom(f)}}
-function zaFonaryom(f){naKartu(false);K.x=f.x-2;K.z=f.z;ZA=f;ZA.smena=null;zvukNado()}
+function zaFonaryom(f){naKartu(false);uhod();PUT=null;K.x=f.x-2;K.z=f.z;ZA=f;ZA.smena=null;zvukNado()}
 const podK=(x,y)=>{const q=POPAL.filter(o=>!o.okno&&x>=o.x0&&x<=o.x1&&y>=o.y0&&y<=o.y1).sort((a,b)=>a.g-b.g);if(q[0])return q[0].f||q[0].u;for(const n of KRT.nad)if(Math.abs(x-n.x-KRT.px)<n.w/2+6&&y>n.y-n.r-4&&y<n.y+7)return n.u;let b=null,bl=W<700?34:44;for(const o of POPAL)if(o.u){const l=Math.hypot(x-(o.x0+o.x1)/2,y-(o.y0+o.y1)/2);if(l-(o.x1-o.x0)/2<bl){bl=l-(o.x1-o.x0)/2;b=o.u}}return b};
 function vesti(x,y){const o=podK(x,y);navel=o;KRT.nav=o&&o.vid!='fon'?o:null;H.className=o?'ruka':''}
 H.onpointerleave=()=>{if(KRT.on)KRT.nav=navel=null};

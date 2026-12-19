@@ -20,14 +20,14 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:gra
 #ukaz::before{content:"";position:absolute;left:20px;top:-9px;bottom:-58px;width:8px;background:#6B4526;border:2px solid var(--ink);border-radius:2px;z-index:-1}
 #ukaz button{background:#C9965A;border:2px solid var(--ink);padding:5px 12px 6px 9px;font-weight:650;font-size:15px;line-height:1.15;white-space:nowrap;box-shadow:inset 0 5px 0 -1px rgba(255,255,255,.62)}
 #ukaz button:hover{background:#E2AE6C}#ukaz i{font-style:normal;display:inline-block;width:18px;margin-right:6px;text-align:center;font-weight:700}
-#dom{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--paper);border:2.5px solid var(--ink);padding:13px 18px 14px;display:flex;align-items:center;gap:22px;max-width:calc(100% - 28px)}
-#dom h2{margin:0;font-size:20px;line-height:1.15}#dom p{margin:3px 0 0;color:#5d564d;max-width:46ch}
+#dom,#fonar{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--paper);border:2.5px solid var(--ink);padding:13px 18px 14px;display:flex;align-items:center;gap:22px;max-width:calc(100% - 28px)}
+#fonar p{margin:0;max-width:34ch}.razg #fonar,#mir:has(#listok:not([hidden])) #fonar{display:none!important}#dom h2{margin:0;font-size:20px;line-height:1.15}#dom p{margin:3px 0 0;color:#5d564d;max-width:46ch}
 .vojti{background:var(--ink);color:#fff;font-weight:650;padding:11px 17px;text-decoration:none;white-space:nowrap;flex:none}.vojti:hover{background:#D93A00}.vojti.karta{background:none;color:var(--ink);border:2px solid var(--ink)}
 #listok{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-.6deg);width:min(430px,90%);background:#FBF1D2;border:1px solid #b9a66e;box-shadow:0 14px 40px rgba(5,8,20,.5);padding:24px 26px 20px;font:400 19px/1.4 var(--slovo)}
 #listok time{display:block;font:600 12.5px/1.3 -apple-system,Arial,sans-serif;color:#7a6b41;margin-bottom:8px}#listok p{margin:0 0 14px;overflow-wrap:anywhere}#listok nav{display:flex;gap:22px;font:600 15px/1.3 -apple-system,Arial,sans-serif}#listok nav>*{text-decoration:underline;text-underline-offset:4px;color:var(--ink)}
 #zal{position:absolute;left:14px;top:14px;background:rgba(24,14,8,.82);color:#F6E9CF;padding:11px 15px 12px;max-width:min(470px,calc(100% - 28px))}#zal b{display:block;font-size:18px;line-height:1.2}#zal span{font-size:13.5px;line-height:1.35;color:#D9C5A2}#zal nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-weight:600}#zal nav>*{color:inherit;text-decoration:underline;text-decoration-color:#B98B55;text-underline-offset:4px}#zal nav>:hover{color:#FFC96B}#zal nav>[disabled]{opacity:.35;cursor:default}
 #zal-put{height:4px;background:#4d3626;margin-top:10px}#zal-gde{display:block;height:100%;width:0;background:#F2B84B}
-#kn-ryad{position:absolute;right:14px;top:14px;display:flex;gap:10px}#mir:has(#zal:not([hidden])) #kn-spros{display:none}
+#kn-ryad{position:absolute;right:14px;top:14px;display:flex;gap:10px}
 #razg{z-index:5;position:absolute;left:50%;bottom:22px;transform:translateX(-50%);width:min(560px,calc(100% - 28px));max-height:calc(100% - 150px);overflow:auto;background:var(--paper);border:2.5px solid var(--ink);padding:16px 20px 14px;cursor:default;user-select:text;-webkit-user-select:text}.razg #dom,.razg #ukaz{display:none!important}
 #razg .rech{font:400 21px/1.32 var(--slovo);margin:0 0 12px;text-wrap:pretty}#razg form{display:flex;gap:8px}#razg input{flex:1;min-width:0;font:inherit;font-size:16px;padding:10px 12px;border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:0}.hod{display:flex;gap:20px;align-items:center;margin-top:14px;font-weight:600}.hod button:not(.vojti),#razg-zakr{text-decoration:underline;text-underline-offset:4px}#razg-zakr{margin-top:12px;color:#5d564d;font-size:14px}
 .mesta{margin:14px 0 0;padding:0 0 0 22px}.mesta li{margin:0 0 9px;padding-left:2px}.mesta button{display:block}.kuda{font-weight:700;font-size:16px}.vesh{font-size:14.5px;line-height:1.35;margin-top:3px;color:#3c362f}.mesta button:hover{color:#C23A0C;text-decoration:underline;text-underline-offset:3px}
@@ -36,7 +36,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:gra
 #znaki{position:absolute;right:14px;top:14px;max-width:min(430px,calc(100% - 28px));background:var(--paper);border:2.5px solid var(--ink);padding:16px 20px 12px;max-height:calc(100% - 28px);overflow:auto;cursor:default}
 #znaki h2{margin:0 0 8px;font-size:17px}#znaki dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}#znaki dt{font-weight:650}#znaki dd{margin:0}#znaki button{margin-top:12px;text-decoration:underline;text-underline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:700px){#mir:has(#zal:not([hidden])) #kn-karta{display:none}#zal{padding:8px 11px 9px}#zal span{display:none}#zal nav{font-size:13.5px;gap:4px 14px;margin-top:5px}#dom{left:10px;right:10px;bottom:10px;transform:none;max-width:none;gap:12px;justify-content:space-between;padding:11px 12px}#dom p{font-size:13.5px}#ukaz button{font-size:13.5px;padding:4px 9px 5px 6px}#znaki dl{grid-template-columns:1fr;gap:1px}#znaki dd{margin-bottom:7px}}
+@media(max-width:700px){#mir:has(#zal:not([hidden])) #kn-karta{display:none}#zal{padding:8px 11px 9px}#zal span{display:none}#zal nav{font-size:13.5px;gap:4px 14px;margin-top:5px}#dom,#fonar{left:10px;right:10px;bottom:10px;transform:none;max-width:none;gap:12px;justify-content:space-between;padding:11px 12px}#dom p{font-size:13.5px}#ukaz button{font-size:13.5px;padding:4px 9px 5px 6px}#znaki dl{grid-template-columns:1fr;gap:1px}#znaki dd{margin-bottom:7px}}
 
 .polosa{background:#FFFDF6;border-bottom:2px solid var(--ink);font-size:14px;display:flex;flex-wrap:wrap;gap:2px 22px;align-items:baseline}.polosa a,.polosa button{color:var(--ink);text-underline-offset:3px}.polosa h1{font-size:14px;margin:0;font-weight:700}
 #rezhim{position:absolute;right:16px;top:16px;z-index:3;display:flex;border:2.5px solid var(--ink);background:var(--paper)}#rezhim button{padding:8px 18px 9px;font-weight:700;font-size:17px}#rezhim button[aria-pressed=true]{background:var(--ink);color:#fff}#rezhim button[aria-pressed=false]:hover{background:#F2B84B}
@@ -52,6 +52,9 @@ html.ramka body{background:#F2F1EC}html.ramka .polosa{position:absolute;z-index:
  <div id="rezhim" role="group" aria-label="Map or walk"><button data-rezhim="karta" aria-pressed="false">Map</button><button data-rezhim="doroga" aria-pressed="true">Walk</button></div>
  <p id="stroka"><i aria-hidden="true"></i><span></span><button>Follow it</button></p>
  <section id="dom" hidden aria-live="polite"><div><h2></h2><p></p></div><button id="pro" hidden>About it</button><a class="vojti" href="#"></a></section>
+ <section id="fonar" hidden><p></p><button class="vojti">Ask</button></section>
+ <section id="razg" hidden role="dialog" aria-label="Talk with the lantern"><p class="rech" aria-live="polite"></p><form><input id="razg-q" autocomplete="off" aria-label="What are you looking for" placeholder="musicians, threshold, speech therapy…"><button class="vojti">Ask</button></form><div id="razg-ost"></div><button id="razg-zakr">That is all, thank you</button></section>
+ <section id="chit" hidden role="dialog" aria-label="Reading"><header><div><h2 id="chit-zag"></h2><span id="chit-put"></span></div><button id="chit-zakr">Close</button></header><div id="chit-telo" tabindex="0"></div></section>
  <section id="zal" hidden aria-label="Inside the house"><div><b id="zal-imya"></b><span id="zal-skolko"></span></div>
   <nav><button id="zal-naz">← newer</button><button id="zal-dal">deeper →</button><button id="zal-nach">to the earliest</button><a id="zal-spisok" href="#">all works</a><button id="zal-vyh">go out</button></nav><div id="zal-put" aria-hidden="true"><i id="zal-gde"></i></div></section>
  <section id="listok" hidden role="dialog" aria-label="A decision by the road"></section>
@@ -61,7 +64,7 @@ html.ramka body{background:#F2F1EC}html.ramka .polosa{position:absolute;z-index:
   <dt>Trees</dt><dd>files left alone for 45 days or more. One tree is ten files.</dd>
   <dt>Road</dt><dd>one piece of work touched both projects. The more often, the wider the road. Snow covers the roads nobody has used for a while.</dd>
   <dt>Sheet by a road</dt><dd>a decision from the house it stands next to.</dd>
-  <dt>Lantern</dt><dd>the AI agent. It repeats the last real trip along each road. By night you see its light, by day its fresh footprints. Click a lantern to follow it.</dd>
+  <dt>Lantern</dt><dd>the AI agent. It repeats the last real trip along each road. By night you see its light, by day its fresh footprints. Click a lantern to follow it. Catch up with it and you can ask where something is: it stops, remembers and leads you there. It knows only what is published on this site and makes nothing up.</dd>
   <dt>Inside a house</dt><dd>the works I have published. The newest hang by the door. On a computer, walk up to a picture and the work itself opens in the frame.</dd>
   <dt>Workshop</dt><dd>things in work from all the houses, 37 of them already on this site. No road leads to it: the records show no trips there.</dd>
   <dt>Music</dt><dd>the Musicians play in their house. Come closer to hear them. Inside, a lamp lights up with each musician's notes. When one picks up another's phrase, a light flies between the lamps and leaves a thread.</dd>
@@ -74,6 +77,6 @@ const DOROGI={IMYA:{},VHOD:{"fib": "../fib/", "noise": "../noise/", "exportgpt":
 window.NARUZHU={dannye:'data.json',soder:async u=>{NARUZHU.d??=await fetch('data.json').then(r=>r.json());const d=NARUZHU.d,V=(d.v[u.id]||[]).map(a=>({vid:'v',...a})),p=Math.min(...V.map(a=>a.d)),S=(d.s[u.id]||[]).filter(a=>a.d>p-432000).map(a=>({vid:'s',o:'',...a}));return{V,S,pust:!V.length}}};
 </script>
 <script>if(parent!=window&&/[?&](map|frame)\b/.test(location.search)){document.documentElement.classList.add('ramka');document.getElementById('pro').onclick=()=>parent.postMessage({sad:1,pro:KRT.vyb||(TUT||'').split('/')[0]},location.origin)}</script>
-<script src="shed.js"></script><script src="walk.js"></script><script src="inside.js"></script><script src="round.js"></script><script src="map.js"></script>
+<script src="shed.js"></script><script src="walk.js"></script><script src="inside.js"></script><script src="round.js"></script><script src="map.js"></script><script src="resident.js"></script>
 <script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
