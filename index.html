@@ -338,8 +338,81 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 </style>
 <style>
 .us{margin:6px 0 14px;border:1.5px solid #14110E;background:#F7F4EE}.us>svg{display:block;width:100%;height:auto;padding:14px 14px 10px}.us .us-uz{display:none}
-.us-problems{margin:8px 0 22px}.us-problems .nit-vvod{margin:8px 0 12px;line-height:1.5;max-width:72ch}.nit-thread{display:block;width:min(100%,720px);height:auto;margin:4px 0 12px;overflow:visible}.nit-thread text{font:600 12px/1 ui-monospace,monospace;letter-spacing:.08em;fill:#6B635A}.nit-thread path{fill:none;stroke:#D93A00;stroke-width:3;stroke-linecap:round}.nit-thread .gap{stroke-dasharray:5 7;opacity:.65}.nit-thread circle{fill:#D93A00}.us-problems .nit-list-heading{margin:6px 0 0;font-size:16px;line-height:1.35}.nit-list details{border-top:1px solid #D9D0BF}.nit-list details:last-child{border-bottom:1px solid #D9D0BF}.nit-list summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 4px;font-size:17px;font-weight:600;line-height:1.35;cursor:pointer;list-style:none}.nit-list summary::-webkit-details-marker{display:none}.nit-list summary::after{content:"›";font-size:25px;font-weight:400;color:#B93000;transition:transform .15s ease}.nit-list details[open] summary::after{transform:rotate(90deg)}.nit-list summary:hover{color:#B93000}.nit-list summary:focus-visible{outline:3px solid #D93A00;outline-offset:2px}.nit-list details p{margin:0;padding:0 30px 12px 4px;line-height:1.5;max-width:72ch}.us-blok .nit-otvet{margin:12px 0;padding:12px 14px;border-left:4px solid #D93A00;background:#fff;line-height:1.5}.us-blok .nit-example{margin-top:9px;border-top:1px solid #D9D0BF}.us-blok .nit-example summary{display:flex;align-items:center;gap:8px;padding:8px 2px 2px;font-weight:600;cursor:pointer;list-style:none}.us-blok .nit-example summary::-webkit-details-marker{display:none}.us-blok .nit-example summary::before{content:"›";color:#B93000;font-size:21px;transition:transform .15s ease}.us-blok .nit-example[open] summary::before{transform:rotate(90deg)}.us-blok .nit-example p{margin:4px 0 0}.us-blok .nit-disclaimer{margin:5px 0 0;color:#6B635A;font-size:12px;line-height:1.4}
-.us-principles{margin:20px 0 24px;padding:14px 16px;background:#F7F4EE;border-left:4px solid #D93A00}.us-principles p{margin:7px 0;line-height:1.5;max-width:72ch}.us-principles ul{margin:10px 0;padding-left:22px}.us-principles li{margin:7px 0;line-height:1.45;max-width:72ch}
+.us-problems{margin:8px 0 22px;max-width:64ch}
+.journal-page {
+  position:relative;
+  margin:16px 2px 28px 0;
+  padding:clamp(20px,4vw,38px) clamp(18px,4vw,42px) clamp(22px,4vw,36px) clamp(28px,5vw,54px);
+  color:#302f29;
+  background:linear-gradient(90deg,#e9e2ce 0,#f9f5e8 11px,#fffcf2 22px);
+  border:1px solid #d7cfba;
+  border-radius:3px 9px 9px 3px;
+  box-shadow:1px 2px 0 #eee9d9,2px 3px 0 #cec6af;
+  font:clamp(1.05rem,2vw,1.23rem)/1.55 Georgia,serif;
+}
+.journal-page::before {
+  content:"";
+  position:absolute;
+  top:-1px;
+  right:clamp(18px,4vw,40px);
+  width:13px;
+  height:25px;
+  background:#556448;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);
+}
+.us-problems .journal-byline {
+  margin:0 0 14px;
+  color:#555747;
+  font:italic 1rem/1.35 Georgia,serif;
+}
+.us-problems .journal-page h2 {
+  margin:0 0 14px;
+  font:600 clamp(1.45rem,3.6vw,2.15rem)/1.13 Georgia,serif;
+  letter-spacing:-.025em;
+  scroll-margin-top:5rem;
+}
+.us-problems .journal-page p:last-child {margin:12px 0 0}
+@font-face{font-family:GardenNotebook;src:url("f/funclass-games/site/fonts/playpen-sans-normal-latin-427b30.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+.us-problems .journal-page{
+  --notebook:GardenNotebook,"Bradley Hand","Segoe Print",cursive;
+  background:repeating-linear-gradient(180deg,transparent 0 27px,#73685820 27px 28px) 0 5px/100% 28px,
+             linear-gradient(90deg,#e9e2ce 0,#faf6e9 12px,#fffcf2 25px);
+}
+.us-problems .journal-page::before{display:none}
+.us-problems .journal-byline{font:500 .96rem/1.4 var(--notebook);color:#4b5944}
+.us-problems .journal-page h2{font:650 clamp(1.48rem,3.4vw,2.08rem)/1.22 var(--notebook);letter-spacing:-.03em}
+.journal-page .journal-sketch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;list-style:none;padding:0;margin:22px 0 8px;font:500 clamp(.94rem,2vw,1.14rem)/1.35 var(--notebook)}
+.journal-sketch li{display:flex;align-items:center;gap:3px}
+.journal-sketch li span{display:inline-block;padding:4px 7px}
+.journal-sketch li:first-child span{border:1.5px solid #48583e;border-radius:5px 2px 4px 3px;rotate:-2deg}
+.journal-sketch svg,.journal-turn svg{width:clamp(25px,7vw,48px);height:24px;flex:none;fill:none;stroke:#48583e;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.us-problems .journal-page .journal-turn{display:flex;align-items:flex-start;gap:5px;margin:8px 0 0 6px;color:#354830;font:500 clamp(1rem,2.1vw,1.19rem)/1.45 var(--notebook)}
+.journal-turn strong{font-weight:650;text-decoration:underline;text-decoration-style:wavy;text-decoration-thickness:1px;text-underline-offset:5px}
+.us-problems h3{margin:24px 0 4px;font-size:1.05em}
+.nit-list details{border-top:1px solid #D9D0BF}
+.nit-list details:last-child{border-bottom:1px solid #D9D0BF}
+.nit-list summary{padding:10px 4px;font-weight:600;cursor:pointer;list-style:disclosure-closed inside}
+.nit-list details[open]>summary{list-style-type:disclosure-open}
+.nit-list summary:focus-visible{outline:2px solid currentColor}
+.nit-list details p{padding:0 4px 10px 24px;margin:0}
+.us-problems .nit-otvet{margin:18px 0 0;line-height:1.5}
+.us-principles {margin:32px 0;max-width:76ch}
+.garden-signs {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 18px;margin:0}
+.garden-signs dt,.garden-signs dd {padding:12px 0;margin:0}
+.garden-signs dt {display:flex;align-items:center;gap:14px;font-weight:650}
+.garden-signs dd {line-height:1.45}
+.garden-signs svg {width:80px;height:44px;flex:none;fill:#faf6eb;stroke:#494b41;stroke-width:2;stroke-linejoin:round}
+.garden-signs svg path {fill:none}
+.garden-signs svg .house {fill:#e9dfc8}
+.garden-signs .lit {fill:#efc65c}
+.garden-signs .road {stroke:#b4ab93}
+.garden-signs .steps {stroke:#675b44;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 8}
+@media(max-width:600px){
+ .garden-signs {grid-template-columns:1fr}
+ .garden-signs dt {padding:10px 0 0}
+ .garden-signs dd {padding:3px 0 12px 68px}
+ .garden-signs svg {width:54px;height:34px}
+}
 .us text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#14110E}
 .us .us-t{font-size:17px;font-weight:650}.us .us-s{font-size:15px;fill:#4e483f}.us .us-b{font-size:15px;font-weight:600}.us .us-r{font-size:16px;font-weight:650;fill:#B93000}
 .us-me{fill:#fff;stroke:#14110E;stroke-width:2}.us-a{fill:#FFE9A8;stroke:#14110E;stroke-width:2}.us-k{fill:none;stroke:#14110E;stroke-width:1.5;stroke-dasharray:6 5}
@@ -426,28 +499,38 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
   </figure>
 <section class="gid" style="grid-column:1/-1" aria-labelledby="gid-kak">
 <p class="aktual" id="aktual" aria-live="polite"></p>
-<div class="us-blok"><section class="us-problems" aria-labelledby="nit-raboty"><h2 id="nit-raboty">What gets hard when we work with AI?</h2>
-<p class="nit-vvod">AI work can split across chats and projects. One chat holds a decision, a note holds an idea, and a project board holds the next step. Later, it is hard to see how they fit and continue.</p>
-<svg class="nit-thread" viewBox="0 0 720 76" role="img" aria-label="A broken red thread between a chat, an idea and a project"><text x="8" y="17">CHAT</text><text x="299" y="17">IDEA</text><text x="610" y="17">PROJECT</text><path d="M14 48H205M263 48H421M478 48H704"/><circle cx="14" cy="48" r="5"/><circle cx="704" cy="48" r="5"/><path class="gap" d="M205 48q29-27 58 0m158 0q28 27 57 0"/></svg>
-<h3 class="nit-list-heading">Where the thread gets lost</h3>
-<div class="nit-list">
-<details><summary>Continue work across chats</summary><p>Each AI chat keeps its own history. When we switch, we may need to explain again what we decided and what comes next.</p></details>
-<details><summary>Notice what needs attention</summary><p>A task can stay in an old chat or note, where you will not see it when you plan today's work.</p></details>
-<details><summary>Find a forgotten idea</summary><p>Ideas can slip from mind before we write them down. Then there is nothing to search for.</p></details>
-<details><summary>See how work connects</summary><p>A tool, idea or decision may grow from work elsewhere. Without the links, it is hard to see the whole picture.</p></details>
-<details><summary>Keep the reason with the work</summary><p>When a decision is saved away from the project it changed, we may come back later and not know why it was made.</p></details>
-<details><summary>Understand what is happening as a whole</summary><p>As work grows, it gets harder to see what is happening, how its parts connect and where to go next. Records alone are not enough. I need to see and explore my working world to understand it and act.</p></details>
+<div class="us-blok"><section class="us-problems" aria-labelledby="nit-raboty">
+<header class="journal-page">
+<p class="journal-byline">Igor’s notebook</p>
+<h2 id="nit-raboty">Which chat did we decide that in?</h2>
+<ol class="journal-sketch" aria-label="What happens when I switch chats">
+<li><span>New AI chat</span></li>
+<li><svg viewBox="0 0 52 24" aria-hidden="true"><path d="M2 15Q20 4 46 13m-9-8 10 8-10 6"/></svg><span>Explain the project again</span></li>
+</ol>
+<p class="journal-turn"><svg viewBox="0 0 38 29" aria-hidden="true"><path d="M3 2Q4 24 33 20m-8-7 9 7-10 7"/></svg><span>Wait. We already picked <strong>the next step.</strong></span></p>
+</header>
+<h3 id="nit-goals">I want to&hellip;</h3>
+<div class="nit-list" role="group" aria-labelledby="nit-goals">
+<details><summary>Continue work across chats</summary><p>What did we agree to try next? I want to start there when I switch chats.</p></details>
+<details><summary>See what still needs doing</summary><p>I said I'd test the game on my phone. A week later, how would I remember that I still owe it a test?</p></details>
+<details><summary>Find a forgotten idea</summary><p>I remember suggesting a different ending for the game. I can't remember the words I'd need to search for.</p></details>
+<details><summary>See how work connects</summary><p>I recognise a tool in two projects. Which one did we build it for first?</p></details>
+<details><summary>Remember why we made a change</summary><p>I can see the new version. What happened when we tried the old one?</p></details>
+<details><summary>Understand what is happening as a whole</summary><p>I know what I did today. When I look across my projects, which ones have moved forward? Which have I let sit?</p></details>
 </div>
-<div class="nit-otvet"><strong>The Garden's answer:</strong> The Garden reconnects the work. It links each idea and decision to its project, keeps the reason beside the next step, and shows how the parts fit. When you return in another chat, you can find the thread and continue.
-<details class="nit-example"><summary>See how the thread reconnects</summary><p>A chat ends. The decision and next step stay linked to the project. In a later chat, the author or an AI agent can find them and continue.</p></details></div>
-<p class="nit-disclaimer">This page shows selected parts of the working Garden.</p></section>
+<p class="nit-otvet">In the Garden, I can open a project and see where I left off. The next chat can read the same note and pick up the thread. If I’ve forgotten an idea, I can start with the project I remember and follow its links.</p>
+</section>
 <section class="us-principles" aria-labelledby="ustrojstvo-sada"><h2 id="ustrojstvo-sada">An inhabited Garden</h2>
-<p>The Garden makes work visible as a place I can explore.</p>
-<ul><li><strong>Graph.</strong> Shows which projects and things are linked through the work.</li>
-<li><strong>Map.</strong> Gives a view of the whole and helps me find my way.</li>
-<li><strong>Diegetics.</strong> Connects each sign to something that really happened in the work.</li>
-<li><strong>Walk.</strong> Lets me notice work I was not looking for.</li></ul>
-<p>The interface shows what is happening and lets me work with the Garden in one place.</p></section>
+<dl class="garden-signs">
+<dt><svg viewBox="0 0 112 56" aria-hidden="true"><path d="M22 36L88 16"/><circle cx="22" cy="36" r="7"/><circle cx="88" cy="16" r="7"/></svg>Graph</dt>
+<dd>FunClass and Noise Meter share a line because work moved between the two projects.</dd>
+<dt><svg viewBox="0 0 112 56" aria-hidden="true"><path d="M22 36L88 16"/><path class="house" d="M10 34l12-10 12 10v14H10z M76 14l12-10 12 10v14H76z"/></svg>Map</dt>
+<dd>From above, the same two projects are houses. The line between them becomes a road.</dd>
+<dt><svg viewBox="0 0 112 56" aria-hidden="true"><path class="house" d="M30 25L56 5l26 20v25H30z"/><rect class="lit" x="39" y="28" width="12" height="12"/><rect x="61" y="28" width="12" height="12"/></svg>Diegetics</dt>
+<dd>A window lights up when work in the house changes. You can see what happened just by looking at the house.</dd>
+<dt><svg viewBox="0 0 112 56" aria-hidden="true"><path class="road" d="M10 53q56-6 70-33 M39 55q38-14 47-33"/><path class="house" d="M74 16l12-10 12 10v14H74z"/><rect class="lit" x="80" y="18" width="5" height="6"/><path class="steps" d="M24 51Q66 43 81 31"/></svg>Walk</dt>
+<dd>Follow that road on foot. A light in the next house can catch your eye, even if you came to see something else.</dd>
+</dl></section>
 <h2 id="kak-sad">How the garden works</h2>
 <p class="vvod">I tell an AI agent what I want. It works in sessions and changes files in my projects. I review the result and say what needs to change. Notes and decisions stay in shared files for the next session to read.</p>
 <figure class="us"><svg class="us-sh" viewBox="0 58 1000 534" role="img" aria-label="I give my words to an AI agent and get an answer. The agent works in sessions; the same agent can work in several. From a session it changes things in a house. A house is a project. First come its artifacts: pages, games, pictures, videos. Beside them lie its history, from today back, and its notes and data. Paths join houses when work went from one to another. Sessions write to shared memory and read from it."><defs><marker id="us-wk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#14110E"/></marker><marker id="us-wr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#D93A00"/></marker></defs><circle class="us-me" cx="78" cy="212" r="38"/><text x="78" y="218" class="us-t" text-anchor="middle">me</text><rect class="us-k" x="206" y="96" width="180" height="150"/><circle class="us-a" cx="296" cy="176" r="40"/><text x="296" y="181" class="us-t" text-anchor="middle">AI agent</text><text x="296" y="120" class="us-s" text-anchor="middle">work session</text><rect class="us-k" x="206" y="292" width="180" height="150"/><circle class="us-a" cx="296" cy="372" r="40"/><text x="296" y="377" class="us-t" text-anchor="middle">AI agent</text><text x="296" y="434" class="us-s" text-anchor="middle">another session</text><path class="us-l" d="M296 220V330" marker-start="url(#us-wk)" marker-end="url(#us-wk)"/><text x="308" y="274" class="us-b" text-anchor="start">same agent</text><path class="us-l" d="M118 198 200 178" marker-end="url(#us-wk)"/><path class="us-l" d="M200 204 121 223" marker-end="url(#us-wk)"/><text x="126" y="166" class="us-b" text-anchor="start">my words</text><text x="140" y="244" class="us-b" text-anchor="start">answer</text><path class="us-p" d="M734 270Q820 200 866 168" style="stroke-width:3"/><path class="us-p" d="M734 320H862" style="stroke-width:7"/><path class="us-p" d="M734 372Q820 420 866 446" style="stroke-width:2"/><path class="us-d" d="M868 152 900 126 932 152h-7v34h-50v-34Z"/><path class="us-d" d="M892 186v-18h16v18"/><path class="us-d" d="M868 306 900 280 932 306h-7v34h-50v-34Z"/><path class="us-d" d="M892 340v-18h16v18"/><path class="us-d" d="M868 446 900 420 932 446h-7v34h-50v-34Z"/><path class="us-d" d="M892 480v-18h16v18"/><text x="900" y="362" class="us-s" text-anchor="middle">other houses</text><text x="812" y="252" class="us-r" text-anchor="start">path</text><path class="us-d" d="M466 190 600 72 734 190Z"/><path class="us-d" d="M482 190H718V474H482Z"/><text x="600" y="166" class="us-t" text-anchor="middle">house = project</text><rect class="us-art" x="499" y="204" width="62" height="62" rx="2"/><g class="us-i" transform="translate(499 204) scale(1.033)"><path d="M16 16H44M16 26H44M16 36H36"/></g><rect class="us-art" x="569" y="204" width="62" height="62" rx="2"/><g class="us-i" transform="translate(569 204) scale(1.033)"><path d="M20 22V38M12 30H28"/><circle cx="42" cy="26" r="4"/><circle cx="46" cy="38" r="4"/></g><rect class="us-art" x="639" y="204" width="62" height="62" rx="2"/><g class="us-i" transform="translate(639 204) scale(1.033)"><path d="M10 44 24 26 34 38 40 31 50 44"/><circle cx="42" cy="18" r="5"/></g><rect class="us-art" x="499" y="274" width="62" height="62" rx="2"/><g class="us-i" transform="translate(499 274) scale(1.033)"><path d="M14 14H27V27H14ZM33 14H46V27H33ZM14 33H27V46H14ZM33 33H46V46H33Z"/></g><rect class="us-art" x="569" y="274" width="62" height="62" rx="2"/><g class="us-i" transform="translate(569 274) scale(1.033)"><path d="M23 18V42L43 30Z"/></g><rect class="us-art" x="639" y="274" width="62" height="62" rx="2"/><g class="us-i" transform="translate(639 274) scale(1.033)"><path d="M18 42 30 20 43 38Z"/><circle cx="30" cy="19" r="5"/><circle cx="17" cy="42" r="5"/><circle cx="43" cy="39" r="5"/></g><text x="600" y="360" class="us-b" text-anchor="middle">artifacts: you can see them</text><path class="us-v" d="M501 382Q515 375 527 382Q539 375 553 382V412Q539 405 527 412Q515 405 501 412Z"/><path class="us-v" d="M527 382V412"/><text x="568" y="393" class="us-b" text-anchor="start">history</text><text x="568" y="411" class="us-s" text-anchor="start">from today back</text><rect class="us-v" x="502" y="430" width="13" height="18"/><rect class="us-v" x="520" y="430" width="13" height="18"/><rect class="us-v" x="538" y="430" width="13" height="18"/><text x="568" y="445" class="us-s" text-anchor="start">notes and data</text><path class="us-l" d="M392 158Q440 176 474 232" marker-end="url(#us-wk)"/><text x="398" y="142" class="us-b" text-anchor="start">changes things</text><rect class="us-m" x="20" y="520" width="960" height="66"/><text x="500" y="548" class="us-t" text-anchor="middle">shared memory</text><text x="500" y="571" class="us-s" text-anchor="middle">notes, rules and past decisions in plain files: each session starts by reading them</text><path class="us-l" d="M262 448V514" marker-end="url(#us-wk)"/><path class="us-l" d="M330 514V448" marker-end="url(#us-wk)"/><text x="250" y="486" class="us-b" text-anchor="end">writes down</text><text x="342" y="486" class="us-b" text-anchor="start">remembers</text></svg><svg class="us-uz" viewBox="0 0 360 800" role="img" aria-label="I give my words to an AI agent and get an answer. The agent works in sessions; the same agent can work in several. From a session it changes things in a house. A house is a project. First come its artifacts: pages, games, pictures, videos. Beside them lie its history, from today back, and its notes and data. Paths join houses when work went from one to another. Sessions write to shared memory and read from it."><defs><marker id="us-nk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#14110E"/></marker><marker id="us-nr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#D93A00"/></marker></defs><circle class="us-me" cx="96" cy="40" r="32"/><text x="96" y="46" class="us-t" text-anchor="middle">me</text><path class="us-l" d="M82 74V112" marker-end="url(#us-nk)"/><path class="us-l" d="M110 112V74" marker-end="url(#us-nk)"/><text x="72" y="98" class="us-b" text-anchor="end">my words</text><text x="120" y="98" class="us-b" text-anchor="start">answer</text><rect class="us-k" x="18" y="118" width="146" height="130"/><circle class="us-a" cx="91" cy="176" r="38"/><text x="91" y="181" class="us-t" text-anchor="middle">AI agent</text><text x="91" y="238" class="us-s" text-anchor="middle">work session</text><rect class="us-k" x="196" y="118" width="146" height="130"/><circle class="us-a" cx="269" cy="176" r="38"/><text x="269" y="181" class="us-t" text-anchor="middle">AI agent</text><text x="269" y="238" class="us-s" text-anchor="middle">another session</text><path class="us-l" d="M132 176H228" marker-start="url(#us-nk)" marker-end="url(#us-nk)"/><text x="254" y="106" class="us-b" text-anchor="middle">same agent</text><path class="us-l" d="M160 254V312" marker-end="url(#us-nk)"/><text x="172" y="278" class="us-b" text-anchor="start">changes things</text><path class="us-p" d="M262 470 306 436" style="stroke-width:3"/><path class="us-p" d="M262 540H302" style="stroke-width:7"/><path class="us-d" d="M292 420 324 394 356 420h-7v34h-50v-34Z"/><path class="us-d" d="M316 454v-18h16v18"/><path class="us-d" d="M292 526 324 500 356 526h-7v34h-50v-34Z"/><path class="us-d" d="M316 560v-18h16v18"/><text x="318" y="590" class="us-s" text-anchor="middle">other</text><text x="318" y="608" class="us-s" text-anchor="middle">houses</text><text x="292" y="500" class="us-r" text-anchor="middle">path</text><path class="us-d" d="M48 402 160 318 272 402Z"/><path class="us-d" d="M60 402H260V640H60Z"/><text x="160" y="386" class="us-t" text-anchor="middle">house = project</text><rect class="us-art" x="74" y="412" width="52" height="52" rx="2"/><g class="us-i" transform="translate(74 412) scale(0.867)"><path d="M16 16H44M16 26H44M16 36H36"/></g><rect class="us-art" x="134" y="412" width="52" height="52" rx="2"/><g class="us-i" transform="translate(134 412) scale(0.867)"><path d="M20 22V38M12 30H28"/><circle cx="42" cy="26" r="4"/><circle cx="46" cy="38" r="4"/></g><rect class="us-art" x="194" y="412" width="52" height="52" rx="2"/><g class="us-i" transform="translate(194 412) scale(0.867)"><path d="M10 44 24 26 34 38 40 31 50 44"/><circle cx="42" cy="18" r="5"/></g><rect class="us-art" x="74" y="472" width="52" height="52" rx="2"/><g class="us-i" transform="translate(74 472) scale(0.867)"><path d="M14 14H27V27H14ZM33 14H46V27H33ZM14 33H27V46H14ZM33 33H46V46H33Z"/></g><rect class="us-art" x="134" y="472" width="52" height="52" rx="2"/><g class="us-i" transform="translate(134 472) scale(0.867)"><path d="M23 18V42L43 30Z"/></g><rect class="us-art" x="194" y="472" width="52" height="52" rx="2"/><g class="us-i" transform="translate(194 472) scale(0.867)"><path d="M18 42 30 20 43 38Z"/><circle cx="30" cy="19" r="5"/><circle cx="17" cy="42" r="5"/><circle cx="43" cy="39" r="5"/></g><text x="160" y="544" class="us-b" text-anchor="middle">artifacts you can see</text><path class="us-v" d="M76 562Q90 555 102 562Q114 555 128 562V592Q114 585 102 592Q90 585 76 592Z"/><path class="us-v" d="M102 562V592"/><text x="140" y="572" class="us-b" text-anchor="start">history</text><text x="140" y="589" class="us-s" text-anchor="start">from today back</text><rect class="us-v" x="77" y="606" width="13" height="18"/><rect class="us-v" x="95" y="606" width="13" height="18"/><rect class="us-v" x="113" y="606" width="13" height="18"/><text x="140" y="621" class="us-s" text-anchor="start">notes, data</text><path class="us-l" d="M28 254V702" marker-end="url(#us-nk)"/><path class="us-l" d="M44 702V254" marker-end="url(#us-nk)"/><text x="56" y="680" class="us-b" text-anchor="start">writes down, remembers</text><rect class="us-m" x="8" y="708" width="344" height="84"/><text x="180" y="734" class="us-t" text-anchor="middle">shared memory</text><text x="180" y="756" class="us-s" text-anchor="middle">notes, rules and past decisions:</text><text x="180" y="775" class="us-s" text-anchor="middle">each session starts by reading them</text></svg>
