@@ -457,7 +457,7 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 <style>
 #kn-panel{position:absolute;right:186px;top:16px;z-index:2;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);font:700 17px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;padding:8px 16px 9px;cursor:pointer}#kn-panel:hover{background:#F2B84B}
 #panel-zakr{position:absolute;right:8px;top:8px;z-index:2;width:34px;height:34px;border:0;background:var(--paper);font:600 24px/1 -apple-system,Arial,sans-serif;cursor:pointer}#panel-zakr:hover{color:var(--accent)}
-.k-grid{display:block!important}
+
 @container (max-width:1100px){}
 @container (max-width:720px){}
 </style>
@@ -495,7 +495,6 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
    <section id="fc-window" aria-labelledby="fc-window-title" hidden>
     <header><h2 id="fc-window-title" tabindex="-1">Through the FunClass window</h2><button id="fc-window-close" type="button">Close</button></header>
     <figure><div class="fc-view"><img id="fc-window-image" width="720" height="560" alt="Dandy demonstrates shaking his right arm in Shake It Out."></div><figcaption id="fc-window-caption">Dandy shakes each arm and leg 8 times, then 4, 2 and 1. The class copies him and counts out loud.</figcaption></figure>
-  <aside class="panel" aria-live="polite"><div class="panel-in" id="panel"></div></aside>
     <div class="fc-window-actions"><button id="fc-window-next" type="button">Show left arm</button><a id="fc-window-link" href="https://funclass.games/brain-breaks/?b=shake-it-out">Open Shake It Out →</a></div>
    </section>
    <button class="kak"  id="kak" aria-expanded="false" aria-controls="ustr">? How to read</button>
@@ -507,7 +506,8 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
    </div>
    <figcaption id="kl"><span><i class="kl-tolsh"></i>Thicker line: more often</span><span><i class="kl-tsvet"></i>Redder: more recent</span><span><i class="kl-dom"></i>House: project · size shows activity</span><span><i class="kl-les"></i><b class="grove-hint">Trees: older work</b></span></figcaption>
   </figure>
-<section class="gid" style="grid-column:1/-1" aria-labelledby="gid-kak">
+<aside class="panel" aria-live="polite"><div class="panel-in" id="panel"></div></aside>
+  <section class="gid" style="grid-column:1/-1" aria-labelledby="gid-kak">
 <p class="aktual" id="aktual" aria-live="polite"></p>
 <div class="us-blok"><div class="thread-journey" aria-label="Follow the thread">
 <section class="thread-stop thread-break" aria-labelledby="nit-raboty">
