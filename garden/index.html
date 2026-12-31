@@ -453,7 +453,7 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 <div class="put-stop put-before"><div class="put-rail" aria-hidden="true"></div><div class="put-copy"><p>I work on a game or a tool. I try different versions, make decisions and decide what to test next.</p></div></div>
 <div class="put-stop put-gap"><div class="put-rail" aria-hidden="true"></div><div class="put-copy"><p>Weeks later I return. I have the code, the prototype and the screenshots. But why did I choose this version? What was I going to try next?</p><p class="put-break-label">The files survived. The thread of work broke.</p></div></div>
 <div class="put-stop put-reconnect"><div class="put-rail" aria-hidden="true"></div><div class="put-copy"><h2>A memory for every project</h2><p>The Digital Garden keeps the work, decisions and next steps together. When I or an AI agent returns, we can pick up where we stopped instead of searching old chats and reconstructing the context.</p></div></div>
-<div class="put-stop put-world"><div class="put-rail" aria-hidden="true"></div><div class="put-copy"><h2>Why a garden?</h2><p>Each project has its own house, with its work and history inside. When I move between projects, the Garden records the connection as a path between their houses. On the map I see these connections; in the <a href="#world" id="nit-mir">World</a> I can follow them.</p></div></div>
+<div class="put-stop put-world"><div class="put-rail" aria-hidden="true"></div><div class="put-copy"><h2>Why a garden?</h2><p>Each project has its own house, with its work and history inside. When I move to another project, the thread becomes a road between their houses. One project can lead to several others. On the map I see these connections; in the <a href="#world" id="nit-mir">World</a> I can follow them.</p></div></div>
 </section>
 <section class="us-problems" aria-labelledby="nit-goals">
 <h2 id="nit-goals">What the Garden keeps</h2>
@@ -1414,7 +1414,7 @@ function konec(g,x,y,v){for(const [a,l,k] of [[-6,13,-3],[-2,25,-4],[1,10,2],[3.
 function list(g,x,y,vid,ug=0){const t=el(g,'g',{transform:`translate(${x} ${y}) rotate(${ug})`,stroke:I,'stroke-width':1.7});
   el(t,'path',{d:'M-9.5-12H4l5.5 5.5V12h-19Z',fill:vid=='slovo'?'#F6CF57':'#fff'});el(t,'path',{d:'M4-12v5.5h5.5'});
   el(t,'path',{d:{kod:'M-2.5-2.5l-4 3.5 4 3.5M2.5-2.5l4 3.5-4 3.5',kadr:'M-6.5 7l4.5-6 3 3.5 2-2.5 3.5 5ZM-3.6-5.2h.1',slovo:'M-5.5-2.5H5.5M-5.5 2H5.5M-5.5 6.5H1.5'}[vid],'stroke-width':vid=='slovo'?1.6:1.5})}
-function dom(g,x,y){const t=el(g,'g',{transform:`translate(${x} ${y})`,stroke:I,'stroke-width':2});el(t,'path',{d:'M-14 13V34H14V13',fill:'#fff'});el(t,'path',{d:'M-19 16L0 0L19 16',fill:P});el(t,'path',{d:'M-19 16L0 0L19 16'});el(t,'path',{d:'M-5 34V22H5V34',fill:P})}
+function dom(g,x,y,m=1){const t=el(g,'g',{transform:`translate(${x} ${y}) scale(${m})`,stroke:I,'stroke-width':m<1?2.4:2});el(t,'path',{d:'M-14 13V34H14V13',fill:'#fff'});el(t,'path',{d:'M-19 16L0 0L19 16',fill:P});el(t,'path',{d:'M-19 16L0 0L19 16'});el(t,'path',{d:'M-5 34V22H5V34',fill:P})}
 function risuj(){
   J.querySelector('.put-nit')?.remove();
   const R=J.getBoundingClientRect(),q=s=>{const r=J.querySelector(s).getBoundingClientRect();return{v:r.top-R.top,n:r.bottom-R.top,c:(r.top+r.bottom)/2-R.top}},W=J.querySelector('.put-rail').getBoundingClientRect().width,X=W/2;
@@ -1425,7 +1425,9 @@ function risuj(){
   const b=l.n+4,z=m.c+2,f=z+36;konec(g,X+6,b,-1);nit(g,`M${X+6} ${b}q-1 8-6 14`+volna(X,b+14,z-9,1.6).replace(/^M\S+ \S+?(?=q)/,""));
   nit(g,`M${X} ${z-9}C${X+1} ${z-2} ${X+11} ${z-5} ${X+9} ${z+2}C${X+7} ${z+8} ${X-8} ${z+6} ${X-9} ${z}C${X-10} ${z-7} ${X} ${z-3} ${X} ${z+10}`);nit(g,`M${X+7} ${z+3}q6 3 9 9`,1.5);nit(g,`M${X-7} ${z-4}q-6-2-9-7`,1.5);
   const d=s.v+8;nit(g,volna(X,z+10,d+3));const sh=Math.min(34,(d-f-22)/2);list(g,X,f,'kod');list(g,X,f+sh,'kadr');list(g,X,f+2*sh,'slovo');
-  const e=k.n-36,y=d+34;nit(g,`M${X} ${y}C${X} ${y+(e-y)*.38} ${X-W*.36} ${y+(e-y)*.3} ${X-W*.3} ${y+(e-y)*.55}S${X+W*.12} ${y+(e-y)*.72} ${X+W*.12} ${e+3}`,2.8);dom(g,X,d);dom(g,X+W*.12,e)
+  const y=d+34,L=X-W*.29,Q=X+W*.29,e=k.n-26,h=e-13,o=y+(e-y)*.3;
+  nit(g,`M${X} ${y}C${X-5} ${y+(o-y)*.4} ${X+4} ${y+(o-y)*.7} ${X} ${o}C${X-3} ${o+(e-o)*.34} ${L+2} ${o+(e-o)*.3} ${L} ${e+2}`,2.8);
+  nit(g,`M${X} ${o}C${X+3} ${o+(h-o)*.4} ${Q-1} ${o+(h-o)*.32} ${Q} ${h+2}`,1.8);dom(g,X,d);dom(g,L,e,.72);dom(g,Q,h,.72)
 }
 document.getElementById('nit-mir').onclick=e=>{e.preventDefault();document.getElementById('km-m').click();scrollTo({top:0})};
 risuj();document.fonts?.ready.then(risuj);new ResizeObserver(risuj).observe(J);
