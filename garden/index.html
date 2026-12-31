@@ -1292,7 +1292,8 @@ fetch(PUBL?'data/dannye.json':'2026-12-15-tyagotenie/dannye.json',{cache:'no-sto
   {n:tropy.length,t:'paths between them',z:'Paths',p:'Each time the agent went from one project straight to another. Busiest first.',s:()=>tropy.map(([a,b,k])=>{const sp=h('span');sp.append(dom(a),' – ',dom(b));const li=ryad(sp,k+(k==1?' time':' times'));
    li.onmouseenter=()=>document.querySelectorAll('#tropy .tr:not(.hit)').forEach(e=>e.classList.toggle('tih',para(e.dataset.a,e.dataset.b)!=para(a,b)));li.onmouseleave=()=>podsvetit();return li})},
   {n:art,t:'artifacts you can open',z:'Artifacts',p:'Pages, games, pictures and videos. Each project has a wall of them.',s:()=>stena.map(m=>{const a=h('a','',imya(m));a.href=m+'/artifacts/';return ryad(a,FMT.format(PUBLIC_COUNTS[m]))})},
-  {n:vse.length,t:`decisions, ${FMT.format(sl.length)} quoting me`,z:'Decisions',p:'What was decided and why, newest first.',resh:1}];
+  {n:vse.length,t:`decisions, ${FMT.format(sl.length)} quoting me`,z:'Decisions',p:'What was decided and why, newest first.',resh:1},
+  {n:1,t:'resident with a lantern',z:'The resident',p:'It walks the roads of the World and repeats paths the AI agent really took between projects. Catch up with it and ask what you are looking for: it remembers the works and decisions published here, and leads you to the right house.',s:()=>{const li=h('li'),b=h('button','','Go to the World →');b.onclick=()=>{document.getElementById('km-m').click();scrollTo({top:0})};li.append(b);return[li]}}];
  const zakryt=()=>{$i('us-tut').hidden=true;$i('us-tut').replaceChildren();vidno=null;document.querySelectorAll('#us-ch button').forEach(b=>b.setAttribute('aria-expanded','false'))};
  const otkryt=(q,kn)=>{
   if(ryadom()){zakryt();if(vybor)vybrat(null);
