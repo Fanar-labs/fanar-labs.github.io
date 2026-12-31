@@ -36,10 +36,10 @@
   <a href="https://chromewebstore.google.com/detail/aighdeikamhkemngfanhnamdlpoceimo">В магазине <span class="w">Export ChatGPT Conversation</span></a>
 </div><p class="more">Из того же меню переписку можно передать в Claude, Obsidian, Notion или Google Docs. Это расширение для Chrome.</p></div><figure class="hero"><img src="/assets/home/exportgpt.webp" width="1152" height="640" alt="Переписка с ChatGPT превращается в страницу PDF"></figure></section>
 <figure class="fig" style="max-width:640px"><span data-zoom="../../projects/img/exportgpt-menu-1-3.webp"><img src="../../projects/img/exportgpt-menu-1-3.webp" alt="Меню Export: плитки PDF, Word и Claude, раскрыт список Claude, Obsidian, Notion и Markdown file."></span><figcaption>Меню Export. Стрелка на плитке открывает остальные места, куда можно отправить переписку.</figcaption></figure><h2>Как это работает</h2>
-<figure class="fig"><span data-zoom="../../projects/img/exportgpt-path-light.svg"><img src="../../projects/img/exportgpt-path-light.svg" alt="Четыре шага: страница держит лишь часть переписки, расширение её пересобирает, сервер рисует PDF, файл возвращается."></span><figcaption>Что происходит при экспорте в PDF. Файлы Word и Markdown собираются в браузере, без сервера.</figcaption></figure>
+<figure class="fig"><span data-zoom="../../projects/img/exportgpt-path-light.svg"><img src="../../projects/img/exportgpt-path-light.svg" alt="Четыре шага: страница держит лишь часть переписки, расширение её пересобирает, сервер рисует PDF, файл возвращается."></span><figcaption>Что происходит при экспорте в PDF.</figcaption></figure>
 
-<h2>Куда уходит переписка ради PDF</h2>
-<figure class="fig"><span data-zoom="../../projects/img/exportgpt-trust-light.svg"><img src="../../projects/img/exportgpt-trust-light.svg" alt="Маршрут: DNS сообщает браузеру адрес, расширение шлёт зашифрованный запрос, брандмауэр пропускает только этот порт, Caddy расшифровывает и держит сертификат, Gotenberg рисует PDF внутри сервера, и файл возвращается тем же путём."></span><figcaption>Путь, который проходит переписка, и место, где она перестаёт быть читаемой для всех по дороге.</figcaption></figure>
+<h2>Архитектура экспорта</h2>
+<figure class="fig"><span data-zoom="../../projects/img/exportgpt-trust-light.svg"><img src="../../projects/img/exportgpt-trust-light.svg" alt="Маршрут: DNS сообщает браузеру адрес, расширение шлёт зашифрованный запрос, брандмауэр пропускает только этот порт, Caddy расшифровывает и держит сертификат, Gotenberg рисует PDF внутри сервера, и файл возвращается тем же путём."></span><figcaption>Экспорт в PDF. Переписка идёт зашифрованной и раскрывается только на моём сервере. Word и Markdown собираются в браузере и этот путь не проходят.</figcaption></figure>
 
 <h2>Девлог</h2>
 <div class="devlog">
@@ -80,7 +80,7 @@
 
 <footer>Расширение лежит в Chrome Web Store под именем
       <a href="https://chromewebstore.google.com/detail/aighdeikamhkemngfanhnamdlpoceimo">Export ChatGPT Conversation</a>.
-      Адрес сервера рендера, его цепочка и <em>конфигурация здесь не публикуются</em>.</footer>
+      Адрес сервера, который собирает PDF, здесь не публикуется.</footer>
 
 </div>
 <div id="lb" role="dialog" aria-modal="true" hidden><b>×</b><img alt=""></div>
