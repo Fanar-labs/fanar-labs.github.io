@@ -1,0 +1,7 @@
+/* Единственная шапка fanarlabs.com. Разметка — shapka() в site/sborka.py */
+.sh{all:initial;display:flex;justify-content:space-between;align-items:center;gap:16px;box-sizing:border-box;min-height:48px;padding:0 clamp(18px,3vw,44px);background:#14110e;color:#f9f7ee;font:500 15px/1.2 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;position:relative;z-index:20}
+.sh *{box-sizing:border-box}.sh a{color:inherit;text-decoration:none}.sh .l{display:flex;align-items:baseline;gap:10px;min-width:0}.sh .lg{font-weight:800;font-size:17px;padding:14px 0;white-space:nowrap}
+.sh .kr{opacity:.75;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sh .r{display:flex;align-items:center;gap:4px;flex:none}.sh .r>a{height:44px;min-width:32px;display:grid;place-items:center}.sh svg{width:18px;height:18px;display:block}
+.sh .r>a.ob{padding:0 6px 0 12px;font-weight:650;white-space:nowrap}.sh a:hover{color:#f0a27c}.sh a:focus-visible{outline:2px solid #f0a27c;outline-offset:2px}
+.sh .yaz{display:flex;margin-left:6px;border:1px solid #f9f7ee;font-size:13px;font-weight:750;line-height:1}.sh .yaz>*{padding:9px}.sh .yaz b{background:#f9f7ee;color:#14110e}.sh .yaz a:hover{background:#3a332c;color:inherit}
+@media(max-width:480px){.sh{gap:8px;padding:0 14px}.sh .r{gap:0}.sh .r>a{min-width:29px}.sh .r>a.ob{padding:0 4px 0 6px;font-size:14px}.sh .yaz>*{padding:9px 7px}}

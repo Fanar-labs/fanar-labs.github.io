@@ -226,8 +226,7 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 .grove-thumb{width:68px;height:48px;object-fit:cover;object-position:center top;border:1px solid var(--hair);background:#E9E4D9}
 #grove-list a:hover strong{text-decoration:underline}
 #grove-list time{display:block;color:var(--mute);font-size:13px;margin-top:3px}
-</style><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<style>
+</style><style>
 .garden-view-nav{display:flex;align-items:center;gap:4px;font:700 13px/1.2 system-ui}
 .garden-view-nav a{box-sizing:border-box;display:inline-flex;align-items:center;min-height:44px;padding:8px 11px;border-radius:6px;color:var(--ink);text-underline-offset:3px}
 .garden-view-nav a[aria-current=page]{background:#ece2cd;text-decoration:none}
@@ -456,47 +455,32 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 @container (max-width:760px){.us .us-sh{display:none}.us .us-uz{display:block;max-width:440px;margin:0 auto}.us-ch{grid-template-columns:1fr 1fr}.us-ch button:nth-child(3){border-left:0}.us-ch button:nth-child(n+3){border-top:1.5px solid #14110E}}
 </style>
 <style>
-.oblozhka{position:relative;height:calc(100svh - 84px);min-height:540px;max-height:1000px;overflow:hidden;background:#F2F1EC;border-bottom:2px solid var(--ink)}
-.oblozhka iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.oblozhka .garden-lead{position:absolute;left:clamp(16px,3cqi,44px);top:clamp(16px,3.4vh,34px);margin:0;max-width:min(600px,calc(100% - 380px));pointer-events:none;z-index:2;transition:opacity .5s;--oreol:#fff}
-.oblozhka .garden-lead h1{margin:0;font-size:clamp(30px,4cqi,56px);line-height:1;text-wrap:balance}
-.oblozhka .garden-lead p{margin:12px 0 0;max-width:44ch;font-size:clamp(15px,1.35cqi,18px);line-height:1.4;font-weight:550;color:var(--ink)}
-.oblozhka .garden-lead :is(h1,p){text-shadow:0 0 5px var(--oreol),0 0 12px var(--oreol),0 0 22px var(--oreol)}
-.oblozhka.noch .garden-lead{--oreol:#232D52}.oblozhka.noch .garden-lead :is(h1,p){color:#FFF6E2}
-.oblozhka.vnizu .garden-lead{opacity:0}
 #kn-panel{position:absolute;right:186px;top:16px;z-index:2;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);font:700 17px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;padding:8px 16px 9px;cursor:pointer}#kn-panel:hover{background:#F2B84B}
-.oblozhka.vnizu #kn-panel{display:none}
-.oblozhka .panel{position:absolute;right:16px;top:76px;bottom:16px;width:min(390px,calc(100% - 32px));min-height:0;z-index:3;box-shadow:0 12px 40px rgba(20,17,14,.28);transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s}
-.oblozhka.otkryta .panel{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.7,.2,1)}
-.oblozhka .panel-in{position:absolute;inset:0;padding-top:20px}
 #panel-zakr{position:absolute;right:8px;top:8px;z-index:2;width:34px;height:34px;border:0;background:var(--paper);font:600 24px/1 -apple-system,Arial,sans-serif;cursor:pointer}#panel-zakr:hover{color:var(--accent)}
-.k-grid{display:block!important}.k-grid>.map,.k-top{display:none!important}.karta>.snimok{display:none}
-@container (max-width:1100px){.oblozhka{height:min(calc(100svh - 84px),86cqi)}.oblozhka .garden-lead{max-width:calc(100% - 330px)}}
-@container (max-width:720px){.oblozhka{height:min(78svh,640px);min-height:470px}.oblozhka .garden-lead{top:62px;max-width:calc(100% - 32px)}.oblozhka .garden-lead h1{font-size:29px}.oblozhka .garden-lead p{font-size:15px;margin-top:8px}.oblozhka .panel,#kn-panel{display:none}}
+.k-grid{display:block!important}
+@container (max-width:1100px){}
+@container (max-width:720px){}
+</style>
+<link rel="stylesheet" href="/assets/shapka.css">
+<style>
+.verh{display:flex;justify-content:space-between;align-items:flex-end;gap:18px 40px;flex-wrap:wrap;margin:22px 0 16px}.verh h1{margin:0;font-size:clamp(30px,4vw,50px);line-height:1;letter-spacing:-.03em}.verh p{margin:10px 0 0;max-width:54ch;font-size:17px;line-height:1.42}
+.km{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden;background:#FFFDF6;flex:none}.km button{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:0 22px;font:700 16px/44px system-ui,-apple-system,sans-serif;color:var(--ink)}.km button[aria-pressed=true]{background:var(--ink);color:#fff;cursor:default}.km button[aria-pressed=false]:hover{background:#F2E5C8}.km button:focus-visible{outline:3px solid #C2571F;outline-offset:-5px}
+#mir-okno{height:calc(100svh - 190px);min-height:480px;border:2px solid var(--ink);background:#26304F;margin:0 0 26px}#mir-okno iframe{width:100%;height:100%;border:0;display:block}html.mir .karta{display:none!important}
+@media(min-width:1000px){.k-grid{grid-template-columns:minmax(0,1fr) clamp(330px,27vw,420px)!important;gap:20px}.k-grid>.map{grid-column:1;grid-row:1}.k-grid>.panel{display:block!important;grid-column:2;grid-row:1;order:0}}
+@media(max-width:700px){.verh{margin-top:14px}#mir-okno{height:calc(100svh - 120px);min-height:440px}}
 </style>
 </head>
 <body>
 <div class="bench" hidden><span id="karta-gr" hidden></span><button id="zanovo" hidden></button><span id="sostav"></span><label id="prizrak-l"><input type="checkbox" id="prizrak"></label><span id="bylo-data"></span></div>
 
 <div class="stage" id="stage"><div class="site">
-<nav class="topbar">
- <a class="me" href="/">Fanar Labs</a>
- <span class="links">
-  <a href="mailto:igor@fanarlabs.com" aria-label="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.6 4.1 8 8.9l6.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
-  <a href="https://github.com/PanarinI" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
-  <a href="https://t.me/PanarinIgor" aria-label="Telegram"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M15.2 2.2 1.1 7.6c-.7.3-.7.9 0 1.1l3.5 1.1L13 4.4c.4-.2.8-.1.5.2l-6.8 6.2-.3 3.6c.4 0 .6-.2.8-.4l1.7-1.7 3.6 2.6c.7.4 1.1.2 1.3-.6l2.3-10.9c.2-.9-.3-1.3-.9-1.2Z"/></svg></a>
-  <a class="obo" href="/about/">About</a>
-    <a class="lang" href="https://fanarlabs.com/ru/" hreflang="ru">Рус</a>
- </span>
-</nav>
-<section class="oblozhka" id="oblozhka" aria-label="Map of the projects">
- <iframe id="ram" src="walk/?map" title="The garden from above. Arrow keys choose a house, Enter walks to it." allow="autoplay"></iframe>
- <header class="garden-lead"><h1>The Fanar Labs Digital Garden</h1><p>The working memory of my projects, built as a world you can walk through. Open a house to see what I made and how it changed.</p></header>
- <button id="kn-panel" type="button" aria-expanded="false" aria-controls="panel">Decisions</button>
- <aside class="panel" aria-live="polite"><button id="panel-zakr" type="button" aria-label="Close">×</button><div class="panel-in" id="panel"></div></aside>
-</section>
+<nav class="sh" aria-label="Site"><span class="l"><a class="lg" href="/">Fanar Labs</a><span class="kr">/ Digital Garden</span></span><span class="r"><a href="mailto:igor@fanarlabs.com" aria-label="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.6 4.1 8 8.9l6.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a><a href="https://github.com/PanarinI" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://t.me/PanarinIgor" aria-label="Telegram"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M15.2 2.2 1.1 7.6c-.7.3-.7.9 0 1.1l3.5 1.1L13 4.4c.4-.2.8-.1.5.2l-6.8 6.2-.3 3.6c.4 0 .6-.2.8-.4l1.7-1.7 3.6 2.6c.7.4 1.1.2 1.3-.6l2.3-10.9c.2-.9-.3-1.3-.9-1.2Z"/></svg></a><a class="ob" href="/about/">About</a></span></nav>
+
 <div class="wrap">
 
+<header class="verh"><div><h1>The Digital Garden</h1><p>The working memory of my projects, built as a world you can walk through. Open a house to see what I made and how it changed.</p></div>
+<div class="km" role="group" aria-label="Map or World"><button id="km-k" type="button" aria-pressed="true">Map</button><button id="km-m" type="button" aria-pressed="false">World</button></div></header>
+<section id="mir-okno" aria-label="The garden at eye level" hidden></section>
 <section class="karta" aria-labelledby="k-zag">
  <div class="k-top">
   <h2 class="plashka" id="k-zag">Map of the projects</h2>
@@ -511,6 +495,7 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
    <section id="fc-window" aria-labelledby="fc-window-title" hidden>
     <header><h2 id="fc-window-title" tabindex="-1">Through the FunClass window</h2><button id="fc-window-close" type="button">Close</button></header>
     <figure><div class="fc-view"><img id="fc-window-image" width="720" height="560" alt="Dandy demonstrates shaking his right arm in Shake It Out."></div><figcaption id="fc-window-caption">Dandy shakes each arm and leg 8 times, then 4, 2 and 1. The class copies him and counts out loud.</figcaption></figure>
+  <aside class="panel" aria-live="polite"><div class="panel-in" id="panel"></div></aside>
     <div class="fc-window-actions"><button id="fc-window-next" type="button">Show left arm</button><a id="fc-window-link" href="https://funclass.games/brain-breaks/?b=shake-it-out">Open Shake It Out →</a></div>
    </section>
    <button class="kak"  id="kak" aria-expanded="false" aria-controls="ustr">? How to read</button>
@@ -1498,25 +1483,13 @@ let n=0;const t=setInterval(()=>{n++;if(typeof D==='undefined'||!D||typeof S!=='
 })();
 
 </script>
+
 <script>
-(function(){const o=document.getElementById('oblozhka'),r=document.getElementById('ram'),kn=document.getElementById('kn-panel'),P=document.getElementById('panel'),uz=()=>o.clientWidth<=720,shir=()=>o.clientWidth>1100;
- const ej=d=>r.contentWindow&&r.contentWindow.postMessage({sadu:1,...d},location.origin);
- const zag=()=>{const a=o.querySelector('.garden-lead').getBoundingClientRect(),b=o.getBoundingClientRect();ej({zag:[a.right-b.left+14,a.bottom-b.top+10]})};addEventListener('resize',zag);
- const otkr=v=>{o.classList.toggle('otkryta',v);kn.setAttribute('aria-expanded',v);ej({pr:v&&shir()?400:0})};
- kn.onclick=()=>{const v=!o.classList.contains('otkryta');if(v&&vybor)vybrat(null);otkr(v)};
- document.getElementById('panel-zakr').onclick=()=>{otkr(false);if(vybor)vybrat(null);kn.focus()};
- /* дом выбран в панели или в списке — он же загорается на карте */
- const v0=vybrat;let molchu=false;/* окно в настоящую вещь: раньше висело у дома на плоской карте, теперь в панели */
- const okno=()=>{const a=P.querySelector('.naruzhu');if(vybor&&a&&!uz()&&windowAvailable(vybor)&&!P.querySelector('.fc-window-button')){const b=fcWindowButton(vybor);b.style.margin='0 0 10px';a.before(b)}};
- vybrat=function(m,s){v0(m,s);okno();if(!molchu)ej({dom:vybor||null})};
- const est=id=>doma().includes(id.split('/')[0]);
- const dom=id=>{const m=id&&id.split('/')[0];molchu=true;if(vybor!==m){v0(m||null);okno()}molchu=false};
- addEventListener('message',e=>{if(e.source!==r.contentWindow||e.origin!==location.origin||!e.data||!e.data.sad)return;const d=e.data;
-  if('noch' in d)o.classList.toggle('noch',!!d.noch);
-  if('karta' in d){if(d.karta)zag();o.classList.toggle('vnizu',!d.karta);if(!d.karta)otkr(false)}
-  if('dom' in d&&!uz()){if(d.dom&&!est(d.dom)){if(vybor)dom(null);otkr(false)}else if(d.dom){dom(d.dom);if(shir())otkr(true)}else if(vybor){dom(null);otkr(false)}}
-  if(d.pro&&est(d.pro)){if(uz())v0(d.pro.split('/')[0],true);else{dom(d.pro);otkr(true)}}});
- new IntersectionObserver(q=>ej({spi:q[0].isIntersecting?0:1})).observe(o);
- let n=0;const t=setInterval(()=>{n++;if(typeof R!=='undefined'&&R&&typeof D!=='undefined'&&D){clearInterval(t);kn.textContent='Decisions · '+R.zapisi.filter(z=>doma().includes(z.dom)).length}else if(n>100)clearInterval(t)},200)})();
+(()=>{const o=document.getElementById('mir-okno'),K=document.getElementById('km-k'),M=document.getElementById('km-m'),R=document.documentElement;let f=null,gde=null;
+const vyb=()=>typeof vybor==='string'&&vybor||null,vid=w=>{o.hidden=!w;R.classList.toggle('mir',w);K.setAttribute('aria-pressed',!w);M.setAttribute('aria-pressed',w)};
+function mir(){const d=vyb(),u='walk/?sad'+(d?'&dom='+encodeURIComponent(d):'');if(!f){f=document.createElement('iframe');f.title='The garden at eye level. Arrow keys walk and turn.';f.allow='autoplay';f.src=u;o.append(f);gde=d}else if(d&&d!==gde){f.contentWindow.location.replace(u);gde=d}vid(true);history.replaceState(null,'','#world');f.focus()}
+function karta(){vid(false);history.replaceState(null,'',location.pathname+location.search);let t=null;try{t=String(f.contentWindow.gdeYa?.()||'').split('/')[0]}catch{}if(t&&t!==vyb()&&typeof doma==='function'&&doma().includes(t)){vybrat(t);gde=t}}
+M.onclick=()=>o.hidden&&mir();K.onclick=()=>o.hidden||karta();if(location.hash==='#world')addEventListener('load',mir);addEventListener('hashchange',()=>{if(location.hash==='#world'&&o.hidden)mir()})})();
 </script>
+<script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

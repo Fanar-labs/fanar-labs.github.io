@@ -1,0 +1,6 @@
+@font-face{font-family:InterRu;src:url(/assets/home/fonts/inter-normal-cyrillic-ec7f5a.woff2) format("woff2");font-weight:100 900;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:InterRu;src:url(/assets/home/fonts/inter-normal-latin-bec94a.woff2) format("woff2");font-weight:100 900;unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2190-2199,U+2212}
+body{font-family:InterRu,system-ui,sans-serif}
+.nameplate h1{letter-spacing:-.05em}
+.feature h2,.item h2{letter-spacing:-.04em}
+.eyebrow{letter-spacing:.06em}

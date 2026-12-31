@@ -12,12 +12,11 @@ const len=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function krivaya(d){const [ax,ay,cx,cy,bx,by]=d.match(/-?[\d.]+/g).map(Number),P=(x,y)=>({x:(x-600)*U,z:(y-300)*U}),A=P(ax,ay),C=P(cx,cy),B=P(bx,by),n=Math.max(6,Math.ceil(len(A,B)/2)),o=[];for(let i=0;i<=n;i++){const t=i/n,u=1-t;o.push({x:u*u*A.x+2*u*t*C.x+t*t*B.x,z:u*u*A.z+2*u*t*C.z+t*t*B.z})}return o}
 const obrezat=(p,A,B)=>p.filter(q=>len(q,A)>A.r&&len(q,B)>B.r);
 function postroit(d){SOB=d.sobrano;SK_KARTY=d.sk;const maks=Math.max(...Object.values(d.doma).map(x=>x.n));
- for(const m in d.doma){const q=d.doma[m],sc=.62+.5*Math.sqrt(q.n/maks),u=UZ[m]={id:m,imya:DOROGI.IMYA[m]||q.imya,x:(q.xy[0]-600)*U,z:(q.xy[1]-300)*U,n:q.n,sv:[],r:5.4*sc+1.6,sc};for(const k of['last','ok','svet','dym','zar'])u[k]=q[k];if(u.dym==2){u.ok=Math.max(1,u.ok);u.svet=Math.max(1,u.svet)}if(m=='funclass'){u.r=2;u.derevnya=1}}
- const F=UZ.funclass,ms=DERV.filter(([k])=>d.der[k]&&d.der[k].n),sx=ms.reduce((s,[k])=>s+d.der[k].x,0)/ms.length,sy=ms.reduce((s,[k])=>s+d.der[k].y,0)/ms.length,mk=Math.max(...ms.map(([k])=>d.der[k].n));
+ for(const m in d.doma){const q=d.doma[m],sc=.62+.5*Math.sqrt(q.n/maks),u=UZ[m]={id:m,imya:DOROGI.IMYA[m]||q.imya,x:(q.xy[0]-600)*U,z:(q.xy[1]-300)*U,n:q.n,sv:[],r:5.4*sc+1.6,sc};for(const k of['last','ok','svet','dym','zar'])u[k]=q[k];if(u.dym==2){u.ok=Math.max(1,u.ok);u.svet=Math.max(1,u.svet)}}
+ const F=UZ.funclass,ms=[],sx=ms.reduce((s,[k])=>s+d.der[k].x,0)/ms.length,sy=ms.reduce((s,[k])=>s+d.der[k].y,0)/ms.length,mk=Math.max(...ms.map(([k])=>d.der[k].n));
  for(const [k,im,ig] of ms){const q=d.der[k],sc=.55+.36*Math.sqrt(q.n/mk),dn=(SOB-q.last)/DEN;let a=Math.atan2(q.y-sy,q.x-sx),r=12+Math.hypot(q.x-sx,q.y-sy)*.02;
   UZ['funclass/'+k]={id:'funclass/'+k,imya:im,x:F.x+r*Math.cos(a),z:F.z+r*Math.sin(a),a,n:q.n,last:q.last,sc,r:4.6*sc+1.4,sv:[],ok:3,svet:dn<2?3:dn<7?2:0,dym:dn<2?2:dn<7?1:0,zar:0,vhod:'../funclass/',vD:1}}
  const D=Object.values(UZ).filter(u=>u.vD).sort((p,q)=>p.a-q.a);D.forEach((u,i)=>{const a=D[0].a+i*2*Math.PI/D.length*.6+(u.a-D[0].a)*.4,r=13.5;u.x=F.x+r*Math.cos(a);u.z=F.z+r*Math.sin(a)});
- if(F){F.ploshchad=13.5;for(const u of Object.values(UZ))if(u!=F&&!u.vD){const l=len(u,F),min=22+u.r;if(l<min){u.x=F.x+(u.x-F.x)*min/l;u.z=F.z+(u.z-F.z)*min/l}}}
  const reb=(a,b,n,p)=>{const A=UZ[a],B=UZ[b];const a0=p[0],b0=p[p.length-1],N=p.length-1;p=p.map((q,i)=>{const t=i/N;return{x:q.x+(A.x-a0.x)*(1-t)+(B.x-b0.x)*t,z:q.z+(A.z-a0.z)*(1-t)+(B.z-b0.z)*t}});p=obrezat(p,A,B);if(p.length<2)return;
   const e={a,b,n,p,last:0,iz:[]};e.dl=p.reduce((s,q,i)=>i?s+len(q,p[i-1]):0,0);A.sv.push([b,e]);B.sv.push([a,e]);REB.push(e);return e};
  const po={};for(const [a,b,n,q] of d.T){const e=reb(a,b,n,krivaya(q));if(e)po[a+'|'+b]=po[b+'|'+a]=e}
@@ -169,3 +168,4 @@ Promise.all([vzyatKartu(),DOROGI.imena(),window.MASTER?.vzyat()]).then(([d])=>{p
  if(tut&&UZ[tut]){const u=UZ[tut],r=u.derevnya?1:u.r+PERED,a=u.fi??0;K.x=u.x+r*Math.cos(a);K.z=u.z+r*Math.sin(a);K.ug=Math.atan2(u.z-K.z,u.x-K.x);$('nachalo').classList.add('net');prishel(tut)}
  else{const u=UZ.funclass,e=u.sv.filter(x=>!UZ[x[0]].vD&&x[1].dl>48).sort((a,b)=>b[1].n-a[1].n)[0][1],p=e.a==u.id?e.p:[...e.p].reverse();let k=0,l=0;while(k<p.length-2&&l<40){k++;l+=len(p[k],p[k-1])}K.x=p[k].x;K.z=p[k].z;K.ug=Math.atan2(u.z-p[k].z,u.x-p[k].x);$('nachalo').textContent='Click a house in the distance to walk there. Drag sideways to look around.'}
  window.MIR={MS:typeof MS=='undefined'?null:MS,K,UZ,DOMA,REB,DEREVYA,LISTKI,FON,putK,kadrov:()=>kadrov,tut:()=>TUT,popal:()=>POPAL,stoj:()=>{PUT=ZA=nado=null},zal:()=>ZAL,vojtiV,kE,soder,muz:()=>MUZ,ac:()=>AC,idu:()=>!!(PUT||ZA),KRT,naKartu,kDomu,vybratK,podK};if(Q.has('map')){naKartu(true);KRT.byl=0;if(!TIHO)KRT.t=KRT.vstup=.3}requestAnimationFrame(kadr)}).catch(e=>{console.error(e);$('nachalo').textContent='The garden did not open. Reload the page.'});
+window.gdeYa=()=>TUT;

@@ -4,7 +4,7 @@ const osn=w=>w.length>4?w.replace(/(ies|es|s)$/,''):w;
 const osnovy=q=>[...new Set(ml(q).match(/[a-z0-9]+/g)||[])].filter(w=>!NE_SL.has(w)&&w.length>1).map(osn);
 const pamyat=()=>MS.P??=json('memory.json').then(p=>{if(!p.i){p.i={};p.d.forEach((d,i)=>{for(const w of new Set(ml(d[1]+' '+p.x[i]).match(/[a-z0-9]+/g)||[]))(Object.hasOwn(p.i,w)?p.i[w]:p.i[w]=[]).push(i)})}p.w=Object.keys(p.i);return p});
 const po=(t,s)=>new RegExp('(^|[^a-z0-9])'+s.replace(/[^a-z0-9]/g,''),'i').test(t);
-const domU=h=>h=='funclass'&&UZ['funclass/funclass']?'funclass/funclass':UZ[h]?h:h.startsWith('funclass/')?'funclass/funclass':null;const nahPokaz=a=>{a.textContent='Read'},nahTekst=Z=>`About “${MS.q}”: ${raz(Z.nah)}, right by the door.`+(Z.odni?'':' Then the rest, from new to old.');
+const domU=h=>h=='funclass'&&UZ['funclass']?'funclass':UZ[h]?h:h.startsWith('funclass/')?'funclass':null;const nahPokaz=a=>{a.textContent='Read'},nahTekst=Z=>`About “${MS.q}”: ${raz(Z.nah)}, right by the door.`+(Z.odni?'':' Then the rest, from new to old.');
 async function vspomnit(q){const P=await pamyat(),o1=osnovy(q);if(!o1.length)return null;
  const dm=UZ.workshop&&/(^|\s)(ideas?|workshop)/i.test(q)&&o1.length<3?UZ.workshop:DOMA.filter(u=>{const t=ml(u.imya),n=osnovy(u.imya);return n.length&&n.every(s=>o1.some(o=>o.startsWith(s)||s.startsWith(o)))&&o1.every(o=>po(t,o))})[0]||(o1.includes('funclas')||o1.includes('funclass')?UZ.funclass:null);
  const V=[o1],k=P.k.find(([r])=>{const s=osnovy(r);return s.length==o1.length&&s.every(x=>o1.includes(x))});if(k)V.push(osnovy(k[1]));
