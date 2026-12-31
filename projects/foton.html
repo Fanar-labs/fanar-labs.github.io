@@ -1,10 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Foton — Fanarlabs</title>
-<meta name="description" content="A quiet pixel-art game. Foton, a small figure of light, walks through a cold void, and the world shows where his light falls.">
+<meta name="description" content="A game about a boy&#x27;s light that leaves home in a boat without a rudder. A tale in nine pictures, not out yet.">
+<link rel="canonical" href="https://fanarlabs.com/projects/foton.html">
+<link rel="alternate" hreflang="en" href="https://fanarlabs.com/projects/foton.html">
+<link rel="alternate" hreflang="ru" href="https://fanarlabs.com/ru/projects/foton.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Foton — Fanarlabs">
-<meta property="og:description" content="A quiet pixel-art game. Foton, a small figure of light, walks through a cold void, and the world shows where his light falls.">
+<meta property="og:description" content="A game about a boy&#x27;s light that leaves home in a boat without a rudder. A tale in nine pictures, not out yet.">
 <meta property="og:image" content="https://fanarlabs.com/projects/img/variants/oblozhki-2026-10-07/foton-kadr-2.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/hub.css">
@@ -29,12 +32,29 @@
 </nav>
 <div class="wrap page">
 
-<section class="first"><div class="t"><div class="head"><h1>Foton</h1><span class="stage">not out yet</span></div><p class="lede">A quiet pixel-art game. Foton, a small figure of light, walks through a cold void, and <em>the world
-      shows where his light falls</em>.</p><p class="more">Still scenes, played with the mouse.</p></div><figure class="hero"><span data-zoom="img/foton-glavnaya.png" tabindex="0"><img src="img/foton-glavnaya.png" alt="Pixel art: a huge dark wooden chair on a starry, rainy plain; under its seat a warm light, and in it a small red figure with glowing hair."></span><figcaption>Scene two in the game engine, October 2026.</figcaption></figure></section>
-<h2>The plan</h2>
+<section class="first"><div class="t"><div class="head"><h1>Foton</h1><span class="stage">not out yet</span></div><p class="lede">A boy falls asleep at the window, and his light flies off to the stars.</p><p class="more">It wakes up far from Earth, on a small dark
+      boat that has no rudder. The light is called Foton, and in the game you play as him.</p></div><figure class="hero"><span data-zoom="img/foton-skazka-korablik.webp" tabindex="0"><img src="img/foton-skazka-korablik.webp" alt="A drawing on dark paper: a wooden boat with a cabin floats among the stars, and a small figure in red with a glowing head looks over the side."></span><figcaption>A frame from the storyboard.</figcaption></figure></section>
+<h2>Along the way</h2>
+
+<div class="timeline ryad shir">
+  <figure class="tl shir"><span data-zoom="img/foton-skazka-ogonek.webp" tabindex="0"><img src="img/foton-skazka-ogonek.webp" alt="Foton sits on the deck next to a golden record, and a small light hangs in the air beside him."></span><figcaption><time>A small light</time>It has no face and no name. It says nothing and stays close.</figcaption></figure>
+  <figure class="tl shir"><span data-zoom="img/foton-skazka-dozhd.webp" tabindex="0"><img src="img/foton-skazka-dozhd.webp" alt="Rain at night, a huge wooden chair, and under its seat the small glowing figure in red."></span><figcaption><time>The island of rain</time>A huge kitchen chair and a huge wet blanket. Foton makes a shelter out of them, and the wind helps.</figcaption></figure>
+  <figure class="tl shir"><span data-zoom="img/foton-skazka-fonar.webp" tabindex="0"><img src="img/foton-skazka-fonar.webp" alt="A tiny island in space: an old man on a ladder lights a street lamp, Foton watches from below."></span><figcaption><time>The island with a lamp</time>An old man lights the lamp every evening for whoever flies past. There is almost no oil left.</figcaption></figure>
+  <figure class="tl shir"><span data-zoom="img/foton-skazka-ledyanoj-dom.webp" tabindex="0"><img src="img/foton-skazka-ledyanoj-dom.webp" alt="A small house made of ice with a clock and a jug inside, a frozen bird on a branch, and Foton sitting against the wall."></span><figcaption><time>The house of ice</time>The clock has stopped and the bird on the branch is frozen. Foton sits down by the wall and warms it.</figcaption></figure>
+</div>
+
+
+<h2>How it plays</h2>
 <div class="how">
-<p>Chapter one has three scenes: coming out of the dark, rain under a chair, the mirror. The path leads to
-      the mirror. The first milestone is chapter one playable from a link.</p>
+<p>Each scene is one picture with a problem to solve, and you solve it with the mouse. Point at a thing and Foton
+      looks at it. Click, and he walks over and tries: he pulls it, touches it, picks it up. Foton does not speak.</p>
+<p>His light warms a place only when it has something close to reflect off. That is why he needs walls on the island of rain.</p>
+</div>
+
+<h2>Where it is now</h2>
+<div class="how">
+<p>The tale is written, and there is a storyboard of nine frames. One scene, the island of rain, has been tried in the
+      game engine. The first goal is a demo with three scenes: the boat, the small light and the rain.</p>
 </div>
 
 <h2>What it is measured against</h2>
@@ -44,10 +64,19 @@
 
 <h2>Devlog</h2>
 <div class="devlog">
+  <div class="e"><time>20 Dec 2026</time><span class="tag">story</span>
+    <p>The story stays in space. For a while I thought of a winter road instead: the boy leaves home and walks. Then I
+      looked through the nine frames again and kept them.</p></div>
+  <div class="e"><time>11 Oct 2026</time><span class="tag">art</span>
+    <p>Pixel art is replaced by the look of coloured pencil on dark paper. The story is written down as a tale. I put the
+      island of rain together in Godot and played it: the mood was there, but I could not tell what to do. So the next
+      try starts with one action, pulling the wet blanket.</p>
+    <div class="pic"><span data-zoom="img/foton-dozhd-v-dvizhke.webp"><img src="img/foton-dozhd-v-dvizhke.webp" alt="The island of rain in the game engine: a blanket hangs over the chair like a tent, and Foton stands inside in warm light."></span></div></div>
   <div class="e"><time>6 Oct 2026</time><span class="tag">start</span>
     <p>The game is back in work. Scene two moved from Aseprite into Godot, the game engine, layer by layer,
       and its first playable version is being tried. The hero's sprites are ready: walking left and right,
-      standing, seen from the back, and twelve versions of his look.</p></div>
+      standing, seen from the back, and twelve versions of his look.</p>
+    <div class="pic"><span data-zoom="img/foton-glavnaya.png"><img src="img/foton-glavnaya.png" alt="Pixel art: a huge dark chair on a starry, rainy plain, with a warm light and a small red figure under it."></span></div></div>
   <div class="e"><time>2025</time><span class="tag">pause</span>
     <p>The game stopped and waited for co-developers.</p></div>
   <div class="e"><time>2025</time><span class="tag">scene</span>

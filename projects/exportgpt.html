@@ -1,10 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ExportGPT — Fanarlabs</title>
-<meta name="description" content="A Chrome extension saving a ChatGPT conversation as a PDF — the whole thread, only the answers, or the blocks you pick.">
+<meta name="description" content="A Chrome extension. It saves a ChatGPT conversation as a PDF, Word or Markdown file, whole or only the blocks you pick.">
+<link rel="canonical" href="https://fanarlabs.com/projects/exportgpt.html">
+<link rel="alternate" hreflang="en" href="https://fanarlabs.com/projects/exportgpt.html">
+<link rel="alternate" hreflang="ru" href="https://fanarlabs.com/ru/projects/exportgpt.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ExportGPT — Fanarlabs">
-<meta property="og:description" content="A Chrome extension saving a ChatGPT conversation as a PDF — the whole thread, only the answers, or the blocks you pick.">
+<meta property="og:description" content="A Chrome extension. It saves a ChatGPT conversation as a PDF, Word or Markdown file, whole or only the blocks you pick.">
 <meta property="og:image" content="https://fanarlabs.com/projects/img/covers/exportgpt.svg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/hub.css">
@@ -29,19 +32,21 @@
 </nav>
 <div class="wrap page">
 
-<section class="first"><div class="t"><div class="head"><h1>ExportGPT</h1></div><p class="lede">A Chrome extension. It saves a ChatGPT conversation as a PDF: the whole thread,
-      <em>only the answers, or blocks you pick</em>.</p><div class="ext">
+<section class="first"><div class="t"><div class="head"><h1>ExportGPT</h1></div><p class="lede">Saves a ChatGPT conversation as a PDF, Word or Markdown file: <em>the whole chat or only the blocks you pick</em>.</p><div class="ext">
   <a href="https://chromewebstore.google.com/detail/aighdeikamhkemngfanhnamdlpoceimo">In the store <span class="w">Export ChatGPT Conversation</span></a>
-</div></div><figure class="hero"><img src="/assets/home/exportgpt.webp" width="1152" height="640" alt="A ChatGPT conversation becomes a PDF page"></figure></section>
-<figure class="fig"><span data-zoom="img/exportgpt-v-dialoge.png"><img src="img/exportgpt-v-dialoge.png" alt="A fragment of a ChatGPT conversation in dark theme: the answer as a bullet list, ChatGPT&#x27;s own row of icons under it, and in the top right corner an Export (2) button next to ChatGPT&#x27;s own share button. One message below is outlined and ticked."></span><figcaption>The button the extension adds, where it actually sits: in ChatGPT's own toolbar, next to ChatGPT's
-      share button. It counts the messages you have ticked.</figcaption></figure><h2>How it works</h2>
-<figure class="fig"><span data-zoom="img/exportgpt-path-light.svg"><img src="img/exportgpt-path-light.svg" alt="Four steps: the page holds only part of the conversation, the extension rebuilds it, a server renders the PDF, the file comes back."></span><figcaption>What happens when you press Export.</figcaption></figure>
+</div><p class="more">The same menu passes the chat on to Claude, Obsidian, Notion or Google Docs. It is a Chrome extension.</p></div><figure class="hero"><img src="/assets/home/exportgpt.webp" width="1152" height="640" alt="A ChatGPT conversation becomes a PDF page"></figure></section>
+<figure class="fig" style="max-width:640px"><span data-zoom="img/exportgpt-menu-1-3.webp"><img src="img/exportgpt-menu-1-3.webp" alt="The Export menu: tiles for PDF, Word and Claude, and an open list with Claude, Obsidian, Notion and Markdown file."></span><figcaption>The Export menu. The arrow on a tile opens the other places the chat can go.</figcaption></figure><h2>How it works</h2>
+<figure class="fig"><span data-zoom="img/exportgpt-path-light.svg"><img src="img/exportgpt-path-light.svg" alt="Four steps: the page holds only part of the conversation, the extension rebuilds it, a server renders the PDF, the file comes back."></span><figcaption>What happens when you export to PDF. Word and Markdown files are made in the browser, without the server.</figcaption></figure>
 
-<h2>Where the file goes</h2>
+<h2>Where the chat goes for a PDF</h2>
 <figure class="fig"><span data-zoom="img/exportgpt-trust-light.svg"><img src="img/exportgpt-trust-light.svg" alt="The route: DNS tells the browser the address, the extension sends an encrypted request, a firewall lets only that port through, Caddy decrypts it and keeps the certificate, Gotenberg renders the PDF inside the server, and the file returns the same way."></span><figcaption>The route a conversation takes, and where it stops being readable by anyone in between.</figcaption></figure>
 
 <h2>Devlog</h2>
 <div class="devlog">
+  <div class="e"><time>18 Nov</time><span class="tag">formats</span>
+    <p>Word and Markdown joined PDF. Both are made in the browser, so for them the chat does not go to my server. The menu
+      also got Claude, Notion and Google Docs, where the extension copies the chat, opens the page and you paste it. In
+      Obsidian the note appears by itself.</p></div>
   <div class="e"><time>10 Aug</time><span class="tag">UI</span>
     <p>The request for a rating got a visible “Not now”. Until then the only way out of it was to click somewhere else.</p></div>
   <div class="e"><time>22 July</time><span class="tag">UI</span>

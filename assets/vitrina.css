@@ -18,3 +18,4 @@
 .noise .pult{position:relative;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:18px 22px;background:#0b0806}.noise .col{display:flex;gap:8px;border:0;padding:0;margin:0}.noise .col button{border:1px solid #6d5b49;background:none;color:inherit;font-family:inherit;font-size:15px;font-weight:600;padding:0 14px;min-height:44px;cursor:pointer}.noise .col button[aria-pressed=true]{background:var(--c);color:#120d09;border-color:var(--c)}
 .noise label{display:flex;gap:10px;align-items:center;font-size:15px;flex:1 1 180px}.noise input{accent-color:var(--c);flex:1;min-height:32px}.noise button:focus-visible,.noise input:focus-visible{outline:3px solid #f0a27c;outline-offset:3px}
 @media(max-width:900px){.noise{height:62svh}}@media(max-width:560px){.noise .pult{padding:14px}.noise .col button{padding:0 11px}.topbar .links{gap:12px}}
+@media(min-width:640px){.timeline.ryad.shir:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
