@@ -19,3 +19,4 @@
 .noise label{display:flex;gap:10px;align-items:center;font-size:15px;flex:1 1 180px}.noise input{accent-color:var(--c);flex:1;min-height:32px}.noise button:focus-visible,.noise input:focus-visible{outline:3px solid #f0a27c;outline-offset:3px}
 @media(max-width:900px){.noise{height:62svh}}@media(max-width:560px){.noise .pult{padding:14px}.noise .col button{padding:0 11px}.topbar .links{gap:12px}}
 @media(min-width:640px){.timeline.ryad.shir:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){table.ex{display:block;overflow-x:auto;max-width:100%}}

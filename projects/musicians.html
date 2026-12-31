@@ -1,7 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Musicians — Fanarlabs</title>
+<title>Musicians · Fanar Labs</title>
 <meta name="description" content="Three musicians improvise at night in a 3D doll&#x27;s house of a Buenos Aires café, 1917. Nothing is recorded: before each phrase each of them decides whether to lead, answer or rest.">
+<link rel="canonical" href="https://fanarlabs.com/projects/musicians.html">
+<link rel="alternate" hreflang="en" href="https://fanarlabs.com/projects/musicians.html">
+<link rel="alternate" hreflang="ru" href="https://fanarlabs.com/ru/projects/musicians.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Musicians — Fanarlabs">
 <meta property="og:description" content="Three musicians improvise at night in a 3D doll&#x27;s house of a Buenos Aires café, 1917. Nothing is recorded: before each phrase each of them decides whether to lead, answer or rest.">
@@ -33,6 +36,15 @@
       chooses to lead, answer, give room or rest. Code rules play every note. Between pieces an AI, when it
       is switched on, decides for each of them what to try in the next one. The stage is a 3D doll's house
       of Café Domínguez in Buenos Aires, 1917.</p></div><figure class="hero"><span data-zoom="img/musicians/v35.jpg" tabindex="0"><img src="img/musicians/v35.jpg" alt="The 3D café stage at night: Nell from behind at an upright piano with two candles, Otto on a chair with the bandoneón, Bo standing at the double bass, a wall clock above them; bottom right, a square field with drama, mischief, longing and tenderness in its corners and a dot in the middle."></span><figcaption>Version 35, 30 October 2026. The field at the bottom right sets how they play.</figcaption></figure></section>
+<h2>How a musician works</h2>
+<div class="how">
+<p>On this project I began to think of an autonomous agent as several layers. A phrase lasts a few seconds, and a language
+      model thinks for about as long. So rules make the quick decisions while they play, and the model makes the slow
+      ones between pieces.</p>
+<p>On the public page the model is switched off, and the three play without it.</p>
+</div>
+<figure class="fig" style="max-width:600px"><span data-zoom="img/musicians/layers-en.svg"><img src="img/musicians/layers-en.svg" alt="Five layers of one musician. On top, the mind, a language model that works between pieces. Under it, rules in code: inner voice, character, ears, body. The mind passes down a plan and one wish, and learns what happened. The rules play every note."></span><figcaption>Nell, Otto and Bo are each built this way.</figcaption></figure>
+
 <h2>Devlog</h2>
 <div class="devlog">
   <div class="e"><time>30 Oct 2026</time><span class="tag">v35</span>

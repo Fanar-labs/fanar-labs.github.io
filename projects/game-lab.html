@@ -1,7 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Game &amp; Sim Lab — Fanarlabs</title>
+<title>Game &amp; Sim Lab · Fanar Labs</title>
 <meta name="description" content="A tool I learn game design with: a recipe of game design patterns becomes a small playable prototype. The first one, a Beholder deconstruction, can be played.">
+<link rel="canonical" href="https://fanarlabs.com/projects/game-lab.html">
+<link rel="alternate" hreflang="en" href="https://fanarlabs.com/projects/game-lab.html">
+<link rel="alternate" hreflang="ru" href="https://fanarlabs.com/ru/projects/game-lab.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Game &amp; Sim Lab — Fanarlabs">
 <meta property="og:description" content="A tool I learn game design with: a recipe of game design patterns becomes a small playable prototype. The first one, a Beholder deconstruction, can be played.">
@@ -44,6 +47,9 @@
   <div class="r"><b>Assistant</b><span>each game has its own chat; it reads the recipe, the notes and the whole conversation, and builds the next version on request</span><i>old versions are never overwritten</i></div>
 </div>
 <figure class="fig" style="max-width:460px"><span><img src="img/game-lab/petlya.gif" alt="A diagram growing top to bottom: theme, feeling and action, then patterns with arrows, the AI, a live game, a note “The first seconds are boring”, the Lives pattern added, version 2"></span><figcaption>One loop on another prototype, the dam: v1, my note, one pattern added, v2.</figcaption></figure>
+
+<h2>Architecture of Game Prototyper</h2>
+<figure class="fig"><span data-zoom="img/game-lab/game-prototyper-engine.svg"><img src="img/game-lab/game-prototyper-engine.svg" alt="The dashed frame is the screen with three parts: your idea, the board of patterns, and the sentence that describes the game. Below it, two AI agents and the pattern catalog. The assistant turns the idea into patterns, the builder turns the sentence into a playable grey prototype."></span><figcaption>You write the idea and change the sentence. The page finds the links between patterns without AI. One AI agent suggests patterns, another builds the game.</figcaption></figure>
 
 <h2>Where the first prototype came from</h2>
 <div class="how">

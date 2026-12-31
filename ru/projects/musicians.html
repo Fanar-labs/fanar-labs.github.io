@@ -1,7 +1,10 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Музыканты — Fanarlabs</title>
+<title>Музыканты · Fanar Labs</title>
 <meta name="description" content="Трое музыкантов импровизируют ночью в объёмном кукольном доме кафе в Буэнос-Айресе, 1917 год. Ничего не записано: перед каждой фразой каждый сам решает, вести, отвечать или молчать.">
+<link rel="canonical" href="https://fanarlabs.com/ru/projects/musicians.html">
+<link rel="alternate" hreflang="en" href="https://fanarlabs.com/projects/musicians.html">
+<link rel="alternate" hreflang="ru" href="https://fanarlabs.com/ru/projects/musicians.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Музыканты — Fanarlabs">
 <meta property="og:description" content="Трое музыкантов импровизируют ночью в объёмном кукольном доме кафе в Буэнос-Айресе, 1917 год. Ничего не записано: перед каждой фразой каждый сам решает, вести, отвечать или молчать.">
@@ -33,6 +36,15 @@
       ответить, уступить или промолчать. Каждую ноту играют правила в коде. Между пьесами ИИ, если он
       включён, решает за каждого, что тот попробует в следующей. Сцена — объёмный кукольный дом кафе
       Domínguez в Буэнос-Айресе, 1917 год.</p></div><figure class="hero"><span data-zoom="../../projects/img/musicians/v35.jpg" tabindex="0"><img src="../../projects/img/musicians/v35.jpg" alt="Объёмная сцена кафе ночью: Нелл со спины за пианино с двумя свечами, Отто на стуле с бандонеоном, Бо стоит у контрабаса, над ними часы; справа внизу квадратное поле, в углах драма, озорство, тоска и нежность, точка посередине."></span><figcaption>Версия 35, 30 октября 2026. Поле справа внизу задаёт, как они играют.</figcaption></figure></section>
+<h2>Как устроен музыкант</h2>
+<div class="how">
+<p>На этом проекте я стал представлять автономного агента как несколько слоёв. Фраза длится несколько секунд,
+      и языковая модель думает примерно столько же. Поэтому быстрые решения во время игры принимают правила, а медленные,
+      между пьесами, — модель.</p>
+<p>На открытой странице модель выключена, трое играют без неё.</p>
+</div>
+<figure class="fig" style="max-width:600px"><span data-zoom="../../projects/img/musicians/layers-ru.svg"><img src="../../projects/img/musicians/layers-ru.svg" alt="Пять слоёв одного музыканта. Сверху ум, языковая модель, работает между пьесами. Под ним правила в коде: внутренний голос, характер, уши, тело. Ум передаёт вниз план и одно желание и узнаёт, что вышло. Каждую ноту играют правила."></span><figcaption>Так устроен каждый из троих: Нелл, Отто и Бо.</figcaption></figure>
+
 <h2>Журнал</h2>
 <div class="devlog">
   <div class="e"><time>30 окт 2026</time><span class="tag">v35</span>
