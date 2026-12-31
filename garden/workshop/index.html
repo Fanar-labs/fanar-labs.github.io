@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Workshop · Fanar Labs</title>
-<meta name="description" content="Things in work: experiments, creatures, small worlds and games. Each one opens and can be tried.">
+<meta name="description" content="Things finished and in progress: art, experiments, creatures, small worlds and games. Each one opens.">
 <link rel="canonical" href="https://fanarlabs.com/garden/workshop/">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -40,19 +40,25 @@ dialog::backdrop{background:rgba(29,26,21,.55)}
 #vid p{margin:0;padding:8vh 10%;font-size:clamp(22px,3vw,34px);line-height:1.35;max-width:22em}
 .pod{padding:11px 16px 14px;display:flex;gap:10px 22px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;border-top:1px solid #d9d0ba}.pod>div:first-child{flex:1 1 360px;max-width:760px}
 .pod h3{margin:0 0 3px;font-size:18px}.pod p{margin:0 0 4px}.pod .c{color:#6b4a12}.pod small{font:13px/1.4 system-ui,sans-serif;color:#6b6250}.ryad{display:flex;gap:8px;flex-wrap:wrap}
-@media(max-width:700px){.pole{flex-basis:100%}.setka{grid-template-columns:repeat(3,1fr)}.k{height:126px;font-size:13px}.k.pusto b{font-size:14px;padding:9px 8px}.vn{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}.vn.odin{grid-template-rows:auto minmax(0,1fr)}#var{flex-direction:row;border-right:0;border-bottom:1px solid #d9d0ba;padding:7px}#var button{grid-template-columns:44px 100px;font-size:13px}#var img,#var span.pust{width:44px;height:40px}.verh h2{font-size:19px}.pod{max-height:31vh;overflow:auto}}
+#rod{display:flex;flex-wrap:wrap;gap:8px;padding:6px 18px 10px}#rod .kn span{font-weight:400;opacity:.65;margin-left:6px}
+#polya.rod .pole{flex:1 1 100%}#polya.rod .pole h2{display:none}#polya.rod .setka{grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
+#polya.rod .k{height:auto;font-size:19px}#polya.rod .k img{flex:none;aspect-ratio:16/10}#polya.rod .k b{padding:11px 13px 14px}#polya.rod .k b small{font-size:14px;line-height:1.4;margin-top:6px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#polya.rod .k em{display:inline-block;font:600 12px/1 system-ui,sans-serif;border:1px solid #1d1a15;border-radius:99px;padding:3px 8px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+#vid video{position:absolute;inset:0;width:100%;height:100%;background:#111}
+@media(max-width:700px){#rod{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#rod .kn{flex:none}.pole{flex-basis:100%}.setka{grid-template-columns:repeat(3,1fr)}.k{height:126px;font-size:13px}.k.pusto b{font-size:14px;padding:9px 8px}.vn{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}.vn.odin{grid-template-rows:auto minmax(0,1fr)}#var{flex-direction:row;border-right:0;border-bottom:1px solid #d9d0ba;padding:7px}#var button{grid-template-columns:44px 100px;font-size:13px}#var img,#var span.pust{width:44px;height:40px}.verh h2{font-size:19px}.pod{max-height:31vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.k{transition:none}}</style><link rel="stylesheet" href="/assets/shapka.css">
 </head><body><nav class="sh" aria-label="Site"><span class="l"><a class="lg" href="/">Fanar Labs</a><span class="kr">/ Workshop</span></span><span class="r"><a href="mailto:igor@fanarlabs.com" aria-label="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.6 4.1 8 8.9l6.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a><a href="https://github.com/PanarinI" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a><a href="https://t.me/PanarinIgor" aria-label="Telegram"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M15.2 2.2 1.1 7.6c-.7.3-.7.9 0 1.1l3.5 1.1L13 4.4c.4-.2.8-.1.5.2l-6.8 6.2-.3 3.6c.4 0 .6-.2.8-.4l1.7-1.7 3.6 2.6c.7.4 1.1.2 1.3-.6l2.3-10.9c.2-.9-.3-1.3-.9-1.2Z"/></svg></a><a class="ob" href="/about/">About</a></span></nav>
 <header><h1>Workshop</h1><p id="vvod"></p><div class="ryad" id="poryadok" role="group" aria-label="Order"><button class="kn" data-v="temy">By theme</button><button class="kn" data-v="vremya">By date</button></div><a class="kn" id="vyh" href="../walk/?map&dom=workshop">Workshop in the Garden</a></header>
+<nav id="rod" aria-label="Kind"></nav>
 <main id="polya"></main>
 <dialog id="dlg" aria-labelledby="dz"><div class="vn" id="vn"><div class="verh"><h2 id="dz"></h2><button class="kn" id="zakr">Close</button></div><nav id="var" aria-label="Variations"></nav>
 <div class="sc"><div id="vid"></div><div class="pod"><div id="pro"></div><div class="ryad"><a class="kn" id="otkr" target="_blank" rel="noopener">Open full size</a></div></div></div></div></dialog>
 <script>
 const KL='workshop-1',O=Object.assign({net:{},e:'',bylo:{},vid:'temy'},JSON.parse(localStorage.getItem(KL)||'{}')),$=i=>document.getElementById(i);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e},img=s=>{const i=el('img');i.src=s;i.alt='';i.loading='lazy';return i};
-const MES='January February March April May June July August September October November December'.split(' '),den=d=>d?MES[d.slice(5,7)-1]+' '+ +d.slice(8):'';
-const ST={begun:'Begun',works:'Works'},hran=()=>localStorage.setItem(KL,JSON.stringify(O));
-let P=[],X=null;
+const MES='January February March April May June July August September October November December'.split(' '),den=d=>d?MES[d.slice(5,7)-1]+' '+ +d.slice(8)+(d.slice(0,4)==new Date().getFullYear()?'':', '+d.slice(0,4)):'';
+const ST={begun:'Begun',works:'Works',done:'Finished'},hran=()=>localStorage.setItem(KL,JSON.stringify(O));
+let P=[],X=null,R='';   // R — выбранный род вещи, живёт в адресе: #worlds
 
 function kart(t,v,g,data){const m=v.find(x=>x.mini),b=el('button','k'+(m?'':' pusto')+(v.every(x=>false)?' slovo':'')+(v.length>1?' mnogo':''));if(m)b.append(img(m.mini));const n=el('b','',t);if(data)n.append(el('small','',den(data)));b.append(n);if(v.length>1)b.append(el('i','',v.length));b.onclick=()=>otkryt(g,v[0]);return b}
 function pole(t,K_){const s=el('section','pole'),z=el('div','setka');s.style.setProperty('--c',Math.ceil(K_.length/2));z.append(...K_);s.append(el('h2','',t),z);return s}
@@ -61,20 +67,26 @@ const SROK=d=>{if(!d)return 'No date';const s=new Date();s.setHours(12,0,0,0);co
 function poVremeni(){const S=new Map(),V=P.flatMap(p=>p.g).flatMap(g=>g.v.map(x=>({g,x}))).sort((a,b)=>a.x.d<b.x.d?1:a.x.d>b.x.d?-1:0);
   for(const {g,x} of V){const s=SROK(x.d);if(!S.has(s))S.set(s,[]);const Z=S.get(s),k=!x.ideya&&Z.find(k=>k.g==g&&!k.v[0].ideya);k?k.v.push(x):Z.push({g,v:[x]})}
   return [...S].map(([s,Z])=>pole(s,Z.map(k=>kart(k.v.length>1?k.g.t:k.v[0].t,k.v,k.g,k.v[0].d))))}
-function ris(){const v=O.vid=='vremya';$('polya').className=v?'vremya':'';$('polya').replaceChildren(...(v?poVremeni():P.map(p=>pole(p.t,p.g.map(g=>kart(g.t,g.v,g))))));for(const b of $('poryadok').children)b.setAttribute('aria-pressed',b.dataset.v==O.vid)}
+const skolko=p=>p.g.reduce((s,g)=>s+(g.odna?1:g.v.length),0);
+function ris(){const r=P.find(p=>p.k==R);$('poryadok').hidden=!!r;
+  $('rod').replaceChildren(...[{k:'',f:'All',n:P.reduce((s,p)=>s+skolko(p),0)},...P.map(p=>({k:p.k,f:p.f,n:skolko(p)}))].map(p=>{const b=el('button','kn',p.f);b.append(el('span','',p.n));b.setAttribute('aria-pressed',p.k==(r?R:''));b.onclick=()=>{R=p.k;history.replaceState(null,'',R?'#'+R:location.pathname);ris();[...$('rod').children].find(x=>x.getAttribute('aria-pressed')=='true').focus({preventScroll:true})};return b}));
+  const N=$('rod'),kn=N.querySelector('[aria-pressed=true]');N.scrollLeft=kn.offsetLeft-N.offsetLeft-18;
+  if(r){$('polya').className='rod';const iskusstvo=r.k=='art',G=iskusstvo?r.g:[...r.g].sort((a,b)=>a.v[0].d<b.v[0].d?1:-1);$('polya').replaceChildren(pole(r.t,G.map(g=>{const k=kart(g.t,g.v,g);k.querySelector('b').append(el('small','',g.v[0].sut));if(iskusstvo&&g.v[0].status=='begun')k.querySelector('b').firstChild.after(el('em','','in progress'));return k})));return}
+  const v=O.vid=='vremya';$('polya').className=v?'vremya':'';$('polya').replaceChildren(...(v?poVremeni():P.map(p=>pole(p.t,p.g.map(g=>kart(g.t,g.v,g))))));for(const b of $('poryadok').children)b.setAttribute('aria-pressed',b.dataset.v==O.vid)}
 $('poryadok').onclick=e=>{const v=e.target.dataset.v;if(v){O.vid=v;hran();ris()}};
 function otkryt(g,x=g.v[0]){$('dz').textContent=g.t;$('vn').classList.toggle('odin',g.v.length<2);$('var').replaceChildren(...g.v.map(x=>{const b=el('button');b.append(x.mini?img(x.mini):el('span','pust'),el('span','',x.t));b.onclick=()=>pokaz(g,x);b.x=x;return b}));
   if(!$('dlg').open)$('dlg').showModal();pokaz(g,x)}
 function pokaz(g,x){X=x;O.bylo[x.id]=Date.now();hran();for(const b of $('var').children)b.setAttribute('aria-current',b.x==x);
-  const V=$('vid'),vne=/^https?:/.test(x.otkryt||''),str=!vne&&/(\.html|\/)$/.test(x.otkryt||'');if(str){const f=el('iframe');f.onload=()=>{try{const s=f.contentDocument.createElement('style');s.textContent='.bench[lang=ru]{display:none!important}';f.contentDocument.head.append(s)}catch(e){}};f.src='../../'+x.otkryt;f.title=x.t;f.allow='autoplay';V.replaceChildren(f)}else V.replaceChildren(x.mini?img(/\.(png|jpe?g|svg|webp)$/i.test(x.otkryt||'')?'../../'+x.otkryt:x.mini):el('p','',x.sut));
+  const V=$('vid'),film=/\.mp4$/.test(x.otkryt||''),vne=/^https?:/.test(x.otkryt||''),str=!vne&&/(\.html|\/)$/.test(x.otkryt||'');if(x.yt){const f=el('iframe');f.src='https://www.youtube-nocookie.com/embed/'+x.yt+'?rel=0';f.title=x.t;f.allow='fullscreen; picture-in-picture';f.allowFullscreen=true;V.replaceChildren(f)}else if(film){const f=el('video');f.src='../../'+x.otkryt;f.controls=f.playsInline=true;f.poster=x.mini;V.replaceChildren(f);f.play().catch(()=>{})}else if(str){const f=el('iframe');f.onload=()=>{try{const s=f.contentDocument.createElement('style');s.textContent='.bench[lang=ru]{display:none!important}';f.contentDocument.head.append(s)}catch(e){}};f.src='../../'+x.otkryt;f.title=x.t;f.allow='autoplay';V.replaceChildren(f)}else V.replaceChildren(x.mini?img(/\.(png|jpe?g|svg|webp)$/i.test(x.otkryt||'')?'../../'+x.otkryt:x.mini):el('p','',x.sut));
   const p=$('pro');p.replaceChildren();if(g.v.length>1)p.append(el('h3','',x.t));if(x.sut&&(str||x.mini))p.append(el('p','',x.sut));
   p.append(el('small','',[ST[x.status],den(x.d)].filter(Boolean).join(' · ')));
-  $('otkr').hidden=!x.otkryt;if(x.otkryt){$('otkr').href='../../'+x.otkryt;$('otkr').textContent='Open full size'}}
+  $('otkr').hidden=!x.otkryt;if(x.otkryt){$('otkr').href=vne?x.otkryt:'../../'+x.otkryt;$('otkr').textContent=x.yt?'Watch on YouTube':vne?'Open the site':'Open full size'}}
 $('zakr').onclick=()=>$('dlg').close();$('dlg').onclose=()=>$('vid').replaceChildren();$('dlg').onclick=e=>{if(e.target==$('dlg'))$('dlg').close()};
-fetch('things.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{P=d.polya;const n=P.flatMap(p=>p.g).reduce((s,g)=>s+g.v.length,0);
-  $('vvod').textContent=`${n} things in work. Each one opens and can be tried. The number on a card says how many variations are inside.`;
+fetch('things.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{P=d.polya;R=location.hash.slice(1);const n=P.reduce((s,p)=>s+skolko(p),0);
+  $('vvod').textContent=`${n} things, finished and in progress. Each one opens. The number on a card says how many pictures or variations are inside.`;
   ris();
   const v=new URLSearchParams(location.search).get('v'),g=v&&P.flatMap(p=>p.g).find(g=>g.v.some(x=>x.id==v));if(g){otkryt(g,g.v.find(x=>x.id==v));history.replaceState(null,'',location.pathname)}});
+onhashchange=()=>{R=location.hash.slice(1);ris()};
 if(parent!=window)$('vyh').href+='&frame';
 </script><script data-goatcounter="https://panarini.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>

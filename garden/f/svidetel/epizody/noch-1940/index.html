@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Witness · Night of 10 February 1940</title>
+<style>
+  :root{
+    --bg:#0b0e12; --panel:#11151b; --panel2:#171c23; --ink:#ddd7ca; --dim:#a19c90; --faint:#6f6c66;
+    --line:#2a3039; --warm:#e3a347;
+    --t-ok:#93b98d; --t-sec:#d9a35b; --t-unk:#9aa0a8; --t-comp:#b9a2d2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font:17px/1.62 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:18px 16px 48px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .brand{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  h1{margin:4px 0 0;font-weight:normal;font-size:23px;line-height:1.25}
+  .ver{font:12px/1.3 system-ui,-apple-system,sans-serif;color:var(--faint);margin-top:3px}
+  .ver a{color:var(--dim)}
+
+  .beats{display:flex;gap:4px;flex-wrap:wrap}
+  .beats button{font:12px/1 system-ui,-apple-system,sans-serif;background:none;border:1px solid var(--line);color:var(--dim);
+    padding:7px 10px;border-radius:999px;cursor:pointer}
+  .beats button[aria-current="step"]{border-color:#5b5f66;color:var(--ink);background:var(--panel2)}
+  .beats button:disabled{opacity:.35;cursor:default}
+
+  .stage{margin:0;position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#07090c}
+  .stage svg{display:block;width:100%;height:auto}
+  .time{font:12px/1.2 system-ui,-apple-system,sans-serif;color:var(--dim);letter-spacing:.06em;margin:14px 0 6px}
+
+  .horizon{max-width:690px;min-height:150px}
+  .horizon p{margin:0 0 .55em}
+  .seam{border-bottom:1px dotted var(--faint);cursor:help;outline:none}
+  .seam:hover,.seam:focus-visible{border-bottom-color:var(--ink)}
+  .seam[data-t="ok"]{text-decoration-color:var(--t-ok)}
+
+  .controls{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .controls button{background:var(--panel2);border:1px solid var(--line);padding:8px 16px;border-radius:5px;cursor:pointer;
+    font:14px/1.2 system-ui,-apple-system,sans-serif}
+  .controls button:hover{border-color:#5b5f66}
+  .controls .spacer{flex:1}
+  #next.waiting{opacity:.3;pointer-events:none}
+  #mapBtn[aria-pressed="true"]{border-color:var(--warm);color:var(--warm)}
+
+  /* карта — что Ганна знать не может */
+  .map{position:fixed;top:0;right:0;height:100%;width:min(380px,94vw);background:var(--panel);border-left:1px solid var(--line);
+    padding:18px 18px 24px;overflow-y:auto;box-shadow:-12px 0 30px rgba(0,0,0,.45);z-index:20}
+  .map[hidden]{display:none}
+  .map-head{display:flex;justify-content:space-between;align-items:center}
+  .map-head span{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--warm)}
+  .map-head button{background:none;border:none;font-size:22px;cursor:pointer;color:var(--dim);padding:0 4px}
+  .map-sub{color:var(--dim);margin:6px 0 14px;font-size:15px}
+  .map ul{list-style:none;margin:0;padding:0}
+  .map li{border-top:1px solid var(--line);padding:11px 0;font-size:15px;line-height:1.5}
+  .map-note{margin-top:16px;font-style:italic;color:var(--ink)}
+  .map-sec{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);margin:24px 0 2px;cursor:help}
+
+  .tier{display:inline-block;font:600 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 6px 3px 4px;border-radius:3px;margin-right:6px;vertical-align:1px;cursor:help;white-space:nowrap}
+  .tier[data-t="ok"]{color:var(--t-ok);background:rgba(147,185,141,.1)}
+  .tier[data-t="sec"]{color:var(--t-sec);background:rgba(217,163,91,.1)}
+  .tier[data-t="unk"]{color:var(--t-unk);background:rgba(154,160,168,.1)}
+  .tier[data-t="comp"]{color:var(--t-comp);background:rgba(185,162,210,.1)}
+  .src{display:block;margin-top:5px;font:12px/1.4 system-ui,-apple-system,sans-serif;color:var(--dim)}
+  .src a{color:var(--dim)}
+  .src a:hover{color:var(--ink)}
+
+  .card{position:fixed;z-index:30;background:var(--panel2);border:1px solid #3b414b;border-radius:6px;padding:11px 13px;
+    font-size:14.5px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .card[hidden]{display:none}
+  .card p{margin:6px 0 0}
+
+  .screen{padding:46px 28px;min-height:300px;display:flex;flex-direction:column;justify-content:center;max-width:690px;margin:0 auto}
+  .screen p{margin:0 0 .7em}
+  .screen .lead{font-size:20px}
+  .screen button{align-self:flex-start;margin-top:14px;background:var(--panel2);border:1px solid var(--line);padding:9px 20px;
+    border-radius:5px;cursor:pointer;font:14px/1.2 system-ui,-apple-system,sans-serif}
+  .ledger{font:14px/1.6 system-ui,-apple-system,sans-serif;color:var(--dim);margin:6px 0 14px}
+  .ledger .tier{margin-right:4px}
+  .gaps,.sources{font-size:15px;color:var(--dim);padding-left:18px;margin:4px 0 14px}
+  .gaps li,.sources li{margin:3px 0}
+  .sources a{color:var(--dim)}
+  h2{font-weight:normal;font-size:13px;font-family:system-ui,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint);margin:18px 0 4px}
+
+  @keyframes arrive{from{transform:translateX(470px)}to{transform:translateX(0)}}
+  @keyframes drift{0%{transform:translate(0,0);opacity:.95}50%{transform:translate(12px,1px);opacity:.5}100%{transform:translate(0,0);opacity:.95}}
+  #sleigh{animation:arrive 6.5s cubic-bezier(.2,.7,.25,1) both}
+  .lantern{animation:drift 5s ease-in-out infinite}
+  .lantern:nth-of-type(2n){animation-duration:7s;animation-delay:-2s}
+  .lantern:nth-of-type(3n){animation-duration:6s;animation-delay:-4s}
+  @media (prefers-reduced-motion:reduce){#sleigh,.lantern{animation:none}}
+  @media (max-width:560px){body{font-size:16px}h1{font-size:20px}.screen{padding:28px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">The Witness · Volhynia</div>
+      <h1>Night of 10 February 1940</h1>
+      <div class="ver">v0.4 · 28 Oct 2026 · Episode 1 · <a href="../den-1942/index.html" title="Day of 25 August 1942">Episode 2 →</a></div>
+    </div>
+    <nav class="beats" id="beats" aria-label="Moments of the night"></nav>
+  </header>
+
+  <figure class="stage" id="stage"><svg id="scene" viewBox="0 0 960 480" role="img" aria-label="Scene"></svg></figure>
+  <div class="time" id="time"></div>
+  <section class="horizon" id="horizon" aria-live="polite"></section>
+
+  <div class="controls" id="controls">
+    <button id="back" title="The moment before">← Back</button>
+    <span class="spacer"></span>
+    <button id="mapBtn" aria-pressed="false" title="The map: what Hanna cannot know — documents and numbers, each with its source (key M)">Map</button>
+    <button id="next" title="The next moment of the night">Next →</button>
+  </div>
+</div>
+
+<aside class="map" id="map" hidden aria-label="The map">
+  <div class="map-head"><span>The map</span><button id="mapClose" title="Back to Hanna (Esc)" aria-label="Close the map">×</button></div>
+  <p class="map-sub">What Hanna cannot know.</p>
+  <ul id="mapList"></ul>
+  <p class="map-note" id="mapNote"></p>
+  <h3 class="map-sec" title="The causes, from documents and historians — Hanna could not know them">Why this night</h3>
+  <ul id="whyList"></ul>
+  <h3 class="map-sec" title="What happened to the deported after this night">What became of them</h3>
+  <ul id="afterList"></ul>
+</aside>
+
+<div class="card" id="card" role="tooltip" hidden></div>
+
+<script>
+
+const TIERS = {
+  ok:   {mark:'✅', name:'checked',   tip:'Checked against a source'},
+  sec:  {mark:'🔶', name:'secondary', tip:'One secondary source, or memory — not checked against the original'},
+  unk:  {mark:'⬜', name:'not found', tip:'Not found yet — a gap, left empty on purpose'},
+  comp: {mark:'✍️', name:'composite', tip:'Composite or assumed — made from the data, not a record'}
+};
+
+const SRC = {
+  bockowski: {label:'D. Boćkowski, interview, dzieje.pl, 10.02.2020', url:'https://dzieje.pl/node/113104'},
+  beria:     {label:'IPN, Przystanek Historia, on Beria — read through a search', url:'https://przystanekhistoria.pl/pa2/teksty/70215,Karta-z-dziejow-represji-sowieckich-wobec-obywateli-polskich-dzialalnosc-Lawrent.html'},
+  katyn:     {label:'IPN, the Katyn investigation', url:'https://eng.ipn.gov.pl/en/news/77,Decision-to-commence-investigation-into-Katyn-Massacre.pdf'},
+  archangel: {label:'Suprun & Gerasimova, Historia provinciae, 2021 — read through a search', url:'https://doaj.org/article/892b15bbb28b4ff4b803ce7f806d7069'},
+  hoover:    {label:'Hoover Institution, Polish testimonies', url:'https://www.hoover.org/node/260930'},
+  vaculik:   {label:'J. Vaculík, on interwar Volhynia (PDF)', url:'https://zbc.uz.zgora.pl/repozytorium//Content/83921/17_vaculik_wolyn.pdf'},
+  bronowicki:{label:'Bronowicki & Szuba, Rocznik Kresowy, 2019 (PDF)', url:'https://bazhum.muzhp.pl/media/texts/rocznik-kresowy/2019-r-5-nr-5-z-2/rocznik-kresowy-2019-r5-nr5-z2-bronowicki-szuba.pdf'},
+  zpe:       {label:'ZPE, Polish school material — an interpretation', url:'https://zpe.gov.pl/a/DPhNuPDC7'},
+  sybir:     {label:'Museum of Siberian Memory, “They came at dawn”', url:'https://swiatsybiru.pl/en/10-02-1940-they-came-at-dawn-for-the-first-time/'},
+  ipnLublin: {label:'IPN Lublin, notice on the deportations from Volhynia (PDF)', url:'https://ipn.gov.pl/pl/sledztwa-i-lustracja/sciganie-zbrodni-przeciwko-nar/poszukiwani-swiadkowie-wydarze/24171,OKSZpNP-w-Lublinie-prosi-o-kontakt-osoby-posiadajace-informacje-w-sprawie-wysied.pdf'},
+  pap:       {label:'PAP / dzieje.pl, 2010, quoting the book «W czterdziestym nas Matko na Sibir zesłali»', url:'https://dzieje.pl/aktualnosci/deportacje-polakow'},
+  tokarskyi: {label:'Tokarskyi, Lesya Ukrainka University (PDF)', url:'https://evnuir.vnu.edu.ua/bitstream/123456789/6626/1/Tokarskyi.pdf'},
+  berezne:   {label:'Berezne — Wikipedia', url:'https://en.wikipedia.org/wiki/Berezne'},
+  kalyvas:   {label:'Kalyvas, The Logic of Violence in Civil War — Wikipedia', url:'https://en.wikipedia.org/wiki/The_Logic_of_Violence_in_Civil_War'}
+};
+
+const SEAMS = {
+  village:  {t:'comp', x:'The village is composite. The place is real: the Sluch near Berezne, a Polish town from 1921 to 1939.', s:'berezne'},
+  september:{t:'sec',  x:'Soviet troops entered eastern Poland in September 1939. Common knowledge; not checked here.'},
+  lamp:     {t:'sec',  x:'A kerosene lamp in a Volhynian village of 1940 — likely, not checked.'},
+  stove:    {t:'sec',  x:'The stove takes a quarter of the hut; the icon corner sits diagonal to it. Canon of a Volhynian hut of the 1860s («Live As You Wish»); for 1940 not checked.'},
+  settler:  {t:'ok',   x:'Osadnyk (Ukr.), osadnik (Pol.) — a military settler: a veteran of the 1920 war given land in the east. In 1931 there were over 3,000 settler farms in Polish Volhynia.', s:'vaculik'},
+  hela:     {t:'comp', x:'Hela is composite. No real girl stands behind her.'},
+  lists:    {t:'ok',   x:'The authorities had exact lists, made partly from seized papers of the Polish administration. That it was talked about in this hut is composite.', s:'bockowski'},
+  field:    {t:'ok',   x:'Settlers lived in small colonies — about twelve farms on average across the eastern borderlands.', s:'bronowicki'},
+  knocking: {t:'ok',   x:'Early on 10 February 1940, NKVD “operational triads” knocked on doors in thousands of homes.', s:'sybir'},
+  cold:     {t:'sec',  x:'Memoirs speak of −40 °C that night. A memory, not a weather record.', s:'pap'},
+  bundles:  {t:'ok',   x:'Families got several minutes to pack; sometimes nothing could be taken.', s:'sybir'},
+  sleighs:  {t:'ok',   x:'People were taken to the stations by sleigh, by lorry, on foot.', s:'sybir'},
+  revolver: {t:'ok',   x:'A teenage boy from Dubno county remembered being put on the sleigh “like prisoners, under a revolver” — a nagan.', s:'pap'},
+  flour:    {t:'ok',   x:'«tylko 5 kg mąki» — only 5 kg of flour. The detail is from the testimony of a teenage boy from Dubno county, Volhynia (Bogusław S.). The family on this sleigh is composite.', s:'pap'},
+  stas:     {t:'comp', x:'Staś, thirteen, is composite. Whether a boy looked back at a neighbour — nobody wrote that down.'},
+  cow:      {t:'unk',  x:'What became of the settlers’ houses and cattle in a village like this — not found yet.'},
+  milk:     {t:'comp', x:'Ukrainian: “Someone has to milk her.” Words of a composite person.'},
+  whose:    {t:'sec',  x:'Land and property will come back as a question in 1943. This is our reading — violence and opportunity (Kalyvas) — not a fact.', s:'kalyvas'}
+};
+
+const INTRO = [
+  'Volhynia, February 1940.',
+  'A [[Ukrainian village on the Sluch|village]]. Across the field — a small colony of Polish military settlers.',
+  '[[Since September|september]] the Soviets are here.',
+  'You see through Hanna’s eyes. She is thirty-one.'
+];
+
+const BEATS = [
+  {short:'Evening', time:'9 February 1940 · evening', scene:'evening',
+   lines:[
+     'The [[lamp|lamp]] smokes a little. Petro mends a harness by the [[stove|stove]].',
+     'Hela, the [[settler’s|settler]] girl, brings back the sieve her mother borrowed. [[She is nine.|hela]]',
+     'When the door shuts behind her, Petro says: they say someone is writing [[lists|lists]].',
+     '[[Across the field|field]], the settlers’ window is still lit.'
+   ],
+   map:[
+     {t:'ok',  x:'First decisions in Moscow — 5 December 1939. The authorities had exact lists, made partly from seized papers of the Polish administration.', s:'bockowski'},
+     {t:'ok',  x:'In 1931 military settlers held over 3,000 farms in Polish Volhynia — about 57,000 ha of land from abandoned Russian estates, granted under a law of December 1920.', s:'vaculik'},
+     {t:'sec', x:'Large grants angered Ukrainian peasants short of land. An interpretation in Polish school material.', s:'zpe'}
+   ],
+   note:'Nobody at this table knows the date. You do.'},
+  {short:'Night', time:'Night', scene:'night',
+   lines:[
+     'Dogs. Then horses snorting in the cold — many of them.',
+     'Hanna lies still. Over there someone is [[knocking|knocking]] — loud, and it does not stop.',
+     'The [[cold|cold]] makes the snow squeal under the runners.',
+     'She does not go to the window. Then she does.'
+   ],
+   map:[
+     {t:'ok',  x:'Early on 10 February 1940, NKVD “operational triads” knocked on doors in thousands of homes across Soviet-occupied eastern Poland.', s:'sybir'},
+     {t:'ok',  x:'From the former Volhynian voivodeship this first deportation took military and civilian settlers, and foresters.', s:'ipnLublin'},
+     {t:'sec', x:'Memoirs speak of frost down to −40 °C. A memory, not a weather record.', s:'pap'}
+   ]},
+  {short:'Before dawn', time:'Before dawn', scene:'predawn',
+   lines:[
+     'Lanterns go from room to room over there. People carry out [[bundles|bundles]].',
+     'A child cries, then stops.',
+     'Petro, from the bench: don’t. Not our business. He says it twice.'
+   ],
+   map:[
+     {t:'ok', x:'Families were usually given several minutes to pack; sometimes nothing could be taken.', s:'sybir'},
+     {t:'ok', x:'A teenage boy from Dubno county remembered: they let us take some clothing and only 5 kg of flour.', s:'pap'}
+   ]},
+  {short:'Dawn', time:'10 February 1940 · dawn', scene:'dawn', hold:3500,
+   lines:[
+     'The [[sleighs|sleighs]] come down the village street.',
+     'On the first: Józef, Zofia, the children, one bundle and a small sack. Behind them sits a man with a [[revolver|revolver]] on his knee.',
+     'The sack is flour. [[Five kilograms.|flour]]',
+     '[[Staś|stas]] looks at Hanna at her gate. She does not raise her hand.'
+   ],
+   map:[
+     {t:'ok', x:'To the stations — by sleigh, by lorry, on foot.', s:'sybir'},
+     {t:'ok', x:'The boy from Dubno county: put on the sleigh like prisoners, under a revolver, and driven through the town to the station — “as a laughingstock”.', s:'pap'},
+     {t:'ok', x:'About 140,000 people were taken that night.', s:'sybir'}
+   ]},
+  {short:'Morning', time:'10 February 1940 · morning', scene:'morning',
+   lines:[
+     'Runner tracks lead to the road. The settlers’ door stands open.',
+     'In their barn the cow is lowing. [[Nobody has milked her.|cow]]',
+     'Petro: «[[Хтось мусить подоїти.|milk]]»',
+     '[[Whose cow is she now?|whose]]'
+   ],
+   map:[
+     {t:'ok',  x:'Freight wagons with barred windows, about 50 people in each; the journey took weeks.', s:'pap'},
+     {t:'ok',  x:'This first wave waited up to a year and a half — until the amnesty of August 1941.', s:'sybir'},
+     {t:'ok',  x:'Three more mass deportations followed, the last in 1941.', s:'tokarskyi'},
+     {t:'unk', x:'Who among the locals helped that night — not found yet.'},
+     {t:'unk', x:'What became of the settlers’ houses and cattle in a village like this — not found yet.'}
+   ]}
+];
+
+const WHY = [
+  {t:'sec', x:'In August 1939 Germany and the Soviet Union divided Poland in a secret protocol; in September the Red Army came into the east. Common knowledge — not checked here.'},
+  {t:'ok',  x:'The Soviets cleared out those who would be hardest to Sovietize: leaders, the educated, people with the wrong past — such as fighting the Bolsheviks in 1920. The military settlers were seen as the most patriotic Poles of the borderlands. The aim, in a historian’s words: «oczyszczenia tych obszarów z polskich elit» — to clear these lands of Polish elites.', s:'bockowski'},
+  {t:'ok',  x:'Foresters were taken because they knew the forests, could use weapons and could help partisans — whatever their nationality: Ukrainians and Belarusians were on the lists too.', s:'bockowski'},
+  {t:'ok',  x:'Deportees were sent where labour was short, and the NKVD earned from their work. Land was promised to the landless; in fact the Soviets kept the property and started collective farms.', s:'bockowski'},
+  {t:'sec', x:'Beria’s order of 10 October 1939 called the settlers’ union a military-political agency of the Polish government and a base for counter-revolution. On 2 December he proposed the deportation to Stalin; the decision followed on 5 December.', s:'beria'}
+];
+const AFTER = [
+  {t:'sec', x:'In two special settlements near Arkhangelsk almost one in ten Polish deportees died in the first winter. About 58,000 were sent to the Arkhangelsk region alone.', s:'archangel'},
+  {t:'ok',  x:'The same spring the NKVD shot no fewer than 21,768 Polish citizens — prisoners of war and prisoners, at Katyn and other sites. On 13 April their families were deported.', s:'katyn'},
+  {t:'ok',  x:'Those who got out with the Polish army wrote their testimonies in 1943, in Iraq.', s:'hoover'},
+  {t:'sec', x:'Our reading: in 1940 nobody knew of 1943. That the deported were not in Volhynia when the massacres came was chance, not design — by the sources, the design was to remove them.'}
+];
+
+/* ---------- рисунок: всё кодом ---------- */
+
+function fig(x, g, s, o = {}){
+  const c = o.fill || '#07090c', k = o.child ? .74 : 1, w = o.child ? .8 : 1;
+  const H = (o.bust ? 60 : o.seated ? 96 : 130) * s * k;
+  const r = 10.5 * s * (o.child ? .9 : 1);
+  const hy = g - H + r, sh = hy + r + 5*s;
+  let body;
+  if (o.seated) body = `M${x-14*s} ${sh} Q${x} ${sh-6*s} ${x+14*s} ${sh} L${x+16*s} ${g-40*s} L${x+42*s} ${g-42*s} L${x+44*s} ${g} L${x+33*s} ${g} L${x+31*s} ${g-31*s} L${x-17*s} ${g-31*s} Z`;
+  else {
+    const sw = 15*s*w, ww = 12*s*w, hw = (o.bust ? 17 : o.kerchief ? 25 : 21)*s*w, wy = sh + (g - sh)*.38;
+    body = `M${x-sw} ${sh+3*s} Q${x} ${sh-6*s} ${x+sw} ${sh+3*s} L${x+ww} ${wy} L${x+hw} ${g} L${x-hw} ${g} L${x-ww} ${wy} Z`;
+  }
+  let head = `<circle cx="${x}" cy="${hy}" r="${r}"/>`;
+  if (o.kerchief) head += `<path d="M${x-r-2*s} ${hy+2*s} Q${x} ${hy-r*2.05} ${x+r+2*s} ${hy+2*s} L${x+r*1.5} ${hy+r+9*s} L${x-r*1.5} ${hy+r+9*s} Z"/>`;
+  if (o.cap) head += `<path d="M${x-r-1} ${hy-1*s} Q${x} ${hy-r*1.85} ${x+r+1} ${hy-1*s} Z"/><rect x="${x-r-5*s}" y="${hy-2.5*s}" width="${2*r+10*s}" height="${2.6*s}"/>`;
+  if (o.lookLeft) head += `<circle cx="${x-r*.95}" cy="${hy+1.5*s}" r="${2.4*s}"/>`;
+  let extra = '';
+  if (o.sieve) extra = `<circle cx="${x+19*s}" cy="${g-64*s*k}" r="${11*s}" fill="none" stroke="#6b6357" stroke-width="${3*s}"/>`;
+  if (o.revolver) extra = `<path d="M${x-8*s} ${sh+10*s} L${x-24*s} ${sh+22*s} L${x-22*s} ${sh+25*s} L${x-6*s} ${sh+16*s} Z"/><path d="M${x-24*s} ${sh+19*s} h${-9*s} v${3.5*s} h${5*s} v${4*s} h${4*s} Z"/>`;
+  return `<g fill="${c}">${extra}<path d="${body}"/>${head}</g>`;
+}
+
+function sceneEvening(){
+  return `
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a12"/><stop offset="1" stop-color="#140f0b"/></linearGradient>
+    <linearGradient id="out" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06090d"/><stop offset=".6" stop-color="#0f161e"/><stop offset=".61" stop-color="#1c242d"/><stop offset="1" stop-color="#28313b"/></linearGradient>
+    <radialGradient id="glow" cx=".86" cy=".62" r=".6"><stop offset="0" stop-color="#e3a347" stop-opacity=".38"/><stop offset=".45" stop-color="#b8712f" stop-opacity=".13"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+    <radialGradient id="far" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e3a347" stop-opacity=".5"/><stop offset="1" stop-color="#e3a347" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="960" height="480" fill="url(#wall)"/>
+  <rect y="392" width="960" height="88" fill="#0f0b08"/>
+  <rect y="62" width="960" height="18" fill="#2c2015"/><rect y="80" width="960" height="4" fill="#19120c"/>
+  <path d="M0 150 H228 Q246 150 246 168 V392 H0 Z" fill="#2c2924"/>
+  <path d="M0 150 H228 Q246 150 246 168 V196 H0 Z" fill="#34302a"/>
+  <rect x="148" y="300" width="66" height="58" rx="27" fill="#0b0806"/>
+  <ellipse cx="181" cy="347" rx="22" ry="6" fill="#7a3d18" opacity=".5"/>
+  <rect x="560" y="150" width="150" height="120" fill="url(#out)"/>
+  <circle cx="648" cy="222" r="16" fill="url(#far)"/>
+  <rect x="645" y="219" width="7" height="6" fill="#e3a347"/>
+  <rect x="560" y="150" width="150" height="120" fill="none" stroke="#3a2b1d" stroke-width="10"/>
+  <path d="M635 150 V270 M560 210 H710" stroke="#3a2b1d" stroke-width="6"/>
+  <rect x="862" y="112" width="26" height="34" fill="#4a3e26"/><rect x="894" y="108" width="30" height="40" fill="#54472b"/>
+  <path d="M852 104 Q900 92 934 104 L930 118 Q900 108 856 118 Z" fill="#857f74"/>
+  <rect x="720" y="318" width="214" height="12" fill="#3a2a1b"/>
+  <rect x="736" y="330" width="10" height="62" fill="#2a1e14"/><rect x="908" y="330" width="10" height="62" fill="#2a1e14"/>
+  <path d="M818 318 h24 l-4 -10 h-16 z" fill="#5a4a30"/>
+  <path d="M823 308 q7 -26 14 0 z" fill="#f0b25a"/>
+  <path d="M820 308 q10 -44 20 0" fill="none" stroke="#cdb88f" stroke-opacity=".45" stroke-width="2"/>
+  <rect width="960" height="480" fill="url(#glow)"/>
+  <rect x="250" y="352" width="120" height="8" fill="#2a1e14"/><rect x="262" y="360" width="7" height="32" fill="#22180f"/><rect x="352" y="360" width="7" height="32" fill="#22180f"/>
+  ${fig(292, 352, 1, {seated:true, cap:true})}
+  ${fig(470, 392, 1, {child:true, kerchief:true, sieve:true})}
+  ${fig(640, 392, 1.02, {kerchief:true})}`;
+}
+
+function sceneNight(dawnish){
+  const lanterns = dawnish
+    ? [[548,284],[574,292],[612,288],[640,296],[668,284],[700,292]]
+    : [[560,288],[640,292]];
+  return `
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${dawnish ? '#0b121c' : '#04070b'}"/><stop offset="1" stop-color="${dawnish ? '#1b2533' : '#0c121a'}"/></linearGradient>
+    <linearGradient id="snow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#18202a"/><stop offset="1" stop-color="#27303a"/></linearGradient>
+  </defs>
+  <rect width="960" height="300" fill="url(#sky)"/>
+  <rect y="298" width="960" height="182" fill="url(#snow)"/>
+  ${dawnish ? '' : '<g fill="#8f9aa6" opacity=".55"><circle cx="300" cy="110" r="1.2"/><circle cx="420" cy="90" r="1"/><circle cx="520" cy="140" r="1.3"/><circle cx="690" cy="100" r="1"/><circle cx="610" cy="70" r="1.1"/><circle cx="350" cy="170" r="1"/></g>'}
+  <path d="M200 300 L230 248 L262 300 Z M250 300 L276 258 L300 300 Z M760 300 L784 252 L808 300 Z" fill="#06080b"/>
+  <rect x="520" y="252" width="120" height="48" fill="#06080b"/>
+  <path d="M510 254 L580 214 L650 254 Z" fill="#06080b"/>
+  <rect x="660" y="264" width="80" height="36" fill="#06080b"/><path d="M654 266 L700 242 L746 266 Z" fill="#06080b"/>
+  <rect x="540" y="268" width="10" height="9" fill="#e3a347" opacity="${dawnish ? .95 : .75}"/>
+  <rect x="604" y="268" width="10" height="9" fill="#e3a347" opacity="${dawnish ? .95 : .35}"/>
+  ${dawnish ? `
+    <g fill="#06080b">
+      <ellipse cx="470" cy="300" rx="26" ry="10"/><path d="M450 296 L438 280 L444 278 L456 292 Z"/>
+      <path d="M492 302 h46 l-4 10 h-40 z"/>
+      ${fig(596, 304, .32, {})}${fig(624, 304, .32, {kerchief:true})}${fig(652, 304, .25, {child:true})}
+    </g>` : ''}
+  ${lanterns.map(([x, y]) => `<circle class="lantern" cx="${x}" cy="${y}" r="2.6" fill="#f0b25a"/>`).join('')}
+  <path fill="#0f0b08" fill-rule="evenodd" d="M0 0 H960 V480 H0 Z M200 70 H760 V410 H200 Z"/>
+  <rect x="200" y="70" width="560" height="340" fill="none" stroke="#33261a" stroke-width="14"/>
+  <path d="M480 70 V410 M200 240 H760" stroke="#33261a" stroke-width="9"/>`;
+}
+
+function sceneDawn(){
+  const pickets = Array.from({length:12}, (_, i) => `<rect x="${i*15+4}" y="${300 + (i%2)*4}" width="7" height="${62 - (i%2)*4}"/>`).join('');
+  return `
+  <defs>
+    <linearGradient id="dsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141d28"/><stop offset=".55" stop-color="#2d3644"/><stop offset="1" stop-color="#57505a"/></linearGradient>
+    <linearGradient id="dsnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#454d57"/><stop offset="1" stop-color="#5d6670"/></linearGradient>
+  </defs>
+  <rect width="960" height="300" fill="url(#dsky)"/>
+  <rect y="292" width="960" height="188" fill="url(#dsnow)"/>
+  <path d="M0 296 Q120 282 260 292 T560 288 T960 292 V300 H0 Z" fill="#10141a"/>
+  <path d="M880 292 h70 v-26 l-35 -18 l-35 18 z" fill="#0d1116"/>
+  <g fill="#0b0e12" opacity=".8"><path d="M860 304 h46 l-3 8 h-40 z"/><ellipse cx="844" cy="302" rx="12" ry="5"/></g>
+  <g fill="#0b0e12">${pickets}<rect x="0" y="314" width="186" height="5"/></g>
+  ${fig(214, 372, .92, {kerchief:true, fill:'#0a0c10'})}
+  <g id="sleigh">
+    <g fill="#0b0d10" stroke="#0b0d10" stroke-linecap="round">
+      <!-- лошадь идёт влево: корпус, шея, голова, уши, хвост, ноги в шаге -->
+      <ellipse cx="432" cy="318" rx="48" ry="16" stroke="none"/>
+      <path stroke="none" d="M398 312 L378 288 Q372 279 362 281 L344 294 Q340 300 346 302 L358 300 L370 296 L388 324 Z"/>
+      <path stroke="none" d="M364 281 L362 270 L370 279 Z"/>
+      <path fill="none" stroke-width="5" d="M478 312 Q490 322 488 344"/>
+      <path fill="none" stroke-width="5" d="M402 328 L392 372 M414 330 L418 372 M452 330 L448 372 M466 328 L472 372"/>
+    </g>
+    <path d="M420 318 L526 342" stroke="#0b0d10" stroke-width="3"/>
+    <path d="M518 336 L742 336 L730 364 L530 364 Z" fill="#191510"/>
+    <path d="M510 374 Q518 366 538 370 L736 370 Q752 370 758 360" fill="none" stroke="#0a0806" stroke-width="4"/>
+    ${fig(556, 338, 1, {bust:true, cap:true})}
+    ${fig(596, 338, 1, {bust:true, kerchief:true})}
+    <ellipse cx="624" cy="330" rx="13" ry="9" fill="#26211c"/>
+    ${fig(642, 338, 1, {bust:true, child:true, lookLeft:true})}
+    <rect x="656" y="320" width="13" height="17" rx="4" fill="#b5a88c"/>
+    ${fig(682, 338, 1, {bust:true, child:true, kerchief:true})}
+    ${fig(722, 332, 1, {bust:true, cap:true, revolver:true, fill:'#06080a'})}
+  </g>`;
+}
+
+function sceneMorning(){
+  return `
+  <defs>
+    <linearGradient id="msky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6873"/><stop offset="1" stop-color="#848e98"/></linearGradient>
+    <linearGradient id="msnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c868f"/><stop offset="1" stop-color="#939ca4"/></linearGradient>
+  </defs>
+  <rect width="960" height="300" fill="url(#msky)"/>
+  <rect y="290" width="960" height="190" fill="url(#msnow)"/>
+  <path d="M0 296 Q160 284 320 292 T700 288 T960 294 V300 H0 Z" fill="#3e464f"/>
+  <rect x="300" y="250" width="220" height="92" fill="#2b3036"/>
+  <path d="M284 254 L410 196 L536 254 Z" fill="#262a30"/>
+  <path d="M296 248 L410 200 L524 248 L520 252 L410 206 L300 252 Z" fill="#b0b8be"/>
+  <rect x="382" y="284" width="32" height="58" fill="#040506"/>
+  <rect x="452" y="276" width="26" height="22" fill="#15181c"/><rect x="336" y="276" width="26" height="22" fill="#15181c"/>
+  <rect x="590" y="270" width="140" height="72" fill="#25292e"/>
+  <path d="M578 272 L660 232 L742 272 Z" fill="#202429"/>
+  <path d="M586 268 L660 236 L734 268 L730 271 L660 241 L590 271 Z" fill="#a9b1b7"/>
+  <rect x="640" y="296" width="30" height="46" fill="#08090b"/>
+  <path d="M646 318 q8 -10 18 -4 q4 6 0 14 l-6 2 q-6 -6 -12 -2 z" fill="#1b1e22"/>
+  <path d="M392 346 C470 380 610 410 900 476" fill="none" stroke="#5f6870" stroke-width="3"/>
+  <path d="M406 346 C486 376 630 404 930 470" fill="none" stroke="#5f6870" stroke-width="3"/>
+  <g fill="#6a737b">${Array.from({length:9}, (_, i) => `<ellipse cx="${430 + i*52}" cy="${362 + i*12}" rx="4" ry="2"/>`).join('')}</g>`;
+}
+
+const SCENES = {evening:sceneEvening, night:() => sceneNight(false), predawn:() => sceneNight(true), dawn:sceneDawn, morning:sceneMorning};
+const SCENE_LABEL = {
+  evening:'Inside the hut in the evening: Petro by the stove, a girl with a sieve, Hanna against the window; across the field a lit window.',
+  night:'Night through the hut window: the settlers’ house across the snow, two lanterns.',
+  predawn:'Before dawn through the window: lanterns at the settlers’ house, a sleigh and people with bundles.',
+  dawn:'Dawn on the village street: a sleigh with a family, a small pale sack, a man with a revolver at the back; Hanna at her gate.',
+  morning:'Morning: the settlers’ house with its door open, runner tracks in the snow, the barn.'
+};
+
+/* ---------- текст со швами ---------- */
+function seamify(line){
+  return line.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, text, key) =>
+    `<span class="seam" tabindex="0" data-k="${key}" data-t="${SEAMS[key].t}">${text}</span>`);
+}
+function tierBadge(t){
+  const d = TIERS[t];
+  return `<span class="tier" data-t="${t}" title="${d.tip}">${d.mark} ${d.name}</span>`;
+}
+function srcLine(key){
+  if (!key) return '';
+  const s = SRC[key];
+  return `<span class="src">Source: <a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a></span>`;
+}
+
+/* ---------- состояние ---------- */
+const $ = id => document.getElementById(id);
+let i = -1;            // -1 — вступление, 0..4 — такты, 5 — конец
+let mapOpen = false;
+let holdTimer = null;
+
+function renderBeatsNav(){
+  $('beats').innerHTML = BEATS.map((b, n) =>
+    `<button data-n="${n}" ${n === i ? 'aria-current="step"' : ''} ${i < 0 ? 'disabled' : ''} title="${b.time}">${b.short}</button>`).join('');
+}
+
+function render(){
+  hideCard();
+  clearTimeout(holdTimer);
+  renderBeatsNav();
+  const stage = $('stage'), controls = $('controls');
+  if (i < 0 || i >= BEATS.length){
+    closeMap();
+    stage.style.display = 'none';
+    $('time').textContent = '';
+    controls.style.display = 'none';
+    $('horizon').innerHTML = i < 0 ? introHTML() : endHTML();
+    const b = $('screenBtn');
+    b.addEventListener('click', () => { i = i < 0 ? 0 : -1; render(); });
+    return;
+  }
+  const beat = BEATS[i];
+  stage.style.display = '';
+  controls.style.display = '';
+  $('scene').innerHTML = SCENES[beat.scene]();
+  $('scene').setAttribute('aria-label', SCENE_LABEL[beat.scene]);
+  $('time').textContent = beat.time;
+  $('horizon').innerHTML = beat.lines.map(l => `<p>${seamify(l)}</p>`).join('');
+  $('back').style.visibility = 'visible';
+  const next = $('next');
+  next.textContent = i === BEATS.length - 1 ? 'End' : 'Next →';
+  next.classList.toggle('waiting', !!beat.hold);
+  if (beat.hold) holdTimer = setTimeout(() => next.classList.remove('waiting'), beat.hold);
+  renderMap();
+}
+
+function introHTML(){
+  return `<div class="screen">${INTRO.map((l, n) => `<p class="${n === 0 ? 'lead' : ''}">${seamify(l)}</p>`).join('')}
+    <button id="screenBtn">Begin</button></div>`;
+}
+
+function endHTML(){
+  const used = new Set();
+  [...INTRO, ...BEATS.flatMap(b => b.lines)].forEach(l => l.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, (_, k) => used.add(k)));
+  const seen = new Set();
+  const items = [...[...used].map(k => SEAMS[k]), ...BEATS.flatMap(b => b.map), ...WHY, ...AFTER]
+    .filter(d => !seen.has(d.x) && seen.add(d.x));   // один факт — один счёт
+  const count = {ok:0, sec:0, unk:0, comp:0};
+  items.forEach(d => count[d.t]++);
+  const gaps = [...new Set(items.filter(d => d.t === 'unk').map(d => d.x))];
+  const srcs = [...new Set(items.filter(d => d.s).map(d => d.s))];
+  return `<div class="screen">
+    <p class="lead">Everyone here is composite. The night is real.</p>
+    <div class="ledger">In this episode: ${Object.keys(count).map(t => `${tierBadge(t)}${count[t]}`).join(' &nbsp; ')}</div>
+    <h2>Not found yet</h2><ul class="gaps">${gaps.map(g => `<li>${g}</li>`).join('')}</ul>
+    <h2>Sources</h2><ul class="sources">${srcs.map(k => `<li><a href="${SRC[k].url}" target="_blank" rel="noopener">${SRC[k].label} ↗</a></li>`).join('')}</ul>
+    <button id="screenBtn">From the beginning</button></div>`;
+}
+
+/* ---------- карта ---------- */
+function renderMap(){
+  if (i < 0 || i >= BEATS.length) return;
+  const beat = BEATS[i];
+  $('mapList').innerHTML = beat.map.map(m => `<li>${tierBadge(m.t)}${m.x}${srcLine(m.s)}</li>`).join('');
+  $('mapNote').textContent = beat.note || '';
+  $('whyList').innerHTML = WHY.map(m => `<li>${tierBadge(m.t)}${m.x}${srcLine(m.s)}</li>`).join('');
+  $('afterList').innerHTML = AFTER.map(m => `<li>${tierBadge(m.t)}${m.x}${srcLine(m.s)}</li>`).join('');
+}
+function openMap(){ mapOpen = true; renderMap(); $('map').hidden = false; $('mapBtn').setAttribute('aria-pressed', 'true'); }
+function closeMap(){ mapOpen = false; $('map').hidden = true; $('mapBtn').setAttribute('aria-pressed', 'false'); }
+$('mapBtn').addEventListener('click', () => mapOpen ? closeMap() : openMap());
+$('mapClose').addEventListener('click', closeMap);
+
+/* ---------- карточка шва ---------- */
+const card = $('card');
+let hideT = null;
+function showCard(el){
+  clearTimeout(hideT);
+  const d = SEAMS[el.dataset.k];
+  card.innerHTML = `${tierBadge(d.t)}<p>${d.x}</p>${srcLine(d.s)}`;
+  card.hidden = false;
+  const r = el.getBoundingClientRect(), cw = Math.min(340, innerWidth - 24);
+  card.style.width = cw + 'px';
+  card.style.left = Math.min(Math.max(12, r.left + r.width / 2 - cw / 2), innerWidth - cw - 12) + 'px';
+  let top = r.bottom + 10;
+  card.style.top = top + 'px';
+  if (top + card.offsetHeight > innerHeight - 8) card.style.top = Math.max(8, r.top - card.offsetHeight - 10) + 'px';
+}
+function hideCard(){ card.hidden = true; }
+document.addEventListener('mouseover', e => { const s = e.target.closest('.seam'); if (s) showCard(s); });
+document.addEventListener('mouseout', e => {
+  if (e.target.closest('.seam') || e.target.closest('.card')) { clearTimeout(hideT); hideT = setTimeout(hideCard, 260); }
+});
+card.addEventListener('mouseover', () => clearTimeout(hideT));
+document.addEventListener('focusin', e => { const s = e.target.closest('.seam'); if (s) showCard(s); });
+document.addEventListener('click', e => {
+  const s = e.target.closest('.seam');
+  if (s) { card.hidden ? showCard(s) : hideCard(); return; }
+  if (!e.target.closest('.card')) hideCard();
+});
+
+/* ---------- ходьба по ночи ---------- */
+function go(d){
+  const n = i + d;
+  if (n < -1 || n > BEATS.length) return;
+  i = n; render();
+}
+$('back').addEventListener('click', () => go(-1));
+$('next').addEventListener('click', () => go(1));
+$('beats').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { i = +b.dataset.n; render(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { hideCard(); closeMap(); return; }
+  if (i < 0 || i >= BEATS.length) return;
+  if (e.key === 'ArrowRight' && !$('next').classList.contains('waiting')) go(1);
+  else if (e.key === 'ArrowLeft') go(-1);
+  else if (e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь') mapOpen ? closeMap() : openMap();
+});
+
+render();
+</script>
+</body>
+</html>

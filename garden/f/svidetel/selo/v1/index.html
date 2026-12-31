@@ -1,0 +1,769 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Witness · A month after the night</title>
+<style>
+  :root{
+    --bg:#0b0e12; --panel:#11151b; --panel2:#171c23; --ink:#ddd7ca; --dim:#a19c90; --faint:#6f6c66;
+    --line:#2a3039; --warm:#e3a347; --cold:#8fa6b5;
+    --t-ok:#93b98d; --t-sec:#d9a35b; --t-unk:#9aa0a8; --t-comp:#b9a2d2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font:16px/1.55 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:14px 16px 32px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  h1{margin:4px 0 0;font-weight:normal;font-size:22px;line-height:1.25}
+  .ver{font:12px/1.3 system-ui,-apple-system,sans-serif;color:var(--faint);margin-top:3px}
+  .ver a{color:var(--dim)}
+  .clock{font:13px/1.3 system-ui,-apple-system,sans-serif;color:var(--dim);letter-spacing:.04em}
+  .first{color:var(--dim);font-size:15px;margin:8px 0 10px}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:14px;align-items:start}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+  .stage{position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#07090c}
+  canvas{display:block;width:100%;height:auto;cursor:pointer}
+  .tip{position:absolute;pointer-events:none;background:rgba(17,21,27,.92);border:1px solid #3b414b;border-radius:4px;
+    padding:4px 8px;font:12px/1.35 system-ui,-apple-system,sans-serif;color:var(--ink);white-space:nowrap}
+  .tip[hidden]{display:none}
+
+  .hanna{margin:10px 2px 0;min-height:52px;font-size:17px}
+  .hanna .who{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--warm);margin-right:8px;cursor:help}
+
+  .bar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .bar button{background:var(--panel2);border:1px solid var(--line);padding:6px 12px;border-radius:5px;cursor:pointer;
+    font:13px/1.2 system-ui,-apple-system,sans-serif}
+  .bar button:hover{border-color:#5b5f66}
+  .bar button[aria-pressed="true"]{border-color:var(--warm);color:var(--warm)}
+  .bar .spacer{flex:1}
+  .seed{font:12px system-ui,-apple-system,sans-serif;color:var(--faint)}
+
+  details.knobs{margin-top:10px;border:1px solid var(--line);border-radius:6px;padding:8px 12px;background:var(--panel)}
+  details.knobs summary{cursor:pointer;font:13px system-ui,-apple-system,sans-serif;color:var(--dim)}
+  .knob{display:grid;grid-template-columns:200px 1fr 48px;gap:10px;align-items:center;margin:8px 0;font:13px system-ui,-apple-system,sans-serif}
+  .knob label{color:var(--ink);cursor:help}
+  .knob output{color:var(--dim);text-align:right}
+  .knob input{width:100%;accent-color:var(--warm)}
+  @media (max-width:560px){.knob{grid-template-columns:1fr 48px}.knob input{grid-column:1/3}}
+
+  aside.side{border:1px solid var(--line);border-radius:6px;background:var(--panel);padding:12px 14px;font-size:14.5px}
+  aside.side h2{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin:14px 0 6px}
+  aside.side h2:first-child{margin-top:0}
+  .card .name{font-size:17px;margin-bottom:2px}
+  .card .ctx{font:12px system-ui,-apple-system,sans-serif;color:var(--dim);margin-bottom:6px}
+  .card dl{margin:0}
+  .card dt{font:600 10px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:8px;cursor:help}
+  .card dd{margin:2px 0 0}
+  .card .empty{color:var(--faint)}
+  .chron{list-style:none;margin:0;padding:0;max-height:340px;overflow-y:auto}
+  .chron li{border-top:1px solid var(--line);padding:6px 0;line-height:1.45}
+  .chron .d{font:11px system-ui,-apple-system,sans-serif;color:var(--faint);margin-right:6px}
+
+  .map{position:fixed;top:0;right:0;height:100%;width:min(400px,94vw);background:var(--panel);border-left:1px solid var(--line);
+    padding:18px 18px 24px;overflow-y:auto;box-shadow:-12px 0 30px rgba(0,0,0,.45);z-index:20;font-size:15px}
+  .map[hidden]{display:none}
+  .map-head{display:flex;justify-content:space-between;align-items:center}
+  .map-head span{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--warm)}
+  .map-head button{background:none;border:none;font-size:22px;cursor:pointer;color:var(--dim);padding:0 4px}
+  .map ul{list-style:none;margin:10px 0 0;padding:0}
+  .map li{border-top:1px solid var(--line);padding:10px 0;line-height:1.5}
+  .model{margin-top:14px;padding:10px 12px;border:1px dashed #4a4f58;border-radius:6px;color:var(--ink)}
+  .tier{display:inline-block;font:600 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 6px 3px 4px;border-radius:3px;margin-right:6px;vertical-align:1px;cursor:help;white-space:nowrap}
+  .tier[data-t="ok"]{color:var(--t-ok);background:rgba(147,185,141,.1)}
+  .tier[data-t="sec"]{color:var(--t-sec);background:rgba(217,163,91,.1)}
+  .tier[data-t="unk"]{color:var(--t-unk);background:rgba(154,160,168,.1)}
+  .tier[data-t="comp"]{color:var(--t-comp);background:rgba(185,162,210,.1)}
+  .src{display:block;margin-top:4px;font:12px/1.4 system-ui,-apple-system,sans-serif;color:var(--dim)}
+  .src a{color:var(--dim)}
+
+  .summary{position:fixed;inset:0;background:rgba(5,7,9,.82);display:flex;align-items:center;justify-content:center;z-index:30;padding:16px}
+  .summary[hidden]{display:none}
+  .sum-box{max-width:560px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+  .sum-box h2{margin:0 0 8px;font-weight:normal;font-size:22px}
+  .sum-box .ans{font-size:18px;margin:0 0 12px}
+  .sum-box ul{margin:0 0 12px;padding-left:18px;color:var(--dim)}
+  .sum-box .note{font-size:14px;color:var(--dim)}
+  .sum-box .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+  .sum-box button{background:var(--panel2);border:1px solid var(--line);padding:8px 14px;border-radius:5px;cursor:pointer;font:13px system-ui,-apple-system,sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">The Witness · Volhynia · the living village</div>
+      <h1>A month after the night</h1>
+      <div class="ver">v0.4 · 28 Oct 2026 · after <a href="../../epizody/noch-1940/index.html" title="Night of 10 February 1940">Episode 1</a></div>
+    </div>
+    <div class="clock" id="clock"></div>
+  </header>
+  <p class="first">The settlers were taken at dawn on 10 February 1940. Their yard stands open, their cow is in the barn. Watch the village for a month; click a yard to see why it acts as it does.</p>
+
+  <div class="grid">
+    <div>
+      <div class="stage"><canvas id="cv" width="800" height="480" aria-label="The village from above"></canvas><div class="tip" id="tip" hidden></div></div>
+      <div class="hanna" id="hanna"></div>
+      <div class="bar">
+        <button id="play" title="Stop or go on (space)">Pause</button>
+        <button data-sp="1" title="One day in sixteen seconds">×1</button>
+        <button data-sp="4" title="Four times faster">×4</button>
+        <button data-sp="16" title="Sixteen times faster: the month in half a minute">×16</button>
+        <span class="spacer"></span>
+        <button id="mapBtn" aria-pressed="false" title="The map: what the record says about this month — and what it does not (key M)">Map</button>
+        <button id="newBtn" title="A new world with the same conditions: same people, other tempers and chances">Another world</button>
+        <span class="seed" id="seed" title="The number of this world: the same number and conditions give the same month"></span>
+      </div>
+      <details class="knobs"><summary title="The conditions of this village. You change the conditions, not the will of the people.">Conditions</summary><div id="knobs"></div></details>
+    </div>
+    <aside class="side">
+      <h2 title="Click a yard in the village">The yard</h2>
+      <div class="card" id="card"><span class="empty">Click a yard to see what it needs, what it believes and what it can do.</span></div>
+      <h2 title="Only what stands out: the first, the rare, the turning points">Chronicle</h2>
+      <ol class="chron" id="chron"></ol>
+    </aside>
+  </div>
+</div>
+
+<aside class="map" id="map" hidden aria-label="The map">
+  <div class="map-head"><span>The map</span><button id="mapClose" title="Back to the village (Esc)" aria-label="Close the map">×</button></div>
+  <ul id="mapList"></ul>
+  <div class="model" id="modelNote"></div>
+</aside>
+
+<div class="summary" id="summary" hidden><div class="sum-box" id="sumBox"></div></div>
+
+<script>
+'use strict';
+
+const W = 800, H = 480, DAY = 480, DAYS = 30, TPS = 30;
+const MONTHS = ['January', 'February', 'March'];
+
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const lvl = v => v > .66 ? 'strong' : v > .33 ? 'some' : 'little';
+function dateOf(day){ const d = new Date(Date.UTC(1940, 1, 9 + day)); return `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]} 1940`; }
+
+const YARDS0 = [
+  {id:'hanna',   short:'Hanna',      name:'Hanna & Petro',    group:'ua', x:285, y:238, cow:true,  fod:12, poor:.40, tie:.40,  tieWhy:'Hela borrowed their sieve; neighbours across the field'},
+  {id:'ostap',   short:'Ostap',      name:'Ostap & Marta',    group:'ua', x:215, y:326, cow:true,  fod:7,  poor:.60, tie:-.40, tieWhy:'the settlers got the land Ostap’s father had leased'},
+  {id:'paraska', short:'Paraska',    name:'Paraska, a widow', group:'ua', x:215, y:238, cow:false, fod:0,  poor:.90, tie:0,    tieWhy:''},
+  {id:'ivan',    short:'Ivan',       name:'Ivan the smith',   group:'ua', x:355, y:326, cow:true,  fod:15, poor:.30, tie:.20,  tieWhy:'he mended Józef’s plough'},
+  {id:'hryts',   short:'Hryts',      name:'Hryts & Odarka',   group:'ua', x:145, y:326, cow:false, fod:0,  poor:.85, tie:0,    tieWhy:''},
+  {id:'dmytro',  short:'Dmytro',     name:'Dmytro & Olena',   group:'ua', x:285, y:326, cow:true,  fod:10, poor:.50, tie:0,    tieWhy:''},
+  {id:'bondar',  short:'Bondars',    name:'The Bondars',      group:'ua', x:355, y:238, cow:true,  fod:18, poor:.20, tie:.10,  tieWhy:'they sold the settlers a calf'},
+  {id:'fedir',   short:'Fedir',      name:'Old Fedir',        group:'ua', x:145, y:238, cow:true,  fod:9,  poor:.60, tie:0,    tieWhy:''},
+  {id:'riva',    short:'Riva',       name:'Riva & Moshe, the shop by the road', group:'jw', x:452, y:150, cow:false, fod:0, poor:.50, tie:.30, tieWhy:'Zofia bought thread and salt at their shop'},
+  {id:'wiktor',  short:'Wiktor',     name:'Wiktor & Janina',  group:'pl', x:600, y:252, cow:true,  fod:14, poor:.40, tie:.70,  tieWhy:'friends; they came from the same county'},
+  {id:'stasia',  short:'Stanisława', name:'Old Stanisława',   group:'pl', x:690, y:336, cow:false, fod:0,  poor:.70, tie:.50,  tieWhy:'Zofia’s godmother'},
+  {id:'wrona',   short:'Wronas',     name:'The Wronas',       group:'pl', x:610, y:352, cow:true,  fod:11, poor:.50, tie:.30,  tieWhy:'neighbours in the colony'}
+];
+const GROUP = {ua:'a Ukrainian yard', pl:'a Polish yard in the colony', jw:'a Jewish yard'};
+const FARM = {x:690, y:218};          // двор высланных: хата, хлев, стог
+const COMMITTEE = {x:420, y:206};     // временный комитет села
+const WELL = {x:250, y:282};
+
+const K = {hunger:.6, fear:.5, shame:.6, state:12};
+const RUCHKI = [
+  {id:'hunger', nazv:'Hunger before spring', min:0, max:1, shag:.05, tip:'How short of hay the village is before spring. Sets each yard’s stock in a new world and presses on every day.'},
+  {id:'fear',   nazv:'Fear of the next list', min:0, max:1, shag:.05, tip:'How strongly the rumour of another deportation works. The next list did come — on 13 April 1940.'},
+  {id:'shame',  nazv:'Shame to take', min:0, max:1, shag:.05, tip:'What it costs to take from the deported. Sets each yard’s threshold: how many others must take first.'},
+  {id:'state',  nazv:'Committee comes around day', min:1, max:31, shag:1, tip:'Around which day the authorities come to write down and seal the yard (give or take three days). The record is silent on this. 31: not on their own — a report can still bring them.'}
+];
+
+let rnd, S;
+
+function thetaOf(y){ return Math.round(K.shame * (1 - y.bold) * 4 + .3); }   // порог: скольких соседей надо увидеть берущими, чтобы взять самому
+
+function newWorld(seed){
+  rnd = mulberry32(seed);
+  const yards = YARDS0.map(y0 => {
+    const bold = rnd(), kind = rnd(), amb = rnd() * .6;
+    return Object.assign({}, y0, {bold, kind, amb, theta:0,
+      fodder: y0.cow ? Math.max(4, Math.round(y0.fod * (1.5 - K.hunger))) : 0,
+      fear:0, trust:{}, seen:new Set(), grudges:[], took:{hay:0, cow:false, things:0}, cared:0,
+      reported:false, reportedOn:false, hasCow:false, act:'stay', why:[], night:false, target:null, busy:false});
+  });
+  for (const a of yards) for (const b of yards) if (a !== b) {
+    const d = dist(a, b);
+    a.trust[b.id] = (d < 90 ? .25 : d < 180 ? .1 : 0) + (a.group === b.group ? .1 : 0) + (rnd() - .5) * .2;
+  }
+  for (const y of yards) y.theta = thetaOf(y);
+  S = {seed, takt:0, day:1, yards, by:Object.fromEntries(yards.map(y => [y.id, y])),
+    farm:{hay:24, things:10, cowAt:'farm', cowHunger:0, fedToday:false, plannedCare:false, sealed:false, officialCame:false,
+          officialDay: K.state >= 31 ? Infinity : Math.max(2, K.state + Math.floor(rnd() * 7) - 3), officialPlanned:false, carers:new Set(), takers:new Set(),
+          reportedBy:{}, cowDay:0, kept:false, stateDay:0, deadDay:0},
+    walkers:[], tracks:[], snowNext:false, chron:[], firsts:new Set(), hanna:{day:1, text:'The settlers were taken at dawn. Across the field their door stands open.'},
+    hannaSeen:[], hannaHeard:null, wellToday:[], grudges:0, reports:0, firstTake:0, ended:false, answer:null};
+  return S;
+}
+
+function chron(tekst, key){
+  if (key) { if (S.firsts.has(key)) return; S.firsts.add(key); }
+  S.chron.unshift({takt:S.takt, day:S.day, tekst});
+}
+
+/* ---------- сутки ---------- */
+function lightAt(t){ // 0 ночь … 1 день; февральская ночь длинная: рассвет 0–30, день 30–270, сумерки 270–320, ночь 320–480
+  if (t < 30) return .15 + .85 * t / 30;
+  if (t < 270) return 1;
+  if (t < 320) return 1 - .85 * (t - 270) / 50;
+  return .15;
+}
+
+function shuffle(a){ for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function dawn(){
+  const f = S.farm;
+  if (S.snowNext) S.tracks = [];                // ночью шёл снег — следы замело
+  for (const tr of S.tracks) if (tr.night && tr.carry && !tr.noticed) {
+    tr.noticed = true;
+    for (const y of S.yards) if (y.id !== tr.who && dist(y, S.by[tr.who]) < 75 && rnd() < .55) see(y, S.by[tr.who], tr.carry, true);
+  }
+  S.snowNext = rnd() < .22;
+  for (const y of S.yards) {
+    if (y.cow) y.fodder = Math.max(0, y.fodder - 1);
+    if (y.hasCow) y.fodder = Math.max(0, y.fodder - 1);        // корова высланных ест их сено
+  }
+  if (f.cowAt === 'farm' && S.day > 1) {
+    if (!f.fedToday) f.cowHunger++;
+    if (f.cowHunger >= 5) { f.cowAt = 'dead'; f.deadDay = S.day; chron('The settlers’ cow died in the barn. For five days nobody had fed her.', 'dead'); }
+    else if (f.cowHunger >= 1) chron('Across the field the settlers’ cow lowed all day: nobody came to feed her.', 'low');
+  }
+  f.fedToday = false; f.plannedCare = false;
+  for (const y of S.yards) {
+    const base = y.group === 'pl' ? .5 + .45 * K.fear : .12 + .25 * K.fear;
+    y.fear = clamp01(base + (f.officialCame ? .12 : 0) + (y.reportedOn ? .25 : 0));
+  }
+  for (const y of S.yards) if (y.group !== 'pl') for (const p of S.yards) if (p.group === 'pl' && y.trust[p.id] < .5) y.trust[p.id] -= .012 * K.fear;
+  if (!f.officialCame && !f.officialPlanned && S.day >= f.officialDay) {
+    f.officialPlanned = true;
+    S.walkers.push({who:'official', home:{x:COMMITTEE.x, y:COMMITTEE.y}, to:{x:FARM.x - 14, y:FARM.y + 16}, start:100, day:S.day,
+      phase:'wait', x:COMMITTEE.x, y:COMMITTEE.y, act:'official', carry:null, trail:[], seenBy:new Set()});
+  }
+  for (const y of shuffle(S.yards.slice())) if (!y.busy) { decide(y); plan(y); }
+}
+
+/* ---------- решение двора: нужды · мнения · возможности ---------- */
+function decide(y){
+  const f = S.farm, open = !f.sealed, known = y.seen.size;
+  const fresh = 1 + .6 * Math.max(0, (6 - S.day) / 6);                // первые дни после высылки стыднее
+  const shame = K.shame * fresh * (1 - y.bold) * .6 * Math.max(0, 1 - known / 4);
+  const risk = (f.officialCame ? .6 : 0) + y.fear * .25;
+  const pos = Math.max(0, y.tie), neg = Math.max(0, -y.tie);
+  const pressure = y.cow ? clamp01((8 - y.fodder) / 8 + K.hunger * .15) : 0;
+  const took = known ? `had seen ${known} neighbour${known === 1 ? '' : 's'} take (needed ${y.theta})`
+                     : y.theta ? `nobody had taken yet (needed ${y.theta} to go first)` : 'needed nobody to go first';
+  const c = [];
+  if (open && f.cowAt === 'farm') {
+    c.push(['care', .45 * y.kind * (f.cowHunger >= 1 ? 1 : .5) + .7 * pos + .25 * (y.cow ? 0 : y.poor)
+            - (y.group === 'pl' ? .3 * y.fear : .1 * K.fear) - (f.plannedCare ? .6 : 0),
+            [`feels for the animal (${lvl(y.kind)})`, pos ? `close to the settlers: ${y.tieWhy}` : null,
+             f.cowHunger >= 1 ? 'the cow is hungry' : null, y.cow ? null : 'milk for the house']]);
+    if (pos > .3 && (!y.cow || y.fodder >= 4))
+      c.push(['keep', .9 * (pos - .3) + .3 * y.kind - .35 * y.fear - (f.plannedCare ? .2 : 0) + (known ? .25 : 0),
+              [`close to the settlers: ${y.tieWhy}`, known ? 'others have started to take — to keep the cow for them' : 'to keep the cow for them until they come back']]);
+    const base = y.cow ? .15 * pressure : .75 * y.poor;
+    c.push(['cow', base * (known >= y.theta ? 1 : .2) + .2 * y.bold + .3 * neg - 1.5 * shame - risk - .8 * pos - (f.carers.size >= 2 ? .15 : 0),
+            [y.cow ? null : `no cow of their own; poor (${lvl(y.poor)})`, neg ? `an old grudge: ${y.tieWhy}` : null, took]]);
+  }
+  const keeper = f.kept && f.cowAt === y.id;
+  if (open && keeper && f.hay > 0 && y.fodder < 6)
+    c.push(['hayKept', .5 + .3 * pos, ['the settlers’ cow they keep needs the settlers’ hay']]);
+  else if (open && y.cow && f.hay > 0)
+    c.push(['hay', pressure * (known >= y.theta ? 1 : .25) + .25 * neg - shame - risk - .6 * pos,
+            [`their own hay will last ${y.fodder} day${y.fodder === 1 ? '' : 's'}`, took, neg ? `an old grudge: ${y.tieWhy}` : null, 'the barn stands open']]);
+  if (open && f.things > 0)
+    c.push(['things', .5 * y.poor * (known >= y.theta ? 1 : .2) + .15 * neg - .9 * shame - risk - .5 * pos,
+            [`poor (${lvl(y.poor)})`, took, 'the house stands open']]);
+  if (!y.reported && known > 0) {
+    const tgt = [...y.seen].map(id => S.by[id]).filter(t => t && t !== y && (!f.sealed || f.cowAt === t.id)).sort((a, b) => y.trust[a.id] - y.trust[b.id])[0];
+    const amb = y.amb * (1 - pos);   // кто близок к высланным, тот не ищет милости у тех, кто их выслал
+    if (tgt) c.push(['report', .45 * amb + .4 * Math.max(0, -y.trust[tgt.id]) + (y.group === 'pl' ? -.3 * y.fear : .2 * y.fear) - .4 * Math.max(0, y.trust[tgt.id]) - .25,
+                     [y.grudges.some(g => g.startsWith(tgt.name)) ? `angry that ${tgt.short} took from Józef’s yard` : null,
+                      amb > .15 ? `wants to stand well with the new power (${lvl(amb / .6)})` : null,
+                      y.trust[tgt.id] < 0 && !y.grudges.some(g => g.startsWith(tgt.name)) ? `no love for ${tgt.name}` : null,
+                      y.group === 'pl' ? null : 'afraid of being blamed'], tgt.id]);
+  }
+  c.push(['well', .12 + rnd() * .2, ['water, and to hear the news']]);
+  c.push(['stay', .2, ['nothing pulls them out']]);
+  c.sort((a, b) => b[1] - a[1]);
+  const [act, , why, target] = c[0];
+  y.act = act; y.why = why.filter(Boolean); y.target = target || null;
+  y.night = ['hay', 'cow', 'things'].includes(act) && shame > .12 && y.bold > .3;
+  if (y.night) y.why.push('goes at night, so as not to be seen');
+  if (act === 'care' || act === 'keep') f.plannedCare = true;
+}
+
+function plan(y){
+  let to = null;
+  if (['care', 'keep', 'hay', 'hayKept', 'cow', 'things'].includes(y.act)) to = {x:FARM.x - 22 + rnd() * 12, y:FARM.y + 14 + rnd() * 6};
+  else if (y.act === 'report') to = {x:COMMITTEE.x, y:COMMITTEE.y + 14};
+  else if (y.act === 'well') to = {x:WELL.x + (rnd() - .5) * 16, y:WELL.y + (rnd() - .5) * 10};
+  if (!to) return;
+  y.busy = true;
+  const start = y.night ? 322 + Math.floor(rnd() * 12) : 32 + Math.floor(rnd() * 70);
+  S.walkers.push({who:y.id, home:{x:y.x, y:y.y + 14}, to, start, day:S.day, phase:'wait', x:y.x, y:y.y + 14,
+                  act:y.act, target:y.target, night:y.night, carry:null, trail:[], seenBy:new Set()});
+}
+
+/* ---------- кто что видел ---------- */
+function carryText(c){ return c === 'hay' ? 'carry hay from the settlers’ barn' : c === 'cow' ? 'lead the settlers’ cow away' : 'carry things out of the settlers’ house'; }
+
+function see(y, taker, carry, byTracks){
+  const first = !y.seen.has(taker.id);
+  y.seen.add(taker.id);
+  if (y.id === 'hanna') S.hannaSeen.push({who:taker, carry, byTracks});
+  if (y.tie > .3) {
+    y.trust[taker.id] -= .35;
+    if (first) {
+      y.grudges.push(`${taker.name}: took from Józef’s yard`); S.grudges++;
+      if (!S.firsts.has('grudge:' + taker.id)) chron(byTracks ? `${y.name} saw tracks in the snow from ${taker.short}’s gate to the settlers’ barn. They will remember.`
+                     : `${y.name} saw ${taker.short} ${carryText(carry)}. They will remember.`, `grudge:${y.id}`);
+      S.firsts.add('grudge:' + taker.id);
+    }
+  } else y.trust[taker.id] -= .05;
+}
+
+function watch(w){   // видно того, кто несёт со двора высланных; ночью — только вблизи
+  if (w.phase !== 'back' || !w.carry || w.carry === 'kept') return;
+  const me = S.by[w.who]; if (!me) return;
+  const R = 25 + 95 * lightAt(S.takt % DAY);
+  for (const y of S.yards) if (y.id !== w.who && !w.seenBy.has(y.id) && dist(y, w) < R) { w.seenBy.add(y.id); see(y, me, w.carry, false); }
+}
+
+/* ---------- у цели ---------- */
+function arrive(w){
+  const f = S.farm;
+  if (w.who === 'official') return officialVisit();
+  const y = S.by[w.who];
+  y.didAct = w.act; y.didDay = S.day;
+  if (w.act === 'well') { S.wellToday.push(y.id); return; }
+  if (w.act === 'report') return report(y, S.by[w.target]);
+  if (f.sealed) return;                                   // опоздали: двор опечатан
+  if (w.act === 'care' && f.cowAt === 'farm') {
+    f.fedToday = true; f.cowHunger = 0; f.carers.add(y.id); y.cared++;
+    chron(`${y.name}: fed and milked the settlers’ cow.`, 'care');
+    for (const z of S.yards) if (z.group === 'pl' && z !== y && dist(z, FARM) < 140) z.trust[y.id] += .1;
+  } else if (w.act === 'keep' && f.cowAt === 'farm') {
+    f.cowAt = y.id; f.cowDay = S.day; f.kept = true; y.hasCow = true; w.carry = 'kept';
+    chron(`${y.name} led the settlers’ cow into their own barn — to keep her for Józef and Zofia.`, 'keep');
+  } else if (w.act === 'cow' && f.cowAt === 'farm') {
+    f.cowAt = y.id; f.cowDay = S.day; f.kept = false; y.hasCow = true; w.carry = 'cow'; took(y, 'cow');
+  } else if (w.act === 'hayKept' && f.hay > 0) {
+    const n = Math.min(4, f.hay); f.hay -= n; y.fodder += n; w.carry = 'kept';
+  } else if (w.act === 'hay' && f.hay > 0) {
+    const n = Math.min(4, f.hay); f.hay -= n; y.fodder += n; w.carry = 'hay'; took(y, 'hay');
+  } else if (w.act === 'things' && f.things > 0) {
+    f.things = Math.max(0, f.things - 2); w.carry = 'things'; took(y, 'things');
+  }
+}
+
+function took(y, what){
+  const f = S.farm, why = y.why.slice(0, 2).join('; ');
+  const verb = what === 'hay' ? 'took hay from the settlers’ barn' : what === 'cow' ? 'led the settlers’ cow away' : 'carried things out of the settlers’ house';
+  if (!S.firstTake) { S.firstTake = S.day; chron(`${y.name} ${verb}${y.night ? ' at night' : ''} — the first to take from the empty yard. Why: ${why}.`, 'first'); }
+  else if (what === 'cow') chron(`${y.name} ${verb}${y.night ? ' at night' : ''}. Why: ${why}.`, 'cow');
+  f.takers.add(y.id);
+  if (f.takers.size === 3) chron('Three yards have taken from the settlers’ yard now. For the fourth it will be easier.', 'three');
+  if (what === 'cow') y.took.cow = true; else y.took[what]++;
+}
+
+function report(y, tgt){
+  const f = S.farm;
+  if (!tgt) return;
+  y.reported = true; S.reports++;
+  f.reportedBy[tgt.id] = y.id; tgt.reportedOn = true;
+  if (!f.officialCame) f.officialDay = Math.min(f.officialDay, S.day + 1);
+  chron(`${y.name} went to the committee and named ${tgt.short}. Why: ${y.why.slice(0, 2).join('; ')}.`, `report:${y.id}`);
+  for (const z of S.yards) if (z !== y && dist(z, COMMITTEE) < 110) z.trust[y.id] -= .15;   // у комитета всё видно
+}
+
+function officialVisit(){
+  const f = S.farm;
+  f.officialCame = true; f.sealed = true; f.officialDayReal = S.day;
+  let txt = 'A man from the district came with the committee. They wrote down the deported family’s property for the state and sealed the door.';
+  if (f.cowAt === 'farm') { f.cowAt = 'state'; f.stateDay = S.day; txt += ' They led the cow away for the state.'; }
+  f.hay = 0; f.things = 0;
+  chron(txt, 'official');
+  const holder = S.by[f.cowAt];
+  if (holder) {
+    let teller = S.by[f.reportedBy[holder.id]] || null;
+    if (!teller) for (const z of shuffle(S.yards.filter(q => q !== holder && q.seen.has(holder.id)))) {
+      const p = clamp01(.12 + .5 * z.amb * (1 - Math.max(0, z.tie)) + .35 * Math.max(0, -z.trust[holder.id]) - .35 * Math.max(0, z.trust[holder.id]) - (z.group === 'pl' ? .25 * z.fear : 0));
+      if (rnd() < p) { teller = z; break; }
+    }
+    const declared = f.kept && rnd() < .35 + .5 * holder.fear - .2 * holder.bold;
+    if (teller || declared) {
+      holder.hasCow = false; holder.reportedOn = true; f.cowAt = 'state'; f.stateDay = S.day;
+      chron(declared ? `${holder.short} told the committee they were keeping the settlers’ cow for the owners. The committee took her for the state.`
+                     : `They found the settlers’ cow in ${holder.short}’s barn and took her for the state — ${teller.short} told them where she was.`, 'confiscate');
+      if (teller) { holder.trust[teller.id] -= .5; teller.reported = true; S.reports++; }
+    } else chron(`The committee asked about the settlers’ cow. Nobody said a word about ${holder.short}’s barn.`, 'silence');
+  }
+}
+
+/* ---------- вечер: колодец и строка Ганны ---------- */
+function dusk(){
+  const w = S.wellToday;
+  for (const a of w) for (const b of w) if (a !== b) for (const id of S.by[b].seen) {
+    const A = S.by[a];
+    if (id !== a && !A.seen.has(id) && rnd() < .6) {          // у колодца пересказывают, кто брал
+      A.seen.add(id); if (A.tie > .3) A.trust[id] -= .15;
+      if (a === 'hanna') S.hannaHeard = S.by[id];
+    }
+  }
+  for (const a of w) S.by[a].fear = clamp01(S.by[a].fear + .04 * K.fear);
+  S.hanna = {day:S.day, text:hannaLine(w.includes('hanna'))};
+  S.wellToday = []; S.hannaSeen = []; S.hannaHeard = null;
+}
+
+function hannaLine(atWell){
+  const me = S.by.hanna, f = S.farm;
+  const did = me.didDay === S.day ? me.didAct : null;
+  if (did === 'hay') return 'Petro brought hay from the settlers’ barn. Hanna did not ask where from.';
+  if (did === 'cow') return 'Petro led the settlers’ cow into their barn. Hanna milked her and did not look across the field.';
+  if (did === 'keep') return 'Petro led the settlers’ cow into their barn, to keep her for Józef and Zofia. Hanna gave her their hay.';
+  if (did === 'care') return 'Petro went across the field to feed the settlers’ cow. He came back with a pail of milk and said nothing.';
+  if (did === 'things') return 'Petro brought an axe and a bucket from the settlers’ house. Hanna put them out of sight.';
+  if (did === 'report') return 'Petro went to the committee. When he came back he did not look at her.';
+  if (f.officialCame && f.officialDayReal === S.day) return 'The committee came to the settlers’ yard with a man from the district. They sealed the door.';
+  const s = S.hannaSeen[0];
+  if (s) return s.byTracks ? `In the morning Hanna saw tracks in the snow from ${s.who.short}’s gate to the settlers’ barn.`
+                           : `Hanna saw ${s.who.short} ${carryText(s.carry)}.`;
+  if (f.cowAt === 'dead' && f.deadDay === S.day) return 'Across the field the settlers’ barn has gone quiet.';
+  if (f.cowAt === 'farm' && f.cowHunger >= 1) return 'Across the field the settlers’ cow lowed all day.';
+  if (atWell && S.hannaHeard) return `At the well they say ${S.hannaHeard.short} took from the settlers’ yard.`;
+  if (atWell && K.fear > .3) return 'At the well they say there will be another list.';
+  const holder = S.by[f.cowAt];
+  if (holder && holder.id !== 'hanna') return `The settlers’ cow lows now in ${holder.short}’s barn.`;
+  if (f.cowAt === 'state') return 'The settlers’ yard stands sealed. Nobody goes near it.';
+  return 'Nobody went near the settlers’ yard today.';
+}
+
+/* ---------- ход мира ---------- */
+function shag(){
+  if (S.ended) return;
+  const t = S.takt % DAY;
+  if (t === 0) dawn();
+  if (t === 300) dusk();
+  for (const w of S.walkers) {
+    if (w.phase === 'done') continue;
+    if (S.takt < (w.day - 1) * DAY + w.start) continue;
+    if (w.phase === 'wait') w.phase = 'go';
+    const tgt = w.phase === 'go' ? w.to : w.home;
+    const dx = tgt.x - w.x, dy = tgt.y - w.y, d = Math.hypot(dx, dy), sp = 6;
+    if (d <= sp) {
+      w.x = tgt.x; w.y = tgt.y;
+      if (w.phase === 'go') { arrive(w); w.phase = 'back'; }
+      else {
+        w.phase = 'done';
+        const y = S.by[w.who];
+        if (y) { y.busy = false; y.lastAct = w.act; y.lastDay = S.day; }
+        if (w.trail.length > 2 && w.who !== 'official')
+          S.tracks.push({who:w.who, pts:w.trail, day:S.day, night:w.night, carry:w.carry && w.carry !== 'kept' ? w.carry : null, noticed:false});
+      }
+    } else { w.x += dx / d * sp; w.y += dy / d * sp; }
+    if (S.takt % 4 === 0) w.trail.push([w.x, w.y]);
+    if (S.takt % 6 === 0) watch(w);
+  }
+  S.walkers = S.walkers.filter(w => w.phase !== 'done');
+  S.takt++;
+  S.day = Math.floor(S.takt / DAY) + 1;
+  if (S.takt >= DAYS * DAY) endMonth();
+}
+
+function cowAnswer(){
+  const f = S.farm, h = S.by[f.cowAt];
+  if (f.cowAt === 'dead') return {code:0, text:`Dead in the barn on ${dateOf(f.deadDay)}. For five days nobody fed her.`};
+  if (h) return f.kept ? {code:2, text:`In ${h.name}’s barn — they led her there on ${dateOf(f.cowDay)} to keep her for Józef and Zofia.`}
+                       : {code:1, text:`In ${h.name}’s barn — they led her away on ${dateOf(f.cowDay)}.`};
+  if (f.cowAt === 'state') return {code:3, text: f.cowDay ? `Taken for the state on ${dateOf(f.stateDay)} — out of a neighbour’s barn, where she had been since ${dateOf(f.cowDay)}.`
+                                                         : `Taken for the state on ${dateOf(f.stateDay)}, straight from the settlers’ barn.`};
+  return {code:4, text:`Still in the settlers’ barn${f.carers.size ? ` — fed by ${[...f.carers].map(id => S.by[id].short).join(', ')}` : ''}.`};
+}
+
+function trustUaPl(){
+  let s = 0, n = 0;
+  for (const a of S.yards) for (const b of S.yards)
+    if ((a.group === 'ua' && b.group === 'pl') || (a.group === 'pl' && b.group === 'ua')) { s += a.trust[b.id]; n++; }
+  return n ? s / n : 0;
+}
+
+function endMonth(){
+  if (S.ended) return;
+  S.ended = true;
+  S.answer = cowAnswer();
+  chron(`10 March 1940. A month has passed. The cow: ${S.answer.text}`, 'end');
+  if (typeof showSummary === 'function' && !inFrame) showSummary();
+}
+
+function izmery(){
+  const f = S.farm;
+  return [
+    {id:'untouched', nazv:'days the yard stood untouched', znach: S.firstTake ? S.firstTake - 1 : Math.min(S.day, DAYS)},
+    {id:'takers', nazv:'yards that took something', znach: f.takers.size},
+    {id:'carers', nazv:'yards that fed the cow', znach: f.carers.size},
+    {id:'grudges', nazv:'grudges born', znach: S.grudges},
+    {id:'reports', nazv:'reports to the committee', znach: S.reports},
+    {id:'trust', nazv:'trust between Ukrainian and Polish yards', znach: Math.round(trustUaPl() * 100) / 100},
+    {id:'cow', nazv:'the cow: 0 dead · 1 a neighbour’s · 2 kept for the owners · 3 the state · 4 still in the barn', znach: cowAnswer().code}
+  ];
+}
+
+/* ---------- рисунок ---------- */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+function hex(c){ return [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)]; }
+function mix(a, b, k){ const A = hex(a), B = hex(b); return `rgb(${A.map((v, i) => Math.round(v + (B[i] - v) * k)).join(',')})`; }
+
+function house(x, y, w, h, roof, L, lit){
+  ctx.fillStyle = mix('#0e1013', roof, L); ctx.fillRect(x - w / 2, y - h / 2, w, h);
+  ctx.fillStyle = mix('#1b1f24', '#c9cfd4', L * .55); ctx.fillRect(x - w / 2, y - h / 2, w, h * .42);   // снег на крыше
+  ctx.strokeStyle = mix('#08090b', '#3a3229', L); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.lineTo(x + w / 2, y); ctx.stroke();                   // конёк
+  if (lit && L < .6) { ctx.fillStyle = `rgba(227,163,71,${(.6 - L) * 1.4})`; ctx.fillRect(x - 4, y + h / 2 - 1, 8, 3); }
+}
+function cow(x, y, L){
+  ctx.fillStyle = mix('#1e1812', '#5e4532', L);
+  ctx.beginPath(); ctx.ellipse(x, y, 8, 4.5, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x - 9, y - 1, 3, 0, Math.PI * 2); ctx.fill();
+}
+function person(x, y, L, mark){
+  ctx.fillStyle = L > .5 ? '#121417' : '#5a626c';
+  ctx.beginPath(); ctx.arc(x, y - 6, 3.2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x, y + 1, 3.6, 5.5, 0, 0, Math.PI * 2); ctx.fill();
+  if (mark) { ctx.fillStyle = '#a3322b'; ctx.fillRect(x + 2, y - 2, 3, 3); }
+}
+
+function risovat(){
+  const t = S.takt % DAY, L = lightAt(t);
+  ctx.fillStyle = mix('#161b21', '#9ea6ad', L); ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = mix('#0a0d0c', '#46524b', L);
+  for (let i = 0; i < 16; i++) { ctx.beginPath(); ctx.arc(18 + i * 22, 22 + (i % 3) * 9, 26, 0, Math.PI * 2); ctx.fill(); }
+  for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.arc(560 + i * 30, 12 + (i % 2) * 8, 24, 0, Math.PI * 2); ctx.fill(); }
+  ctx.strokeStyle = mix('#0f1318', '#7f8890', L); ctx.lineWidth = 15; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(0, 284); ctx.lineTo(440, 282); ctx.quadraticCurveTo(500, 270, 520, 180); ctx.lineTo(560, 70); ctx.lineTo(620, -10); ctx.stroke();
+  ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(470, 284); ctx.quadraticCurveTo(560, 280, 640, 240); ctx.stroke();   // тропа через поле к колонии
+  ctx.fillStyle = mix('#a6acb1', '#d7dbde', L * .5); ctx.font = '11px system-ui, -apple-system, sans-serif';
+  ctx.fillText('to Berezne', 566, 22);
+  for (const tr of S.tracks) {
+    const age = S.day - tr.day, a = Math.max(0, .5 - age * .14);
+    if (a <= 0) continue;
+    ctx.fillStyle = `rgba(30,36,42,${a})`;
+    for (const [px, py] of tr.pts) { ctx.beginPath(); ctx.arc(px, py, 1.4, 0, Math.PI * 2); ctx.fill(); }
+  }
+  ctx.fillStyle = mix('#0d0f12', '#4b5158', L); ctx.beginPath(); ctx.arc(WELL.x, WELL.y, 6, 0, Math.PI * 2); ctx.fill();
+  house(COMMITTEE.x, COMMITTEE.y, 40, 26, '#5b5048', L, true);
+  ctx.fillStyle = '#a3322b'; ctx.fillRect(COMMITTEE.x + 16, COMMITTEE.y - 24, 2, 12); ctx.fillRect(COMMITTEE.x + 18, COMMITTEE.y - 24, 8, 5);
+  const f = S.farm;
+  house(FARM.x, FARM.y, 38, 26, '#6d5f55', L, false);
+  ctx.fillStyle = '#050608'; ctx.fillRect(FARM.x - 6, FARM.y + 10, 8, 4);                       // открытая дверь
+  if (f.sealed) { ctx.fillStyle = '#a3322b'; ctx.fillRect(FARM.x - 4, FARM.y + 9, 4, 4); }       // печать
+  ctx.fillStyle = mix('#151413', '#3b3530', L); ctx.fillRect(FARM.x + 26, FARM.y - 22, 30, 22);  // хлев
+  if (f.hay > 0) { ctx.fillStyle = mix('#2c2719', '#b5a575', L); ctx.beginPath(); ctx.arc(FARM.x + 44, FARM.y + 22, 4 + Math.sqrt(f.hay) * 2.2, 0, Math.PI * 2); ctx.fill(); }
+  if (f.cowAt === 'farm') cow(FARM.x + 42, FARM.y + 4, L);
+  for (const y of S.yards) {
+    const roof = y.group === 'pl' ? '#6d5f55' : y.group === 'jw' ? '#77685a' : '#8a7a5c';
+    house(y.x, y.y, 34, 24, roof, L, true);
+    if (y.hasCow) cow(y.x + 26, y.y + 16, L);
+    if (y.id === 'hanna') { ctx.strokeStyle = 'rgba(227,163,71,.85)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(y.x, y.y, 25, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.fillStyle = y.id === 'hanna' ? '#e3a347' : (L > .5 ? '#2b3036' : '#9aa2ab');
+    ctx.font = '11px system-ui, -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(y.short, y.x, y.y + 27);
+  }
+  ctx.fillStyle = L > .5 ? '#2b3036' : '#9aa2ab'; ctx.fillText('Józef’s yard (empty)', FARM.x + 10, FARM.y + 36);
+  ctx.fillText('committee', COMMITTEE.x, COMMITTEE.y + 28);
+  ctx.textAlign = 'left';
+  const sel = S.by[MIR.vybrano];
+  if (sel) {
+    ctx.strokeStyle = 'rgba(227,163,71,.9)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(sel.x, sel.y, 27, 0, Math.PI * 2); ctx.stroke();
+    for (const z of S.yards) if (z !== sel) {
+      const v = sel.trust[z.id];
+      if (Math.abs(v) < .2) continue;
+      ctx.strokeStyle = v > 0 ? `rgba(227,163,71,${Math.min(.85, v)})` : `rgba(143,166,181,${Math.min(.85, -v)})`;
+      ctx.lineWidth = 1 + Math.abs(v) * 3; ctx.setLineDash(v > 0 ? [] : [5, 4]);
+      ctx.beginPath(); ctx.moveTo(sel.x, sel.y); ctx.lineTo(z.x, z.y); ctx.stroke();
+    }
+    ctx.setLineDash([]);
+  }
+  for (const w of S.walkers) {
+    if (w.phase === 'wait' || w.phase === 'done') continue;
+    if (w.carry === 'cow' || w.carry === 'kept') cow(w.x + 10, w.y + 4, L);
+    person(w.x, w.y, L, w.who === 'official');
+    if (w.carry === 'hay') { ctx.fillStyle = mix('#2c2719', '#c2b27c', L); ctx.beginPath(); ctx.arc(w.x + 5, w.y - 10, 5, 0, Math.PI * 2); ctx.fill(); }
+    if (w.carry === 'things') { ctx.fillStyle = mix('#1b1712', '#6b5538', L); ctx.fillRect(w.x + 3, w.y - 4, 6, 5); }
+  }
+  if (L < 1) { ctx.fillStyle = `rgba(4,6,10,${(1 - L) * .35})`; ctx.fillRect(0, 0, W, H); }
+}
+
+/* ---------- договор мира ---------- */
+const inFrame = window.parent !== window;
+const MIR = window.MIR = {
+  tps: TPS, dlina: DAYS * DAY, takt: 0,
+  ruchki: RUCHKI.map(r => ({id:r.id, nazv:r.nazv, min:r.min, max:r.max, shag:r.shag, znach:K[r.id]})),
+  ustanovit(id, znach){
+    K[id] = +znach;
+    const r = this.ruchki.find(q => q.id === id); if (r) r.znach = K[id];
+    if (id === 'shame') for (const y of S.yards) y.theta = thetaOf(y);
+    if (id === 'state' && !S.farm.officialCame) S.farm.officialDay = K.state >= 31 ? Infinity : Math.max(K.state, S.day);
+  },
+  sbros(sid){ newWorld(sid | 0); this.takt = 0; this.vybrano = null; this.sobytiya = S.chron; },
+  shag(){ shag(); this.takt = S.takt; this.sobytiya = S.chron; },
+  risovat(){ risovat(); },
+  izmery(){ return izmery(); },
+  sobytiya: [],
+  vybrano: null,
+  pokazat(id){
+    const y = S.by[id]; if (!y) return null;
+    return {imya: y.name, stroki: cardRows(y).map(([k, v]) => `${k}: ${v}`)};
+  }
+};
+
+/* ---------- страница ---------- */
+const $ = id => document.getElementById(id);
+const TIER = {ok:['✅','checked','Checked against a source'], sec:['🔶','secondary','One secondary source, or read through a search — not checked against the original'],
+              unk:['⬜','not found','Not found yet — a gap, left empty on purpose'], comp:['✍️','composite','Composite or assumed — made from the data, not a record']};
+const tier = t => `<span class="tier" data-t="${t}" title="${TIER[t][2]}">${TIER[t][0]} ${TIER[t][1]}</span>`;
+const SRC = {
+  ipnLublin: ['IPN Lublin, notice on the deportations from Volhynia (PDF)', 'https://ipn.gov.pl/pl/sledztwa-i-lustracja/sciganie-zbrodni-przeciwko-nar/poszukiwani-swiadkowie-wydarze/24171,OKSZpNP-w-Lublinie-prosi-o-kontakt-osoby-posiadajace-informacje-w-sprawie-wysied.pdf'],
+  ipnHistory: ['IPN, Przystanek Historia — read through a search', 'https://przystanekhistoria.pl/pa2/tematy/kresy/98811,Pamieci-ofiar-deportacji-z-Kresow-Wschodnich-II-RP-1940-1941.pdf'],
+  pap: ['PAP / dzieje.pl, 2010', 'https://dzieje.pl/aktualnosci/deportacje-polakow'],
+  april: ['PAP, the April 1940 deportation', 'https://www.pap.pl/en/news/news%2C290245%2Csoviet-mass-deportations-polish-people-launched-77-years-ago.html'],
+  hurec: ['Hurets, Annales UMCS — read through a search', 'https://lsmll.journals.umcs.pl/rh/article/download/1158/931'],
+  vaculik: ['J. Vaculík, on interwar Volhynia (PDF)', 'https://zbc.uz.zgora.pl/repozytorium//Content/83921/17_vaculik_wolyn.pdf'],
+  bockowski: ['D. Boćkowski, interview, dzieje.pl, 10.02.2020', 'https://dzieje.pl/node/113104'],
+  archangel: ['Suprun & Gerasimova, Historia provinciae, 2021 — read through a search', 'https://doaj.org/article/892b15bbb28b4ff4b803ce7f806d7069'],
+  zpe: ['ZPE, Polish school material — an interpretation', 'https://zpe.gov.pl/a/DPhNuPDC7']
+};
+const src = k => k ? `<span class="src">Source: <a href="${SRC[k][1]}" target="_blank" rel="noopener">${SRC[k][0]} ↗</a></span>` : '';
+const MAPA = [
+  ['ok',  'On 10 February 1940 the settlers and foresters of the former Volhynian voivodeship were deported with their families.', 'ipnLublin'],
+  ['sec', 'In December 1939 the Politburo and the Council of People’s Commissars decided to deport the settlers — and how to use their property. The NKVD instruction allowed a family 500 kg and two hours; people remember minutes and 5 kg of flour.', 'ipnHistory'],
+  ['ok',  'Why: the Soviets cleared the borderlands of those hardest to Sovietize; the military settlers were seen as the most patriotic Poles there. Land was promised to the landless; in fact the property went to the state, and collective farms were started.', 'bockowski'],
+  ['ok',  'The property of the deported went to the state that had deported them. Here the committee writes it down; the record does not say when it came to a yard like this.', 'bockowski'],
+  ['sec', 'What became of the deported: in two special settlements near Arkhangelsk almost one in ten died in the first winter.', 'archangel'],
+  ['sec', 'Village soviets were elected only in December 1940; in the winter of 1940 the villages had temporary organs — here, “the committee”.', 'hurec'],
+  ['ok',  'In 1931 military settlers held over 3,000 farms in Polish Volhynia — about 57,000 ha.', 'vaculik'],
+  ['sec', 'Their large land grants angered land-poor Ukrainian peasants — an interpretation in Polish school material.', 'zpe'],
+  ['ok',  'The next list came in the night of 12–13 April 1940: the families of arrested officers, policemen and others.', 'april'],
+  ['unk', 'What became of the settlers’ cows and hay in a village like this in the first weeks — not found.', null]
+];
+
+function renderMap(){
+  $('mapList').innerHTML = MAPA.map(([t, x, s]) => `<li>${tier(t)}${x}${src(s)}</li>`).join('');
+  $('modelNote').innerHTML = `${tier('comp')}<b>This village is a model, not the record.</b> The record decides the big things: who was deported and when. ` +
+    `The yards decide the small ones by rules: their needs, their fear, their shame, their old grudges, and a threshold — how many neighbours they must see take before they take themselves (Granovetter). ` +
+    `Nationality here is a circumstance — who is in danger, which rumours reach whom — never a cause.`;
+}
+
+function cardRows(y){
+  const actText = {care:'feeds the settlers’ cow', keep:'takes the settlers’ cow to keep her for them', cow:'takes the settlers’ cow', hay:'takes hay from the settlers’ barn',
+                   hayKept:'brings the settlers’ hay for the cow they keep',
+                   things:'takes things from the settlers’ house', report:'goes to the committee', well:'goes to the well', stay:'stays at home'}[y.act];
+  const tie = y.tie > .25 ? `close — ${y.tieWhy}` : y.tie < -.25 ? `a grudge — ${y.tieWhy}` : 'nothing special';
+  return [
+    ['Needs', `${y.cow ? `a cow; hay for ${y.fodder} day${y.fodder === 1 ? '' : 's'}` : 'no cow'}${y.hasCow ? '; feeds the settlers’ cow too' : ''}; poor: ${lvl(y.poor)}`],
+    ['Believes', `fear: ${lvl(y.fear)} · towards the settlers: ${tie}${y.grudges.length ? ` · remembers: ${y.grudges.join('; ')}` : ''}`],
+    ['Can', `${S.farm.sealed ? 'the settlers’ yard is sealed' : 'the settlers’ yard stands open'} · has seen ${y.seen.size} neighbour${y.seen.size === 1 ? '' : 's'} take; their threshold: ${y.theta}`],
+    ['Today', `${actText}${y.night ? ' at night' : ''}${y.why.length ? ` — because ${y.why.join('; ')}` : ''}`]
+  ];
+}
+const ROW_TIP = {Needs:'Desires: what the yard needs to get through the winter', Believes:'Beliefs: fear, ties and grudges — they colour how the yard reads its neighbours',
+                 Can:'Opportunities: what the situation allows today', Today:'The decision of the morning and its reasons'};
+
+function renderCard(){
+  const y = S.by[MIR.vybrano];
+  if (!y) { $('card').innerHTML = '<span class="empty">Click a yard to see what it needs, what it believes and what it can do.</span>'; return; }
+  $('card').innerHTML = `<div class="name">${y.name}</div><div class="ctx" title="A circumstance, not a cause">${GROUP[y.group]} · composite</div><dl>` +
+    cardRows(y).map(([k, v]) => `<dt title="${ROW_TIP[k]}">${k}</dt><dd>${v}</dd>`).join('') + '</dl>';
+}
+
+let lastChron = -1, lastHanna = '';
+function hud(){
+  const t = S.takt % DAY, part = t < 30 ? 'dawn' : t < 270 ? 'day' : t < 320 ? 'evening' : 'night';
+  $('clock').textContent = `${dateOf(Math.min(S.day, DAYS))} · day ${Math.min(S.day, DAYS)} of ${DAYS} · ${part}`;
+  const h = `${S.hanna.day}|${S.hanna.text}`;
+  if (h !== lastHanna) {
+    lastHanna = h;
+    $('hanna').innerHTML = `<span class="who" title="What Hanna saw and heard — composite, made by the rules of this world">Hanna · ${dateOf(S.hanna.day)}</span>${S.hanna.text}`;
+  }
+  if (S.chron.length !== lastChron) {
+    lastChron = S.chron.length;
+    $('chron').innerHTML = S.chron.map(c => `<li><span class="d">${dateOf(Math.min(c.day, DAYS))}</span>${c.tekst}</li>`).join('');
+  }
+  $('seed').textContent = `world ${S.seed}`;
+}
+
+function showSummary(){
+  const m = izmery(), get = id => m.find(q => q.id === id).znach;
+  $('sumBox').innerHTML = `<h2>Whose cow is she now?</h2><p class="ans">${S.answer.text}</p><ul>` +
+    `<li>The yard stood untouched for ${get('untouched')} day${get('untouched') === 1 ? '' : 's'}.</li>` +
+    `<li>${get('takers')} yard${get('takers') === 1 ? '' : 's'} took something; ${get('carers')} fed the cow.</li>` +
+    `<li>${get('grudges')} grudge${get('grudges') === 1 ? '' : 's'} born; ${get('reports')} report${get('reports') === 1 ? '' : 's'} to the committee.</li>` +
+    `<li>Trust between the Ukrainian and the Polish yards: ${get('trust') > 0 ? '+' : ''}${get('trust')} (−1 to +1).</li></ul>` +
+    `<p class="note">${tier('comp')}One world of many. The record is silent here: this is a model, not a record. Change the conditions or try another world — and look at what stays the same.</p>` +
+    `<div class="btns"><button id="sumNew">Another world</button><button id="sumAgain">This world again</button><button id="sumClose">Look at the village</button></div>`;
+  $('summary').hidden = false;
+  $('sumNew').onclick = () => { $('summary').hidden = true; MIR.sbros(Math.floor(Math.random() * 1e6)); };
+  $('sumAgain').onclick = () => { $('summary').hidden = true; MIR.sbros(S.seed); };
+  $('sumClose').onclick = () => { $('summary').hidden = true; };
+}
+
+function renderKnobs(){
+  $('knobs').innerHTML = RUCHKI.map(r => `<div class="knob"><label for="k-${r.id}" title="${r.tip}">${r.nazv}</label>` +
+    `<input type="range" id="k-${r.id}" min="${r.min}" max="${r.max}" step="${r.shag}" value="${K[r.id]}" title="${r.tip}">` +
+    `<output id="o-${r.id}">${r.id === 'state' && K.state >= 31 ? 'never' : K[r.id]}</output></div>`).join('');
+  for (const r of RUCHKI) $('k-' + r.id).addEventListener('input', e => {
+    MIR.ustanovit(r.id, e.target.value);
+    $('o-' + r.id).textContent = r.id === 'state' && K.state >= 31 ? 'never' : K[r.id];
+  });
+}
+
+function canvasPoint(e){ const r = cv.getBoundingClientRect(); return {x:(e.clientX - r.left) * W / r.width, y:(e.clientY - r.top) * H / r.height}; }
+function yardAt(p){ let best = null, bd = 28; for (const y of S.yards) { const d = dist(y, p); if (d < bd) { bd = d; best = y; } } return best; }
+cv.addEventListener('click', e => { const y = yardAt(canvasPoint(e)); MIR.vybrano = y ? y.id : null; renderCard(); });
+cv.addEventListener('mousemove', e => {
+  const p = canvasPoint(e), y = yardAt(p), tip = $('tip');
+  if (!y) { tip.hidden = true; return; }
+  const r = cv.getBoundingClientRect();
+  tip.textContent = `${y.name} — ${GROUP[y.group]}`;
+  tip.hidden = false; tip.style.left = (e.clientX - r.left + 12) + 'px'; tip.style.top = (e.clientY - r.top + 10) + 'px';
+});
+cv.addEventListener('mouseleave', () => { $('tip').hidden = true; });
+
+let speed = 1, playing = true, acc = 0, last = performance.now(), cardTick = 0;
+function setSpeed(v){ speed = v; for (const b of document.querySelectorAll('[data-sp]')) b.setAttribute('aria-pressed', String(+b.dataset.sp === v)); }
+document.querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => { setSpeed(+b.dataset.sp); if (!playing) togglePlay(); }));
+function togglePlay(){ playing = !playing; $('play').textContent = playing ? 'Pause' : 'Go on'; }
+$('play').addEventListener('click', togglePlay);
+$('newBtn').addEventListener('click', () => { $('summary').hidden = true; MIR.sbros(Math.floor(Math.random() * 1e6)); lastChron = -1; renderCard(); });
+function openMap(){ renderMap(); $('map').hidden = false; $('mapBtn').setAttribute('aria-pressed', 'true'); }
+function closeMap(){ $('map').hidden = true; $('mapBtn').setAttribute('aria-pressed', 'false'); }
+$('mapBtn').addEventListener('click', () => $('map').hidden ? openMap() : closeMap());
+$('mapClose').addEventListener('click', closeMap);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeMap(); $('summary').hidden = true; }
+  else if (e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь') $('map').hidden ? openMap() : closeMap();
+  else if (e.key === ' ' && e.target === document.body) { e.preventDefault(); togglePlay(); }
+});
+
+function frame(now){
+  const dt = Math.min(.1, (now - last) / 1000); last = now;
+  if (playing && !S.ended) { acc += dt * TPS * speed; let n = Math.floor(acc); acc -= n; while (n-- > 0 && !S.ended) MIR.shag(); }
+  risovat(); hud();
+  if (++cardTick % 15 === 0 && MIR.vybrano) renderCard();
+  requestAnimationFrame(frame);
+}
+
+MIR.sbros(69);   // первый мир: тишина пять дней, первый — от нужды и старой обиды, сбережённая корова, донос, молчание
+renderKnobs(); setSpeed(1);
+if (!inFrame) requestAnimationFrame(frame); else { risovat(); }
+</script>
+</body>
+</html>

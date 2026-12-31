@@ -6,8 +6,8 @@ window.MASTER=(()=>{
   let sx=0,sz=0,n=0;for(const x of V){const u=x.put&&UZ[domPapki(x.put)];if(u){sx+=u.x;sz+=u.z;n++}}const C0={x:sx/n,z:sz/n};
   let m=DOMA.some(u=>len(u,MESTO)<u.r+12)?null:MESTO;for(let r=0;r<90&&!m;r+=3)for(let i=0;i<Math.max(1,r*1.4);i++){const a=i/Math.max(1,r*1.4)*6.2832,q={x:C0.x+r*Math.cos(a),z:C0.z+r*Math.sin(a)};if(DOMA.some(u=>len(u,q)<u.r+15)||UZ.funclass&&len(UZ.funclass,q)<34||REB.some(e=>shirina(e)>0&&e.p.some(p=>len(p,q)<9.5)))continue;m=q;break}
   if(!m)return;const last=Math.max(...V.map(d)),u=UZ[ID]={id:ID,imya:'Workshop',x:m.x,z:m.z,n:V.length,last,sc:1.1,r:9,sv:[],ok:1,svet:(SOB-last)/DEN<7?1:0,dym:0,zar:0,shir:1.75,tolk:6,ukaz:[3.4,7.7],vhod:AD+'index.html',ris,pust:true};
-  const B=bylo();u.okna=V.filter(x=>x.mini&&x.status!='works').sort((a,b)=>Math.max(d(a),(B[a.id]||0)/1000)-Math.max(d(b),(B[b.id]||0)/1000)).slice(0,4).map(x=>{const im=new Image();im.src=AD+x.mini;return{id:x.id,t:x.t,im}});
-  u.sod={V:[],S:[],osob:['Workshop',AD+'index.html'],pust:true};u.tekst=()=>`${V.length} things in work. In the windows are the oldest you have not opened: click one.`;
+  const B=bylo();u.okna=V.filter(x=>x.mini&&x.status!='works'&&x.status!='done').sort((a,b)=>Math.max(d(a),(B[a.id]||0)/1000)-Math.max(d(b),(B[b.id]||0)/1000)).slice(0,4).map(x=>{const im=new Image();im.src=AD+x.mini;return{id:x.id,t:x.t,im}});
+  u.sod={V:[],S:[],osob:['Workshop',AD+'index.html'],pust:true};u.tekst=()=>`${D.vsego} things, finished and in progress. In the windows are the oldest you have not opened: click one.`;
   const S=DOMA.map(v=>[len(v,u),v]).sort((a,b)=>a[0]-b[0]).filter(([l,v])=>!DOMA.some(o=>{if(o==v)return false;const t=zazhim(((o.x-u.x)*(v.x-u.x)+(o.z-u.z)*(v.z-u.z))/(l*l));return Math.hypot(u.x+(v.x-u.x)*t-o.x,u.z+(v.z-u.z)*t-o.z)<o.r+1})).slice(0,2);
   u.fi=Math.atan2(S[0][1].z-u.z,S[0][1].x-u.x);u.dn=(SOB-last)/DEN;
   for(const [l,v] of S){const N=Math.ceil(l/2);let p=[];for(let i=0;i<=N;i++)p.push({x:u.x+(v.x-u.x)*i/N,z:u.z+(v.z-u.z)*i/N});p=obrezat(p,u,v);if(p.length<2)continue;const e={a:ID,b:v.id,n:1,p,last,iz:[],skryt:1,dl:l-u.r-v.r};u.sv.push([v.id,e]);v.sv.push([ID,e]);REB.push(e)}

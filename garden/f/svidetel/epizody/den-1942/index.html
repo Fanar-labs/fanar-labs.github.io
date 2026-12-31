@@ -1,0 +1,501 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Witness · Day of 25 August 1942</title>
+<style>
+  :root{
+    --bg:#0b0e12; --panel:#11151b; --panel2:#171c23; --ink:#ddd7ca; --dim:#a19c90; --faint:#6f6c66;
+    --line:#2a3039; --warm:#e3a347;
+    --t-ok:#93b98d; --t-sec:#d9a35b; --t-unk:#9aa0a8; --t-comp:#b9a2d2;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink)}
+  body{font:17px/1.62 Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+  button{font:inherit;color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:18px 16px 48px}
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+  .brand{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+  h1{margin:4px 0 0;font-weight:normal;font-size:23px;line-height:1.25}
+  .ver{font:12px/1.3 system-ui,-apple-system,sans-serif;color:var(--faint);margin-top:3px}
+  .ver a{color:var(--dim)}
+
+  .beats{display:flex;gap:4px;flex-wrap:wrap}
+  .beats button{font:12px/1 system-ui,-apple-system,sans-serif;background:none;border:1px solid var(--line);color:var(--dim);
+    padding:7px 10px;border-radius:999px;cursor:pointer}
+  .beats button[aria-current="step"]{border-color:#5b5f66;color:var(--ink);background:var(--panel2)}
+  .beats button:disabled{opacity:.35;cursor:default}
+
+  .stage{margin:0;position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#07090c}
+  .stage svg{display:block;width:100%;height:auto}
+  .time{font:12px/1.2 system-ui,-apple-system,sans-serif;color:var(--dim);letter-spacing:.06em;margin:14px 0 6px}
+
+  .horizon{max-width:690px;min-height:150px}
+  .horizon p{margin:0 0 .55em}
+  .seam{border-bottom:1px dotted var(--faint);cursor:help;outline:none}
+  .seam:hover,.seam:focus-visible{border-bottom-color:var(--ink)}
+  .seam[data-t="ok"]{text-decoration-color:var(--t-ok)}
+
+  .controls{display:flex;gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap}
+  .controls button{background:var(--panel2);border:1px solid var(--line);padding:8px 16px;border-radius:5px;cursor:pointer;
+    font:14px/1.2 system-ui,-apple-system,sans-serif}
+  .controls button:hover{border-color:#5b5f66}
+  .controls .spacer{flex:1}
+  #next.waiting{opacity:.3;pointer-events:none}
+  #mapBtn[aria-pressed="true"]{border-color:var(--warm);color:var(--warm)}
+
+  /* карта — что Ганна знать не может */
+  .map{position:fixed;top:0;right:0;height:100%;width:min(380px,94vw);background:var(--panel);border-left:1px solid var(--line);
+    padding:18px 18px 24px;overflow-y:auto;box-shadow:-12px 0 30px rgba(0,0,0,.45);z-index:20}
+  .map[hidden]{display:none}
+  .map-head{display:flex;justify-content:space-between;align-items:center}
+  .map-head span{font:600 11px/1.2 system-ui,-apple-system,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--warm)}
+  .map-head button{background:none;border:none;font-size:22px;cursor:pointer;color:var(--dim);padding:0 4px}
+  .map-sub{color:var(--dim);margin:6px 0 14px;font-size:15px}
+  .map ul{list-style:none;margin:0;padding:0}
+  .map li{border-top:1px solid var(--line);padding:11px 0;font-size:15px;line-height:1.5}
+  .map-note{margin-top:16px;font-style:italic;color:var(--ink)}
+
+  .tier{display:inline-block;font:600 10px/1 system-ui,-apple-system,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+    padding:3px 6px 3px 4px;border-radius:3px;margin-right:6px;vertical-align:1px;cursor:help;white-space:nowrap}
+  .tier[data-t="ok"]{color:var(--t-ok);background:rgba(147,185,141,.1)}
+  .tier[data-t="sec"]{color:var(--t-sec);background:rgba(217,163,91,.1)}
+  .tier[data-t="unk"]{color:var(--t-unk);background:rgba(154,160,168,.1)}
+  .tier[data-t="comp"]{color:var(--t-comp);background:rgba(185,162,210,.1)}
+  .src{display:block;margin-top:5px;font:12px/1.4 system-ui,-apple-system,sans-serif;color:var(--dim)}
+  .src a{color:var(--dim)}
+  .src a:hover{color:var(--ink)}
+
+  .card{position:fixed;z-index:30;background:var(--panel2);border:1px solid #3b414b;border-radius:6px;padding:11px 13px;
+    font-size:14.5px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .card[hidden]{display:none}
+  .card p{margin:6px 0 0}
+
+  .screen{padding:46px 28px;min-height:300px;display:flex;flex-direction:column;justify-content:center;max-width:690px;margin:0 auto}
+  .screen p{margin:0 0 .7em}
+  .screen .lead{font-size:20px}
+  .screen button{align-self:flex-start;margin-top:14px;background:var(--panel2);border:1px solid var(--line);padding:9px 20px;
+    border-radius:5px;cursor:pointer;font:14px/1.2 system-ui,-apple-system,sans-serif}
+  .ledger{font:14px/1.6 system-ui,-apple-system,sans-serif;color:var(--dim);margin:6px 0 14px}
+  .ledger .tier{margin-right:4px}
+  .gaps,.sources{font-size:15px;color:var(--dim);padding-left:18px;margin:4px 0 14px}
+  .gaps li,.sources li{margin:3px 0}
+  .sources a{color:var(--dim)}
+  h2{font-weight:normal;font-size:13px;font-family:system-ui,-apple-system,sans-serif;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--faint);margin:18px 0 4px}
+
+  @keyframes arrive{from{transform:translateX(470px)}to{transform:translateX(0)}}
+  @keyframes drift{0%{transform:translate(0,0);opacity:.95}50%{transform:translate(12px,1px);opacity:.5}100%{transform:translate(0,0);opacity:.95}}
+  #sleigh{animation:arrive 6.5s cubic-bezier(.2,.7,.25,1) both}
+  .lantern{animation:drift 5s ease-in-out infinite}
+  .lantern:nth-of-type(2n){animation-duration:7s;animation-delay:-2s}
+  .lantern:nth-of-type(3n){animation-duration:6s;animation-delay:-4s}
+  @media (prefers-reduced-motion:reduce){#sleigh,.lantern{animation:none}}
+  @media (max-width:560px){body{font-size:16px}h1{font-size:20px}.screen{padding:28px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand">The Witness · Volhynia</div>
+      <h1>Day of 25 August 1942</h1>
+      <div class="ver">v0.2 · 27 Oct 2026 · Episode 2 · <a href="../noch-1940/index.html" title="Night of 10 February 1940">← Episode 1</a></div>
+    </div>
+    <nav class="beats" id="beats" aria-label="Moments of the day"></nav>
+  </header>
+
+  <figure class="stage" id="stage"><svg id="scene" viewBox="0 0 960 480" role="img" aria-label="Scene"></svg></figure>
+  <div class="time" id="time"></div>
+  <section class="horizon" id="horizon" aria-live="polite"></section>
+
+  <div class="controls" id="controls">
+    <button id="back" title="The moment before">← Back</button>
+    <span class="spacer"></span>
+    <button id="mapBtn" aria-pressed="false" title="The map: what Hanna cannot know — documents and numbers, each with its source (key M)">Map</button>
+    <button id="next" title="The next moment of the night">Next →</button>
+  </div>
+</div>
+
+<aside class="map" id="map" hidden aria-label="The map">
+  <div class="map-head"><span>The map</span><button id="mapClose" title="Back to Hanna (Esc)" aria-label="Close the map">×</button></div>
+  <p class="map-sub">What Hanna cannot know.</p>
+  <ul id="mapList"></ul>
+  <p class="map-note" id="mapNote"></p>
+</aside>
+
+<div class="card" id="card" role="tooltip" hidden></div>
+
+<script>
+
+const TIERS = {
+  ok:   {mark:'✅', name:'checked',   tip:'Checked against a source'},
+  sec:  {mark:'🔶', name:'secondary', tip:'One secondary source, or memory — not checked against the original'},
+  unk:  {mark:'⬜', name:'not found', tip:'Not found yet — a gap, left empty on purpose'},
+  comp: {mark:'✍️', name:'composite', tip:'Composite or assumed — made from the data, not a record'}
+};
+
+const SRC = {
+  yahad:       {label:'Yahad-In Unum, Berezne (Berezno): history and witness interviews', url:'https://yahadmap.org/en/berezne-berezno-rivne-ukraine/village-724'},
+  yvCommunity: {label:'Yad Vashem, the Jews of Bereźne — read through a search, page not opened', url:'https://collections.yadvashem.org/en/untold-stories/community/14622593'},
+  yvSite:      {label:'Yad Vashem, the Bereźne killing site — read through a search, page not opened', url:'https://collections.yadvashem.org/en/untold-stories/killing-site/14627997'},
+  desbois:     {label:'Holocaust by Bullets — Wikipedia', url:'https://en.wikipedia.org/wiki/Holocaust_by_Bullets'},
+  massacres:   {label:'Massacres of Poles in Volhynia — Wikipedia, citing T. Snyder', url:'https://en.wikipedia.org/wiki/Massacres_of_Poles_in_Volhynia_and_Eastern_Galicia'}
+};
+
+const SEAMS = {
+  germans:  {t:'ok',   x:'The Germans occupied Berezne on 6 July 1941.', s:'yahad'},
+  berezne:  {t:'ok',   x:'Berezne is real: a town on the Sluch, about 65 km north-east of Rivne. Early in the twentieth century nearly 60 percent of its people were Jews.', s:'yahad'},
+  ghetto:   {t:'ok',   x:'The ghetto in Berezne was set up on 6 October 1941.', s:'yahad'},
+  riva:     {t:'comp', x:'Riva and Sura are composite. That the Jews of the nearby villages were moved into the ghetto in mid-June 1942 comes from Yad Vashem, read through a search — the page did not open.', s:'yvCommunity'},
+  starosta: {t:'ok',   x:'Starosta — the village head under the Germans. Olga G., born 1925, remembered that the starosta told her to take shovels and go there. Stepan himself is composite.', s:'yahad'},
+  shovels:  {t:'ok',   x:'Local people were made to dig the pits — “requisitioned” witnesses: they dug and filled the pits, drove carts, cooked, took the clothes.', s:'desbois'},
+  police:   {t:'ok',   x:'Mariana T., born 1930, watched from a short distance: the police brought the Jews to the pit in groups and kept the onlookers back.', s:'yahad'},
+  undress:  {t:'ok',   x:'The victims were made to undress and were shot in small groups at the bottom of the pits.', s:'yahad'},
+  children: {t:'ok',   x:'«Only children cried» — Mariana T., born 1930, who watched in Berezne; an interview with Yahad-In Unum. The words are hers; Hanna is composite.', s:'yahad'},
+  sura:     {t:'comp', x:'Sura is composite. About 200 Jews escaped from Berezne; how many of them survived the war — not found.', s:'yahad'},
+  bread:    {t:'comp', x:'Ukrainian: “Some bread…” Words of a composite person.'},
+  nobody:   {t:'comp', x:'Ukrainian: “Not a word to anyone.” Words of a composite person.'}
+};
+
+const INTRO = [
+  'August 1942. Two and a half years later.',
+  'The [[Germans|germans]] came last summer. In [[Berezne|berezne]], the town across the fields, there is a [[ghetto|ghetto]].',
+  'In June the Jews of the villages were taken there too — [[Riva from the shop by the road, and her girl Sura|riva]].',
+  'You see through Hanna’s eyes.'
+];
+
+const BEATS = [
+  {short:'Evening', time:'24 August 1942 · evening', scene:'dusk',
+   lines:[
+     '[[Stepan the starosta|starosta]] stops at the gate. Tomorrow at first light — come [[with shovels|shovels]].',
+     'Petro asks what for. Stepan looks at the road and says: work.',
+     'Petro says he will go alone.',
+     'Over the town the sky is red. It is only the sunset.'
+   ],
+   map:[
+     {t:'ok',  x:'The Germans occupied Berezne on 6 July 1941; the ghetto was set up on 6 October 1941.', s:'yahad'},
+     {t:'sec', x:'In mid-June 1942 the Jews of the nearby villages were moved into the ghetto — about 3,000 people in all. Yad Vashem, read through a search.', s:'yvCommunity'},
+     {t:'ok',  x:'Local people were made to dig the pits. Olga G., then seventeen, remembered: the starosta told her to take shovels and go there.', s:'yahad'},
+     {t:'unk', x:'What the diggers were told the pits were for — not found.'}
+   ],
+   note:'You know what the shovels are for.'},
+  {short:'Dawn', time:'25 August 1942 · dawn', scene:'dawn42',
+   lines:[
+     'Petro goes before light, the shovel on his shoulder. Others are on the field roads too.',
+     'From the town — shouting, dogs.',
+     'Then it is quiet, and the quiet is worse.'
+   ],
+   map:[
+     {t:'sec', x:'At dawn the Jews of Berezne were woken and told they were being taken to work. A testimony at Yad Vashem, read through a search.', s:'yvCommunity'},
+     {t:'ok',  x:'The killing was done by an SD unit from Rivne with German gendarmes and the local police.', s:'yahad'}
+   ]},
+  {short:'Morning', time:'25 August 1942 · morning', scene:'field',
+   lines:[
+     'Hanna goes with the other women to the edge of the field. [[The police|police]] keep them back.',
+     'Some of the police are boys from the villages. She knows one of them by his walk.',
+     'By the pits the men with shovels stand aside. Petro is one of them.'
+   ],
+   map:[
+     {t:'ok', x:'Mariana T., born 1930, watched from a short distance: the police brought the Jews to the pit in groups and kept the onlookers back.', s:'yahad'},
+     {t:'ok', x:'Telkia G., born 1923, was among the diggers. She remembered that some of the Jews tried to run.', s:'yahad'}
+   ]},
+  {short:'Day', time:'25 August 1942', scene:'moment', hold:4500,
+   lines:[
+     'They bring them in small groups.',
+     'At the edge they [[undress|undress]].',
+     'Short bursts. Then the next group.',
+     '[[Only the children cry.|children]]'
+   ],
+   map:[
+     {t:'ok',  x:'The victims were made to undress and were shot in small groups at the bottom of the pits. The Soviet commission found five mass graves.', s:'yahad'},
+     {t:'ok',  x:'3,680 people were killed, 3,200 of them Jews — the Soviet commission’s count.', s:'yahad'},
+     {t:'sec', x:'How long it went on: two days by the Soviet commission, as quoted by Yad Vashem; at least three by Mariana T. The sources differ.', s:'yvSite'}
+   ]},
+  {short:'Night', time:'25 August 1942 · night', scene:'night42',
+   lines:[
+     'Petro comes back after dark. He washes his hands for a long time and says nothing.',
+     'Later, a knock at the window. [[Sura|sura]], barefoot.',
+     '«[[Хліба…|bread]]»',
+     'Hanna passes half a loaf through the window. The girl is gone into the dark. Petro, from the dark: «[[Нікому.|nobody]]»'
+   ],
+   map:[
+     {t:'ok',  x:'About 200 Jews escaped from Berezne.', s:'yahad'},
+     {t:'unk', x:'How many of them lived to see the end of the war — not found.'},
+     {t:'ok',  x:'Sara L., a survivor, hid with her husband and child in a basement while the police took the neighbours from the attic. Later she knew by his voice the looter who had given them away.', s:'yahad'},
+     {t:'ok',  x:'In the spring of 1943 about 5,000 of the local police went over to the UPA with their weapons.', s:'massacres'}
+   ]}
+];
+
+/* ---------- рисунок: всё кодом ---------- */
+
+function fig(x, g, s, o = {}){
+  const c = o.fill || '#07090c', k = o.child ? .74 : 1, w = o.child ? .8 : 1;
+  const H = (o.bust ? 60 : o.seated ? 96 : 130) * s * k;
+  const r = 10.5 * s * (o.child ? .9 : 1);
+  const hy = g - H + r, sh = hy + r + 5*s;
+  let body;
+  if (o.seated) body = `M${x-14*s} ${sh} Q${x} ${sh-6*s} ${x+14*s} ${sh} L${x+16*s} ${g-40*s} L${x+42*s} ${g-42*s} L${x+44*s} ${g} L${x+33*s} ${g} L${x+31*s} ${g-31*s} L${x-17*s} ${g-31*s} Z`;
+  else {
+    const sw = (o.wide ? 24 : 15)*s*w, ww = (o.wide ? 19 : 12)*s*w, hw = (o.bust ? 17 : o.wide ? 27 : o.kerchief ? 25 : 21)*s*w, wy = sh + (g - sh)*.38;
+    body = `M${x-sw} ${sh+3*s} Q${x} ${sh-6*s} ${x+sw} ${sh+3*s} L${x+ww} ${wy} L${x+hw} ${g} L${x-hw} ${g} L${x-ww} ${wy} Z`;
+  }
+  let head = `<circle cx="${x}" cy="${hy}" r="${r}"/>`;
+  if (o.kerchief) head += `<path d="M${x-r-2*s} ${hy+2*s} Q${x} ${hy-r*2.05} ${x+r+2*s} ${hy+2*s} L${x+r*1.5} ${hy+r+9*s} L${x-r*1.5} ${hy+r+9*s} Z"/>`;
+  if (o.cap) head += `<path d="M${x-r-1} ${hy-1*s} Q${x} ${hy-r*1.85} ${x+r+1} ${hy-1*s} Z"/><rect x="${x-r-5*s}" y="${hy-2.5*s}" width="${2*r+10*s}" height="${2.6*s}"/>`;
+  if (o.lookLeft) head += `<circle cx="${x-r*.95}" cy="${hy+1.5*s}" r="${2.4*s}"/>`;
+  let extra = '';
+  if (o.sieve) extra = `<circle cx="${x+19*s}" cy="${g-64*s*k}" r="${11*s}" fill="none" stroke="#6b6357" stroke-width="${3*s}"/>`;
+  if (o.revolver) extra = `<path d="M${x-8*s} ${sh+10*s} L${x-24*s} ${sh+22*s} L${x-22*s} ${sh+25*s} L${x-6*s} ${sh+16*s} Z"/><path d="M${x-24*s} ${sh+19*s} h${-9*s} v${3.5*s} h${5*s} v${4*s} h${4*s} Z"/>`;
+  return `<g fill="${c}">${extra}<path d="${body}"/>${head}</g>`;
+}
+
+function town(fill){
+  return `<g fill="${fill}">
+    <path d="M630 298 h30 v-12 l14 -9 l14 9 v12 h18 v-16 h24 v16 h28 v-10 l12 -8 l12 8 v10 h46 V302 H630 Z"/>
+    <rect x="744" y="264" width="12" height="22"/><path d="M740 266 q10 -16 20 0 z"/><rect x="749" y="250" width="2" height="10"/>
+  </g>`;
+}
+function fence(y, fill){
+  return `<g fill="${fill}">${Array.from({length:12}, (_, i) => `<rect x="${i*15+4}" y="${y + (i%2)*4}" width="7" height="${62 - (i%2)*4}"/>`).join('')}<rect x="0" y="${y+14}" width="186" height="5"/></g>`;
+}
+function shovel(x, g, s, c){
+  return `<path d="M${x-10*s} ${g-66*s} L${x+26*s} ${g-142*s}" stroke="${c}" stroke-width="${3.4*s}" stroke-linecap="round"/>` +
+         `<path d="M${x+20*s} ${g-140*s} l${10*s} ${-14*s} l${10*s} ${6*s} l${-6*s} ${13*s} Z" fill="${c}"/>`;
+}
+function rifle(x, g, s, c){
+  return `<path d="M${x+12*s} ${g-56*s} L${x+17*s} ${g-128*s}" stroke="${c}" stroke-width="${2.6*s}"/>`;
+}
+
+function sceneDusk(){
+  return `
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2430"/><stop offset=".62" stop-color="#6a4a3a"/><stop offset="1" stop-color="#a06c44"/></linearGradient>
+    <linearGradient id="stub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3d2a"/><stop offset="1" stop-color="#261f16"/></linearGradient>
+  </defs>
+  <rect width="960" height="300" fill="url(#dusk)"/>
+  <rect y="296" width="960" height="184" fill="url(#stub)"/>
+  ${town('#1c1613')}
+  <path d="M330 480 Q450 390 600 300" stroke="#5b4c36" stroke-width="18" fill="none" opacity=".55"/>
+  ${fence(330, '#15100c')}
+  ${fig(212, 394, .95, {kerchief:true, fill:'#110d0a'})}
+  ${fig(262, 396, 1, {cap:true, fill:'#110d0a'})}
+  ${fig(336, 404, 1.02, {cap:true, fill:'#0c0907'})}
+  <path d="M356 344 L366 404" stroke="#0c0907" stroke-width="4"/>`;
+}
+
+function sceneDawn42(){
+  return `
+  <defs>
+    <linearGradient id="d42" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2630"/><stop offset=".62" stop-color="#4a515b"/><stop offset="1" stop-color="#857b73"/></linearGradient>
+    <linearGradient id="f42" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#47432f"/><stop offset="1" stop-color="#2a281f"/></linearGradient>
+  </defs>
+  <rect width="960" height="300" fill="url(#d42)"/>
+  <rect y="296" width="960" height="184" fill="url(#f42)"/>
+  ${town('#2a2824')}
+  <rect y="284" width="960" height="26" fill="#cfcac2" opacity=".1"/>
+  <path d="M120 480 Q360 380 610 300" stroke="#5a5442" stroke-width="16" fill="none" opacity=".6"/>
+  <path d="M960 380 Q800 330 720 302" stroke="#5a5442" stroke-width="8" fill="none" opacity=".45"/>
+  ${fig(470, 352, .6, {cap:true})}${shovel(470, 352, .6, '#07090c')}
+  <g opacity=".75">${fig(820, 330, .32, {cap:true})}${shovel(820, 330, .32, '#07090c')}${fig(866, 336, .3, {kerchief:true})}${shovel(866, 336, .3, '#07090c')}</g>
+  ${fence(420, '#0c0d0e')}
+  ${fig(110, 486, 1.15, {kerchief:true, fill:'#0a0b0c'})}`;
+}
+
+function sceneField(moment){
+  const police = [380, 470, 560, 650].map(x => fig(x, 372, .52, {cap:true, fill:'#0b0c0d'}) + rifle(x, 372, .52, '#0b0c0d')).join('');
+  const diggers = [812, 838, 864].map(x => fig(x, 306, .26, {cap:true, fill:'#151512'}) + `<path d="M${x+5} 304 L${x+6} 280" stroke="#151512" stroke-width="1.6"/>`).join('');
+  const row = moment ? Array.from({length:18}, (_, n) => `<rect x="${540 + n*9}" y="${284 + (n%3)}" width="4" height="11" rx="1.5" fill="#d8d1c5" opacity=".82"/>`).join('') : '';
+  const guards = moment ? [fig(522, 300, .3, {cap:true, fill:'#0b0c0d'}), fig(712, 300, .3, {cap:true, fill:'#0b0c0d'})].join('') : '';
+  return `
+  <defs>
+    <linearGradient id="ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${moment ? '#3f4448' : '#5d6266'}"/><stop offset="1" stop-color="${moment ? '#676b6e' : '#8b9093'}"/></linearGradient>
+    <linearGradient id="fld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#635d47"/><stop offset="1" stop-color="#46412f"/></linearGradient>
+  </defs>
+  <rect width="960" height="300" fill="url(#ov)"/>
+  <rect y="292" width="960" height="188" fill="url(#fld)"/>
+  <path d="M0 292 Q140 278 300 288 T640 284 T960 290 V296 H0 Z" fill="#2c302a"/>
+  <path d="M470 296 q36 -14 72 0 z M590 296 q40 -16 80 0 z M700 296 q30 -12 60 0 z" fill="#7a6a4c"/>
+  <path d="M480 298 L770 296 L772 304 L478 306 Z" fill="#1a1713"/>
+  ${diggers}${row}${guards}
+  ${police}
+  ${fig(120, 540, 1.3, {kerchief:true, wide:true, fill:'#0d0e0f'})}
+  ${fig(250, 548, 1.25, {kerchief:true, wide:true, fill:'#101112'})}
+  ${fig(800, 544, 1.3, {kerchief:true, wide:true, fill:'#0d0e0f'})}
+  ${fig(910, 550, 1.25, {kerchief:true, wide:true, fill:'#101112'})}
+  ${moment ? '<rect width="960" height="480" fill="#000" opacity=".18"/>' : ''}`;
+}
+
+function sceneNight42(){
+  return `
+  <defs>
+    <linearGradient id="nwall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121417"/><stop offset="1" stop-color="#0a0b0d"/></linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2632"/><stop offset="1" stop-color="#2d3a46"/></linearGradient>
+  </defs>
+  <rect width="960" height="480" fill="url(#nwall)"/>
+  <rect y="392" width="960" height="88" fill="#08090a"/>
+  <rect y="62" width="960" height="18" fill="#17181a"/>
+  <path d="M0 150 H228 Q246 150 246 168 V392 H0 Z" fill="#1c1d1f"/>
+  <rect x="560" y="150" width="150" height="120" fill="url(#moon)"/>
+  <!-- Сура за окном: тёмный силуэт против лунного неба, бледный край щеки -->
+  <path d="M584 270 Q586 252 598 248 Q590 242 592 232 Q596 218 607 218 Q619 218 622 232 Q624 242 616 248 Q628 252 630 270 Z" fill="#07090b"/>
+  <path d="M618 230 Q621 238 616 245" fill="none" stroke="#9aa6ae" stroke-width="1.6" opacity=".7"/>
+  <rect x="560" y="150" width="150" height="120" fill="none" stroke="#1d1a17" stroke-width="10"/>
+  <path d="M635 150 V270 M560 210 H710" stroke="#1d1a17" stroke-width="6"/>
+  <path d="M565 270 L700 270 L780 392 L470 392 Z" fill="#8fa6b5" opacity=".06"/>
+  <ellipse cx="664" cy="264" rx="16" ry="7" fill="#6f5532"/>
+  ${fig(735, 392, 1.02, {kerchief:true, fill:'#050607'})}
+  <rect x="280" y="352" width="96" height="8" fill="#141516"/><ellipse cx="330" cy="350" rx="26" ry="6" fill="#1f2326"/>
+  ${fig(300, 392, .98, {cap:true, fill:'#050607'})}`;
+}
+
+const SCENES = {dusk:sceneDusk, dawn42:sceneDawn42, field:() => sceneField(false), moment:() => sceneField(true), night42:sceneNight42};
+const SCENE_LABEL = {
+  dusk:'Evening at the gate: Hanna and Petro inside, the starosta outside with a stick; the town on the horizon under a red sky.',
+  dawn42:'Dawn: Petro walks off along the field road with a shovel on his shoulder; other small figures with shovels; Hanna at the fence.',
+  field:'Morning at the edge of the field: women seen from behind, a line of police, a long pit with heaps of earth, the diggers standing aside.',
+  moment:'The same field, darker: a row of small pale figures at the edge of the pit, police at both ends.',
+  night42:'Night in the hut: Petro at a basin; a small pale face at the window; Hanna beside the window, a loaf on the sill.'
+};
+
+/* ---------- текст со швами ---------- */
+function seamify(line){
+  return line.replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, text, key) =>
+    `<span class="seam" tabindex="0" data-k="${key}" data-t="${SEAMS[key].t}">${text}</span>`);
+}
+function tierBadge(t){
+  const d = TIERS[t];
+  return `<span class="tier" data-t="${t}" title="${d.tip}">${d.mark} ${d.name}</span>`;
+}
+function srcLine(key){
+  if (!key) return '';
+  const s = SRC[key];
+  return `<span class="src">Source: <a href="${s.url}" target="_blank" rel="noopener">${s.label} ↗</a></span>`;
+}
+
+/* ---------- состояние ---------- */
+const $ = id => document.getElementById(id);
+let i = -1;            // -1 — вступление, 0..4 — такты, 5 — конец
+let mapOpen = false;
+let holdTimer = null;
+
+function renderBeatsNav(){
+  $('beats').innerHTML = BEATS.map((b, n) =>
+    `<button data-n="${n}" ${n === i ? 'aria-current="step"' : ''} ${i < 0 ? 'disabled' : ''} title="${b.time}">${b.short}</button>`).join('');
+}
+
+function render(){
+  hideCard();
+  clearTimeout(holdTimer);
+  renderBeatsNav();
+  const stage = $('stage'), controls = $('controls');
+  if (i < 0 || i >= BEATS.length){
+    closeMap();
+    stage.style.display = 'none';
+    $('time').textContent = '';
+    controls.style.display = 'none';
+    $('horizon').innerHTML = i < 0 ? introHTML() : endHTML();
+    const b = $('screenBtn');
+    b.addEventListener('click', () => { i = i < 0 ? 0 : -1; render(); });
+    return;
+  }
+  const beat = BEATS[i];
+  stage.style.display = '';
+  controls.style.display = '';
+  $('scene').innerHTML = SCENES[beat.scene]();
+  $('scene').setAttribute('aria-label', SCENE_LABEL[beat.scene]);
+  $('time').textContent = beat.time;
+  $('horizon').innerHTML = beat.lines.map(l => `<p>${seamify(l)}</p>`).join('');
+  $('back').style.visibility = 'visible';
+  const next = $('next');
+  next.textContent = i === BEATS.length - 1 ? 'End' : 'Next →';
+  next.classList.toggle('waiting', !!beat.hold);
+  if (beat.hold) holdTimer = setTimeout(() => next.classList.remove('waiting'), beat.hold);
+  renderMap();
+}
+
+function introHTML(){
+  return `<div class="screen">${INTRO.map((l, n) => `<p class="${n === 0 ? 'lead' : ''}">${seamify(l)}</p>`).join('')}
+    <button id="screenBtn">Begin</button></div>`;
+}
+
+function endHTML(){
+  const used = new Set();
+  [...INTRO, ...BEATS.flatMap(b => b.lines)].forEach(l => l.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, (_, k) => used.add(k)));
+  const seen = new Set();
+  const items = [...[...used].map(k => SEAMS[k]), ...BEATS.flatMap(b => b.map)]
+    .filter(d => !seen.has(d.x) && seen.add(d.x));   // один факт — один счёт
+  const count = {ok:0, sec:0, unk:0, comp:0};
+  items.forEach(d => count[d.t]++);
+  const gaps = [...new Set(items.filter(d => d.t === 'unk').map(d => d.x))];
+  const srcs = [...new Set(items.filter(d => d.s).map(d => d.s))];
+  return `<div class="screen">
+    <p class="lead">Everyone here is composite. The day is real.</p>
+    <div class="ledger">In this episode: ${Object.keys(count).map(t => `${tierBadge(t)}${count[t]}`).join(' &nbsp; ')}</div>
+    <h2>Not found yet</h2><ul class="gaps">${gaps.map(g => `<li>${g}</li>`).join('')}</ul>
+    <h2>Sources</h2><ul class="sources">${srcs.map(k => `<li><a href="${SRC[k].url}" target="_blank" rel="noopener">${SRC[k].label} ↗</a></li>`).join('')}</ul>
+    <button id="screenBtn">From the beginning</button></div>`;
+}
+
+/* ---------- карта ---------- */
+function renderMap(){
+  if (i < 0 || i >= BEATS.length) return;
+  const beat = BEATS[i];
+  $('mapList').innerHTML = beat.map.map(m => `<li>${tierBadge(m.t)}${m.x}${srcLine(m.s)}</li>`).join('');
+  $('mapNote').textContent = beat.note || '';
+}
+function openMap(){ mapOpen = true; renderMap(); $('map').hidden = false; $('mapBtn').setAttribute('aria-pressed', 'true'); }
+function closeMap(){ mapOpen = false; $('map').hidden = true; $('mapBtn').setAttribute('aria-pressed', 'false'); }
+$('mapBtn').addEventListener('click', () => mapOpen ? closeMap() : openMap());
+$('mapClose').addEventListener('click', closeMap);
+
+/* ---------- карточка шва ---------- */
+const card = $('card');
+let hideT = null;
+function showCard(el){
+  clearTimeout(hideT);
+  const d = SEAMS[el.dataset.k];
+  card.innerHTML = `${tierBadge(d.t)}<p>${d.x}</p>${srcLine(d.s)}`;
+  card.hidden = false;
+  const r = el.getBoundingClientRect(), cw = Math.min(340, innerWidth - 24);
+  card.style.width = cw + 'px';
+  card.style.left = Math.min(Math.max(12, r.left + r.width / 2 - cw / 2), innerWidth - cw - 12) + 'px';
+  let top = r.bottom + 10;
+  card.style.top = top + 'px';
+  if (top + card.offsetHeight > innerHeight - 8) card.style.top = Math.max(8, r.top - card.offsetHeight - 10) + 'px';
+}
+function hideCard(){ card.hidden = true; }
+document.addEventListener('mouseover', e => { const s = e.target.closest('.seam'); if (s) showCard(s); });
+document.addEventListener('mouseout', e => {
+  if (e.target.closest('.seam') || e.target.closest('.card')) { clearTimeout(hideT); hideT = setTimeout(hideCard, 260); }
+});
+card.addEventListener('mouseover', () => clearTimeout(hideT));
+document.addEventListener('focusin', e => { const s = e.target.closest('.seam'); if (s) showCard(s); });
+document.addEventListener('click', e => {
+  const s = e.target.closest('.seam');
+  if (s) { card.hidden ? showCard(s) : hideCard(); return; }
+  if (!e.target.closest('.card')) hideCard();
+});
+
+/* ---------- ходьба по ночи ---------- */
+function go(d){
+  const n = i + d;
+  if (n < -1 || n > BEATS.length) return;
+  i = n; render();
+}
+$('back').addEventListener('click', () => go(-1));
+$('next').addEventListener('click', () => go(1));
+$('beats').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) { i = +b.dataset.n; render(); } });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { hideCard(); closeMap(); return; }
+  if (i < 0 || i >= BEATS.length) return;
+  if (e.key === 'ArrowRight' && !$('next').classList.contains('waiting')) go(1);
+  else if (e.key === 'ArrowLeft') go(-1);
+  else if (e.key === 'm' || e.key === 'M' || e.key === 'ь' || e.key === 'Ь') mapOpen ? closeMap() : openMap();
+});
+
+render();
+</script>
+</body>
+</html>
