@@ -100,9 +100,6 @@
     <loc>https://fanarlabs.com/projects/illustrators.html</loc>
   </url>
   <url>
-    <loc>https://fanarlabs.com/projects/live-as-you-like.html</loc>
-  </url>
-  <url>
     <loc>https://fanarlabs.com/projects/logoped.html</loc>
   </url>
   <url>
@@ -145,9 +142,6 @@
     <loc>https://fanarlabs.com/ru/projects/illustrators.html</loc>
   </url>
   <url>
-    <loc>https://fanarlabs.com/ru/projects/live-as-you-like.html</loc>
-  </url>
-  <url>
     <loc>https://fanarlabs.com/ru/projects/logoped.html</loc>
   </url>
   <url>
@@ -174,4 +168,6 @@
   <url>
     <loc>https://fanarlabs.com/garden/dead-souls/</loc>
   </url>
+  <url><loc>https://fanarlabs.com/garden/</loc></url>
+  <url><loc>https://fanarlabs.com/projects/funclass.html</loc></url>
 </urlset>

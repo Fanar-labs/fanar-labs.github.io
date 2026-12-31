@@ -1,8 +1,13 @@
 <!doctype html>
-<html lang="en" data-publ="1"><head><meta charset="utf-8"><script>if(/\/garden\/(index\.html)?$/.test(location.pathname))location.replace('/'+location.search+location.hash)</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en" data-publ="1"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>The Fanar Labs Digital Garden</title>
-<meta name="description" content="Explore our software and games, try published prototypes, and follow the decisions that shaped each project.">
-<link rel="canonical" href="https://fanarlabs.com/">
+<meta name="description" content="My digital garden: a map of my software and game projects, built from the logs of my work, with the decisions behind each one and the work you can open.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Fanar Labs Digital Garden">
+<meta property="og:description" content="My digital garden: a map of my software and game projects, built from the logs of my work, with the decisions behind each one and the work you can open.">
+<meta property="og:image" content="https://fanarlabs.com/garden/walk/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://fanarlabs.com/garden/">
 
 <style>
 :root{--paper:#F7F4EE;--ink:#14110E;--mute:#6B635A;--accent:#D93A00;--hair:#DBD4C7;--mono:ui-monospace,SFMono-Regular,Menlo,monospace}
@@ -259,13 +264,223 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
 #fc-window-next{min-height:34px;border:1px solid #755427;border-radius:4px;background:#f8e9bd;color:inherit;cursor:pointer;padding:5px 7px;font:700 12px system-ui}
 #fc-window a{display:inline-block;color:#624316;text-underline-offset:3px;padding:7px 0;font:700 12px system-ui}
 #fc-window :focus-visible,.fc-window-button:focus-visible{outline:3px solid #853712;outline-offset:2px}
-</style></head>
+</style><style>
+.k-grid>.gid{grid-column:1/-1}
+@container (max-width:1100px){.k-grid>.panel{order:1}}
+.gid{max-width:980px;margin:clamp(28px,5vw,56px) 0 0;font-size:clamp(15px,1.9vw,17px);line-height:1.55}
+.gid>p,.gid>ul{max-width:64ch}
+.gid h2{font-size:clamp(20px,2.6vw,26px);letter-spacing:-.03em;margin:34px 0 12px}.gid p{margin:0 0 12px}
+.gid ul{margin:0 0 12px;padding-left:1.3em}.gid li{margin:0 0 7px}
+.gid .aktual{font:12px/1.6 var(--mono,ui-monospace,Menlo,monospace);letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;padding:8px 12px;margin:0 0 6px;display:inline-block}
+.gid .aktual:empty{display:none}
+.shagi{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;counter-reset:sh}
+.shagi li{margin:0;border:1.5px solid #14110E;background:#F7F4EE;padding:12px 14px 14px;display:grid;grid-template-columns:44px 1fr;column-gap:12px;align-items:start;counter-increment:sh}
+.shagi svg{grid-row:span 2;width:44px;height:40px;color:#14110E}
+.shagi b::before{content:counter(sh) " · ";font:600 12px var(--mono,ui-monospace,Menlo,monospace);color:#D93A00}
+.shagi span{font-size:15px;line-height:1.45}
+.shagi .ik{fill:#F7F4EE;stroke:currentColor;stroke-width:2.6;stroke-linejoin:round}.shagi .tr{fill:#A9BA94;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.shagi circle{fill:#F7F4EE;stroke:currentColor;stroke-width:1.6}
+.gid .vvod{max-width:64ch}
+.dieg{margin:6px 0 14px;border:1.5px solid #14110E;background:#F7F4EE}
+.dieg-pary{display:grid;grid-template-columns:1fr 1fr}
+.dieg-kol{padding:14px 16px 10px}.dieg-kol+.dieg-kol{border-left:1.5px solid #14110E}
+.dieg h3{font:600 12px/1.4 var(--mono,ui-monospace,Menlo,monospace);letter-spacing:.06em;text-transform:uppercase;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:30px}
+.dieg-kol:first-child h3{color:#8a8170}
+.dieg select{font:inherit;text-transform:none;letter-spacing:0;padding:3px 6px;border:1.5px solid #14110E;background:#fff}
+.dieg svg{width:100%;height:auto;display:block;max-height:240px;cursor:pointer}
+.dieg .ik{stroke:#14110E;stroke-width:2.2;stroke-linejoin:round}
+.dieg .okno{stroke:#14110E;stroke-width:1.3}.dieg .fl{stroke:#14110E;stroke-width:1.5}
+.dieg .tr{fill:#A9BA94;stroke:#14110E;stroke-width:1.4;stroke-linejoin:round}
+.dieg .dd{fill:#B9AF9F;opacity:0;transform-box:fill-box;transform-origin:center;animation:dym 3.6s ease-out infinite}.dieg .dd.tih{animation:none;opacity:.45}
+@media (prefers-reduced-motion:reduce){.dieg .dd{animation:none;opacity:.5}}
+.dieg .prizrak{fill:none;stroke:#D93A00;stroke-width:1.3;stroke-dasharray:3 2.5;opacity:0;transition:opacity .15s}
+.dieg [data-k]{transition:filter .15s,opacity .15s}
+.dieg svg [data-k].on{filter:drop-shadow(0 0 2.5px #D93A00) drop-shadow(0 0 1px #D93A00)}.dieg svg .prizrak.on{opacity:1;filter:none}
+.dieg-spisok{list-style:none;padding:0;margin:8px 0 0;font-size:14px;line-height:1.4}
+.dieg-spisok li{margin:0;padding:5px 8px;border-left:3px solid transparent;cursor:pointer}
+.dieg-spisok li b{font-weight:650}.dieg-spisok li.net{color:#6f685c}.dieg-spisok li.net b{font-weight:600}
+.dieg-spisok li.on{border-left-color:#D93A00;background:#fff}
+.dieg-kol:first-child .dieg-spisok li span{color:#8a8170}
+.dieg figcaption{border-top:1.5px solid #14110E;padding:9px 16px;font-size:13.5px;color:#4e483f}
+@media (max-width:700px){.dieg-pary{grid-template-columns:1fr}.dieg-kol+.dieg-kol{border-left:0;border-top:1.5px solid #14110E}}
+.gid .eshche{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;max-width:none}
+.gid .eshche li{margin:0;border:1.5px solid #14110E;background:#F7F4EE;padding:12px 14px;font-size:15px}
+.gid .eshche a{font-weight:650;color:inherit;text-decoration-thickness:1.5px;text-underline-offset:3px}.gid .eshche a:hover{color:#D93A00}
+.gid .eshche span{display:block;margin-top:4px;opacity:.8}
+.graf{border:1.5px solid #14110E;background:#F7F4EE;margin:6px 0 14px}
+.graf-opyty{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1.5px solid #14110E}
+.opyt{padding:12px 14px 12px;display:flex;flex-direction:column;gap:8px}.opyt+.opyt{border-left:1.5px solid #14110E}
+.opyt h4{margin:0;font-size:15px;line-height:1.3;display:flex;gap:8px;align-items:baseline}
+.opyt h4 span{font:600 12px var(--mono,ui-monospace,Menlo,monospace);color:#F7F4EE;background:#D93A00;padding:1px 6px}
+.opyt button{align-self:flex-start;font:600 12.5px var(--mono,ui-monospace,Menlo,monospace);border:1.5px solid #14110E;background:#fff;padding:6px 10px;cursor:pointer}
+.opyt button:hover{background:#14110E;color:#F7F4EE}.opyt p{margin:0;font-size:13.5px;line-height:1.45;color:#3e3932}
+#graf-svg.bez-linij .g-r{opacity:.08}
+@media (max-width:760px){.graf-opyty{grid-template-columns:1fr}.opyt+.opyt{border-left:0;border-top:1.5px solid #14110E}}
+.graf-panel{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:10px 14px;border-bottom:1.5px solid #14110E;font-size:14px}
+.graf-panel button{font:600 12.5px var(--mono,ui-monospace,Menlo,monospace);border:1.5px solid #14110E;background:#fff;padding:6px 10px;cursor:pointer}
+.graf-panel button:hover{background:#14110E;color:#F7F4EE}
+.graf-panel label{display:flex;align-items:center;gap:6px}.graf-panel input[type=range]{width:110px;accent-color:#D93A00}
+.graf-panel output{font:12px var(--mono,ui-monospace,Menlo,monospace);min-width:3.5ch}
+#graf-svg{display:block;width:100%;height:auto}.g-u{touch-action:none}
+.g-r{stroke:#B9AF9F;stroke-linecap:round;transition:stroke .15s}.g-r.on{stroke:#D93A00}
+.g-u{cursor:grab}.g-u:active{cursor:grabbing}.g-u circle{stroke:#14110E;stroke-width:2.4}
+.g-u text{font:600 22px -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-anchor:middle;fill:#14110E;paint-order:stroke;stroke:#F7F4EE;stroke-width:5px;pointer-events:none}
+.g-priz circle{fill:none;stroke:#D93A00;stroke-width:2.2;stroke-dasharray:6 5;opacity:0;transition:opacity .2s}#graf-svg.s-priz .g-priz circle{opacity:.9}
+.graf figcaption{border-top:1.5px solid #14110E;padding:9px 14px;font-size:13.5px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.graf-shag{font:12px var(--mono,ui-monospace,Menlo,monospace);color:#6f685c}
+.graf-put{display:flex;flex-wrap:wrap;margin:0 0 10px;font-size:13.5px;line-height:1.35}
+.graf-put span{border:1.5px solid #14110E;background:#fff;padding:6px 10px;margin:0 24px 8px 0;position:relative}
+.graf-put span:not(:last-child)::after{content:"→";position:absolute;right:-19px;top:50%;transform:translateY(-50%);color:#D93A00;font-weight:700}
+.kak-ustr{max-width:64ch}
+</style>
+<style>
+.us{margin:6px 0 14px;border:1.5px solid #14110E;background:#F7F4EE}.us>svg{display:block;width:100%;height:auto;padding:14px 14px 10px}.us .us-uz{display:none}
+.us-problems{margin:8px 0 22px;max-width:64ch}
+.journal-page {
+  position:relative;
+  margin:16px 2px 28px 0;
+  padding:clamp(20px,4vw,38px) clamp(18px,4vw,42px) clamp(22px,4vw,36px) clamp(28px,5vw,54px);
+  color:#302f29;
+  background:linear-gradient(90deg,#e9e2ce 0,#f9f5e8 11px,#fffcf2 22px);
+  border:1px solid #d7cfba;
+  border-radius:3px 9px 9px 3px;
+  box-shadow:1px 2px 0 #eee9d9,2px 3px 0 #cec6af;
+  font:clamp(1.05rem,2vw,1.23rem)/1.55 Georgia,serif;
+}
+.journal-page::before {
+  content:"";
+  position:absolute;
+  top:-1px;
+  right:clamp(18px,4vw,40px);
+  width:13px;
+  height:25px;
+  background:#556448;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 79%,0 100%);
+}
+.us-problems .journal-byline {
+  margin:0 0 14px;
+  color:#555747;
+  font:italic 1rem/1.35 Georgia,serif;
+}
+.us-problems .journal-page h2 {
+  margin:0 0 14px;
+  font:600 clamp(1.45rem,3.6vw,2.15rem)/1.13 Georgia,serif;
+  letter-spacing:-.025em;
+  scroll-margin-top:5rem;
+}
+.us-problems .journal-page p:last-child {margin:12px 0 0}
+@font-face{font-family:GardenNotebook;src:url("f/funclass-games/site/fonts/playpen-sans-normal-latin-427b30.woff2") format("woff2");font-weight:100 800;font-style:normal;font-display:swap}
+.us-problems .journal-page{
+  --notebook:GardenNotebook,"Bradley Hand","Segoe Print",cursive;
+  background:repeating-linear-gradient(180deg,transparent 0 27px,#73685820 27px 28px) 0 5px/100% 28px,
+             linear-gradient(90deg,#e9e2ce 0,#faf6e9 12px,#fffcf2 25px);
+}
+.us-problems .journal-page::before{display:none}
+.us-problems .journal-byline{font:500 .96rem/1.4 var(--notebook);color:#4b5944}
+.us-problems .journal-page h2{font:650 clamp(1.48rem,3.4vw,2.08rem)/1.22 var(--notebook);letter-spacing:-.03em}
+.journal-page .journal-sketch{display:flex;align-items:center;flex-wrap:wrap;gap:6px 0;list-style:none;padding:0;margin:22px 0 8px;font:500 clamp(.94rem,2vw,1.14rem)/1.35 var(--notebook)}
+.journal-sketch li{display:flex;align-items:center;gap:3px}
+.journal-sketch li span{display:inline-block;padding:4px 7px}
+.journal-sketch li:first-child span{border:1.5px solid #48583e;border-radius:5px 2px 4px 3px;rotate:-2deg}
+.journal-sketch svg,.journal-turn svg{width:clamp(25px,7vw,48px);height:24px;flex:none;fill:none;stroke:#48583e;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.us-problems .journal-page .journal-turn{display:flex;align-items:flex-start;gap:5px;margin:8px 0 0 6px;color:#354830;font:500 clamp(1rem,2.1vw,1.19rem)/1.45 var(--notebook)}
+.journal-turn strong{font-weight:650;text-decoration:underline;text-decoration-style:wavy;text-decoration-thickness:1px;text-underline-offset:5px}
+.thread-journey{--thread-rust:#89513e;--thread-green:#566548;max-width:72ch;margin:14px 0 34px}
+.thread-stop{display:grid;grid-template-columns:clamp(43px,9vw,72px) minmax(0,1fr);column-gap:clamp(8px,2vw,20px);padding-bottom:clamp(15px,3vw,27px)}
+.thread-rail{position:relative;display:flex;justify-content:center;color:var(--thread-green)}
+.thread-rail svg{position:relative;z-index:1;display:block;width:100%;max-width:70px;height:auto;align-self:flex-start;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.thread-break .thread-rail{color:var(--thread-rust)}
+.thread-join .thread-rail::after{content:"";position:absolute;top:45px;bottom:calc(-1 * clamp(15px,3vw,27px));left:50%;width:2px;transform:translateX(-50%);background:currentColor}
+.thread-copy{min-width:0}
+.thread-stop .journal-page{margin:0}
+.thread-stop h2{scroll-margin-top:4rem;text-wrap:balance}
+.thread-stop:not(.thread-break) h2{margin:7px 0 6px;font-size:clamp(1.25rem,2.8vw,1.65rem)}
+.thread-stop:not(.thread-break) p{margin:0 0 8px;line-height:1.55}
+.thread-stop a{display:inline-flex;align-items:center;min-height:44px;margin-top:1px;color:#354830;font-weight:650;text-underline-offset:4px}
+.thread-stop a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.thread-road{padding-bottom:0}
+@media(max-width:480px){.thread-stop .journal-page{padding-inline:15px}.thread-stop .journal-page h2{font-size:1.6rem}.thread-join .thread-rail::after{top:32px}}
+.us-problems .found-page{--notebook-ink:#303b36;--notebook-mark:#7a4535;padding-block:clamp(20px,4vw,38px)}
+.us-problems .found-page h2{font-size:clamp(1.7rem,4.25vw,2.5rem);color:var(--notebook-ink);margin-bottom:13px}
+.us-problems .found-page .journal-story,.us-problems .found-page .journal-margin{font:450 clamp(1rem,2vw,1.15rem)/1.5 var(--notebook);margin:0}
+.us-problems .found-page .journal-story+.journal-story{margin-top:14px}
+.journal-jot{display:flex;align-items:center;gap:clamp(12px,3vw,22px);margin:10px 0 0 3px}
+.bingo-cell{display:grid;place-content:center;flex:none;width:64px;height:64px;border:1.6px solid #575449;border-radius:4px 1px 3px 2px;transform:rotate(-4deg);text-align:center;font:500 1rem/1.2 var(--notebook)}
+.bingo-cell s{text-decoration-color:#804b39}.bingo-cell ins{color:#70412f;text-decoration:none;transform:rotate(-7deg)}
+.journal-margin em{font-style:normal;text-decoration:underline;text-decoration-color:#744936;text-underline-offset:4px}
+.us-problems .found-page .journal-clue{display:flex;align-items:flex-start;gap:clamp(5px,1.8vw,12px);margin:clamp(16px,4vw,25px) 0 0 clamp(2px,4vw,36px);color:#354931}
+.journal-clue svg{width:clamp(28px,6vw,44px);height:36px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.us-problems .found-page .journal-clue p{font:500 clamp(1rem,2vw,1.13rem)/1.5 var(--notebook);margin:0}
+.journal-clue a{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#263b24;text-underline-offset:3px;font:650 .96rem/1.3 system-ui,sans-serif}
+.journal-clue a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.us-problems h3{margin:24px 0 4px;font-size:1.05em}
+.nit-list details{border-top:1px solid #D9D0BF}
+.nit-list details:last-child{border-bottom:1px solid #D9D0BF}
+.nit-list summary{padding:10px 4px;font-weight:600;cursor:pointer;list-style:disclosure-closed inside}
+.nit-list details[open]>summary{list-style-type:disclosure-open}
+.nit-list summary:focus-visible{outline:2px solid currentColor}
+.nit-list details p{padding:0 4px 10px 24px;margin:0}
+.us-problems .nit-otvet{margin:18px 0 0;line-height:1.5}
+.us-principles {margin:32px 0;max-width:76ch}
+.garden-signs {display:grid;grid-template-columns:auto 1fr;align-items:center;gap:0 18px;margin:0}
+.garden-signs dt,.garden-signs dd {padding:12px 0;margin:0}
+.garden-signs dt {display:flex;align-items:center;gap:14px;font-weight:650}
+.garden-signs dd {line-height:1.45}
+.garden-signs svg {width:80px;height:44px;flex:none;fill:#faf6eb;stroke:#494b41;stroke-width:2;stroke-linejoin:round}
+.garden-signs svg path {fill:none}
+.garden-signs svg .house {fill:#e9dfc8}
+.garden-signs .lit {fill:#efc65c}
+.garden-signs .road {stroke:#b4ab93}
+.garden-signs .steps {stroke:#675b44;stroke-width:3;stroke-linecap:round;stroke-dasharray:1 8}
+@media(max-width:600px){
+ .garden-signs {grid-template-columns:1fr}
+ .garden-signs dt {padding:10px 0 0}
+ .garden-signs dd {padding:3px 0 12px 68px}
+ .garden-signs svg {width:54px;height:34px}
+}
+.us text{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;fill:#14110E}
+.us .us-t{font-size:17px;font-weight:650}.us .us-s{font-size:15px;fill:#4e483f}.us .us-b{font-size:15px;font-weight:600}.us .us-r{font-size:16px;font-weight:650;fill:#B93000}
+.us-me{fill:#fff;stroke:#14110E;stroke-width:2}.us-a{fill:#FFE9A8;stroke:#14110E;stroke-width:2}.us-k{fill:none;stroke:#14110E;stroke-width:1.5;stroke-dasharray:6 5}
+.us-d{fill:#fff;stroke:#14110E;stroke-width:2.2;stroke-linejoin:round}.us-art{fill:#F4BA96;stroke:#14110E;stroke-width:1.8}.us-i{fill:none;stroke:#14110E;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round}.us-i circle{fill:#14110E;stroke:none}.us-v{fill:none;stroke:#8a8170;stroke-width:1.6}
+.us-m{fill:#E9E0CE;stroke:#14110E;stroke-width:1.8}.us-l{fill:none;stroke:#14110E;stroke-width:1.8}.us-lr{fill:none;stroke:#D93A00;stroke-width:2.2}.us-p{fill:none;stroke:#D93A00;opacity:.6;stroke-linecap:round}
+.us-ch{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid #14110E}.us-ch:empty{display:none}
+.us-ch button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:10px 14px 12px;cursor:pointer}.us-ch button+button{border-left:1.5px solid #14110E}
+.us-ch b{display:block;font-size:26px;font-weight:650;letter-spacing:-.03em;line-height:1.15;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:#D93A00;text-underline-offset:5px}
+.us-ch span{display:block;margin-top:6px;font-size:14px;line-height:1.4;color:#3e3932}.us-ch button:hover,.us-ch [aria-expanded=true]{background:#fff}.us-ch button:hover b{color:#B93000}.us-ch button:focus-visible{outline:3px solid #D93A00;outline-offset:-3px}
+.us-tut{border-top:1.5px solid #14110E;padding:12px 14px 14px;background:#fff}.us-tut h3{margin:0 0 4px;font-size:18px}.us-tut p{margin:0 0 8px;font-size:14px}
+.us-sp{list-style:none;margin:0!important;padding:0!important}.us-sp li{margin:0!important;display:flex;gap:8px;justify-content:space-between;align-items:baseline;border-top:1px solid #D9D0BF;padding:7px 0;font-size:15px;line-height:1.35}
+.us-sp button,.us-sp a{font:inherit;font-weight:600;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}.us-sp button:hover,.us-sp a:hover{color:#B93000}
+.us-sp i{font-style:normal;white-space:nowrap;color:#4e483f;font-size:14px}.us-esh{font:inherit;font-weight:600;background:none;border:1.5px solid #14110E;padding:8px 12px;margin-top:10px;cursor:pointer}
+/* телефон: карты там нет, текст под ней скрыт вместе с сеткой; лист показываем под списком проектов */
+@container (max-width:720px){.k-grid{display:block}.k-grid>.map,.k-grid>.panel,.k-grid>.gid>*:not(.us-blok){display:none}.karta{display:flex;flex-direction:column}.k-grid{order:2}}
+@container (max-width:760px){.us .us-sh{display:none}.us .us-uz{display:block;max-width:440px;margin:0 auto}.us-ch{grid-template-columns:1fr 1fr}.us-ch button:nth-child(3){border-left:0}.us-ch button:nth-child(n+3){border-top:1.5px solid #14110E}}
+</style>
+<style>
+.oblozhka{position:relative;height:calc(100svh - 84px);min-height:540px;max-height:1000px;overflow:hidden;background:#F2F1EC;border-bottom:2px solid var(--ink)}
+.oblozhka iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.oblozhka .garden-lead{position:absolute;left:clamp(16px,3cqi,44px);top:clamp(16px,3.4vh,34px);margin:0;max-width:min(600px,calc(100% - 380px));pointer-events:none;z-index:2;transition:opacity .5s;--oreol:#fff}
+.oblozhka .garden-lead h1{margin:0;font-size:clamp(30px,4cqi,56px);line-height:1;text-wrap:balance}
+.oblozhka .garden-lead p{margin:12px 0 0;max-width:44ch;font-size:clamp(15px,1.35cqi,18px);line-height:1.4;font-weight:550;color:var(--ink)}
+.oblozhka .garden-lead :is(h1,p){text-shadow:0 0 5px var(--oreol),0 0 12px var(--oreol),0 0 22px var(--oreol)}
+.oblozhka.noch .garden-lead{--oreol:#232D52}.oblozhka.noch .garden-lead :is(h1,p){color:#FFF6E2}
+.oblozhka.vnizu .garden-lead{opacity:0}
+#kn-panel{position:absolute;right:186px;top:16px;z-index:2;border:2.5px solid var(--ink);background:var(--paper);color:var(--ink);font:700 17px/1.4 -apple-system,"Helvetica Neue",Arial,sans-serif;padding:8px 16px 9px;cursor:pointer}#kn-panel:hover{background:#F2B84B}
+.oblozhka.vnizu #kn-panel{display:none}
+.oblozhka .panel{position:absolute;right:16px;top:76px;bottom:16px;width:min(390px,calc(100% - 32px));min-height:0;z-index:3;box-shadow:0 12px 40px rgba(20,17,14,.28);transform:translateX(calc(100% + 40px));visibility:hidden;transition:transform .38s cubic-bezier(.2,.7,.2,1),visibility 0s .38s}
+.oblozhka.otkryta .panel{transform:none;visibility:visible;transition:transform .38s cubic-bezier(.2,.7,.2,1)}
+.oblozhka .panel-in{position:absolute;inset:0;padding-top:20px}
+#panel-zakr{position:absolute;right:8px;top:8px;z-index:2;width:34px;height:34px;border:0;background:var(--paper);font:600 24px/1 -apple-system,Arial,sans-serif;cursor:pointer}#panel-zakr:hover{color:var(--accent)}
+.k-grid{display:block!important}.k-grid>.map,.k-top{display:none!important}.karta>.snimok{display:none}
+@container (max-width:1100px){.oblozhka{height:min(calc(100svh - 84px),86cqi)}.oblozhka .garden-lead{max-width:calc(100% - 330px)}}
+@container (max-width:720px){.oblozhka{height:min(78svh,640px);min-height:470px}.oblozhka .garden-lead{top:62px;max-width:calc(100% - 32px)}.oblozhka .garden-lead h1{font-size:29px}.oblozhka .garden-lead p{font-size:15px;margin-top:8px}.oblozhka .panel,#kn-panel{display:none}}
+</style>
+</head>
 <body>
 <div class="bench" hidden><span id="karta-gr" hidden></span><button id="zanovo" hidden></button><span id="sostav"></span><label id="prizrak-l"><input type="checkbox" id="prizrak"></label><span id="bylo-data"></span></div>
 
 <div class="stage" id="stage"><div class="site">
 <nav class="topbar">
- <a class="me" href="https://fanarlabs.com/">Fanarlabs</a>
+ <a class="me" href="/">Fanarlabs</a>
  <span class="links">
   <a href="mailto:hello@fanarlabs.com" aria-label="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 3h13a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M1.6 4.1 8 8.9l6.4-4.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></a>
   <a href="https://github.com/PanarinI" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg></a>
@@ -274,8 +489,13 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
   <a class="lang" href="https://fanarlabs.com/ru/" hreflang="ru">Рус</a>
  </span>
 </nav>
+<section class="oblozhka" id="oblozhka" aria-label="Map of the projects">
+ <iframe id="ram" src="walk/?map" title="The garden from above. Arrow keys choose a house, Enter walks to it." allow="autoplay"></iframe>
+ <header class="garden-lead"><h1>The Fanar Labs Digital Garden</h1><p>The working memory of my projects, built as a world you can walk through. Open a house to see what I made and how it changed.</p></header>
+ <button id="kn-panel" type="button" aria-expanded="false" aria-controls="panel">Decisions</button>
+ <aside class="panel" aria-live="polite"><button id="panel-zakr" type="button" aria-label="Close">×</button><div class="panel-in" id="panel"></div></aside>
+</section>
 <div class="wrap">
-<header class="garden-lead"><h1>The Fanar Labs Digital Garden</h1><p>Explore our software and games, try published prototypes, and follow the decisions that shaped each project.</p></header>
 
 <section class="karta" aria-labelledby="k-zag">
  <div class="k-top">
@@ -302,7 +522,121 @@ html[data-publ="1"] .bench,html[data-publ="1"] .zametka{display:none!important}
    </div>
    <figcaption id="kl"><span><i class="kl-tolsh"></i>Thicker line: more often</span><span><i class="kl-tsvet"></i>Redder: more recent</span><span><i class="kl-dom"></i>House: project · size shows activity</span><span><i class="kl-les"></i><b class="grove-hint">Trees: older work</b></span></figcaption>
   </figure>
-  <aside class="panel" aria-live="polite"><div class="panel-in" id="panel"></div></aside>
+<section class="gid" style="grid-column:1/-1" aria-labelledby="gid-kak">
+<p class="aktual" id="aktual" aria-live="polite"></p>
+<div class="us-blok"><div class="thread-journey" aria-label="Follow the thread">
+<section class="thread-stop thread-break" aria-labelledby="nit-raboty">
+<div class="thread-rail" aria-hidden="true"><svg viewBox="0 0 72 90"><path d="M36 2C12 15 56 27 36 45m-5-7 5 7-9-1M36 65l5 7m-5-7-4 7m4-7c-15 17-6 26 0 24"/></svg></div>
+<div class="thread-copy us-problems" style="margin:0"><header class="journal-page found-page">
+<p class="journal-byline">Igor’s notebook</p>
+<h2 id="nit-raboty">The file is still there</h2>
+<p class="journal-story">I open a project I left a few weeks ago. The file’s right where I left it.</p>
+<p class="journal-story">I can see what I changed. I can’t remember why. I open an old chat, then another. Somewhere in there I knew what to try next.</p>
+</header></div>
+</section>
+<section class="thread-stop thread-join" aria-labelledby="thread-house">
+<div class="thread-rail" aria-hidden="true"><svg viewBox="0 0 72 58"><path d="M36 0v8m-24 18L36 9l24 17m-42-4v26h36V22m-24 26V33h12v15m-6-9v19"/><circle cx="36" cy="42" r="3" fill="#f7f4ee"/></svg></div>
+<div class="thread-copy">
+<h2 id="thread-house">Back at the house</h2>
+<p>In the Garden, each project has a house. I can open the work alongside the sketches, notes and decisions that made it what it is. I find the version I was testing and the reason I stopped there. I know where to pick up.</p>
+</div>
+</section>
+<section class="thread-stop thread-road" aria-labelledby="thread-road">
+<div class="thread-rail" aria-hidden="true"><svg viewBox="0 0 72 70"><path d="M36 0v14c0 14 21 11 21 28v21m-21-49c0 14-21 11-21 28v18m-5-5 5 5 5-5m32 3 5 5 5-5"/></svg></div>
+<div class="thread-copy">
+<h2 id="thread-road">The thread becomes a road</h2>
+<p>Some ideas lead back to another project. When work moves between two houses, it leaves a line on the map. At ground level, that line is a road. I can take it and see what was happening at the other end.</p>
+<p><a href="walk/">Take a walk in the Garden <span aria-hidden="true">&nbsp;→</span></a></p>
+</div>
+</section>
+</div>
+<section class="us-problems" aria-labelledby="nit-goals">
+<h2 id="nit-goals">What the Garden keeps</h2>
+<div class="nit-list" role="group" aria-labelledby="nit-goals">
+<details><summary>Your next step</summary><p>When I pause, I leave a note with the project about what to try next. That’s where I look when I come back.</p></details>
+<details><summary>Something you meant to check</summary><p>Did I ever try that version on a phone? The test note stays with the version it belongs to.</p></details>
+<details><summary>An idea you liked</summary><p>An idea can stay with a project even if I didn’t build it. I can return to it when the work calls for it.</p></details>
+<details><summary>Where an idea came from</summary><p>Work sometimes sends me from one project to another. When I record that move, it leaves a road on the map.</p></details>
+<details><summary>Why you changed something</summary><p>I can open an earlier sketch and read the decision that changed it. The latest version alone can’t tell me that.</p></details>
+<details><summary>How the work is going</summary><p>From above I can see where I’ve worked recently. A quiet house is still there when I’m ready to go back.</p></details>
+</div>
+</section>
+<section class="us-principles" aria-labelledby="ustrojstvo-sada"><h2 id="ustrojstvo-sada">An inhabited Garden</h2>
+<p>The same work looks different in the graph, on the map and on foot.</p>
+<dl class="garden-signs">
+<dt><svg viewBox="0 0 112 56" aria-hidden="true"><path d="M22 36L88 16"/><circle cx="22" cy="36" r="7"/><circle cx="88" cy="16" r="7"/></svg>Graph</dt>
+<dd>FunClass and Noise Meter share a line because work moved between the two projects.</dd>
+<dt><svg viewBox="0 0 112 56" aria-hidden="true"><path d="M22 36L88 16"/><path class="house" d="M10 34l12-10 12 10v14H10z M76 14l12-10 12 10v14H76z"/></svg>Map</dt>
+<dd>From above, the same two projects are houses. The line between them becomes a road.</dd>
+<dt><svg viewBox="0 0 112 56" aria-hidden="true"><path class="house" d="M30 25L56 5l26 20v25H30z"/><rect class="lit" x="39" y="28" width="12" height="12"/><rect x="61" y="28" width="12" height="12"/></svg>Diegetics</dt>
+<dd>A window lights up when work in the house changes. You can see what happened just by looking at the house.</dd>
+<dt><svg viewBox="0 0 112 56" aria-hidden="true"><path class="road" d="M10 53q56-6 70-33 M39 55q38-14 47-33"/><path class="house" d="M74 16l12-10 12 10v14H74z"/><rect class="lit" x="80" y="18" width="5" height="6"/><path class="steps" d="M24 51Q66 43 81 31"/></svg>Walk</dt>
+<dd>Follow that road on foot. A light in the next house can catch your eye, even if you came to see something else.</dd>
+</dl></section>
+<h2 id="kak-sad">How the garden works</h2>
+<p class="vvod">I tell an AI agent what I want. It works in sessions and changes files in my projects. I review the result and say what needs to change. Notes and decisions stay in shared files for the next session to read.</p>
+<figure class="us"><svg class="us-sh" viewBox="0 58 1000 534" role="img" aria-label="I give my words to an AI agent and get an answer. The agent works in sessions; the same agent can work in several. From a session it changes things in a house. A house is a project. First come its artifacts: pages, games, pictures, videos. Beside them lie its history, from today back, and its notes and data. Paths join houses when work went from one to another. Sessions write to shared memory and read from it."><defs><marker id="us-wk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#14110E"/></marker><marker id="us-wr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#D93A00"/></marker></defs><circle class="us-me" cx="78" cy="212" r="38"/><text x="78" y="218" class="us-t" text-anchor="middle">me</text><rect class="us-k" x="206" y="96" width="180" height="150"/><circle class="us-a" cx="296" cy="176" r="40"/><text x="296" y="181" class="us-t" text-anchor="middle">AI agent</text><text x="296" y="120" class="us-s" text-anchor="middle">work session</text><rect class="us-k" x="206" y="292" width="180" height="150"/><circle class="us-a" cx="296" cy="372" r="40"/><text x="296" y="377" class="us-t" text-anchor="middle">AI agent</text><text x="296" y="434" class="us-s" text-anchor="middle">another session</text><path class="us-l" d="M296 220V330" marker-start="url(#us-wk)" marker-end="url(#us-wk)"/><text x="308" y="274" class="us-b" text-anchor="start">same agent</text><path class="us-l" d="M118 198 200 178" marker-end="url(#us-wk)"/><path class="us-l" d="M200 204 121 223" marker-end="url(#us-wk)"/><text x="126" y="166" class="us-b" text-anchor="start">my words</text><text x="140" y="244" class="us-b" text-anchor="start">answer</text><path class="us-p" d="M734 270Q820 200 866 168" style="stroke-width:3"/><path class="us-p" d="M734 320H862" style="stroke-width:7"/><path class="us-p" d="M734 372Q820 420 866 446" style="stroke-width:2"/><path class="us-d" d="M868 152 900 126 932 152h-7v34h-50v-34Z"/><path class="us-d" d="M892 186v-18h16v18"/><path class="us-d" d="M868 306 900 280 932 306h-7v34h-50v-34Z"/><path class="us-d" d="M892 340v-18h16v18"/><path class="us-d" d="M868 446 900 420 932 446h-7v34h-50v-34Z"/><path class="us-d" d="M892 480v-18h16v18"/><text x="900" y="362" class="us-s" text-anchor="middle">other houses</text><text x="812" y="252" class="us-r" text-anchor="start">path</text><path class="us-d" d="M466 190 600 72 734 190Z"/><path class="us-d" d="M482 190H718V474H482Z"/><text x="600" y="166" class="us-t" text-anchor="middle">house = project</text><rect class="us-art" x="499" y="204" width="62" height="62" rx="2"/><g class="us-i" transform="translate(499 204) scale(1.033)"><path d="M16 16H44M16 26H44M16 36H36"/></g><rect class="us-art" x="569" y="204" width="62" height="62" rx="2"/><g class="us-i" transform="translate(569 204) scale(1.033)"><path d="M20 22V38M12 30H28"/><circle cx="42" cy="26" r="4"/><circle cx="46" cy="38" r="4"/></g><rect class="us-art" x="639" y="204" width="62" height="62" rx="2"/><g class="us-i" transform="translate(639 204) scale(1.033)"><path d="M10 44 24 26 34 38 40 31 50 44"/><circle cx="42" cy="18" r="5"/></g><rect class="us-art" x="499" y="274" width="62" height="62" rx="2"/><g class="us-i" transform="translate(499 274) scale(1.033)"><path d="M14 14H27V27H14ZM33 14H46V27H33ZM14 33H27V46H14ZM33 33H46V46H33Z"/></g><rect class="us-art" x="569" y="274" width="62" height="62" rx="2"/><g class="us-i" transform="translate(569 274) scale(1.033)"><path d="M23 18V42L43 30Z"/></g><rect class="us-art" x="639" y="274" width="62" height="62" rx="2"/><g class="us-i" transform="translate(639 274) scale(1.033)"><path d="M18 42 30 20 43 38Z"/><circle cx="30" cy="19" r="5"/><circle cx="17" cy="42" r="5"/><circle cx="43" cy="39" r="5"/></g><text x="600" y="360" class="us-b" text-anchor="middle">artifacts: you can see them</text><path class="us-v" d="M501 382Q515 375 527 382Q539 375 553 382V412Q539 405 527 412Q515 405 501 412Z"/><path class="us-v" d="M527 382V412"/><text x="568" y="393" class="us-b" text-anchor="start">history</text><text x="568" y="411" class="us-s" text-anchor="start">from today back</text><rect class="us-v" x="502" y="430" width="13" height="18"/><rect class="us-v" x="520" y="430" width="13" height="18"/><rect class="us-v" x="538" y="430" width="13" height="18"/><text x="568" y="445" class="us-s" text-anchor="start">notes and data</text><path class="us-l" d="M392 158Q440 176 474 232" marker-end="url(#us-wk)"/><text x="398" y="142" class="us-b" text-anchor="start">changes things</text><rect class="us-m" x="20" y="520" width="960" height="66"/><text x="500" y="548" class="us-t" text-anchor="middle">shared memory</text><text x="500" y="571" class="us-s" text-anchor="middle">notes, rules and past decisions in plain files: each session starts by reading them</text><path class="us-l" d="M262 448V514" marker-end="url(#us-wk)"/><path class="us-l" d="M330 514V448" marker-end="url(#us-wk)"/><text x="250" y="486" class="us-b" text-anchor="end">writes down</text><text x="342" y="486" class="us-b" text-anchor="start">remembers</text></svg><svg class="us-uz" viewBox="0 0 360 800" role="img" aria-label="I give my words to an AI agent and get an answer. The agent works in sessions; the same agent can work in several. From a session it changes things in a house. A house is a project. First come its artifacts: pages, games, pictures, videos. Beside them lie its history, from today back, and its notes and data. Paths join houses when work went from one to another. Sessions write to shared memory and read from it."><defs><marker id="us-nk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#14110E"/></marker><marker id="us-nr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#D93A00"/></marker></defs><circle class="us-me" cx="96" cy="40" r="32"/><text x="96" y="46" class="us-t" text-anchor="middle">me</text><path class="us-l" d="M82 74V112" marker-end="url(#us-nk)"/><path class="us-l" d="M110 112V74" marker-end="url(#us-nk)"/><text x="72" y="98" class="us-b" text-anchor="end">my words</text><text x="120" y="98" class="us-b" text-anchor="start">answer</text><rect class="us-k" x="18" y="118" width="146" height="130"/><circle class="us-a" cx="91" cy="176" r="38"/><text x="91" y="181" class="us-t" text-anchor="middle">AI agent</text><text x="91" y="238" class="us-s" text-anchor="middle">work session</text><rect class="us-k" x="196" y="118" width="146" height="130"/><circle class="us-a" cx="269" cy="176" r="38"/><text x="269" y="181" class="us-t" text-anchor="middle">AI agent</text><text x="269" y="238" class="us-s" text-anchor="middle">another session</text><path class="us-l" d="M132 176H228" marker-start="url(#us-nk)" marker-end="url(#us-nk)"/><text x="254" y="106" class="us-b" text-anchor="middle">same agent</text><path class="us-l" d="M160 254V312" marker-end="url(#us-nk)"/><text x="172" y="278" class="us-b" text-anchor="start">changes things</text><path class="us-p" d="M262 470 306 436" style="stroke-width:3"/><path class="us-p" d="M262 540H302" style="stroke-width:7"/><path class="us-d" d="M292 420 324 394 356 420h-7v34h-50v-34Z"/><path class="us-d" d="M316 454v-18h16v18"/><path class="us-d" d="M292 526 324 500 356 526h-7v34h-50v-34Z"/><path class="us-d" d="M316 560v-18h16v18"/><text x="318" y="590" class="us-s" text-anchor="middle">other</text><text x="318" y="608" class="us-s" text-anchor="middle">houses</text><text x="292" y="500" class="us-r" text-anchor="middle">path</text><path class="us-d" d="M48 402 160 318 272 402Z"/><path class="us-d" d="M60 402H260V640H60Z"/><text x="160" y="386" class="us-t" text-anchor="middle">house = project</text><rect class="us-art" x="74" y="412" width="52" height="52" rx="2"/><g class="us-i" transform="translate(74 412) scale(0.867)"><path d="M16 16H44M16 26H44M16 36H36"/></g><rect class="us-art" x="134" y="412" width="52" height="52" rx="2"/><g class="us-i" transform="translate(134 412) scale(0.867)"><path d="M20 22V38M12 30H28"/><circle cx="42" cy="26" r="4"/><circle cx="46" cy="38" r="4"/></g><rect class="us-art" x="194" y="412" width="52" height="52" rx="2"/><g class="us-i" transform="translate(194 412) scale(0.867)"><path d="M10 44 24 26 34 38 40 31 50 44"/><circle cx="42" cy="18" r="5"/></g><rect class="us-art" x="74" y="472" width="52" height="52" rx="2"/><g class="us-i" transform="translate(74 472) scale(0.867)"><path d="M14 14H27V27H14ZM33 14H46V27H33ZM14 33H27V46H14ZM33 33H46V46H33Z"/></g><rect class="us-art" x="134" y="472" width="52" height="52" rx="2"/><g class="us-i" transform="translate(134 472) scale(0.867)"><path d="M23 18V42L43 30Z"/></g><rect class="us-art" x="194" y="472" width="52" height="52" rx="2"/><g class="us-i" transform="translate(194 472) scale(0.867)"><path d="M18 42 30 20 43 38Z"/><circle cx="30" cy="19" r="5"/><circle cx="17" cy="42" r="5"/><circle cx="43" cy="39" r="5"/></g><text x="160" y="544" class="us-b" text-anchor="middle">artifacts you can see</text><path class="us-v" d="M76 562Q90 555 102 562Q114 555 128 562V592Q114 585 102 592Q90 585 76 592Z"/><path class="us-v" d="M102 562V592"/><text x="140" y="572" class="us-b" text-anchor="start">history</text><text x="140" y="589" class="us-s" text-anchor="start">from today back</text><rect class="us-v" x="77" y="606" width="13" height="18"/><rect class="us-v" x="95" y="606" width="13" height="18"/><rect class="us-v" x="113" y="606" width="13" height="18"/><text x="140" y="621" class="us-s" text-anchor="start">notes, data</text><path class="us-l" d="M28 254V702" marker-end="url(#us-nk)"/><path class="us-l" d="M44 702V254" marker-end="url(#us-nk)"/><text x="56" y="680" class="us-b" text-anchor="start">writes down, remembers</text><rect class="us-m" x="8" y="708" width="344" height="84"/><text x="180" y="734" class="us-t" text-anchor="middle">shared memory</text><text x="180" y="756" class="us-s" text-anchor="middle">notes, rules and past decisions:</text><text x="180" y="775" class="us-s" text-anchor="middle">each session starts by reading them</text></svg>
+<div class="us-ch" id="us-ch"></div><div class="us-tut" id="us-tut" aria-live="polite" hidden></div></figure></div>
+<h2 id="gid-kak">How to use the map</h2>
+<ol class="shagi">
+<li><svg viewBox="-34 -26 68 60" aria-hidden="true"><path class="ik" d="M-30 1 0-21 30 1h-6v29h-48V1Z"/><path class="ik" d="M-8 30V9H7v21"/></svg><b>Click a house</b><span>Its roads light up, and the panel shows what the project is and what was decided in it.</span></li>
+<li><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M4 32 12 4h6l8 28Z" fill="#E6D3B0" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><b>Walk</b><span>The same garden from the ground. Click a house in the distance and you walk to it.</span></li>
+<li><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M5 32V3h20v29Z" fill="#C9965A" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="18" r="1.8" fill="currentColor"/></svg><b>Go in</b><span>Inside a house is the work itself, the newest by the door.</span></li>
+<li><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M10 9a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="7" y="10" width="16" height="20" rx="4" fill="#FFD769" stroke="currentColor" stroke-width="1.6"/></svg><b>Follow a lantern</b><span>It is the AI agent. It repeats the last real trip along a road.</span></li>
+<li><svg viewBox="0 0 40 30" aria-hidden="true"><path d="M8 22 20 8 32 20M8 22 32 20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="22" r="4"/><circle cx="20" cy="8" r="4"/><circle cx="32" cy="20" r="4"/></svg><b>Inside the project</b><span>A button in the panel. Opens a map of everything the project holds. <i>Artifacts</i> lists what you can open: pages, videos, prototypes.</span></li>
+<li><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M8 32V4" stroke="currentColor" stroke-width="1.8"/><path d="M8 4 24 9 8 14Z" fill="#D93A00" stroke="currentColor" stroke-width="1.4"/></svg><b>Decisions</b><span>Why each thing was done, in all projects, newest first. <i>With my words</i> keeps the ones that quote me.</span></li>
+</ol>
+<h2>Why it is called a diegetic garden</h2>
+<p class="vvod">In film, a sound is <b>diegetic</b> when it comes from inside the story: a radio a character switches on. Music laid over the scene for the audience is not. The garden is drawn by the same rule. A mark appears on a house only when something happened in the work.</p>
+<figure class="dieg" id="dieg">
+<div class="dieg-pary">
+<div class="dieg-kol"><h3>Drawn for looks</h3><svg id="dieg-ukr" viewBox="-100 -80 200 134" role="img" aria-label="A house with a sun, flowers, a bird, smoke, a flag and four lit windows"></svg><ul class="dieg-spisok" id="dieg-ukr-sp"></ul></div>
+<div class="dieg-kol"><h3>Counted from the work <select id="dieg-dom" aria-label="Choose a house"></select></h3><svg id="dieg-pravda" viewBox="-100 -80 200 134" role="img" aria-label="A house with the marks its work has left"></svg><ul class="dieg-spisok" id="dieg-pravda-sp"></ul></div>
+</div>
+<figcaption id="dieg-podpis">Left: a picture that stays the same whatever happens. Right: a house with the marks its work has left. Click a mark or a line to see where it comes from.</figcaption>
+</figure>
+<p>Only the shape of a house is drawn for its own sake. It is the same for every project.</p>
+<h2>How the map is built</h2>
+<p class="vvod">The map is a graph. Each house is a node, each line is an edge. No house is placed by hand: the build computes where each one stands. Two forces place them. Each line works like a spring and pulls its two houses together. Every pair of houses pushes apart. The map is where the two balance. Below, the same forces act on the same data in your browser, in three experiments.</p>
+<div class="graf-put" id="graf-put"></div>
+<figure class="graf">
+<div class="graf-opyty">
+<div class="opyt"><h4><span>1</span> Is the map drawn by hand?</h4><button type="button" id="op1">Scatter the houses</button><p id="op1-itog">The houses start in random places and the forces move them.</p></div>
+<div class="opyt"><h4><span>2</span> What holds it together?</h4><button type="button" id="op2">Remove the lines</button><p id="op2-itog">Only the pushing stays, the springs are gone.</p></div>
+<div class="opyt"><h4><span>3</span> Is the map at rest?</h4><button type="button" id="op3">Start from the map</button><p id="op3-itog">The houses start where the map has them, and the forces act.</p></div>
+</div>
+<svg id="graf-svg" viewBox="-70 0 1340 600" role="img" aria-label="The projects as a graph settling into the layout of the map"></svg>
+<figcaption><span id="graf-info"></span><span id="graf-shag" class="graf-shag"></span></figcaption>
+</figure>
+<ol class="kak-ustr">
+<li><b>Node.</b> A project. Its size is the number of messages in which an AI agent changed files in it.</li>
+<li><b>Edge.</b> In one message the agent changed a file in one project right after a file in another. The more such messages, the thicker the edge.</li>
+<li><b>Push.</b> Every pair of houses pushes apart, so they do not pile up.</li>
+<li><b>Pull.</b> Every edge works like a spring between its two houses: the thicker it is, the harder it pulls. Projects I often work on together end up side by side.</li>
+<li><b>Settling.</b> The build moves all houses a little, many times over, each step smaller than the last, until they stop. The widget above moves them like springs with friction instead. Both stop where the forces balance.</li>
+<li><b>Room for names.</b> Then it nudges houses apart until their names stop overlapping.</li>
+<li><b>Memory.</b> The next day the build starts from yesterday's map and holds each house near its old place, so the map does not jump.</li>
+<li><b>Inside.</b> Each house holds a graph too: its things, linked by “grew out of” and “changed together”. Open <i>Inside the project</i> on any house.</li>
+</ol>
+<h2>What the map does not show</h2>
+<ul>
+<li>Work I did without the AI agent.</li>
+<li>Sessions of a second AI agent. They are not counted yet.</li>
+<li>Things I have not published. Inside a project they are dots without names.</li>
+</ul>
+<h2>Not on the map yet</h2>
+<ul class="eshche">
+<li><a href="/projects/redaktor.html">Site editor</a> · in build<span>A Chrome extension for editing a site on the page itself. Point at an element and say what to change: it edits the site's source files and rebuilds the page. Nothing goes live until you press Publish.</span></li>
+<li><a href="/projects/stend.html">Evolution simulator</a> · in build<span>Creatures on a 90×60 grid, each with a brain of 176 numbers. The code has no rules for what they should do and no reward: behaviour is selected by death alone.</span></li>
+</ul>
+<h2>Materials</h2>
+<ul class="eshche">
+<li><a href="/projects/patterns.html">Game design patterns</a> · cards · 10.2026<span>623 cards on two axes, to read here, print, or take as data.</span></li>
+<li><a href="/projects/ai-toys-atlas.html">Atlas of companion toys</a> · atlas · 10.2026<span>150 companion toys and robots: 61 taken apart in full, 89 in a census by country.</span></li>
+<li><a href="/projects/illustrators.html">Twelve illustrators of dry humour</a> · collection · 10.2026<span>Twelve artists in four manners, a picture by each.</span></li>
+<li><a href="/dekonstrukcii/">Game deconstructions <small>RU</small></a> · analysis · 08.2026<span>Papers, Please and Beholder taken apart layer by layer.</span></li>
+</ul>
+</section>
  </div>
 
  <div class="mob">
@@ -944,5 +1278,245 @@ fetch(PUBL?'data/dannye.json':'2026-12-15-tyagotenie/dannye.json',{cache:'no-sto
  else if(!PUBL)estSad().then(ok=>{if(ok)$('karta-gr').hidden=false});
  primenitKartu();risuj();
 }).catch(()=>{$('panel').textContent='The snapshot did not load.'});
+</script>
+<div class="wrap"><footer class="studio">Fanarlabs is Igor Panarin&#x27;s studio. <a href="mailto:hello@fanarlabs.com">hello@fanarlabs.com</a></footer></div>
+<script>
+(function(){let n=0;const t=setInterval(()=>{n++;
+ if(typeof D==='undefined'||!D||typeof R==='undefined'||!R){if(n>100)clearInterval(t);return}
+ clearInterval(t);
+ const dm=doma(),vse=R.zapisi.filter(z=>dm.includes(z.dom)),sl=vse.filter(z=>z.avtor);
+ document.getElementById('aktual').textContent=`Data as of ${GOD(D.sobrano)}`;   /* числа ушли в лист ниже: там каждое ведёт дальше (19.12) */
+ document.querySelectorAll('[data-les]').forEach(e=>e.textContent=LES_DNEJ);
+},200)})();
+</script>
+<script>
+(function(){let n=0;const t=setInterval(()=>{n++;
+ if(typeof D==='undefined'||!D||typeof R==='undefined'||!R||!Object.keys(PUBLIC_COUNTS||{}).length){if(n>100)clearInterval(t);return}
+ clearInterval(t);
+ const $i=x=>document.getElementById(x),dm=doma(),vse=R.zapisi.filter(z=>dm.includes(z.dom)),sl=vse.filter(z=>z.avtor),
+  stena=dm.filter(m=>VNUTRI[m]&&PUBLIC_COUNTS[m]).sort((a,b)=>PUBLIC_COUNTS[b]-PUBLIC_COUNTS[a]),art=stena.reduce((a,m)=>a+PUBLIC_COUNTS[m],0),
+  tropy=[...S().T].sort((x,y)=>y[2]-x[2]),ryadom=()=>{const p=$i('panel').getBoundingClientRect(),k=$i('karta').getBoundingClientRect();return p.width>0&&p.left>=k.right-4};
+ let vidno=null;
+ const dom=m=>{const b=h('button','',imya(m));b.onclick=()=>{if(ryadom()){vybrat(m,false);if(vybor!=m)vybrat(m);naverh()}else if($i('spisok').getBoundingClientRect().width)vybrat(m,true);else{if(vybor!=m)vybrat(m);$i('panel').scrollIntoView({block:'nearest'})}};return b};
+ const naverh=()=>$i('karta').closest('figure').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ const ryad=(l,r)=>{const li=h('li');li.append(l,h('i','',r));return li};
+ const DVERI=[
+  {n:dm.length,t:'projects on the map',z:'Projects',p:'Most worked on first. Click one to open it.',s:()=>[...dm].sort((a,b)=>S().M[b].n-S().M[a].n).map(m=>ryad(dom(m),FMT.format(S().M[m].n)+(S().M[m].n==1?' message':' messages')))},
+  {n:tropy.length,t:'paths between them',z:'Paths',p:'Each time the agent went from one project straight to another. Busiest first.',s:()=>tropy.map(([a,b,k])=>{const sp=h('span');sp.append(dom(a),' – ',dom(b));const li=ryad(sp,k+(k==1?' time':' times'));
+   li.onmouseenter=()=>document.querySelectorAll('#tropy .tr:not(.hit)').forEach(e=>e.classList.toggle('tih',para(e.dataset.a,e.dataset.b)!=para(a,b)));li.onmouseleave=()=>podsvetit();return li})},
+  {n:art,t:'artifacts you can open',z:'Artifacts',p:'Pages, games, pictures and videos. Each project has a wall of them.',s:()=>stena.map(m=>{const a=h('a','',imya(m));a.href=m+'/artifacts/';return ryad(a,FMT.format(PUBLIC_COUNTS[m]))})},
+  {n:vse.length,t:`decisions, ${FMT.format(sl.length)} quoting me`,z:'Decisions',p:'What was decided and why, newest first.',resh:1}];
+ const zakryt=()=>{$i('us-tut').hidden=true;$i('us-tut').replaceChildren();vidno=null;document.querySelectorAll('#us-ch button').forEach(b=>b.setAttribute('aria-expanded','false'))};
+ const otkryt=(q,kn)=>{
+  if(ryadom()){zakryt();if(vybor)vybrat(null);
+   if(q.resh){lenta='resh';tolkoSlovo=false;panel()}
+   else{const p=$i('panel'),b=h('button','nazad','← Decisions'),u=h('ul','us-sp');b.onclick=()=>{lenta='resh';panel()};u.append(...q.s());p.replaceChildren(b,h('h3','',q.z),h('p','mute',q.p),u)}
+   $i('panel').scrollTop=0;naverh();return}
+  if(vidno==q)return zakryt();zakryt();vidno=q;kn.setAttribute('aria-expanded','true');const m=$i('us-tut');m.hidden=false;m.append(h('h3','',q.z),h('p','',q.p));
+  if(q.resh){let k=20;const u=h('div'),e=h('button','us-esh','Show more'),r=()=>{u.replaceChildren(reshSpisok(vse.slice(0,k),true));e.hidden=k>=vse.length};e.onclick=()=>{k+=40;r()};r();m.append(u,e)}
+  else{const u=h('ul','us-sp');u.append(...q.s());m.append(u)}
+  m.scrollIntoView({block:'nearest'})};
+ $i('us-ch').replaceChildren(...DVERI.map(q=>{const b=h('button');b.type='button';b.setAttribute('aria-expanded','false');b.append(h('b','',FMT.format(q.n)),h('span','',q.t));b.onclick=()=>otkryt(q,b);return b}));
+},200)})();
+</script>
+<script>
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const sv=(tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const DATA_R=d=>DATA(Date.parse(d+'T12:00:00+04:00')/1000);
+const kratko=(s,n)=>s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s;
+const SCALE='translate(0 -8) scale(1.5)';
+function korpus(g,fill,dark){
+  g.append(sv('rect',{class:'ik',x:14,y:-18,width:7,height:13,fill,'data-k':'razmer'}));
+  g.append(sv('path',{class:'ik',d:DOM_IK[0],fill,'data-k':'razmer'}));
+  g.append(sv('path',{class:'ik',d:DOM_IK[1],fill:dark?'#14110E':fill,'data-k':'dver'}));
+}
+function okna(g,ok,svet,k1,k2){OKNA.forEach(([x,y],i)=>{if(i<ok)g.append(sv('rect',{class:'okno',x,y,width:7,height:7,fill:i<svet?'#F2C200':'#fff','data-k':i<svet?k2:k1}))})}
+function dym(g,sila,k){if(sila==2)[0,1.2,2.4].forEach(d=>g.append(sv('circle',{class:'dd',cx:17.5,cy:-22,r:4,style:`animation-delay:${d}s`,'data-k':k})));else if(sila==1)g.append(sv('circle',{class:'dd tih',cx:19,cy:-25,r:3.5,'data-k':k}))}
+function flag(g,k){g.append(sv('path',{class:'fl',d:'M0-21V-38',fill:'none','data-k':k}),sv('path',{class:'fl',d:'M0-38 13-34 0-30Z',fill:'#D93A00','data-k':k}))}
+function derevya(g,n,k,mesta=MESTA_LESA){mesta.slice(0,n).forEach(([x,y])=>g.append(sv('path',{class:'tr',d:DEREVO,transform:`translate(${x} ${y})`,'data-k':k})))}
+function prizrak(g,k,el){el.setAttribute('class','prizrak');el.setAttribute('data-k',k);g.append(el)}
+
+function spisok(ul,rows,svg){
+  ul.replaceChildren(...rows.map(([k,t,d,est])=>{const li=document.createElement('li');li.dataset.k=k;li.tabIndex=0;if(!est)li.className='net';
+    li.innerHTML=`<b></b> <span></span>`;li.firstChild.textContent=t;li.lastChild.textContent=d;return li}));
+  const vse=()=>[...ul.children,...svg.querySelectorAll('[data-k]')];
+  let lip=null;
+  const pokaz=k=>vse().forEach(e=>e.classList.toggle('on',!!k&&e.dataset.k===k));
+  ul.onpointerover=e=>{const li=e.target.closest('li');if(li)pokaz(li.dataset.k)};
+  ul.onpointerleave=()=>pokaz(lip);
+  ul.onfocusin=e=>{const li=e.target.closest('li');if(li)pokaz(li.dataset.k)};
+  ul.onclick=e=>{const li=e.target.closest('li');if(li){lip=lip===li.dataset.k?null:li.dataset.k;pokaz(lip)}};
+  svg.onclick=e=>{const m=e.target.closest('[data-k]');lip=m?(lip===m.dataset.k?null:m.dataset.k):null;pokaz(lip)};
+}
+
+function ukrashenie(m){
+  const svg=document.getElementById('dieg-ukr'),g=sv('g',{transform:SCALE});
+  const solnce=sv('g',{'data-k':'solnce'});solnce.append(sv('circle',{cx:-50,cy:-40,r:8,fill:'#F2C200',stroke:'#14110E','stroke-width':1.2}));
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;solnce.append(sv('path',{d:`M${-50+11*Math.cos(a)} ${-40+11*Math.sin(a)}L${-50+15*Math.cos(a)} ${-40+15*Math.sin(a)}`,stroke:'#14110E','stroke-width':1.2}))}
+  g.append(solnce);
+  g.append(sv('path',{d:'M32-44q4-5 8 0q4-5 8 0',fill:'none',stroke:'#14110E','stroke-width':1.3,'data-k':'ptica'}));
+  derevya(g,2,'derevo',[[-48,16],[48,16]]);
+  korpus(g,'#F4BA96',true);okna(g,4,4,'okna','okna');flag(g,'flag');dym(g,2,'dym');
+  const cv=sv('g',{'data-k':'cvety'});[[-40,31,'#D93A00'],[-33,33,'#F2C200'],[-26,31,'#fff'],[25,31,'#D93A00'],[32,33,'#fff'],[39,31,'#F2C200']].forEach(([x,y,c])=>{cv.append(sv('path',{d:`M${x} ${y+6}V${y}`,stroke:'#27472B','stroke-width':1.2}));cv.append(sv('circle',{cx:x,cy:y,r:2.6,fill:c,stroke:'#14110E','stroke-width':.9}))});
+  g.append(cv);svg.replaceChildren(g);
+  spisok(document.getElementById('dieg-ukr-sp'),[
+    ['solnce','Sun','Drawn for looks.',1],['ptica','Bird','Drawn for looks.',1],['cvety','Flowers','Drawn for looks.',1],
+    ['derevo','Trees','Placed to fill the space.',1],['dym','Smoke','Always on.',1],['okna','Four lit windows','Always lit.',1],['flag','Flag','Always up.',1]],svg);
+}
+
+function pravda(m){
+  const svg=document.getElementById('dieg-pravda'),g=sv('g',{transform:SCALE});
+  const zh=zhizn(m),s=zh.s,l=les(m),nt=derevev(l),z=S().M[m]||{},sob=SVOD.sobrano,data=GOD(sob);
+  const rb=Math.max(s.rabota||0,s.posl||0),fill=z.tep!=null?smes(DOM_F,DOM_G,zhar(z.tep)):'#F7F4EE';
+  derevya(g,nt,'les');
+  if(!nt)prizrak(g,'les',sv('path',{d:DEREVO,transform:'translate(-40 20)'}));
+  korpus(g,fill,zh.vypushchen);okna(g,zh.ok,zh.svet,'okna','svet');
+  if(zh.flag)flag(g,'flag');else prizrak(g,'flag',sv('path',{d:'M0-21V-38M0-38 13-34 0-30Z',fill:'none'}));
+  if(zh.dym)dym(g,zh.dym,'dym');else prizrak(g,'dym',sv('circle',{cx:17.5,cy:-26,r:4}));
+  if(!zh.svet&&zh.ok)prizrak(g,'svet',sv('rect',{x:OKNA[0][0],y:OKNA[0][1],width:7,height:7}));
+  svg.replaceChildren(g);
+  const r=zh.r,okno=n=>n==1?'1 window':n+' windows';
+  const rows=[
+    ['razmer','Size',`${FMT.format(z.n||0)} messages after which an AI agent changed files here.`,1],
+    ['okna',okno(zh.ok),`${FMT.format(s.art)} things you can open. One window from 1, two from 10, three from 30, four from 100.`,zh.ok>0],
+    zh.svet?['svet',`${zh.svet} yellow`,`${FMT.format(s.nedelya)} of them changed in the week before ${data}.`,1]
+           :['svet','No yellow window',`Nothing you can open changed in the week before ${data}.`,0],
+    zh.dym==2?['dym','Smoke',`Work on ${DATA(rb)}, within two days of ${data}.`,1]
+    :zh.dym==1?['dym','Faint smoke',`Work on ${DATA(rb)}, within the week before ${data}.`,1]
+    :['dym','No smoke',rb?`Last work on ${DATA(rb)}, more than a week before ${data}.`:'No work recorded here.',0],
+    zh.flag?['flag','Flag',`A decision written down on ${DATA_R(r.d)}: “${kratko(r.t,90)}”`,1]
+           :['flag','No flag',r?`The last decision is from ${DATA_R(r.d)}, more than two weeks before ${data}.`:'No decisions written down.',0],
+    zh.vypushchen?['dver','Dark door','Released: you can use it now.',1]:['dver','Light door','Not released yet.',0],
+    nt?['les',nt==1?'1 tree':nt+' trees',`${FMT.format(l.zar)} of ${FMT.format(l.vsego)} published works were not updated for ${LES_DNEJ} days.`,1]
+      :['les','No trees',l&&l.vsego?`All ${FMT.format(l.vsego)} published works changed within ${LES_DNEJ} days.`:'No published works to count.',0],
+  ];
+  spisok(document.getElementById('dieg-pravda-sp'),rows,svg);
+  document.getElementById('dieg-podpis').textContent=`Left: a picture that stays the same whatever happens. Right: ${imya(m)} with the marks its work has left, data as of ${data}. Click a mark or a line to see where it comes from.`;
+}
+
+let n=0;const t=setInterval(()=>{n++;
+  if(typeof D==='undefined'||!D||typeof SVOD==='undefined'||!SVOD||typeof R==='undefined'||!R){if(n>100)clearInterval(t);return}
+  clearInterval(t);
+  const vse=doma().filter(m=>zhizn(m));
+  const ball=m=>{const z=zhizn(m),l=les(m);return (z.dym>0)+(z.flag)+(z.vypushchen)+(derevev(l)>0)+(z.svet>0)};
+  const nach=[...vse].sort((a,b)=>ball(b)-ball(a))[0];
+  const sel=document.getElementById('dieg-dom');
+  sel.replaceChildren(...vse.map(m=>{const o=document.createElement('option');o.value=m;o.textContent=imya(m);return o}));
+  sel.value=nach;sel.onchange=()=>{ukrashenie(sel.value);pravda(sel.value)};
+  ukrashenie(nach);pravda(nach);
+},200);
+})();
+
+</script>
+<script>
+// «How the map is built»: тот же расчёт, что у сборки карты (vitrina/maket/2026-12-15-tyagotenie/sbor.py, tyagotenie):
+// отталкивание всех пар k²/r² (дальше 2,5k не действует), тропа тянет r/k·(0,2+0,8·log(1+n)/log(1+max)), тяга к центру 0,06,
+// шаг ограничен «температурой», которая падает от шага к шагу. Данные — те же S().M (узлы) и S().T (рёбра), что у карты.
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const sv=(tag,a={},txt)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
+const POLE={x0:90,x1:1110,y0:60,y1:520};
+function start(){
+  const s=S(),dm=doma().filter(m=>s.M[m]),n=dm.length;
+  const reb=s.T.filter(([a,b])=>dm.includes(a)&&dm.includes(b));
+  const lm=Math.log(1+Math.max(1,...reb.map(r=>r[2]))),maxN=Math.max(1,...dm.map(m=>s.M[m].n||0));
+  const {x0,x1,y0,y1}=POLE,W=x1-x0,H=y1-y0,cx=(x0+x1)/2,cy=(y0+y1)/2,k=.58*Math.sqrt(W*H/n);
+  const svg=document.getElementById('graf-svg'),info=document.getElementById('graf-info'),shagEl=document.getElementById('graf-shag');
+  document.getElementById('graf-put').innerHTML=
+    `<span><b>Logs</b> of my sessions with an AI agent</span><span><b>${FMT.format(s.soobshch)}</b> messages in which the agent changed files</span>`+
+    `<span><b>${n}</b> nodes: projects</span><span><b>${reb.length}</b> edges: the agent went from one project to another</span><span><b>Layout</b>: forces settle the positions</span>`;
+  let P={},Q={},drag=null,anim=null,K_PR=1,K_OT=1,YAK=null;
+  const prizraki=sv('g',{class:'g-priz'}),rebra=sv('g'),uzly=sv('g');svg.replaceChildren(prizraki,rebra,uzly);
+  const R=m=>9+20*Math.sqrt((s.M[m].n||0)/maxN);
+  const L=reb.map(([a,b,c])=>{const l=sv('line',{class:'g-r','stroke-width':(1.2+9*Math.log(1+c)/lm).toFixed(1)});l.dataset.a=a;l.dataset.b=b;l.dataset.c=c;
+    l.append(sv('title',{},`${imya(a)} — ${imya(b)}: ${c}`));rebra.append(l);return l});
+  const U=dm.map(m=>{const g=sv('g',{class:'g-u',tabindex:0});g.dataset.h=m;const z=s.M[m];
+    g.append(sv('circle',{r:R(m).toFixed(1),fill:z.tep!=null?smes(DOM_F,DOM_G,zhar(z.tep)):'#F7F4EE'}),sv('text',{y:(R(m)+20).toFixed(0)},kr(m)));uzly.append(g);return g});
+  dm.forEach(m=>{const[x,y]=s.XY[m]||[cx,cy];prizraki.append(sv('circle',{cx:x,cy:y,r:R(m).toFixed(1)}))});
+  function risuj(){
+    L.forEach(l=>{const A=P[l.dataset.a],B=P[l.dataset.b];l.setAttribute('x1',A[0].toFixed(1));l.setAttribute('y1',A[1].toFixed(1));l.setAttribute('x2',B[0].toFixed(1));l.setAttribute('y2',B[1].toFixed(1))});
+    U.forEach(g=>{const p=P[g.dataset.h];g.setAttribute('transform',`translate(${p[0].toFixed(1)} ${p[1].toFixed(1)})`)});
+  }
+  // Силы — те же формулы, что у сборки (tyagotenie). Сборка двигает дома рывками с «остыванием» и показывает только итог;
+  // здесь те же силы двигают дома как пружины с трением: v=(v+α·F)·трение. Покой — там же, где силы уравновешены.
+  const V={};
+  function sily(){
+    const d={};dm.forEach(h=>{d[h]=[(cx-Q[h][0])*.06,(cy-Q[h][1])*.06];if(YAK){d[h][0]+=(YAK[h][0]-Q[h][0])*1.6;d[h][1]+=(YAK[h][1]-Q[h][1])*1.6}});
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=Q[dm[i]],b=Q[dm[j]],dx=a[0]-b[0],dy=a[1]-b[1],r=Math.max(1,Math.hypot(dx/1.5,dy));
+      if(r>2.5*k)continue;const f=K_OT*k*k/(r*r);d[dm[i]][0]+=dx*f;d[dm[i]][1]+=dy*f;d[dm[j]][0]-=dx*f;d[dm[j]][1]-=dy*f}
+    for(const[a,b,c]of reb){const A=Q[a],B=Q[b],dx=B[0]-A[0],dy=B[1]-A[1],r=Math.hypot(dx,dy),f=K_PR*r/k*(.2+.8*Math.log(1+c)/lm);
+      d[a][0]+=dx*f;d[a][1]+=dy*f;d[b][0]-=dx*f;d[b][1]-=dy*f}
+    return d;
+  }
+  function pusk(gotovo){cancelAnimationFrame(anim);let kadr_=0,tiho=0,alfa=1;dm.forEach(h=>{V[h]=V[h]||[0,0]});
+    const kadr=()=>{kadr_++;alfa=drag?Math.max(alfa,.5):alfa*.992;const d=sily();let en=0;
+      for(const h of dm){if(drag===h){V[h]=[0,0];continue}const v=V[h],f=d[h],fm=Math.hypot(f[0],f[1]),lim=fm>400?400/fm:1;
+        v[0]=(v[0]+.012*alfa*f[0]*lim)*.86;v[1]=(v[1]+.012*alfa*f[1]*lim)*.86;const vm=Math.hypot(v[0],v[1]);if(vm>18){v[0]*=18/vm;v[1]*=18/vm}
+        const nx=Q[h][0]+v[0],ny=Q[h][1]+v[1];Q[h][0]=Math.max(x0,Math.min(x1,nx));Q[h][1]=Math.max(y0,Math.min(y1,ny));if(Q[h][0]!==nx)v[0]=0;if(Q[h][1]!==ny)v[1]=0;en=Math.max(en,Math.hypot(v[0],v[1]))}
+      dm.forEach(h=>{P[h][0]=Q[h][0];P[h][1]=Q[h][1]});risuj();
+      tiho=en<.08||alfa<.01?tiho+1:0;shagEl.textContent=drag?'Dragging':tiho>20?'Settled: the forces balance':'Moving';
+      if(drag||(tiho<=20&&kadr_<2400))anim=requestAnimationFrame(kadr);else if(gotovo)gotovo()};kadr()}
+  function razbros(){YAK=null;svg.classList.remove('s-priz');dm.forEach(h=>V[h]=[0,0]);let z=7;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;dm.forEach(m=>{P[m]=[x0+rnd()*W,y0+rnd()*H];Q[m]=[...P[m]]});risuj();shagEl.textContent='Scattered at random'}
+  const pokaz=t=>{info.textContent=t||'Point at a node or an edge.'};
+  rebra.addEventListener('pointerover',e=>{const l=e.target.closest('.g-r');if(!l)return;L.forEach(x=>x.classList.toggle('on',x===l));
+    pokaz(`${imya(l.dataset.a)} — ${imya(l.dataset.b)}: in ${l.dataset.c} messages the agent changed a file in one right after the other.`)});
+  uzly.addEventListener('pointerover',e=>{const g=e.target.closest('.g-u');if(!g)return;const m=g.dataset.h,sv_=reb.filter(r=>r[0]===m||r[1]===m);
+    L.forEach(x=>x.classList.toggle('on',x.dataset.a===m||x.dataset.b===m));
+    pokaz(`${imya(m)}: ${FMT.format(s.M[m].n||0)} messages, ${sv_.length} ${sv_.length===1?'edge':'edges'}. Drag it.`)});
+  svg.addEventListener('pointerleave',()=>{L.forEach(x=>x.classList.remove('on'));pokaz()});
+  const tochka=e=>{const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const p=pt.matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+  uzly.addEventListener('touchstart',e=>{if(e.target.closest('.g-u'))e.preventDefault()},{passive:false});
+  uzly.addEventListener('pointerdown',e=>{const g=e.target.closest('.g-u');if(!g)return;drag=g.dataset.h;g.setPointerCapture(e.pointerId);e.preventDefault();pusk()});
+  uzly.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=tochka(e);Q[drag]=[Math.max(x0,Math.min(x1,x)),Math.max(y0,Math.min(y1,y))]});
+  const otpustit=()=>{if(!drag)return;drag=null;pusk()};uzly.addEventListener('pointerup',otpustit);uzly.addEventListener('pointercancel',otpustit);
+  // Три опыта. Итог каждого страница считает сама в конце движения — по тем же данным, ничего не вписано руками.
+  const dist=(A,a,b)=>Math.hypot(A[a][0]-A[b][0],A[a][1]-A[b][1]);
+  const blizh=(A,m)=>dm.filter(x=>x!==m).sort((a,b)=>dist(A,m,a)-dist(A,m,b))[0];
+  const para=[...reb].sort((a,b)=>b[2]-a[2])[0],svyaz=dm.filter(m=>reb.some(r=>r[0]===m||r[1]===m));
+  const itog=(id,t)=>{document.getElementById(id).textContent=t};
+  const b1=document.getElementById('op1'),b2=document.getElementById('op2'),b3=document.getElementById('op3');
+  const linii=on=>{K_PR=on?1:0;svg.classList.toggle('bez-linij',!on);b2.textContent=on?'Remove the lines':'Put the lines back'};
+  function opyt1(){YAK=null;linii(true);svg.classList.remove('s-priz');dm.forEach(m=>{P[m]=[x0+Math.random()*W,y0+Math.random()*H];Q[m]=[...P[m]];V[m]=[0,0]});risuj();
+    itog('op1-itog','The houses are moving…');
+    pusk(()=>{const sovp=svyaz.filter(m=>blizh(Q,m)===blizh(s.XY,m)).length;
+      itog('op1-itog',`${kr(para[0])} and ${kr(para[1])}, the pair with the most transitions (${para[2]}), ended up ${Math.round(dist(Q,para[0],para[1]))} apart; on the map, ${Math.round(dist(s.XY,para[0],para[1]))}. Of ${svyaz.length} linked houses, ${sovp} found the same nearest neighbour as on the map. Scatter again and compare.`)})}
+  function opyt2(){const sejchas=K_PR!==0;linii(!sejchas);const bylo=Math.round(dist(Q,para[0],para[1]));
+    itog('op2-itog',sejchas?'The lines are gone. The houses are moving…':'The lines are back. The houses are moving…');
+    pusk(()=>{const d=Math.round(dist(Q,para[0],para[1]));
+      itog('op2-itog',sejchas?`Without the lines only the pushing is left, and the houses spread out evenly. ${kr(para[0])} and ${kr(para[1])} are now ${d} apart, against ${Math.round(dist(s.XY,para[0],para[1]))} on the map. The groups on the map are made by the lines: by how my work moved between projects.`
+        :`With the lines back, ${kr(para[0])} and ${kr(para[1])} came together again: ${d} apart.`)})}
+  function opyt3(){YAK=null;linii(true);dm.forEach(m=>{P[m]=[...(s.XY[m]||[cx,cy])];Q[m]=[...P[m]];V[m]=[0,0]});svg.classList.add('s-priz');risuj();
+    itog('op3-itog','The houses start where the map has them. The dashed rings mark those places…');
+    pusk(()=>{const sr=Math.round(dm.reduce((a,m)=>a+Math.hypot(Q[m][0]-s.XY[m][0],Q[m][1]-s.XY[m][1]),0)/n);
+      itog('op3-itog',`The houses moved ${sr} on average, in a field ${FMT.format(W)} wide. The map is almost where the forces balance. The rest is the build's memory of yesterday's map and the room it makes for names.`)})}
+  b1.onclick=opyt1;b2.onclick=opyt2;b3.onclick=opyt3;
+  dm.forEach(m=>{P[m]=[...(s.XY[m]||[cx,cy])];Q[m]=[...P[m]];V[m]=[0,0]});risuj();pokaz();
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();opyt1()}},{threshold:.35});io.observe(svg);
+}
+let n=0;const t=setInterval(()=>{n++;if(typeof D==='undefined'||!D||typeof S!=='function'||!S()||!S().T){if(n>100)clearInterval(t);return}clearInterval(t);start()},200);
+})();
+
+</script>
+<script>
+(function(){const o=document.getElementById('oblozhka'),r=document.getElementById('ram'),kn=document.getElementById('kn-panel'),P=document.getElementById('panel'),uz=()=>o.clientWidth<=720,shir=()=>o.clientWidth>1100;
+ const ej=d=>r.contentWindow&&r.contentWindow.postMessage({sadu:1,...d},location.origin);
+ const zag=()=>{const a=o.querySelector('.garden-lead').getBoundingClientRect(),b=o.getBoundingClientRect();ej({zag:[a.right-b.left+14,a.bottom-b.top+10]})};addEventListener('resize',zag);
+ const otkr=v=>{o.classList.toggle('otkryta',v);kn.setAttribute('aria-expanded',v);ej({pr:v&&shir()?400:0})};
+ kn.onclick=()=>{const v=!o.classList.contains('otkryta');if(v&&vybor)vybrat(null);otkr(v)};
+ document.getElementById('panel-zakr').onclick=()=>{otkr(false);if(vybor)vybrat(null);kn.focus()};
+ /* дом выбран в панели или в списке — он же загорается на карте */
+ const v0=vybrat;let molchu=false;/* окно в настоящую вещь: раньше висело у дома на плоской карте, теперь в панели */
+ const okno=()=>{const a=P.querySelector('.naruzhu');if(vybor&&a&&!uz()&&windowAvailable(vybor)&&!P.querySelector('.fc-window-button')){const b=fcWindowButton(vybor);b.style.margin='0 0 10px';a.before(b)}};
+ vybrat=function(m,s){v0(m,s);okno();if(!molchu)ej({dom:vybor||null})};
+ const est=id=>doma().includes(id.split('/')[0]);
+ const dom=id=>{const m=id&&id.split('/')[0];molchu=true;if(vybor!==m){v0(m||null);okno()}molchu=false};
+ addEventListener('message',e=>{if(e.source!==r.contentWindow||e.origin!==location.origin||!e.data||!e.data.sad)return;const d=e.data;
+  if('noch' in d)o.classList.toggle('noch',!!d.noch);
+  if('karta' in d){if(d.karta)zag();o.classList.toggle('vnizu',!d.karta);if(!d.karta)otkr(false)}
+  if('dom' in d&&!uz()){if(d.dom&&!est(d.dom)){if(vybor)dom(null);otkr(false)}else if(d.dom){dom(d.dom);if(shir())otkr(true)}else if(vybor){dom(null);otkr(false)}}
+  if(d.pro&&est(d.pro)){if(uz())v0(d.pro.split('/')[0],true);else{dom(d.pro);otkr(true)}}});
+ new IntersectionObserver(q=>ej({spi:q[0].isIntersecting?0:1})).observe(o);
+ let n=0;const t=setInterval(()=>{n++;if(typeof R!=='undefined'&&R&&typeof D!=='undefined'&&D){clearInterval(t);kn.textContent='Decisions · '+R.zapisi.filter(z=>doma().includes(z.dom)).length}else if(n>100)clearInterval(t)},200)})();
 </script>
 </body></html>
