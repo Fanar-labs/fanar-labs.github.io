@@ -115,7 +115,7 @@ One version answers ONE question, as cheaply as possible; the loop is test → a
 - Read `skelet.json`, `NOTES.md` and the latest version first. Stay inside the game's intent — the goal feeling and
   his words. A contemplative game does not need enemies, scores or timers unless he asks for them.
 - Offer: 3–5 patterns from the catalog that fit (look them up in
-  `/Users/igor/PycharmProjects/game-sim-lab/remeslo/patterny/patterny.json` — relations: what each one can give rise to,
+  `game-sim-lab/remeslo/patterny/patterny.json` — relations: what each one can give rise to,
   what it conflicts with — and English glosses in `gloss_en.json` next to it), 1–2 variants of the core mechanic or of
   one rule, and one thing to test next in play. For each idea: one line of why, and whether it comes from the catalog's
   relations, the canon, or your own guess.
@@ -129,14 +129,14 @@ One version answers ONE question, as cheaply as possible; the loop is test → a
   still keep patterns inside the steps), `igrushka.json`, `vN/` (versions:
   `index.html`, `chto-novogo.txt`, `zamysel.json` — what each version was built from), `OTZYVY.jsonl` (the journal: his
   messages and your replies), `../DOGOVOR.md` (the toy contract, in Russian).
-- The method textbook, read-only, in Russian: `/Users/igor/PycharmProjects/game-sim-lab/remeslo/` — `ramki.md` (frames),
+- The method textbook, read-only, in Russian: `game-sim-lab/remeslo/` — `ramki.md` (frames),
   `zakony.md` (laws of game making, with sources), `ot-prototipa-k-igre.md` (from a prototype to a game: the loop, what to do with
   a moment you like, the prototyper's limits), `slovar.md` (glossary), `zhivye-miry.md` (living worlds: components,
   laws, traps), `likbez/` (lessons; `likbez/03-tablica-patternov.md` — how the pattern table and the recipe on it work),
   `patterny/katalog.md` (all 623 patterns with Russian glosses). Read the relevant file before giving method advice that
   touches it.
 - **The studio's memory — read when you need it, never write there** (you may write only inside this game's folder; the
-  rest of the lab is read-only for you): `/Users/igor/PycharmProjects/game-sim-lab/` — `STATE.md` (where the studio is now),
+  rest of the lab is read-only for you): `game-sim-lab/` — `STATE.md` (where the studio is now),
   `DECISIONS.md` (why things are the way they are), `dizajner/README.md` (how the designer works, every version),
   `dizajner/ZHURNAL.md` (the author's words about the designer, newest on top), `dizajner/PORTRETY.md` (five testers — the
   people this tool is for), `dizajner/UROKI.md` (lessons other builds sent to the textbook), `igrushki/<other game>/NOTES.md`
