@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game &amp; Sim Lab · Fanar Labs</title>
-<meta name="description" content="A tool I learn game design with: a recipe of game design patterns becomes a small playable prototype. The first one, a Beholder deconstruction, can be played.">
+<meta name="description" content="Game Prototyper turns an idea into game design patterns on a board, and an AI agent builds a small playable prototype from them.">
 <link rel="canonical" href="https://fanarlabs.com/projects/game-lab.html">
 <link rel="alternate" hreflang="en" href="https://fanarlabs.com/projects/game-lab.html">
 <link rel="alternate" hreflang="ru" href="https://fanarlabs.com/ru/projects/game-lab.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Game &amp; Sim Lab — Fanarlabs">
-<meta property="og:description" content="A tool I learn game design with: a recipe of game design patterns becomes a small playable prototype. The first one, a Beholder deconstruction, can be played.">
+<meta property="og:description" content="Game Prototyper turns an idea into game design patterns on a board, and an AI agent builds a small playable prototype from them.">
 <meta property="og:image" content="https://fanarlabs.com/projects/img/game-lab/konstruktor.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/hub.css">
@@ -32,21 +32,23 @@
 </nav>
 <div class="wrap page">
 
-<section class="first w"><div class="t"><div class="head"><h1>Game &amp; Sim Lab</h1></div><p class="lede">I am learning game design by building with a tool I made.</p><p class="cta"><a href="game-lab-prototypes.html">Prototypes you can play <span>↗</span></a></p></div><figure class="fig embed hero"><iframe src="/lab/dizajner/" title="Game Designer, a read-only copy" style="height:780px;width:100%;border:1px solid var(--line);border-radius:2px;background:#fff"></iframe><figcaption>A copy from 15 October 2026: two games and their real chats. Building is off.</figcaption></figure></section>
-<p class="dal">It turns a recipe of game design patterns
-      into a small playable prototype. <em>I play it, tell the game's AI assistant what I felt, and it builds
-      the next version.</em></p>
+<section class="first w"><div class="t"><div class="head"><h1>Game &amp; Sim Lab</h1></div><p class="lede">Describe a game, and Game Prototyper lays it out as patterns and builds a small playable prototype.</p><p class="cta"><a href="https://egorfanar.itch.io/game-prototyper">Build a game on itch.io <span>↗</span></a></p></div><figure class="fig embed hero"><iframe src="/lab/prototyper/dizajner/b2.html?primer" title="Game Prototyper 0.5.6 with a finished example" style="height:780px;width:100%;border:1px solid var(--line);border-radius:2px;background:#fff"></iframe><figcaption>Version 0.5.6 with a finished example, The Shepherd. Here you can look at the board and play the example. New games are built on itch.io.</figcaption></figure></section>
+<p class="dal">You play it, say
+      what you felt, and change the game. I made this tool to learn game design.</p>
 
 
 <h2>What a prototype is made of</h2>
 <div class="spec">
   <div class="r"><b>Patterns</b><span>623 from the <a href="https://gdp.cse.chalmers.se/">catalog of Björk and Holopainen</a>, with the catalog's own links: which pattern can cause which. Time Pressure can cause Tension.</span><i>Patterns in Game Design, 2005, and its wiki</i></div>
   <div class="r"><b>Layers</b><span>each pattern sits on one layer of <a href="https://users.cs.northwestern.edu/~hunicke/MDA.pdf">MDA</a>: mechanics are the rules put in by hand, dynamics happen in play, aesthetics are what the player feels</span><i>Hunicke, LeBlanc, Zubek, 2004</i></div>
-  <div class="r"><b>Recipe</b><span>a theme from the Ludum Dare game jam, a target feeling, 3 to 9 patterns, the one action the player repeats</span><i>a dice button builds a random one along the links</i></div>
-  <div class="r"><b>Builder</b><span>an AI agent (now Claude Sonnet), run from the command line, writes one HTML page: a grey game on a 700×500 canvas with 3 to 7 knobs for its main numbers</span><i>from 30 seconds to 4 minutes a version</i></div>
-  <div class="r"><b>Assistant</b><span>each game has its own chat; it reads the recipe, the notes and the whole conversation, and builds the next version on request</span><i>old versions are never overwritten</i></div>
+  <div class="r"><b>Board</b><span>rows are the parts of a game: what the player does, the goal, the conflict, the outcome. Columns are the three layers. Lines show what can cause what</span><i>the page finds the links without AI</i></div>
+  <div class="r"><b>Sentence</b><span>the whole game in one sentence, written from the board: what you do, to what end, until what, and the kind of fun it gives</span><i>any line can be changed</i></div>
+  <div class="r"><b>Prototype</b><span>an AI agent builds a small grey game from that sentence. You play it, note whether the feeling came, and choose the next change</span><i>earlier versions are kept</i></div>
 </div>
-<figure class="fig" style="max-width:460px"><span><img src="img/game-lab/petlya.gif" alt="A diagram growing top to bottom: theme, feeling and action, then patterns with arrows, the AI, a live game, a note “The first seconds are boring”, the Lives pattern added, version 2"></span><figcaption>One loop on another prototype, the dam: v1, my note, one pattern added, v2.</figcaption></figure>
+
+<div class="ext">
+  <a href="game-lab-prototypes.html">Prototypes you can play <span class="w">built with this tool</span></a>
+</div>
 
 <h2>Architecture of Game Prototyper</h2>
 <figure class="fig"><span data-zoom="img/game-lab/game-prototyper-engine.svg"><img src="img/game-lab/game-prototyper-engine.svg" alt="The dashed frame is the screen with three parts: your idea, the board of patterns, and the sentence that describes the game. Below it, two AI agents and the pattern catalog. The assistant turns the idea into patterns, the builder turns the sentence into a playable grey prototype."></span><figcaption>You write the idea and change the sentence. The page finds the links between patterns without AI. One AI agent suggests patterns, another builds the game.</figcaption></figure>
@@ -87,8 +89,7 @@
     <p lang="en">Relating game design patterns to MDA</p></div>
 </div>
 
-<footer>Building runs on my computer, so the copy above cannot build. A prototype goes on the prototypes page
-      when I decide it is worth playing.</footer>
+<footer>Prototypes go on the prototypes page when I decide they are worth playing.</footer>
 
 </div>
 <div id="lb" role="dialog" aria-modal="true" hidden><b>×</b><img alt=""></div>

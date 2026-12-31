@@ -1,13 +1,13 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Game &amp; Sim Lab · Fanar Labs</title>
-<meta name="description" content="Инструмент, на котором я учусь геймдизайну: рецепт из игровых паттернов превращается в маленький играбельный прототип. Первый, разбор Beholder, можно попробовать.">
+<meta name="description" content="Game Prototyper раскладывает идею игры на паттерны, а ИИ-агент собирает по ним маленький играбельный прототип.">
 <link rel="canonical" href="https://fanarlabs.com/ru/projects/game-lab.html">
 <link rel="alternate" hreflang="en" href="https://fanarlabs.com/projects/game-lab.html">
 <link rel="alternate" hreflang="ru" href="https://fanarlabs.com/ru/projects/game-lab.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Game &amp; Sim Lab — Fanarlabs">
-<meta property="og:description" content="Инструмент, на котором я учусь геймдизайну: рецепт из игровых паттернов превращается в маленький играбельный прототип. Первый, разбор Beholder, можно попробовать.">
+<meta property="og:description" content="Game Prototyper раскладывает идею игры на паттерны, а ИИ-агент собирает по ним маленький играбельный прототип.">
 <meta property="og:image" content="https://fanarlabs.com/projects/img/game-lab/konstruktor.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/hub.css">
@@ -32,21 +32,23 @@
 </nav>
 <div class="wrap page">
 
-<section class="first w"><div class="t"><div class="head"><h1>Game &amp; Sim Lab</h1></div><p class="lede">Я учусь геймдизайну, собирая игры инструментом, который сделал сам.</p><p class="cta"><a href="game-lab-prototypes.html">Прототипы, в которые можно сыграть <span>↗</span></a></p></div><figure class="fig embed hero"><iframe src="/lab/dizajner/" title="Гейм-дизайнер, копия только для просмотра" style="height:780px;width:100%;border:1px solid var(--line);border-radius:2px;background:#fff"></iframe><figcaption>Копия от 15 октября 2026: две игры и их настоящие чаты. Сборка отключена.</figcaption></figure></section>
-<p class="dal">Он превращает рецепт из игровых
-      паттернов в маленький играбельный прототип. <em>Я играю, говорю ИИ-ассистенту игры, что почувствовал,
-      и он собирает следующую версию.</em></p>
+<section class="first w"><div class="t"><div class="head"><h1>Game &amp; Sim Lab</h1></div><p class="lede">Опишите игру, и Game Prototyper разложит её на паттерны и соберёт маленький играбельный прототип.</p><p class="cta"><a href="https://egorfanar.itch.io/game-prototyper">Собрать игру на itch.io <span>↗</span></a></p></div><figure class="fig embed hero"><iframe src="/lab/prototyper/dizajner/b2.html?primer" title="Game Prototyper 0.5.6 с готовым примером" style="height:780px;width:100%;border:1px solid var(--line);border-radius:2px;background:#fff"></iframe><figcaption>Версия 0.5.6 с готовым примером The Shepherd. Здесь можно посмотреть доску и сыграть в пример. Новые игры собирают на itch.io.</figcaption></figure></section>
+<p class="dal">Вы играете, говорите,
+      что почувствовали, и меняете игру. Этот инструмент я сделал, чтобы учиться геймдизайну.</p>
 
 
 <h2>Из чего собирается прототип</h2>
 <div class="spec">
   <div class="r"><b>Паттерны</b><span>623 из <a href="https://gdp.cse.chalmers.se/">каталога Бьорка и Холопайнена</a>, вместе со связями самого каталога: какой паттерн может вызвать какой. Time Pressure может вызвать Tension.</span><i>Patterns in Game Design, 2005, и его вики</i></div>
   <div class="r"><b>Слои</b><span>каждый паттерн лежит на одном слое <a href="https://users.cs.northwestern.edu/~hunicke/MDA.pdf">MDA</a>: механика — правила, которые кладут руками, динамика — то, что происходит в игре, эстетика — то, что чувствует игрок</span><i>Ханике, Леблан, Зубек, 2004</i></div>
-  <div class="r"><b>Рецепт</b><span>тема из геймджема Ludum Dare, чувство-цель, от 3 до 9 паттернов, одно действие, которое игрок повторяет</span><i>кнопка-кубик собирает случайный по связям</i></div>
-  <div class="r"><b>Сборщик</b><span>ИИ-агент (сейчас Claude Sonnet), запущенный из командной строки, пишет одну HTML-страницу: серую игру на холсте 700×500 и 3–7 ручек для её главных чисел</span><i>от 30 секунд до 4 минут на версию</i></div>
-  <div class="r"><b>Ассистент</b><span>у каждой игры свой чат; он читает рецепт, записки и весь разговор и по просьбе собирает следующую версию</span><i>старые версии не перезаписываются</i></div>
+  <div class="r"><b>Доска</b><span>строки — части игры: что делает игрок, цель, конфликт, исход. Столбцы — три слоя. Линии показывают, что может вызвать что</span><i>связи страница находит без ИИ</i></div>
+  <div class="r"><b>Предложение</b><span>вся игра одним предложением, оно пишется по доске: что делаешь, ради чего, до каких пор и какое удовольствие это даёт</span><i>любую строку можно изменить</i></div>
+  <div class="r"><b>Прототип</b><span>ИИ-агент собирает по этому предложению маленькую серую игру. Вы играете, записываете, пришло ли чувство, и выбираете следующую правку</span><i>прежние версии сохраняются</i></div>
 </div>
-<figure class="fig" style="max-width:460px"><span><img src="../../projects/img/game-lab/petlya.gif" alt="Схема растёт сверху вниз: тема, чувство и действие, паттерны со стрелками, ИИ, живая игра, записка «Первые секунды скучные», добавлен паттерн Lives, версия 2"></span><figcaption>Один круг на другом прототипе, плотине: v1, моя записка, добавлен один паттерн, v2.</figcaption></figure>
+
+<div class="ext">
+  <a href="game-lab-prototypes.html">Прототипы, в которые можно сыграть <span class="w">собраны этим инструментом</span></a>
+</div>
 
 <h2>Архитектура Game Prototyper</h2>
 <figure class="fig"><span data-zoom="../../projects/img/game-lab/game-prototyper-engine.svg"><img src="../../projects/img/game-lab/game-prototyper-engine.svg" alt="Пунктирная рамка — экран, в нём три части: идея, доска паттернов и предложение, которое описывает игру. Под экраном два ИИ-агента и каталог паттернов. Помощник превращает идею в паттерны, сборщик превращает предложение в играбельный серый прототип."></span><figcaption>Идею пишет и предложение правит человек. Связи между паттернами страница находит без ИИ. Один ИИ-агент предлагает паттерны, другой собирает игру.</figcaption></figure>
@@ -87,8 +89,7 @@
     <p lang="en">Relating game design patterns to MDA<span class="en">EN</span></p></div>
 </div>
 
-<footer>Сборка идёт на моём компьютере, поэтому копия выше собирать не умеет. Прототип попадает на страницу
-      прототипов, когда я решаю, что в него стоит сыграть.</footer>
+<footer>Прототип попадает на страницу прототипов, когда я решаю, что в него стоит сыграть.</footer>
 
 </div>
 <div id="lb" role="dialog" aria-modal="true" hidden><b>×</b><img alt=""></div>
