@@ -12,8 +12,9 @@ canvas{display:block;width:100vw;height:100vh;height:100dvh;outline:none;cursor:
 #listok .knop{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}#listok button,#listok a{font:16px Georgia,serif;color:#2e2619;background:#e3d3ab;border:1px solid #b79f6c;border-radius:3px;padding:7px 14px;cursor:pointer;text-decoration:none}#listok button:hover,#listok a:hover{background:#f0c97a}
 #listok .zakr{position:absolute;right:8px;top:6px;background:none;border:0;font-size:22px;padding:4px 9px;color:#7a6a4f}
 #shag{position:fixed;left:50%;bottom:26px;width:max-content;max-width:88vw;box-sizing:border-box;transform:translateX(-50%);color:#f6ecd6;font-size:16px;line-height:1.35;background:#1c2233a8;border-radius:3px;padding:5px 12px;transition:opacity 1.2s;pointer-events:none;text-align:center}
-#vnutri{position:fixed;inset:0;background:#0d111c;display:none}#vnutri.est{display:block}#vnutri iframe{border:0;width:100%;height:100%;background:#fff}
-#nazad{position:absolute;left:14px;top:12px;font:16px Georgia,serif;background:#f3ead4;border:1px solid #b79f6c;border-radius:3px;padding:7px 14px;cursor:pointer;box-shadow:0 3px 14px #0007}
+#vnutri{position:fixed;inset:0;background:#0d111c;display:none}#vnutri.est{display:block}#vnutri iframe{position:absolute;left:0;top:52px;border:0;width:100%;height:calc(100% - 52px);background:#fff;transform-origin:0 0}#imya{position:absolute;left:0;right:0;top:0;height:52px;display:grid;place-items:center;color:#d9cba9;font-size:16px;padding:0 20px 0 200px;text-align:right;justify-items:end;line-height:1.2}
+#podmir{position:absolute;left:0;right:0;display:none;padding:12px 24px;color:#eadfc6;font-size:17px;line-height:1.45;text-align:center}#podmir p{margin:6px 0}#podmir .tiho{color:#a99b80;font-size:15px}
+#nazad{position:absolute;left:10px;top:8px;z-index:1;font:16px Georgia,serif;background:#f3ead4;border:1px solid #b79f6c;border-radius:3px;padding:7px 14px;cursor:pointer;box-shadow:0 3px 14px #0007}
 #temno{position:fixed;inset:0;background:#0b0f1b;opacity:1;transition:opacity 1.1s;pointer-events:none}
 #temno::after{content:'';position:absolute;left:50%;top:60%;width:150px;height:150px;margin:-75px;background:radial-gradient(circle,#ffe2accc,#ffb65c3d 32%,transparent 66%);animation:ogon 2.2s ease-in-out infinite}@keyframes ogon{50%{opacity:.45;transform:scale(.86)}}.bez3d{position:absolute;left:0;right:0;top:40%;text-align:center;padding:0 24px;color:#f1e6cc;font-size:18px}
 #zvuk,#karta{position:fixed;right:14px;top:12px;width:42px;height:40px;display:grid;place-items:center;font-size:19px;background:#0003;color:#f1e6cc;border:0;border-radius:3px;padding:0;cursor:pointer}#karta{right:64px}#karta[aria-pressed=true]{background:#f3ead4;color:#2e2619}
@@ -33,7 +34,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #e9a94f;outline-offset:2p
 <button id="zvuk" aria-label="Sound">♪</button>
 <svg id="niti" aria-hidden="true"></svg><div id="mesta"></div><div id="slovar"></div>
 <div id="listok" role="dialog" aria-live="polite"></div>
-<div id="vnutri"><iframe id="okno" allow="autoplay; fullscreen" title="Inside"></iframe><button id="nazad">← back</button></div>
+<div id="vnutri"><iframe id="okno" allow="autoplay; fullscreen" title="Inside"></iframe><div id="imya"></div><div id="podmir"></div><button id="nazad">← back</button></div>
 <div id="luch"></div>
 <div id="temno"></div>
 <script type="module" src="mir.js"></script>
