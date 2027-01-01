@@ -188,9 +188,9 @@ function laba(R, I) {
     zag.load(K + r.id + '.jpg', t => { t.colorSpace = T.SRGBColorSpace; t.repeat.set(.6, 1); t.offset.set(.2, 0); const c = document.createElement('canvas'); c.width = c.height = 8; const q = c.getContext('2d', { willReadFrequently: true }); q.drawImage(t.image, 0, 0, 8, 8); const d = q.getImageData(0, 0, 8, 8).data; let l = 0; for (let i = 0; i < 256; i += 4) l += d[i] + d[i + 1] + d[i + 2]; l /= 64 * 765; km.map = t; if (l < .3) { km.blending = T.AdditiveBlending; km.color.setScalar(2.1 - l * 2) } else km.color.setScalar(.92); km.opacity = l < .3 ? 1 : .94; km.needsUpdate = true }, undefined, () => { });
     }
     const se = svet(0, .87 + s * .4, 0, s * (2.3 + zh * 2.4), '#' + c.getHexString(), .2 + zh * .5); g.add(se);
-    const sh = clamp((d - 20) / 90, 0, 1), sm = sneg.clone(); sm.transparent = true; if (sh > .05) { const k = ob(new T.SphereGeometry(1, 16, 8, 0, 6.2832, 0, .24 + sh * .42), sm, 0, .88, 0); k.scale.set(s * 1.025, s * 1.15, s * 1.025); g.add(k); const v = ob(new T.TorusGeometry(s * 1.05, .05 + sh * .07, 6, 20), sm, 0, .82, 0); v.rotation.x = Math.PI / 2; g.add(v) }
+    const sh = clamp((d - 20) / 90, 0, 1); if (sh > .05) { const k = ob(new T.SphereGeometry(1, 16, 8, 0, 6.2832, 0, .24 + sh * .42), sneg, 0, .88, 0); k.scale.set(s * 1.025, s * 1.15, s * 1.025); g.add(k); const v = ob(new T.TorusGeometry(s * 1.05, .05 + sh * .07, 6, 20), sneg, 0, .82, 0); v.rotation.x = Math.PI / 2; g.add(v) }
     g.position.set(x, y, z); sc.add(g); const f = zer(r.id) * 9, ug = Math.atan2(LAB[1] - z, LAB[0] - x) + .5, sv = new T.Group(); sv.add(ob(new T.BoxGeometry(.15, .2, .15), ognen, 0, .1, 0), ob(new T.ConeGeometry(.13, .09, 4), pogas, 0, .25, 0), svet(0, .12, 0, 1.3, '#ffb65c', .6)); sv.position.set(Math.cos(ug) * s * 1.5, zemlya(x + Math.cos(ug) * s * 1.5, z + Math.sin(ug) * s * 1.5) - y, Math.sin(ug) * s * 1.5); sv.visible = BYL[r.id] === SEG; g.add(sv); r.svecha = sv; let w = 0, tau = f, zv = 0;
-    zhiv.push((t, dt) => { const hw = gl(ya.doh, ya.doh - 2.6, Math.hypot(ya.x - x, ya.z - z)); w += (hw - w) * Math.min(1, dt * 1.5); sm.opacity = 1 - w; tau += dt * Math.max(.07, w, zh > .8 ? .8 : 0); if (hw > .55 && !zv && ya.s > .8) { zv = 1; if (au && zvOn) nota(LAD[Math.floor(zer(r.id) * 6)] / 2, .035, 2.4) } if (hw < .05) zv = 0; const dx = kam.position.x - x, dz = kam.position.z - z; pov.rotation.y = Math.atan2(dx, dz); const l = Math.hypot(dx, dz); if (mk) { mk.visible = l < 46; if (l < 24) for (const q of mk.userData.zh) q(tau) } se.material.opacity = (.2 + zh * .5) * (.9 + .1 * Math.sin(t * 1.1 + f)) * gl(1.6, 7, l) + (.07 + zh * .1) * (1 - gl(1.6, 7, l)) + w * .16 });
+    zhiv.push((t, dt) => { const hw = gl(ya.doh, ya.doh - 2.6, Math.hypot(ya.x - x, ya.z - z)); w += (hw - w) * Math.min(1, dt * 1.5); tau += dt * Math.max(.07, w, zh > .8 ? .8 : 0); if (hw > .55 && !zv && ya.s > .8) { zv = 1; if (au && zvOn) nota(LAD[Math.floor(zer(r.id) * 6)] / 2, .035, 2.4) } if (hw < .05) zv = 0; const dx = kam.position.x - x, dz = kam.position.z - z; pov.rotation.y = Math.atan2(dx, dz); const l = Math.hypot(dx, dz); if (mk) { mk.visible = l < 46; if (l < 24) for (const q of mk.userData.zh) q(tau) } se.material.opacity = (.2 + zh * .5) * (.9 + .1 * Math.sin(t * 1.1 + f)) * gl(1.6, 7, l) + (.07 + zh * .1) * (1 - gl(1.6, 7, l)) + w * .16 });
     vesh(g, { r: 1.9, ...r });
   });
   sc.add(svet(LAB[0], 4.5, LAB[1], 46, '#ffb45f', .34 * (1 - den * .8)));
@@ -216,11 +216,11 @@ function gora(S) {
 function kamni(S, P) {
   S.forEach((v, i) => {
     const q = P[i], g = new T.Group(), j = n => (zer(v.t + n) - .5) * .16, f = new T.Shape(); [[-.66, -.3], [-.72 + j(1), .55], [-.55 + j(2), 1.2], [-.14 + j(3), 1.5], [.36 + j(4), 1.43], [.64 + j(5), 1.02], [.71, .4], [.64, -.3]].forEach(([x, y], n) => n ? f.lineTo(x, y) : f.moveTo(x, y));
-    const k = ob(new T.ExtrudeGeometry(f, { depth: .24, bevelEnabled: true, bevelSize: .05, bevelThickness: .06, bevelSegments: 1 }), kamen, 0, 0, -.2), sm = sneg.clone(); sm.transparent = true; const sh = ob(new T.SphereGeometry(.5, 9, 6), sm, .1, 1.47, -.08); sh.scale.set(1, .22, .42); g.add(k, sh);
+    const k = ob(new T.ExtrudeGeometry(f, { depth: .24, bevelEnabled: true, bevelSize: .05, bevelThickness: .06, bevelSegments: 1 }), kamen, 0, 0, -.2), sh = ob(new T.SphereGeometry(.5, 9, 6), sneg, .1, 1.47, -.08); sh.scale.set(1, .22, .42); g.add(k, sh);
     const c = document.createElement('canvas'); c.width = 640; c.height = 560; const x = c.getContext('2d'); x.fillStyle = '#fff'; x.textAlign = 'center'; let r = 116, L; for (; r > 44; r -= 4) { x.font = r + 'px Georgia, serif'; L = []; let l = ''; for (const w of v.t.replace(/(^|\s)([а-яёa-z]{1,2})\s/gi, '$1$2\u00a0').split(' ')) { if (x.measureText(l + ' ' + w).width > 600 && l) { L.push(l); l = w } else l = l ? l + ' ' + w : w } L.push(l); if (L.length * r * 1.22 < 540 && L.every(w => x.measureText(w).width < 620)) break } L.forEach((w, n) => x.fillText(w, 320, 280 + (n - (L.length - 1) / 2) * r * 1.22 + r * .33)); const ma = new T.CanvasTexture(c); ma.anisotropy = 4;
     const bm = new T.MeshBasicMaterial({ map: ma, transparent: true, opacity: .4, color: '#45423f', depthWrite: false }), b = ob(new T.PlaneGeometry(1.14, 1), bm, 0, .72, .115); b.renderOrder = 1; g.add(b);
     g.position.set(q.x, HM(q.x, q.z), q.z); g.rotation.y = q.a; g.rotation.z = j(7) * .4; g.scale.setScalar(1.18); sc.add(g); vesh(g, { ...v, r: 1.15, srok: W('Дзен Сада', 'The Zen of the Garden') }); let w = 0; const a0 = C('#45423f'), a1 = C('#ffd795');
-    zhiv.push((t, dt) => { const h = gl(ya.doh + 1.5, ya.doh - 1.5, Math.hypot(ya.x - q.x, ya.z - q.z)); w += (h - w) * Math.min(1, dt * 1.6); sm.opacity = 1 - w * .9; bm.opacity = .4 + .6 * w; bm.color.lerpColors(a0, a1, w) });
+    zhiv.push((t, dt) => { const h = gl(ya.doh + 1.5, ya.doh - 1.5, Math.hypot(ya.x - q.x, ya.z - q.z)); w += (h - w) * Math.min(1, dt * 1.6); bm.opacity = .4 + .6 * w; bm.color.lerpColors(a0, a1, w) });
   });
 }
 
@@ -233,7 +233,7 @@ function nahodka(x) {
 }
 
 
-const ya = { x: -9, z: 12.5, y: 0, a: -.33, b: -.05, v: 0, shag: 0, nx: 0, nz: -1, kuda: -.33, ph: 0, s: 1, doh: 5, st: 0, na: null }, kl = {}; let tro = null, shli = 0, karta = 0, kartC = 0, vnutri = false, ot = 4.8;
+const ya = { x: -9, z: 12.5, y: 0, a: -.33, b: -.05, v: 0, shag: 0, nx: 0, nz: -1, kuda: -.33, ph: 0, s: 1, doh: 5, st: 0, na: null }, kl = {}; const UG = { k: 0 }; let obz = null, tro = null, shli = 0, karta = 0, kartC = 0, vnutri = false, ot = 4.8;
 const BYL = (() => { try { return JSON.parse(pam.get('mir2-byl')) || {} } catch { return {} } })();
 const GER = (() => {
   const g = new T.Group(), te = new T.Group(), ko = M('#6076a3'), me = M('#efe4cf'), ch = M('#2b2a30'), no = [-1, 1].map(s => { const o = ob(new T.SphereGeometry(.085, 7, 5), ch, s * .11, .07, 0); o.scale.set(1, .8, 1.5); g.add(o); return o });
@@ -265,7 +265,7 @@ const ryadom = (v, a0) => { const o = v.o.position; if (o.x < PIR.x0 && o.y < .3
 function podoyti(v) { zakryt(); const o = v.o.position, p = ryadom(v, Math.atan2(ya.z - o.z, ya.x - o.x)); if (!p) return vzyat(v); idti(p.x, p.z, v) }
 function idti(x, z, v) { const n = naPirse(x, z), s = naPirse(ya.x, ya.z); cel0 = { x, z, t: 0, v }; if (n !== s) cel0 = { x: PIR.x0 + 4.4, z: PIR.z, t: 0, dal: cel0 }; metka(x, z) }
 function kVeshi(v) { const o = v.o.position, p = ryadom(v, Math.atan2(12 - o.z, -9 - o.x)); zakryt(); if (!p) return; perenesti(p.x, p.z, Math.atan2(p.x - o.x, p.z - o.z) + .34, -.12); ya.na = o }
-function perenesti(x, z, a, b = -.05) { Object.assign(ya, { x, z, a, b, kuda: a, v: 0, na: null }); ya.y = vys(x, z) + 1.66; cel0 = null; karta = 0; $('karta').ariaPressed = false; if (TROPA.length) TROPA.push(null); sled(1) }
+function perenesti(x, z, a, b = -.05) { obz = null; Object.assign(ya, { x, z, a, b, kuda: a, v: 0, na: null }); ya.y = vys(x, z) + 1.66; cel0 = null; karta = 0; $('karta').ariaPressed = false; if (TROPA.length) TROPA.push(null); sled(1) }
 let cel0 = null, derzh = 0, dolgo = 0; const zemlyaPod = e => { luch.setFromCamera(mys.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), kam); const o = luch.ray.origin, d = luch.ray.direction; for (let r = 1; r < 90; r += .5) { const x = o.x + d.x * r, z = o.z + d.z * r; if (o.y + d.y * r < vys(x, z) + .05) return { x, z } } const r = 24; return { x: o.x + d.x * r, z: o.z + d.z * r } };
 
 
@@ -299,7 +299,7 @@ function sdelatKartu(lodki, miry, svyazi, svoi) {
     [W('Синай', 'Sinai'), GOST ? W('закон Сада · гостям закрыт', 'the law of the Garden · closed to guests') : svoi.sinaj, [GORA[0], 86, GORA[1]], [24.3, -171, -.02, .2], [GORA[0], 55, GORA[1]]]].map(([t, s, p, k, c]) => { const b = el('button', 'mesto'); b.append(el('b', '', t), el('span', '', s)); b.onclick = () => perenesti(...k); $('mesta').append(b); return [b, p, c, sv('path', { class: 'vynos' })] });
   const tr = sv('path', { class: 'tropa' }), ni = svyazi.map(s => { const a = naiti(s.a), b = naiti(s.b); if (!a || !b) return null; const p = sv('path', { class: 'nit', pathLength: 1 }), d = el('button', 'uzel'); d.ariaLabel = a.t + ' — ' + b.t; d.onclick = () => pokazat({ t: a.t + ' ↔ ' + b.t, pod: s.t, puti: [a, b] }); $('mesta').append(d); return [a.o.position, b.o.position, p, d] }).filter(Boolean);
   const tu = el('div', 'tut', W('ты', 'you')); $('mesta').append(tu);
-  const S = [W('снег — здесь давно не работали', 'snow: nobody has worked here for a while'), W('тёплый свет — здесь живо', 'warm light: alive now'), GOST ? W('лодка — работа вышла к людям', 'boat: a work that is out in the world') : svoi.voda]; if (ni.length) S.push(W('линия — вещи связаны, нажми на точку', 'line: two things are connected, tap the dot')); S.push(W('нажми на место — окажешься там', 'tap a place to be there')); $('slovar').append(...S.map(x => el('p', '', x)));
+  const S = [W('снег — здесь давно не работали', 'snow: nobody has worked here for a while'), W('тёплый свет — здесь кто-то есть или был недавно', 'warm light: somebody is here, or was lately'), GOST ? W('лодка — работа вышла к людям', 'boat: a work that is out in the world') : svoi.voda]; if (ni.length) S.push(W('линия — вещи связаны, нажми на точку', 'line: two things are connected, tap the dot')); S.push(W('нажми на место — окажешься там', 'tap a place to be there')); $('slovar').append(...S.map(x => el('p', '', x)));
   if (GOST) for (let x = PIR.x1 + 1; x < -44; x += 2.2) TROPA.push([x, PIR.y + .3, PIR.z]); if (GOST) { const c = new T.CatmullRomCurve3(TROPY[0].map(([x, z]) => new T.Vector3(x, 0, z))); for (let u = 1; u > 0; u -= .03) { const p = c.getPointAt(u); if (p.x > -10) break; TROPA.push([p.x, vys(p.x, p.z) + .3, p.z]) } } sled(1); KAR = { ms, tr, ni, tu };
 }
 function mestaNaKarte() {
@@ -318,6 +318,7 @@ const svob = (x, z) => { for (const o of VESHI) if (o.position.y > .3 && Math.hy
 const poshli = dt => { shli += dt; if (shli > 2.5) $('shag').style.opacity = 0 };
 function shag(dt, t) {
   const f = (kl.ArrowUp || kl.KeyW ? 1 : 0) - (kl.ArrowDown || kl.KeyS ? 1 : 0), bok = (kl.ArrowRight || kl.KeyD ? 1 : 0) - (kl.ArrowLeft || kl.KeyA ? 1 : 0), G = Math.hypot(ya.x - GORA[0], ya.z - GORA[1]); let sam = 0, beg = kl.ShiftLeft || kl.ShiftRight;
+  if (obz) { if (tyan || f || bok || cel0 || karta) obz = null; else { obz.t += dt; const k = gl(0, 6.5, obz.t); ya.a = obz.a + (UG.k - obz.a) * k; if (k >= 1) obz = null } }
   if (f || bok) cel0 = null; if (tyan && !derzh && tyan.d < 8 && !karta && performance.now() - (tyan.n ||= performance.now()) > 300) { derzh = 1; dolgo = 0; cel0 = null; zakryt() } if (!tyan) derzh = 0;
   if (derzh) { const q = zemlyaPod({ clientX: tyan.cx ?? tyan.x, clientY: tyan.cy ?? tyan.y }), dx = q.x - ya.x, dz = q.z - ya.z, l = Math.hypot(dx, dz); dolgo += dt; if (l > .5) { ya.nx = dx / l; ya.nz = dz / l; sam = 1; beg = dolgo > 1.6 && l > 5 } }
   else if (cel0) { const dx = cel0.x - ya.x, dz = cel0.z - ya.z, l = Math.hypot(dx, dz); cel0.t += dt; if (l < (cel0.m ?? 1e9) - .12) { cel0.m = l; cel0.st = 0 } else cel0.st = (cel0.st || 0) + dt; if (l < .45 || cel0.t > 40 || cel0.st > 2.4) { const v = cel0.v; cel0 = l < 1.2 && cel0.dal || null; if (v) vzyat(v) } else { ya.nx = dx / l; ya.nz = dz / l; sam = 1; beg = l > 11 || !!cel0.dal || (ya.v > 4.8 && l > 3.5) } }
@@ -344,7 +345,7 @@ function shag(dt, t) {
 }
 let mk2 = 0, mt2 = 0;
 function kadr(n) { requestAnimationFrame(kadr); const sy = (n - pr) / 1000, dt = Math.min(.05, sy); pr = n; if (vnutri || document.hidden) return; if (sy < .5) { mk2++; mt2 += sy; if (mt2 > 1.6) { if (mk2 / mt2 < 40 && tochek > .8) { tochek -= .25; rend.setPixelRatio(tochek); razmer() } mk2 = mt2 = 0 } } const t = n / 1000; shag(dt, t); for (const f of zhiv) f(t, dt); rend.render(sc, kam); kadrov++; vsego += dt }
-ya.y = vys(ya.x, ya.z) + 1.66; if (innerWidth < innerHeight) ya.a = ya.kuda = -.19;
+ya.y = vys(ya.x, ya.z) + 1.66; UG.k = innerWidth < innerHeight ? -.19 : -.33; ya.kuda = UG.k; obz = Q.has('bez') ? null : { t: -.9, a: -1.02 }; ya.a = obz ? obz.a : UG.k;
 await sobrat(); requestAnimationFrame(n => { pr = n; kadr(n) }); setTimeout(() => $('temno').style.opacity = 0, 250); $('mir').focus();
 $('shag').textContent = PAL ? W('коснись земли — идти · веди пальцем — оглядеться', 'tap the ground to walk · drag to look around') : W('стрелки или щелчок — идти · потяни мышью — оглядеться', 'arrows or a click to walk · drag to look around'); $('nazad').textContent = W('← вернуться в Мир', '← back to the walk'); document.documentElement.lang = EN ? 'en' : 'ru'; $('mir').ariaLabel = W('Мир: стрелками идти, мышью смотреть', 'The walk: arrow keys move, drag to look');
 window.MIR2 = { shag, naiti, kVeshi, kam, ya, GER, podoyti, perenesti, VESHI, kl, vys, zemlya, mozhno, pokazat, karta: v => karta = v, kps: () => kadrov / vsego, LAB, GORA, PRI, trop };
